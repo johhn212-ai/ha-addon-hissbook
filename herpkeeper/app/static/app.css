@@ -681,3 +681,11 @@ a { color: var(--sand); }
 .c-line { fill: none; stroke: var(--sky); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .c-point { fill: var(--surface); stroke: var(--sky); stroke-width: 3; }
 .c-single { fill: var(--fg); font-family: var(--display); font-size: 17px; font-weight: 700; text-anchor: middle; }
+
+/* Handing the panel a file: the real input is hidden behind its own label,
+   which is the only way to make a file picker look like the buttons beside
+   it. It still works without JavaScript, through the button in noscript. */
+.upload { display: inline-flex; align-items: center; gap: 0.5rem; }
+.upload input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload label.button { cursor: pointer; }
+.upload input[type="file"]:focus-visible + label.button { outline: 2px solid var(--sand); outline-offset: 2px; }

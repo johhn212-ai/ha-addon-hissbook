@@ -11,10 +11,19 @@
       {{ _("%(occupied)s of %(places)s places taken", occupied=occupied, places=places) }}
     </p>
   </div>
-  <form method="post" action="{{ path('housing_import') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <button class="button ghost" type="submit">{{ _("Read the housing description") }}</button>
-  </form>
+  <div class="actions">
+    <form class="upload" method="post" action="{{ path('housing_upload') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="button" for="document">{{ _("Choose a description…") }}</label>
+      <input id="document" type="file" name="document" accept=".yaml,.yml,text/yaml,application/x-yaml"
+             onchange="this.form.submit()">
+      <noscript><button class="button" type="submit">{{ _("Read it in") }}</button></noscript>
+    </form>
+    <form method="post" action="{{ path('housing_import') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost" type="submit">{{ _("Read it from the share") }}</button>
+    </form>
+  </div>
 </div>
 
 {% if imported %}
@@ -35,6 +44,18 @@
 {% elif import_error == 'document' %}
 <div class="inline-error" role="alert">
   <span>{{ _("The description could not be read. The log says which figure is wrong.") }}</span>
+</div>
+{% elif import_error == 'empty' %}
+<div class="inline-error" role="alert">
+  <span>{{ _("No file was chosen.") }}</span>
+</div>
+{% elif import_error == 'large' %}
+<div class="inline-error" role="alert">
+  <span>{{ _("That file is far larger than a housing description. Choose the YAML file.") }}</span>
+</div>
+{% elif import_error == 'encoding' %}
+<div class="inline-error" role="alert">
+  <span>{{ _("That file is not text this panel can read. Save it as UTF-8.") }}</span>
 </div>
 {% endif %}
 
@@ -102,7 +123,7 @@
 {% if not cabinets and not loose_racks and not loose_enclosures %}
 <div class="empty">
   <p class="empty-title">{{ _("Nothing is described yet") }}</p>
-  <p class="muted">{{ _("Write the cabinets and racks into %(path)s and read it in, or add them one at a time.", path=document_path) }}</p>
+  <p class="muted">{{ _("Choose the description above and it is read in at once. It can also be left at %(path)s on the share.", path=document_path) }}</p>
 </div>
 {% endif %}
 {% endblock %}

@@ -20,7 +20,13 @@ The database stays inside the add-on and is included in Home Assistant backups.
 
 ## Housing
 
-A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet. Put the file where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read the housing description** on the Housing screen. Reading the same file again changes nothing, so a correction is made in the file and read in once more.
+A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet.
+
+The simplest way is to hand the file to the panel: on the Housing screen choose **Choose a description…** and pick the file. It is read in at once, wherever it is on the computer you are sitting at.
+
+The other way is to leave it on the storage share, where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read it from the share**. Only the share is mounted into the add-on, so that path has to start with `/share`; a path under the Home Assistant configuration folder is invisible to it.
+
+Reading the same description again changes nothing, so a correction is made in the file and read in once more.
 
 Everything is in whole millimetres, the figures from the joinery drawing or the tub's data sheet. Names are yours; the rest is measured.
 
