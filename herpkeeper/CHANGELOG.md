@@ -45,6 +45,9 @@
   and one box or terrarium at a time with its occupant, the entities that reach
   it, its target range, its upkeep and who lived there before. Every shape is a
   link to the thing it draws.
+- Lettering follows the size of the drawing it is on, so a code on a rack
+  486 mm wide is no longer set as large as the name of a cabinet two metres
+  across. A rack of one column is also no longer stretched across the panel.
 - The overview names a rack rather than drawing its boxes, because at the size
   of a card a box code would be a few pixels tall. The boxes are drawn on the
   cabinet's own page, where there is room for them.

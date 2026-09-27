@@ -498,7 +498,14 @@ a { color: var(--sand); }
 .swatch.s-technical { background: color-mix(in srgb, var(--fg-muted) 18%, transparent); border: 1px solid var(--line); }
 
 /* Housing: the rack as a grid of real slots */
-.rack-grid { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+/* As wide as the rack needs and no wider: a single column of five boxes
+   should not be stretched across the whole panel. */
+.rack-grid {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  max-width: calc(2.5rem + var(--rack-columns, 4) * 13rem);
+}
 
 .rack-head, .rack-row {
   display: grid;
