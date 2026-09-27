@@ -211,7 +211,7 @@ Geny krajty královské:
 ## 12. Příprava na straně NAS a HA (ručně)
 
 1. NAS: sdílená složka `herpkeeper`, samostatný uživatel s právy jen k ní, SMB3.
-2. HA: *Settings → System → Storage → Add network storage*: SMB share, použití **Share**, název `nas` (→ `/share/nas`); ve volbách add-onu pak `media_path: /share/nas/herpkeeper`, `backup_path: /share/nas/herpkeeper/backup`.
+2. HA: *Settings → System → Storage → Add network storage*: SMB share, použití **Share**, název `nas` (→ `/share/nas`); ve volbách add-onu pak `media_path: /share/nas/herpkeeper/media`, `backup_path: /share/nas/herpkeeper/backup`.
 3. HA: druhé síťové úložiště s použitím **Backup** a nastavit ho jako cíl automatických záloh HA.
 4. Pro skener QR mimo domácí síť používat HA přes HTTPS (bez něj prohlížeč kameru nepovolí).
 5. Pro publikaci entit (fáze 2) nainstalovat add-on Mosquitto broker, pokud v HA ještě není.

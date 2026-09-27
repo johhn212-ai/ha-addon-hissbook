@@ -1,0 +1,11 @@
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+tests/
+CHANGELOG.md
+DOCS.md
+build.yaml
+config.yaml
+translations/
