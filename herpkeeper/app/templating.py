@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
 
 from app import __version__
+from app.enums import LengthMeasure, PreyState, SupplementKind
 from app.i18n import (
     DEFAULT_LANGUAGE,
     format_date,
@@ -25,14 +26,18 @@ from app.labels import (
     enclosure_kind_label,
     entity_role_label,
     entity_scope_label,
+    event_type_label,
     gene_warning,
+    length_measure_label,
     maintenance_kind_label,
     origin_label,
     placement_reason_label,
     precision_label,
+    prey_state_label,
     season_label,
     sex_label,
     status_label,
+    supplement_kind_label,
     zygosity_label,
 )
 from app.units import millimetres, range_label, tenths
@@ -90,6 +95,13 @@ def build_templates() -> Jinja2Templates:
         maintenance_kind_label=maintenance_kind_label,
         placement_reason_label=placement_reason_label,
         season_label=season_label,
+        event_type_label=event_type_label,
+        prey_state_label=prey_state_label,
+        length_measure_label=length_measure_label,
+        supplement_kind_label=supplement_kind_label,
+        length_measures=list(LengthMeasure),
+        prey_states=list(PreyState),
+        supplement_kinds=list(SupplementKind),
         gene_warning=gene_warning,
         tenths=tenths,
         range_label=range_label,

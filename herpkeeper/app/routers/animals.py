@@ -13,19 +13,36 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
+from app.charts import weight_chart
 from app.db import get_db_session
 from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
+from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
-from app.models import Animal, Enclosure, Gene, NamedCombo, Species
+from app.models import Animal, Enclosure, Event, Gene, NamedCombo, Species
 from app.morphs import combo_lookup, compose_morph_name
 
 router = APIRouter(prefix="/animals", tags=["animals"])
 
 SessionDep = Annotated[Session, Depends(get_db_session)]
 
+# How much of the history the card shows before sending the keeper to the
+# timeline. A screenful on a phone, not a scroll.
+RECENT_EVENTS: int = 8
+
 
 def _templates(request: Request) -> Any:  # noqa: ANN401
     return request.app.state.templates
+
+
+def _just_logged(request: Request, session: Session, animal_id: int) -> Event | None:
+    """Return the record the quick log has just made, if it can still be undone."""
+    raw = request.query_params.get("logged")
+    if not raw or not raw.isdigit():
+        return None
+    event = session.get(Event, int(raw))
+    if event is None or event.animal_id != animal_id or not can_undo(event):
+        return None
+    return event
 
 
 def _reference_data(session: Session) -> dict[str, Any]:
@@ -193,6 +210,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     carried = service.carried_genes(session, [animal.id])[animal.id]
     combos = combo_lookup(list(session.scalars(select(NamedCombo))))
+    logged = _just_logged(request, session, animal.id)
     context = {
         "animal": animal,
         "species": session.get(Species, animal.species_id),
@@ -201,6 +219,12 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "morph": compose_morph_name(carried, combos),
         "sire": session.get(Animal, animal.sire_id) if animal.sire_id else None,
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
+        "chart": weight_chart(weight_series(session, animal.id)),
+        "recent": list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS))),
+        "logged": logged,
+        "failed": request.query_params.get("failed"),
+        "failure": request.query_params.get("reason"),
+        "undone": bool(request.query_params.get("undone")),
     }
     return _templates(request).TemplateResponse(
         request=request, name="animals/detail.html", context=context

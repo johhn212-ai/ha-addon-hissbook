@@ -1,0 +1,40 @@
+{% macro weight_chart(chart, description) %}
+{% if chart.empty %}
+<p class="muted">{{ _("No weighing yet. The first one starts the chart.") }}</p>
+{% else %}
+<svg class="chart" viewBox="{{ chart.view_box }}" role="img" aria-label="{{ description }}"
+     preserveAspectRatio="none">
+  {% for line in chart.grid %}
+  <line class="c-grid" x1="64" y1="{{ line.y }}" x2="704" y2="{{ line.y }}"></line>
+  <text class="c-tick" x="56" y="{{ line.y + 6 }}">{{ line.grams }}</text>
+  {% endfor %}
+
+  {% if chart.area %}<path class="c-area" d="{{ chart.area }}"></path>{% endif %}
+  {% if chart.path %}<path class="c-line" d="{{ chart.path }}"></path>{% endif %}
+
+  {% for point in chart.points %}
+  <circle class="c-point" cx="{{ point.x }}" cy="{{ point.y }}" r="7">
+    <title>{{ format_date(point.on, 'medium') }} · {{ point.grams }} g</title>
+  </circle>
+  {% endfor %}
+
+  {% if chart.single %}
+  <text class="c-single" x="{{ chart.points[0].x }}" y="{{ chart.points[0].y - 18 }}">{{ chart.points[0].grams }} g</text>
+  {% endif %}
+
+  {% if chart.first %}
+  <text class="c-date start" x="64" y="252">{{ format_date(chart.first.date(), 'short') }}</text>
+  {% endif %}
+  {% if chart.last and not chart.single %}
+  <text class="c-date end" x="704" y="252">{{ format_date(chart.last.date(), 'short') }}</text>
+  {% endif %}
+</svg>
+<p class="muted">
+  {% if chart.single %}
+  {{ _("One weighing so far.") }}
+  {% else %}
+  {{ _("%(count)s weighings, %(change)s g since the first.", count=chart.points|length, change=chart.gain_g) }}
+  {% endif %}
+</p>
+{% endif %}
+{% endmacro %}

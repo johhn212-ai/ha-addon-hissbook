@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% import "partials/quick_log.html" as log with context %}
+{% import "partials/weight_chart.html" as figure with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
@@ -93,6 +95,38 @@
     {% if animal.notes %}
     <h3>{{ _("Notes") }}</h3>
     <p class="notes">{{ animal.notes }}</p>
+    {% endif %}
+  </section>
+</div>
+
+{{ log.quick_log(animal, logged=logged, failed=failed, failure=failure, undone=undone) }}
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Weight") }}</h2>
+    {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Lately") }}</h2>
+      <a class="link" href="{{ path('events_timeline', animal_id=animal.id) }}">{{ _("Everything") }}</a>
+    </div>
+    {% if recent %}
+    <ul class="timeline">
+      {% for entry in recent %}
+      <li>
+        <span class="when uid">{{ format_datetime(entry.ts, 'short') }}</span>
+        <span class="what">
+          <span class="chip small e-{{ entry.type.value }}">{{ event_type_label(entry.type) }}</span>
+          {{ log.entry_line(entry) }}
+          {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _("Nothing recorded yet.") }}</p>
     {% endif %}
   </section>
 </div>

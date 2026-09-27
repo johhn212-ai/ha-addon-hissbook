@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% import "partials/quick_log.html" as log with context %}
+
+{% block title %}{{ animal.uid }} · {{ _("Timeline") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.name or animal.uid }}</a>
+    </p>
+    <h1>{{ _("Timeline") }}</h1>
+    <p class="subtitle"><span class="uid">{{ animal.uid }}</span></p>
+  </div>
+</div>
+
+<form class="filters" method="get" action="{{ path('events_timeline', animal_id=animal.id) }}">
+  <ul class="chips">
+    {% for kind in kinds %}
+    <li>
+      <label class="chip toggle{% if kind.value in selected %} on{% endif %}">
+        <input type="checkbox" name="type" value="{{ kind.value }}"
+               {% if kind.value in selected %}checked{% endif %}>
+        {{ event_type_label(kind) }}
+      </label>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="actions">
+    <button class="button ghost" type="submit">{{ _("Show") }}</button>
+    {% if selected %}
+    <a class="button ghost" href="{{ path('events_timeline', animal_id=animal.id) }}">{{ _("All") }}</a>
+    {% endif %}
+  </div>
+</form>
+
+<section class="panel">
+  {% if entries %}
+  <ul class="timeline full">
+    {% for entry in entries %}
+    <li>
+      <span class="when uid">{{ format_datetime(entry.ts, 'short') }}</span>
+      <span class="what">
+        <span class="chip small e-{{ entry.type.value }}">{{ event_type_label(entry.type) }}</span>
+        {{ log.entry_line(entry) }}
+        {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
+        {% if entry.user %}<span class="muted by">{{ entry.user }}</span>{% endif %}
+      </span>
+      <form method="post" action="{{ path('events_delete', event_id=entry.id) }}"
+            onsubmit="return confirm('{{ _("Remove this entry for good?") }}')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="link danger" type="submit">{{ _("Remove") }}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if shown == page_size %}
+  <p class="muted">{{ _("The %(count)s most recent entries are shown.", count=page_size) }}</p>
+  {% endif %}
+  {% else %}
+  <div class="empty">
+    <p class="empty-title">{{ _("Nothing recorded yet") }}</p>
+    <p class="muted">{{ _("Use the quick log on the animal's page.") }}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,183 @@
+"""The quick log and the timeline: what happened, written in one tap.
+
+Everything here is a form post from a phone held in one hand. The buttons are
+the five things a keeper does standing in front of a rack — fed, refused, shed,
+weighed, a note — and every one of them lands back on the animal's page with
+the record it just made and a way to take it back.
+"""
+
+from __future__ import annotations
+
+from http import HTTPStatus
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy.orm import Session
+from starlette.datastructures import FormData
+from starlette.exceptions import HTTPException
+
+from app import events as service
+from app.db import get_db_session
+from app.enums import EventType
+from app.models import Animal, Enclosure, Event, Species
+
+router = APIRouter(tags=["events"])
+
+SessionDep = Annotated[Session, Depends(get_db_session)]
+
+TIMELINE_PAGE: int = 60
+
+
+def _templates(request: Request) -> Any:  # noqa: ANN401
+    return request.app.state.templates
+
+
+def _animal(session: Session, animal_id: int) -> Animal:
+    animal = session.get(Animal, animal_id)
+    if animal is None or animal.deleted_at is not None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return animal
+
+
+def _payload_from(kind: EventType, form: FormData) -> dict[str, Any]:
+    """Pick out of the form only what this kind of event carries."""
+    fields = service.PAYLOADS[kind].model_fields
+    return {name: form.get(name) for name in fields if form.get(name) is not None}
+
+
+def _back_to(request: Request, animal_id: int, **params: str | int) -> RedirectResponse:
+    target = request.url_for("animals_detail", animal_id=animal_id).path
+    query = "&".join(f"{key}={value}" for key, value in params.items() if value != "")
+    return RedirectResponse(
+        f"{target}?{query}" if query else target, status_code=HTTPStatus.SEE_OTHER
+    )
+
+
+@router.post("/animals/{animal_id}/events", name="events_log")
+async def log_event(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Write one event about one animal and go back to its page."""
+    animal = _animal(session, animal_id)
+    form = await request.form()
+    raw_type = str(form.get("type") or "")
+    try:
+        kind = EventType(raw_type)
+    except ValueError as error:
+        raise HTTPException(status_code=HTTPStatus.BAD_REQUEST) from error
+
+    try:
+        event = service.record(
+            session,
+            kind,
+            animal=animal,
+            payload=_payload_from(kind, form),
+            note=str(form.get("note") or "") or None,
+            user=request.scope.get("state", {}).get("user") or None,
+        )
+    except service.EventError as error:
+        return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
+
+    session.commit()
+    return _back_to(request, animal_id, logged=event.id)
+
+
+@router.post("/events/{event_id}/undo", name="events_undo")
+async def undo_event(request: Request, session: SessionDep, event_id: int) -> Response:
+    """Take back a record made moments ago."""
+    event = session.get(Event, event_id)
+    if event is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    animal_id = event.animal_id
+    try:
+        service.undo(session, event)
+    except service.EventError as error:
+        session.rollback()
+        if animal_id is None:
+            raise HTTPException(status_code=HTTPStatus.CONFLICT) from error
+        return _back_to(request, animal_id, reason=error.reason)
+    session.commit()
+    if animal_id is None:
+        return RedirectResponse(
+            request.url_for("housing_list").path, status_code=HTTPStatus.SEE_OTHER
+        )
+    return _back_to(request, animal_id, undone=1)
+
+
+@router.post("/events/{event_id}/delete", name="events_delete")
+async def delete_event(request: Request, session: SessionDep, event_id: int) -> Response:
+    """Remove a record from the timeline, whenever it was made.
+
+    A keeper who finds a weighing typed a digit wrong a week ago must be able
+    to take it out; a history nobody can correct stops being used.
+    """
+    event = session.get(Event, event_id)
+    if event is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    animal_id = event.animal_id
+    session.delete(event)
+    session.commit()
+    if animal_id is None:
+        return RedirectResponse(
+            request.url_for("housing_list").path, status_code=HTTPStatus.SEE_OTHER
+        )
+    return RedirectResponse(
+        request.url_for("events_timeline", animal_id=animal_id).path,
+        status_code=HTTPStatus.SEE_OTHER,
+    )
+
+
+@router.get("/animals/{animal_id}/events", response_class=HTMLResponse, name="events_timeline")
+async def timeline(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Show everything recorded about one animal, newest first."""
+    animal = _animal(session, animal_id)
+    kinds: set[EventType] = set()
+    raw = request.query_params.getlist("type")
+    for value in raw:
+        try:
+            kinds.add(EventType(value))
+        except ValueError:
+            continue
+
+    entries = list(session.scalars(service.timeline(animal.id, kinds).limit(TIMELINE_PAGE)))
+    context = {
+        "animal": animal,
+        "species": session.get(Species, animal.species_id),
+        "entries": entries,
+        "kinds": list(EventType),
+        "selected": {kind.value for kind in kinds},
+        "shown": len(entries),
+        "page_size": TIMELINE_PAGE,
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="events/timeline.html", context=context
+    )
+
+
+@router.post("/enclosures/{enclosure_id}/events", name="events_log_place")
+async def log_place_event(request: Request, session: SessionDep, enclosure_id: int) -> Response:
+    """Write one event about a place: a UVB tube changed, a note."""
+    enclosure = session.get(Enclosure, enclosure_id)
+    if enclosure is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    try:
+        kind = EventType(str(form.get("type") or ""))
+    except ValueError as error:
+        raise HTTPException(status_code=HTTPStatus.BAD_REQUEST) from error
+    if kind not in service.PLACE_EVENTS:
+        raise HTTPException(status_code=HTTPStatus.BAD_REQUEST)
+
+    target = request.url_for("housing_enclosure", enclosure_id=enclosure_id).path
+    try:
+        event = service.record(
+            session,
+            kind,
+            enclosure=enclosure,
+            payload=_payload_from(kind, form),
+            note=str(form.get("note") or "") or None,
+            user=request.scope.get("state", {}).get("user") or None,
+        )
+    except service.EventError as error:
+        return RedirectResponse(f"{target}?reason={error.reason}", status_code=HTTPStatus.SEE_OTHER)
+    session.commit()
+    return RedirectResponse(f"{target}?logged={event.id}", status_code=HTTPStatus.SEE_OTHER)
