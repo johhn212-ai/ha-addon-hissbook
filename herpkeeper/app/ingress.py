@@ -63,8 +63,16 @@ class IngressMiddleware:
             return
 
         prefix = request.headers.get(INGRESS_PATH_HEADER, "").rstrip("/")
-        if prefix:
+        if prefix and not scope["path"].startswith(prefix):
+            # The ASGI specification requires the path to include the root path,
+            # and the Supervisor strips the ingress prefix before forwarding.
+            # Setting only root_path makes Starlette compute the wrong path for
+            # mounted applications, which is how static files end up as 404.
             scope["root_path"] = prefix
+            scope["path"] = prefix + scope["path"]
+            raw_path = scope.get("raw_path")
+            if raw_path is not None:
+                scope["raw_path"] = prefix.encode() + raw_path
 
         user = (
             request.headers.get(USER_DISPLAY_NAME_HEADER)

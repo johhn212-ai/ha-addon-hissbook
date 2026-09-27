@@ -56,3 +56,27 @@ def test_unknown_caller_is_labelled(build_client: ClientFactory) -> None:
         response = client.get("/")
 
     assert "unknown" in response.text
+
+
+def test_static_asset_is_served_behind_the_prefix(build_client: ClientFactory) -> None:
+    with build_client() as client:
+        response = client.get("/static/app.css", headers={"X-Ingress-Path": INGRESS_PREFIX})
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/css")
+
+
+def test_static_asset_is_served_without_a_prefix(build_client: ClientFactory) -> None:
+    with build_client() as client:
+        response = client.get("/static/app.css")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/css")
+
+
+def test_panel_is_served_behind_the_prefix(build_client: ClientFactory) -> None:
+    with build_client() as client:
+        response = client.get("/", headers={"X-Ingress-Path": INGRESS_PREFIX})
+
+    assert response.status_code == 200
+    assert "HerpKeeper" in response.text
