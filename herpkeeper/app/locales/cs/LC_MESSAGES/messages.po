@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:50+0200\n"
+"POT-Creation-Date: 2026-09-28 01:00+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -741,14 +741,28 @@ msgstr "Měření"
 msgid "What"
 msgstr "Co"
 
-msgid "Entity"
-msgstr "Entita"
+msgid "Reads"
+msgstr "Naměřeno"
+
+msgid "Should read"
+msgstr "Má být"
 
 msgid "Attached to"
 msgstr "Přiřazeno k"
 
+msgid "too low"
+msgstr "moc nízko"
+
+msgid "too high"
+msgstr "moc vysoko"
+
 msgid "inherited"
 msgstr "zděděno"
+
+msgid "A dash means Home Assistant had no reading for that entity just now."
+msgstr ""
+"Pomlčka znamená, že Home Assistant pro tu entitu právě teď žádnou hodnotu"
+" neměl."
 
 msgid ""
 "No entity reaches this place yet. Attach one to the box, its shelf, its "

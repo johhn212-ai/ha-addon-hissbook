@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.12
+
+- A box now shows what it actually reads. The entities attached to it, its
+  shelf, its rack, its cabinet or its room are asked of Home Assistant and
+  their readings appear on the card beside the range the place should hold.
+- A reading outside everything the place should ever read is marked too low or
+  too high. Nothing here decides where the day ends and the night begins: a
+  reading between the day range and the night range is right for neither and
+  wrong for neither, and is left alone.
+- Home Assistant is asked at most once a minute and given five seconds to
+  answer. When it does not answer, the next minute is spent not asking, so a
+  Home Assistant that is restarting costs one timeout rather than one for every
+  screen, and the last readings stay on the card. A missing reading is a dash
+  and one line in the log, not an error page.
+
 ## 0.0.11
 
 - The database is copied to the storage share every night at half past two,

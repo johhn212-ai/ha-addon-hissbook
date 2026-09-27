@@ -689,3 +689,9 @@ a { color: var(--sand); }
 .upload input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .upload label.button { cursor: pointer; }
 .upload input[type="file"]:focus-visible + label.button { outline: 2px solid var(--sand); outline-offset: 2px; }
+
+/* A reading that is where it should be needs no colour; one that is not does. */
+.reading.low { color: var(--sky); font-weight: 600; }
+.reading.high { color: var(--rust); font-weight: 600; }
+.chip.warn-low { background: color-mix(in srgb, var(--sky) 18%, transparent); color: var(--sky); }
+.chip.warn-high { background: color-mix(in srgb, var(--rust) 20%, transparent); color: var(--rust); }

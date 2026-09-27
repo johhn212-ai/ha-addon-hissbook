@@ -42,28 +42,41 @@
 
     <section class="panel">
       <h2>{{ _("Readings") }}</h2>
-      {% if entities %}
+      {% if readings %}
       <table class="table">
         <thead>
           <tr>
             <th>{{ _("What") }}</th>
-            <th>{{ _("Entity") }}</th>
+            <th>{{ _("Reads") }}</th>
+            <th>{{ _("Should read") }}</th>
             <th>{{ _("Attached to") }}</th>
           </tr>
         </thead>
         <tbody>
-          {% for role, entity in entities.items() %}
+          {% for reading in readings %}
           <tr>
-            <td>{{ entity_role_label(role) }}</td>
-            <td class="uid">{{ entity.entity_id }}</td>
+            <td>{{ entity_role_label(reading.role) }}</td>
+            <td class="uid reading {{ reading.verdict }}">
+              {{ reading.shown }}
+              {% if reading.verdict == 'low' %}<span class="chip small warn-low">{{ _("too low") }}</span>
+              {% elif reading.verdict == 'high' %}<span class="chip small warn-high">{{ _("too high") }}</span>
+              {% endif %}
+            </td>
+            <td class="uid muted">
+              {% if reading.target %}{{ range_label(*reading.bounds) }}{% else %}—{% endif %}
+            </td>
             <td>
-              {{ entity_scope_label(entity.scope) }}
-              {% if entity.inherited %}<span class="chip small">{{ _("inherited") }}</span>{% endif %}
+              <span class="uid">{{ reading.entity.entity_id }}</span>
+              <span class="muted">· {{ entity_scope_label(reading.entity.scope) }}</span>
+              {% if reading.entity.inherited %}<span class="chip small">{{ _("inherited") }}</span>{% endif %}
             </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
+      {% if readings | rejectattr('known') | list %}
+      <p class="muted">{{ _("A dash means Home Assistant had no reading for that entity just now.") }}</p>
+      {% endif %}
       {% else %}
       <p class="muted">{{ _("No entity reaches this place yet. Attach one to the box, its shelf, its rack, the cabinet or the room.") }}</p>
       {% endif %}
