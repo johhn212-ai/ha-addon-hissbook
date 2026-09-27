@@ -153,8 +153,18 @@ def box_rect(drawing_height_mm: int, slot: BoxSlot, href: str | None, warn: bool
     )
 
 
-def compartment_rect(drawing_height_mm: int, rect: CompartmentRect, href: str | None) -> Rect:
-    """Return one compartment as a rectangle."""
+def compartment_rect(
+    drawing_height_mm: int,
+    rect: CompartmentRect,
+    href: str | None,
+    lettered: bool = True,
+) -> Rect:
+    """Return one compartment as a rectangle.
+
+    A compartment whose boxes are drawn over it is left blank: its own name in
+    the middle would sit on top of the codes of the boxes covering it, and the
+    boxes are the more useful thing to read.
+    """
     compartment = rect.compartment
     label = compartment.label or None
     sub: str | None = None
@@ -162,6 +172,9 @@ def compartment_rect(drawing_height_mm: int, rect: CompartmentRect, href: str | 
         sub = f"{len(rect.boxes)} / {rect.occupied}"
     elif rect.animal is not None:
         sub = rect.animal.name or rect.animal.uid
+    if not lettered:
+        label = None
+        sub = None
     return Rect(
         x=rect.x_mm,
         y=_flip(drawing_height_mm, rect.y_mm, rect.height_mm),
@@ -199,7 +212,8 @@ def cabinet_drawing(
             target = enclosure_href.format(id=rect.enclosure.id)
         elif cabinet_href:
             target = cabinet_href.format(id=view.cabinet.id)
-        rects.append(compartment_rect(height, rect, target))
+        covered = with_boxes and rect.rack is not None and bool(rect.boxes)
+        rects.append(compartment_rect(height, rect, target, lettered=not covered))
 
         if with_boxes and rect.rack is not None:
             for slot in rect.boxes:

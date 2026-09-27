@@ -128,3 +128,18 @@ def test_a_rack_drawn_alone_is_its_own_size(seeded_session: Session) -> None:
         assert rect.x + rect.width <= 964
         assert rect.y >= 0
         assert rect.y + rect.height <= 846
+
+
+def test_a_rack_compartment_is_left_blank_under_its_own_boxes(seeded_session: Session) -> None:
+    """Its name in the middle would sit on top of the box codes covering it."""
+    apply_housing(seeded_session, _document())
+    cabinet = seeded_session.scalar(select(Cabinet).where(Cabinet.name == "SA"))
+    assert cabinet is not None
+    view = elevation(seeded_session, cabinet)
+
+    with_boxes = cabinet_drawing(view)
+    without = cabinet_drawing(view, with_boxes=False)
+
+    rack_rect = next(rect for rect in without.rects if rect.label == "rack" or rect.sub == "36 / 0")
+    assert rack_rect.sub == "36 / 0"
+    assert all(rect.label != "rack" for rect in with_boxes.rects)
