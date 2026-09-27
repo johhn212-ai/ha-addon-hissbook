@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.10\n"
+"Project-Id-Version: HerpKeeper 0.0.11\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:50+0200\n"
+"POT-Creation-Date: 2026-09-28 01:00+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -734,13 +734,25 @@ msgstr ""
 msgid "What"
 msgstr ""
 
-msgid "Entity"
+msgid "Reads"
+msgstr ""
+
+msgid "Should read"
 msgstr ""
 
 msgid "Attached to"
 msgstr ""
 
+msgid "too low"
+msgstr ""
+
+msgid "too high"
+msgstr ""
+
 msgid "inherited"
+msgstr ""
+
+msgid "A dash means Home Assistant had no reading for that entity just now."
 msgstr ""
 
 msgid ""

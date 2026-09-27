@@ -49,6 +49,11 @@ class Settings(BaseSettings):
     # in the small hours has no business in a test run.
     scheduled_backup: bool = True
     notify_service: str = ""
+    # Reading Home Assistant. Inside the add-on both are empty and the
+    # Supervisor's own address and token are used; they exist for development
+    # against a Home Assistant somewhere else.
+    ha_url: str = ""
+    ha_token: str = ""
     cricket_max_age_days: int = Field(default=14, ge=1, le=90)
 
     dev_mode: bool = False

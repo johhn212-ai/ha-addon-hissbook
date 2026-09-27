@@ -31,6 +31,7 @@ from app.models import (
     Species,
 )
 from app.racks import load_columns, rack_view
+from app.readings import readings_for
 from app.settings import get_settings
 from app.units import area_cm2
 
@@ -211,6 +212,7 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         compartment = session.scalar(select(Compartment).where(Compartment.rack_id == rack.id))
     cabinet = session.get(Cabinet, compartment.cabinet_id) if compartment is not None else None
 
+    entities = resolve_for_enclosure(session, enclosure)
     targets = list(
         session.scalars(
             select(ClimateTarget)
@@ -251,7 +253,8 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "rack": rack,
         "cabinet": cabinet,
         "compartment": compartment,
-        "entities": resolve_for_enclosure(session, enclosure),
+        "entities": entities,
+        "readings": readings_for(session, enclosure, entities),
         "targets": targets,
         "maintenance": list(
             session.scalars(

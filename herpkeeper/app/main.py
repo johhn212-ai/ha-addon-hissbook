@@ -50,11 +50,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         __version__,
         extra={"language": settings.language, "dev_mode": settings.dev_mode},
     )
-    schedule = scheduler.start() if settings.scheduled_backup else None
+    background = scheduler.start_all() if settings.scheduled_backup else None
     try:
         yield
     finally:
-        await scheduler.stop(schedule)
+        await scheduler.stop_all(background)
 
 
 def create_app() -> FastAPI:
