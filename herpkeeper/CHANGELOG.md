@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.0.6
+
+- Animals can be recorded, listed, opened, edited and removed. The list shows
+  one card per animal with its identifier, morph name, status and the facts you
+  look for first, and it narrows by species, sex, status, enclosure and a search
+  over the identifier and the name.
+- Every animal is numbered on its own: the species code and a running number,
+  such as `PR-0001`, so two animals never share an identifier even when they are
+  added at the same moment.
+- The morph name is composed from the genes the animal carries, in the order the
+  hobby writes it: visible genes first, then visual recessives, then full hets,
+  then possible hets with their percentage. Two genes on one complex are replaced
+  by the name the hobby gives the pair, so Lesser with Mojave reads BEL and two
+  Yellow Bellies read Ivory.
+- The form only accepts a form the gene can actually be carried in: het,
+  possible het or visual for a recessive gene, single or super for a dominant or
+  incompletely dominant one. A possible het needs a percentage between 1 and 99,
+  a probability on anything else is refused, the same gene cannot be listed
+  twice, and an animal cannot carry three genes of one complex.
+- A gene the hobby warns about is marked on the animal with the warning spelled
+  out, the wobble of Spider among them.
+- Saving an animal that somebody else changed in the meantime is refused instead
+  of overwriting their change.
+- Removing an animal takes it off the list and keeps its record, so its
+  offspring keep their parents.
+- The screens are complete in Czech. English is the source language and no
+  longer carries a catalogue of its own.
+
 ## 0.0.5
 
 - The add-on now has a database. It is created on first start, brought up to

@@ -23,6 +23,8 @@ LOCALES_DIR: Final[Path] = Path(__file__).parent / "locales"
 DOMAIN: Final[str] = "messages"
 DEFAULT_LANGUAGE: Final[str] = "en"
 SUPPORTED_LANGUAGES: Final[tuple[str, ...]] = ("en", "cs")
+# English is the source language, so it needs no catalogue of its own.
+TRANSLATED_LANGUAGES: Final[tuple[str, ...]] = ("cs",)
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -34,7 +36,7 @@ _missing_reported: set[str] = set()
 def load_catalogues() -> None:
     """Load every compiled catalogue once, at start-up."""
     _catalogues.clear()
-    for language in SUPPORTED_LANGUAGES:
+    for language in TRANSLATED_LANGUAGES:
         catalogue = Translations.load(LOCALES_DIR, [language], domain=DOMAIN)
         if isinstance(catalogue, Translations):
             _LOGGER.debug("Loaded translation catalogue for %s", language)

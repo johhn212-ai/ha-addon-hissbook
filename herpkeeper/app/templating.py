@@ -19,6 +19,15 @@ from app.i18n import (
     gettext,
     ngettext,
 )
+from app.labels import (
+    enclosure_kind_label,
+    gene_warning,
+    origin_label,
+    precision_label,
+    sex_label,
+    status_label,
+    zygosity_label,
+)
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
 STATIC_DIR: Final[Path] = Path(__file__).parent / "static"
@@ -60,5 +69,12 @@ def build_templates() -> Jinja2Templates:
         format_datetime=format_datetime,
         format_decimal=format_decimal,
         format_money=format_money,
+        status_label=status_label,
+        sex_label=sex_label,
+        origin_label=origin_label,
+        precision_label=precision_label,
+        zygosity_label=zygosity_label,
+        enclosure_kind_label=enclosure_kind_label,
+        gene_warning=gene_warning,
     )
     return Jinja2Templates(env=environment, context_processors=[_request_context])

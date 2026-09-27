@@ -9,7 +9,7 @@ import pytest
 from babel.messages.extract import extract_from_dir
 from babel.messages.pofile import read_po
 
-from app.i18n import DEFAULT_LANGUAGE, LOCALES_DIR, SUPPORTED_LANGUAGES
+from app.i18n import LOCALES_DIR, TRANSLATED_LANGUAGES
 
 ADDON_DIR: Final[Path] = Path(__file__).resolve().parent.parent
 POT_FILE: Final[Path] = LOCALES_DIR / "messages.pot"
@@ -52,7 +52,7 @@ def test_template_matches_the_source() -> None:
     )
 
 
-@pytest.mark.parametrize("language", SUPPORTED_LANGUAGES)
+@pytest.mark.parametrize("language", TRANSLATED_LANGUAGES)
 def test_catalogue_covers_every_message(language: str) -> None:
     path = LOCALES_DIR / language / "LC_MESSAGES" / "messages.po"
 
@@ -61,9 +61,7 @@ def test_catalogue_covers_every_message(language: str) -> None:
     )
 
 
-@pytest.mark.parametrize(
-    "language", [code for code in SUPPORTED_LANGUAGES if code != DEFAULT_LANGUAGE]
-)
+@pytest.mark.parametrize("language", TRANSLATED_LANGUAGES)
 def test_catalogue_has_no_gaps(language: str) -> None:
     path = LOCALES_DIR / language / "LC_MESSAGES" / "messages.po"
     with path.open("rb") as handle:

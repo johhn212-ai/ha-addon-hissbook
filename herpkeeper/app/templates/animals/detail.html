@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('animals_list') }}">{{ _("Animals") }}</a></p>
+    <h1>{{ animal.name or morph }}</h1>
+    <p class="subtitle">
+      <span class="uid">{{ animal.uid }}</span>
+      <span class="chip status-{{ animal.status.value }}">{{ status_label(animal.status) }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('animals_edit', animal_id=animal.id) }}">{{ _("Edit") }}</a>
+    <form method="post" action="{{ path('animals_delete', animal_id=animal.id) }}"
+          onsubmit="return confirm('{{ _("Remove this animal from the list? Its records stay.") }}')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Remove") }}</button>
+    </form>
+  </div>
+</div>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Genetics") }}</h2>
+    <p class="morph">{{ morph }}</p>
+    {% if carried %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ _("Gene") }}</th>
+          <th>{{ _("Carried as") }}</th>
+          <th>{{ _("Complex") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in carried %}
+        <tr>
+          <td>
+            {{ entry.gene.name }}
+            {% if entry.gene.wobble or entry.gene.super_wobble or entry.gene.warning_i18n %}
+            <span class="warn" title="{{ gene_warning(entry.gene) }}">!</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if entry.zygosity.value == 'poss_het' %}
+            {{ entry.probability }}% {{ zygosity_label(entry.zygosity) }}
+            {% else %}
+            {{ zygosity_label(entry.zygosity) }}
+            {% endif %}
+          </td>
+          <td class="muted">{{ entry.gene.complex or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ _("No gene is recorded for this animal.") }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Details") }}</h2>
+    <dl class="facts">
+      <div><dt>{{ _("Species") }}</dt><dd>{{ species.name_i18n.get(lang) or species.name_i18n.get('en') }} <span class="muted latin">{{ species.latin }}</span></dd></div>
+      <div><dt>{{ _("Sex") }}</dt><dd>{{ sex_label(animal.sex) }}</dd></div>
+      <div>
+        <dt>{{ _("Hatched") }}</dt>
+        <dd>
+          {% if animal.hatch_date %}{{ format_date(animal.hatch_date, 'long') }}
+          <span class="muted">({{ precision_label(animal.hatch_precision) }})</span>
+          {% else %}{{ precision_label(animal.hatch_precision) }}{% endif %}
+        </dd>
+      </div>
+      <div><dt>{{ _("Origin") }}</dt><dd>{{ origin_label(animal.origin) }}{% if animal.breeder %} · {{ animal.breeder }}{% endif %}</dd></div>
+      {% if animal.purchase_price is not none %}
+      <div><dt>{{ _("Purchase price") }}</dt><dd>{{ format_money(animal.purchase_price) }}</dd></div>
+      {% endif %}
+      <div><dt>{{ _("Enclosure") }}</dt><dd>{% if enclosure %}{{ enclosure.name }}{% else %}<span class="muted">{{ _("Not assigned") }}</span>{% endif %}</dd></div>
+      <div>
+        <dt>{{ _("Parents") }}</dt>
+        <dd>
+          {% if sire or dam %}
+          {% if sire %}<a href="{{ path('animals_detail', animal_id=sire.id) }}">{{ sire.uid }}</a>{% else %}<span class="muted">{{ _("unknown") }}</span>{% endif %}
+          ×
+          {% if dam %}<a href="{{ path('animals_detail', animal_id=dam.id) }}">{{ dam.uid }}</a>{% else %}<span class="muted">{{ _("unknown") }}</span>{% endif %}
+          {% else %}<span class="muted">{{ _("Not recorded") }}</span>{% endif %}
+        </dd>
+      </div>
+    </dl>
+    {% if animal.notes %}
+    <h3>{{ _("Notes") }}</h3>
+    <p class="notes">{{ animal.notes }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
