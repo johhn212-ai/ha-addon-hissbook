@@ -27,15 +27,17 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 COPY app ./app
+RUN pybabel compile --directory app/locales
 
 EXPOSE 8099
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=4).read()"]
 
+# No --proxy-headers: the Supervisor forwards the browser address in
+# X-Forwarded-For, and trusting it would replace the peer address the
+# ingress access control list checks.
 CMD ["uvicorn", "app.main:app", \
      "--host", "0.0.0.0", \
      "--port", "8099", \
-     "--workers", "1", \
-     "--proxy-headers", \
-     "--forwarded-allow-ips", "172.30.32.2"]
+     "--workers", "1"]
