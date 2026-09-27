@@ -16,7 +16,6 @@ from app.models import Gene
 MAX_PROBABILITY: Final[int] = 99
 MIN_PROBABILITY: Final[int] = 1
 MAX_NAME_LENGTH: Final[int] = 64
-MAX_GENES_PER_LOCUS: Final[int] = 2
 
 ERROR_REQUIRED: Final[str] = N_("This field is required.")
 ERROR_NOT_A_NUMBER: Final[str] = N_("Enter a number.")
@@ -237,5 +236,5 @@ def validate_genes(form: AnimalForm, genes: dict[int, Gene]) -> None:
         if gene.complex and entry.zygosity in {Zygosity.SINGLE, Zygosity.SUPER}:
             weight = 2 if entry.zygosity is Zygosity.SUPER else 1
             per_locus[gene.complex] = per_locus.get(gene.complex, 0) + weight
-            if per_locus[gene.complex] > MAX_GENES_PER_LOCUS:
+            if per_locus[gene.complex] > 2:
                 form.errors[f"gene_id.{index}"] = gettext(ERROR_LOCUS_FULL)

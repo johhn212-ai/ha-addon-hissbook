@@ -95,7 +95,7 @@ def morph_names(session: Session, animal_ids: list[int]) -> dict[int, str]:
 
 
 def list_animals(session: Session, filters: AnimalFilters) -> list[AnimalRow]:
-    """Return the animals matching the filters, ordered by identifier."""
+    """Return the animals matching the filters, newest identifier first."""
     statement = _visible(select(Animal))
     if filters.species_id is not None:
         statement = statement.where(Animal.species_id == filters.species_id)
