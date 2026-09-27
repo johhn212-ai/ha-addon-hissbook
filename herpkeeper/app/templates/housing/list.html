@@ -37,7 +37,8 @@
   <ul class="cabinets">
     {% for entry in cabinets %}
     <li class="cabinet-card">
-      <a class="cabinet-figure" href="{{ path('housing_cabinet', cabinet_id=entry.cabinet.id) }}">
+      <a class="cabinet-figure" href="{{ path('housing_cabinet', cabinet_id=entry.cabinet.id) }}"
+         style="--share: {{ (entry.cabinet.width_mm / widest)|round(4) }}">
         {{ draw.elevation(entry.drawing, _("Elevation of %(name)s", name=entry.cabinet.label or entry.cabinet.name)) }}
       </a>
       <div class="cabinet-meta">
@@ -62,7 +63,8 @@
   <ul class="cabinets">
     {% for entry in loose_racks %}
     <li class="cabinet-card">
-      <a class="cabinet-figure" href="{{ path('housing_rack', rack_id=entry.rack.id) }}">
+      <a class="cabinet-figure" href="{{ path('housing_rack', rack_id=entry.rack.id) }}"
+         style="--share: {{ (entry.view.width_mm / widest)|round(4) }}">
         {{ draw.elevation(entry.drawing, _("Grid of %(name)s", name=entry.rack.label or entry.rack.name)) }}
       </a>
       <div class="cabinet-meta">

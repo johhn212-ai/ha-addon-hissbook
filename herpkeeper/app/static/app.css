@@ -432,6 +432,11 @@ a { color: var(--sand); }
 }
 
 .cabinet-figure { display: block; }
+
+/* One scale for the whole row: a card sets --share to its cabinet's width as a
+   fraction of the widest one on the screen, so two cabinets side by side are as
+   different on the screen as they are in the room. */
+.cabinet-figure .elevation { width: calc(var(--share, 1) * 100%); margin-inline: auto; }
 .cabinet-meta h3 { font-family: var(--display); margin: 0; }
 .cabinet-meta p { margin: 0.2rem 0 0; }
 

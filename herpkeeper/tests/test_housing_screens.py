@@ -250,3 +250,18 @@ def test_the_screens_are_translated(build_client: ClientFactory, url: str, needl
 
     assert response.status_code == HTTPStatus.OK
     assert needle in response.text
+
+
+def test_the_cabinets_are_drawn_against_one_another(build_client: ClientFactory) -> None:
+    """A cabinet 1000 mm wide beside one 2000 mm wide is drawn half as wide."""
+    with build_client(env=ENGLISH) as client:
+        _build_housing()
+        with session_scope() as session:
+            session.add(
+                Cabinet(name="SB", label="Wide", width_mm=2000, height_mm=2000, panel_mm=18)
+            )
+
+        response = client.get("/housing")
+
+    assert "--share: 0.5" in response.text
+    assert "--share: 1.0" in response.text

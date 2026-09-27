@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 22:29+0200\n"
+"POT-Creation-Date: 2026-09-27 23:22+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -394,9 +394,6 @@ msgstr ""
 "{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je "
 "{available} mm."
 
-msgid "unknown"
-msgstr "není známo"
-
 #, python-brace-format
 msgid "{low} to {high}"
 msgstr "{low} až {high}"
@@ -469,6 +466,9 @@ msgstr "Nepřiřazeno"
 
 msgid "Parents"
 msgstr "Rodiče"
+
+msgid "unknown"
+msgstr "není známo"
 
 msgid "Not recorded"
 msgstr "Neuvedeno"
@@ -783,4 +783,3 @@ msgstr "Pravděpodobnost v procentech"
 
 msgid "Remove this gene"
 msgstr "Odebrat tento gen"
-

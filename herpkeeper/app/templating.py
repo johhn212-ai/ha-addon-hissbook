@@ -53,7 +53,7 @@ def _request_context(request: Request) -> dict[str, Any]:
 
     return {
         "lang": state.get("language", DEFAULT_LANGUAGE),
-        "user": state.get("user") or gettext("unknown"),
+        "user": state.get("user") or "",
         "csrf_token": state.get("csrf_token", ""),
         "version": __version__,
         "path": path,

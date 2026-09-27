@@ -45,6 +45,11 @@
   and one box or terrarium at a time with its occupant, the entities that reach
   it, its target range, its upkeep and who lived there before. Every shape is a
   link to the thing it draws.
+- On the Housing overview the cabinets are drawn against one another: the widest
+  fills its card and the rest are drawn to the same scale, so a cabinet 1600 mm
+  wide is visibly wider than one of 1000 mm instead of both filling their card.
+- Nobody is named in the corner when nobody is signed in. Outside Home
+  Assistant the panel showed the word unknown there.
 - Lettering on a drawing is measured against the shape it sits in. A label is
   set as large as it will go, drops its second line when there is no room, and
   is left off entirely once it would be too small to read, so nothing runs out

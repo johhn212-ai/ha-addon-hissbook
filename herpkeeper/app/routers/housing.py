@@ -104,6 +104,13 @@ async def list_housing(request: Request, session: SessionDep) -> Response:
     context = {
         "cabinets": cabinets,
         "loose_racks": loose_racks,
+        # One scale for the whole screen: the widest thing on it fills its card
+        # and everything else is drawn against that, so the sizes read true.
+        "widest": max(
+            [entry["cabinet"].width_mm for entry in cabinets]
+            + [entry["view"].width_mm for entry in loose_racks]
+            + [1]
+        ),
         "loose_enclosures": [item for item in loose if item.id not in placed_enclosures],
         "places": sum(entry["view"].places for entry in cabinets)
         + sum(entry["view"].total for entry in loose_racks),
