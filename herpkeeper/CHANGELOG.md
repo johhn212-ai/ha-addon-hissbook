@@ -45,6 +45,10 @@
   and one box or terrarium at a time with its occupant, the entities that reach
   it, its target range, its upkeep and who lived there before. Every shape is a
   link to the thing it draws.
+- Lettering on a drawing is measured against the shape it sits in. A label is
+  set as large as it will go, drops its second line when there is no room, and
+  is left off entirely once it would be too small to read, so nothing runs out
+  of its own compartment and across the next one.
 - A word that is the same in both languages, Rack among them, is no longer
   reported as a missing translation. The catalogue is asked whether it carries
   the message instead of the two strings being compared.

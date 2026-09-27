@@ -12,11 +12,11 @@
     <title>{{ rect.title }}</title>
     <rect class="{{ rect.css }}" x="{{ rect.x }}" y="{{ rect.y }}"
           width="{{ rect.width }}" height="{{ rect.height }}" rx="6"></rect>
-    {% if rect.label and rect.roomy %}
-    <text class="e-label" x="{{ rect.centre_x }}" y="{{ rect.label_y }}">{{ rect.label }}</text>
+    {% if rect.label_size %}
+    <text class="e-label" x="{{ rect.centre_x }}" y="{{ rect.label_y }}" font-size="{{ rect.label_size }}">{{ rect.label }}</text>
     {% endif %}
-    {% if rect.sub and rect.roomy_for_two %}
-    <text class="e-sub" x="{{ rect.centre_x }}" y="{{ rect.sub_y }}">{{ rect.sub }}</text>
+    {% if rect.sub_size %}
+    <text class="e-sub" x="{{ rect.centre_x }}" y="{{ rect.sub_y }}" font-size="{{ rect.sub_size }}">{{ rect.sub }}</text>
     {% endif %}
   </g>
   {% if rect.href %}</a>{% endif %}

@@ -20,11 +20,17 @@ from app.enums import CompartmentKind
 from app.housing import CabinetElevation, CompartmentRect
 from app.racks import BoxSlot, RackView, box_height_mm, column_offsets_mm, required_width_mm
 
-# Below this, a label would be smaller than the line it sits on, so the shape
-# carries only its tooltip.
-MIN_LABEL_WIDTH_MM: Final[int] = 240
-MIN_LABEL_HEIGHT_MM: Final[int] = 130
-MIN_SUBLABEL_HEIGHT_MM: Final[int] = 300
+# Lettering is measured in the drawing's own millimetres, like everything else.
+# A label is set as large as it can be and dropped once it would have to be
+# smaller than MIN_TEXT_MM, which is the point where it stops being readable on
+# a phone. CHAR_WIDTH is how wide an average character of the display face is
+# as a fraction of its size; it is deliberately generous, because a label that
+# runs out of its own box and across the next one is worse than no label.
+MAX_LABEL_MM: Final[int] = 62
+MAX_SUB_MM: Final[int] = 54
+MIN_TEXT_MM: Final[int] = 30
+SIDE_PADDING_MM: Final[int] = 18
+CHAR_WIDTH: Final[float] = 0.62
 
 KIND_CLASS: Final[dict[CompartmentKind, str]] = {
     CompartmentKind.TERRARIUM: "s-terrarium",
@@ -58,27 +64,46 @@ class Rect:
         """The horizontal middle, where a label is anchored."""
         return self.x + self.width // 2
 
+    def _size_for(self, text: str | None, largest: int, share_of_height: float) -> int:
+        """Return the size this text can be set in, or 0 if it cannot fit."""
+        if not text:
+            return 0
+        room = self.width - 2 * SIDE_PADDING_MM
+        if room <= 0:
+            return 0
+        size = min(
+            float(largest),
+            room / (len(text) * CHAR_WIDTH),
+            self.height * share_of_height,
+        )
+        return int(size) if size >= MIN_TEXT_MM else 0
+
+    @property
+    def label_size(self) -> int:
+        """The size of the first line, 0 when it does not fit."""
+        share = 0.38 if self.sub else 0.55
+        return self._size_for(self.label, MAX_LABEL_MM, share)
+
+    @property
+    def sub_size(self) -> int:
+        """The size of the second line, 0 when it does not fit."""
+        if not self.label_size:
+            return 0
+        return self._size_for(self.sub, MAX_SUB_MM, 0.32)
+
     @property
     def label_y(self) -> int:
-        """Where the first line of the label sits."""
-        if self.sub is None:
-            return self.y + self.height // 2 + 22
-        return self.y + self.height // 2 - 18
+        """The baseline of the first line, the block centred in the shape."""
+        middle = self.y + self.height / 2
+        if not self.sub_size:
+            return int(middle + self.label_size * 0.36)
+        block = self.label_size + self.sub_size * 1.4
+        return int(middle - block / 2 + self.label_size)
 
     @property
     def sub_y(self) -> int:
-        """Where the second line of the label sits."""
-        return self.y + self.height // 2 + 62
-
-    @property
-    def roomy(self) -> bool:
-        """Whether a label fits inside at all."""
-        return self.width >= MIN_LABEL_WIDTH_MM and self.height >= MIN_LABEL_HEIGHT_MM
-
-    @property
-    def roomy_for_two(self) -> bool:
-        """Whether a second line fits inside."""
-        return self.width >= MIN_LABEL_WIDTH_MM and self.height >= MIN_SUBLABEL_HEIGHT_MM
+        """The baseline of the second line."""
+        return int(self.label_y + self.sub_size * 1.4)
 
 
 @dataclass(frozen=True)

@@ -468,19 +468,19 @@ a { color: var(--sand); }
 .e-label {
   fill: var(--fg);
   font-family: var(--display);
-  font-size: 62px;
   font-weight: 700;
   text-anchor: middle;
+  /* The size is set on the element: it is measured against the shape the
+     label sits in, in the same millimetres as the shape itself. */
 }
 
 .e-sub {
   fill: var(--figure-ink);
   font-family: var(--mono);
-  font-size: 54px;
   text-anchor: middle;
 }
 
-.s-box + .e-label, .s-box-warn + .e-label { fill: var(--sand-ink); font-size: 54px; }
+.s-box + .e-label, .s-box-warn + .e-label { fill: var(--sand-ink); }
 
 .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.8rem; color: var(--fg-muted); }
 .legend li { display: flex; align-items: center; gap: 0.4rem; }
