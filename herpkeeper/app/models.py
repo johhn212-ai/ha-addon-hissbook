@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from datetime import date as DateValue  # noqa: N812
 from decimal import Decimal
-from typing import Any
+from typing import Any, Final
 
 from sqlalchemy import (
     JSON,
@@ -26,6 +26,7 @@ from app.columns import Money, UtcDateTime
 from app.enums import (
     AnimalStatus,
     AxisLabelling,
+    CircuitKind,
     ColonyKind,
     CompartmentKind,
     DocumentKind,
@@ -36,15 +37,46 @@ from app.enums import (
     ExpenseCategory,
     HatchPrecision,
     Inheritance,
+    MaintenanceAction,
+    MaintenanceKind,
     Origin,
     PairingEventType,
     PairingStatus,
+    PlacementReason,
     ReminderKind,
     SaleChannel,
+    Season,
     Sex,
     StockReason,
+    TemplateKind,
+    TemplateSource,
     Zygosity,
 )
+
+# One invariant instead of one branch per scope: exactly one target is set,
+# a shelf or a column only ever comes with a rack, and the scope has to name
+# the target that is actually set. Spelled out branch by branch this was sixty
+# clauses nobody could read, and a wrong one would have let a binding point at
+# two places at once.
+BINDING_TARGET_SQL: Final[str] = """
+(
+  (room_id IS NOT NULL) + (cabinet_id IS NOT NULL) + (compartment_id IS NOT NULL)
+  + (circuit_id IS NOT NULL) + (rack_id IS NOT NULL) + (enclosure_id IS NOT NULL)
+) = 1
+AND (shelf IS NULL OR rack_id IS NOT NULL)
+AND ("column" IS NULL OR rack_id IS NOT NULL)
+AND (shelf IS NULL OR "column" IS NULL)
+AND scope = CASE
+  WHEN enclosure_id IS NOT NULL THEN 'enclosure'
+  WHEN rack_id IS NOT NULL AND shelf IS NOT NULL THEN 'shelf'
+  WHEN rack_id IS NOT NULL AND "column" IS NOT NULL THEN 'column'
+  WHEN rack_id IS NOT NULL THEN 'rack'
+  WHEN compartment_id IS NOT NULL THEN 'compartment'
+  WHEN cabinet_id IS NOT NULL THEN 'cabinet'
+  WHEN circuit_id IS NOT NULL THEN 'circuit'
+  ELSE 'room'
+END
+"""
 
 
 def enum_column(enum: type, **kwargs: Any) -> Any:  # noqa: ANN401
@@ -262,6 +294,8 @@ class RackColumn(Base):
     index: Mapped[int] = mapped_column(Integer, nullable=False)
     label: Mapped[str | None] = mapped_column(String(32), nullable=True)
     width_mm: Mapped[int] = mapped_column(Integer, nullable=False)
+    # A tub from the catalogue is referenced; one that is not in it is typed in.
+    box_model_id: Mapped[int | None] = mapped_column(ForeignKey("box_model.id"), nullable=True)
     box_model: Mapped[str | None] = mapped_column(String(64), nullable=True)
     box_width_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
     box_depth_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
@@ -297,6 +331,10 @@ class Enclosure(Base):
     # compartment above it. Everything else inherits its room through the rack
     # or the cabinet it belongs to.
     room_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # The clear floor, for the space an animal actually has. A box in a rack
+    # derives it from its column, so this is filled in for a terrarium.
+    floor_width_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    floor_depth_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
@@ -316,6 +354,7 @@ class EntityBinding(Base):
             "room_id",
             "cabinet_id",
             "compartment_id",
+            "circuit_id",
             "rack_id",
             "shelf",
             "column",
@@ -323,38 +362,7 @@ class EntityBinding(Base):
             "role",
             name="uq_entity_binding_target_role",
         ),
-        CheckConstraint(
-            "("
-            "  scope = 'enclosure' AND enclosure_id IS NOT NULL AND rack_id IS NULL"
-            '  AND shelf IS NULL AND "column" IS NULL AND compartment_id IS NULL'
-            "  AND cabinet_id IS NULL AND room_id IS NULL"
-            ") OR ("
-            "  scope = 'shelf' AND rack_id IS NOT NULL AND shelf IS NOT NULL"
-            '  AND "column" IS NULL AND enclosure_id IS NULL AND compartment_id IS NULL'
-            "  AND cabinet_id IS NULL AND room_id IS NULL"
-            ") OR ("
-            "  scope = 'column' AND rack_id IS NOT NULL AND shelf IS NULL"
-            '  AND "column" IS NOT NULL AND enclosure_id IS NULL AND compartment_id IS NULL'
-            "  AND cabinet_id IS NULL AND room_id IS NULL"
-            ") OR ("
-            "  scope = 'rack' AND rack_id IS NOT NULL AND shelf IS NULL"
-            '  AND "column" IS NULL AND enclosure_id IS NULL AND compartment_id IS NULL'
-            "  AND cabinet_id IS NULL AND room_id IS NULL"
-            ") OR ("
-            "  scope = 'compartment' AND compartment_id IS NOT NULL AND rack_id IS NULL"
-            '  AND shelf IS NULL AND "column" IS NULL AND enclosure_id IS NULL'
-            "  AND cabinet_id IS NULL AND room_id IS NULL"
-            ") OR ("
-            "  scope = 'cabinet' AND cabinet_id IS NOT NULL AND compartment_id IS NULL"
-            '  AND rack_id IS NULL AND shelf IS NULL AND "column" IS NULL'
-            "  AND enclosure_id IS NULL AND room_id IS NULL"
-            ") OR ("
-            "  scope = 'room' AND room_id IS NOT NULL AND cabinet_id IS NULL"
-            "  AND compartment_id IS NULL AND rack_id IS NULL AND shelf IS NULL"
-            '  AND "column" IS NULL AND enclosure_id IS NULL'
-            ")",
-            name="ck_entity_binding_scope",
-        ),
+        CheckConstraint(BINDING_TARGET_SQL, name="ck_entity_binding_scope"),
         Index("ix_entity_binding_rack_place", "rack_id", "shelf", "column"),
     )
 
@@ -362,6 +370,7 @@ class EntityBinding(Base):
     room_id: Mapped[int | None] = mapped_column(ForeignKey("room.id"), nullable=True)
     cabinet_id: Mapped[int | None] = mapped_column(ForeignKey("cabinet.id"), nullable=True)
     compartment_id: Mapped[int | None] = mapped_column(ForeignKey("compartment.id"), nullable=True)
+    circuit_id: Mapped[int | None] = mapped_column(ForeignKey("circuit.id"), nullable=True)
     rack_id: Mapped[int | None] = mapped_column(ForeignKey("rack.id"), nullable=True)
     shelf: Mapped[int | None] = mapped_column(Integer, nullable=True)
     column: Mapped[int | None] = mapped_column(Integer, nullable=True)
@@ -371,6 +380,213 @@ class EntityBinding(Base):
     role: Mapped[EntityRole] = enum_column(EntityRole, nullable=False)
     entity_id: Mapped[str] = mapped_column(String(128), nullable=False)
     label: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class BoxModel(Base):
+    """A tub or box a keeper can buy, so its size is looked up rather than typed.
+
+    Reference data, applied from YAML like the species and the genes, and a
+    keeper may add their own.
+    """
+
+    __tablename__ = "box_model"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    vendor: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    width_mm: Mapped[int] = mapped_column(Integer, nullable=False)
+    depth_mm: Mapped[int] = mapped_column(Integer, nullable=False)
+    height_mm: Mapped[int] = mapped_column(Integer, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class HousingTemplate(Base):
+    """A rack or a cabinet somebody has already worked out, ready to build from.
+
+    The shape is kept as a document rather than as tables of its own, because a
+    template is only ever read once, to make the real records. payload_version
+    says which shape the document is in, so an older one can still be read.
+    """
+
+    __tablename__ = "housing_template"
+    __table_args__ = (
+        CheckConstraint("payload_version >= 1", name="ck_housing_template_payload_version"),
+    )
+
+    code: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    kind: Mapped[TemplateKind] = enum_column(TemplateKind, nullable=False)
+    source: Mapped[TemplateSource] = enum_column(
+        TemplateSource, nullable=False, default=TemplateSource.OWN
+    )
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    vendor: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    model: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    payload_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    payload: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Circuit(Base):
+    """One electrical circuit, with what protects it.
+
+    A keeper who wires their own cabinets knows the breaker, the bimetal and the
+    thermal cut-out; recording them turns "the rack is cold" into "the lower
+    circuit tripped". Temperatures are whole tenths of a degree, so nothing is
+    lost to a binary float.
+    """
+
+    __tablename__ = "circuit"
+    __table_args__ = (
+        CheckConstraint(
+            "(room_id IS NOT NULL) + (cabinet_id IS NOT NULL)"
+            " + (compartment_id IS NOT NULL) + (rack_id IS NOT NULL) <= 1",
+            name="ck_circuit_single_target",
+        ),
+    )
+
+    name: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    label: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    kind: Mapped[CircuitKind] = enum_column(CircuitKind, nullable=False)
+    room_id: Mapped[int | None] = mapped_column(ForeignKey("room.id"), nullable=True)
+    cabinet_id: Mapped[int | None] = mapped_column(ForeignKey("cabinet.id"), nullable=True)
+    compartment_id: Mapped[int | None] = mapped_column(ForeignKey("compartment.id"), nullable=True)
+    rack_id: Mapped[int | None] = mapped_column(ForeignKey("rack.id"), nullable=True)
+    rated_w: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    breaker: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    bimetal_tenths_c: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    thermal_fuse_tenths_c: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class ClimateTarget(Base):
+    """What a place is supposed to read, so "out of range" is a fact.
+
+    A target belongs either to a species, as the default for everything of it,
+    or to one enclosure, which then overrides the default. Values are tenths of
+    a degree or tenths of a percent: exact, and one unit for every role.
+    """
+
+    __tablename__ = "climate_target"
+    __table_args__ = (
+        UniqueConstraint(
+            "species_id", "enclosure_id", "role", "season", name="uq_climate_target_place_role"
+        ),
+        CheckConstraint(
+            "(species_id IS NOT NULL) + (enclosure_id IS NOT NULL) = 1",
+            name="ck_climate_target_single_place",
+        ),
+        CheckConstraint(
+            "day_min_tenths IS NULL OR day_max_tenths IS NULL OR day_min_tenths <= day_max_tenths",
+            name="ck_climate_target_day_order",
+        ),
+        CheckConstraint(
+            "night_min_tenths IS NULL OR night_max_tenths IS NULL"
+            " OR night_min_tenths <= night_max_tenths",
+            name="ck_climate_target_night_order",
+        ),
+    )
+
+    species_id: Mapped[int | None] = mapped_column(ForeignKey("species.id"), nullable=True)
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    role: Mapped[EntityRole] = enum_column(EntityRole, nullable=False)
+    season: Mapped[Season] = enum_column(Season, nullable=False, default=Season.YEAR_ROUND)
+    day_min_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    day_max_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    night_min_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    night_max_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class HousingRule(Base):
+    """How much room a species needs, as the hobby states it.
+
+    The common form is a multiple of the animal's length by another multiple of
+    it, the eight by four rule among them. Factors are tenths, so six by three
+    is 60 and 30.
+    """
+
+    __tablename__ = "housing_rule"
+    __table_args__ = (
+        UniqueConstraint("species_id", "code", name="uq_housing_rule_species_code"),
+        CheckConstraint(
+            "length_factor_tenths > 0 AND width_factor_tenths > 0",
+            name="ck_housing_rule_factors",
+        ),
+    )
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    code: Mapped[str] = mapped_column(String(32), nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    length_factor_tenths: Mapped[int] = mapped_column(Integer, nullable=False)
+    width_factor_tenths: Mapped[int] = mapped_column(Integer, nullable=False)
+    min_floor_area_cm2: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    strict: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Placement(Base):
+    """Where an animal was, and since when.
+
+    Animal.enclosure_id is only the current answer. When mites turn up in a box
+    the question is who was in it in March, so every move is written down and
+    the pointer on the animal is the latest row.
+    """
+
+    __tablename__ = "placement"
+    __table_args__ = (
+        Index("ix_placement_animal_moved", "animal_id", "moved_at"),
+        Index("ix_placement_enclosure_moved", "enclosure_id", "moved_at"),
+    )
+
+    animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False)
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    moved_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False)
+    reason: Mapped[PlacementReason] = enum_column(
+        PlacementReason, nullable=False, default=PlacementReason.MOVE
+    )
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class MaintenanceItem(Base):
+    """A part that wears out, and how often it wants looking at.
+
+    A UVB tube still lights long after it has stopped emitting, which is exactly
+    why its age is recorded rather than its state.
+    """
+
+    __tablename__ = "maintenance_item"
+    __table_args__ = (
+        CheckConstraint(
+            "(enclosure_id IS NOT NULL) + (compartment_id IS NOT NULL)"
+            " + (cabinet_id IS NOT NULL) + (rack_id IS NOT NULL) = 1",
+            name="ck_maintenance_item_single_place",
+        ),
+        CheckConstraint(
+            "interval_days IS NULL OR interval_days > 0", name="ck_maintenance_item_interval"
+        ),
+    )
+
+    kind: Mapped[MaintenanceKind] = enum_column(MaintenanceKind, nullable=False)
+    label: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    compartment_id: Mapped[int | None] = mapped_column(ForeignKey("compartment.id"), nullable=True)
+    cabinet_id: Mapped[int | None] = mapped_column(ForeignKey("cabinet.id"), nullable=True)
+    rack_id: Mapped[int | None] = mapped_column(ForeignKey("rack.id"), nullable=True)
+    installed_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    interval_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class MaintenanceLog(Base):
+    """What was done to a part, and when."""
+
+    __tablename__ = "maintenance_log"
+    __table_args__ = (Index("ix_maintenance_log_item_done", "item_id", "done_on"),)
+
+    item_id: Mapped[int] = mapped_column(ForeignKey("maintenance_item.id"), nullable=False)
+    done_on: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    action: Mapped[MaintenanceAction] = enum_column(MaintenanceAction, nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class Animal(Base):
@@ -625,19 +841,33 @@ __all__ = [
     "Animal",
     "AnimalGene",
     "Base",
+    "BoxModel",
+    "Cabinet",
+    "Circuit",
+    "ClimateTarget",
     "Clutch",
     "Colony",
+    "Compartment",
     "Document",
     "Enclosure",
+    "EntityBinding",
     "Event",
     "Expense",
     "FeederItem",
     "Gene",
+    "HousingRule",
+    "HousingTemplate",
     "Litter",
+    "MaintenanceItem",
+    "MaintenanceLog",
     "NamedCombo",
     "Pairing",
     "PairingEvent",
+    "Placement",
+    "Rack",
+    "RackColumn",
     "Reminder",
+    "Room",
     "Sale",
     "Species",
     "StockMovement",

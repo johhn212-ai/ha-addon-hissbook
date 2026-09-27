@@ -113,7 +113,77 @@ class EntityScope(StrEnum):
     RACK = "rack"
     COMPARTMENT = "compartment"
     CABINET = "cabinet"
+    CIRCUIT = "circuit"
     ROOM = "room"
+
+
+class TemplateKind(StrEnum):
+    """What a stored housing template builds."""
+
+    RACK = "rack"
+    CABINET = "cabinet"
+
+
+class TemplateSource(StrEnum):
+    """Where a template came from."""
+
+    BUILTIN = "builtin"
+    OWN = "own"
+
+
+class Season(StrEnum):
+    """Which part of the year a climate target applies to."""
+
+    YEAR_ROUND = "year_round"
+    COOLING = "cooling"
+    BREEDING = "breeding"
+    INCUBATION = "incubation"
+
+
+class PlacementReason(StrEnum):
+    """Why an animal moved."""
+
+    ARRIVAL = "arrival"
+    MOVE = "move"
+    QUARANTINE = "quarantine"
+    PAIRING = "pairing"
+    GROWOUT = "growout"
+    SALE = "sale"
+    DEATH = "death"
+    OTHER = "other"
+
+
+class MaintenanceKind(StrEnum):
+    """What wears out and has to be looked after."""
+
+    UVB_TUBE = "uvb_tube"
+    HEAT_MAT = "heat_mat"
+    HEAT_CABLE = "heat_cable"
+    THERMOSTAT = "thermostat"
+    LAMP = "lamp"
+    SUBSTRATE = "substrate"
+    FILTER = "filter"
+    OTHER = "other"
+
+
+class MaintenanceAction(StrEnum):
+    """What was done to a part."""
+
+    INSTALLED = "installed"
+    REPLACED = "replaced"
+    CLEANED = "cleaned"
+    CHECKED = "checked"
+    REMOVED = "removed"
+
+
+class CircuitKind(StrEnum):
+    """What an electrical circuit feeds."""
+
+    HEATING = "heating"
+    LIGHTING = "lighting"
+    UVB = "uvb"
+    POWER = "power"
+    OTHER = "other"
 
 
 class EntityRole(StrEnum):
