@@ -1,0 +1,52 @@
+# Czech translations for HerpKeeper.
+# Copyright (C) 2026 HerpKeeper contributors
+# This file is distributed under the same license as the HerpKeeper project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: HerpKeeper 0.0.3\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "The request could not be processed."
+msgstr "Požadavek se nepodařilo zpracovat."
+
+msgid "You are not allowed to do this."
+msgstr "K této akci nemáte oprávnění."
+
+msgid "This page does not exist."
+msgstr "Tato stránka neexistuje."
+
+msgid "Someone else changed this record while you were editing it."
+msgstr "Záznam mezitím změnil někdo jiný."
+
+msgid "The file is too large."
+msgstr "Soubor je příliš velký."
+
+msgid "This file type is not supported."
+msgstr "Tento typ souboru není podporovaný."
+
+msgid "The storage share is not available right now."
+msgstr "Síťové úložiště není momentálně dostupné."
+
+msgid "Something went wrong on our side."
+msgstr "Na naší straně došlo k chybě."
+
+msgid "unknown"
+msgstr "neznámý"
+
+msgid "Signed in as"
+msgstr "Přihlášen jako"
+
+msgid "Back to the overview"
+msgstr "Zpět na přehled"
+
+msgid "Reptile collection, breeding and feeder colony records"
+msgstr "Evidence chovu plazů, odchovů a krmných chovů"
+
+msgid "The screens of the first phase are being built. Nothing is recorded yet."
+msgstr "Obrazovky první fáze se teprve staví. Zatím se nic neeviduje."

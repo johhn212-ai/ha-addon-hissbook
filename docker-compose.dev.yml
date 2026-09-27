@@ -5,8 +5,9 @@ services:
     image: herpkeeper:dev
     container_name: herpkeeper-dev
     environment:
-      DEV_MODE: "1"
-      LOG_LEVEL: DEBUG
+      HERPKEEPER_DEV_MODE: "1"
+      HERPKEEPER_LOG_LEVEL: DEBUG
+      HERPKEEPER_TIMEZONE: Europe/Prague
       TZ: UTC
     env_file:
       - path: .env

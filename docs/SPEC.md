@@ -31,10 +31,14 @@ ha-addon-herpkeeper/
 │   ├── translations/            # en.yaml, cs.yaml (popisky voleb add-onu)
 │   ├── Dockerfile
 │   ├── pyproject.toml           # uv, zamčené verze (uv.lock)
+│   ├── babel.cfg                # mapování pro pybabel extract
 │   ├── app/
 │   │   ├── main.py              # FastAPI app, lifespan (migrace, scheduler)
 │   │   ├── settings.py          # pydantic-settings: /data/options.json + env
 │   │   ├── i18n.py              # Babel, výběr jazyka, formátování dat/čísel/měny
+│   ├── logging_setup.py     # strukturované logování s kontextem požadavku
+│   ├── templating.py        # Jinja2 prostředí, i18n, prefix ingressu
+│   ├── errors.py            # globální chybové handlery
 │   │   ├── locales/             # messages.pot, cs/ a en/ .po (+ .mo při buildu)
 │   │   ├── db.py                # engine, pragmas, session
 │   │   ├── models.py
@@ -67,12 +71,13 @@ Platná verze je v repozitáři. Klíčové body:
 - `image` zapnout až od první release z CI; do té doby HA sestavuje image lokálně z Dockerfile.
 
 Dockerfile: `python:3.12-slim`, balíčky `fonts-dejavu-core`, instalace přes `uv sync --frozen --no-dev`, kompilace `.mo` při buildu. Spuštění:
-`uvicorn app.main:app --host 0.0.0.0 --port 8099 --workers 1 --proxy-headers --forwarded-allow-ips 172.30.32.2`
+`uvicorn app.main:app --host 0.0.0.0 --port 8099 --workers 1`
+Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlížeče, takže by se jí přepsala peer adresa, na které stojí allowlist v §4.
 
 ## 4. Ingress, bezpečnost, jazyky
 
 - Middleware nastaví `request.scope["root_path"]` z hlavičky `X-Ingress-Path`. Všechny odkazy přes `url_for`, včetně HTMX (`hx-get`, `hx-post`).
-- IP allowlist: požadavky mimo `172.30.32.2` → 403. Výjimka jen při `DEV_MODE=1`.
+- IP allowlist: požadavky mimo `172.30.32.2` → 403; navíc je povolen loopback kontejneru, ze kterého běží `HEALTHCHECK`. Kontroluje se skutečná peer adresa, nikoli hlavička. Výjimka jen při `HERPKEEPER_DEV_MODE=1`.
 - Uživatel pro audit z `X-Remote-User-Display-Name` (fallback `X-Remote-User-Name`, jinak „unknown“ přeložené).
 - Změnové operace jen `POST`/`DELETE` s CSRF tokenem (double-submit, cookie `SameSite=Strict`).
 - Upload: max 15 MB, whitelist MIME (`image/jpeg`, `image/png`, `image/webp`, `image/heic`, `application/pdf`), název souboru se generuje (UUID), originál jen v DB.
@@ -202,12 +207,12 @@ Geny krajty královské:
 ## 11. Vývoj, build, nasazení
 
 - Základní image je v `Dockerfile` napevno `python:3.12-slim-bookworm`. Supervisor přebírá `build_from` z `build.yaml` jen z vlastních registrů, pro cizí obraz bez varování dosadí svůj Alpine základ, ve kterém není `apt-get`. Napevno zadaný základ drží lokální build, CI i Home Assistant na stejném obrazu.
-- Lokálně: `docker-compose.dev.yml`, `DEV_MODE=1`, volitelně `HA_URL` + `HA_TOKEN` (long-lived token) místo Supervisoru.
+- Lokálně: `docker-compose.dev.yml`, `HERPKEEPER_DEV_MODE=1` (volby add-onu jdou přebít proměnnými prostředí s prefixem `HERPKEEPER_`), volitelně `HA_URL` + `HA_TOKEN` (long-lived token) místo Supervisoru.
 - Kvalita: `ruff` (lint + format), typové anotace, `pytest` pro genetiku, validace, migrace, zálohu a i18n.
 - Větve: práce přes větve `t01-…` a PR do `main`, commit zprávy anglicky. Ochrana `main` se zapne až po zveřejnění (u soukromého repa na GitHub Free není k dispozici), do té doby platí konvence.
 - Kontrola tajemství: `pre-commit` s hooky `gitleaks`, `ruff` a `ruff-format`; stejné kontroly běží v CI na každém PR.
 - CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný.
-- Nasazení v HA po zveřejnění: *Settings → Add-ons → Add-on Store → ⋮ → Repositories* → `https://github.com/johhn212-ai/ha-addon-herpkeeper` → instalace → volby → start. Během soukromé fáze viz §14.
+- Nasazení v HA po zveřejnění: *Settings → Apps → Install app → ⋮ → Repositories* (česky *Nastavení → Aplikace → Nainstalovat aplikaci → ⋮ → Úložiště*, kde „Úložiště“ je překlad slova Repositories) → `https://github.com/johhn212-ai/ha-addon-herpkeeper` → instalace → volby → start. Během soukromé fáze viz §14.
 
 ## 12. Příprava na straně NAS a HA (ručně)
 
@@ -236,7 +241,7 @@ Repozitář je během vývoje soukromý. Vše se od začátku dělá tak, jako b
 - Texty issues a PR psát tak, aby mohly být veřejné.
 
 **Instalace do HA během soukromé fáze** (varianta A je výchozí):
-- A) Repozitář v Add-on Store přes URL s tokenem: `https://<login>:<token>@github.com/<login>/ha-addon-herpkeeper`. Token = fine-grained PAT jen pro tento repozitář, oprávnění *Contents: Read-only*, s expirací. Aktualizace add-onu fungují normálně přes zvýšení `version`.
+- A) Repozitář v obchodě s aplikacemi (§11) přes URL s tokenem: `https://<login>:<token>@github.com/<login>/ha-addon-herpkeeper`. Token = fine-grained PAT jen pro tento repozitář, oprávnění *Contents: Read-only*, s expirací. Aktualizace add-onu fungují normálně přes zvýšení `version`.
 - B) Záloha, pokud A nepůjde: lokální add-on, obsah složky `herpkeeper/` do `/addons/herpkeeper` přes add-on Samba nebo SSH, aktualizace ručně.
 - `image` v `config.yaml` zůstává vypnutý, HA sestavuje image lokálně. Není tak potřeba přihlášení k soukromému GHCR.
 

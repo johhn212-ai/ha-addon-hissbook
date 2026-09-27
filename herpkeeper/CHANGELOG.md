@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.3
+
+- The panel is served through Home Assistant ingress: every link and stylesheet
+  now carries the ingress path prefix, so the add-on works inside the sidebar
+  and in the companion app.
+- Only the Supervisor may reach the add-on. Requests from any other address are
+  refused, and the check uses the real peer address rather than a forwarded
+  header that a caller could set.
+- The signed-in Home Assistant user is read from the ingress headers and shown
+  in the header bar; it will be recorded on every entry from the next task on.
+- Every state changing request needs a CSRF token, issued in a SameSite cookie
+  and echoed back in a header or a form field.
+- Errors return a translated page, or an inline fragment for HTMX requests, or
+  JSON for API clients. Tracebacks stay in the log.
+- Logs are structured: every line carries a request id, the user and the path,
+  as readable text or as JSON.
+- Czech and English are both available. The language follows the add-on option,
+  or the browser when the option is left on `auto`. Dates, numbers and amounts
+  follow the language, the configured time zone and the configured currency.
+- Options are read from the Supervisor and can be overridden for development
+  with `HERPKEEPER_`-prefixed environment variables.
+
 ## 0.0.2
 
 - The add-on now ships the application itself: a FastAPI service on the ingress

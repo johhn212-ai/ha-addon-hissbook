@@ -1,0 +1,158 @@
+"""Translation catalogues, language negotiation and locale-aware formatting."""
+
+from __future__ import annotations
+
+import logging
+from contextvars import ContextVar
+from datetime import date, datetime, tzinfo
+from decimal import Decimal
+from pathlib import Path
+from typing import Final
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from babel import Locale
+from babel.dates import format_date as _babel_format_date
+from babel.dates import format_datetime as _babel_format_datetime
+from babel.numbers import format_currency as _babel_format_currency
+from babel.numbers import format_decimal as _babel_format_decimal
+from babel.support import NullTranslations, Translations
+
+from app.settings import get_settings
+
+LOCALES_DIR: Final[Path] = Path(__file__).parent / "locales"
+DOMAIN: Final[str] = "messages"
+DEFAULT_LANGUAGE: Final[str] = "en"
+SUPPORTED_LANGUAGES: Final[tuple[str, ...]] = ("en", "cs")
+
+_LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
+
+_current_language: ContextVar[str] = ContextVar("current_language", default=DEFAULT_LANGUAGE)
+_catalogues: dict[str, NullTranslations] = {}
+_missing_reported: set[str] = set()
+
+
+def load_catalogues() -> None:
+    """Load every compiled catalogue once, at start-up."""
+    _catalogues.clear()
+    for language in SUPPORTED_LANGUAGES:
+        catalogue = Translations.load(LOCALES_DIR, [language], domain=DOMAIN)
+        if isinstance(catalogue, Translations):
+            _LOGGER.debug("Loaded translation catalogue for %s", language)
+        else:
+            _LOGGER.warning(
+                "No compiled catalogue for %s, falling back to source strings", language
+            )
+        _catalogues[language] = catalogue
+
+
+def parse_accept_language(header: str | None) -> list[str]:
+    """Return the languages of an Accept-Language header, best match first."""
+    if not header:
+        return []
+    weighted: list[tuple[float, int, str]] = []
+    for position, part in enumerate(header.split(",")):
+        pieces = part.strip().split(";")
+        tag = pieces[0].strip()
+        if not tag:
+            continue
+        quality = 1.0
+        for piece in pieces[1:]:
+            key, _, raw_value = piece.strip().partition("=")
+            if key.strip() != "q":
+                continue
+            try:
+                quality = float(raw_value)
+            except ValueError:
+                quality = 0.0
+        if quality <= 0:
+            continue
+        weighted.append((quality, -position, tag))
+    weighted.sort(reverse=True)
+    return [tag for _, _, tag in weighted]
+
+
+def negotiate_language(accept_language: str | None) -> str:
+    """Pick the language to answer in, honouring the add-on option."""
+    configured = get_settings().language
+    if configured in SUPPORTED_LANGUAGES:
+        return configured
+    for tag in parse_accept_language(accept_language):
+        primary = tag.replace("_", "-").split("-")[0].lower()
+        if primary in SUPPORTED_LANGUAGES:
+            return primary
+    return DEFAULT_LANGUAGE
+
+
+def set_language(language: str) -> None:
+    """Set the language used by the current task."""
+    _current_language.set(language if language in SUPPORTED_LANGUAGES else DEFAULT_LANGUAGE)
+
+
+def get_language() -> str:
+    """Return the language used by the current task."""
+    return _current_language.get()
+
+
+def get_locale() -> Locale:
+    """Return the Babel locale used by the current task."""
+    return Locale.parse(get_language())
+
+
+def get_timezone() -> tzinfo:
+    """Return the configured display time zone, falling back to UTC."""
+    name = get_settings().timezone.strip()
+    if not name:
+        return ZoneInfo("UTC")
+    try:
+        return ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError):
+        _LOGGER.warning("Unknown time zone %r, using UTC", name)
+        return ZoneInfo("UTC")
+
+
+def _catalogue() -> NullTranslations:
+    return _catalogues.get(get_language(), NullTranslations())
+
+
+def N_(message: str) -> str:  # noqa: N802
+    """Mark a string for extraction without translating it at import time."""
+    return message
+
+
+def gettext(message: str) -> str:
+    """Translate a message into the language of the current task."""
+    translated = _catalogue().gettext(message)
+    if translated == message and get_language() != DEFAULT_LANGUAGE:
+        key = f"{get_language()}:{message}"
+        if key not in _missing_reported:
+            _missing_reported.add(key)
+            _LOGGER.warning("Missing %s translation for %r", get_language(), message)
+    return translated
+
+
+def ngettext(singular: str, plural: str, count: int) -> str:
+    """Translate a message with a plural form."""
+    return _catalogue().ngettext(singular, plural, count)
+
+
+def format_date(value: date, fmt: str = "medium") -> str:
+    """Format a date for the current locale."""
+    return _babel_format_date(value, format=fmt, locale=get_locale())
+
+
+def format_datetime(value: datetime, fmt: str = "medium") -> str:
+    """Format an instant in the configured time zone and current locale."""
+    return _babel_format_datetime(value, format=fmt, tzinfo=get_timezone(), locale=get_locale())
+
+
+def format_decimal(value: Decimal | float, fmt: str | None = None) -> str:
+    """Format a number for the current locale."""
+    return _babel_format_decimal(value, format=fmt, locale=get_locale())
+
+
+def format_money(value: Decimal | float) -> str:
+    """Format an amount in the configured currency."""
+    return _babel_format_currency(value, get_settings().currency, locale=get_locale())
+
+
+_ = gettext

@@ -1,29 +1,29 @@
-"""Tests for the application entry points added in T01."""
+"""The health endpoint and the panel shell."""
 
 from __future__ import annotations
 
-import pytest
-from fastapi.testclient import TestClient
-
 from app import __version__
-from app.main import app
+from tests.conftest import ClientFactory
 
 
-@pytest.fixture(scope="module")
-def client() -> TestClient:
-    """Return a test client bound to the application."""
-    return TestClient(app)
-
-
-def test_health_reports_ok(client: TestClient) -> None:
-    response = client.get("/health")
+def test_health_reports_ok(build_client: ClientFactory) -> None:
+    with build_client() as client:
+        response = client.get("/health")
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "version": __version__}
 
 
-def test_index_serves_panel_shell(client: TestClient) -> None:
-    response = client.get("/")
+def test_health_answers_on_the_container_loopback(build_client: ClientFactory) -> None:
+    with build_client(client=("127.0.0.1", 40000)) as client:
+        response = client.get("/health")
+
+    assert response.status_code == 200
+
+
+def test_index_serves_the_panel(build_client: ClientFactory) -> None:
+    with build_client() as client:
+        response = client.get("/")
 
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/html")
@@ -31,7 +31,8 @@ def test_index_serves_panel_shell(client: TestClient) -> None:
     assert __version__ in response.text
 
 
-def test_unknown_path_returns_404(client: TestClient) -> None:
-    response = client.get("/does-not-exist")
+def test_openapi_is_hidden_outside_dev_mode(build_client: ClientFactory) -> None:
+    with build_client() as client:
+        response = client.get("/openapi.json")
 
     assert response.status_code == 404
