@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% import "partials/elevation.html" as draw with context %}
+
+{% block title %}{{ cabinet.label or cabinet.name }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('housing_list') }}">{{ _("Housing") }}</a></p>
+    <h1>{{ cabinet.label or cabinet.name }}</h1>
+    <p class="subtitle">
+      <span class="uid">{{ cabinet.width_mm }} × {{ cabinet.height_mm }}{% if cabinet.depth_front_mm %} × {{ cabinet.depth_front_mm }}{% endif %} mm</span>
+      {% if room %}<span class="chip">{{ room.name }}</span>{% endif %}
+      <span class="chip status-breeding">{{ _("%(occupied)s of %(places)s", occupied=view.occupied, places=view.places) }}</span>
+    </p>
+    {% if cabinet.location %}<p class="muted">{{ cabinet.location }}</p>{% endif %}
+  </div>
+</div>
+
+<div class="columns wide">
+  <section class="panel figure-panel">
+    <h2>{{ _("Elevation") }}</h2>
+    <p class="muted">{{ _("Drawn from the figures on record, 1 mm to 1 unit. Click a compartment to open it.") }}</p>
+    <div class="figure">
+      {{ draw.elevation(drawing, _("Elevation of %(name)s", name=cabinet.label or cabinet.name), 'tall') }}
+    </div>
+    {{ draw.legend() }}
+  </section>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>{{ _("Compartments") }}</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ _("Level") }}</th>
+            <th>{{ _("What it holds") }}</th>
+            <th>{{ _("Clear size") }}</th>
+            <th>{{ _("Floor at") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rect in view.compartments %}
+          <tr>
+            <td class="uid">{{ rect.compartment.level }}.{{ rect.compartment.column }}</td>
+            <td>
+              {% if rect.rack %}
+              <a href="{{ path('housing_rack', rack_id=rect.rack.id) }}">{{ rect.compartment.label or rect.rack.name }}</a>
+              <span class="muted">· {{ rect.boxes|length }} {{ _("boxes") }}{% if rect.reserve_mm %}, {{ _("%(mm)s mm spare", mm=rect.reserve_mm) }}{% endif %}</span>
+              {% elif rect.enclosure %}
+              <a href="{{ path('housing_enclosure', enclosure_id=rect.enclosure.id) }}">{{ rect.compartment.label or rect.enclosure.name }}</a>
+              {% if rect.animal %}<span class="muted">· {{ rect.animal.name or rect.animal.uid }}</span>{% endif %}
+              {% else %}
+              {{ rect.compartment.label or compartment_kind_label(rect.compartment.kind) }}
+              <span class="muted">· {{ compartment_kind_label(rect.compartment.kind) }}</span>
+              {% endif %}
+            </td>
+            <td class="uid">{{ rect.width_mm }} × {{ rect.height_mm }}</td>
+            <td class="uid">{{ rect.compartment.y_mm }} mm</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    {% if circuits %}
+    <section class="panel">
+      <h2>{{ _("Circuits") }}</h2>
+      <dl class="facts">
+        {% for circuit in circuits %}
+        <div>
+          <dt>{{ circuit.label or circuit.name }}</dt>
+          <dd>
+            {{ circuit_kind_label(circuit.kind) }}
+            {% if circuit.rated_w %}· {{ circuit.rated_w }} W{% endif %}
+            {% if circuit.breaker %}· {{ _("breaker") }} {{ circuit.breaker }}{% endif %}
+            {% if circuit.bimetal_tenths_c %}· {{ _("bimetal") }} {{ tenths(circuit.bimetal_tenths_c) }} °C{% endif %}
+          </dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+
+    {% if cabinet.notes %}
+    <section class="panel">
+      <h2>{{ _("Notes") }}</h2>
+      <p class="notes">{{ cabinet.notes }}</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

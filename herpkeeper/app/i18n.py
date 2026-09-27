@@ -121,10 +121,24 @@ def N_(message: str) -> str:  # noqa: N802
     return message
 
 
+def _is_in_catalogue(catalogue: NullTranslations, message: str) -> bool:
+    """Whether the catalogue actually carries this message.
+
+    A word can be the same in both languages — Rack is Rack in Czech — so a
+    translation that equals its own source is not evidence of a missing entry.
+    The catalogue is asked instead of the strings being compared.
+    """
+    entries = getattr(catalogue, "_catalog", None)
+    if entries is None:
+        return False
+    return message in entries
+
+
 def gettext(message: str) -> str:
     """Translate a message into the language of the current task."""
-    translated = _catalogue().gettext(message)
-    if translated == message and get_language() != DEFAULT_LANGUAGE:
+    catalogue = _catalogue()
+    translated = catalogue.gettext(message)
+    if get_language() != DEFAULT_LANGUAGE and not _is_in_catalogue(catalogue, message):
         key = f"{get_language()}:{message}"
         if key not in _missing_reported:
             _missing_reported.add(key)

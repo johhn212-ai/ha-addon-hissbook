@@ -20,6 +20,7 @@ from app.ingress import CsrfMiddleware, IngressMiddleware
 from app.logging_setup import configure_logging
 from app.migrate import upgrade_to_head
 from app.routers import animals as animals_router
+from app.routers import housing as housing_router
 from app.seeding import load_seed
 from app.settings import get_settings
 from app.templating import STATIC_DIR, build_templates
@@ -75,6 +76,7 @@ def create_app() -> FastAPI:
 
     register_error_handlers(application, templates)
     application.include_router(animals_router.router)
+    application.include_router(housing_router.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:

@@ -51,11 +51,12 @@ def test_user_name_is_the_fallback(build_client: ClientFactory) -> None:
     assert "tester" in response.text
 
 
-def test_unknown_caller_is_labelled(build_client: ClientFactory) -> None:
+def test_a_caller_with_no_name_is_not_labelled(build_client: ClientFactory) -> None:
+    """Outside Home Assistant nobody is signed in, so the chip is left off."""
     with build_client(env={"HERPKEEPER_LANGUAGE": "en"}) as client:
         response = client.get("/")
 
-    assert "unknown" in response.text
+    assert 'class="user"' not in response.text
 
 
 def test_static_asset_is_served_behind_the_prefix(build_client: ClientFactory) -> None:

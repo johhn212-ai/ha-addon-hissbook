@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -10,6 +13,7 @@ import pytest
 from app.i18n import (
     format_datetime,
     format_money,
+    gettext,
     negotiate_language,
     parse_accept_language,
     set_language,
@@ -99,3 +103,51 @@ def test_datetime_uses_the_configured_time_zone(monkeypatch: pytest.MonkeyPatch)
     assert "12:00" in rendered
 
     get_settings.cache_clear()
+
+
+@contextmanager
+def _warnings_from_i18n() -> Iterator[list[str]]:
+    """Collect what app.i18n warns about.
+
+    The application's own logging setup clears the root handlers, so the
+    handler has to sit on the module's logger rather than on the root.
+    """
+    recorded: list[str] = []
+
+    class Collector(logging.Handler):
+        def emit(self, record: logging.LogRecord) -> None:
+            recorded.append(record.getMessage())
+
+    logger = logging.getLogger("app.i18n")
+    handler = Collector(level=logging.WARNING)
+    logger.addHandler(handler)
+    try:
+        yield recorded
+    finally:
+        logger.removeHandler(handler)
+
+
+def test_a_word_that_is_the_same_in_both_languages_is_not_reported_missing(
+    build_client: ClientFactory,
+) -> None:
+    """Rack is Rack in Czech. The catalogue carries it, so nothing is missing."""
+    with build_client(env={"HERPKEEPER_LANGUAGE": "cs"}), _warnings_from_i18n() as warnings:
+        set_language("cs")
+
+        assert gettext("Rack") == "Rack"
+
+    assert warnings == []
+
+
+def test_a_word_the_catalogue_does_not_carry_is_reported_once(
+    build_client: ClientFactory,
+) -> None:
+    unwritten = "Nobody has ever written this string"
+    with build_client(env={"HERPKEEPER_LANGUAGE": "cs"}), _warnings_from_i18n() as warnings:
+        set_language("cs")
+
+        assert gettext(unwritten) == unwritten
+        gettext(unwritten)
+
+    assert len(warnings) == 1
+    assert unwritten in warnings[0]

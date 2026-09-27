@@ -71,6 +71,136 @@ class EnclosureKind(StrEnum):
     CRICKET_BIN = "cricket_bin"
 
 
+class AxisLabelling(StrEnum):
+    """How the shelves or the columns of a rack are labelled."""
+
+    NUMBER = "number"
+    LETTER = "letter"
+    CUSTOM = "custom"
+
+
+class CompartmentKind(StrEnum):
+    """What one compartment of a cabinet holds.
+
+    Only the first three hold animals. The rest are drawn so the picture is
+    the keeper's actual cabinet rather than a diagram of the animal parts, but
+    they carry no records of their own.
+    """
+
+    TERRARIUM = "terrarium"
+    RACK = "rack"
+    INCUBATOR = "incubator"
+    TECHNICAL = "technical"
+    STORAGE = "storage"
+    WARDROBE = "wardrobe"
+    DRAWERS = "drawers"
+    APPLIANCE = "appliance"
+    EMPTY = "empty"
+
+
+class EntityScope(StrEnum):
+    """What a Home Assistant entity is attached to.
+
+    The order of the members is the order they are resolved in: the most
+    specific attachment wins. A probe in one box beats one on its shelf, which
+    beats one on its column, which beats one on the whole rack, and a reading
+    for the whole room is the last resort.
+    """
+
+    ENCLOSURE = "enclosure"
+    SHELF = "shelf"
+    COLUMN = "column"
+    RACK = "rack"
+    COMPARTMENT = "compartment"
+    CABINET = "cabinet"
+    CIRCUIT = "circuit"
+    ROOM = "room"
+
+
+class TemplateKind(StrEnum):
+    """What a stored housing template builds."""
+
+    RACK = "rack"
+    CABINET = "cabinet"
+
+
+class TemplateSource(StrEnum):
+    """Where a template came from."""
+
+    BUILTIN = "builtin"
+    OWN = "own"
+
+
+class Season(StrEnum):
+    """Which part of the year a climate target applies to."""
+
+    YEAR_ROUND = "year_round"
+    COOLING = "cooling"
+    BREEDING = "breeding"
+    INCUBATION = "incubation"
+
+
+class PlacementReason(StrEnum):
+    """Why an animal moved."""
+
+    ARRIVAL = "arrival"
+    MOVE = "move"
+    QUARANTINE = "quarantine"
+    PAIRING = "pairing"
+    GROWOUT = "growout"
+    SALE = "sale"
+    DEATH = "death"
+    OTHER = "other"
+
+
+class MaintenanceKind(StrEnum):
+    """What wears out and has to be looked after."""
+
+    UVB_TUBE = "uvb_tube"
+    HEAT_MAT = "heat_mat"
+    HEAT_CABLE = "heat_cable"
+    THERMOSTAT = "thermostat"
+    LAMP = "lamp"
+    SUBSTRATE = "substrate"
+    FILTER = "filter"
+    OTHER = "other"
+
+
+class MaintenanceAction(StrEnum):
+    """What was done to a part."""
+
+    INSTALLED = "installed"
+    REPLACED = "replaced"
+    CLEANED = "cleaned"
+    CHECKED = "checked"
+    REMOVED = "removed"
+
+
+class CircuitKind(StrEnum):
+    """What an electrical circuit feeds."""
+
+    HEATING = "heating"
+    LIGHTING = "lighting"
+    UVB = "uvb"
+    POWER = "power"
+    OTHER = "other"
+
+
+class EntityRole(StrEnum):
+    """What the attached entity measures or controls."""
+
+    TEMP_WARM = "temp_warm"
+    TEMP_COOL = "temp_cool"
+    TEMP_AMBIENT = "temp_ambient"
+    HUMIDITY = "humidity"
+    THERMOSTAT = "thermostat"
+    HEATING = "heating"
+    LIGHT = "light"
+    UVB = "uvb"
+    CAMERA = "camera"
+    OTHER = "other"
+
+
 class EventType(StrEnum):
     """What happened."""
 

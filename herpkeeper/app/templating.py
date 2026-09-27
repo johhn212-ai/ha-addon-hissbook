@@ -20,14 +20,22 @@ from app.i18n import (
     ngettext,
 )
 from app.labels import (
+    circuit_kind_label,
+    compartment_kind_label,
     enclosure_kind_label,
+    entity_role_label,
+    entity_scope_label,
     gene_warning,
+    maintenance_kind_label,
     origin_label,
+    placement_reason_label,
     precision_label,
+    season_label,
     sex_label,
     status_label,
     zygosity_label,
 )
+from app.units import millimetres, range_label, tenths
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
 STATIC_DIR: Final[Path] = Path(__file__).parent / "static"
@@ -45,7 +53,7 @@ def _request_context(request: Request) -> dict[str, Any]:
 
     return {
         "lang": state.get("language", DEFAULT_LANGUAGE),
-        "user": state.get("user") or gettext("unknown"),
+        "user": state.get("user") or "",
         "csrf_token": state.get("csrf_token", ""),
         "version": __version__,
         "path": path,
@@ -75,6 +83,16 @@ def build_templates() -> Jinja2Templates:
         precision_label=precision_label,
         zygosity_label=zygosity_label,
         enclosure_kind_label=enclosure_kind_label,
+        compartment_kind_label=compartment_kind_label,
+        entity_role_label=entity_role_label,
+        entity_scope_label=entity_scope_label,
+        circuit_kind_label=circuit_kind_label,
+        maintenance_kind_label=maintenance_kind_label,
+        placement_reason_label=placement_reason_label,
+        season_label=season_label,
         gene_warning=gene_warning,
+        tenths=tenths,
+        range_label=range_label,
+        millimetres=millimetres,
     )
     return Jinja2Templates(env=environment, context_processors=[_request_context])

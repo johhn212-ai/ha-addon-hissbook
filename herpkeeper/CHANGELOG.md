@@ -1,5 +1,74 @@
 # Changelog
 
+## 0.0.7
+
+- The add-on now knows where every animal actually sits. A room holds cabinets,
+  a cabinet is divided into compartments at the heights the joiner cut them, and
+  a compartment holds either a terrarium or a whole breeding rack. Everything is
+  recorded in millimetres, so what is on the screen is what was built.
+- A rack is described the way it was bought or made: how many shelves, how far
+  apart, how thick the shelf and the dividers are, and one entry per column with
+  its width and the tub that goes in it. The boxes are then created for you, one
+  per shelf and column, and every one of them gets a code you can read out loud.
+  Shelves and columns are numbered or lettered as you prefer, or labelled by
+  hand.
+- Adding a shelf, widening a column, adding a column or removing one keeps the
+  boxes that already hold an animal and reports what would not fit, instead of
+  quietly renumbering the rack around its occupants.
+- Before a rack is accepted it is measured against the compartment it goes into.
+  A rack that is a millimetre too wide or too tall is refused with the figure
+  that is wrong, and the space left over is shown so you know what you have.
+- Home Assistant entities are no longer attached to an enclosure alone. A sensor
+  or a switch can be attached to a room, a cabinet, a circuit, a whole rack, one
+  shelf, one column or one box, and a box reads whatever reaches it, most
+  specific first. One temperature probe on a shelf therefore serves every box on
+  that shelf without being entered twenty times, which is how a heat zone is
+  described.
+- The temperature and humidity a place should hold can be recorded per species
+  or per enclosure, by day and by night, together with a season, so what the
+  animal needs and what the sensor reads can finally be compared.
+- Housing rules record how much floor an animal of a given weight or length
+  needs, so a box can be judged too small before the animal is moved into it.
+- Every move is kept: which animal, out of where, into where, when and why.
+- Circuits record what feeds a place: the heating, the light, the thermostat and
+  the breaker it hangs on, with its rated power and the temperature its bimetal
+  cut-out is set to.
+- Upkeep is recorded per place: the substrate, the lamp, the filter, the
+  thermostat, with how often it is due and when it was last done.
+- The whole housing can be written once in a single description file on the
+  storage share and read in, which builds the rooms, tubs, racks, cabinets,
+  compartments, circuits, target ranges and upkeep in one go. Reading the same
+  file again changes nothing, so a correction is made in the file and read in
+  once more.
+- New Housing screens show all of it: every cabinet drawn to scale with its
+  compartments and the boxes inside its racks, a rack on its own as its grid,
+  and one box or terrarium at a time with its occupant, the entities that reach
+  it, its target range, its upkeep and who lived there before. Every shape is a
+  link to the thing it draws.
+- Lettering follows the size of the drawing it is on, so a code on a rack
+  486 mm wide is no longer set as large as the name of a cabinet two metres
+  across. A rack of one column is also no longer stretched across the panel.
+- The overview names a rack rather than drawing its boxes, because at the size
+  of a card a box code would be a few pixels tall. The boxes are drawn on the
+  cabinet's own page, where there is room for them.
+- On the Housing overview the cabinets are drawn against one another: the widest
+  fills its card and the rest are drawn to the same scale, so a cabinet 1600 mm
+  wide is visibly wider than one of 1000 mm instead of both filling their card.
+- Nobody is named in the corner when nobody is signed in. Outside Home
+  Assistant the panel showed the word unknown there.
+- Lettering on a drawing is measured against the shape it sits in. A label is
+  set as large as it will go, drops its second line when there is no room, and
+  is left off entirely once it would be too small to read, so nothing runs out
+  of its own compartment and across the next one.
+- A word that is the same in both languages, Rack among them, is no longer
+  reported as a missing translation. The catalogue is asked whether it carries
+  the message instead of the two strings being compared.
+- The panel has been given its own appearance: a typeface for headings and one
+  for figures, a palette that follows the light or dark theme Home Assistant is
+  in, cards, chips and a legend for the drawings. Nothing is loaded from the
+  internet, so the panel works in a house with no connection and asks nobody
+  else what you keep.
+
 ## 0.0.6
 
 - Animals can be recorded, listed, opened, edited and removed. The list shows

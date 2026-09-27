@@ -12,8 +12,9 @@
   <a class="brand" href="{{ path('index') }}">HerpKeeper</a>
   <nav class="nav">
     <a href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
+    <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
   </nav>
-  <span class="user" title="{{ _('Signed in as') }}">{{ user }}</span>
+  {% if user %}<span class="user" title="{{ _('Signed in as') }}">{{ user }}</span>{% endif %}
 </header>
 <main class="content">
 {% block content %}{% endblock %}

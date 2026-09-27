@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}{{ enclosure.name }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      {% if cabinet %}<span class="sep">/</span> <a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a>{% endif %}
+      {% if rack %}<span class="sep">/</span> <a href="{{ path('housing_rack', rack_id=rack.id) }}">{{ rack.label or rack.name }}</a>{% endif %}
+    </p>
+    <h1>{{ enclosure.name }}</h1>
+    <p class="subtitle">
+      <span class="chip">{{ enclosure_kind_label(enclosure.kind) }}</span>
+      {% if animal %}
+      <span class="chip status-breeding">{{ _("Occupied") }}</span>
+      {% else %}
+      <span class="chip">{{ _("Free") }}</span>
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+<div class="columns">
+  <div class="stack">
+    {% if animal %}
+    <section class="panel">
+      <h2>{{ _("Who lives here") }}</h2>
+      <a class="occupant" href="{{ path('animals_detail', animal_id=animal.id) }}">
+        <span class="occupant-name">{{ animal.name or animal.uid }}</span>
+        <span class="uid">{{ animal.uid }}</span>
+        <span class="muted">{{ sex_label(animal.sex) }} · {{ status_label(animal.status) }}{% if species %} · {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}{% endif %}</span>
+      </a>
+    </section>
+    {% else %}
+    <section class="panel">
+      <h2>{{ _("Who lives here") }}</h2>
+      <p class="muted">{{ _("Nobody. Put an animal here from its own page.") }}</p>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+      <h2>{{ _("Readings") }}</h2>
+      {% if entities %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ _("What") }}</th>
+            <th>{{ _("Entity") }}</th>
+            <th>{{ _("Attached to") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for role, entity in entities.items() %}
+          <tr>
+            <td>{{ entity_role_label(role) }}</td>
+            <td class="uid">{{ entity.entity_id }}</td>
+            <td>
+              {{ entity_scope_label(entity.scope) }}
+              {% if entity.inherited %}<span class="chip small">{{ _("inherited") }}</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">{{ _("No entity reaches this place yet. Attach one to the box, its shelf, its rack, the cabinet or the room.") }}</p>
+      {% endif %}
+    </section>
+
+    {% if targets %}
+    <section class="panel">
+      <h2>{{ _("Target range") }}</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ _("What") }}</th>
+            <th>{{ _("By day") }}</th>
+            <th>{{ _("At night") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for target in targets %}
+          <tr>
+            <td>{{ entity_role_label(target.role) }}</td>
+            <td class="uid">{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
+            <td class="uid">{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>{{ _("Where it is") }}</h2>
+      <dl class="facts">
+        {% if rack %}
+        <div><dt>{{ _("Rack") }}</dt><dd><a href="{{ path('housing_rack', rack_id=rack.id) }}">{{ rack.label or rack.name }}</a></dd></div>
+        <div><dt>{{ _("Position") }}</dt><dd class="uid">{{ _("shelf %(shelf)s, column %(column)s", shelf=enclosure.shelf, column=enclosure.column) }}</dd></div>
+        {% endif %}
+        {% if cabinet %}
+        <div><dt>{{ _("Cabinet") }}</dt><dd><a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a></dd></div>
+        {% endif %}
+        {% if compartment %}
+        <div><dt>{{ _("Compartment") }}</dt><dd>{{ compartment.label or compartment_kind_label(compartment.kind) }} <span class="muted">· {{ compartment.width_mm }} × {{ compartment.height_mm }} mm</span></dd></div>
+        <div><dt>{{ _("Floor at") }}</dt><dd class="uid">{{ compartment.y_mm }} mm</dd></div>
+        {% endif %}
+        {% if floor_area_cm2 %}
+        <div><dt>{{ _("Floor area") }}</dt><dd class="uid">{{ floor_area_cm2 }} cm²</dd></div>
+        {% endif %}
+      </dl>
+    </section>
+
+    {% if maintenance %}
+    <section class="panel">
+      <h2>{{ _("Upkeep") }}</h2>
+      <dl class="facts">
+        {% for item in maintenance %}
+        <div>
+          <dt>{{ item.label or maintenance_kind_label(item.kind) }}</dt>
+          <dd>
+            {{ maintenance_kind_label(item.kind) }}
+            {% if item.interval_days %}· {{ _("every %(days)s days", days=item.interval_days) }}{% endif %}
+            {% if item.installed_on %}· {{ _("fitted") }} {{ format_date(item.installed_on, 'medium') }}{% endif %}
+          </dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+
+    {% if history %}
+    <section class="panel">
+      <h2>{{ _("Who was here before") }}</h2>
+      <ul class="timeline">
+        {% for entry in history %}
+        <li>
+          <span class="uid">{{ format_datetime(entry.moved_at, 'short') }}</span>
+          {{ placement_reason_label(entry.reason) }}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if enclosure.notes %}
+    <section class="panel">
+      <h2>{{ _("Notes") }}</h2>
+      <p class="notes">{{ enclosure.notes }}</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -27,3 +27,9 @@ dev-data/
 Thumbs.db
 .idea/
 .vscode/
+ 
+# Popis ustajeni konkretniho chovatele - jeho data, nepatri do verejneho repa. 
+herpkeeper-housing*.yaml
+
+# Local build and smoke helpers, plus what they write. Not part of the add-on.
+.local/

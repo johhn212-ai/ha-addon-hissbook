@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 19:48+0200\n"
+"POT-Creation-Date: 2026-09-27 23:22+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -87,6 +87,27 @@ msgstr "Zvíře nese nejvýše dva geny jednoho komplexu."
 
 msgid "This gene belongs to another species."
 msgstr "Tento gen patří jinému druhu."
+
+#, python-brace-format
+msgid ""
+"The compartment does not fit: it needs {needed} mm of the {available} mm "
+"there are."
+msgstr ""
+"Přihrádka se nevejde: potřebuje {needed} mm z {available} mm, které tam "
+"jsou."
+
+#, python-brace-format
+msgid "The compartment overlaps {label}."
+msgstr "Přihrádka zasahuje do {label}."
+
+msgid "Only a rack compartment can hold a rack."
+msgstr "Rack může být jen v přihrádce typu rack."
+
+msgid "Only a terrarium or an incubator compartment can hold an enclosure."
+msgstr "Umístění může nést jen přihrádka typu terárium nebo inkubátor."
+
+msgid "A compartment for animals has to hold something."
+msgstr "Přihrádka pro zvířata musí něco obsahovat."
 
 msgid "Breeding"
 msgstr "Chovné"
@@ -172,6 +193,135 @@ msgstr "Box se šváby"
 msgid "Cricket bin"
 msgstr "Box s cvrčky"
 
+msgid "Rack"
+msgstr "Rack"
+
+msgid "Technical"
+msgstr "Technika"
+
+msgid "Storage"
+msgstr "Úložné"
+
+msgid "Wardrobe"
+msgstr "Šatna"
+
+msgid "Drawers"
+msgstr "Šuplíky"
+
+msgid "Appliance"
+msgstr "Přístroj"
+
+msgid "Empty space"
+msgstr "Volný prostor"
+
+msgid "Warm side"
+msgstr "Teplá strana"
+
+msgid "Cool side"
+msgstr "Chladná strana"
+
+msgid "Ambient temperature"
+msgstr "Teplota okolí"
+
+msgid "Humidity"
+msgstr "Vlhkost"
+
+msgid "Thermostat"
+msgstr "Termostat"
+
+msgid "Heating"
+msgstr "Topení"
+
+msgid "Light"
+msgstr "Světlo"
+
+msgid "UVB"
+msgstr "UVB"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Other"
+msgstr "Jiné"
+
+msgid "this place"
+msgstr "tohle místo"
+
+msgid "the shelf"
+msgstr "police"
+
+msgid "the column"
+msgstr "sloupec"
+
+msgid "the rack"
+msgstr "rack"
+
+msgid "the compartment"
+msgstr "přihrádka"
+
+msgid "the cabinet"
+msgstr "skříň"
+
+msgid "the circuit"
+msgstr "okruh"
+
+msgid "the room"
+msgstr "místnost"
+
+msgid "Lighting"
+msgstr "Osvětlení"
+
+msgid "Power"
+msgstr "Zásuvky"
+
+msgid "UVB tube"
+msgstr "UVB trubice"
+
+msgid "Heat mat"
+msgstr "Topná podložka"
+
+msgid "Heat cable"
+msgstr "Topný kabel"
+
+msgid "Lamp"
+msgstr "Svítidlo"
+
+msgid "Substrate"
+msgstr "Substrát"
+
+msgid "Filter"
+msgstr "Filtrovat"
+
+msgid "Arrived"
+msgstr "Přišlo"
+
+msgid "Moved"
+msgstr "Přesunuto"
+
+msgid "Pairing"
+msgstr "Páření"
+
+msgid "Grow out"
+msgstr "Odchov"
+
+msgid "Died"
+msgstr "Uhynulo"
+
+msgid "All year"
+msgstr "Celoročně"
+
+msgid "Cooling"
+msgstr "Zimování"
+
+msgid "Breeding season"
+msgstr "Chovná sezóna"
+
+msgid "Incubation"
+msgstr "Inkubace"
+
+msgid "not set"
+msgstr "neurčeno"
+
 msgid "This gene is linked to a neurological wobble."
 msgstr "U tohoto genu se popisuje neurologický wobble."
 
@@ -193,11 +343,66 @@ msgstr "het {gene}"
 msgid "{percent}% poss het {gene}"
 msgstr "{percent}% poss het {gene}"
 
-msgid "unknown"
-msgstr "není známo"
+#, python-brace-format
+msgid "A position may only use {rack}, {shelf} and {column}."
+msgstr "Označení pozice smí použít jen {rack}, {shelf} a {column}."
+
+msgid "The position pattern has an unmatched brace."
+msgstr "Ve vzoru označení chybí uzavírací složená závorka."
+
+msgid "The position pattern has to name at least one part."
+msgstr "Vzor označení musí obsahovat aspoň jednu část."
+
+#, python-brace-format
+msgid "Give exactly {count} names, one per position."
+msgstr "Zadejte přesně {count} názvů, jeden na každou pozici."
+
+msgid "A name cannot be empty."
+msgstr "Název nemůže být prázdný."
+
+msgid "Two positions cannot share a name."
+msgstr "Dvě pozice nemohou mít stejný název."
+
+#, python-brace-format
+msgid "Enter a number between {low} and {high}."
+msgstr "Zadejte číslo od {low} do {high}."
+
+#, python-brace-format
+msgid "The position {position} is already used by another enclosure."
+msgstr "Označení {position} už používá jiné umístění."
+
+#, python-brace-format
+msgid ""
+"The positions being removed are not empty: {positions}. Move those "
+"animals first."
+msgstr "Rušené pozice nejsou prázdné: {positions}. Nejdřív ta zvířata přesuňte."
+
+msgid "A rack needs at least one column."
+msgstr "Rack musí mít aspoň jeden sloupec."
+
+#, python-brace-format
+msgid ""
+"The columns and the dividers add up to {total} mm but the space is "
+"{available} mm."
+msgstr "Sloupce i s přepážkami dávají {total} mm, ale místa je {available} mm."
+
+#, python-brace-format
+msgid ""
+"{count} shelves at a pitch of {pitch} mm need {total} mm but the space is"
+" {available} mm."
+msgstr ""
+"{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je "
+"{available} mm."
+
+#, python-brace-format
+msgid "{low} to {high}"
+msgstr "{low} až {high}"
 
 msgid "Animals"
 msgstr "Zvířata"
+
+msgid "Housing"
+msgstr "Umístění"
 
 msgid "Signed in as"
 msgstr "Přihlášen jako"
@@ -261,6 +466,9 @@ msgstr "Nepřiřazeno"
 
 msgid "Parents"
 msgstr "Rodiče"
+
+msgid "unknown"
+msgstr "není známo"
 
 msgid "Not recorded"
 msgstr "Neuvedeno"
@@ -339,9 +547,6 @@ msgstr "Libovolné pohlaví"
 msgid "Any enclosure"
 msgstr "Libovolné umístění"
 
-msgid "Filter"
-msgstr "Filtrovat"
-
 msgid "Clear"
 msgstr "Zrušit filtr"
 
@@ -353,6 +558,222 @@ msgstr "Zkuste širší filtr, nebo filtry zrušte."
 
 msgid "Add the first animal and it will show up here."
 msgstr "Přidejte první zvíře a objeví se tady."
+
+#, python-format
+msgid "%(occupied)s of %(places)s"
+msgstr "%(occupied)s z %(places)s"
+
+msgid "Elevation"
+msgstr "Nárys"
+
+msgid ""
+"Drawn from the figures on record, 1 mm to 1 unit. Click a compartment to "
+"open it."
+msgstr "Kreslené z uložených kót, 1 mm na jednotku. Kliknutím se přihrádka otevře."
+
+#, python-format
+msgid "Elevation of %(name)s"
+msgstr "Nárys %(name)s"
+
+msgid "Compartments"
+msgstr "Přihrádky"
+
+msgid "Level"
+msgstr "Patro"
+
+msgid "What it holds"
+msgstr "Co obsahuje"
+
+msgid "Clear size"
+msgstr "Světlý rozměr"
+
+msgid "Floor at"
+msgstr "Dno ve výšce"
+
+msgid "boxes"
+msgstr "boxů"
+
+#, python-format
+msgid "%(mm)s mm spare"
+msgstr "rezerva %(mm)s mm"
+
+msgid "Circuits"
+msgstr "Okruhy"
+
+msgid "breaker"
+msgstr "jistič"
+
+msgid "bimetal"
+msgstr "bimetal"
+
+msgid "Occupied"
+msgstr "Obsazeno"
+
+msgid "Free"
+msgstr "Volné"
+
+msgid "Who lives here"
+msgstr "Kdo tu bydlí"
+
+msgid "Nobody. Put an animal here from its own page."
+msgstr "Nikdo. Zvíře sem umístíš z jeho karty."
+
+msgid "Readings"
+msgstr "Měření"
+
+msgid "What"
+msgstr "Co"
+
+msgid "Entity"
+msgstr "Entita"
+
+msgid "Attached to"
+msgstr "Přiřazeno k"
+
+msgid "inherited"
+msgstr "zděděno"
+
+msgid ""
+"No entity reaches this place yet. Attach one to the box, its shelf, its "
+"rack, the cabinet or the room."
+msgstr ""
+"Na tohle místo zatím nedosáhne žádná entita. Přiřaď ji k boxu, jeho "
+"police, racku, skříni nebo místnosti."
+
+msgid "Target range"
+msgstr "Cílové pásmo"
+
+msgid "By day"
+msgstr "Ve dne"
+
+msgid "At night"
+msgstr "V noci"
+
+msgid "Where it is"
+msgstr "Kde to je"
+
+msgid "Position"
+msgstr "Pozice"
+
+#, python-format
+msgid "shelf %(shelf)s, column %(column)s"
+msgstr "police %(shelf)s, sloupec %(column)s"
+
+msgid "Cabinet"
+msgstr "Skříň"
+
+msgid "Compartment"
+msgstr "Přihrádka"
+
+msgid "Floor area"
+msgstr "Plocha dna"
+
+msgid "Upkeep"
+msgstr "Údržba"
+
+#, python-format
+msgid "every %(days)s days"
+msgstr "každých %(days)s dnů"
+
+msgid "fitted"
+msgstr "nasazeno"
+
+msgid "Who was here before"
+msgstr "Kdo tu byl dřív"
+
+#, python-format
+msgid "%(occupied)s of %(places)s places taken"
+msgstr "obsazeno %(occupied)s ze %(places)s míst"
+
+msgid "Read the housing description"
+msgstr "Načíst popis ustájení"
+
+#, python-format
+msgid "The description was applied: %(count)s records built."
+msgstr "Popis se načetl, vzniklo %(count)s záznamů."
+
+#, python-format
+msgid "No description found at %(path)s."
+msgstr "V %(path)s žádný popis není."
+
+msgid "The description could not be read. The log says which figure is wrong."
+msgstr "Popis se nepodařilo přečíst. V logu je, která kóta je špatně."
+
+msgid "Cabinets"
+msgstr "Skříně"
+
+#, python-format
+msgid "%(count)s compartments"
+msgstr "%(count)s přihrádek"
+
+msgid "Racks on their own"
+msgstr "Samostatné racky"
+
+#, python-format
+msgid "Grid of %(name)s"
+msgstr "Mřížka %(name)s"
+
+#, python-format
+msgid "%(shelves)s shelves × %(columns)s columns"
+msgstr "%(shelves)s polic × %(columns)s sloupců"
+
+msgid "Outside a cabinet"
+msgstr "Mimo skříň"
+
+msgid "Nothing is described yet"
+msgstr "Zatím není nic popsané"
+
+#, python-format
+msgid ""
+"Write the cabinets and racks into %(path)s and read it in, or add them "
+"one at a time."
+msgstr "Napiš skříně a racky do %(path)s a načti to, nebo je přidej po jednom."
+
+msgid "The grid"
+msgstr "Mřížka"
+
+#, python-format
+msgid ""
+"Bottom shelf last, the way it stands. Pitch %(pitch)s mm, shelf %(shelf)s"
+" mm, so a box is %(box)s mm high."
+msgstr ""
+"Spodní police dole, jak to stojí. Rozteč %(pitch)s mm, police %(shelf)s "
+"mm, takže box je %(box)s mm vysoký."
+
+msgid "free"
+msgstr "volné"
+
+msgid "Columns"
+msgstr "Sloupce"
+
+msgid "Column"
+msgstr "Sloupec"
+
+msgid "Width"
+msgstr "Šířka"
+
+msgid "Box"
+msgstr "Box"
+
+#, python-format
+msgid "Dividers %(mm)s mm between the columns."
+msgstr "Přepážky %(mm)s mm mezi sloupci."
+
+msgid "To scale"
+msgstr "V měřítku"
+
+#, python-format
+msgid "Grid of %(name)s to scale"
+msgstr "Mřížka %(name)s v měřítku"
+
+msgid "Occupied box"
+msgstr "Obsazený box"
+
+msgid "Free box"
+msgstr "Volný box"
+
+msgid "No animals"
+msgstr "Bez zvířat"
 
 msgid "— pick a gene —"
 msgstr "— vyberte gen —"

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.6\n"
+"Project-Id-Version: HerpKeeper 0.0.7\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 19:48+0200\n"
+"POT-Creation-Date: 2026-09-27 23:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,6 +85,25 @@ msgid "An animal carries at most two genes of one complex."
 msgstr ""
 
 msgid "This gene belongs to another species."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The compartment does not fit: it needs {needed} mm of the {available} mm "
+"there are."
+msgstr ""
+
+#, python-brace-format
+msgid "The compartment overlaps {label}."
+msgstr ""
+
+msgid "Only a rack compartment can hold a rack."
+msgstr ""
+
+msgid "Only a terrarium or an incubator compartment can hold an enclosure."
+msgstr ""
+
+msgid "A compartment for animals has to hold something."
 msgstr ""
 
 msgid "Breeding"
@@ -171,6 +190,135 @@ msgstr ""
 msgid "Cricket bin"
 msgstr ""
 
+msgid "Rack"
+msgstr ""
+
+msgid "Technical"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Wardrobe"
+msgstr ""
+
+msgid "Drawers"
+msgstr ""
+
+msgid "Appliance"
+msgstr ""
+
+msgid "Empty space"
+msgstr ""
+
+msgid "Warm side"
+msgstr ""
+
+msgid "Cool side"
+msgstr ""
+
+msgid "Ambient temperature"
+msgstr ""
+
+msgid "Humidity"
+msgstr ""
+
+msgid "Thermostat"
+msgstr ""
+
+msgid "Heating"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "UVB"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "this place"
+msgstr ""
+
+msgid "the shelf"
+msgstr ""
+
+msgid "the column"
+msgstr ""
+
+msgid "the rack"
+msgstr ""
+
+msgid "the compartment"
+msgstr ""
+
+msgid "the cabinet"
+msgstr ""
+
+msgid "the circuit"
+msgstr ""
+
+msgid "the room"
+msgstr ""
+
+msgid "Lighting"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "UVB tube"
+msgstr ""
+
+msgid "Heat mat"
+msgstr ""
+
+msgid "Heat cable"
+msgstr ""
+
+msgid "Lamp"
+msgstr ""
+
+msgid "Substrate"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Arrived"
+msgstr ""
+
+msgid "Moved"
+msgstr ""
+
+msgid "Pairing"
+msgstr ""
+
+msgid "Grow out"
+msgstr ""
+
+msgid "Died"
+msgstr ""
+
+msgid "All year"
+msgstr ""
+
+msgid "Cooling"
+msgstr ""
+
+msgid "Breeding season"
+msgstr ""
+
+msgid "Incubation"
+msgstr ""
+
+msgid "not set"
+msgstr ""
+
 msgid "This gene is linked to a neurological wobble."
 msgstr ""
 
@@ -192,10 +340,63 @@ msgstr ""
 msgid "{percent}% poss het {gene}"
 msgstr ""
 
-msgid "unknown"
+#, python-brace-format
+msgid "A position may only use {rack}, {shelf} and {column}."
+msgstr ""
+
+msgid "The position pattern has an unmatched brace."
+msgstr ""
+
+msgid "The position pattern has to name at least one part."
+msgstr ""
+
+#, python-brace-format
+msgid "Give exactly {count} names, one per position."
+msgstr ""
+
+msgid "A name cannot be empty."
+msgstr ""
+
+msgid "Two positions cannot share a name."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a number between {low} and {high}."
+msgstr ""
+
+#, python-brace-format
+msgid "The position {position} is already used by another enclosure."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The positions being removed are not empty: {positions}. Move those "
+"animals first."
+msgstr ""
+
+msgid "A rack needs at least one column."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The columns and the dividers add up to {total} mm but the space is "
+"{available} mm."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{count} shelves at a pitch of {pitch} mm need {total} mm but the space is"
+" {available} mm."
+msgstr ""
+
+#, python-brace-format
+msgid "{low} to {high}"
 msgstr ""
 
 msgid "Animals"
+msgstr ""
+
+msgid "Housing"
 msgstr ""
 
 msgid "Signed in as"
@@ -259,6 +460,9 @@ msgid "Not assigned"
 msgstr ""
 
 msgid "Parents"
+msgstr ""
+
+msgid "unknown"
 msgstr ""
 
 msgid "Not recorded"
@@ -336,9 +540,6 @@ msgstr ""
 msgid "Any enclosure"
 msgstr ""
 
-msgid "Filter"
-msgstr ""
-
 msgid "Clear"
 msgstr ""
 
@@ -349,6 +550,218 @@ msgid "Try a wider filter, or clear the filters."
 msgstr ""
 
 msgid "Add the first animal and it will show up here."
+msgstr ""
+
+#, python-format
+msgid "%(occupied)s of %(places)s"
+msgstr ""
+
+msgid "Elevation"
+msgstr ""
+
+msgid ""
+"Drawn from the figures on record, 1 mm to 1 unit. Click a compartment to "
+"open it."
+msgstr ""
+
+#, python-format
+msgid "Elevation of %(name)s"
+msgstr ""
+
+msgid "Compartments"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "What it holds"
+msgstr ""
+
+msgid "Clear size"
+msgstr ""
+
+msgid "Floor at"
+msgstr ""
+
+msgid "boxes"
+msgstr ""
+
+#, python-format
+msgid "%(mm)s mm spare"
+msgstr ""
+
+msgid "Circuits"
+msgstr ""
+
+msgid "breaker"
+msgstr ""
+
+msgid "bimetal"
+msgstr ""
+
+msgid "Occupied"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Who lives here"
+msgstr ""
+
+msgid "Nobody. Put an animal here from its own page."
+msgstr ""
+
+msgid "Readings"
+msgstr ""
+
+msgid "What"
+msgstr ""
+
+msgid "Entity"
+msgstr ""
+
+msgid "Attached to"
+msgstr ""
+
+msgid "inherited"
+msgstr ""
+
+msgid ""
+"No entity reaches this place yet. Attach one to the box, its shelf, its "
+"rack, the cabinet or the room."
+msgstr ""
+
+msgid "Target range"
+msgstr ""
+
+msgid "By day"
+msgstr ""
+
+msgid "At night"
+msgstr ""
+
+msgid "Where it is"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+#, python-format
+msgid "shelf %(shelf)s, column %(column)s"
+msgstr ""
+
+msgid "Cabinet"
+msgstr ""
+
+msgid "Compartment"
+msgstr ""
+
+msgid "Floor area"
+msgstr ""
+
+msgid "Upkeep"
+msgstr ""
+
+#, python-format
+msgid "every %(days)s days"
+msgstr ""
+
+msgid "fitted"
+msgstr ""
+
+msgid "Who was here before"
+msgstr ""
+
+#, python-format
+msgid "%(occupied)s of %(places)s places taken"
+msgstr ""
+
+msgid "Read the housing description"
+msgstr ""
+
+#, python-format
+msgid "The description was applied: %(count)s records built."
+msgstr ""
+
+#, python-format
+msgid "No description found at %(path)s."
+msgstr ""
+
+msgid "The description could not be read. The log says which figure is wrong."
+msgstr ""
+
+msgid "Cabinets"
+msgstr ""
+
+#, python-format
+msgid "%(count)s compartments"
+msgstr ""
+
+msgid "Racks on their own"
+msgstr ""
+
+#, python-format
+msgid "Grid of %(name)s"
+msgstr ""
+
+#, python-format
+msgid "%(shelves)s shelves × %(columns)s columns"
+msgstr ""
+
+msgid "Outside a cabinet"
+msgstr ""
+
+msgid "Nothing is described yet"
+msgstr ""
+
+#, python-format
+msgid ""
+"Write the cabinets and racks into %(path)s and read it in, or add them "
+"one at a time."
+msgstr ""
+
+msgid "The grid"
+msgstr ""
+
+#, python-format
+msgid ""
+"Bottom shelf last, the way it stands. Pitch %(pitch)s mm, shelf %(shelf)s"
+" mm, so a box is %(box)s mm high."
+msgstr ""
+
+msgid "free"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "Column"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Box"
+msgstr ""
+
+#, python-format
+msgid "Dividers %(mm)s mm between the columns."
+msgstr ""
+
+msgid "To scale"
+msgstr ""
+
+#, python-format
+msgid "Grid of %(name)s to scale"
+msgstr ""
+
+msgid "Occupied box"
+msgstr ""
+
+msgid "Free box"
+msgstr ""
+
+msgid "No animals"
 msgstr ""
 
 msgid "— pick a gene —"

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import "partials/elevation.html" as draw with context %}
+
+{% block title %}{{ rack.label or rack.name }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      {% if cabinet %}<span class="sep">/</span> <a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a>{% endif %}
+    </p>
+    <h1>{{ rack.label or rack.name }}</h1>
+    <p class="subtitle">
+      <span class="uid">{{ view.width_mm }} × {{ view.height_mm }} mm</span>
+      <span class="chip">{{ _("%(shelves)s shelves × %(columns)s columns", shelves=rack.shelf_count, columns=columns|length) }}</span>
+      <span class="chip status-breeding">{{ _("%(occupied)s of %(places)s", occupied=view.occupied, places=view.total) }}</span>
+    </p>
+    {% if rack.location %}<p class="muted">{{ rack.location }}</p>{% endif %}
+  </div>
+</div>
+
+<section class="panel">
+  <h2>{{ _("The grid") }}</h2>
+  <p class="muted">{{ _("Bottom shelf last, the way it stands. Pitch %(pitch)s mm, shelf %(shelf)s mm, so a box is %(box)s mm high.", pitch=rack.shelf_pitch_mm, shelf=rack.shelf_thickness_mm, box=rack.shelf_pitch_mm - rack.shelf_thickness_mm) }}</p>
+
+  <div class="rack-grid" style="--rack-columns: {{ columns|length }}">
+    <div class="rack-head">
+      <span class="rack-axis"></span>
+      {% for label in view.column_labels %}
+      <span class="rack-axis">{{ label }}</span>
+      {% endfor %}
+    </div>
+    {% for row in shelves %}
+    <div class="rack-row">
+      <span class="rack-axis">{{ view.shelf_labels[row[0].shelf - 1] }}</span>
+      {% for slot in row %}
+      {% if slot.enclosure %}
+      <a class="slot {% if slot.occupied %}taken{% endif %}" href="{{ path('housing_enclosure', enclosure_id=slot.enclosure.id) }}">
+        <span class="slot-code">{{ slot.code }}</span>
+        {% if slot.animal %}
+        <span class="slot-name">{{ slot.animal.name or slot.animal.uid }}</span>
+        {% else %}
+        <span class="slot-name muted">{{ _("free") }}</span>
+        {% endif %}
+        {% if slot.definition and slot.definition.box_model %}
+        <span class="slot-model">{{ slot.definition.box_model }}</span>
+        {% endif %}
+      </a>
+      {% else %}
+      <span class="slot missing">{{ slot.code }}</span>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Columns") }}</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ _("Column") }}</th>
+          <th>{{ _("Width") }}</th>
+          <th>{{ _("Box") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for column in columns %}
+        <tr>
+          <td class="uid">{{ view.column_labels[loop.index0] }}</td>
+          <td class="uid">{{ column.width_mm }} mm</td>
+          <td>
+            {{ column.box_model or '—' }}
+            {% if column.box_width_mm %}
+            <span class="muted">· {{ column.box_width_mm }} × {{ column.box_depth_mm }} × {{ column.box_height_mm }} mm</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if rack.divider_mm %}
+    <p class="muted">{{ _("Dividers %(mm)s mm between the columns.", mm=rack.divider_mm) }}</p>
+    {% endif %}
+  </section>
+
+  <div class="stack">
+    {% if circuits %}
+    <section class="panel">
+      <h2>{{ _("Circuits") }}</h2>
+      <dl class="facts">
+        {% for circuit in circuits %}
+        <div>
+          <dt>{{ circuit.label or circuit.name }}</dt>
+          <dd>
+            {{ circuit_kind_label(circuit.kind) }}
+            {% if circuit.breaker %}· {{ _("breaker") }} {{ circuit.breaker }}{% endif %}
+            {% if circuit.bimetal_tenths_c %}· {{ _("bimetal") }} {{ tenths(circuit.bimetal_tenths_c) }} °C{% endif %}
+            {% if circuit.notes %}<span class="muted">· {{ circuit.notes }}</span>{% endif %}
+          </dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+
+    <section class="panel figure-panel">
+      <h2>{{ _("To scale") }}</h2>
+      <div class="figure">
+        {{ draw.elevation(drawing, _("Grid of %(name)s to scale", name=rack.label or rack.name), 'compact') }}
+      </div>
+    </section>
+
+    {% if rack.notes %}
+    <section class="panel">
+      <h2>{{ _("Notes") }}</h2>
+      <p class="notes">{{ rack.notes }}</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
