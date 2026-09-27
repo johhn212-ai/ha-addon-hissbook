@@ -1,0 +1,401 @@
+"""The data model described in the specification, section 5."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from datetime import date as DateValue  # noqa: N812
+from decimal import Decimal
+from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    Date,
+    Enum,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+from app.columns import Money, UtcDateTime
+from app.enums import (
+    AnimalStatus,
+    ColonyKind,
+    DocumentKind,
+    EnclosureKind,
+    EventType,
+    ExpenseCategory,
+    HatchPrecision,
+    Inheritance,
+    Origin,
+    PairingEventType,
+    PairingStatus,
+    ReminderKind,
+    SaleChannel,
+    Sex,
+    StockReason,
+    Zygosity,
+)
+
+
+def enum_column(enum: type, **kwargs: Any) -> Any:  # noqa: ANN401
+    """Return a column storing an enumeration by value, checked by the database."""
+    return mapped_column(
+        Enum(enum, native_enum=False, values_callable=lambda e: [member.value for member in e]),
+        **kwargs,
+    )
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+class Base(DeclarativeBase):
+    """Declarative base with the timestamps every table carries."""
+
+    type_annotation_map = {  # noqa: RUF012
+        dict[str, str]: JSON,
+        Decimal: Money,
+        datetime: UtcDateTime,
+        DateValue: Date,
+    }
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        UtcDateTime, default=_now, onupdate=_now, nullable=False
+    )
+
+
+class Species(Base):
+    """A kept species and the defaults derived from it."""
+
+    __tablename__ = "species"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    latin: Mapped[str] = mapped_column(String(128), nullable=False)
+    uid_prefix: Mapped[str] = mapped_column(String(8), unique=True, nullable=False)
+    feed_interval_juvenile_days: Mapped[int] = mapped_column(Integer, nullable=False)
+    feed_interval_adult_days: Mapped[int] = mapped_column(Integer, nullable=False)
+    incubation_temp_c: Mapped[float | None] = mapped_column(nullable=True)
+    incubation_days_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    incubation_days_max: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class Gene(Base):
+    """One gene of one species."""
+
+    __tablename__ = "gene"
+    __table_args__ = (UniqueConstraint("species_id", "name", name="uq_gene_species_name"),)
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    abbrev: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    inheritance: Mapped[Inheritance] = enum_column(Inheritance, nullable=False)
+    complex: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    wobble: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    super_wobble: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    warning_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class NamedCombo(Base):
+    """A pair of genes that the hobby knows under its own name."""
+
+    __tablename__ = "named_combo"
+    __table_args__ = (UniqueConstraint("gene_a_id", "gene_b_id", name="uq_named_combo_pair"),)
+
+    gene_a_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
+    gene_b_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+class Enclosure(Base):
+    """A box, terrarium, incubator or feeder bin."""
+
+    __tablename__ = "enclosure"
+
+    name: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    kind: Mapped[EnclosureKind] = enum_column(EnclosureKind, nullable=False)
+    ha_temp_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    ha_hum_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    ha_light_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    ha_uvb_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    ha_heat_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Animal(Base):
+    """One kept animal."""
+
+    __tablename__ = "animal"
+    __table_args__ = (Index("ix_animal_status_species", "status", "species_id"),)
+
+    uid: Mapped[str] = mapped_column(String(16), unique=True, nullable=False)
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    name: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    sex: Mapped[Sex] = enum_column(Sex, nullable=False, default=Sex.UNKNOWN)
+    hatch_date: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    hatch_precision: Mapped[HatchPrecision] = enum_column(
+        HatchPrecision, nullable=False, default=HatchPrecision.UNKNOWN
+    )
+    origin: Mapped[Origin] = enum_column(Origin, nullable=False, default=Origin.OWN)
+    breeder: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    purchase_price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    sire_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+    dam_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+    # No foreign key: animal.clutch_id and clutch.female_id would form a cycle
+    # that SQLite cannot express, because it has no ALTER TABLE ADD CONSTRAINT.
+    # The hatch wizard is the only writer and a test covers the relation.
+    clutch_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    status: Mapped[AnimalStatus] = enum_column(
+        AnimalStatus, nullable=False, default=AnimalStatus.JUVENILE
+    )
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    deleted_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True, index=True)
+
+    __mapper_args__ = {"version_id_col": version}  # noqa: RUF012
+
+
+class AnimalGene(Base):
+    """What an animal carries at one locus."""
+
+    __tablename__ = "animal_gene"
+    __table_args__ = (
+        UniqueConstraint("animal_id", "gene_id", name="uq_animal_gene"),
+        CheckConstraint(
+            "probability IS NULL OR (probability BETWEEN 1 AND 100)",
+            name="ck_animal_gene_probability",
+        ),
+    )
+
+    animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    gene_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
+    zygosity: Mapped[Zygosity] = enum_column(Zygosity, nullable=False)
+    probability: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class Event(Base):
+    """Something recorded about one animal or one enclosure."""
+
+    __tablename__ = "event"
+    __table_args__ = (
+        CheckConstraint(
+            "(animal_id IS NULL) <> (enclosure_id IS NULL)",
+            name="ck_event_single_subject",
+        ),
+        Index("ix_event_animal_ts", "animal_id", "ts"),
+    )
+
+    animal_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    type: Mapped[EventType] = enum_column(EventType, nullable=False, index=True)
+    ts: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, default=_now, index=True)
+    payload: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False, default=dict)
+    user: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Pairing(Base):
+    """A male and a female put together for one season."""
+
+    __tablename__ = "pairing"
+    __table_args__ = (UniqueConstraint("male_id", "female_id", "season", name="uq_pairing_season"),)
+
+    male_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    female_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    season: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    status: Mapped[PairingStatus] = enum_column(
+        PairingStatus, nullable=False, default=PairingStatus.PLANNED
+    )
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class PairingEvent(Base):
+    """A milestone observed during a pairing."""
+
+    __tablename__ = "pairing_event"
+
+    pairing_id: Mapped[int] = mapped_column(ForeignKey("pairing.id"), nullable=False, index=True)
+    ts: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, default=_now)
+    type: Mapped[PairingEventType] = enum_column(PairingEventType, nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Clutch(Base):
+    """Eggs laid by one female."""
+
+    __tablename__ = "clutch"
+    __table_args__ = (
+        CheckConstraint("eggs_fertile <= eggs_total", name="ck_clutch_fertile_not_above_total"),
+        CheckConstraint(
+            "hatched_count <= eggs_fertile", name="ck_clutch_hatched_not_above_fertile"
+        ),
+    )
+
+    female_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    pairing_id: Mapped[int | None] = mapped_column(ForeignKey("pairing.id"), nullable=True)
+    laid_date: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    eggs_total: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    eggs_fertile: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    eggs_slug: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    incubator_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    incubation_temp_c: Mapped[float | None] = mapped_column(nullable=True)
+    hatch_from: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    hatch_to: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    hatched_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Sale(Base):
+    """The commercial side of one animal leaving the collection."""
+
+    __tablename__ = "sale"
+
+    animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), unique=True, nullable=False)
+    asking_price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    channel: Mapped[SaleChannel | None] = enum_column(SaleChannel, nullable=True)
+    channel_note: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    buyer_name: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    buyer_contact: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    deposit: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    reserved_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
+    sold_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
+
+
+class Document(Base):
+    """A photo or a document belonging to an animal."""
+
+    __tablename__ = "document"
+
+    animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    kind: Mapped[DocumentKind] = enum_column(DocumentKind, nullable=False)
+    path: Mapped[str] = mapped_column(String(512), nullable=False)
+    original_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    mime: Mapped[str] = mapped_column(String(64), nullable=False)
+    size: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class Reminder(Base):
+    """Something to be done, once or on a cycle."""
+
+    __tablename__ = "reminder"
+    __table_args__ = (
+        CheckConstraint(
+            "(animal_id IS NULL) <> (enclosure_id IS NULL)",
+            name="ck_reminder_single_subject",
+        ),
+    )
+
+    animal_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    kind: Mapped[ReminderKind] = enum_column(ReminderKind, nullable=False)
+    due_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, index=True)
+    repeat_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    done_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
+    notified_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Expense(Base):
+    """Money spent on the collection."""
+
+    __tablename__ = "expense"
+
+    date: Mapped[DateValue] = mapped_column(Date, nullable=False, index=True)
+    category: Mapped[ExpenseCategory] = enum_column(ExpenseCategory, nullable=False)
+    amount: Mapped[Decimal] = mapped_column(Money, nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class FeederItem(Base):
+    """One size class of one feeder species."""
+
+    __tablename__ = "feeder_item"
+    __table_args__ = (
+        UniqueConstraint("species_id", "size_code", name="uq_feeder_item_species_size"),
+    )
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    size_code: Mapped[str] = mapped_column(String(32), nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    age_from_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    age_to_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    unit_weight_g: Mapped[float | None] = mapped_column(nullable=True)
+    min_stock: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class Colony(Base):
+    """A feeder breeding group, grow-out box or storage bin."""
+
+    __tablename__ = "colony"
+
+    kind: Mapped[ColonyKind] = enum_column(ColonyKind, nullable=False)
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
+    name: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    founded_at: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+
+
+class Litter(Base):
+    """One rodent litter, which ages into the size classes."""
+
+    __tablename__ = "litter"
+
+    colony_id: Mapped[int] = mapped_column(ForeignKey("colony.id"), nullable=False, index=True)
+    born_date: Mapped[DateValue] = mapped_column(Date, nullable=False, index=True)
+    count_born: Mapped[int] = mapped_column(Integer, nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class StockMovement(Base):
+    """One change to the feeder stock; the stock is the sum of these."""
+
+    __tablename__ = "stock_movement"
+    __table_args__ = (Index("ix_stock_movement_item_ts", "feeder_item_id", "ts"),)
+
+    colony_id: Mapped[int | None] = mapped_column(ForeignKey("colony.id"), nullable=True)
+    feeder_item_id: Mapped[int] = mapped_column(
+        ForeignKey("feeder_item.id"), nullable=False, index=True
+    )
+    litter_id: Mapped[int | None] = mapped_column(ForeignKey("litter.id"), nullable=True)
+    delta: Mapped[int] = mapped_column(Integer, nullable=False)
+    reason: Mapped[StockReason] = enum_column(StockReason, nullable=False)
+    ts: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, default=_now, index=True)
+    event_id: Mapped[int | None] = mapped_column(ForeignKey("event.id"), nullable=True)
+    unit_price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    supplier: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    user: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+__all__ = [
+    "Animal",
+    "AnimalGene",
+    "Base",
+    "Clutch",
+    "Colony",
+    "Document",
+    "Enclosure",
+    "Event",
+    "Expense",
+    "FeederItem",
+    "Gene",
+    "Litter",
+    "NamedCombo",
+    "Pairing",
+    "PairingEvent",
+    "Reminder",
+    "Sale",
+    "Species",
+    "StockMovement",
+]
