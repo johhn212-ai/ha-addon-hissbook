@@ -201,6 +201,7 @@ Geny krajty královské:
 
 ## 11. Vývoj, build, nasazení
 
+- Základní image je v `Dockerfile` napevno `python:3.12-slim-bookworm`. Supervisor přebírá `build_from` z `build.yaml` jen z vlastních registrů, pro cizí obraz bez varování dosadí svůj Alpine základ, ve kterém není `apt-get`. Napevno zadaný základ drží lokální build, CI i Home Assistant na stejném obrazu.
 - Lokálně: `docker-compose.dev.yml`, `DEV_MODE=1`, volitelně `HA_URL` + `HA_TOKEN` (long-lived token) místo Supervisoru.
 - Kvalita: `ruff` (lint + format), typové anotace, `pytest` pro genetiku, validace, migrace, zálohu a i18n.
 - Větve: práce přes větve `t01-…` a PR do `main`, commit zprávy anglicky. Ochrana `main` se zapne až po zveřejnění (u soukromého repa na GitHub Free není k dispozici), do té doby platí konvence.

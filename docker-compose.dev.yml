@@ -2,8 +2,6 @@ services:
   herpkeeper:
     build:
       context: ./herpkeeper
-      args:
-        BUILD_FROM: python:3.12-slim-bookworm
     image: herpkeeper:dev
     container_name: herpkeeper-dev
     environment:
