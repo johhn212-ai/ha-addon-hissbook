@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.8\n"
+"Project-Id-Version: HerpKeeper 0.0.9\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:14+0200\n"
+"POT-Creation-Date: 2026-09-28 00:31+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -762,7 +762,13 @@ msgstr ""
 msgid "%(occupied)s of %(places)s places taken"
 msgstr ""
 
-msgid "Read the housing description"
+msgid "Choose a description…"
+msgstr ""
+
+msgid "Read it in"
+msgstr ""
+
+msgid "Read it from the share"
 msgstr ""
 
 #, python-format
@@ -786,6 +792,15 @@ msgid ""
 msgstr ""
 
 msgid "The description could not be read. The log says which figure is wrong."
+msgstr ""
+
+msgid "No file was chosen."
+msgstr ""
+
+msgid "That file is far larger than a housing description. Choose the YAML file."
+msgstr ""
+
+msgid "That file is not text this panel can read. Save it as UTF-8."
 msgstr ""
 
 msgid "Cabinets"
@@ -814,8 +829,8 @@ msgstr ""
 
 #, python-format
 msgid ""
-"Write the cabinets and racks into %(path)s and read it in, or add them "
-"one at a time."
+"Choose the description above and it is read in at once. It can also be "
+"left at %(path)s on the share."
 msgstr ""
 
 msgid "The grid"

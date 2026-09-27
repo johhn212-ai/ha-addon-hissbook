@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:14+0200\n"
+"POT-Creation-Date: 2026-09-28 00:31+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -771,8 +771,14 @@ msgstr "Kdo tu byl dřív"
 msgid "%(occupied)s of %(places)s places taken"
 msgstr "obsazeno %(occupied)s ze %(places)s míst"
 
-msgid "Read the housing description"
-msgstr "Načíst popis ustájení"
+msgid "Choose a description…"
+msgstr "Vybrat popis…"
+
+msgid "Read it in"
+msgstr "Načíst"
+
+msgid "Read it from the share"
+msgstr "Načíst ze sdíleného úložiště"
 
 #, python-format
 msgid "The description was applied: %(count)s records built."
@@ -801,6 +807,15 @@ msgstr ""
 msgid "The description could not be read. The log says which figure is wrong."
 msgstr "Popis se nepodařilo přečíst. V logu je, která kóta je špatně."
 
+msgid "No file was chosen."
+msgstr "Nebyl vybraný žádný soubor."
+
+msgid "That file is far larger than a housing description. Choose the YAML file."
+msgstr "Tenhle soubor je mnohem větší než popis ustájení. Vyber ten soubor YAML."
+
+msgid "That file is not text this panel can read. Save it as UTF-8."
+msgstr "Tenhle soubor není text, který panel přečte. Ulož ho v kódování UTF-8."
+
 msgid "Cabinets"
 msgstr "Skříně"
 
@@ -827,9 +842,11 @@ msgstr "Zatím není nic popsané"
 
 #, python-format
 msgid ""
-"Write the cabinets and racks into %(path)s and read it in, or add them "
-"one at a time."
-msgstr "Napiš skříně a racky do %(path)s a načti to, nebo je přidej po jednom."
+"Choose the description above and it is read in at once. It can also be "
+"left at %(path)s on the share."
+msgstr ""
+"Vyber popis nahoře a rovnou se načte. Nebo ho můžeš nechat ležet na "
+"sdíleném úložišti v %(path)s."
 
 msgid "The grid"
 msgstr "Mřížka"

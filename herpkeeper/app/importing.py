@@ -420,14 +420,30 @@ def apply_housing(session: Session, document: dict[str, Any]) -> HousingReport:
     return report
 
 
+def apply_housing_text(session: Session, text: str | bytes, source: str) -> HousingReport:
+    """Apply a housing document that came as text rather than from a path.
+
+    A keeper who can open the panel can hand the file to it directly, which is
+    the only way that does not depend on knowing where the add-on can reach.
+    Anything YAML itself refuses is turned into the same error the rest of the
+    importer raises, so one screen can report every way a document can be
+    wrong.
+    """
+    try:
+        document = yaml.safe_load(text)
+    except yaml.YAMLError as error:
+        message = f"{source} is not readable as YAML: {error}"
+        raise HousingDocumentError(message) from error
+    if not isinstance(document, dict):
+        message = f"{source} does not contain a housing document"
+        raise HousingDocumentError(message)
+    return apply_housing(session, document)
+
+
 def apply_housing_file(session: Session, path: Path) -> HousingReport:
     """Read a housing document from disk and apply it."""
     with path.open("rb") as handle:
-        document = yaml.safe_load(handle)
-    if not isinstance(document, dict):
-        message = f"{path} does not contain a housing document"
-        raise HousingDocumentError(message)
-    return apply_housing(session, document)
+        return apply_housing_text(session, handle.read(), str(path))
 
 
 def rack_columns_of(session: Session, rack: Rack) -> list[RackColumn]:

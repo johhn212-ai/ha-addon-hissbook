@@ -311,3 +311,87 @@ def test_a_path_the_addon_cannot_reach_says_the_folder_is_empty(
         page = client.get(response.headers["location"])
 
     assert "the path has to start with /share" in page.text
+
+
+def _upload(client: httpx2.Client, content: bytes, name: str = "housing.yaml") -> httpx2.Response:
+    client.get("/housing")
+    token = client.cookies[CSRF_COOKIE]
+    return client.post(
+        "/housing/upload",
+        data={"csrf_token": token},
+        files={"document": (name, content, "application/x-yaml")},
+        follow_redirects=False,
+    )
+
+
+def test_a_description_handed_to_the_panel_builds_the_housing(
+    build_client: ClientFactory,
+) -> None:
+    """The way that needs no share, no path and no option."""
+    document = yaml.safe_dump(_document(), allow_unicode=True).encode("utf-8")
+
+    with build_client(env=ENGLISH) as client:
+        response = _upload(client, document)
+
+        assert response.status_code == HTTPStatus.SEE_OTHER
+        page = client.get(response.headers["location"])
+
+    assert "Skříň A" in page.text
+    assert 'viewBox="0 0 1000 2600"' in page.text
+
+
+def test_uploading_the_same_description_twice_changes_nothing(
+    build_client: ClientFactory,
+) -> None:
+    document = yaml.safe_dump(_document(), allow_unicode=True).encode("utf-8")
+
+    with build_client(env=ENGLISH) as client:
+        _upload(client, document)
+        with session_scope() as session:
+            after_first = len(session.scalars(select(Cabinet)).all())
+        _upload(client, document)
+        with session_scope() as session:
+            after_second = len(session.scalars(select(Cabinet)).all())
+
+    assert after_first == after_second == 1
+
+
+def test_choosing_no_file_says_so(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        response = _upload(client, b"")
+        page = client.get(response.headers["location"])
+
+    assert "No file was chosen." in page.text
+
+
+def test_a_file_that_is_not_a_description_is_refused_whole(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        response = _upload(client, b"cabinets: [ this is not: valid: yaml")
+        page = client.get(response.headers["location"])
+
+        with session_scope() as session:
+            assert session.scalars(select(Cabinet)).all() == []
+
+    assert "could not be read" in page.text
+
+
+def test_something_far_too_large_is_refused_without_being_read(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        response = _upload(client, b"x" * (600 * 1024), name="photo.yaml")
+        page = client.get(response.headers["location"])
+
+    assert "far larger than a housing description" in page.text
+
+
+def test_a_description_that_is_not_utf8_is_refused_with_a_reason(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        response = _upload(client, "rooms:\n  - name: chovná\n".encode("cp1250"))
+        page = client.get(response.headers["location"])
+
+    assert "Save it as UTF-8." in page.text

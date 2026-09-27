@@ -16,7 +16,7 @@ from app.db import get_db_session
 from app.drawing import cabinet_drawing, rack_drawing
 from app.entities import resolve_for_enclosure
 from app.housing import elevation
-from app.importing import HousingDocumentError, apply_housing_file
+from app.importing import HousingDocumentError, apply_housing_file, apply_housing_text
 from app.models import (
     Animal,
     Cabinet,
@@ -35,6 +35,10 @@ from app.settings import get_settings
 from app.units import area_cm2
 
 router = APIRouter(prefix="/housing", tags=["housing"])
+
+# A housing description is a page or two of YAML. Anything much larger is not
+# one, and a panel on a home server should not be made to read it to find out.
+MAX_UPLOAD_BYTES: int = 512 * 1024
 
 SessionDep = Annotated[Session, Depends(get_db_session)]
 
@@ -266,6 +270,41 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
     return _templates(request).TemplateResponse(
         request=request, name="housing/enclosure.html", context=context
     )
+
+
+@router.post("/upload", name="housing_upload")
+async def housing_upload(request: Request, session: SessionDep) -> Response:
+    """Build the housing from a file handed straight to the panel.
+
+    This is the way that asks nothing of the keeper beyond having the file: no
+    share, no path, no add-on option. Reading it from the share stays for a
+    description kept under version control or written by something else.
+    """
+    target = request.url_for("housing_list").path
+    form = await request.form()
+    upload = form.get("document")
+    if not hasattr(upload, "read"):
+        return RedirectResponse(f"{target}?error=empty", status_code=HTTPStatus.SEE_OTHER)
+
+    raw = await upload.read()  # type: ignore[union-attr]
+    if not raw:
+        return RedirectResponse(f"{target}?error=empty", status_code=HTTPStatus.SEE_OTHER)
+    if len(raw) > MAX_UPLOAD_BYTES:
+        return RedirectResponse(f"{target}?error=large", status_code=HTTPStatus.SEE_OTHER)
+
+    name = getattr(upload, "filename", None) or "upload"
+    try:
+        report = apply_housing_text(session, raw.decode("utf-8"), name)
+    except UnicodeDecodeError:
+        session.rollback()
+        return RedirectResponse(f"{target}?error=encoding", status_code=HTTPStatus.SEE_OTHER)
+    except HousingDocumentError:
+        session.rollback()
+        return RedirectResponse(f"{target}?error=document", status_code=HTTPStatus.SEE_OTHER)
+
+    session.commit()
+    built = report.cabinets + report.racks + report.compartments
+    return RedirectResponse(f"{target}?imported={built}", status_code=HTTPStatus.SEE_OTHER)
 
 
 @router.post("/import", name="housing_import")

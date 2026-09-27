@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.0.10
+
+- The housing description can now be handed straight to the panel: choose the
+  file on the Housing screen and it is read in at once. No share, no path, no
+  add-on option, nothing typed into a terminal. Reading it from the share stays
+  for a description kept under version control or written by something else.
+- A file that is not a description is refused whole, with the reason: nothing
+  chosen, far larger than a description, not UTF-8, or not readable as YAML.
+  Nothing is left half built.
+- The request guard can now find its token in a form that carries a file. It
+  only ever read the token from a plain form, so a file upload would have been
+  refused as forged.
+
 ## 0.0.9
 
 - The panel can be told to stay dark or light instead of following the phone

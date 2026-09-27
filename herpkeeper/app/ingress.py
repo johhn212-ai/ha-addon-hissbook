@@ -30,7 +30,33 @@ CSRF_HEADER: Final[str] = "x-csrf-token"
 CSRF_FIELD: Final[str] = "csrf_token"
 SAFE_METHODS: Final[frozenset[str]] = frozenset({"GET", "HEAD", "OPTIONS", "TRACE"})
 FORM_CONTENT_TYPE: Final[str] = "application/x-www-form-urlencoded"
+MULTIPART_CONTENT_TYPE: Final[str] = "multipart/form-data"
+# A token is a short hex string; a form that carries a file is read only far
+# enough to find it, never in full.
+MAX_TOKEN_SCAN: Final[int] = 8 * 1024
 LOOPBACK_ADDRESSES: Final[frozenset[str]] = frozenset({"127.0.0.1", "::1"})
+
+
+def _token_in_multipart(body: bytes) -> str:
+    """Find the token in a form that also carries a file.
+
+    A file upload cannot be parsed with parse_qsl, and parsing the whole
+    multipart body here would mean reading an upload twice: once to guard the
+    request and once to use it. The token is a short field, so only the head of
+    the body is searched for it.
+    """
+    head = body[:MAX_TOKEN_SCAN].decode("utf-8", errors="replace")
+    marker = f'name="{CSRF_FIELD}"'
+    start = head.find(marker)
+    if start < 0:
+        return ""
+    # The value follows the blank line that closes this part's headers.
+    blank = head.find("\r\n\r\n", start)
+    if blank < 0:
+        return ""
+    value = head[blank + 4 :]
+    end = value.find("\r\n")
+    return value[:end].strip() if end >= 0 else value.strip()
 
 
 class IngressMiddleware:
@@ -170,7 +196,8 @@ class CsrfMiddleware:
             return receive, header_token
 
         content_type = request.headers.get("content-type", "")
-        if not content_type.startswith(FORM_CONTENT_TYPE):
+        multipart = content_type.startswith(MULTIPART_CONTENT_TYPE)
+        if not multipart and not content_type.startswith(FORM_CONTENT_TYPE):
             return receive, ""
 
         chunks: list[bytes] = []
@@ -186,5 +213,7 @@ class CsrfMiddleware:
         async def replay() -> Message:
             return {"type": "http.request", "body": body, "more_body": False}
 
+        if multipart:
+            return replay, _token_in_multipart(body)
         fields = dict(parse_qsl(body.decode("utf-8", errors="replace")))
         return replay, fields.get(CSRF_FIELD, "")
