@@ -5,13 +5,18 @@ add-on rather than a web page: Home Assistant already measures every enclosure,
 and repeating that work would mean two sets of sensors disagreeing with each
 other.
 
-Three rules hold the whole module together, and all three exist because the
-panel has to open on a phone in a cold room while Home Assistant is restarting:
+Four rules hold the whole module together, and all four exist because the panel
+has to open on a phone in a cold room while Home Assistant is restarting:
 
-* nothing waits long — a request gives up after five seconds;
-* nothing asks twice — an answer is kept for a minute and served from memory;
-* nothing keeps knocking — after a failure the next minute is spent not asking,
-  so a Home Assistant that is down costs one timeout, not one per screen.
+* no screen ever waits for Home Assistant — the asking is done by a task in the
+  background and a request only ever reads what is already in memory;
+* nothing waits long — the background fetch gives up after five seconds;
+* nothing asks twice — an answer is kept for a minute;
+* nothing keeps knocking — after a failure the next minute is spent not asking.
+
+The first of those is the one that matters. A client that fetches while a page
+is being rendered makes every screen as slow as the worst timeout, and the
+screens are opened one-handed while holding a snake.
 
 A reading that cannot be had is not an error. It is a dash on the screen and a
 line in the log, once.
@@ -174,18 +179,20 @@ class HomeAssistant:
         return True
 
     def state(self, entity_id: str) -> EntityState | None:
-        """Return one entity's reading, or None when there is none to be had."""
+        """Return one entity's reading from memory, without asking anybody.
+
+        Rendering a page never reaches out over the network: whatever the
+        background refresh last brought back is what the screen shows.
+        """
         if not entity_id:
             return None
-        self.refresh()
         with self._lock:
             return self._states.get(entity_id)
 
     def states(self, entity_ids: list[str]) -> dict[str, EntityState]:
-        """Return the readings for the entities that have one."""
+        """Return the readings held for these entities, from memory."""
         if not entity_ids:
             return {}
-        self.refresh()
         with self._lock:
             return {key: self._states[key] for key in entity_ids if key in self._states}
 

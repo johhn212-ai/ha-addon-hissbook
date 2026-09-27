@@ -9,11 +9,13 @@
   too high. Nothing here decides where the day ends and the night begins: a
   reading between the day range and the night range is right for neither and
   wrong for neither, and is left alone.
-- Home Assistant is asked at most once a minute and given five seconds to
-  answer. When it does not answer, the next minute is spent not asking, so a
-  Home Assistant that is restarting costs one timeout rather than one for every
-  screen, and the last readings stay on the card. A missing reading is a dash
-  and one line in the log, not an error page.
+- No screen ever waits for Home Assistant. The asking is done by a task in the
+  background once a minute, with five seconds to answer, and a page only reads
+  what is already in memory. A Home Assistant that is restarting therefore
+  costs nothing at all on screen: the last readings stay on the card and the
+  page opens as fast as it always did.
+- After a failed attempt the next minute is spent not asking, and a missing
+  reading is a dash and one line in the log, not an error page.
 
 ## 0.0.11
 

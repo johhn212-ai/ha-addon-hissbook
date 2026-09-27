@@ -22,6 +22,7 @@ from typing import Final
 from zoneinfo import ZoneInfo
 
 from app.backup import run_and_record
+from app.ha_client import CACHE_FOR, get_client
 from app.i18n import get_timezone
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
@@ -62,6 +63,22 @@ async def _sleep_until(moment: datetime) -> None:
         await asyncio.sleep(min(remaining, MAX_SLEEP))
 
 
+async def watch_home_assistant(client: object | None = None) -> None:
+    """Keep the readings in memory fresh, so no screen has to wait for them."""
+    source = client or get_client()
+    if not source.configured:  # type: ignore[attr-defined]
+        _LOGGER.info("No Home Assistant token: readings stay empty")
+        return
+    while True:
+        try:
+            await asyncio.to_thread(source.refresh)  # type: ignore[attr-defined]
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            _LOGGER.exception("Reading Home Assistant raised; carrying on")
+        await asyncio.sleep(CACHE_FOR.total_seconds())
+
+
 async def nightly_backup(job: Callable[[], object] | None = None) -> None:
     """Run the backup every night, for as long as the add-on is up."""
     work = job or run_and_record
@@ -84,6 +101,14 @@ def start(loop_job: Callable[[], Awaitable[None]] | None = None) -> asyncio.Task
     return asyncio.create_task(coroutine, name="herpkeeper-schedule")
 
 
+def start_all() -> list[asyncio.Task[None]]:
+    """Start everything that has to run without anybody opening a screen."""
+    return [
+        asyncio.create_task(nightly_backup(), name="herpkeeper-backup"),
+        asyncio.create_task(watch_home_assistant(), name="herpkeeper-readings"),
+    ]
+
+
 async def stop(task: asyncio.Task[None] | None) -> None:
     """Stop the background schedule, waiting for it to notice."""
     if task is None:
@@ -91,3 +116,9 @@ async def stop(task: asyncio.Task[None] | None) -> None:
     task.cancel()
     with contextlib.suppress(asyncio.CancelledError):
         await task
+
+
+async def stop_all(tasks: list[asyncio.Task[None]] | None) -> None:
+    """Stop everything that was started, waiting for each to notice."""
+    for task in tasks or []:
+        await stop(task)

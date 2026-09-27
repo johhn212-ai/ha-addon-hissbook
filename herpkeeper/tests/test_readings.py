@@ -27,6 +27,9 @@ class Fixed(HomeAssistant):
         self._answers = {
             key: EntityState(entity_id=key, state=value, unit="°C") for key, value in states.items()
         }
+        # Screens never fetch, so a test double has to be filled first, the
+        # same way the background task fills the real one.
+        self.refresh()
 
     def _fetch(self) -> list[dict[str, Any]]:
         return [
