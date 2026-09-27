@@ -1,0 +1,275 @@
+"""Screens for the animals: list, detail, create, edit and delete."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from http import HTTPStatus
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from starlette.exceptions import HTTPException
+
+from app import animals as service
+from app.db import get_db_session
+from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
+from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
+from app.models import Animal, Enclosure, Gene, NamedCombo, Species
+from app.morphs import combo_lookup, compose_morph_name
+
+router = APIRouter(prefix="/animals", tags=["animals"])
+
+SessionDep = Annotated[Session, Depends(get_db_session)]
+
+
+def _templates(request: Request) -> Any:  # noqa: ANN401
+    return request.app.state.templates
+
+
+def _reference_data(session: Session) -> dict[str, Any]:
+    return {
+        "species_list": list(session.scalars(select(Species).order_by(Species.code))),
+        "enclosures": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
+        "statuses": list(AnimalStatus),
+        "sexes": list(Sex),
+        "origins": list(Origin),
+        "precisions": list(HatchPrecision),
+        "zygosities": list(Zygosity),
+    }
+
+
+def _genes_for(session: Session, species_id: int) -> list[Gene]:
+    return list(
+        session.scalars(select(Gene).where(Gene.species_id == species_id).order_by(Gene.id))
+    )
+
+
+def _parents_for(session: Session, species_id: int) -> dict[str, list[Animal]]:
+    statement = (
+        select(Animal)
+        .where(Animal.species_id == species_id, Animal.deleted_at.is_(None))
+        .order_by(Animal.uid)
+    )
+    animals = list(session.scalars(statement))
+    return {
+        "sires": [animal for animal in animals if animal.sex is Sex.MALE],
+        "dams": [animal for animal in animals if animal.sex is Sex.FEMALE],
+    }
+
+
+def _filters_from(request: Request) -> service.AnimalFilters:
+    query = request.query_params
+
+    def enum_value[T](key: str, enum: type[T]) -> T | None:
+        raw = query.get(key)
+        if not raw:
+            return None
+        try:
+            return enum(raw)  # type: ignore[call-arg]
+        except ValueError:
+            return None
+
+    def integer(key: str) -> int | None:
+        raw = query.get(key)
+        if not raw:
+            return None
+        try:
+            return int(raw)
+        except ValueError:
+            return None
+
+    return service.AnimalFilters(
+        species_id=integer("species_id"),
+        status=enum_value("status", AnimalStatus),
+        sex=enum_value("sex", Sex),
+        enclosure_id=integer("enclosure_id"),
+        search=query.get("search") or None,
+    )
+
+
+def _form_from_animal(session: Session, animal: Animal) -> AnimalForm:
+    carried = service.carried_genes(session, [animal.id])[animal.id]
+    return AnimalForm(
+        species_id=animal.species_id,
+        name=animal.name,
+        sex=animal.sex,
+        hatch_date=animal.hatch_date,
+        hatch_precision=animal.hatch_precision,
+        origin=animal.origin,
+        breeder=animal.breeder,
+        purchase_price=animal.purchase_price,
+        status=animal.status,
+        enclosure_id=animal.enclosure_id,
+        sire_id=animal.sire_id,
+        dam_id=animal.dam_id,
+        notes=animal.notes,
+        version=animal.version,
+        genes=[
+            GeneEntry(
+                gene_id=entry.gene.id,
+                zygosity=entry.zygosity,
+                probability=entry.probability,
+            )
+            for entry in carried
+        ],
+    )
+
+
+@router.get("", response_class=HTMLResponse, name="animals_list")
+async def list_animals(request: Request, session: SessionDep) -> Response:
+    """Show the animals, narrowed by the filters in the query string."""
+    filters = _filters_from(request)
+    rows = service.list_animals(session, filters)
+    context = {
+        "rows": rows,
+        "filters": filters,
+        "total": service.count_animals(session),
+        **_reference_data(session),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="animals/list.html", context=context
+    )
+
+
+@router.get("/new", response_class=HTMLResponse, name="animals_new")
+async def new_animal(request: Request, session: SessionDep) -> Response:
+    """Show an empty form for a new animal."""
+    species = list(session.scalars(select(Species).order_by(Species.code)))
+    if not species:
+        raise HTTPException(status_code=HTTPStatus.SERVICE_UNAVAILABLE)
+    requested = request.query_params.get("species_id")
+    species_id = int(requested) if requested and requested.isdigit() else species[0].id
+    form = AnimalForm(species_id=species_id)
+    context = {
+        "form": form,
+        "animal": None,
+        "genes": _genes_for(session, species_id),
+        **_parents_for(session, species_id),
+        **_reference_data(session),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="animals/form.html", context=context
+    )
+
+
+@router.post("", name="animals_create")
+async def create_animal(request: Request, session: SessionDep) -> Response:
+    """Create an animal from the submitted form."""
+    data = await request.form()
+    form = parse_animal_form(data, datetime.now(UTC).date())
+    genes = {gene.id: gene for gene in _genes_for(session, form.species_id)}
+    validate_genes(form, genes)
+
+    if not form.valid:
+        context = {
+            "form": form,
+            "animal": None,
+            "genes": list(genes.values()),
+            **_parents_for(session, form.species_id),
+            **_reference_data(session),
+        }
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="animals/form.html",
+            context=context,
+            status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
+        )
+
+    animal = service.create_animal(session, form)
+    session.commit()
+    return RedirectResponse(
+        request.url_for("animals_detail", animal_id=animal.id).path,
+        status_code=HTTPStatus.SEE_OTHER,
+    )
+
+
+@router.get("/{animal_id}", response_class=HTMLResponse, name="animals_detail")
+async def animal_detail(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Show one animal with its genetics and its parents."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    carried = service.carried_genes(session, [animal.id])[animal.id]
+    combos = combo_lookup(list(session.scalars(select(NamedCombo))))
+    context = {
+        "animal": animal,
+        "species": session.get(Species, animal.species_id),
+        "enclosure": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
+        "carried": carried,
+        "morph": compose_morph_name(carried, combos),
+        "sire": session.get(Animal, animal.sire_id) if animal.sire_id else None,
+        "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="animals/detail.html", context=context
+    )
+
+
+@router.get("/{animal_id}/edit", response_class=HTMLResponse, name="animals_edit")
+async def edit_animal(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Show the form filled with an existing animal."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = _form_from_animal(session, animal)
+    context = {
+        "form": form,
+        "animal": animal,
+        "genes": _genes_for(session, animal.species_id),
+        **_parents_for(session, animal.species_id),
+        **_reference_data(session),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="animals/form.html", context=context
+    )
+
+
+@router.post("/{animal_id}", name="animals_update")
+async def update_animal(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Save the form over an existing animal, refusing a stale version."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+
+    data = await request.form()
+    form = parse_animal_form(data, datetime.now(UTC).date())
+    genes = {gene.id: gene for gene in _genes_for(session, form.species_id)}
+    validate_genes(form, genes)
+
+    if form.version is not None and form.version != animal.version:
+        raise HTTPException(status_code=HTTPStatus.CONFLICT)
+
+    if not form.valid:
+        context = {
+            "form": form,
+            "animal": animal,
+            "genes": list(genes.values()),
+            **_parents_for(session, form.species_id),
+            **_reference_data(session),
+        }
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="animals/form.html",
+            context=context,
+            status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
+        )
+
+    service.update_animal(session, animal, form)
+    session.commit()
+    return RedirectResponse(
+        request.url_for("animals_detail", animal_id=animal.id).path,
+        status_code=HTTPStatus.SEE_OTHER,
+    )
+
+
+@router.post("/{animal_id}/delete", name="animals_delete")
+async def delete_animal(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Mark an animal as deleted and return to the list."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    service.soft_delete_animal(session, animal)
+    session.commit()
+    return RedirectResponse(request.url_for("animals_list").path, status_code=HTTPStatus.SEE_OTHER)
