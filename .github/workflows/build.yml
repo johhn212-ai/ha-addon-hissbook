@@ -42,7 +42,6 @@ jobs:
         with:
           context: ./herpkeeper
           platforms: linux/amd64
-          build-args: BUILD_FROM=python:3.12-slim-bookworm
           push: true
           provenance: false
           sbom: false

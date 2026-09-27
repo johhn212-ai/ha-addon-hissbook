@@ -81,7 +81,6 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./herpkeeper
-          build-args: BUILD_FROM=python:3.12-slim-bookworm
           load: true
           push: false
           tags: herpkeeper:ci
