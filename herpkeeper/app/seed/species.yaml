@@ -1,0 +1,37 @@
+# Species shipped with the add-on. Edit the intervals to match your own practice;
+# they are only the defaults a new animal starts from.
+- code: python_regius
+  latin: Python regius
+  uid_prefix: PR
+  name:
+    en: Ball python
+    cs: Krajta královská
+  feed_interval_juvenile_days: 7
+  feed_interval_adult_days: 14
+  incubation_temp_c: 31.1
+  incubation_days_min: 52
+  incubation_days_max: 60
+
+- code: pogona_vitticeps
+  latin: Pogona vitticeps
+  uid_prefix: PV
+  name:
+    en: Bearded dragon
+    cs: Agama vousatá
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  incubation_temp_c: 29.0
+  incubation_days_min: 55
+  incubation_days_max: 75
+
+- code: stigmochelys_pardalis
+  latin: Stigmochelys pardalis
+  uid_prefix: SP
+  name:
+    en: Leopard tortoise
+    cs: Želva pardálí
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  incubation_temp_c: 30.0
+  incubation_days_min: 130
+  incubation_days_max: 200

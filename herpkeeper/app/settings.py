@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     language: Literal["auto", "cs", "en"] = "auto"
     timezone: str = ""
     currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
+    database_path: Path = Path("/data/herpkeeper.db")
     media_path: Path = Path("/share/nas/herpkeeper/media")
     backup_path: Path = Path("/share/nas/herpkeeper/backup")
     backup_keep_days: int = Field(default=14, ge=1, le=365)

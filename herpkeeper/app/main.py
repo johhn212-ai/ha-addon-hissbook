@@ -13,10 +13,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app import __version__
+from app.db import session_scope
 from app.errors import register_error_handlers
 from app.i18n import load_catalogues
 from app.ingress import CsrfMiddleware, IngressMiddleware
 from app.logging_setup import configure_logging
+from app.migrate import upgrade_to_head
+from app.seeding import load_seed
 from app.settings import get_settings
 from app.templating import STATIC_DIR, build_templates
 
@@ -32,8 +35,11 @@ class HealthResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Load the translation catalogues before the first request."""
+    """Bring the database up to date, seed it and load the translations."""
     load_catalogues()
+    upgrade_to_head()
+    with session_scope() as session:
+        load_seed(session)
     settings = get_settings()
     _LOGGER.info(
         "HerpKeeper %s started",

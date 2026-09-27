@@ -26,6 +26,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
+COPY alembic.ini ./
 COPY app ./app
 RUN pybabel compile --directory app/locales
 

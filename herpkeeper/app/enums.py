@@ -1,0 +1,191 @@
+"""Enumerations shared by the data model, the forms and the seed files."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+
+class Inheritance(StrEnum):
+    """How a gene is passed on."""
+
+    RECESSIVE = "recessive"
+    INCOMPLETE_DOMINANT = "incdom"
+    DOMINANT = "dom"
+
+
+class Zygosity(StrEnum):
+    """What an animal carries at a locus."""
+
+    SINGLE = "single"
+    SUPER = "super"
+    VISUAL = "visual"
+    HET = "het"
+    POSSIBLE_HET = "poss_het"
+
+
+class Sex(StrEnum):
+    """Recorded sex of an animal."""
+
+    MALE = "M"
+    FEMALE = "F"
+    UNKNOWN = "U"
+
+
+class HatchPrecision(StrEnum):
+    """How precisely the hatch date is known."""
+
+    DAY = "day"
+    MONTH = "month"
+    YEAR = "year"
+    UNKNOWN = "unknown"
+
+
+class Origin(StrEnum):
+    """Where an animal came from."""
+
+    OWN = "own"
+    BOUGHT = "bought"
+
+
+class AnimalStatus(StrEnum):
+    """Where an animal stands in the collection."""
+
+    BREEDING = "breeding"
+    HOLDBACK = "holdback"
+    JUVENILE = "juvenile"
+    FOR_SALE = "for_sale"
+    RESERVED = "reserved"
+    SOLD = "sold"
+    DECEASED = "deceased"
+
+
+class EnclosureKind(StrEnum):
+    """What kind of enclosure this is."""
+
+    RACK_BOX = "rack_box"
+    TERRARIUM = "terrarium"
+    INCUBATOR = "incubator"
+    QUARANTINE = "quarantine"
+    RODENT_RACK = "rodent_rack"
+    ROACH_BIN = "roach_bin"
+    CRICKET_BIN = "cricket_bin"
+
+
+class EventType(StrEnum):
+    """What happened."""
+
+    FEED = "feed"
+    WEIGHT = "weight"
+    LENGTH = "length"
+    SHED = "shed"
+    DEFECATION = "defecation"
+    SUPPLEMENT = "supplement"
+    HEALTH = "health"
+    UVB_CHANGE = "uvb_change"
+    NOTE = "note"
+
+
+class PreyState(StrEnum):
+    """How the prey was offered."""
+
+    LIVE = "live"
+    PREKILLED = "prekilled"
+    FROZEN_THAWED = "frozen_thawed"
+
+
+class LengthMeasure(StrEnum):
+    """Which length was measured."""
+
+    TOTAL = "total"
+    STRAIGHT_CARAPACE = "scl"
+
+
+class SupplementKind(StrEnum):
+    """Which supplement was dusted or given."""
+
+    CALCIUM = "calcium"
+    D3 = "d3"
+    MULTIVITAMIN = "multivit"
+
+
+class PairingStatus(StrEnum):
+    """Where a pairing stands in the season."""
+
+    PLANNED = "planned"
+    ACTIVE = "active"
+    DONE = "done"
+    FAILED = "failed"
+
+
+class PairingEventType(StrEnum):
+    """Milestones observed during a pairing."""
+
+    INTRODUCTION = "intro"
+    LOCK = "lock"
+    SEPARATED = "separated"
+    OVULATION = "ovulation"
+    PRELAY_SHED = "prelay_shed"
+
+
+class SaleChannel(StrEnum):
+    """Where an animal was sold."""
+
+    MARKETPLACE = "marketplace"
+    SOCIAL = "social"
+    EXPO = "expo"
+    DIRECT = "direct"
+    OTHER = "other"
+
+
+class DocumentKind(StrEnum):
+    """What an uploaded file is."""
+
+    PHOTO = "photo"
+    ORIGIN = "origin"
+    INVOICE = "invoice"
+    OTHER = "other"
+
+
+class ExpenseCategory(StrEnum):
+    """What the money was spent on."""
+
+    FOOD = "food"
+    ENERGY = "energy"
+    EQUIPMENT = "equipment"
+    VET = "vet"
+    ANIMALS = "animals"
+    OTHER = "other"
+
+
+class ColonyKind(StrEnum):
+    """What kind of feeder colony this is."""
+
+    RODENT_BREEDING = "rodent_breeding"
+    RODENT_GROWOUT = "rodent_growout"
+    ROACH = "roach"
+    CRICKET_STORAGE = "cricket_storage"
+
+
+class StockReason(StrEnum):
+    """Why the feeder stock changed."""
+
+    BIRTH = "birth"
+    PURCHASE = "purchase"
+    HARVEST = "harvest"
+    FEED = "feed"
+    DEATH = "death"
+    CULL = "cull"
+    CENSUS = "census"
+    TRANSFER = "transfer"
+
+
+class ReminderKind(StrEnum):
+    """What a reminder is about."""
+
+    FEED = "feed"
+    WEIGH = "weigh"
+    UVB_CHANGE = "uvb_change"
+    HATCH = "hatch"
+    LOW_STOCK = "low_stock"
+    CRICKET_BATCH_AGE = "cricket_batch_age"
+    CUSTOM = "custom"
