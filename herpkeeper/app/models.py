@@ -837,9 +837,28 @@ class StockMovement(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class BackupRun(Base):
+    """One attempt at copying the database out, successful or not.
+
+    Kept so the panel can say when the collection was last safe, and so a NAS
+    that has been unreachable for a week is visible rather than silent.
+    """
+
+    __tablename__ = "backup_run"
+    __table_args__ = (Index("ix_backup_run_started", "started_at"),)
+
+    started_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, default=_now)
+    finished_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, default=_now)
+    path: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    bytes_written: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    removed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 __all__ = [
     "Animal",
     "AnimalGene",
+    "BackupRun",
     "Base",
     "BoxModel",
     "Cabinet",

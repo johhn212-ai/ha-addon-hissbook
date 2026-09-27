@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:31+0200\n"
+"POT-Creation-Date: 2026-09-28 00:50+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -464,8 +464,39 @@ msgstr "Zpět na přehled"
 msgid "Reptile collection, breeding and feeder colony records"
 msgstr "Evidence chovu plazů, odchovů a krmných chovů"
 
-msgid "The screens of the first phase are being built. Nothing is recorded yet."
-msgstr "Obrazovky první fáze se teprve staví. Zatím se nic neeviduje."
+msgid "Backup"
+msgstr "Záloha"
+
+#, python-format
+msgid "The collection was copied to the share on %(when)s."
+msgstr "Evidence byla zkopírovaná na sdílené úložiště %(when)s."
+
+#, python-format
+msgid ""
+"It runs every night at half past two. %(count)s older copies were cleared"
+" out."
+msgstr "Běží každou noc o půl třetí. Starších kopií se smazalo: %(count)s."
+
+#, python-format
+msgid "The backup on %(when)s did not work."
+msgstr "Záloha %(when)s se nepovedla."
+
+#, python-format
+msgid "The last one that did was on %(when)s."
+msgstr "Poslední povedená byla %(when)s."
+
+msgid "There has never been one that did."
+msgstr "Zatím se nepovedla ani jedna."
+
+msgid ""
+"Check that the storage share is connected and that backup_path points "
+"into it."
+msgstr "Zkontroluj, že je sdílené úložiště připojené a že do něj míří backup_path."
+
+msgid ""
+"Nothing has been backed up yet. The first copy is made tonight at half "
+"past two."
+msgstr "Zatím se nic nezálohovalo. První kopie vznikne dnes v noci o půl třetí."
 
 msgid "Edit"
 msgstr "Upravit"

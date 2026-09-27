@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     # file, which is not necessarily where the photos are kept.
     housing_file: Path = Path("/share/herpkeeper/housing.yaml")
     backup_keep_days: int = Field(default=14, ge=1, le=365)
+    # Off in tests and in a throwaway container: a background task that wakes
+    # in the small hours has no business in a test run.
+    scheduled_backup: bool = True
     notify_service: str = ""
     cricket_max_age_days: int = Field(default=14, ge=1, le=90)
 
