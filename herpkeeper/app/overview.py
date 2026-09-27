@@ -1,0 +1,192 @@
+"""What a keeper wants to know without opening anything: what needs doing.
+
+The dashboard is the first screen after the sidebar, so it answers the three
+questions that are asked standing in the doorway with a mug of coffee: who is
+due to be fed, is anything reading wrong, and is the collection backed up.
+
+Everything here is derived rather than stored. Nothing is written by this
+module, and a figure that cannot be worked out is left out rather than guessed
+at: an animal whose species has no interval, or one that has never been fed,
+appears as its own case instead of being folded into the count of what is due.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
+from typing import Final
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.backup import last_run, last_success
+from app.entities import resolve_for_enclosure
+from app.enums import AnimalStatus, EventType
+from app.ha_client import HomeAssistant, get_client
+from app.models import Animal, BackupRun, Cabinet, Enclosure, Event, Rack, Species
+from app.readings import Reading, readings_for
+
+# An animal whose status says it is not being kept for feeding is not overdue.
+NOT_FED: Final[frozenset[AnimalStatus]] = frozenset({AnimalStatus.SOLD, AnimalStatus.DECEASED})
+# Juveniles eat on the shorter interval; everything else on the adult one.
+YOUNG: Final[frozenset[AnimalStatus]] = frozenset({AnimalStatus.JUVENILE})
+
+
+@dataclass(frozen=True)
+class Due:
+    """One animal and when it was last fed."""
+
+    animal: Animal
+    species: Species
+    enclosure: Enclosure | None
+    last_fed: datetime | None
+    interval_days: int
+
+    @property
+    def due_on(self) -> date | None:
+        """The day it should next be offered food."""
+        if self.last_fed is None:
+            return None
+        return (self.last_fed + timedelta(days=self.interval_days)).date()
+
+    def overdue_days(self, today: date) -> int:
+        """How many days past due it is; zero when it is due today."""
+        due = self.due_on
+        return 0 if due is None else max(0, (today - due).days)
+
+    @property
+    def never(self) -> bool:
+        """Whether there is no feeding on record at all."""
+        return self.last_fed is None
+
+
+@dataclass(frozen=True)
+class Wrong:
+    """One place reading outside what it should ever read."""
+
+    enclosure: Enclosure
+    reading: Reading
+
+
+@dataclass
+class Overview:
+    """Everything the first screen shows."""
+
+    due: list[Due] = field(default_factory=list)
+    never_fed: list[Due] = field(default_factory=list)
+    wrong: list[Wrong] = field(default_factory=list)
+    animals: int = 0
+    places: int = 0
+    occupied: int = 0
+    cabinets: int = 0
+    racks: int = 0
+    last_backup: BackupRun | None = None
+    last_good_backup: BackupRun | None = None
+    readings_known: bool = False
+
+    @property
+    def free(self) -> int:
+        """How many places are standing empty."""
+        return max(0, self.places - self.occupied)
+
+
+def _interval_for(animal: Animal, species: Species) -> int:
+    if animal.status in YOUNG:
+        return species.feed_interval_juvenile_days
+    return species.feed_interval_adult_days
+
+
+def _last_feed_by_animal(session: Session) -> dict[int, datetime]:
+    """Return when each animal last took food, ignoring refusals."""
+    latest: dict[int, datetime] = {}
+    for event in session.scalars(
+        select(Event).where(Event.type == EventType.FEED).order_by(Event.ts)
+    ):
+        if event.animal_id is None or not event.payload.get("accepted", True):
+            continue
+        latest[event.animal_id] = event.ts
+    return latest
+
+
+def feeding_due(session: Session, today: date | None = None) -> tuple[list[Due], list[Due]]:
+    """Return what is due to be fed, and what has never been fed at all."""
+    day = today or datetime.now(UTC).date()
+    species_by_id = {item.id: item for item in session.scalars(select(Species))}
+    fed = _last_feed_by_animal(session)
+
+    due: list[Due] = []
+    never: list[Due] = []
+    for animal in session.scalars(select(Animal).where(Animal.deleted_at.is_(None))):
+        if animal.status in NOT_FED:
+            continue
+        species = species_by_id.get(animal.species_id)
+        if species is None:
+            continue
+        entry = Due(
+            animal=animal,
+            species=species,
+            enclosure=session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
+            last_fed=fed.get(animal.id),
+            interval_days=_interval_for(animal, species),
+        )
+        if entry.never:
+            never.append(entry)
+        elif entry.due_on is not None and entry.due_on <= day:
+            due.append(entry)
+
+    due.sort(key=lambda item: item.due_on or day)
+    never.sort(key=lambda item: item.animal.uid)
+    return due, never
+
+
+def out_of_range(session: Session, client: HomeAssistant | None = None) -> list[Wrong]:
+    """Return every place whose reading is outside what it should ever read."""
+    source = client or get_client()
+    if not source.answered:
+        return []
+    wrong: list[Wrong] = []
+    for enclosure in session.scalars(select(Enclosure)):
+        entities = resolve_for_enclosure(session, enclosure)
+        if not entities:
+            continue
+        for reading in readings_for(session, enclosure, entities, client=source):
+            if reading.wrong:
+                wrong.append(Wrong(enclosure=enclosure, reading=reading))
+    return wrong
+
+
+def _counted(session: Session) -> tuple[int, int]:
+    """Return how many places there are and how many hold an animal."""
+    places = list(session.scalars(select(Enclosure)))
+    occupied = {
+        animal.enclosure_id
+        for animal in session.scalars(
+            select(Animal).where(Animal.deleted_at.is_(None), Animal.enclosure_id.is_not(None))
+        )
+    }
+    return len(places), len(occupied)
+
+
+def build(
+    session: Session, today: date | None = None, client: HomeAssistant | None = None
+) -> Overview:
+    """Gather everything the first screen shows, in one pass."""
+    source = client or get_client()
+    due, never = feeding_due(session, today)
+    places, occupied = _counted(session)
+    return Overview(
+        due=due,
+        never_fed=never,
+        wrong=out_of_range(session, source),
+        animals=len(list(session.scalars(select(Animal).where(Animal.deleted_at.is_(None))))),
+        places=places,
+        occupied=occupied,
+        cabinets=len(list(session.scalars(select(Cabinet)))),
+        racks=len(list(session.scalars(select(Rack)))),
+        last_backup=last_run(session),
+        last_good_backup=last_success(session),
+        readings_known=source.answered,
+    )
+
+
+__all__ = ["Due", "Overview", "Wrong", "build", "feeding_due", "out_of_range"]

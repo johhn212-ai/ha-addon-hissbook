@@ -21,7 +21,15 @@ METHOD_MAP: Final[list[tuple[str, str]]] = [
 OPTIONS_MAP: Final[dict[str, dict[str, str]]] = {
     "app/templates/**.html": {"extensions": "jinja2.ext.i18n"},
 }
-KEYWORDS: Final[dict[str, None]] = {"_": None, "gettext": None, "N_": None}
+# ngettext takes two source strings, the singular and the plural; without it
+# here every {% trans %}{% pluralize %} block would look like a message the
+# catalogue had invented.
+KEYWORDS: Final[dict[str, object]] = {
+    "_": None,
+    "gettext": None,
+    "N_": None,
+    "ngettext": (1, 2),
+}
 
 
 def _source_messages() -> set[str]:
@@ -40,10 +48,26 @@ def _source_messages() -> set[str]:
     return messages
 
 
+def _incomplete(translation: str | tuple[str, ...]) -> bool:
+    """Whether anything is still to be translated, plural forms included."""
+    if isinstance(translation, tuple):
+        return not all(translation)
+    return not translation
+
+
 def _catalogue_messages(path: Path) -> set[str]:
+    """Every source string in a catalogue, plural forms counted one by one."""
     with path.open("rb") as handle:
         catalogue = read_po(handle)
-    return {str(message.id) for message in catalogue if message.id}
+    messages: set[str] = set()
+    for message in catalogue:
+        if not message.id:
+            continue
+        if isinstance(message.id, tuple):
+            messages.update(str(part) for part in message.id)
+        else:
+            messages.add(str(message.id))
+    return messages
 
 
 def test_template_matches_the_source() -> None:
@@ -67,8 +91,27 @@ def test_catalogue_has_no_gaps(language: str) -> None:
     with path.open("rb") as handle:
         catalogue = read_po(handle)
 
-    missing = sorted(str(message.id) for message in catalogue if message.id and not message.string)
+    missing = sorted(
+        str(message.id) for message in catalogue if message.id and _incomplete(message.string)
+    )
     fuzzy = sorted(str(message.id) for message in catalogue if message.id and message.fuzzy)
 
     assert not missing, f"untranslated {language} strings: {missing}"
     assert not fuzzy, f"fuzzy {language} strings: {fuzzy}"
+
+
+@pytest.mark.parametrize("language", TRANSLATED_LANGUAGES)
+def test_a_plural_carries_every_form_the_language_has(language: str) -> None:
+    """Czech has three forms. Two filled in and one empty reads like a child."""
+    path = LOCALES_DIR / language / "LC_MESSAGES" / "messages.po"
+    with path.open("rb") as handle:
+        catalogue = read_po(handle)
+    expected = catalogue.num_plurals
+
+    short = {
+        str(message.id): message.string
+        for message in catalogue
+        if message.id and message.pluralizable and len(message.string) != expected
+    }
+
+    assert not short, f"{language} plurals with the wrong number of forms: {short}"

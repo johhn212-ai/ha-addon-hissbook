@@ -21,8 +21,9 @@ from app.i18n import (
 from app.settings import get_settings
 from tests.conftest import ClientFactory
 
-CZECH_LEAD = "Evidence chovu plazů"
-ENGLISH_LEAD = "Reptile collection"
+# The heading of the first screen, in each language.
+CZECH_LEAD = "Přehled"
+ENGLISH_LEAD = "Overview"
 
 
 @pytest.mark.parametrize(

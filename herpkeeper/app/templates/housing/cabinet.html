@@ -46,7 +46,7 @@
             <td>
               {% if rect.rack %}
               <a href="{{ path('housing_rack', rack_id=rect.rack.id) }}">{{ rect.compartment.label or rect.rack.name }}</a>
-              <span class="muted">· {{ rect.boxes|length }} {{ _("boxes") }}{% if rect.reserve_mm %}, {{ _("%(mm)s mm spare", mm=rect.reserve_mm) }}{% endif %}</span>
+              <span class="muted">· {% trans count=rect.boxes|length %}{{ count }} box{% pluralize %}{{ count }} boxes{% endtrans %}{% if rect.reserve_mm %}, {{ _("%(mm)s mm spare", mm=rect.reserve_mm) }}{% endif %}</span>
               {% elif rect.enclosure %}
               <a href="{{ path('housing_enclosure', enclosure_id=rect.enclosure.id) }}">{{ rect.compartment.label or rect.enclosure.name }}</a>
               {% if rect.animal %}<span class="muted">· {{ rect.animal.name or rect.animal.uid }}</span>{% endif %}

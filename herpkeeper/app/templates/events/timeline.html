@@ -57,7 +57,7 @@
     {% endfor %}
   </ul>
   {% if shown == page_size %}
-  <p class="muted">{{ _("The %(count)s most recent entries are shown.", count=page_size) }}</p>
+  <p class="muted">{% trans count=page_size %}The most recent entry is shown.{% pluralize %}The {{ count }} most recent entries are shown.{% endtrans %}</p>
   {% endif %}
   {% else %}
   <div class="empty">

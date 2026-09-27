@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.11\n"
+"Project-Id-Version: HerpKeeper 0.0.13\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:00+0200\n"
+"POT-Creation-Date: 2026-09-28 01:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -456,7 +456,73 @@ msgstr ""
 msgid "Back to the overview"
 msgstr ""
 
-msgid "Reptile collection, breeding and feeder colony records"
+msgid "Overview"
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal"
+msgid_plural "%(count)s animals"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(occupied)s of %(count)s place taken"
+msgid_plural "%(occupied)s of %(count)s places taken"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Reading wrong now"
+msgstr ""
+
+msgid "too low"
+msgstr ""
+
+msgid "too high"
+msgstr ""
+
+msgid "To feed"
+msgstr ""
+
+msgid "All animals"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day late"
+msgid_plural "%(count)s days late"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "today"
+msgstr ""
+
+msgid "Fed"
+msgstr ""
+
+msgid "Nothing is due today."
+msgstr ""
+
+msgid "Never fed"
+msgstr ""
+
+msgid "A feeding has never been recorded for these, so nothing can be due yet."
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Cabinets"
+msgstr ""
+
+msgid "Racks"
+msgstr ""
+
+msgid "Free places"
+msgstr ""
+
+msgid "Home Assistant has not answered yet, so no readings are shown."
+msgstr ""
+
+msgid "Everything that is measured is within range."
 msgstr ""
 
 msgid "Backup"
@@ -466,11 +532,14 @@ msgstr ""
 msgid "The collection was copied to the share on %(when)s."
 msgstr ""
 
-#, python-format
-msgid ""
-"It runs every night at half past two. %(count)s older copies were cleared"
-" out."
+msgid "It runs every night at half past two."
 msgstr ""
+
+#, python-format
+msgid "%(count)s older copy was cleared out."
+msgid_plural "%(count)s older copies were cleared out."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "The backup on %(when)s did not work."
@@ -660,8 +729,10 @@ msgid "Remove this entry for good?"
 msgstr ""
 
 #, python-format
-msgid "The %(count)s most recent entries are shown."
-msgstr ""
+msgid "The most recent entry is shown."
+msgid_plural "The %(count)s most recent entries are shown."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Nothing recorded yet"
 msgstr ""
@@ -700,8 +771,11 @@ msgstr ""
 msgid "Floor at"
 msgstr ""
 
-msgid "boxes"
-msgstr ""
+#, python-format
+msgid "%(count)s box"
+msgid_plural "%(count)s boxes"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%(mm)s mm spare"
@@ -741,12 +815,6 @@ msgid "Should read"
 msgstr ""
 
 msgid "Attached to"
-msgstr ""
-
-msgid "too low"
-msgstr ""
-
-msgid "too high"
 msgstr ""
 
 msgid "inherited"
@@ -846,12 +914,11 @@ msgstr ""
 msgid "That file is not text this panel can read. Save it as UTF-8."
 msgstr ""
 
-msgid "Cabinets"
-msgstr ""
-
 #, python-format
-msgid "%(count)s compartments"
-msgstr ""
+msgid "%(count)s compartment"
+msgid_plural "%(count)s compartments"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Racks on their own"
 msgstr ""
@@ -861,8 +928,16 @@ msgid "Grid of %(name)s"
 msgstr ""
 
 #, python-format
-msgid "%(shelves)s shelves × %(columns)s columns"
-msgstr ""
+msgid "%(count)s shelf"
+msgid_plural "%(count)s shelves"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s column"
+msgid_plural "%(count)s columns"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Outside a cabinet"
 msgstr ""
@@ -957,9 +1032,6 @@ msgid "Undo"
 msgstr ""
 
 msgid "Taken back."
-msgstr ""
-
-msgid "Fed"
 msgstr ""
 
 msgid "Refused"

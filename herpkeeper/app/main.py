@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from typing import Final
 
 from fastapi import FastAPI, Request
@@ -12,8 +13,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import __version__, scheduler
-from app.backup import last_run, last_success
+from app import __version__, overview, scheduler
 from app.db import session_scope
 from app.errors import register_error_handlers
 from app.i18n import load_catalogues
@@ -92,17 +92,9 @@ def create_app() -> FastAPI:
 
     @application.get("/", response_class=HTMLResponse, name="index", include_in_schema=False)
     async def index(request: Request) -> HTMLResponse:
-        """Serve the add-on panel.
-
-        The overview proper is its own task; until then the panel says the one
-        thing a keeper cannot find out any other way, which is whether the
-        collection is backed up.
-        """
+        """Serve the overview: what needs doing, what is wrong, what is safe."""
         with session_scope() as session:
-            context = {
-                "last_backup": last_run(session),
-                "last_good_backup": last_success(session),
-            }
+            context = {"view": overview.build(session), "today": datetime.now(UTC).date()}
         return templates.TemplateResponse(request=request, name="index.html", context=context)
 
     return application

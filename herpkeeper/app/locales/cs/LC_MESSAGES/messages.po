@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:00+0200\n"
+"POT-Creation-Date: 2026-09-28 01:22+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -461,8 +461,77 @@ msgstr "Přihlášen jako"
 msgid "Back to the overview"
 msgstr "Zpět na přehled"
 
-msgid "Reptile collection, breeding and feeder colony records"
-msgstr "Evidence chovu plazů, odchovů a krmných chovů"
+msgid "Overview"
+msgstr "Přehled"
+
+#, python-format
+msgid "%(count)s animal"
+msgid_plural "%(count)s animals"
+msgstr[0] "%(count)s zvíře"
+msgstr[1] "%(count)s zvířata"
+msgstr[2] "%(count)s zvířat"
+
+#, python-format
+msgid "%(occupied)s of %(count)s place taken"
+msgid_plural "%(occupied)s of %(count)s places taken"
+msgstr[0] "obsazeno %(occupied)s z %(count)s místa"
+msgstr[1] "obsazeno %(occupied)s ze %(count)s míst"
+msgstr[2] "obsazeno %(occupied)s ze %(count)s míst"
+
+msgid "Reading wrong now"
+msgstr "Právě mimo rozsah"
+
+msgid "too low"
+msgstr "moc nízko"
+
+msgid "too high"
+msgstr "moc vysoko"
+
+msgid "To feed"
+msgstr "Ke krmení"
+
+msgid "All animals"
+msgstr "Všechna zvířata"
+
+#, python-format
+msgid "%(count)s day late"
+msgid_plural "%(count)s days late"
+msgstr[0] "%(count)s den po termínu"
+msgstr[1] "%(count)s dny po termínu"
+msgstr[2] "%(count)s dní po termínu"
+
+msgid "today"
+msgstr "dnes"
+
+msgid "Fed"
+msgstr "Nakrmeno"
+
+msgid "Nothing is due today."
+msgstr "Dnes nic nečeká."
+
+msgid "Never fed"
+msgstr "Nikdy nekrmeno"
+
+msgid "A feeding has never been recorded for these, so nothing can be due yet."
+msgstr "U těchhle zatím nebylo zapsané žádné krmení, takže nemá co být po termínu."
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Cabinets"
+msgstr "Skříně"
+
+msgid "Racks"
+msgstr "Racky"
+
+msgid "Free places"
+msgstr "Volná místa"
+
+msgid "Home Assistant has not answered yet, so no readings are shown."
+msgstr "Home Assistant zatím neodpověděl, takže se nezobrazují žádné hodnoty."
+
+msgid "Everything that is measured is within range."
+msgstr "Všechno měřené je v rozsahu."
 
 msgid "Backup"
 msgstr "Záloha"
@@ -471,11 +540,15 @@ msgstr "Záloha"
 msgid "The collection was copied to the share on %(when)s."
 msgstr "Evidence byla zkopírovaná na sdílené úložiště %(when)s."
 
+msgid "It runs every night at half past two."
+msgstr "Běží každou noc o půl třetí."
+
 #, python-format
-msgid ""
-"It runs every night at half past two. %(count)s older copies were cleared"
-" out."
-msgstr "Běží každou noc o půl třetí. Starších kopií se smazalo: %(count)s."
+msgid "%(count)s older copy was cleared out."
+msgid_plural "%(count)s older copies were cleared out."
+msgstr[0] "Smazala se %(count)s starší kopie."
+msgstr[1] "Smazaly se %(count)s starší kopie."
+msgstr[2] "Smazalo se %(count)s starších kopií."
 
 #, python-format
 msgid "The backup on %(when)s did not work."
@@ -667,8 +740,11 @@ msgid "Remove this entry for good?"
 msgstr "Opravdu záznam nadobro smazat?"
 
 #, python-format
-msgid "The %(count)s most recent entries are shown."
-msgstr "Zobrazeno posledních %(count)s záznamů."
+msgid "The most recent entry is shown."
+msgid_plural "The %(count)s most recent entries are shown."
+msgstr[0] "Zobrazen poslední záznam."
+msgstr[1] "Zobrazeny poslední %(count)s záznamy."
+msgstr[2] "Zobrazeno posledních %(count)s záznamů."
 
 msgid "Nothing recorded yet"
 msgstr "Zatím nic zapsaného"
@@ -707,8 +783,12 @@ msgstr "Světlý rozměr"
 msgid "Floor at"
 msgstr "Dno ve výšce"
 
-msgid "boxes"
-msgstr "boxů"
+#, python-format
+msgid "%(count)s box"
+msgid_plural "%(count)s boxes"
+msgstr[0] "%(count)s box"
+msgstr[1] "%(count)s boxy"
+msgstr[2] "%(count)s boxů"
 
 #, python-format
 msgid "%(mm)s mm spare"
@@ -749,12 +829,6 @@ msgstr "Má být"
 
 msgid "Attached to"
 msgstr "Přiřazeno k"
-
-msgid "too low"
-msgstr "moc nízko"
-
-msgid "too high"
-msgstr "moc vysoko"
 
 msgid "inherited"
 msgstr "zděděno"
@@ -861,12 +935,12 @@ msgstr "Tenhle soubor je mnohem větší než popis ustájení. Vyber ten soubor
 msgid "That file is not text this panel can read. Save it as UTF-8."
 msgstr "Tenhle soubor není text, který panel přečte. Ulož ho v kódování UTF-8."
 
-msgid "Cabinets"
-msgstr "Skříně"
-
 #, python-format
-msgid "%(count)s compartments"
-msgstr "%(count)s přihrádek"
+msgid "%(count)s compartment"
+msgid_plural "%(count)s compartments"
+msgstr[0] "%(count)s přihrádka"
+msgstr[1] "%(count)s přihrádky"
+msgstr[2] "%(count)s přihrádek"
 
 msgid "Racks on their own"
 msgstr "Samostatné racky"
@@ -876,8 +950,18 @@ msgid "Grid of %(name)s"
 msgstr "Mřížka %(name)s"
 
 #, python-format
-msgid "%(shelves)s shelves × %(columns)s columns"
-msgstr "%(shelves)s polic × %(columns)s sloupců"
+msgid "%(count)s shelf"
+msgid_plural "%(count)s shelves"
+msgstr[0] "%(count)s police"
+msgstr[1] "%(count)s police"
+msgstr[2] "%(count)s polic"
+
+#, python-format
+msgid "%(count)s column"
+msgid_plural "%(count)s columns"
+msgstr[0] "%(count)s sloupec"
+msgstr[1] "%(count)s sloupce"
+msgstr[2] "%(count)s sloupců"
 
 msgid "Outside a cabinet"
 msgstr "Mimo skříň"
@@ -977,9 +1061,6 @@ msgstr "Vrátit"
 
 msgid "Taken back."
 msgstr "Vráceno zpět."
-
-msgid "Fed"
-msgstr "Nakrmeno"
 
 msgid "Refused"
 msgstr "Odmítl"
