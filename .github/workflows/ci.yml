@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: herpkeeper
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.12.19"
+          enable-cache: true
+          cache-dependency-glob: herpkeeper/uv.lock
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Ruff lint
+        run: uv run ruff check --output-format=github .
+
+      - name: Ruff format
+        run: uv run ruff format --check .
+
+      - name: Pytest
+        run: uv run pytest
+
+  version:
+    name: Version consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Compare declared versions
+        run: bash scripts/check-version.sh
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks
+        run: |
+          docker run --rm --volume "${{ github.workspace }}:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git --no-banner --redact --log-opts=--all /repo
+
+  image:
+    name: Build image and probe /health
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the add-on image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./herpkeeper
+          build-args: BUILD_FROM=python:3.12-slim-bookworm
+          load: true
+          push: false
+          tags: herpkeeper:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Probe the health endpoint
+        run: |
+          set -euo pipefail
+          docker run --detach --name herpkeeper-ci --publish 8099:8099 herpkeeper:ci
+          for _ in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:8099/health \
+                | grep --quiet '"status":"ok"'; then
+              echo "health endpoint answered"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "health endpoint did not answer in time" >&2
+          docker logs herpkeeper-ci >&2
+          exit 1
+
+      - name: Remove the container
+        if: always()
+        run: docker rm --force herpkeeper-ci || true
