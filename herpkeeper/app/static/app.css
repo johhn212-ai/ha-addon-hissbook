@@ -451,6 +451,8 @@ a { color: var(--sand); }
 }
 
 .elevation.tall { max-height: 76vh; }
+/* Beside a table rather than as the point of the page. */
+.elevation.compact { max-height: 34vh; }
 .elevation a { cursor: pointer; }
 
 /* Shapes of a drawing. Colour lives here, never in the markup. */
