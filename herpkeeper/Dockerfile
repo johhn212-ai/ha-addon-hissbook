@@ -1,0 +1,39 @@
+# syntax=docker/dockerfile:1
+ARG BUILD_FROM=python:3.12-slim-bookworm
+
+FROM ghcr.io/astral-sh/uv:0.12.19 AS uv
+
+FROM ${BUILD_FROM}
+
+COPY --from=uv /uv /bin/uv
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:${PATH}"
+
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
+
+COPY app ./app
+
+EXPOSE 8099
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=4).read()"]
+
+CMD ["uvicorn", "app.main:app", \
+     "--host", "0.0.0.0", \
+     "--port", "8099", \
+     "--workers", "1", \
+     "--proxy-headers", \
+     "--forwarded-allow-ips", "172.30.32.2"]

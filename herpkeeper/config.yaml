@@ -24,8 +24,8 @@ options:
   language: auto
   timezone: ""
   currency: CZK
-  media_path: /share/herpkeeper
-  backup_path: /share/herpkeeper/backup
+  media_path: /share/nas/herpkeeper/media
+  backup_path: /share/nas/herpkeeper/backup
   backup_keep_days: 14
   notify_service: ""
   cricket_max_age_days: 14
