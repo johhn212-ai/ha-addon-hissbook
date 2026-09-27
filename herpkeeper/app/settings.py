@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     )
 
     language: Literal["auto", "cs", "en"] = "auto"
+    # auto follows whatever the phone or the desktop is set to, which is what
+    # Home Assistant's own theme follows too.
+    theme: Literal["auto", "light", "dark"] = "auto"
     timezone: str = ""
     currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
     database_path: Path = Path("/data/herpkeeper.db")

@@ -281,3 +281,33 @@ def test_the_overview_names_a_rack_instead_of_drawing_its_boxes(
     assert "RA-1A" not in overview.text
     assert "36 / 0" in overview.text
     assert "RA-1A" in detail.text
+
+
+def test_a_missing_description_names_what_is_in_the_folder(
+    build_client: ClientFactory, tmp_path: Path
+) -> None:
+    """Wrong name or wrong folder is the same question; this answers both."""
+    folder = tmp_path / "share" / "herpkeeper"
+    folder.mkdir(parents=True)
+    (folder / "herpkeeper-housing.yaml").write_text("version: 1\n", encoding="utf-8")
+    document = folder / "housing.yaml"
+
+    with build_client(env=ENGLISH | {"HERPKEEPER_HOUSING_FILE": str(document)}) as client:
+        response = _post(client, "/housing/import")
+        page = client.get(response.headers["location"])
+
+    assert "No description found" in page.text
+    assert "herpkeeper-housing.yaml" in page.text
+
+
+def test_a_path_the_addon_cannot_reach_says_the_folder_is_empty(
+    build_client: ClientFactory, tmp_path: Path
+) -> None:
+    """A path under the configuration folder is invisible to the add-on."""
+    document = tmp_path / "homeassistant" / "share" / "herpkeeper" / "housing.yaml"
+
+    with build_client(env=ENGLISH | {"HERPKEEPER_HOUSING_FILE": str(document)}) as client:
+        response = _post(client, "/housing/import")
+        page = client.get(response.headers["location"])
+
+    assert "the path has to start with /share" in page.text

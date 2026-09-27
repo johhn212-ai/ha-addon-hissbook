@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.9
+
+- The panel can be told to stay dark or light instead of following the phone
+  or the desktop it is opened on. The new `theme` option takes `auto`, `light`
+  or `dark`; `auto` is what it did before.
+- When the housing description is not where the setting points, the screen now
+  says what is actually in that folder, so a wrong file name and a wrong folder
+  can be told apart at a glance. If the folder holds nothing it says so and
+  reminds you that only the share is mounted into the add-on, which is why a
+  path under the configuration folder can never work.
+
 ## 0.0.8
 
 - Recording what happened is now one tap. The animal's card carries the five

@@ -40,6 +40,7 @@ from app.labels import (
     supplement_kind_label,
     zygosity_label,
 )
+from app.settings import get_settings
 from app.units import millimetres, range_label, tenths
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
@@ -58,6 +59,7 @@ def _request_context(request: Request) -> dict[str, Any]:
 
     return {
         "lang": state.get("language", DEFAULT_LANGUAGE),
+        "theme": get_settings().theme,
         "user": state.get("user") or "",
         "csrf_token": state.get("csrf_token", ""),
         "version": __version__,

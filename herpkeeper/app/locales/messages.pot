@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.7\n"
+"Project-Id-Version: HerpKeeper 0.0.8\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:01+0200\n"
+"POT-Creation-Date: 2026-09-28 00:14+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -771,6 +771,18 @@ msgstr ""
 
 #, python-format
 msgid "No description found at %(path)s."
+msgstr ""
+
+#, python-format
+msgid ""
+"What is in %(folder)s: %(files)s. Rename the file, or point the "
+"housing_file option at it."
+msgstr ""
+
+#, python-format
+msgid ""
+"There is nothing in %(folder)s. Only the share is mounted into the add-"
+"on, so the path has to start with /share."
 msgstr ""
 
 msgid "The description could not be read. The log says which figure is wrong."
