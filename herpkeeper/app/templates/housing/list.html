@@ -74,7 +74,7 @@
         <p class="uid">{{ entry.cabinet.width_mm }} × {{ entry.cabinet.height_mm }}{% if entry.cabinet.depth_front_mm %} × {{ entry.cabinet.depth_front_mm }}{% endif %} mm</p>
         {% if entry.room %}<p class="muted">{{ entry.room.name }}</p>{% endif %}
         <p class="muted">
-          {{ _("%(count)s compartments", count=entry.view.compartments|length) }} ·
+          {% trans count=entry.view.compartments|length %}{{ count }} compartment{% pluralize %}{{ count }} compartments{% endtrans %} ·
           {{ _("%(occupied)s of %(places)s", occupied=entry.view.occupied, places=entry.view.places) }}
         </p>
       </div>
@@ -99,7 +99,8 @@
         <h3>{{ entry.rack.label or entry.rack.name }}</h3>
         <p class="uid">{{ entry.view.width_mm }} × {{ entry.view.height_mm }} mm</p>
         <p class="muted">
-          {{ _("%(shelves)s shelves × %(columns)s columns", shelves=entry.rack.shelf_count, columns=entry.view.columns|length) }} ·
+          {% trans count=entry.rack.shelf_count %}{{ count }} shelf{% pluralize %}{{ count }} shelves{% endtrans %}
+          × {% trans count=entry.view.columns|length %}{{ count }} column{% pluralize %}{{ count }} columns{% endtrans %} ·
           {{ _("%(occupied)s of %(places)s", occupied=entry.view.occupied, places=entry.view.total) }}
         </p>
       </div>

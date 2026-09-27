@@ -12,6 +12,10 @@
 - An animal that has never been fed is its own list rather than a number folded
   into what is due: nothing can be overdue when nothing was ever recorded. Sold
   and deceased animals are due nothing at all.
+- Czech counts properly. The language has three forms and the panel was using
+  one of them for everything, so it read "1 zvířat" where a person says
+  "1 zvíře". Every place a number meets a noun now carries all three, and a
+  test refuses a plural with a form missing.
 - A place reading outside everything it should ever read is listed at the top,
   with what it reads and what it should. Silence from Home Assistant is not an
   alarm: before it has answered once, nothing is reported as wrong.

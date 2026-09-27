@@ -13,7 +13,8 @@
     <h1>{{ rack.label or rack.name }}</h1>
     <p class="subtitle">
       <span class="uid">{{ view.width_mm }} × {{ view.height_mm }} mm</span>
-      <span class="chip">{{ _("%(shelves)s shelves × %(columns)s columns", shelves=rack.shelf_count, columns=columns|length) }}</span>
+      <span class="chip">{% trans count=rack.shelf_count %}{{ count }} shelf{% pluralize %}{{ count }} shelves{% endtrans %}
+        × {% trans count=columns|length %}{{ count }} column{% pluralize %}{{ count }} columns{% endtrans %}</span>
       <span class="chip status-breeding">{{ _("%(occupied)s of %(places)s", occupied=view.occupied, places=view.total) }}</span>
     </p>
     {% if rack.location %}<p class="muted">{{ rack.location }}</p>{% endif %}

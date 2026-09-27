@@ -7,7 +7,8 @@
   <div>
     <h1>{{ _("Overview") }}</h1>
     <p class="muted">
-      {{ _("%(animals)s animals, %(occupied)s of %(places)s places taken", animals=view.animals, occupied=view.occupied, places=view.places) }}
+      {% trans count=view.animals %}{{ count }} animal{% pluralize %}{{ count }} animals{% endtrans %} ·
+      {% trans occupied=view.occupied, count=view.places %}{{ occupied }} of {{ count }} place taken{% pluralize %}{{ occupied }} of {{ count }} places taken{% endtrans %}
     </p>
   </div>
 </div>
@@ -52,7 +53,7 @@
         <span class="when uid">
           {% set late = item.overdue_days(today) %}
           {% if late > 0 %}
-          <span class="chip small warn-high">{{ _("%(days)s days late", days=late) }}</span>
+          <span class="chip small warn-high">{% trans count=late %}{{ count }} day late{% pluralize %}{{ count }} days late{% endtrans %}</span>
           {% else %}
           {{ _("today") }}
           {% endif %}
@@ -103,7 +104,8 @@
       <h2>{{ _("Backup") }}</h2>
       {% if view.last_backup and not view.last_backup.error %}
       <p>{{ _("The collection was copied to the share on %(when)s.", when=format_datetime(view.last_backup.finished_at, 'short')) }}</p>
-      <p class="muted">{{ _("It runs every night at half past two. %(count)s older copies were cleared out.", count=view.last_backup.removed) }}</p>
+      <p class="muted">{{ _("It runs every night at half past two.") }}
+        {% trans count=view.last_backup.removed %}{{ count }} older copy was cleared out.{% pluralize %}{{ count }} older copies were cleared out.{% endtrans %}</p>
       {% elif view.last_backup %}
       <div class="inline-error" role="alert">
         <span>
