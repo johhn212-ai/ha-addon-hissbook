@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.0.11
+
+- The database is copied to the storage share every night at half past two,
+  with SQLite's own backup rather than by copying bytes, because a database in
+  use cannot be copied file by file and still be a database. The copy is
+  checked before it replaces anything, so an interrupted backup never takes the
+  place of a good one, and copies older than `backup_keep_days` are cleared
+  out.
+- Every attempt is recorded, and the panel says which it was: when the
+  collection was last safely on the share, or that the backup is failing and
+  since when. A share that is not mounted used to leave no trace at all, which
+  looks exactly like a collection that is backed up.
+- A failed backup never brings the add-on down. A NAS asleep at half past two
+  is a recorded failure and another attempt the next night.
+- Home Assistant's own backup now folds the write-ahead log into the database
+  first, through `backup_pre`, so what it copies is the whole database.
+
 ## 0.0.10
 
 - The housing description can now be handed straight to the panel: choose the

@@ -12,7 +12,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import __version__
+from app import __version__, scheduler
+from app.backup import last_run, last_success
 from app.db import session_scope
 from app.errors import register_error_handlers
 from app.i18n import load_catalogues
@@ -38,7 +39,7 @@ class HealthResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Bring the database up to date, seed it and load the translations."""
+    """Bring the database up to date, seed it, and start the nightly backup."""
     load_catalogues()
     upgrade_to_head()
     with session_scope() as session:
@@ -49,7 +50,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         __version__,
         extra={"language": settings.language, "dev_mode": settings.dev_mode},
     )
-    yield
+    schedule = scheduler.start() if settings.scheduled_backup else None
+    try:
+        yield
+    finally:
+        await scheduler.stop(schedule)
 
 
 def create_app() -> FastAPI:
@@ -87,8 +92,18 @@ def create_app() -> FastAPI:
 
     @application.get("/", response_class=HTMLResponse, name="index", include_in_schema=False)
     async def index(request: Request) -> HTMLResponse:
-        """Serve the add-on panel."""
-        return templates.TemplateResponse(request=request, name="index.html")
+        """Serve the add-on panel.
+
+        The overview proper is its own task; until then the panel says the one
+        thing a keeper cannot find out any other way, which is whether the
+        collection is backed up.
+        """
+        with session_scope() as session:
+            context = {
+                "last_backup": last_run(session),
+                "last_good_backup": last_success(session),
+            }
+        return templates.TemplateResponse(request=request, name="index.html", context=context)
 
     return application
 

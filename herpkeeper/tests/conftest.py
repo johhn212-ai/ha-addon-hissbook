@@ -90,6 +90,7 @@ def build_client(
         client: tuple[str, int] = INGRESS_CLIENT,
     ) -> TestClient:
         monkeypatch.setenv("HERPKEEPER_DEV_MODE", "0")
+        monkeypatch.setenv("HERPKEEPER_SCHEDULED_BACKUP", "0")
         monkeypatch.setenv("HERPKEEPER_LANGUAGE", "auto")
         monkeypatch.setenv("HERPKEEPER_TIMEZONE", "Europe/Prague")
         for key, value in (env or {}).items():

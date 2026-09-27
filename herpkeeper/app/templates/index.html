@@ -4,7 +4,30 @@
 <section class="panel">
   <h1>HerpKeeper</h1>
   <p class="lead">{{ _("Reptile collection, breeding and feeder colony records") }}</p>
-  <p class="muted">{{ _("The screens of the first phase are being built. Nothing is recorded yet.") }}</p>
-  <p><a class="button" href="{{ path('animals_list') }}">{{ _("Animals") }}</a></p>
+  <p><a class="button" href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
+     <a class="button ghost" href="{{ path('housing_list') }}">{{ _("Housing") }}</a></p>
+</section>
+
+<section class="panel">
+  <h2>{{ _("Backup") }}</h2>
+  {% if last_backup and not last_backup.error %}
+  <p>{{ _("The collection was copied to the share on %(when)s.", when=format_datetime(last_backup.finished_at, 'short')) }}</p>
+  <p class="muted">{{ _("It runs every night at half past two. %(count)s older copies were cleared out.", count=last_backup.removed) }}</p>
+  {% elif last_backup %}
+  <div class="inline-error" role="alert">
+    <span>
+      {{ _("The backup on %(when)s did not work.", when=format_datetime(last_backup.started_at, 'short')) }}
+      {% if last_good_backup %}
+      {{ _("The last one that did was on %(when)s.", when=format_datetime(last_good_backup.finished_at, 'short')) }}
+      {% else %}
+      {{ _("There has never been one that did.") }}
+      {% endif %}
+    </span>
+  </div>
+  <p class="muted uid">{{ last_backup.error }}</p>
+  <p class="muted">{{ _("Check that the storage share is connected and that backup_path points into it.") }}</p>
+  {% else %}
+  <p class="muted">{{ _("Nothing has been backed up yet. The first copy is made tonight at half past two.") }}</p>
+  {% endif %}
 </section>
 {% endblock %}
