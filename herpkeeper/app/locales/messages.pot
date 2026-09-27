@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.7\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 23:22+0200\n"
+"POT-Creation-Date: 2026-09-28 00:01+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -319,6 +319,57 @@ msgstr ""
 msgid "not set"
 msgstr ""
 
+msgid "Feeding"
+msgstr ""
+
+msgid "Weight"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Shed"
+msgstr ""
+
+msgid "Defecation"
+msgstr ""
+
+msgid "Supplement"
+msgstr ""
+
+msgid "Health"
+msgstr ""
+
+msgid "UVB changed"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "live"
+msgstr ""
+
+msgid "prekilled"
+msgstr ""
+
+msgid "frozen and thawed"
+msgstr ""
+
+msgid "total length"
+msgstr ""
+
+msgid "straight carapace length"
+msgstr ""
+
+msgid "calcium"
+msgstr ""
+
+msgid "calcium with D3"
+msgstr ""
+
+msgid "multivitamin"
+msgstr ""
+
 msgid "This gene is linked to a neurological wobble."
 msgstr ""
 
@@ -471,6 +522,19 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
+#, python-format
+msgid "Weight of %(name)s over time"
+msgstr ""
+
+msgid "Lately"
+msgstr ""
+
+msgid "Everything"
+msgstr ""
+
+msgid "Nothing recorded yet."
+msgstr ""
+
 msgid "New animal"
 msgstr ""
 
@@ -550,6 +614,28 @@ msgid "Try a wider filter, or clear the filters."
 msgstr ""
 
 msgid "Add the first animal and it will show up here."
+msgstr ""
+
+msgid "Timeline"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Remove this entry for good?"
+msgstr ""
+
+#, python-format
+msgid "The %(count)s most recent entries are shown."
+msgstr ""
+
+msgid "Nothing recorded yet"
+msgstr ""
+
+msgid "Use the quick log on the animal's page."
 msgstr ""
 
 #, python-format
@@ -771,4 +857,110 @@ msgid "Probability in percent"
 msgstr ""
 
 msgid "Remove this gene"
+msgstr ""
+
+msgid "A weight is between 1 and 20000 grams."
+msgstr ""
+
+msgid "A length is between 1 and 10000 millimetres."
+msgstr ""
+
+msgid "A feeding is between 1 and 20 prey items."
+msgstr ""
+
+msgid ""
+"This entry is too old to be taken back. Remove it from the timeline "
+"instead."
+msgstr ""
+
+msgid "This entry is not complete."
+msgstr ""
+
+msgid "Quick log"
+msgstr ""
+
+#, python-format
+msgid "Recorded: %(what)s"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Taken back."
+msgstr ""
+
+msgid "Fed"
+msgstr ""
+
+msgid "Refused"
+msgstr ""
+
+msgid "Stool"
+msgstr ""
+
+msgid "Weight in grams"
+msgstr ""
+
+msgid "Record"
+msgstr ""
+
+msgid "Something else"
+msgstr ""
+
+msgid "Length in millimetres"
+msgstr ""
+
+msgid "Measured as"
+msgstr ""
+
+msgid "Symptom"
+msgstr ""
+
+msgid "Treatment"
+msgstr ""
+
+msgid "Prey"
+msgstr ""
+
+msgid "mouse, medium"
+msgstr ""
+
+msgid "Count"
+msgstr ""
+
+msgid "Offered"
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "no"
+msgstr ""
+
+msgid "took"
+msgstr ""
+
+msgid "refused"
+msgstr ""
+
+msgid "prey"
+msgstr ""
+
+msgid "in one piece"
+msgstr ""
+
+msgid "in pieces"
+msgstr ""
+
+msgid "No weighing yet. The first one starts the chart."
+msgstr ""
+
+msgid "One weighing so far."
+msgstr ""
+
+#, python-format
+msgid "%(count)s weighings, %(change)s g since the first."
 msgstr ""

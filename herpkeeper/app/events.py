@@ -1,0 +1,267 @@
+"""What is recorded about an animal, and what a payload of each kind must hold.
+
+An event is the small, frequent thing: fed, refused, shed, weighed, measured,
+a note. It is written from a phone standing in front of the rack, often with
+one thumb, so the writing side has to be short and forgiving and the reading
+side has to make sense a year later.
+
+Every kind of event carries a different payload, and the payload is validated
+by a model of its own rather than trusted because a form sent it. A weight of
+zero grams, a weight of forty kilograms, a length with no measure named, a
+supplement nobody gives — all are refused here, once, for every caller.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Any, Final
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from sqlalchemy import Select, select
+from sqlalchemy.orm import Session
+
+from app.enums import EventType, LengthMeasure, PreyState, SupplementKind
+from app.models import Animal, Enclosure, Event
+
+# A hatchling ball python weighs about 60 g and the heaviest reticulated
+# python on record is well under 200 kg, but a keeper's scale reads grams and
+# a slip of the thumb turns 600 into 6000. Twenty kilograms is above anything
+# kept in a rack and low enough to catch the slip.
+MIN_WEIGHT_G: Final[int] = 1
+MAX_WEIGHT_G: Final[int] = 20_000
+MIN_LENGTH_MM: Final[int] = 1
+MAX_LENGTH_MM: Final[int] = 10_000
+MAX_PREY_COUNT: Final[int] = 20
+MAX_TEXT: Final[int] = 200
+
+# How long the quick log offers to take a record back. Long enough to notice
+# the wrong button, short enough that the timeline is not rewritten later.
+UNDO_WINDOW: Final[timedelta] = timedelta(minutes=10)
+
+# Why a record was refused. The sentence a keeper reads is built in the
+# template from the code, so it can be translated and so nothing long or
+# unicode ends up in a redirect's query string.
+REASON_PAYLOAD: Final[str] = "payload"
+REASON_WEIGHT: Final[str] = "weight"
+REASON_LENGTH: Final[str] = "length"
+REASON_COUNT: Final[str] = "count"
+REASON_UNDO_LATE: Final[str] = "undo_late"
+REASON_SUBJECT: Final[str] = "subject"
+
+
+class Payload(BaseModel):
+    """What every payload has in common: nothing beyond what is declared."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class FeedPayload(Payload):
+    """A feeding, accepted or refused."""
+
+    count: int = Field(default=1, ge=1, le=MAX_PREY_COUNT)
+    accepted: bool = True
+    prey_state: PreyState = PreyState.FROZEN_THAWED
+    prey: str | None = Field(default=None, max_length=MAX_TEXT)
+    # The feeder colonies are built later; until then a feeding names its prey
+    # in words and these stay empty rather than pointing at rows that do not
+    # exist yet.
+    feeder_item_id: int | None = None
+    colony_id: int | None = None
+    litter_id: int | None = None
+
+
+class WeightPayload(Payload):
+    """A weighing, in whole grams, which is what a keeper's scale reads."""
+
+    grams: int = Field(ge=MIN_WEIGHT_G, le=MAX_WEIGHT_G)
+
+
+class LengthPayload(Payload):
+    """A measurement, in whole millimetres."""
+
+    mm: int = Field(ge=MIN_LENGTH_MM, le=MAX_LENGTH_MM)
+    measure: LengthMeasure = LengthMeasure.TOTAL
+
+
+class ShedPayload(Payload):
+    """A shed, whole or in pieces."""
+
+    complete: bool = True
+
+
+class DefecationPayload(Payload):
+    """That the animal has passed a stool. Nothing else needs saying."""
+
+
+class SupplementPayload(Payload):
+    """A supplement given."""
+
+    kind: SupplementKind = SupplementKind.CALCIUM
+
+
+class HealthPayload(Payload):
+    """Something wrong, and what was done about it."""
+
+    symptom: str = Field(min_length=1, max_length=MAX_TEXT)
+    treatment: str | None = Field(default=None, max_length=MAX_TEXT)
+
+
+class UvbChangePayload(Payload):
+    """A UVB tube replaced. Belongs to a place rather than an animal."""
+
+
+class NotePayload(Payload):
+    """A note. The note itself is a column of the event."""
+
+
+PAYLOADS: Final[dict[EventType, type[Payload]]] = {
+    EventType.FEED: FeedPayload,
+    EventType.WEIGHT: WeightPayload,
+    EventType.LENGTH: LengthPayload,
+    EventType.SHED: ShedPayload,
+    EventType.DEFECATION: DefecationPayload,
+    EventType.SUPPLEMENT: SupplementPayload,
+    EventType.HEALTH: HealthPayload,
+    EventType.UVB_CHANGE: UvbChangePayload,
+    EventType.NOTE: NotePayload,
+}
+
+# What a place can have recorded about it. An enclosure does not shed.
+PLACE_EVENTS: Final[frozenset[EventType]] = frozenset(
+    {EventType.UVB_CHANGE, EventType.HEALTH, EventType.NOTE}
+)
+
+
+class EventError(Exception):
+    """A record that cannot be stored, carrying the reason it was refused."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason
+
+
+def _reason_for(kind: EventType, error: ValidationError) -> str:
+    """Say which figure was wrong, so the screen can name it."""
+    fields = {str(item["loc"][0]) for item in error.errors() if item["loc"]}
+    if kind is EventType.WEIGHT and "grams" in fields:
+        return REASON_WEIGHT
+    if kind is EventType.LENGTH and "mm" in fields:
+        return REASON_LENGTH
+    if kind is EventType.FEED and "count" in fields:
+        return REASON_COUNT
+    return REASON_PAYLOAD
+
+
+def validate_payload(kind: EventType, values: dict[str, Any]) -> dict[str, Any]:
+    """Return the payload as it will be stored, or raise EventError."""
+    model = PAYLOADS[kind]
+    given = {key: value for key, value in values.items() if value not in (None, "")}
+    try:
+        payload = model.model_validate(given)
+    except ValidationError as error:
+        raise EventError(_reason_for(kind, error)) from error
+    return payload.model_dump(mode="json", exclude_none=True)
+
+
+def record(
+    session: Session,
+    kind: EventType,
+    *,
+    animal: Animal | None = None,
+    enclosure: Enclosure | None = None,
+    payload: dict[str, Any] | None = None,
+    note: str | None = None,
+    user: str | None = None,
+    ts: datetime | None = None,
+) -> Event:
+    """Write one event, with its payload checked first."""
+    if (animal is None) == (enclosure is None):
+        raise EventError(REASON_SUBJECT)
+    event = Event(
+        animal_id=animal.id if animal is not None else None,
+        enclosure_id=enclosure.id if enclosure is not None else None,
+        type=kind,
+        ts=ts or datetime.now(UTC),
+        payload=validate_payload(kind, payload or {}),
+        note=(note or None),
+        user=user or None,
+    )
+    session.add(event)
+    session.flush()
+    return event
+
+
+def can_undo(event: Event, now: datetime | None = None) -> bool:
+    """Whether the quick log may still take this record back."""
+    moment = now or datetime.now(UTC)
+    return moment - event.ts <= UNDO_WINDOW
+
+
+def undo(session: Session, event: Event, now: datetime | None = None) -> None:
+    """Take back a record made moments ago."""
+    if not can_undo(event, now):
+        raise EventError(REASON_UNDO_LATE)
+    session.delete(event)
+    session.flush()
+
+
+def timeline(animal_id: int, kinds: set[EventType] | None = None) -> Select[tuple[Event]]:
+    """Return the query for one animal's events, newest first."""
+    statement = select(Event).where(Event.animal_id == animal_id)
+    if kinds:
+        statement = statement.where(Event.type.in_(kinds))
+    return statement.order_by(Event.ts.desc(), Event.id.desc())
+
+
+def latest(session: Session, animal_id: int, kind: EventType) -> Event | None:
+    """Return the most recent event of one kind, if there is one."""
+    return session.scalar(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == kind)
+        .order_by(Event.ts.desc(), Event.id.desc())
+        .limit(1)
+    )
+
+
+@dataclass(frozen=True)
+class Weighing:
+    """One point of the weight history."""
+
+    at: datetime
+    grams: int
+
+
+def weight_series(session: Session, animal_id: int) -> list[Weighing]:
+    """Return every weighing of one animal, oldest first.
+
+    A payload that somehow holds no usable weight is skipped rather than
+    failing the chart: a broken record should not take the page down with it.
+    """
+    events = session.scalars(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == EventType.WEIGHT)
+        .order_by(Event.ts, Event.id)
+    )
+    series: list[Weighing] = []
+    for event in events:
+        grams = event.payload.get("grams")
+        try:
+            series.append(Weighing(at=event.ts, grams=int(grams)))  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            continue
+    return series
+
+
+def last_fed(session: Session, animal_id: int) -> Event | None:
+    """Return the last feeding the animal actually took."""
+    events = session.scalars(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == EventType.FEED)
+        .order_by(Event.ts.desc(), Event.id.desc())
+        .limit(20)
+    )
+    for event in events:
+        if event.payload.get("accepted", True):
+            return event
+    return None

@@ -1,0 +1,175 @@
+{# The five things a keeper does standing in front of the rack, one tap each. #}
+{% macro reason(code) %}
+{% if code == 'weight' %}{{ _("A weight is between 1 and 20000 grams.") }}
+{% elif code == 'length' %}{{ _("A length is between 1 and 10000 millimetres.") }}
+{% elif code == 'count' %}{{ _("A feeding is between 1 and 20 prey items.") }}
+{% elif code == 'undo_late' %}{{ _("This entry is too old to be taken back. Remove it from the timeline instead.") }}
+{% elif code %}{{ _("This entry is not complete.") }}
+{% endif %}
+{% endmacro %}
+
+{% macro quick_log(animal, logged=none, failed=none, failure=none, undone=false) %}
+<section class="panel quick">
+  <h2>{{ _("Quick log") }}</h2>
+
+  {% if logged %}
+  <div class="inline-error ok" role="status">
+    <span>{{ _("Recorded: %(what)s", what=event_type_label(logged.type)) }}</span>
+    <form method="post" action="{{ path('events_undo', event_id=logged.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost" type="submit">{{ _("Undo") }}</button>
+    </form>
+  </div>
+  {% elif undone %}
+  <div class="inline-error ok" role="status"><span>{{ _("Taken back.") }}</span></div>
+  {% elif failure %}
+  <div class="inline-error" role="alert"><span>{{ reason(failure) }}</span></div>
+  {% endif %}
+
+  <div class="taps">
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="feed">
+      <input type="hidden" name="accepted" value="true">
+      <button class="tap fed" type="submit">{{ _("Fed") }}</button>
+    </form>
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="feed">
+      <input type="hidden" name="accepted" value="false">
+      <button class="tap refused" type="submit">{{ _("Refused") }}</button>
+    </form>
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="shed">
+      <button class="tap" type="submit">{{ _("Shed") }}</button>
+    </form>
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="defecation">
+      <button class="tap" type="submit">{{ _("Stool") }}</button>
+    </form>
+  </div>
+
+  <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="type" value="weight">
+    <label class="field">
+      <span>{{ _("Weight in grams") }}</span>
+      <input type="number" name="grams" inputmode="numeric" min="1" max="20000" required
+             {% if failed == 'weight' %}autofocus{% endif %}>
+    </label>
+    <button class="button" type="submit">{{ _("Record") }}</button>
+  </form>
+
+  <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="type" value="note">
+    <label class="field">
+      <span>{{ _("Note") }}</span>
+      <input type="text" name="note" maxlength="500" required
+             {% if failed == 'note' %}autofocus{% endif %}>
+    </label>
+    <button class="button" type="submit">{{ _("Record") }}</button>
+  </form>
+
+  <details class="more">
+    <summary>{{ _("Something else") }}</summary>
+
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="length">
+      <label class="field">
+        <span>{{ _("Length in millimetres") }}</span>
+        <input type="number" name="mm" inputmode="numeric" min="1" max="10000" required>
+      </label>
+      <label class="field">
+        <span>{{ _("Measured as") }}</span>
+        <select name="measure">
+          {% for measure in length_measures %}
+          <option value="{{ measure.value }}">{{ length_measure_label(measure) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="button" type="submit">{{ _("Record") }}</button>
+    </form>
+
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="supplement">
+      <label class="field">
+        <span>{{ _("Supplement") }}</span>
+        <select name="kind">
+          {% for kind in supplement_kinds %}
+          <option value="{{ kind.value }}">{{ supplement_kind_label(kind) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="button" type="submit">{{ _("Record") }}</button>
+    </form>
+
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="health">
+      <label class="field">
+        <span>{{ _("Symptom") }}</span>
+        <input type="text" name="symptom" maxlength="200" required>
+      </label>
+      <label class="field">
+        <span>{{ _("Treatment") }}</span>
+        <input type="text" name="treatment" maxlength="200">
+      </label>
+      <button class="button" type="submit">{{ _("Record") }}</button>
+    </form>
+
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="feed">
+      <label class="field">
+        <span>{{ _("Prey") }}</span>
+        <input type="text" name="prey" maxlength="200" placeholder="{{ _("mouse, medium") }}">
+      </label>
+      <label class="field narrow">
+        <span>{{ _("Count") }}</span>
+        <input type="number" name="count" inputmode="numeric" min="1" max="20" value="1">
+      </label>
+      <label class="field">
+        <span>{{ _("Offered") }}</span>
+        <select name="prey_state">
+          {% for state in prey_states %}
+          <option value="{{ state.value }}">{{ prey_state_label(state) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field narrow">
+        <span>{{ _("Taken") }}</span>
+        <select name="accepted">
+          <option value="true">{{ _("yes") }}</option>
+          <option value="false">{{ _("no") }}</option>
+        </select>
+      </label>
+      <button class="button" type="submit">{{ _("Record") }}</button>
+    </form>
+  </details>
+</section>
+{% endmacro %}
+
+{% macro entry_line(entry) %}
+{%- if entry.type.value == 'feed' -%}
+  {% if entry.payload.get('accepted', true) %}{{ _("took") }}{% else %}{{ _("refused") }}{% endif %}
+  {{ entry.payload.get('count', 1) }}×
+  {{ entry.payload.get('prey') or _("prey") }}
+  <span class="muted">({{ prey_state_label(entry.payload.get('prey_state', 'frozen_thawed')) }})</span>
+{%- elif entry.type.value == 'weight' -%}
+  <span class="uid">{{ entry.payload.get('grams') }} g</span>
+{%- elif entry.type.value == 'length' -%}
+  <span class="uid">{{ entry.payload.get('mm') }} mm</span>
+  <span class="muted">{{ length_measure_label(entry.payload.get('measure', 'total')) }}</span>
+{%- elif entry.type.value == 'shed' -%}
+  {% if entry.payload.get('complete', true) %}{{ _("in one piece") }}{% else %}{{ _("in pieces") }}{% endif %}
+{%- elif entry.type.value == 'supplement' -%}
+  {{ supplement_kind_label(entry.payload.get('kind', 'calcium')) }}
+{%- elif entry.type.value == 'health' -%}
+  {{ entry.payload.get('symptom') }}{% if entry.payload.get('treatment') %} <span class="muted">· {{ entry.payload.get('treatment') }}</span>{% endif %}
+{%- endif -%}
+{% endmacro %}

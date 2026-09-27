@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.8
+
+- Recording what happened is now one tap. The animal's card carries the five
+  things a keeper does standing in front of the rack — fed, refused, shed,
+  stool — and a field each for a weight and a note. Every record can be taken
+  straight back: the answer says what was written and offers to undo it.
+- Behind the folded-away part of the quick log are the rest: a length with the
+  measurement it was taken by, a supplement, something wrong with the animal
+  and what was done about it, and a feeding described in full — what was
+  offered, how many, how it was offered and whether it was taken.
+- Every kind of record is checked against a shape of its own before it is
+  stored. A weight has to be between 1 and 20 000 grams, which catches both a
+  scale that had not settled and a thumb that typed 12000 for 1200; a length
+  between 1 and 10 000 millimetres; a feeding between one and twenty items. A
+  refused entry says which figure was wrong and writes nothing at all.
+- The timeline shows everything recorded about one animal, newest first,
+  narrowed to the kinds you tick. An entry can be removed from it for good,
+  because a history nobody can correct stops being used.
+- The card draws the weight history as a chart built on the server, with no
+  library fetched from anywhere. The three histories that break a naive chart
+  are handled: no weighing at all, exactly one, and a long run of identical
+  figures.
+
 ## 0.0.7
 
 - The add-on now knows where every animal actually sits. A room holds cabinets,

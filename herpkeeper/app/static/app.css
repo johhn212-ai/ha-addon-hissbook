@@ -576,3 +576,79 @@ a { color: var(--sand); }
   .rack-head, .rack-row { grid-template-columns: 2rem repeat(var(--rack-columns), minmax(0, 1fr)); }
   .slot-model { display: none; }
 }
+
+/* Quick log: the buttons a keeper hits standing in front of the rack, with
+   one thumb, in bad light. Nothing smaller than a fingertip. */
+.quick { display: grid; gap: 0.75rem; }
+
+.taps {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}
+
+.tap {
+  width: 100%;
+  min-height: 62px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tap:hover { border-color: var(--sand); }
+.tap.fed { background: color-mix(in srgb, var(--jade) 16%, var(--raised)); border-color: var(--jade); }
+.tap.refused { background: color-mix(in srgb, var(--rust) 14%, var(--raised)); border-color: var(--rust); }
+
+.tap-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.tap-row .field { flex: 1 1 9rem; }
+.tap-row .button { min-height: 44px; }
+
+.more > summary { cursor: pointer; color: var(--fg-muted); font-size: 0.85rem; padding: 0.35rem 0; }
+.more[open] { display: grid; gap: 0.75rem; }
+
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+
+.link { color: var(--sand); text-decoration: none; font-size: 0.85rem; }
+.link:hover { text-decoration: underline; }
+.link.danger { color: var(--rose); background: none; border: 0; cursor: pointer; font-family: inherit; }
+
+/* Timeline: when, what, and a way to take a wrong entry out. */
+.timeline li { display: flex; align-items: baseline; gap: 0.6rem; }
+.timeline .when { color: var(--fg-muted); font-size: 0.78rem; white-space: nowrap; }
+.timeline .what { flex: 1 1 auto; }
+.timeline .note { display: block; color: var(--fg-muted); }
+.timeline .by { font-size: 0.75rem; }
+.timeline.full li { padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+.timeline.full li:last-child { border-bottom: 0; }
+
+.chip.e-feed { background: color-mix(in srgb, var(--jade) 16%, transparent); }
+.chip.e-weight { background: color-mix(in srgb, var(--sky) 16%, transparent); }
+.chip.e-shed { background: color-mix(in srgb, var(--sand) 18%, transparent); }
+.chip.e-health { background: color-mix(in srgb, var(--rose) 16%, transparent); }
+
+.chip.toggle { cursor: pointer; }
+.chip.toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.chip.toggle.on { background: var(--sand-solid); color: var(--sand-ink); border-color: var(--sand-solid); }
+
+/* The weight chart. Drawn on the server, coloured here. */
+.chart { display: block; width: 100%; height: 220px; }
+.c-grid { stroke: var(--line); stroke-width: 1; }
+.c-tick { fill: var(--fg-muted); font-family: var(--mono); font-size: 13px; text-anchor: end; }
+.c-date { fill: var(--fg-muted); font-family: var(--mono); font-size: 13px; }
+.c-date.end { text-anchor: end; }
+.c-area { fill: color-mix(in srgb, var(--sky) 14%, transparent); stroke: none; }
+.c-line { fill: none; stroke: var(--sky); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.c-point { fill: var(--surface); stroke: var(--sky); stroke-width: 3; }
+.c-single { fill: var(--fg); font-family: var(--display); font-size: 17px; font-weight: 700; text-anchor: middle; }

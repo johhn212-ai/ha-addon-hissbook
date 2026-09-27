@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import Final
 
 from app.enums import (
@@ -11,12 +12,16 @@ from app.enums import (
     EnclosureKind,
     EntityRole,
     EntityScope,
+    EventType,
     HatchPrecision,
+    LengthMeasure,
     MaintenanceKind,
     Origin,
     PlacementReason,
+    PreyState,
     Season,
     Sex,
+    SupplementKind,
     Zygosity,
 )
 from app.i18n import DEFAULT_LANGUAGE, N_, get_language, gettext
@@ -208,6 +213,71 @@ def placement_reason_label(reason: PlacementReason) -> str:
 def season_label(season: Season) -> str:
     """Return the translated name of a season."""
     return gettext(_SEASON[season])
+
+
+_EVENT_TYPE: Final[dict[EventType, str]] = {
+    EventType.FEED: N_("Feeding"),
+    EventType.WEIGHT: N_("Weight"),
+    EventType.LENGTH: N_("Length"),
+    EventType.SHED: N_("Shed"),
+    EventType.DEFECATION: N_("Defecation"),
+    EventType.SUPPLEMENT: N_("Supplement"),
+    EventType.HEALTH: N_("Health"),
+    EventType.UVB_CHANGE: N_("UVB changed"),
+    EventType.NOTE: N_("Note"),
+}
+
+_PREY_STATE: Final[dict[PreyState, str]] = {
+    PreyState.LIVE: N_("live"),
+    PreyState.PREKILLED: N_("prekilled"),
+    PreyState.FROZEN_THAWED: N_("frozen and thawed"),
+}
+
+_LENGTH_MEASURE: Final[dict[LengthMeasure, str]] = {
+    LengthMeasure.TOTAL: N_("total length"),
+    LengthMeasure.STRAIGHT_CARAPACE: N_("straight carapace length"),
+}
+
+_SUPPLEMENT_KIND: Final[dict[SupplementKind, str]] = {
+    SupplementKind.CALCIUM: N_("calcium"),
+    SupplementKind.D3: N_("calcium with D3"),
+    SupplementKind.MULTIVITAMIN: N_("multivitamin"),
+}
+
+
+def _from_value[E: StrEnum](table: dict[E, str], enum: type[E], value: E | str) -> str:
+    """Look a label up by its enum member or by the value stored for it."""
+    try:
+        member = value if isinstance(value, enum) else enum(value)
+    except ValueError:
+        return str(value)
+    return gettext(table[member])
+
+
+def event_type_label(kind: EventType) -> str:
+    """Return the translated name of an event type."""
+    return gettext(_EVENT_TYPE[kind])
+
+
+def prey_state_label(state: PreyState | str) -> str:
+    """Return the translated name of how prey was offered.
+
+    A stored payload holds the plain value rather than the enum, so a screen
+    reading one back can pass the string straight in. An unknown value, which
+    only an old record or a hand-edited database can produce, is shown as it
+    stands rather than taking the page down.
+    """
+    return _from_value(_PREY_STATE, PreyState, state)
+
+
+def length_measure_label(measure: LengthMeasure | str) -> str:
+    """Return the translated name of a length measurement."""
+    return _from_value(_LENGTH_MEASURE, LengthMeasure, measure)
+
+
+def supplement_kind_label(kind: SupplementKind | str) -> str:
+    """Return the translated name of a supplement."""
+    return _from_value(_SUPPLEMENT_KIND, SupplementKind, kind)
 
 
 WOBBLE_WARNING: Final[str] = N_("This gene is linked to a neurological wobble.")
