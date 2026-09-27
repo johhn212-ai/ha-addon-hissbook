@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.14
+
+- The pairing calculator: pick a male and a female from your own records and
+  see what the pairing can produce, with the chance of each outcome and the
+  morph name the hobby uses. Every warning a gene carries, the wobble of Spider
+  among them, is shown against the outcomes that carry it.
+- The figures are per egg, and the screen says so. A quarter does not mean one
+  hatchling in four.
+- Hets are worked out from what will be seen in the tub, not from the genotype:
+  two het parents make a quarter visual, and of the three that are not visual,
+  two in three carry the gene. The panel says 66% poss het, as the hobby does.
+- Two animals of different species are refused, and a pairing with more
+  outcomes than a table can usefully show says so rather than printing it.
+
 ## 0.0.13
 
 - The first screen is an overview rather than a welcome. It answers the three
