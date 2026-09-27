@@ -1,0 +1,247 @@
+# HerpKeeper – specifikace (v1)
+
+Evidence chovu plazů (krajty královské, agamy vousaté, želvy) a krmných chovů (mastomys, šváb dubia, sklad cvrčků) jako **Home Assistant add-on**.
+Veřejný open-source projekt (Apache-2.0), repozitář `johhn212-ai/ha-addon-herpkeeper`. UI vícejazyčné (cs, en), identifikátory a zdrojové texty v kódu anglicky.
+
+## 1. Rozhodnutí o architektuře
+
+| Oblast | Rozhodnutí | Důvod |
+|---|---|---|
+| Běh | HA add-on na x86 stroji s Home Assistant OS, `amd64` | Levné NAS (Synology j-řada) nemají výkon na kontejnery; HAOS neumí vlastní Docker mimo add-ony |
+| Úložiště | Fotky, doklady a zálohy na NAS připojeném v HA jako *Network storage* | Data na úložišti, appka mimo NAS |
+| Přístup | Výhradně HA Ingress (panel „HerpKeeper“ v postranním menu, i v HA Companion appce) | Autentizace dělá HA, žádný otevřený port |
+| Hranice s HA | HA měří, řídí a alarmuje prostředí všech boxů včetně krmných chovů (teplota, vlhkost, světla, UVB, topení, inkubátor). Appka eviduje zvířata a krmivo, entity HA jen čte a zobrazuje, připomínky posílá přes `notify` | Žádná duplicita automatizací |
+| Jedno místo | HA je jediný vstup: panel add-onu + entity `sensor.herpkeeper_*` publikované appkou (zásoby krmiva, krmení dnes, inkubace, záloha) | Vše v jednom UI, data a vývoj appky oddělené od konfigurace HA |
+| Stack | Python 3.12, FastAPI, SQLAlchemy 2, Alembic, SQLite (WAL), Jinja2 + HTMX, Babel, bez frontend buildu | Jeden kontejner, malá paměť, záloha = jeden soubor |
+| Workers | Uvicorn `--workers 1` | SQLite + in-process scheduler, žádné duplicitní úlohy |
+| Veřejnost | Žádná tajemství ani osobní data v repu; testovací data syntetická; měna, jazyk a časové pásmo konfigurovatelné | Použitelné pro kohokoli, nejen pro jeden chov |
+
+## 2. Struktura repozitáře
+
+```
+ha-addon-herpkeeper/
+├── repository.yaml
+├── README.md / README.cs.md
+├── LICENSE                      # Apache-2.0
+├── CONTRIBUTING.md / SECURITY.md
+├── docs/                        # SPEC.md, TASKS.md
+├── herpkeeper/                  # add-on
+│   ├── config.yaml
+│   ├── DOCS.md / CHANGELOG.md
+│   ├── translations/            # en.yaml, cs.yaml (popisky voleb add-onu)
+│   ├── Dockerfile
+│   ├── pyproject.toml           # uv, zamčené verze (uv.lock)
+│   ├── app/
+│   │   ├── main.py              # FastAPI app, lifespan (migrace, scheduler)
+│   │   ├── settings.py          # pydantic-settings: /data/options.json + env
+│   │   ├── i18n.py              # Babel, výběr jazyka, formátování dat/čísel/měny
+│   │   ├── locales/             # messages.pot, cs/ a en/ .po (+ .mo při buildu)
+│   │   ├── db.py                # engine, pragmas, session
+│   │   ├── models.py
+│   │   ├── migrations/          # Alembic
+│   │   ├── seed/                # YAML: druhy, geny, pojmenované kombinace, krmné druhy
+│   │   ├── ingress.py           # root_path, IP allowlist, uživatel z hlaviček
+│   │   ├── ha_client.py         # Supervisor/Core API, čtení entit
+│   │   ├── ha_export.py         # publikace entit (MQTT discovery / REST)
+│   │   ├── feeders.py           # krmné chovy: kolonie, vrhy, zásoby, pohyby
+│   │   ├── genetics.py          # výpočetní jádro (fáze 2)
+│   │   ├── media.py             # fotky a doklady
+│   │   ├── backup.py
+│   │   ├── scheduler.py
+│   │   ├── routers/             # animals, events, enclosures, breeding, feeders, genetics, sales, settings
+│   │   ├── templates/
+│   │   └── static/              # htmx, html5-qrcode (vendorováno, žádné CDN)
+│   └── tests/
+├── docker-compose.dev.yml
+└── .github/workflows/build.yml  # build amd64 image → GHCR při tagu v*
+```
+
+## 3. Add-on konfigurace (`herpkeeper/config.yaml`)
+
+Platná verze je v repozitáři. Klíčové body:
+- `ingress: true`, `ingress_port: 8099`, `panel_icon: mdi:snake`, `arch: [amd64]`, `init: false`
+- `homeassistant_api: true`, `hassio_api: true`, `services: [mqtt:want]`
+- `map: [{type: share, read_only: false}]`
+- `backup_pre: python -m app.backup --checkpoint`
+- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `cricket_max_age_days`
+- `image` zapnout až od první release z CI; do té doby HA sestavuje image lokálně z Dockerfile.
+
+Dockerfile: `python:3.12-slim`, balíčky `fonts-dejavu-core`, instalace přes `uv sync --frozen --no-dev`, kompilace `.mo` při buildu. Spuštění:
+`uvicorn app.main:app --host 0.0.0.0 --port 8099 --workers 1 --proxy-headers --forwarded-allow-ips 172.30.32.2`
+
+## 4. Ingress, bezpečnost, jazyky
+
+- Middleware nastaví `request.scope["root_path"]` z hlavičky `X-Ingress-Path`. Všechny odkazy přes `url_for`, včetně HTMX (`hx-get`, `hx-post`).
+- IP allowlist: požadavky mimo `172.30.32.2` → 403. Výjimka jen při `DEV_MODE=1`.
+- Uživatel pro audit z `X-Remote-User-Display-Name` (fallback `X-Remote-User-Name`, jinak „unknown“ přeložené).
+- Změnové operace jen `POST`/`DELETE` s CSRF tokenem (double-submit, cookie `SameSite=Strict`).
+- Upload: max 15 MB, whitelist MIME (`image/jpeg`, `image/png`, `image/webp`, `image/heic`, `application/pdf`), název souboru se generuje (UUID), originál jen v DB.
+- Údaje kupců: jen jméno a kontakt, akce „anonymizovat“ po uzavření prodeje.
+- **i18n:** zdrojové texty anglicky v `gettext`/`_()` (Jinja2 extension `i18n`), katalogy Babel `cs`, `en`. Jazyk: volba `language`, při `auto` hlavička `Accept-Language`, fallback `en`. Data, čísla a měna přes Babel podle jazyka. Přeložitelná data v DB (názvy druhů, genů, krmiv, varování) jako JSON `{"en": …, "cs": …}`, fallback `en`.
+- CI kontrola: `pybabel extract` bez rozdílu proti `messages.pot` a žádné nepřeložené řetězce v `cs`.
+
+## 5. Datový model
+
+Časy v UTC, zobrazení v časovém pásmu (volba nebo HA). Peněžní částky jako `Decimal` v měně z volby `currency`. Tabulky s `created_at`, `updated_at`; `animal` navíc `version` (optimistický zámek) a `deleted_at` (soft delete).
+
+| Tabulka | Klíčové sloupce |
+|---|---|
+| `species` | `code`, `name_i18n`, `latin`, `uid_prefix` (výchozí PR, PV, SP), výchozí intervaly krmení mládě/adult (dny), inkubace °C a dny min/max |
+| `gene` | `species_id`, `name`, `abbrev`, `inheritance` (`recessive`/`incdom`/`dom`), `complex` (null = samostatný lokus), `wobble`, `super_wobble`, `warning_i18n` |
+| `named_combo` | `gene_a_id`, `gene_b_id`, `name` (např. Lesser+Mojave → BEL, YB+YB → Ivory, YB+Gravel → Highway) |
+| `animal` | `uid` (unikátní, `PR-0001`), `species_id`, `name`, `sex` (`M`/`F`/`U`), `hatch_date`, `hatch_precision` (`day`/`month`/`year`/`unknown`), `origin` (`own`/`bought`), `breeder`, `purchase_price`, `sire_id`, `dam_id`, `clutch_id`, `status` (`breeding`/`holdback`/`juvenile`/`for_sale`/`reserved`/`sold`/`deceased`), `enclosure_id`, `notes` |
+| `animal_gene` | PK (`animal_id`, `gene_id`), `zygosity` (`single`/`super`/`visual`/`het`/`poss_het`), `probability` (100, nebo 1–99 u `poss_het`) |
+| `enclosure` | `name`, `kind` (`rack_box`/`terrarium`/`incubator`/`quarantine`/`rodent_rack`/`roach_bin`/`cricket_bin`), volitelné `ha_temp_entity`, `ha_hum_entity`, `ha_light_entity`, `ha_uvb_entity`, `ha_heat_entity` |
+| `event` | `animal_id` nebo `enclosure_id` (CHECK: právě jedno), `type`, `ts`, `payload` JSON, `user`, `note` |
+| `pairing` | `male_id`, `female_id`, `season` (`2026/27`), `status` (`planned`/`active`/`done`/`failed`) |
+| `pairing_event` | `pairing_id`, `ts`, `type` (`intro`/`lock`/`separated`/`ovulation`/`prelay_shed`), `note` |
+| `clutch` | `female_id`, `pairing_id`, `laid_date`, `eggs_total`, `eggs_fertile`, `eggs_slug`, `incubator_id`, `incubation_temp_c`, `hatch_from`, `hatch_to` (dopočet z druhu), `hatched_count` |
+| `sale` | `animal_id` (unikátní), `asking_price`, `price`, `channel` (`marketplace`/`social`/`expo`/`direct`/`other`), `channel_note`, `buyer_name`, `buyer_contact`, `deposit`, `reserved_at`, `sold_at` |
+| `document` | `animal_id`, `kind` (`photo`/`origin`/`invoice`/`other`), `path`, `original_name`, `mime`, `size` |
+| `reminder` | `animal_id` nebo `enclosure_id`, `kind`, `due_at`, `repeat_days`, `done_at`, `notified_at` |
+| `expense` | `date`, `category` (`food`/`energy`/`equipment`/`vet`/`animals`/`other`), `amount`, `note` |
+| `feeder_item` | `species_id` (krmný druh), `size_code`, `name_i18n`, `age_from_days`, `age_to_days` (jen hlodavci), `unit_weight_g` (orientačně), `min_stock` (práh nízké zásoby) |
+| `colony` | `kind` (`rodent_breeding`/`rodent_growout`/`roach`/`cricket_storage`), `species_id`, `enclosure_id`, `name`, `founded_at`, `active` |
+| `litter` | `colony_id`, `born_date`, `count_born`, `note` (hlodavci; velikost se dopočítá z věku vrhu) |
+| `stock_movement` | `colony_id`, `feeder_item_id`, `litter_id` (volitelně), `delta` (+/−), `reason` (`birth`/`purchase`/`harvest`/`feed`/`death`/`cull`/`census`/`transfer`), `ts`, `event_id` (vazba na krmení), `unit_price` (nákup), `supplier`, `user` |
+
+Zásoba = součet `delta`. U hlodavců se počítá po vrzích: zbývá = `count_born` + pohyby vrhu, velikostní třída podle věku vrhu k dnešku. Inventura (`census`) zapíše rozdíl proti vypočtené zásobě. Nákupní dávka cvrčků = pohyb `purchase` s datem a cenou, její stáří se počítá od nákupu.
+
+Typy událostí a validace `payload` (pydantic model pro každý typ):
+`feed` {feeder_item_id, count, accepted, prey_state: `live`/`prekilled`/`frozen_thawed`, colony_id, litter_id?}, `weight` {grams}, `length` {mm, measure: `total`/`scl`}, `shed` {complete}, `defecation` {}, `supplement` {kind: `calcium`/`d3`/`multivit`}, `health` {symptom, treatment}, `uvb_change` {} (enclosure), `note` {}.
+
+Krmení zapíše odběr ze zásoby (`stock_movement`, reason `feed`, `event_id`) ve stejné transakci jako událost. Odmítnutou živou kořist jde akcí „vrátit do zásoby“ vrátit kladným pohybem.
+
+Seed (YAML, editovatelný, názvy v `en` + `cs`): krajta královská *Python regius*, agama vousatá *Pogona vitticeps*, želva pardálí *Stigmochelys pardalis*.
+
+Krmné druhy: mastomys *Mastomys natalensis* (pinky / fuzzy / hopper / weaned / adult, výchozí věkové hranice 0–6, 7–13, 14–21, 22–42, 43+ dní – upravit podle praxe), šváb *Blaptica dubia* (S / M / L / adult), cvrček (druh nastavitelný; small / medium / adult).
+
+Geny krajty královské:
+- recesivní: Desert Ghost, Clown, Cryptic (komplex clown), Piebald, Hypo, Albino, Lavender Albino, Ultramel, Axanthic (VPI), Axanthic (TSK) – každá linie axanthicu samostatný lokus
+- neúplně dominantní: Pastel, Lesser/Mojave/Butter/Russo (komplex BEL), Enchi/Cinnamon/Black Pastel (komplex 8ball), GHI, Orange Dream, Redstripe, Copper, Mahogany, Yellow Belly/Gravel (komplex superstripe), Black Head/Spotnose/Chocolate (komplex spider), Sable (spider, `super_wobble`)
+- dominantní: Pinstripe, Confusion, Spider (spider, `wobble`), Champagne (spider, `wobble`)
+- jen s varováním: Woma, HGW, Powerball (`wobble`), Desert (`warning_i18n`: problémy s plodností samic)
+
+## 6. Funkce a obrazovky
+
+**Fáze 1 – MVP (termín: konec listopadu 2026, před krytím)**
+1. Přehled: dnes ke krmení, připomínky, aktivní páry, inkubace s odpočtem, stav poslední zálohy.
+2. Zvířata: seznam s filtry (druh, stav, box, pohlaví), karta zvířete (foto, genetika jako čitelný název morfu, váhový graf jako server-side SVG, časová osa událostí).
+3. Rychlý zápis (velká tlačítka pro mobil): nakrmeno / odmítl / svlek / váha / poznámka. Jedno klepnutí = jeden záznam, s vrácením do 10 s.
+4. Boxy + QR štítky: PDF arch štítků (A4, kód `HK:PR-0001`), skener v appce přes `html5-qrcode` jen při `window.isSecureContext`, jinak pole pro zadání kódu.
+5. Fotky a doklady: HEIC/JPEG/PNG → WebP, max 1600 px + náhled 400 px, odstranění EXIF.
+6. Chov: páry sezóny, události páru, snůšky, inkubace. Průvodce líhnutím založí N mláďat (N ≤ oplozená vejce) s `sire_id`, `dam_id`, `clutch_id`, pohlavím `U` a stavem `juvenile`.
+7. Zálohy: noční záloha DB na NAS s rotací, `backup_pre` provede WAL checkpoint před zálohou HA.
+8. Jazyky cs + en od první verze.
+
+**Fáze 1b – krmné chovy (prosinec 2026)**
+9. Mastomys: chovné skupiny, vrhy, odchovné boxy, zásoba po velikostech dopočítaná z věku vrhů, úhyn a utracení.
+10. Dubia: odhad zásoby po velikostech, sklizně, pravidelná inventura.
+11. Cvrčci (jen sklad nakoupených): nákupní dávky (počet, velikost, cena, dodavatel, datum), úhyn, varování na stáří dávky.
+12. Krmení odečítá zásobu automaticky; přehled ukazuje zásoby, nízké stavy (`min_stock`) a nesoulad (záporná zásoba) s výzvou k inventuře.
+
+**Fáze 2**
+13. Genetický kalkulátor (samec × samice z evidence): výsledky podle pravděpodobnosti, název morfu, 100% hety a „X% poss het“, varování wobble / super_wobble / `warning_i18n`.
+14. Entity HA u boxů a na přehledu, jen čtení: teplota, vlhkost, stav světla, UVB a topení (cache 60 s, timeout 5 s).
+15. Připomínky přes `notify_service`: krmení podle intervalu druhu, vážení, výměna UVB, blížící se líhnutí, nízká zásoba krmiva, stará dávka cvrčků.
+16. Publikace entit do HA (§8).
+17. Plán krmiva: týdenní potřeba podle zvířat (interval druhu, velikost kořisti z váhy zvířete podle nastavitelného pravidla) proti zásobě a projekci vrhů mastomysů; upozornění na výpadek dopředu.
+18. Rodokmen na kartě zvířete (3 generace).
+
+**Fáze 3**
+19. Prodej: stav na prodej/rezervace/prodáno, záloha, kanál, certifikát původu a genetiky v PDF (fpdf2 + DejaVuSans, v jazyce UI), text inzerátu podle jazyka.
+20. Náklady a sezónní přehled výnos vs. náklady, včetně ceny krmiva z nákupních dávek.
+21. Export CSV/JSON všech tabulek.
+
+## 7. Genetické jádro (fáze 2)
+
+- Lokus = `complex`, jinak samotný gen. Každý rodič má na lokusu dvě alely (divoká nebo konkrétní gen).
+- Zygotnost → alely: `visual`/`super` = 2× gen; `single`/`het` = gen + divoká; `poss_het` p % = směs (p: het, 1−p: divoká/divoká).
+- Potomek: pro každý lokus 4 kombinace × 0,25, lokusy nezávislé (kartézský součin, násobení).
+- Pojmenování: viditelné geny (single/super/pojmenovaná kombinace) → vizuální recesivy → `het X` (100 %) → `X% poss het Y`, kde X = P(het | nevizuál), zaokrouhleno na celé %.
+- Výsledky se stejným názvem se sčítají, výstup má součet 100 % ± 0,01.
+- Povinné testy (pytest), mimo jiné:
+  - Pastel DG × Pastel DG het Pied → 25 % Super Pastel DG, 50 % Pastel DG, 25 % DG, vše 50% poss het Piebald.
+  - Lesser Pinstripe Clown × GHI DG het Clown → 50 % Clown (vše het DG), 50 % het Clown het DG; Lesser, Pinstripe, GHI každý 50 %.
+  - Lesser × Mojave → 25 % BEL.
+  - het × het → 25 % vizuál, nevizuálové 66% poss het.
+
+## 8. Integrace s Home Assistantem
+
+- Core API: `http://supervisor/core/api/`, hlavička `Authorization: Bearer $SUPERVISOR_TOKEN`.
+- Čtení: `GET /states/{entity_id}`. Notifikace: `POST /services/notify/{notify_service}` s `title`, `message` a `data.url` + `data.clickAction` na ingress panel (URL z `GET http://supervisor/addons/self/info`, pole `ingress_url`; když chybí, bez odkazu). Texty notifikací v jazyce add-onu.
+- Časové pásmo při prázdné volbě z `GET http://supervisor/info` (`timezone`).
+- Selhání HA (timeout, 5xx, 401): žádná výjimka do UI, hodnota „–“, další pokus nejdřív za 60 s, zápis do logu.
+- Publikace entit (fáze 2), přednostně MQTT discovery: údaje brokeru z `GET http://supervisor/services/mqtt`. Konfigurace na `homeassistant/<component>/herpkeeper/<object_id>/config` (retain) s `unique_id`, zařízením „HerpKeeper“, `state_topic` `herpkeeper/<object_id>/state`, `availability_topic` `herpkeeper/status` s LWT `offline`. Stav se publikuje při změně a každých 5 min.
+- Bez MQTT brokeru fallback `POST /api/states/<entity_id>` po startu a každých 5 min (takto zapsané stavy HA po restartu zapomene, proto periodická obnova).
+- Entity: `sensor.herpkeeper_feeding_due_today` (počet zvířat), `sensor.herpkeeper_stock_<feeder>_<size>` (ks), `sensor.herpkeeper_cricket_batch_age` (dny), `binary_sensor.herpkeeper_low_stock`, `sensor.herpkeeper_next_hatch` (dny), `sensor.herpkeeper_last_backup` (timestamp).
+
+## 9. Úložiště a zálohy
+
+- DB: `/data/herpkeeper.db`, pragmas `journal_mode=WAL`, `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`. Migrace Alembic při startu; při chybě migrace add-on skončí s jasnou hláškou v logu.
+- Média: `media_path/{uid}/{uuid}.webp`. Když share není připojený: UI funguje dál, obrázky zobrazí zástupný symbol, upload vrátí 503 s přeloženou hláškou.
+- Noční záloha 02:30 místního času: `sqlite3.backup` do dočasného souboru → `PRAGMA integrity_check` → atomické přejmenování na `herpkeeper-YYYYMMDD.db` → smazání starších než `backup_keep_days`. Výsledek (čas, chyba) se ukládá a zobrazuje na přehledu.
+
+## 10. Ošetření chyb a hraniční stavy
+
+- Globální handler: přeložená chybová stránka nebo HTMX fragment, plný traceback jen do logu.
+- Formuláře: chyby validace vrací formulář s hláškami u polí, nic se neuloží.
+- Genetika: `het`/`visual`/`poss_het` jen u recesivních genů, `single`/`super` jen u neúplně dominantních a dominantních; `poss_het` vyžaduje 1–99 %.
+- Průvodce líhnutím: počet mláďat ≤ oplozená vejce; snůška s 0 oplozenými se uzavře bez mláďat.
+- Souběžná úprava zvířete ze dvou telefonů: nesouhlas `version` → 409 a výzva k obnovení.
+- Mazání zvířete jen soft delete; události a potomci zůstávají.
+- Neznámé datum líhnutí u koupených zvířat (`hatch_precision=unknown`).
+- Letní/zimní čas: připomínky a noční záloha podle místního času.
+- Chybějící překlad: zobrazí se anglický text, v logu jen jednou za řetězec.
+- Krmení a pohyb zásoby v jedné transakci: selže-li zápis pohybu, neuloží se ani událost.
+- Záporná zásoba po krmení: zápis proběhne, přehled ukáže nesoulad a nabídne inventuru.
+- Vrh přechází mezi velikostními třídami automaticky podle věku; úhyn a utracení se zapisují pohybem vrhu.
+- Dávka cvrčků starší než `cricket_max_age_days` → varování; vyčerpaná dávka se uzavře.
+- MQTT broker nedostupný: entity přejdou na `unavailable` (LWT), appka se připojuje znovu s rostoucím čekáním až do 5 min.
+
+## 11. Vývoj, build, nasazení
+
+- Lokálně: `docker-compose.dev.yml`, `DEV_MODE=1`, volitelně `HA_URL` + `HA_TOKEN` (long-lived token) místo Supervisoru.
+- Kvalita: `ruff` (lint + format), typové anotace, `pytest` pro genetiku, validace, migrace, zálohu a i18n.
+- Větve: práce přes větve `t01-…` a PR do `main`, commit zprávy anglicky. Ochrana `main` se zapne až po zveřejnění (u soukromého repa na GitHub Free není k dispozici), do té doby platí konvence.
+- Kontrola tajemství: `pre-commit` s hooky `gitleaks`, `ruff` a `ruff-format`; stejné kontroly běží v CI na každém PR.
+- CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný.
+- Nasazení v HA po zveřejnění: *Settings → Add-ons → Add-on Store → ⋮ → Repositories* → `https://github.com/johhn212-ai/ha-addon-herpkeeper` → instalace → volby → start. Během soukromé fáze viz §14.
+
+## 12. Příprava na straně NAS a HA (ručně)
+
+1. NAS: sdílená složka `herpkeeper`, samostatný uživatel s právy jen k ní, SMB3.
+2. HA: *Settings → System → Storage → Add network storage*: SMB share, použití **Share**, název `nas` (→ `/share/nas`); ve volbách add-onu pak `media_path: /share/nas/herpkeeper`, `backup_path: /share/nas/herpkeeper/backup`.
+3. HA: druhé síťové úložiště s použitím **Backup** a nastavit ho jako cíl automatických záloh HA.
+4. Pro skener QR mimo domácí síť používat HA přes HTTPS (bez něj prohlížeč kameru nepovolí).
+5. Pro publikaci entit (fáze 2) nainstalovat add-on Mosquitto broker, pokud v HA ještě není.
+
+## 13. Řízení prostředí v HA (mimo appku, doporučení)
+
+- Topení řídí primárně hardwarový termostat, každý okruh má tepelnou pojistku. HA topení jen dohlíží a smí ho vypnout při přehřátí; výpadek HA, Zigbee nebo Wi-Fi nesmí nechat topení sepnuté.
+- Relé dimenzovat na skutečnou zátěž (topné kabely, keramické zářiče, předrářky UVB) a definovat stav po obnovení napájení.
+- Hlídání senzorů: stav `unavailable` nebo beze změny déle než 30 min = alarm, stejně jako teplota mimo rozsah.
+- Kritické alarmy dvěma kanály: push notifikace + druhý nezávislý kanál (SMS nebo volání přes bránu), platí i v noci.
+- UPS pro HA server, router a Zigbee koordinátor, aby alarm o výpadku proudu vůbec odešel.
+- Fotoperiodu světel a UVB drží automatizace HA; appka jen eviduje výměnu UVB zdrojů a připomíná ji.
+
+## 14. Soukromá fáze a zveřejnění
+
+Repozitář je během vývoje soukromý. Vše se od začátku dělá tak, jako by byl veřejný, aby zveřejnění bylo jen přepnutí viditelnosti a pár kroků z checklistu.
+
+**Pravidla od prvního commitu** (po zveřejnění bude vidět i celá historie, issues a PR):
+- Žádné tokeny, hesla, IP adresy domácí sítě, názvy vlastních entit HA ani reálná data zvířat, kupců a cen. Vlastní data žijí jen v DB add-onu.
+- Commity pod neveřejným e-mailem GitHubu (`<id>+<login>@users.noreply.github.com`), v nastavení GitHubu zapnuté *Keep my email addresses private*.
+- Texty issues a PR psát tak, aby mohly být veřejné.
+
+**Instalace do HA během soukromé fáze** (varianta A je výchozí):
+- A) Repozitář v Add-on Store přes URL s tokenem: `https://<login>:<token>@github.com/<login>/ha-addon-herpkeeper`. Token = fine-grained PAT jen pro tento repozitář, oprávnění *Contents: Read-only*, s expirací. Aktualizace add-onu fungují normálně přes zvýšení `version`.
+- B) Záloha, pokud A nepůjde: lokální add-on, obsah složky `herpkeeper/` do `/addons/herpkeeper` přes add-on Samba nebo SSH, aktualizace ručně.
+- `image` v `config.yaml` zůstává vypnutý, HA sestavuje image lokálně. Není tak potřeba přihlášení k soukromému GHCR.
+
+**Checklist zveřejnění:**
+1. `gitleaks detect` nad celou historií bez nálezu; kontrola issues a PR na osobní údaje.
+2. GitHub: *Settings → Change visibility → Public*.
+3. Zapnout ochranu `main` (ruleset: PR povinný, CI zelené), secret scanning s push protection, Dependabot alerts.
+4. Release: zvýšit `version`, tag `v<version>`, CI sestaví image; balíček v GHCR přepnout na veřejný; v `config.yaml` zapnout `image`; další release.
+5. HA: odebrat repozitář s tokenem, přidat ho bez tokenu, token na GitHubu zneplatnit (u varianty B přejít z lokálního add-onu na repozitář).

@@ -1,0 +1,70 @@
+# HerpKeeper – úkolová matice
+
+Pravidla pro každý úkol:
+- Nejdřív přečti `docs/SPEC.md`, drž se stacku a struktury z něj. Nové závislosti jen se zdůvodněním v PR.
+- Kompletní kód bez zástupných komentářů a TODO. Typové anotace, `ruff` čistý, testy zelené.
+- Všechny texty UI přes `_()`, zdrojově anglicky, překlad do `cs` ve stejném PR. Identifikátory anglicky.
+- Každá změna schématu = Alembic migrace. Žádná tajemství ani osobní data v repu.
+- Jeden úkol = jedna větev a jeden PR s popisem, co a jak ověřit.
+
+## Fáze 0 – příprava repozitáře (hotovo)
+
+Soukromý repozitář (zveřejnění viz Fáze P), licence Apache-2.0, README (EN + CS), `repository.yaml`, `herpkeeper/config.yaml` s překlady voleb, `DOCS.md`, `CHANGELOG.md`, CI workflow pro build image, SPEC a TASKS v `docs/`.
+
+## Fáze 1 – MVP (termín: konec listopadu 2026)
+
+| ID | Úkol | Závisí na | Akceptace |
+|---|---|---|---|
+| T01 | Dockerfile, `pyproject.toml` + `uv.lock`, FastAPI s `/health`, `docker-compose.dev.yml`, `.pre-commit-config.yaml` (gitleaks, ruff), CI workflow pro lint, testy a gitleaks na PR | – | `docker compose -f docker-compose.dev.yml up` vrací 200 na `/health`; add-on se v HA sestaví a zobrazí panel „HerpKeeper“ |
+| T02 | `ingress.py` (`root_path` z `X-Ingress-Path`, allowlist `172.30.32.2`, uživatel z `X-Remote-User-*`, CSRF), globální error handlery, strukturované logování, `i18n.py` (Babel, výběr jazyka, formátování) | T01 | Požadavek z jiné IP → 403 (mimo DEV_MODE); odkazy mají prefix ingressu; `Accept-Language: cs` → česky, jinak anglicky; chyba vrací přeloženou stránku bez tracebacku; CI hlídá nepřeložené řetězce |
+| T03 | `db.py`, `models.py`, první Alembic migrace, seed z YAML (druhy, geny, `named_combo`) s názvy `en` + `cs` | T01 | Čistá DB se vytvoří při startu; seed je idempotentní (2. start nic nezdvojí); pragmas ověřeny testem |
+| T04 | Zvířata: seznam s filtry, detail, vytvoření/úprava, genetika zvířete s validací zygotnosti, soft delete, optimistický zámek | T02, T03 | Neplatná kombinace (např. `het` u Pastel) se neuloží a ukáže chybu u pole; souběžná úprava → 409; název morfu se skládá ve správném pořadí |
+| T05 | Události: rychlý zápis (nakrmeno/odmítl/svlek/váha/poznámka) s vrácením do 10 s, časová osa, váhový graf SVG, pydantic validace `payload` podle typu | T04 | Záznam jedním klepnutím na mobilu; neplatná váha (≤ 0, > 20 000 g) se odmítne; graf funguje i s jedním bodem a bez dat |
+| T06 | Boxy (včetně boxů krmných chovů): CRUD, přiřazení zvířat, vazba na entity HA (teplota, vlhkost, světlo, UVB, topení), PDF arch QR štítků, skener (`html5-qrcode`, jen v secure contextu) + vyhledání podle kódu | T04 | Naskenovaný nebo ručně zadaný `HK:PR-0001` otevře kartu; neznámý kód → srozumitelná hláška; neexistující entity ID se uloží, ale označí se varováním |
+| T07 | `media.py`: upload fotek a dokladů, HEIC → WebP (`pillow-heif`), resize 1600/400 px, odstranění EXIF, limity velikosti a MIME | T04 | iPhone HEIC se nahraje a zobrazí; soubor > 15 MB nebo špatný typ → 413/415 s hláškou; bez připojeného share → 503 a UI jede dál |
+| T08 | Chov: páry sezóny, události páru, snůšky, inkubace s dopočtem líhnutí, průvodce líhnutím zakládající mláďata | T04, T05 | Mláďata mají rodiče, `clutch_id`, pohlaví `U`, stav `juvenile`, UID v řadě druhu; počet > oplozená vejce se odmítne |
+| T09 | Přehled (dashboard): dnes ke krmení (podle intervalu druhu a posledního `feed`), aktivní páry, inkubace s odpočtem, stav poslední zálohy | T05, T08, T10 | Zvíře bez krmení se objeví v den splatnosti; inkubace ukazuje zbývající dny |
+| T10 | `backup.py` + `scheduler.py`: noční záloha 02:30 s kontrolou integrity a rotací, `--checkpoint` pro `backup_pre` | T03 | Záloha vznikne, projde `integrity_check`, staré se smažou; nedostupný `backup_path` → chyba uložena a vidět na přehledu, add-on nespadne |
+
+## Fáze 1b – krmné chovy (termín: prosinec 2026)
+
+| ID | Úkol | Závisí na | Akceptace |
+|---|---|---|---|
+| T18 | Krmné chovy: `feeder_item`, `colony`, `litter`, `stock_movement`, seed krmných druhů a velikostí; UI pro mastomys (skupiny, vrhy, zásoba po velikostech z věku), dubia (sklizeň, inventura) a sklad cvrčků (nákupní dávky, úhyn, stáří) | T03, T06 | Zásoba = součet pohybů (test); vrh přejde do další velikosti podle věku; inventura zapíše rozdíl; dávka po `cricket_max_age_days` ukazuje varování |
+| T19 | Propojení krmení se zásobou: výběr krmiva a zdroje v rychlém zápisu, odečet v jedné transakci s událostí, „vrátit do zásoby“ u odmítnuté živé kořisti, zásoby a nesoulad na přehledu | T05, T09, T18 | Selhání zápisu pohybu vrátí i událost (rollback testem); záporná zásoba se zobrazí jako nesoulad s odkazem na inventuru; nízká zásoba podle `min_stock` je na přehledu |
+
+## Fáze 2
+
+| ID | Úkol | Závisí na | Akceptace |
+|---|---|---|---|
+| T11 | `genetics.py` + UI kalkulátoru (výběr samce a samice z evidence) | T04 | Všechny povinné testy ze SPEC §7 zelené; součet výsledků 100 % ± 0,01; varování wobble/super_wobble/`warning_i18n` se zobrazí |
+| T12 | `ha_client.py`: stavy senzorů a přepínačů (teplota, vlhkost, světlo, UVB, topení) na boxech a přehledu, cache 60 s, timeout 5 s, pauza 60 s po chybě | T06 | Vypnutý HA API / chybná entita → „–“ a záznam v logu, stránka se načte do 1 s |
+| T13 | Připomínky + notifikace přes `notify_service` s odkazem na ingress panel, včetně nízké zásoby krmiva a staré dávky cvrčků | T09, T12, T19 | Připomínka odejde jednou (`notified_at`), opakovaná se naplánuje podle `repeat_days`; prázdná `notify_service` → jen zobrazení v appce |
+| T14 | Rodokmen na kartě zvířete (3 generace) | T08 | Chybějící předek se zobrazí jako „neznámý“, žádná chyba |
+| T20 | `ha_export.py`: publikace entit `sensor.herpkeeper_*` a `binary_sensor.herpkeeper_*` přes MQTT discovery s LWT, fallback REST `/api/states`, obnova každých 5 min | T09, T12, T19 | Entity se objeví pod zařízením „HerpKeeper“ s `unique_id`; po restartu HA jsou do 5 min zpět; bez brokeru běží fallback; zastavení add-onu → `unavailable` |
+| T21 | Plán krmiva: týdenní potřeba podle zvířat proti zásobě a projekci vrhů mastomysů, pravidlo velikosti kořisti z váhy zvířete v nastavení | T19 | Na testovacích datech sedí potřeba s ručním výpočtem; výpadek krmiva v horizontu 14 dní → připomínka |
+
+## Fáze 3
+
+| ID | Úkol | Závisí na | Akceptace |
+|---|---|---|---|
+| T15 | Prodej: stavy, záloha, kanál, anonymizace kupce, certifikát původu a genetiky v PDF, text inzerátu v jazyce UI | T04, T11 | PDF s diakritikou (DejaVuSans); text inzerátu obsahuje morf, pohlaví, datum líhnutí, cenu v nastavené měně, stav krmení |
+| T16 | Náklady + sezónní přehled výnos vs. náklady, včetně krmiva z nákupních dávek | T15, T18 | Součty sedí s daty v DB, filtr podle sezóny |
+| T17 | Export CSV/JSON všech tabulek (ZIP) | T03 | Export je kompletní a znovu importovatelný do čisté DB testem |
+
+## Ruční kroky mimo vývoj
+
+- NAS + HA síťová úložiště podle SPEC §12 (před T07 a T10).
+- Přidat repozitář do HA až po T01 (dřív chybí Dockerfile a instalace selže), během soukromé fáze podle SPEC §14.
+- Jméno `notify_service` z HA (*Developer tools → Actions → notify.*) do voleb add-onu (před T13).
+- Add-on Mosquitto broker v HA, pokud ještě není (před T20).
+- Bezpečnostní opatření pro topení a alarmy podle SPEC §13 (nezávisle na appce, ideálně hned).
+
+## Fáze P – zveřejnění (až MVP spolehlivě běží)
+
+| ID | Úkol | Akceptace |
+|---|---|---|
+| P1 | Audit před zveřejněním: `gitleaks` nad celou historií, kontrola issues/PR, README a DOCS aktuální | Žádný nález; instalační návod odpovídá skutečnosti |
+| P2 | Přepnutí na veřejný + ochrana `main`, secret scanning, Dependabot | Nastavení aktivní, PR bez zeleného CI nejde sloučit |
+| P3 | První veřejná release: tag, image v GHCR veřejný, `image` zapnutý v `config.yaml` | Čistá instalace v HA z veřejné URL stáhne hotový image |
+| P4 | Přepnutí vlastní instalace HA na veřejnou URL, zneplatnění tokenu | Add-on se aktualizuje z veřejného repa, token neexistuje |
