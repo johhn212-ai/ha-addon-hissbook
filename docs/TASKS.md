@@ -9,13 +9,13 @@ Pravidla pro každý úkol:
 
 ## Fáze 0 – příprava repozitáře (hotovo)
 
-Soukromý repozitář (zveřejnění viz Fáze P), licence Apache-2.0, README (EN + CS), `repository.yaml`, `herpkeeper/config.yaml` s překlady voleb, `DOCS.md`, `CHANGELOG.md`, CI workflow pro build image, SPEC a TASKS v `docs/`.
+Soukromý repozitář (zveřejnění viz Fáze P), licence Apache-2.0, README (EN + CS), `repository.yaml`, `herpkeeper/config.yaml` s překlady voleb, `DOCS.md`, `CHANGELOG.md`, SPEC a TASKS v `docs/`.
 
 ## Fáze 1 – MVP (termín: konec listopadu 2026)
 
 | ID | Úkol | Závisí na | Akceptace |
 |---|---|---|---|
-| T01 | Dockerfile, `pyproject.toml` + `uv.lock`, FastAPI s `/health`, `docker-compose.dev.yml`, `.pre-commit-config.yaml` (gitleaks, ruff), CI workflow pro lint, testy a gitleaks na PR | – | `docker compose -f docker-compose.dev.yml up` vrací 200 na `/health`; add-on se v HA sestaví a zobrazí panel „HerpKeeper“ |
+| T01 | Dockerfile, `pyproject.toml` + `uv.lock`, FastAPI s `/health`, `docker-compose.dev.yml`, `.pre-commit-config.yaml` (gitleaks, ruff), CI workflows: lint, testy a gitleaks na PR + `build.yml` (image do GHCR při tagu, SPEC §11) | – | `docker compose -f docker-compose.dev.yml up` vrací 200 na `/health`; add-on se v HA sestaví a zobrazí panel „HerpKeeper“ |
 | T02 | `ingress.py` (`root_path` z `X-Ingress-Path`, allowlist `172.30.32.2`, uživatel z `X-Remote-User-*`, CSRF), globální error handlery, strukturované logování, `i18n.py` (Babel, výběr jazyka, formátování) | T01 | Požadavek z jiné IP → 403 (mimo DEV_MODE); odkazy mají prefix ingressu; `Accept-Language: cs` → česky, jinak anglicky; chyba vrací přeloženou stránku bez tracebacku; CI hlídá nepřeložené řetězce |
 | T03 | `db.py`, `models.py`, první Alembic migrace, seed z YAML (druhy, geny, `named_combo`) s názvy `en` + `cs` | T01 | Čistá DB se vytvoří při startu; seed je idempotentní (2. start nic nezdvojí); pragmas ověřeny testem |
 | T04 | Zvířata: seznam s filtry, detail, vytvoření/úprava, genetika zvířete s validací zygotnosti, soft delete, optimistický zámek | T02, T03 | Neplatná kombinace (např. `het` u Pastel) se neuloží a ukáže chybu u pole; souběžná úprava → 409; název morfu se skládá ve správném pořadí |
