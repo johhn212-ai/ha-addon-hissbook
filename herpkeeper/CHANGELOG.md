@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.5
+
+- The add-on now has a database. It is created on first start, brought up to
+  date on every start, and lives in the add-on data directory so Home Assistant
+  backs it up with everything else.
+- The full record structure is in place: animals with their genetics and their
+  parents, events, enclosures, pairings, clutches, sales, documents, reminders,
+  expenses and the feeder colonies with their stock movements.
+- Ball pythons, bearded dragons and leopard tortoises ship as known species,
+  together with the ball python gene list, the gene complexes, and the pairs
+  the hobby knows under their own name such as BEL, Ivory and Highway. The
+  reference data is stored in editable YAML and reapplying it changes nothing,
+  so an update never duplicates or overwrites what is already there.
+- Money is stored exactly rather than as a binary float, and every timestamp is
+  stored in UTC and read back with its time zone attached.
+
 ## 0.0.4
 
 - Fixed the stylesheet and every other asset returning 404 behind the ingress

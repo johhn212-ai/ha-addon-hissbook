@@ -41,9 +41,7 @@ def test_migration_creates_the_schema(isolated_database: Path) -> None:
     with engine.connect() as connection:
         tables = {
             row[0]
-            for row in connection.execute(
-                text("SELECT name FROM sqlite_master WHERE type='table'")
-            )
+            for row in connection.execute(text("SELECT name FROM sqlite_master WHERE type='table'"))
         }
     assert {"animal", "gene", "species", "event", "stock_movement"} <= tables
 
