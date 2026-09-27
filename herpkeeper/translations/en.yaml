@@ -1,0 +1,25 @@
+configuration:
+  language:
+    name: Language
+    description: User interface language. "auto" follows the browser language, falling back to English.
+  timezone:
+    name: Time zone
+    description: IANA time zone, e.g. Europe/Prague. Leave empty to use the Home Assistant time zone.
+  currency:
+    name: Currency
+    description: ISO 4217 code used for prices and costs, e.g. CZK, EUR, USD.
+  media_path:
+    name: Media path
+    description: Folder for photos and documents, e.g. a NAS share mounted in Home Assistant under /share.
+  backup_path:
+    name: Backup path
+    description: Folder for nightly database backups.
+  backup_keep_days:
+    name: Keep backups (days)
+    description: Backups older than this are deleted automatically.
+  notify_service:
+    name: Notify service
+    description: Name of the notify service for reminders, e.g. mobile_app_my_phone. Leave empty to show reminders only in the app.
+  cricket_max_age_days:
+    name: Max cricket batch age (days)
+    description: Stored cricket batches older than this are flagged with a warning.

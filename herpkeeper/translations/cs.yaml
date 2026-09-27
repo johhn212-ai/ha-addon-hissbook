@@ -1,0 +1,25 @@
+configuration:
+  language:
+    name: Jazyk
+    description: Jazyk rozhraní. „auto“ se řídí jazykem prohlížeče, jinak angličtina.
+  timezone:
+    name: Časové pásmo
+    description: Časové pásmo IANA, např. Europe/Prague. Prázdné = časové pásmo Home Assistantu.
+  currency:
+    name: Měna
+    description: Kód ISO 4217 pro ceny a náklady, např. CZK, EUR, USD.
+  media_path:
+    name: Složka médií
+    description: Složka pro fotky a doklady, např. sdílená složka NAS připojená v Home Assistantu pod /share.
+  backup_path:
+    name: Složka záloh
+    description: Složka pro noční zálohy databáze.
+  backup_keep_days:
+    name: Uchovávat zálohy (dny)
+    description: Starší zálohy se automaticky smažou.
+  notify_service:
+    name: Notifikační služba
+    description: Název notify služby pro připomínky, např. mobile_app_muj_telefon. Prázdné = připomínky jen v appce.
+  cricket_max_age_days:
+    name: Max. stáří dávky cvrčků (dny)
+    description: Starší skladované dávky cvrčků se označí varováním.

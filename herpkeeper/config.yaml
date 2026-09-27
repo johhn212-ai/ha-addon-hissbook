@@ -1,0 +1,40 @@
+name: HerpKeeper
+version: "0.0.1"
+slug: herpkeeper
+description: Reptile collection, breeding and feeder colony records
+url: https://github.com/johhn212-ai/ha-addon-herpkeeper
+arch:
+  - amd64
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:snake
+panel_title: HerpKeeper
+homeassistant_api: true
+hassio_api: true
+services:
+  - mqtt:want
+map:
+  - type: share
+    read_only: false
+backup_pre: python -m app.backup --checkpoint
+# Enable after the first release built by CI and published as a public GHCR package:
+# image: ghcr.io/johhn212-ai/{arch}-addon-herpkeeper
+options:
+  language: auto
+  timezone: ""
+  currency: CZK
+  media_path: /share/herpkeeper
+  backup_path: /share/herpkeeper/backup
+  backup_keep_days: 14
+  notify_service: ""
+  cricket_max_age_days: 14
+schema:
+  language: list(auto|cs|en)
+  timezone: str?
+  currency: match(^[A-Z]{3}$)
+  media_path: str
+  backup_path: str
+  backup_keep_days: int(1,365)
+  notify_service: str?
+  cricket_max_age_days: int(1,90)
