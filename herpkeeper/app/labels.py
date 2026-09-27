@@ -17,6 +17,8 @@ from app.enums import (
     LengthMeasure,
     MaintenanceKind,
     Origin,
+    PairingEventType,
+    PairingStatus,
     PlacementReason,
     PreyState,
     Season,
@@ -278,6 +280,32 @@ def length_measure_label(measure: LengthMeasure | str) -> str:
 def supplement_kind_label(kind: SupplementKind | str) -> str:
     """Return the translated name of a supplement."""
     return _from_value(_SUPPLEMENT_KIND, SupplementKind, kind)
+
+
+_PAIRING_STATUS: Final[dict[PairingStatus, str]] = {
+    PairingStatus.PLANNED: N_("Planned"),
+    PairingStatus.ACTIVE: N_("Running"),
+    PairingStatus.DONE: N_("Finished"),
+    PairingStatus.FAILED: N_("Did not take"),
+}
+
+_PAIRING_EVENT: Final[dict[PairingEventType, str]] = {
+    PairingEventType.INTRODUCTION: N_("Introduced"),
+    PairingEventType.LOCK: N_("Locked"),
+    PairingEventType.SEPARATED: N_("Separated"),
+    PairingEventType.OVULATION: N_("Ovulation"),
+    PairingEventType.PRELAY_SHED: N_("Pre-lay shed"),
+}
+
+
+def pairing_status_label(status: PairingStatus) -> str:
+    """Return the translated name of where a pairing stands."""
+    return gettext(_PAIRING_STATUS[status])
+
+
+def pairing_event_label(kind: PairingEventType) -> str:
+    """Return the translated name of a milestone seen during a pairing."""
+    return gettext(_PAIRING_EVENT[kind])
 
 
 WOBBLE_WARNING: Final[str] = N_("This gene is linked to a neurological wobble.")

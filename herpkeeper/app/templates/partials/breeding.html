@@ -1,0 +1,34 @@
+{% macro failure(code) %}
+{% if code %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if code == 'same_animal' %}{{ _("An animal cannot be paired with itself.") }}
+    {% elif code == 'sex' %}{{ _("A pairing is one male and one female.") }}
+    {% elif code == 'species' %}{{ _("Those two are different species.") }}
+    {% elif code == 'duplicate' %}{{ _("That pair is already recorded for this season.") }}
+    {% elif code == 'eggs' %}{{ _("The eggs do not add up: fertile and slugs together cannot be more than what was laid.") }}
+    {% elif code == 'too_many' %}{{ _("That is more hatchlings than the clutch has fertile eggs left.") }}
+    {% elif code == 'no_fertile' %}{{ _("This clutch has no fertile egg left to hatch.") }}
+    {% elif code == 'laid_date' %}{{ _("Enter the day the eggs were laid.") }}
+    {% elif code == 'missing' %}{{ _("Pick both animals.") }}
+    {% else %}{{ _("That could not be recorded.") }}
+    {% endif %}
+  </span>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro countdown(down) %}
+{% if down.clutch.hatch_from %}
+<span class="uid">{{ format_date(down.clutch.hatch_from, 'short') }} – {{ format_date(down.clutch.hatch_to, 'short') }}</span>
+{% if down.overdue %}
+<span class="chip small warn-high">{{ _("past the window") }}</span>
+{% elif down.due %}
+<span class="chip small status-breeding">{{ _("any day now") }}</span>
+{% else %}
+<span class="chip small">{% trans count=down.days_to_first %}{{ count }} day to go{% pluralize %}{{ count }} days to go{% endtrans %}</span>
+{% endif %}
+{% else %}
+<span class="muted">{{ _("no window; the species has no incubation on record") }}</span>
+{% endif %}
+{% endmacro %}

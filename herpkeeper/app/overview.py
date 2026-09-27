@@ -20,10 +20,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.backup import last_run, last_success
+from app.breeding import Countdown, countdown, incubating, season_of
 from app.entities import resolve_for_enclosure
-from app.enums import AnimalStatus, EventType
+from app.enums import AnimalStatus, EventType, PairingStatus
 from app.ha_client import HomeAssistant, get_client
-from app.models import Animal, BackupRun, Cabinet, Enclosure, Event, Rack, Species
+from app.models import Animal, BackupRun, Cabinet, Enclosure, Event, Pairing, Rack, Species
 from app.readings import Reading, readings_for
 
 # An animal whose status says it is not being kept for feeding is not overdue.
@@ -83,6 +84,9 @@ class Overview:
     last_backup: BackupRun | None = None
     last_good_backup: BackupRun | None = None
     readings_known: bool = False
+    season: str = ""
+    pairings: list[Pairing] = field(default_factory=list)
+    hatching: list[Countdown] = field(default_factory=list)
 
     @property
     def free(self) -> int:
@@ -172,7 +176,9 @@ def build(
 ) -> Overview:
     """Gather everything the first screen shows, in one pass."""
     source = client or get_client()
-    due, never = feeding_due(session, today)
+    day = today or datetime.now(UTC).date()
+    this_season = season_of(day)
+    due, never = feeding_due(session, day)
     places, occupied = _counted(session)
     return Overview(
         due=due,
@@ -186,6 +192,16 @@ def build(
         last_backup=last_run(session),
         last_good_backup=last_success(session),
         readings_known=source.answered,
+        season=this_season,
+        pairings=list(
+            session.scalars(
+                select(Pairing).where(
+                    Pairing.season == this_season,
+                    Pairing.status.in_([PairingStatus.PLANNED, PairingStatus.ACTIVE]),
+                )
+            )
+        ),
+        hatching=[countdown(clutch, day) for clutch in incubating(session)],
     )
 
 

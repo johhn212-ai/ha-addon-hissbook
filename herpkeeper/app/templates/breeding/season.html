@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% import "partials/breeding.html" as breed with context %}
+
+{% block title %}{{ _("Breeding") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Season %(season)s", season=season) }}</h1>
+    <p class="muted">
+      {% trans count=pairings|length %}{{ count }} pairing{% pluralize %}{{ count }} pairings{% endtrans %}
+    </p>
+  </div>
+  <form method="get" action="{{ path('breeding_season') }}">
+    <label class="field">
+      <span>{{ _("Season") }}</span>
+      <select name="season" onchange="this.form.submit()">
+        {% for one in seasons %}
+        <option value="{{ one }}" {% if one == season %}selected{% endif %}>{{ one }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <noscript><button class="button ghost" type="submit">{{ _("Show") }}</button></noscript>
+  </form>
+</div>
+
+{{ breed.failure(failed) }}
+
+{% if incubating %}
+<section class="panel">
+  <h2>{{ _("Incubating") }}</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Clutch") }}</th>
+        <th>{{ _("Laid") }}</th>
+        <th>{{ _("Eggs") }}</th>
+        <th>{{ _("Hatching") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for clutch in incubating %}
+      {% set down = countdowns[clutch.id] %}
+      <tr>
+        <td><a href="{{ path('breeding_clutch_detail', clutch_id=clutch.id) }}">
+          {{ animals[clutch.female_id].name or animals[clutch.female_id].uid if clutch.female_id in animals else '—' }}
+        </a></td>
+        <td class="uid">{{ format_date(clutch.laid_date, 'short') }}</td>
+        <td class="uid">{{ clutch.eggs_fertile }} / {{ clutch.eggs_total }}</td>
+        <td>{{ breed.countdown(down) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Pairings") }}</h2>
+    {% if pairings %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ _("Male") }}</th>
+          <th>{{ _("Female") }}</th>
+          <th>{{ _("Status") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pairing in pairings %}
+        <tr>
+          <td><a href="{{ path('breeding_pairing', pairing_id=pairing.id) }}">
+            {{ animals[pairing.male_id].name or animals[pairing.male_id].uid if pairing.male_id in animals else '—' }}
+          </a></td>
+          <td>{{ animals[pairing.female_id].name or animals[pairing.female_id].uid if pairing.female_id in animals else '—' }}</td>
+          <td><span class="chip">{{ pairing_status_label(pairing.status) }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ _("Nothing is paired for this season yet.") }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Put a pair together") }}</h2>
+    <form class="form" method="post" action="{{ path('breeding_pair') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="season" value="{{ season }}">
+      <label class="field">
+        <span>{{ _("Male") }}</span>
+        <select name="male_id" required>
+          <option value="">{{ _("Choose") }}</option>
+          {% for animal in sires %}
+          <option value="{{ animal.id }}">{{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ _("Female") }}</span>
+        <select name="female_id" required>
+          <option value="">{{ _("Choose") }}</option>
+          {% for animal in dams %}
+          <option value="{{ animal.id }}">{{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ _("Note") }}</span>
+        <input type="text" name="note" maxlength="500">
+      </label>
+      <button class="button" type="submit">{{ _("Pair them") }}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
