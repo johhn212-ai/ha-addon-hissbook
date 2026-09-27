@@ -45,6 +45,9 @@
   and one box or terrarium at a time with its occupant, the entities that reach
   it, its target range, its upkeep and who lived there before. Every shape is a
   link to the thing it draws.
+- A word that is the same in both languages, Rack among them, is no longer
+  reported as a missing translation. The catalogue is asked whether it carries
+  the message instead of the two strings being compared.
 - The panel has been given its own appearance: a typeface for headings and one
   for figures, a palette that follows the light or dark theme Home Assistant is
   in, cards, chips and a legend for the drawings. Nothing is loaded from the
