@@ -151,3 +151,18 @@ def test_a_word_the_catalogue_does_not_carry_is_reported_once(
 
     assert len(warnings) == 1
     assert unwritten in warnings[0]
+
+
+def test_the_panel_follows_the_system_theme_unless_told_otherwise(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env={"HERPKEEPER_LANGUAGE": "en"}) as client:
+        auto = client.get("/")
+    with build_client(env={"HERPKEEPER_LANGUAGE": "en", "HERPKEEPER_THEME": "dark"}) as client:
+        dark = client.get("/")
+    with build_client(env={"HERPKEEPER_LANGUAGE": "en", "HERPKEEPER_THEME": "light"}) as client:
+        light = client.get("/")
+
+    assert 'data-theme="auto"' in auto.text
+    assert 'data-theme="dark"' in dark.text
+    assert 'data-theme="light"' in light.text

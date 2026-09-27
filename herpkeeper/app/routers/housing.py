@@ -65,10 +65,25 @@ def _document_path() -> Path:
     return Path(get_settings().housing_file)
 
 
+def _nearby_documents(path: Path) -> list[str]:
+    """Return the descriptions that are in that folder, whatever they are called.
+
+    When the file is not where the setting points, the question is always the
+    same: is the name wrong or the folder? Naming what is actually there
+    answers both at once. Only the share is mounted into the add-on, so a path
+    under the configuration folder finds nothing and says so by being empty.
+    """
+    folder = path.parent
+    if not folder.is_dir():
+        return []
+    return sorted(item.name for item in folder.iterdir() if item.suffix in {".yaml", ".yml"})[:12]
+
+
 @router.get("", response_class=HTMLResponse, name="housing_list")
 async def list_housing(request: Request, session: SessionDep) -> Response:
     """Show every cabinet drawn to scale, plus the racks and boxes outside one."""
     hrefs = _hrefs(request)
+    document = _document_path()
     cabinets = []
     for cabinet in session.scalars(select(Cabinet).order_by(Cabinet.name)):
         view = elevation(session, cabinet)
@@ -119,7 +134,9 @@ async def list_housing(request: Request, session: SessionDep) -> Response:
         + sum(entry["view"].total for entry in loose_racks),
         "occupied": sum(entry["view"].occupied for entry in cabinets)
         + sum(entry["view"].occupied for entry in loose_racks),
-        "document_path": _document_path(),
+        "document_path": document,
+        "document_folder": document.parent,
+        "nearby": _nearby_documents(document),
         "imported": request.query_params.get("imported"),
         "import_error": request.query_params.get("error"),
     }

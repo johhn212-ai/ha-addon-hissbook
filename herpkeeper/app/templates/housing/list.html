@@ -23,7 +23,14 @@
 </div>
 {% elif import_error == 'missing' %}
 <div class="inline-error" role="alert">
-  <span>{{ _("No description found at %(path)s.", path=document_path) }}</span>
+  <span>
+    {{ _("No description found at %(path)s.", path=document_path) }}
+    {% if nearby %}
+    {{ _("What is in %(folder)s: %(files)s. Rename the file, or point the housing_file option at it.", folder=document_folder, files=nearby|join(', ')) }}
+    {% else %}
+    {{ _("There is nothing in %(folder)s. Only the share is mounted into the add-on, so the path has to start with /share.", folder=document_folder) }}
+    {% endif %}
+  </span>
 </div>
 {% elif import_error == 'document' %}
 <div class="inline-error" role="alert">

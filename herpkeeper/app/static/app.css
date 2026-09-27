@@ -37,8 +37,11 @@
   --figure-ink: rgba(27, 34, 36, 0.58);
 }
 
+/* Dark by the system's own setting, unless the panel has been told to stay
+   light; and dark outright when it has been told to. The theme option
+   writes data-theme on the document. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #14191b;
     --surface: #1b2225;
     --raised: #232b2f;
@@ -54,6 +57,24 @@
     --rose: #ee9aa9;
     --figure-ink: rgba(237, 239, 234, 0.55);
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14191b;
+  --surface: #1b2225;
+  --raised: #232b2f;
+  --line: #2e383c;
+  --fg: #edefea;
+  --fg-muted: #9aa7a3;
+  --sand: #d9a24b;
+  --sand-solid: #d9a24b;
+  --sand-ink: #14191b;
+  --jade: #7fd3b6;
+  --sky: #92c2ec;
+  --rust: #efa079;
+  --rose: #ee9aa9;
+  --figure-ink: rgba(237, 239, 234, 0.55);
 }
 
 * {
@@ -212,14 +233,22 @@ a { color: var(--sand); }
 .status-deceased { --chip-bg: #f4dcdc; --chip-fg: #7a2626; }
 
 @media (prefers-color-scheme: dark) {
-  .status-breeding { --chip-bg: rgba(78, 158, 133, 0.18); --chip-fg: #7fd3b6; }
-  .status-holdback { --chip-bg: rgba(92, 156, 214, 0.18); --chip-fg: #92c2ec; }
-  .status-juvenile { --chip-bg: rgba(130, 118, 200, 0.2); --chip-fg: #b8a7e8; }
-  .status-for_sale { --chip-bg: rgba(217, 162, 75, 0.2); --chip-fg: #efc27c; }
-  .status-reserved { --chip-bg: rgba(210, 115, 74, 0.2); --chip-fg: #efa079; }
-  .status-sold { --chip-bg: rgba(154, 167, 163, 0.18); --chip-fg: #c3ccc9; }
-  .status-deceased { --chip-bg: rgba(201, 85, 106, 0.18); --chip-fg: #ee9aa9; }
+  :root:not([data-theme="light"]) .status-breeding { --chip-bg: rgba(78, 158, 133, 0.18); --chip-fg: #7fd3b6; }
+  :root:not([data-theme="light"]) .status-holdback { --chip-bg: rgba(92, 156, 214, 0.18); --chip-fg: #92c2ec; }
+  :root:not([data-theme="light"]) .status-juvenile { --chip-bg: rgba(130, 118, 200, 0.2); --chip-fg: #b8a7e8; }
+  :root:not([data-theme="light"]) .status-for_sale { --chip-bg: rgba(217, 162, 75, 0.2); --chip-fg: #efc27c; }
+  :root:not([data-theme="light"]) .status-reserved { --chip-bg: rgba(210, 115, 74, 0.2); --chip-fg: #efa079; }
+  :root:not([data-theme="light"]) .status-sold { --chip-bg: rgba(154, 167, 163, 0.18); --chip-fg: #c3ccc9; }
+  :root:not([data-theme="light"]) .status-deceased { --chip-bg: rgba(201, 85, 106, 0.18); --chip-fg: #ee9aa9; }
 }
+
+:root[data-theme="dark"] .status-breeding { --chip-bg: rgba(78, 158, 133, 0.18); --chip-fg: #7fd3b6; }
+:root[data-theme="dark"] .status-holdback { --chip-bg: rgba(92, 156, 214, 0.18); --chip-fg: #92c2ec; }
+:root[data-theme="dark"] .status-juvenile { --chip-bg: rgba(130, 118, 200, 0.2); --chip-fg: #b8a7e8; }
+:root[data-theme="dark"] .status-for_sale { --chip-bg: rgba(217, 162, 75, 0.2); --chip-fg: #efc27c; }
+:root[data-theme="dark"] .status-reserved { --chip-bg: rgba(210, 115, 74, 0.2); --chip-fg: #efa079; }
+:root[data-theme="dark"] .status-sold { --chip-bg: rgba(154, 167, 163, 0.18); --chip-fg: #c3ccc9; }
+:root[data-theme="dark"] .status-deceased { --chip-bg: rgba(201, 85, 106, 0.18); --chip-fg: #ee9aa9; }
 
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 

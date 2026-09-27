@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 00:01+0200\n"
+"POT-Creation-Date: 2026-09-28 00:14+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -781,6 +781,22 @@ msgstr "Popis se načetl, vzniklo %(count)s záznamů."
 #, python-format
 msgid "No description found at %(path)s."
 msgstr "V %(path)s žádný popis není."
+
+#, python-format
+msgid ""
+"What is in %(folder)s: %(files)s. Rename the file, or point the "
+"housing_file option at it."
+msgstr ""
+"Ve složce %(folder)s je: %(files)s. Přejmenuj soubor, nebo volbu "
+"housing_file nasměruj na něj."
+
+#, python-format
+msgid ""
+"There is nothing in %(folder)s. Only the share is mounted into the add-"
+"on, so the path has to start with /share."
+msgstr ""
+"Ve složce %(folder)s není nic. Do add-onu je namapované jen sdílené "
+"úložiště, takže cesta musí začínat /share."
 
 msgid "The description could not be read. The log says which figure is wrong."
 msgstr "Popis se nepodařilo přečíst. V logu je, která kóta je špatně."
