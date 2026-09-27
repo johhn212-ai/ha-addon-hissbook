@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 19:48+0200\n"
+"POT-Creation-Date: 2026-09-27 20:57+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -190,6 +190,40 @@ msgstr ""
 
 #, python-brace-format
 msgid "{percent}% poss het {gene}"
+msgstr ""
+
+#, python-brace-format
+msgid "A position may only use {rack}, {shelf} and {column}."
+msgstr ""
+
+msgid "The position pattern has an unmatched brace."
+msgstr ""
+
+msgid "The position pattern has to name at least one part."
+msgstr ""
+
+#, python-brace-format
+msgid "Give exactly {count} names, one per position."
+msgstr ""
+
+msgid "A name cannot be empty."
+msgstr ""
+
+msgid "Two positions cannot share a name."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a number between {low} and {high}."
+msgstr ""
+
+#, python-brace-format
+msgid "The position {position} is already used by another enclosure."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The positions being removed are not empty: {positions}. Move those "
+"animals first."
 msgstr ""
 
 msgid "unknown"

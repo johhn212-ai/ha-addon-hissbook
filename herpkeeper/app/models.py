@@ -25,9 +25,12 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from app.columns import Money, UtcDateTime
 from app.enums import (
     AnimalStatus,
+    AxisLabelling,
     ColonyKind,
     DocumentKind,
     EnclosureKind,
+    EntityRole,
+    EntityScope,
     EventType,
     ExpenseCategory,
     HatchPrecision,
@@ -115,19 +118,119 @@ class NamedCombo(Base):
     name: Mapped[str] = mapped_column(String(64), nullable=False)
 
 
+class Rack(Base):
+    """A rack of boxes: so many shelves by so many columns.
+
+    Every position in the grid is an enclosure of its own, so a box can be
+    empty, can carry its own sensors and can be labelled the way the keeper
+    labels it. A keeper without racks never creates one and nothing here
+    applies to their terrariums.
+    """
+
+    __tablename__ = "rack"
+    __table_args__ = (
+        CheckConstraint("shelf_count BETWEEN 1 AND 40", name="ck_rack_shelf_count"),
+        CheckConstraint("column_count BETWEEN 1 AND 20", name="ck_rack_column_count"),
+    )
+
+    name: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    label: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    shelf_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    column_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    shelf_labelling: Mapped[AxisLabelling] = enum_column(
+        AxisLabelling, nullable=False, default=AxisLabelling.NUMBER
+    )
+    column_labelling: Mapped[AxisLabelling] = enum_column(
+        AxisLabelling, nullable=False, default=AxisLabelling.LETTER
+    )
+    shelf_labels: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    column_labels: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    position_template: Mapped[str] = mapped_column(
+        String(64), nullable=False, default="{rack}-{shelf}{column}"
+    )
+    box_model: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    box_width_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    box_depth_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    box_height_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    location: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 class Enclosure(Base):
-    """A box, terrarium, incubator or feeder bin."""
+    """A box, terrarium, incubator or feeder bin.
+
+    A box in a rack carries its rack and its place in the grid; everything
+    else, a terrarium included, simply has no rack.
+    """
 
     __tablename__ = "enclosure"
+    __table_args__ = (
+        Index("uq_enclosure_rack_position", "rack_id", "shelf", "column", unique=True),
+        Index("ix_enclosure_rack_id", "rack_id"),
+    )
 
     name: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
     kind: Mapped[EnclosureKind] = enum_column(EnclosureKind, nullable=False)
-    ha_temp_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    ha_hum_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    ha_light_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    ha_uvb_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    ha_heat_entity: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    # No foreign key and no check constraints on this table. Adding either to an
+    # existing SQLite table means rebuilding it, and rebuilding a table that five
+    # others point at is how references get lost on a live database. A unique
+    # index still keeps two boxes out of one position, deleting a rack deletes
+    # its boxes in app.racks, and the rules that tie rack_id, shelf and column
+    # together are validated there and covered by tests.
+    rack_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    shelf: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    column: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class EntityBinding(Base):
+    """A Home Assistant entity attached to a rack, a shelf, a column or one box.
+
+    The same sensor rarely sits in every box, so a keeper attaches it where it
+    actually measures: the whole rack, one shelf, one column, or a single
+    enclosure. Reading a box resolves the most specific attachment it finds.
+    """
+
+    __tablename__ = "entity_binding"
+    __table_args__ = (
+        UniqueConstraint(
+            "scope",
+            "rack_id",
+            "shelf",
+            "column",
+            "enclosure_id",
+            "role",
+            name="uq_entity_binding_target_role",
+        ),
+        CheckConstraint(
+            "("
+            "  scope = 'rack' AND rack_id IS NOT NULL AND shelf IS NULL"
+            '  AND "column" IS NULL AND enclosure_id IS NULL'
+            ") OR ("
+            "  scope = 'shelf' AND rack_id IS NOT NULL AND shelf IS NOT NULL"
+            '  AND "column" IS NULL AND enclosure_id IS NULL'
+            ") OR ("
+            "  scope = 'column' AND rack_id IS NOT NULL AND shelf IS NULL"
+            '  AND "column" IS NOT NULL AND enclosure_id IS NULL'
+            ") OR ("
+            "  scope = 'enclosure' AND rack_id IS NULL AND shelf IS NULL"
+            '  AND "column" IS NULL AND enclosure_id IS NOT NULL'
+            ")",
+            name="ck_entity_binding_scope",
+        ),
+        Index("ix_entity_binding_rack_place", "rack_id", "shelf", "column"),
+    )
+
+    scope: Mapped[EntityScope] = enum_column(EntityScope, nullable=False)
+    rack_id: Mapped[int | None] = mapped_column(ForeignKey("rack.id"), nullable=True)
+    shelf: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    column: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    enclosure_id: Mapped[int | None] = mapped_column(
+        ForeignKey("enclosure.id"), nullable=True, index=True
+    )
+    role: Mapped[EntityRole] = enum_column(EntityRole, nullable=False)
+    entity_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    label: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 class Animal(Base):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 19:48+0200\n"
+"POT-Creation-Date: 2026-09-27 20:57+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -193,6 +193,40 @@ msgstr "het {gene}"
 msgid "{percent}% poss het {gene}"
 msgstr "{percent}% poss het {gene}"
 
+#, python-brace-format
+msgid "A position may only use {rack}, {shelf} and {column}."
+msgstr "Označení pozice smí použít jen {rack}, {shelf} a {column}."
+
+msgid "The position pattern has an unmatched brace."
+msgstr "Ve vzoru označení chybí uzavírací složená závorka."
+
+msgid "The position pattern has to name at least one part."
+msgstr "Vzor označení musí obsahovat aspoň jednu část."
+
+#, python-brace-format
+msgid "Give exactly {count} names, one per position."
+msgstr "Zadejte přesně {count} názvů, jeden na každou pozici."
+
+msgid "A name cannot be empty."
+msgstr "Název nemůže být prázdný."
+
+msgid "Two positions cannot share a name."
+msgstr "Dvě pozice nemohou mít stejný název."
+
+#, python-brace-format
+msgid "Enter a number between {low} and {high}."
+msgstr "Zadejte číslo od {low} do {high}."
+
+#, python-brace-format
+msgid "The position {position} is already used by another enclosure."
+msgstr "Označení {position} už používá jiné umístění."
+
+#, python-brace-format
+msgid ""
+"The positions being removed are not empty: {positions}. Move those "
+"animals first."
+msgstr "Rušené pozice nejsou prázdné: {positions}. Nejdřív ta zvířata přesuňte."
+
 msgid "unknown"
 msgstr "není známo"
 
@@ -362,3 +396,4 @@ msgstr "Pravděpodobnost v procentech"
 
 msgid "Remove this gene"
 msgstr "Odebrat tento gen"
+

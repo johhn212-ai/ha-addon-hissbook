@@ -71,6 +71,43 @@ class EnclosureKind(StrEnum):
     CRICKET_BIN = "cricket_bin"
 
 
+class AxisLabelling(StrEnum):
+    """How the shelves or the columns of a rack are labelled."""
+
+    NUMBER = "number"
+    LETTER = "letter"
+    CUSTOM = "custom"
+
+
+class EntityScope(StrEnum):
+    """What a Home Assistant entity is attached to.
+
+    The order of the members is the order they are resolved in: the most
+    specific attachment wins, so a sensor on one box beats one on its shelf,
+    which beats one on its column, which beats one on the whole rack.
+    """
+
+    ENCLOSURE = "enclosure"
+    SHELF = "shelf"
+    COLUMN = "column"
+    RACK = "rack"
+
+
+class EntityRole(StrEnum):
+    """What the attached entity measures or controls."""
+
+    TEMP_WARM = "temp_warm"
+    TEMP_COOL = "temp_cool"
+    TEMP_AMBIENT = "temp_ambient"
+    HUMIDITY = "humidity"
+    THERMOSTAT = "thermostat"
+    HEATING = "heating"
+    LIGHT = "light"
+    UVB = "uvb"
+    CAMERA = "camera"
+    OTHER = "other"
+
+
 class EventType(StrEnum):
     """What happened."""
 
