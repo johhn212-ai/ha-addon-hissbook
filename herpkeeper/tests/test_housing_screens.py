@@ -265,3 +265,19 @@ def test_the_cabinets_are_drawn_against_one_another(build_client: ClientFactory)
 
     assert "--share: 0.5" in response.text
     assert "--share: 1.0" in response.text
+
+
+def test_the_overview_names_a_rack_instead_of_drawing_its_boxes(
+    build_client: ClientFactory,
+) -> None:
+    """At the size of a card a box code would be a few pixels tall."""
+    with build_client(env=ENGLISH) as client:
+        _build_housing()
+        cabinet_id, _rack_id, _terrarium_id = _ids()
+
+        overview = client.get("/housing")
+        detail = client.get(f"/housing/cabinets/{cabinet_id}")
+
+    assert "RA-1A" not in overview.text
+    assert "36 / 0" in overview.text
+    assert "RA-1A" in detail.text

@@ -76,7 +76,10 @@ async def list_housing(request: Request, session: SessionDep) -> Response:
             {
                 "cabinet": cabinet,
                 "view": view,
-                "drawing": cabinet_drawing(view, **hrefs),
+                # No boxes on the overview: at this size their codes would be
+                # a few pixels tall. The rack is named instead, and the boxes
+                # are drawn on the cabinet's own page.
+                "drawing": cabinet_drawing(view, **hrefs, with_boxes=False),
                 "room": session.get(Room, cabinet.room_id) if cabinet.room_id else None,
             }
         )

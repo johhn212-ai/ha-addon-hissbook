@@ -45,6 +45,9 @@
   and one box or terrarium at a time with its occupant, the entities that reach
   it, its target range, its upkeep and who lived there before. Every shape is a
   link to the thing it draws.
+- The overview names a rack rather than drawing its boxes, because at the size
+  of a card a box code would be a few pixels tall. The boxes are drawn on the
+  cabinet's own page, where there is room for them.
 - On the Housing overview the cabinets are drawn against one another: the widest
   fills its card and the rest are drawn to the same scale, so a cabinet 1600 mm
   wide is visibly wider than one of 1000 mm instead of both filling their card.
