@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Pairing calculator") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Pairing calculator") }}</h1>
+    <p class="muted">{{ _("What a pairing can produce, and how likely each outcome is.") }}</p>
+  </div>
+</div>
+
+<form class="panel filters" method="get" action="{{ path('genetics_calculator') }}">
+  <label class="field">
+    <span>{{ _("Male") }}</span>
+    <select name="sire_id">
+      <option value="">{{ _("Choose") }}</option>
+      {% for animal in sires %}
+      <option value="{{ animal.id }}" {% if sire and sire.id == animal.id %}selected{% endif %}>
+        {{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ _("Female") }}</span>
+    <select name="dam_id">
+      <option value="">{{ _("Choose") }}</option>
+      {% for animal in dams %}
+      <option value="{{ animal.id }}" {% if dam and dam.id == animal.id %}selected{% endif %}>
+        {{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="button" type="submit">{{ _("Work it out") }}</button>
+</form>
+
+{% if mismatch %}
+<div class="inline-error" role="alert">
+  <span>{{ _("Those two are different species. Pick a pair of the same species.") }}</span>
+</div>
+{% elif too_many %}
+<div class="inline-error" role="alert">
+  <span>{{ _("That pairing has more distinct outcomes than a table can usefully show. Narrow it down by picking parents with fewer genes.") }}</span>
+</div>
+{% elif outcomes %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>
+      {{ _("From %(dam)s × %(sire)s", dam=dam.name or dam.uid, sire=sire.name or sire.uid) }}
+    </h2>
+    <span class="muted">{% trans count=outcomes|length %}{{ count }} outcome{% pluralize %}{{ count }} outcomes{% endtrans %}</span>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Chance") }}</th>
+        <th>{{ _("What comes out") }}</th>
+        <th>{{ _("Warnings") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for outcome in outcomes %}
+      <tr>
+        <td class="uid chance">{{ "%.2f"|format(outcome.percent) }} %</td>
+        <td>{{ outcome.name }}</td>
+        <td class="muted">
+          {% for entry in outcome.carried %}
+          {% set warning = gene_warning(entry.gene) %}
+          {% if warning %}<span class="warn" title="{{ warning }}">!</span> {{ entry.gene.name }}{% endif %}
+          {% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">{{ _("Percentages are per egg, not per clutch. A quarter does not mean one in four hatchlings will be it.") }}</p>
+</section>
+{% elif sire or dam %}
+<div class="empty">
+  <p class="empty-title">{{ _("Pick both parents") }}</p>
+  <p class="muted">{{ _("The calculator needs a male and a female from your records.") }}</p>
+</div>
+{% else %}
+<div class="empty">
+  <p class="empty-title">{{ _("Pick a pair") }}</p>
+  <p class="muted">{{ _("Every animal you have recorded with its genetics can be paired here.") }}</p>
+</div>
+{% endif %}
+{% endblock %}

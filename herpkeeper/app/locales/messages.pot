@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.13\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:22+0200\n"
+"POT-Creation-Date: 2026-09-28 01:34+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -738,6 +738,62 @@ msgid "Nothing recorded yet"
 msgstr ""
 
 msgid "Use the quick log on the animal's page."
+msgstr ""
+
+msgid "Pairing calculator"
+msgstr ""
+
+msgid "What a pairing can produce, and how likely each outcome is."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Work it out"
+msgstr ""
+
+msgid "Those two are different species. Pick a pair of the same species."
+msgstr ""
+
+msgid ""
+"That pairing has more distinct outcomes than a table can usefully show. "
+"Narrow it down by picking parents with fewer genes."
+msgstr ""
+
+#, python-format
+msgid "From %(dam)s × %(sire)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s outcome"
+msgid_plural "%(count)s outcomes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Chance"
+msgstr ""
+
+msgid "What comes out"
+msgstr ""
+
+msgid "Warnings"
+msgstr ""
+
+msgid ""
+"Percentages are per egg, not per clutch. A quarter does not mean one in "
+"four hatchlings will be it."
+msgstr ""
+
+msgid "Pick both parents"
+msgstr ""
+
+msgid "The calculator needs a male and a female from your records."
+msgstr ""
+
+msgid "Pick a pair"
+msgstr ""
+
+msgid "Every animal you have recorded with its genetics can be paired here."
 msgstr ""
 
 #, python-format

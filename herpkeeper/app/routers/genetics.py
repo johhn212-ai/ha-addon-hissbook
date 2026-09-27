@@ -1,0 +1,87 @@
+"""The calculator: pick a male and a female, see what the pairing can make."""
+
+from __future__ import annotations
+
+from http import HTTPStatus
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app import animals as animal_service
+from app.db import get_db_session
+from app.enums import Sex
+from app.genetics import Outcome, TooManyOutcomesError, cross_animals
+from app.models import Animal, Species
+
+router = APIRouter(prefix="/genetics", tags=["genetics"])
+
+SessionDep = Annotated[Session, Depends(get_db_session)]
+
+
+def _templates(request: Request) -> Any:  # noqa: ANN401
+    return request.app.state.templates
+
+
+def _chosen(request: Request, key: str) -> int | None:
+    raw = request.query_params.get(key)
+    return int(raw) if raw and raw.isdigit() else None
+
+
+def _living(session: Session, sex: Sex, species_id: int | None = None) -> list[Animal]:
+    statement = select(Animal).where(Animal.deleted_at.is_(None), Animal.sex == sex)
+    if species_id is not None:
+        statement = statement.where(Animal.species_id == species_id)
+    return list(session.scalars(statement.order_by(Animal.uid)))
+
+
+@router.get("", response_class=HTMLResponse, name="genetics_calculator")
+async def calculator(request: Request, session: SessionDep) -> Response:
+    """Show the calculator, and the clutch when both parents are chosen."""
+    sire_id = _chosen(request, "sire_id")
+    dam_id = _chosen(request, "dam_id")
+    sire = session.get(Animal, sire_id) if sire_id else None
+    dam = session.get(Animal, dam_id) if dam_id else None
+
+    outcomes: list[Outcome] = []
+    too_many = False
+    mismatch = False
+    if sire is not None and dam is not None:
+        if sire.species_id != dam.species_id:
+            mismatch = True
+        else:
+            carried = animal_service.carried_genes(session, [sire.id, dam.id])
+            try:
+                outcomes = cross_animals(session, carried[dam.id], carried[sire.id])
+            except TooManyOutcomesError:
+                too_many = True
+
+    context = {
+        "sires": _living(session, Sex.MALE),
+        "dams": _living(session, Sex.FEMALE),
+        "sire": sire,
+        "dam": dam,
+        "outcomes": outcomes,
+        "too_many": too_many,
+        "mismatch": mismatch,
+        "species": {item.id: item for item in session.scalars(select(Species))},
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="genetics/calculator.html", context=context
+    )
+
+
+@router.get("/{animal_id}", response_class=HTMLResponse, name="genetics_for_animal")
+async def for_animal(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Open the calculator with one animal already chosen."""
+    animal = session.get(Animal, animal_id)
+    if animal is None or animal.deleted_at is not None:
+        from starlette.exceptions import HTTPException
+
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    key = "sire_id" if animal.sex is Sex.MALE else "dam_id"
+    target = request.url_for("genetics_calculator").path
+
+    return RedirectResponse(f"{target}?{key}={animal.id}", status_code=HTTPStatus.SEE_OTHER)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:22+0200\n"
+"POT-Creation-Date: 2026-09-28 01:34+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -751,6 +751,67 @@ msgstr "Zatím nic zapsaného"
 
 msgid "Use the quick log on the animal's page."
 msgstr "Použij rychlý zápis na kartě zvířete."
+
+msgid "Pairing calculator"
+msgstr "Kalkulátor krytí"
+
+msgid "What a pairing can produce, and how likely each outcome is."
+msgstr "Co může z krytí vzejít a s jakou pravděpodobností."
+
+msgid "Choose"
+msgstr "Vyber"
+
+msgid "Work it out"
+msgstr "Spočítat"
+
+msgid "Those two are different species. Pick a pair of the same species."
+msgstr "Tihle dva jsou jiný druh. Vyber pár stejného druhu."
+
+msgid ""
+"That pairing has more distinct outcomes than a table can usefully show. "
+"Narrow it down by picking parents with fewer genes."
+msgstr ""
+"Tohle krytí má víc různých výsledků, než se dá rozumně vypsat do tabulky."
+" Zkus rodiče s méně geny."
+
+#, python-format
+msgid "From %(dam)s × %(sire)s"
+msgstr "Z %(dam)s × %(sire)s"
+
+#, python-format
+msgid "%(count)s outcome"
+msgid_plural "%(count)s outcomes"
+msgstr[0] "%(count)s výsledek"
+msgstr[1] "%(count)s výsledky"
+msgstr[2] "%(count)s výsledků"
+
+msgid "Chance"
+msgstr "Pravděpodobnost"
+
+msgid "What comes out"
+msgstr "Co vzejde"
+
+msgid "Warnings"
+msgstr "Varování"
+
+msgid ""
+"Percentages are per egg, not per clutch. A quarter does not mean one in "
+"four hatchlings will be it."
+msgstr ""
+"Procenta platí na vejce, ne na snůšku. Čtvrtina neznamená, že každé "
+"čtvrté mládě to bude."
+
+msgid "Pick both parents"
+msgstr "Vyber oba rodiče"
+
+msgid "The calculator needs a male and a female from your records."
+msgstr "Kalkulátor potřebuje samce a samici z tvé evidence."
+
+msgid "Pick a pair"
+msgstr "Vyber pár"
+
+msgid "Every animal you have recorded with its genetics can be paired here."
+msgstr "Spárovat tu jde každé zvíře, které máš zapsané i s genetikou."
 
 #, python-format
 msgid "%(occupied)s of %(places)s"
