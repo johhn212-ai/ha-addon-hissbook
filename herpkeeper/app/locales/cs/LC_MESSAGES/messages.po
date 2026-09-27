@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:00+0200\n"
+"POT-Creation-Date: 2026-09-28 01:16+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -461,8 +461,64 @@ msgstr "Přihlášen jako"
 msgid "Back to the overview"
 msgstr "Zpět na přehled"
 
-msgid "Reptile collection, breeding and feeder colony records"
-msgstr "Evidence chovu plazů, odchovů a krmných chovů"
+msgid "Overview"
+msgstr "Přehled"
+
+#, python-format
+msgid "%(animals)s animals, %(occupied)s of %(places)s places taken"
+msgstr "%(animals)s zvířat, obsazeno %(occupied)s ze %(places)s míst"
+
+msgid "Reading wrong now"
+msgstr "Právě mimo rozsah"
+
+msgid "too low"
+msgstr "moc nízko"
+
+msgid "too high"
+msgstr "moc vysoko"
+
+msgid "To feed"
+msgstr "Ke krmení"
+
+msgid "All animals"
+msgstr "Všechna zvířata"
+
+#, python-format
+msgid "%(days)s days late"
+msgstr "%(days)s dní po termínu"
+
+msgid "today"
+msgstr "dnes"
+
+msgid "Fed"
+msgstr "Nakrmeno"
+
+msgid "Nothing is due today."
+msgstr "Dnes nic nečeká."
+
+msgid "Never fed"
+msgstr "Nikdy nekrmeno"
+
+msgid "A feeding has never been recorded for these, so nothing can be due yet."
+msgstr "U těchhle zatím nebylo zapsané žádné krmení, takže nemá co být po termínu."
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Cabinets"
+msgstr "Skříně"
+
+msgid "Racks"
+msgstr "Racky"
+
+msgid "Free places"
+msgstr "Volná místa"
+
+msgid "Home Assistant has not answered yet, so no readings are shown."
+msgstr "Home Assistant zatím neodpověděl, takže se nezobrazují žádné hodnoty."
+
+msgid "Everything that is measured is within range."
+msgstr "Všechno měřené je v rozsahu."
 
 msgid "Backup"
 msgstr "Záloha"
@@ -750,12 +806,6 @@ msgstr "Má být"
 msgid "Attached to"
 msgstr "Přiřazeno k"
 
-msgid "too low"
-msgstr "moc nízko"
-
-msgid "too high"
-msgstr "moc vysoko"
-
 msgid "inherited"
 msgstr "zděděno"
 
@@ -860,9 +910,6 @@ msgstr "Tenhle soubor je mnohem větší než popis ustájení. Vyber ten soubor
 
 msgid "That file is not text this panel can read. Save it as UTF-8."
 msgstr "Tenhle soubor není text, který panel přečte. Ulož ho v kódování UTF-8."
-
-msgid "Cabinets"
-msgstr "Skříně"
 
 #, python-format
 msgid "%(count)s compartments"
@@ -977,9 +1024,6 @@ msgstr "Vrátit"
 
 msgid "Taken back."
 msgstr "Vráceno zpět."
-
-msgid "Fed"
-msgstr "Nakrmeno"
 
 msgid "Refused"
 msgstr "Odmítl"
