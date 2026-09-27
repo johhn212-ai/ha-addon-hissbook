@@ -1,0 +1,64 @@
+"""Jinja2 environment wired to the translation catalogues and the ingress prefix."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Final
+
+from fastapi.templating import Jinja2Templates
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from starlette.requests import Request
+
+from app import __version__
+from app.i18n import (
+    DEFAULT_LANGUAGE,
+    format_date,
+    format_datetime,
+    format_decimal,
+    format_money,
+    gettext,
+    ngettext,
+)
+
+TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
+STATIC_DIR: Final[Path] = Path(__file__).parent / "static"
+
+
+def _request_context(request: Request) -> dict[str, Any]:
+    """Expose the per-request values every template needs."""
+    state: dict[str, Any] = request.scope.get("state", {})
+
+    def path(name: str, **params: str | int) -> str:
+        return request.url_for(name, **params).path
+
+    def static(filename: str) -> str:
+        return request.url_for("static", path=filename).path
+
+    return {
+        "lang": state.get("language", DEFAULT_LANGUAGE),
+        "user": state.get("user") or gettext("unknown"),
+        "csrf_token": state.get("csrf_token", ""),
+        "version": __version__,
+        "path": path,
+        "static": static,
+    }
+
+
+def build_templates() -> Jinja2Templates:
+    """Return the template renderer used by every route."""
+    environment = Environment(
+        loader=FileSystemLoader(TEMPLATES_DIR),
+        autoescape=select_autoescape(("html", "xml")),
+        extensions=["jinja2.ext.i18n"],
+        trim_blocks=True,
+        lstrip_blocks=True,
+        auto_reload=False,
+    )
+    environment.install_gettext_callables(gettext, ngettext, newstyle=True)
+    environment.globals.update(
+        format_date=format_date,
+        format_datetime=format_datetime,
+        format_decimal=format_decimal,
+        format_money=format_money,
+    )
+    return Jinja2Templates(env=environment, context_processors=[_request_context])

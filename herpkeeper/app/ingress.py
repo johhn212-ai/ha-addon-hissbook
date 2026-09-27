@@ -1,0 +1,182 @@
+"""Middleware for Home Assistant ingress: path prefix, access control, identity, CSRF."""
+
+from __future__ import annotations
+
+import logging
+import secrets
+import time
+from http import HTTPStatus
+from typing import Final
+from urllib.parse import parse_qsl
+from uuid import uuid4
+
+from starlette.datastructures import MutableHeaders
+from starlette.requests import Request
+from starlette.responses import PlainTextResponse
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+from app.i18n import negotiate_language, set_language
+from app.logging_setup import path_var, request_id_var, user_var
+from app.settings import get_settings
+
+_LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
+
+INGRESS_PATH_HEADER: Final[str] = "x-ingress-path"
+USER_DISPLAY_NAME_HEADER: Final[str] = "x-remote-user-display-name"
+USER_NAME_HEADER: Final[str] = "x-remote-user-name"
+
+CSRF_COOKIE: Final[str] = "herpkeeper_csrf"
+CSRF_HEADER: Final[str] = "x-csrf-token"
+CSRF_FIELD: Final[str] = "csrf_token"
+SAFE_METHODS: Final[frozenset[str]] = frozenset({"GET", "HEAD", "OPTIONS", "TRACE"})
+FORM_CONTENT_TYPE: Final[str] = "application/x-www-form-urlencoded"
+LOOPBACK_ADDRESSES: Final[frozenset[str]] = frozenset({"127.0.0.1", "::1"})
+
+
+class IngressMiddleware:
+    """Apply the ingress path prefix, the access control list and the caller identity.
+
+    The Supervisor is the only client allowed to reach the add-on. The check uses
+    the real peer address, which is why uvicorn does not run with ``--proxy-headers``:
+    the Supervisor forwards the browser address in ``X-Forwarded-For``, and trusting
+    that header would replace the peer address and defeat the check.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Handle one ASGI event stream."""
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        settings = get_settings()
+        request = Request(scope)
+
+        peer = request.client.host if request.client else ""
+        allowed = {settings.ingress_client_ip} | LOOPBACK_ADDRESSES
+        if not settings.dev_mode and peer not in allowed:
+            _LOGGER.warning("Rejected request from %s", peer or "an unknown address")
+            response = PlainTextResponse("Forbidden", status_code=HTTPStatus.FORBIDDEN)
+            await response(scope, receive, send)
+            return
+
+        prefix = request.headers.get(INGRESS_PATH_HEADER, "").rstrip("/")
+        if prefix:
+            scope["root_path"] = prefix
+
+        user = (
+            request.headers.get(USER_DISPLAY_NAME_HEADER)
+            or request.headers.get(USER_NAME_HEADER)
+            or ""
+        ).strip()
+        language = negotiate_language(request.headers.get("accept-language"))
+
+        state = scope.setdefault("state", {})
+        state["user"] = user
+        state["language"] = language
+
+        set_language(language)
+        request_token = request_id_var.set(uuid4().hex[:12])
+        user_token = user_var.set(user or "-")
+        path_token = path_var.set(scope.get("path", "-"))
+        started = time.perf_counter()
+
+        status_holder: dict[str, int] = {}
+
+        async def send_wrapper(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                status_holder["status"] = message["status"]
+            await send(message)
+
+        try:
+            await self.app(scope, receive, send_wrapper)
+        finally:
+            _LOGGER.info(
+                "%s %s",
+                scope.get("method", "-"),
+                scope.get("path", "-"),
+                extra={
+                    "status": status_holder.get("status", 0),
+                    "duration_ms": round((time.perf_counter() - started) * 1000, 1),
+                },
+            )
+            path_var.reset(path_token)
+            user_var.reset(user_token)
+            request_id_var.reset(request_token)
+
+
+class CsrfMiddleware:
+    """Double submit cookie protection for every state changing request.
+
+    The token is issued in a ``SameSite=Strict`` cookie and echoed back either in
+    the ``X-CSRF-Token`` header, which HTMX sends, or in a form field. Form bodies
+    are buffered and replayed so the route still receives them.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Handle one ASGI event stream."""
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        request = Request(scope)
+        cookie_token = request.cookies.get(CSRF_COOKIE) or ""
+        token = cookie_token or secrets.token_urlsafe(32)
+        issue_cookie = not cookie_token
+
+        state = scope.setdefault("state", {})
+        state["csrf_token"] = token
+
+        if request.method.upper() not in SAFE_METHODS:
+            receive, submitted = await self._read_submitted_token(request, receive)
+            if not cookie_token or not secrets.compare_digest(submitted, cookie_token):
+                _LOGGER.warning(
+                    "Rejected %s %s: CSRF token mismatch", request.method, scope.get("path")
+                )
+                response = PlainTextResponse("Forbidden", status_code=HTTPStatus.FORBIDDEN)
+                await response(scope, receive, send)
+                return
+
+        async def send_wrapper(message: Message) -> None:
+            if message["type"] == "http.response.start" and issue_cookie:
+                headers = MutableHeaders(scope=message)
+                headers.append(
+                    "set-cookie",
+                    f"{CSRF_COOKIE}={token}; Path=/; HttpOnly; SameSite=Strict",
+                )
+            await send(message)
+
+        await self.app(scope, receive, send_wrapper)
+
+    async def _read_submitted_token(
+        self, request: Request, receive: Receive
+    ) -> tuple[Receive, str]:
+        """Return the original receive channel and the token the client submitted."""
+        header_token = request.headers.get(CSRF_HEADER)
+        if header_token:
+            return receive, header_token
+
+        content_type = request.headers.get("content-type", "")
+        if not content_type.startswith(FORM_CONTENT_TYPE):
+            return receive, ""
+
+        chunks: list[bytes] = []
+        more_body = True
+        while more_body:
+            message = await receive()
+            if message["type"] != "http.request":
+                break
+            chunks.append(message.get("body", b""))
+            more_body = message.get("more_body", False)
+        body = b"".join(chunks)
+
+        async def replay() -> Message:
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        fields = dict(parse_qsl(body.decode("utf-8", errors="replace")))
+        return replay, fields.get(CSRF_FIELD, "")

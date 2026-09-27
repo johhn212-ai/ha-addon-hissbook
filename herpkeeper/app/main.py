@@ -3,48 +3,24 @@
 from __future__ import annotations
 
 import logging
-import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Final
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app import __version__
+from app.errors import register_error_handlers
+from app.i18n import load_catalogues
+from app.ingress import CsrfMiddleware, IngressMiddleware
+from app.logging_setup import configure_logging
+from app.settings import get_settings
+from app.templating import STATIC_DIR, build_templates
 
-_LOGGER: Final[logging.Logger] = logging.getLogger("herpkeeper")
-
-DEV_MODE: Final[bool] = os.environ.get("DEV_MODE", "") == "1"
-
-_PANEL_HTML: Final[str] = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HerpKeeper</title>
-<style>
-:root {{ color-scheme: light dark; }}
-body {{
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}}
-main {{ text-align: center; }}
-h1 {{ margin: 0; font-size: 2rem; font-weight: 600; }}
-p {{ margin: 0.5rem 0 0; opacity: 0.65; font-variant-numeric: tabular-nums; }}
-</style>
-</head>
-<body>
-<main>
-<h1>HerpKeeper</h1>
-<p>{version}</p>
-</main>
-</body>
-</html>
-"""
+_LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class HealthResponse(BaseModel):
@@ -54,39 +30,54 @@ class HealthResponse(BaseModel):
     version: str
 
 
-def configure_logging() -> None:
-    """Configure the root logger once, honouring the LOG_LEVEL environment variable."""
-    level_name = os.environ.get("LOG_LEVEL", "INFO").upper()
-    level = logging.getLevelNamesMapping().get(level_name, logging.INFO)
-    logging.basicConfig(
-        level=level,
-        format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
-        datefmt="%Y-%m-%dT%H:%M:%S%z",
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Load the translation catalogues before the first request."""
+    load_catalogues()
+    settings = get_settings()
+    _LOGGER.info(
+        "HerpKeeper %s started",
+        __version__,
+        extra={"language": settings.language, "dev_mode": settings.dev_mode},
     )
+    yield
 
 
 def create_app() -> FastAPI:
     """Build the FastAPI application."""
     configure_logging()
+    settings = get_settings()
+
     application = FastAPI(
         title="HerpKeeper",
         version=__version__,
-        docs_url="/docs" if DEV_MODE else None,
+        lifespan=lifespan,
+        docs_url="/docs" if settings.dev_mode else None,
         redoc_url=None,
-        openapi_url="/openapi.json" if DEV_MODE else None,
+        openapi_url="/openapi.json" if settings.dev_mode else None,
     )
+
+    templates = build_templates()
+    application.state.templates = templates
+    application.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+    # Added last runs first: the ingress middleware establishes the prefix,
+    # the language and the caller identity before CSRF inspects the request.
+    application.add_middleware(CsrfMiddleware)
+    application.add_middleware(IngressMiddleware)
+
+    register_error_handlers(application, templates)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:
         """Report that the process is up; used by Docker and Home Assistant."""
         return HealthResponse(status="ok", version=__version__)
 
-    @application.get("/", response_class=HTMLResponse, include_in_schema=False)
-    async def index() -> HTMLResponse:
-        """Serve the add-on panel shell."""
-        return HTMLResponse(_PANEL_HTML.format(version=__version__))
+    @application.get("/", response_class=HTMLResponse, name="index", include_in_schema=False)
+    async def index(request: Request) -> HTMLResponse:
+        """Serve the add-on panel."""
+        return templates.TemplateResponse(request=request, name="index.html")
 
-    _LOGGER.info("HerpKeeper %s started (dev_mode=%s)", __version__, DEV_MODE)
     return application
 
 

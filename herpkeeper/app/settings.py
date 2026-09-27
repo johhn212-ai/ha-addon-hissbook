@@ -1,0 +1,70 @@
+"""Add-on configuration, read from the Supervisor options file and the environment."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import (
+    BaseSettings,
+    JsonConfigSettingsSource,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+)
+
+OPTIONS_FILE = Path("/data/options.json")
+
+
+class Settings(BaseSettings):
+    """Runtime configuration.
+
+    Values come from the Supervisor options file, overridden by environment
+    variables prefixed with ``HERPKEEPER_``. The prefix keeps the add-on from
+    picking up unrelated variables such as ``LANGUAGE``, which gettext defines.
+    """
+
+    model_config = SettingsConfigDict(
+        env_prefix="HERPKEEPER_",
+        json_file=OPTIONS_FILE,
+        json_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    language: Literal["auto", "cs", "en"] = "auto"
+    timezone: str = ""
+    currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
+    media_path: Path = Path("/share/nas/herpkeeper/media")
+    backup_path: Path = Path("/share/nas/herpkeeper/backup")
+    backup_keep_days: int = Field(default=14, ge=1, le=365)
+    notify_service: str = ""
+    cricket_max_age_days: int = Field(default=14, ge=1, le=90)
+
+    dev_mode: bool = False
+    log_level: str = "INFO"
+    log_format: Literal["text", "json"] = "text"
+    ingress_client_ip: str = "172.30.32.2"
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        """Let the environment override the Supervisor options file."""
+        return (
+            init_settings,
+            env_settings,
+            JsonConfigSettingsSource(settings_cls),
+            file_secret_settings,
+        )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return the configuration, parsed once per process."""
+    return Settings()
