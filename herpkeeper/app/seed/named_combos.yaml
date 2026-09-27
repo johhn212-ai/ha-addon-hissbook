@@ -1,0 +1,33 @@
+# Gene pairs the hobby knows under a name of their own. A pair with the same gene
+# twice is the super form of that gene. Supers that are not viable, such as
+# super Spider and super Champagne, are deliberately absent; the calculator
+# will need its own handling for those rather than a name.
+python_regius:
+  - genes: [Lesser, Mojave]
+    name: BEL
+  - genes: [Lesser, Butter]
+    name: BEL
+  - genes: [Lesser, Russo]
+    name: BEL
+  - genes: [Mojave, Butter]
+    name: BEL
+  - genes: [Mojave, Russo]
+    name: BEL
+  - genes: [Butter, Russo]
+    name: BEL
+  - genes: [Lesser, Lesser]
+    name: Super Lesser
+  - genes: [Mojave, Mojave]
+    name: Super Mojave
+  - genes: [Yellow Belly, Yellow Belly]
+    name: Ivory
+  - genes: [Yellow Belly, Gravel]
+    name: Highway
+  - genes: [Gravel, Gravel]
+    name: Super Gravel
+  - genes: [Cinnamon, Black Pastel]
+    name: Super Cinnamon
+  - genes: [Enchi, Enchi]
+    name: Super Enchi
+  - genes: [Pastel, Pastel]
+    name: Super Pastel
