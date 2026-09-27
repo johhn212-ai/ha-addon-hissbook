@@ -10,6 +10,9 @@
 <body hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'>
 <header class="topbar">
   <a class="brand" href="{{ path('index') }}">HerpKeeper</a>
+  <nav class="nav">
+    <a href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
+  </nav>
   <span class="user" title="{{ _('Signed in as') }}">{{ user }}</span>
 </header>
 <main class="content">

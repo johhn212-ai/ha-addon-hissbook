@@ -1,0 +1,32 @@
+{% macro gene_row(index, gene_id, zygosity, probability) %}
+<div class="gene-row">
+  <label>
+    <span class="sr-only">{{ _("Gene") }}</span>
+    <select class="field" name="gene_id">
+      <option value="">{{ _("— pick a gene —") }}</option>
+      {% for gene in genes %}
+      <option value="{{ gene.id }}" {% if gene.id == gene_id %}selected{% endif %}>
+        {{ gene.name }}{% if gene.complex %} ({{ gene.complex }}){% endif %}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span class="sr-only">{{ _("Carried as") }}</span>
+    <select class="field" name="zygosity">
+      {% for item in zygosities %}
+      <option value="{{ item.value }}" {% if item.value == zygosity %}selected{% endif %}>{{ zygosity_label(item) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span class="sr-only">{{ _("Probability in percent") }}</span>
+    <input class="field narrow" type="number" name="probability" min="1" max="99" placeholder="%"
+           value="{{ probability if probability is not none else '' }}">
+  </label>
+  <button class="button ghost icon" type="button" data-remove-gene aria-label="{{ _('Remove this gene') }}">×</button>
+  {% if form.errors.get('gene_id.' ~ index) %}<em class="error">{{ form.errors['gene_id.' ~ index] }}</em>{% endif %}
+  {% if form.errors.get('zygosity.' ~ index) %}<em class="error">{{ form.errors['zygosity.' ~ index] }}</em>{% endif %}
+  {% if form.errors.get('probability.' ~ index) %}<em class="error">{{ form.errors['probability.' ~ index] }}</em>{% endif %}
+</div>
+{% endmacro %}
