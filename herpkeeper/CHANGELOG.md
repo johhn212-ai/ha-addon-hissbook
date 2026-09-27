@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.4
+
+- Fixed the stylesheet and every other asset returning 404 behind the ingress
+  panel, which made the panel render unstyled. The ingress prefix is now added
+  back to the request path, as the ASGI specification requires, so mounted
+  applications resolve their own paths correctly.
+
 ## 0.0.3
 
 - The panel is served through Home Assistant ingress: every link and stylesheet
