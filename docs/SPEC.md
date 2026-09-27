@@ -96,7 +96,20 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 | `named_combo` | `gene_a_id`, `gene_b_id`, `name` (např. Lesser+Mojave → BEL, YB+YB → Ivory, YB+Gravel → Highway) |
 | `animal` | `uid` (unikátní, `PR-0001`), `species_id`, `name`, `sex` (`M`/`F`/`U`), `hatch_date`, `hatch_precision` (`day`/`month`/`year`/`unknown`), `origin` (`own`/`bought`), `breeder`, `purchase_price`, `sire_id`, `dam_id`, `clutch_id`, `status` (`breeding`/`holdback`/`juvenile`/`for_sale`/`reserved`/`sold`/`deceased`), `enclosure_id`, `notes` |
 | `animal_gene` | PK (`animal_id`, `gene_id`), `zygosity` (`single`/`super`/`visual`/`het`/`poss_het`), `probability` (100, nebo 1–99 u `poss_het`) |
-| `enclosure` | `name`, `kind` (`rack_box`/`terrarium`/`incubator`/`quarantine`/`rodent_rack`/`roach_bin`/`cricket_bin`), volitelné `ha_temp_entity`, `ha_hum_entity`, `ha_light_entity`, `ha_uvb_entity`, `ha_heat_entity` |
+| `room` | `name`, `note` |
+| `cabinet` | `room_id`, `name`, `label`, vnější `width_mm`, `height_mm`, `depth_front_mm`, `panel_mm` (bočnice), `plinth_mm` (sokl), `location`, `notes` |
+| `compartment` | `cabinet_id`, `level`, `column` (pořadí zleva), `kind` (`terrarium`/`rack`/`incubator`/`technical`/`storage`/`wardrobe`/`drawers`/`appliance`/`empty`), `label`, `x_mm`, `y_mm` (světlá výška dna nad podlahou), `width_mm`, `height_mm`, právě jedno z `rack_id` / `enclosure_id` nebo žádné |
+| `rack` | `name`, `label`, `room_id`, `shelf_count`, `shelf_pitch_mm`, `shelf_thickness_mm`, `divider_mm`, `shelf_labelling` a `column_labelling` (`number`/`letter`/`custom`), `location`, `notes` |
+| `rack_column` | `rack_id`, `index` (zleva), `width_mm`, `box_model`, `box_model_id`, `label` |
+| `box_model` | `code`, `vendor`, `name`, `width_mm`, `depth_mm`, `height_mm` (katalog kupovaných boxů) |
+| `enclosure` | `name`, `kind` (`rack_box`/`terrarium`/`incubator`/`quarantine`/`rodent_rack`/`roach_bin`/`cricket_bin`), volitelné `rack_id` + `shelf` + `column` (box v racku), `floor_width_mm`, `floor_depth_mm`, `notes`. Bez cizího klíče a bez CHECK: přidání kteréhokoli z nich znamená v SQLite přestavbu tabulky, na kterou ukazuje pět dalších. Jednoznačnost pozice v racku drží unikátní index. |
+| `entity_binding` | právě jedno z `room_id` / `cabinet_id` / `compartment_id` / `circuit_id` / `rack_id` / `enclosure_id`, u racku volitelně `shelf` nebo `column` (ne obojí), `scope` (odvozený, drží ho CHECK), `role` (`temp_warm`/`temp_cool`/`temp_ambient`/`humidity`/`thermostat`/`heating`/`light`/`uvb`/`camera`/`other`), `entity_id`, `label` |
+| `circuit` | `name`, `label`, `kind` (`heating`/`light`/`uvb`/`socket`/`fan`/`other`), právě jedno z `cabinet_id` / `rack_id` / `compartment_id`, `breaker`, `rated_w`, `bimetal_tenths_c`, `notes` |
+| `climate_target` | `species_id` nebo `enclosure_id`, `role`, `season` (`all`/`active`/`cooling`/`incubation`), `day_min_tenths`, `day_max_tenths`, `night_min_tenths`, `night_max_tenths` |
+| `housing_rule` | `species_id`, `stage`, `weight_from_g`, `weight_to_g`, `length_from_mm`, `length_to_mm`, minimální `floor_cm2`, `width_mm`, `height_mm` |
+| `placement` | `animal_id`, `enclosure_id`, `moved_at`, `reason` (`new`/`grown`/`quarantine`/`breeding`/`treatment`/`sold`/`other`), `note` |
+| `maintenance_item` | `enclosure_id` nebo `compartment_id`, `kind` (`substrate`/`lamp`/`uvb`/`filter`/`thermostat`/`other`), `label`, `interval_days`, `installed_on`, `last_done_on` |
+| `maintenance_log` | `maintenance_item_id`, `done_on`, `action` (`replaced`/`cleaned`/`checked`/`repaired`), `note` |
 | `event` | `animal_id` nebo `enclosure_id` (CHECK: právě jedno), `type`, `ts`, `payload` JSON, `user`, `note` |
 | `pairing` | `male_id`, `female_id`, `season` (`2026/27`), `status` (`planned`/`active`/`done`/`failed`) |
 | `pairing_event` | `pairing_id`, `ts`, `type` (`intro`/`lock`/`separated`/`ovulation`/`prelay_shed`), `note` |
@@ -109,6 +122,12 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 | `colony` | `kind` (`rodent_breeding`/`rodent_growout`/`roach`/`cricket_storage`), `species_id`, `enclosure_id`, `name`, `founded_at`, `active` |
 | `litter` | `colony_id`, `born_date`, `count_born`, `note` (hlodavci; velikost se dopočítá z věku vrhu) |
 | `stock_movement` | `colony_id`, `feeder_item_id`, `litter_id` (volitelně), `delta` (+/−), `reason` (`birth`/`purchase`/`harvest`/`feed`/`death`/`cull`/`census`/`transfer`), `ts`, `event_id` (vazba na krmení), `unit_price` (nákup), `supplier`, `user` |
+
+Umístění je v celých milimetrech, protože výkres skříně je v milimetrech. Místnost drží skříně, skříň je rozdělená na přihrádky ve výškách, ve kterých ji truhlář rozřezal, a přihrádka drží buď terárium, nebo celý rack. Boxy racku se zakládají z mřížky (police × sloupce), každý dostane kód `R2-1A`. Rack se před přijetím změří proti přihrádce; o milimetr širší nebo vyšší se odmítne s chybným rozměrem.
+
+Entita se přiřazuje na kterékoli patro: box, polici, sloupec, rack, přihrádku, skříň, okruh nebo místnost. Box čte to, co k němu doteče, od nejkonkrétnějšího: `enclosure → shelf → column → rack → compartment → cabinet → circuit → room`. Jedno čidlo na polici tak obsluhuje všechny boxy na té polici, takže topná zóna nepotřebuje vlastní tabulku.
+
+Celé ustájení lze popsat jedním souborem YAML na sdíleném úložišti (volba `housing_file`, výchozí `/share/herpkeeper/housing.yaml`) a načíst; opakované načtení téhož souboru nezmění nic. Formát je popsaný v `herpkeeper/DOCS.md`.
 
 Zásoba = součet `delta`. U hlodavců se počítá po vrzích: zbývá = `count_born` + pohyby vrhu, velikostní třída podle věku vrhu k dnešku. Inventura (`census`) zapíše rozdíl proti vypočtené zásobě. Nákupní dávka cvrčků = pohyb `purchase` s datem a cenou, její stáří se počítá od nákupu.
 
@@ -133,11 +152,12 @@ Geny krajty královské:
 1. Přehled: dnes ke krmení, připomínky, aktivní páry, inkubace s odpočtem, stav poslední zálohy.
 2. Zvířata: seznam s filtry (druh, stav, box, pohlaví), karta zvířete (foto, genetika jako čitelný název morfu, váhový graf jako server-side SVG, časová osa událostí).
 3. Rychlý zápis (velká tlačítka pro mobil): nakrmeno / odmítl / svlek / váha / poznámka. Jedno klepnutí = jeden záznam, s vrácením do 10 s.
-4. Boxy + QR štítky: PDF arch štítků (A4, kód `HK:PR-0001`), skener v appce přes `html5-qrcode` jen při `window.isSecureContext`, jinak pole pro zadání kódu.
-5. Fotky a doklady: HEIC/JPEG/PNG → WebP, max 1600 px + náhled 400 px, odstranění EXIF.
-6. Chov: páry sezóny, události páru, snůšky, inkubace. Průvodce líhnutím založí N mláďat (N ≤ oplozená vejce) s `sire_id`, `dam_id`, `clutch_id`, pohlavím `U` a stavem `juvenile`.
-7. Zálohy: noční záloha DB na NAS s rotací, `backup_pre` provede WAL checkpoint před zálohou HA.
-8. Jazyky cs + en od první verze.
+4. Umístění: přehled skříní kreslených ve společném měřítku, nárys skříně s přihrádkami a okruhy, rack jako mřížka, karta boxu s obyvatelem, entitami, cílovým rozsahem, údržbou a historií. Kresba je v milimetrech skříně (`viewBox` = vnější rozměr), barvy jen ve stylopisu.
+5. Boxy + QR štítky: PDF arch štítků (A4, kód `HK:PR-0001`), skener v appce přes `html5-qrcode` jen při `window.isSecureContext`, jinak pole pro zadání kódu.
+6. Fotky a doklady: HEIC/JPEG/PNG → WebP, max 1600 px + náhled 400 px, odstranění EXIF.
+7. Chov: páry sezóny, události páru, snůšky, inkubace. Průvodce líhnutím založí N mláďat (N ≤ oplozená vejce) s `sire_id`, `dam_id`, `clutch_id`, pohlavím `U` a stavem `juvenile`.
+8. Zálohy: noční záloha DB na NAS s rotací, `backup_pre` provede WAL checkpoint před zálohou HA.
+9. Jazyky cs + en od první verze.
 
 **Fáze 1b – krmné chovy (prosinec 2026)**
 9. Mastomys: chovné skupiny, vrhy, odchovné boxy, zásoba po velikostech dopočítaná z věku vrhů, úhyn a utracení.
@@ -220,7 +240,7 @@ Geny krajty královské:
 2. HA: *Settings → System → Storage → Add network storage*: SMB share, použití **Share**, název `nas` (→ `/share/nas`); ve volbách add-onu pak `media_path: /share/nas/herpkeeper/media`, `backup_path: /share/nas/herpkeeper/backup`.
 3. HA: druhé síťové úložiště s použitím **Backup** a nastavit ho jako cíl automatických záloh HA.
 4. Pro skener QR mimo domácí síť používat HA přes HTTPS (bez něj prohlížeč kameru nepovolí).
-5. Pro publikaci entit (fáze 2) nainstalovat add-on Mosquitto broker, pokud v HA ještě není.
+6. Pro publikaci entit (fáze 2) nainstalovat add-on Mosquitto broker, pokud v HA ještě není.
 
 ## 13. Řízení prostředí v HA (mimo appku, doporučení)
 
@@ -250,4 +270,4 @@ Repozitář je během vývoje soukromý. Vše se od začátku dělá tak, jako b
 2. GitHub: *Settings → Change visibility → Public*.
 3. Zapnout ochranu `main` (ruleset: PR povinný, CI zelené), secret scanning s push protection, Dependabot alerts.
 4. Release: zvýšit `version`, tag `v<version>`, CI sestaví image; balíček v GHCR přepnout na veřejný; v `config.yaml` zapnout `image`; další release.
-5. HA: odebrat repozitář s tokenem, přidat ho bez tokenu, token na GitHubu zneplatnit (u varianty B přejít z lokálního add-onu na repozitář).
+6. HA: odebrat repozitář s tokenem, přidat ho bez tokenu, token na GitHubu zneplatnit (u varianty B přejít z lokálního add-onu na repozitář).
