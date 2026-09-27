@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 20:57+0200\n"
+"POT-Creation-Date: 2026-09-27 21:34+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -87,6 +87,27 @@ msgstr "Zvíře nese nejvýše dva geny jednoho komplexu."
 
 msgid "This gene belongs to another species."
 msgstr "Tento gen patří jinému druhu."
+
+#, python-brace-format
+msgid ""
+"The compartment does not fit: it needs {needed} mm of the {available} mm "
+"there are."
+msgstr ""
+"Přihrádka se nevejde: potřebuje {needed} mm z {available} mm, které tam "
+"jsou."
+
+#, python-brace-format
+msgid "The compartment overlaps {label}."
+msgstr "Přihrádka zasahuje do {label}."
+
+msgid "Only a rack compartment can hold a rack."
+msgstr "Rack může být jen v přihrádce typu rack."
+
+msgid "Only a terrarium or an incubator compartment can hold an enclosure."
+msgstr "Umístění může nést jen přihrádka typu terárium nebo inkubátor."
+
+msgid "A compartment for animals has to hold something."
+msgstr "Přihrádka pro zvířata musí něco obsahovat."
 
 msgid "Breeding"
 msgstr "Chovné"
@@ -226,6 +247,23 @@ msgid ""
 "The positions being removed are not empty: {positions}. Move those "
 "animals first."
 msgstr "Rušené pozice nejsou prázdné: {positions}. Nejdřív ta zvířata přesuňte."
+
+msgid "A rack needs at least one column."
+msgstr "Rack musí mít aspoň jeden sloupec."
+
+#, python-brace-format
+msgid ""
+"The columns and the dividers add up to {total} mm but the space is "
+"{available} mm."
+msgstr "Sloupce i s přepážkami dávají {total} mm, ale místa je {available} mm."
+
+#, python-brace-format
+msgid ""
+"{count} shelves at a pitch of {pitch} mm need {total} mm but the space is"
+" {available} mm."
+msgstr ""
+"{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je "
+"{available} mm."
 
 msgid "unknown"
 msgstr "není známo"

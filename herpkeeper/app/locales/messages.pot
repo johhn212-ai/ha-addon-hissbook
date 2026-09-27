@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-27 20:57+0200\n"
+"POT-Creation-Date: 2026-09-27 21:34+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,6 +85,25 @@ msgid "An animal carries at most two genes of one complex."
 msgstr ""
 
 msgid "This gene belongs to another species."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The compartment does not fit: it needs {needed} mm of the {available} mm "
+"there are."
+msgstr ""
+
+#, python-brace-format
+msgid "The compartment overlaps {label}."
+msgstr ""
+
+msgid "Only a rack compartment can hold a rack."
+msgstr ""
+
+msgid "Only a terrarium or an incubator compartment can hold an enclosure."
+msgstr ""
+
+msgid "A compartment for animals has to hold something."
 msgstr ""
 
 msgid "Breeding"
@@ -224,6 +243,21 @@ msgstr ""
 msgid ""
 "The positions being removed are not empty: {positions}. Move those "
 "animals first."
+msgstr ""
+
+msgid "A rack needs at least one column."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The columns and the dividers add up to {total} mm but the space is "
+"{available} mm."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{count} shelves at a pitch of {pitch} mm need {total} mm but the space is"
+" {available} mm."
 msgstr ""
 
 msgid "unknown"

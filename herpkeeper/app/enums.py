@@ -79,18 +79,41 @@ class AxisLabelling(StrEnum):
     CUSTOM = "custom"
 
 
+class CompartmentKind(StrEnum):
+    """What one compartment of a cabinet holds.
+
+    Only the first three hold animals. The rest are drawn so the picture is
+    the keeper's actual cabinet rather than a diagram of the animal parts, but
+    they carry no records of their own.
+    """
+
+    TERRARIUM = "terrarium"
+    RACK = "rack"
+    INCUBATOR = "incubator"
+    TECHNICAL = "technical"
+    STORAGE = "storage"
+    WARDROBE = "wardrobe"
+    DRAWERS = "drawers"
+    APPLIANCE = "appliance"
+    EMPTY = "empty"
+
+
 class EntityScope(StrEnum):
     """What a Home Assistant entity is attached to.
 
     The order of the members is the order they are resolved in: the most
-    specific attachment wins, so a sensor on one box beats one on its shelf,
-    which beats one on its column, which beats one on the whole rack.
+    specific attachment wins. A probe in one box beats one on its shelf, which
+    beats one on its column, which beats one on the whole rack, and a reading
+    for the whole room is the last resort.
     """
 
     ENCLOSURE = "enclosure"
     SHELF = "shelf"
     COLUMN = "column"
     RACK = "rack"
+    COMPARTMENT = "compartment"
+    CABINET = "cabinet"
+    ROOM = "room"
 
 
 class EntityRole(StrEnum):
