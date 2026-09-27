@@ -4,7 +4,21 @@ from __future__ import annotations
 
 from typing import Final
 
-from app.enums import AnimalStatus, EnclosureKind, HatchPrecision, Origin, Sex, Zygosity
+from app.enums import (
+    AnimalStatus,
+    CircuitKind,
+    CompartmentKind,
+    EnclosureKind,
+    EntityRole,
+    EntityScope,
+    HatchPrecision,
+    MaintenanceKind,
+    Origin,
+    PlacementReason,
+    Season,
+    Sex,
+    Zygosity,
+)
 from app.i18n import DEFAULT_LANGUAGE, N_, get_language, gettext
 from app.models import Gene
 
@@ -83,6 +97,117 @@ def zygosity_label(zygosity: Zygosity) -> str:
 def enclosure_kind_label(kind: EnclosureKind) -> str:
     """Return the translated name of an enclosure kind."""
     return gettext(_ENCLOSURE_KIND[kind])
+
+
+_COMPARTMENT_KIND: Final[dict[CompartmentKind, str]] = {
+    CompartmentKind.TERRARIUM: N_("Terrarium"),
+    CompartmentKind.RACK: N_("Rack"),
+    CompartmentKind.INCUBATOR: N_("Incubator"),
+    CompartmentKind.TECHNICAL: N_("Technical"),
+    CompartmentKind.STORAGE: N_("Storage"),
+    CompartmentKind.WARDROBE: N_("Wardrobe"),
+    CompartmentKind.DRAWERS: N_("Drawers"),
+    CompartmentKind.APPLIANCE: N_("Appliance"),
+    CompartmentKind.EMPTY: N_("Empty space"),
+}
+
+_ENTITY_ROLE: Final[dict[EntityRole, str]] = {
+    EntityRole.TEMP_WARM: N_("Warm side"),
+    EntityRole.TEMP_COOL: N_("Cool side"),
+    EntityRole.TEMP_AMBIENT: N_("Ambient temperature"),
+    EntityRole.HUMIDITY: N_("Humidity"),
+    EntityRole.THERMOSTAT: N_("Thermostat"),
+    EntityRole.HEATING: N_("Heating"),
+    EntityRole.LIGHT: N_("Light"),
+    EntityRole.UVB: N_("UVB"),
+    EntityRole.CAMERA: N_("Camera"),
+    EntityRole.OTHER: N_("Other"),
+}
+
+_ENTITY_SCOPE: Final[dict[EntityScope, str]] = {
+    EntityScope.ENCLOSURE: N_("this place"),
+    EntityScope.SHELF: N_("the shelf"),
+    EntityScope.COLUMN: N_("the column"),
+    EntityScope.RACK: N_("the rack"),
+    EntityScope.COMPARTMENT: N_("the compartment"),
+    EntityScope.CABINET: N_("the cabinet"),
+    EntityScope.CIRCUIT: N_("the circuit"),
+    EntityScope.ROOM: N_("the room"),
+}
+
+_CIRCUIT_KIND: Final[dict[CircuitKind, str]] = {
+    CircuitKind.HEATING: N_("Heating"),
+    CircuitKind.LIGHTING: N_("Lighting"),
+    CircuitKind.UVB: N_("UVB"),
+    CircuitKind.POWER: N_("Power"),
+    CircuitKind.OTHER: N_("Other"),
+}
+
+_MAINTENANCE_KIND: Final[dict[MaintenanceKind, str]] = {
+    MaintenanceKind.UVB_TUBE: N_("UVB tube"),
+    MaintenanceKind.HEAT_MAT: N_("Heat mat"),
+    MaintenanceKind.HEAT_CABLE: N_("Heat cable"),
+    MaintenanceKind.THERMOSTAT: N_("Thermostat"),
+    MaintenanceKind.LAMP: N_("Lamp"),
+    MaintenanceKind.SUBSTRATE: N_("Substrate"),
+    MaintenanceKind.FILTER: N_("Filter"),
+    MaintenanceKind.OTHER: N_("Other"),
+}
+
+_PLACEMENT_REASON: Final[dict[PlacementReason, str]] = {
+    PlacementReason.ARRIVAL: N_("Arrived"),
+    PlacementReason.MOVE: N_("Moved"),
+    PlacementReason.QUARANTINE: N_("Quarantine"),
+    PlacementReason.PAIRING: N_("Pairing"),
+    PlacementReason.GROWOUT: N_("Grow out"),
+    PlacementReason.SALE: N_("Sold"),
+    PlacementReason.DEATH: N_("Died"),
+    PlacementReason.OTHER: N_("Other"),
+}
+
+_SEASON: Final[dict[Season, str]] = {
+    Season.YEAR_ROUND: N_("All year"),
+    Season.COOLING: N_("Cooling"),
+    Season.BREEDING: N_("Breeding season"),
+    Season.INCUBATION: N_("Incubation"),
+}
+
+NO_RANGE: Final[str] = N_("not set")
+
+
+def compartment_kind_label(kind: CompartmentKind) -> str:
+    """Return the translated name of a compartment kind."""
+    return gettext(_COMPARTMENT_KIND[kind])
+
+
+def entity_role_label(role: EntityRole) -> str:
+    """Return the translated name of what an entity measures."""
+    return gettext(_ENTITY_ROLE[role])
+
+
+def entity_scope_label(scope: EntityScope) -> str:
+    """Return the translated name of where an entity is attached."""
+    return gettext(_ENTITY_SCOPE[scope])
+
+
+def circuit_kind_label(kind: CircuitKind) -> str:
+    """Return the translated name of a circuit kind."""
+    return gettext(_CIRCUIT_KIND[kind])
+
+
+def maintenance_kind_label(kind: MaintenanceKind) -> str:
+    """Return the translated name of a part that wears out."""
+    return gettext(_MAINTENANCE_KIND[kind])
+
+
+def placement_reason_label(reason: PlacementReason) -> str:
+    """Return the translated reason an animal moved."""
+    return gettext(_PLACEMENT_REASON[reason])
+
+
+def season_label(season: Season) -> str:
+    """Return the translated name of a season."""
+    return gettext(_SEASON[season])
 
 
 WOBBLE_WARNING: Final[str] = N_("This gene is linked to a neurological wobble.")

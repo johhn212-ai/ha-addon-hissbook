@@ -1,5 +1,5 @@
 name: HerpKeeper
-version: "0.0.6"
+version: "0.0.7"
 slug: herpkeeper
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-herpkeeper
@@ -26,6 +26,7 @@ options:
   currency: CZK
   media_path: /share/nas/herpkeeper/media
   backup_path: /share/nas/herpkeeper/backup
+  housing_file: /share/herpkeeper/housing.yaml
   backup_keep_days: 14
   notify_service: ""
   cricket_max_age_days: 14
@@ -35,6 +36,7 @@ schema:
   currency: match(^[A-Z]{3}$)
   media_path: str
   backup_path: str
+  housing_file: str
   backup_keep_days: int(1,365)
   notify_service: str?
   cricket_max_age_days: int(1,90)

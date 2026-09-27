@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     database_path: Path = Path("/data/herpkeeper.db")
     media_path: Path = Path("/share/nas/herpkeeper/media")
     backup_path: Path = Path("/share/nas/herpkeeper/backup")
+    # The housing description is small and belongs where a keeper can drop a
+    # file, which is not necessarily where the photos are kept.
+    housing_file: Path = Path("/share/herpkeeper/housing.yaml")
     backup_keep_days: int = Field(default=14, ge=1, le=365)
     notify_service: str = ""
     cricket_max_age_days: int = Field(default=14, ge=1, le=90)

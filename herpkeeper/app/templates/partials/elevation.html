@@ -1,0 +1,35 @@
+{% macro elevation(drawing, description, modifier='') %}
+<svg class="elevation {{ modifier }}" viewBox="{{ drawing.view_box }}"
+     style="aspect-ratio: {{ drawing.aspect }}" role="img" aria-label="{{ description }}">
+  <rect class="s-carcass" x="0" y="0" width="{{ drawing.width_mm }}" height="{{ drawing.height_mm }}" rx="16"></rect>
+  {% if drawing.plinth %}
+  <rect class="s-plinth" x="{{ drawing.plinth.x }}" y="{{ drawing.plinth.y }}"
+        width="{{ drawing.plinth.width }}" height="{{ drawing.plinth.height }}"></rect>
+  {% endif %}
+  {% for rect in drawing.rects %}
+  {% if rect.href %}<a href="{{ rect.href }}">{% endif %}
+  <g>
+    <title>{{ rect.title }}</title>
+    <rect class="{{ rect.css }}" x="{{ rect.x }}" y="{{ rect.y }}"
+          width="{{ rect.width }}" height="{{ rect.height }}" rx="6"></rect>
+    {% if rect.label and rect.roomy %}
+    <text class="e-label" x="{{ rect.centre_x }}" y="{{ rect.label_y }}">{{ rect.label }}</text>
+    {% endif %}
+    {% if rect.sub and rect.roomy_for_two %}
+    <text class="e-sub" x="{{ rect.centre_x }}" y="{{ rect.sub_y }}">{{ rect.sub }}</text>
+    {% endif %}
+  </g>
+  {% if rect.href %}</a>{% endif %}
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro legend() %}
+<ul class="legend">
+  <li><span class="swatch s-terrarium"></span>{{ _("Terrarium") }}</li>
+  <li><span class="swatch s-box"></span>{{ _("Occupied box") }}</li>
+  <li><span class="swatch s-box-free"></span>{{ _("Free box") }}</li>
+  <li><span class="swatch s-incubator"></span>{{ _("Incubator") }}</li>
+  <li><span class="swatch s-technical"></span>{{ _("No animals") }}</li>
+</ul>
+{% endmacro %}

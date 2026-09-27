@@ -1,0 +1,258 @@
+"""Screens for the housing: cabinets drawn to scale, racks, and one box at a time."""
+
+from __future__ import annotations
+
+from http import HTTPStatus
+from pathlib import Path
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from starlette.exceptions import HTTPException
+
+from app.db import get_db_session
+from app.drawing import cabinet_drawing, rack_drawing
+from app.entities import resolve_for_enclosure
+from app.housing import elevation
+from app.importing import HousingDocumentError, apply_housing_file
+from app.models import (
+    Animal,
+    Cabinet,
+    Circuit,
+    ClimateTarget,
+    Compartment,
+    Enclosure,
+    MaintenanceItem,
+    Placement,
+    Rack,
+    Room,
+    Species,
+)
+from app.racks import load_columns, rack_view
+from app.settings import get_settings
+from app.units import area_cm2
+
+router = APIRouter(prefix="/housing", tags=["housing"])
+
+SessionDep = Annotated[Session, Depends(get_db_session)]
+
+CABINET_HREF = "/housing/cabinets/{id}"
+RACK_HREF = "/housing/racks/{id}"
+ENCLOSURE_HREF = "/housing/enclosures/{id}"
+
+
+def _templates(request: Request) -> Any:  # noqa: ANN401
+    return request.app.state.templates
+
+
+def _hrefs(request: Request) -> dict[str, str]:
+    """Return the link patterns the drawing needs, built from the real routes."""
+    return {
+        "cabinet_href": request.url_for("housing_cabinet", cabinet_id=0).path.replace(
+            "/0", "/{id}"
+        ),
+        "rack_href": request.url_for("housing_rack", rack_id=0).path.replace("/0", "/{id}"),
+        "enclosure_href": request.url_for("housing_enclosure", enclosure_id=0).path.replace(
+            "/0", "/{id}"
+        ),
+    }
+
+
+def _document_path() -> Path:
+    """Where a housing description is looked for on the storage share."""
+    return Path(get_settings().housing_file)
+
+
+@router.get("", response_class=HTMLResponse, name="housing_list")
+async def list_housing(request: Request, session: SessionDep) -> Response:
+    """Show every cabinet drawn to scale, plus the racks and boxes outside one."""
+    hrefs = _hrefs(request)
+    cabinets = []
+    for cabinet in session.scalars(select(Cabinet).order_by(Cabinet.name)):
+        view = elevation(session, cabinet)
+        cabinets.append(
+            {
+                "cabinet": cabinet,
+                "view": view,
+                "drawing": cabinet_drawing(view, **hrefs),
+                "room": session.get(Room, cabinet.room_id) if cabinet.room_id else None,
+            }
+        )
+
+    placed_racks = set(session.scalars(select(Compartment.rack_id)))
+    loose_racks = []
+    for rack in session.scalars(select(Rack).order_by(Rack.name)):
+        if rack.id in placed_racks:
+            continue
+        view = rack_view(session, rack)
+        loose_racks.append(
+            {
+                "rack": rack,
+                "view": view,
+                "drawing": rack_drawing(view, enclosure_href=hrefs["enclosure_href"]),
+            }
+        )
+
+    placed_enclosures = set(session.scalars(select(Compartment.enclosure_id)))
+    loose = list(
+        session.scalars(
+            select(Enclosure).where(Enclosure.rack_id.is_(None)).order_by(Enclosure.name)
+        )
+    )
+    context = {
+        "cabinets": cabinets,
+        "loose_racks": loose_racks,
+        "loose_enclosures": [item for item in loose if item.id not in placed_enclosures],
+        "places": sum(entry["view"].places for entry in cabinets)
+        + sum(entry["view"].total for entry in loose_racks),
+        "occupied": sum(entry["view"].occupied for entry in cabinets)
+        + sum(entry["view"].occupied for entry in loose_racks),
+        "document_path": _document_path(),
+        "imported": request.query_params.get("imported"),
+        "import_error": request.query_params.get("error"),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="housing/list.html", context=context
+    )
+
+
+@router.get("/cabinets/{cabinet_id}", response_class=HTMLResponse, name="housing_cabinet")
+async def housing_cabinet(request: Request, session: SessionDep, cabinet_id: int) -> Response:
+    """Show one cabinet: its elevation and what every compartment holds."""
+    cabinet = session.get(Cabinet, cabinet_id)
+    if cabinet is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    view = elevation(session, cabinet)
+    context = {
+        "cabinet": cabinet,
+        "room": session.get(Room, cabinet.room_id) if cabinet.room_id else None,
+        "view": view,
+        "drawing": cabinet_drawing(view, **_hrefs(request)),
+        "circuits": list(session.scalars(select(Circuit).where(Circuit.cabinet_id == cabinet.id))),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="housing/cabinet.html", context=context
+    )
+
+
+@router.get("/racks/{rack_id}", response_class=HTMLResponse, name="housing_rack")
+async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> Response:
+    """Show one rack: its grid, what sits in each box and what feeds it."""
+    rack = session.get(Rack, rack_id)
+    if rack is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    view = rack_view(session, rack)
+    compartment = session.scalar(select(Compartment).where(Compartment.rack_id == rack.id))
+    cabinet = session.get(Cabinet, compartment.cabinet_id) if compartment is not None else None
+    shelves = list(reversed(view.shelves))
+    context = {
+        "rack": rack,
+        "view": view,
+        "shelves": shelves,
+        "columns": load_columns(session, rack),
+        "drawing": rack_drawing(view, enclosure_href=_hrefs(request)["enclosure_href"]),
+        "cabinet": cabinet,
+        "compartment": compartment,
+        "circuits": list(session.scalars(select(Circuit).where(Circuit.rack_id == rack.id))),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="housing/rack.html", context=context
+    )
+
+
+@router.get("/enclosures/{enclosure_id}", response_class=HTMLResponse, name="housing_enclosure")
+async def housing_enclosure(request: Request, session: SessionDep, enclosure_id: int) -> Response:
+    """Show one box or terrarium: its occupant, its readings and its upkeep."""
+    enclosure = session.get(Enclosure, enclosure_id)
+    if enclosure is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+
+    animal = session.scalar(
+        select(Animal).where(Animal.enclosure_id == enclosure.id, Animal.deleted_at.is_(None))
+    )
+    rack = session.get(Rack, enclosure.rack_id) if enclosure.rack_id else None
+    compartment = session.scalar(
+        select(Compartment).where(Compartment.enclosure_id == enclosure.id)
+    )
+    if compartment is None and rack is not None:
+        compartment = session.scalar(select(Compartment).where(Compartment.rack_id == rack.id))
+    cabinet = session.get(Cabinet, compartment.cabinet_id) if compartment is not None else None
+
+    targets = list(
+        session.scalars(
+            select(ClimateTarget)
+            .where(ClimateTarget.enclosure_id == enclosure.id)
+            .order_by(ClimateTarget.role)
+        )
+    )
+    if not targets and animal is not None:
+        targets = list(
+            session.scalars(
+                select(ClimateTarget)
+                .where(ClimateTarget.species_id == animal.species_id)
+                .order_by(ClimateTarget.role)
+            )
+        )
+
+    floor_width = enclosure.floor_width_mm
+    floor_depth = enclosure.floor_depth_mm
+    if floor_width is None and enclosure.rack_id is not None and enclosure.column is not None:
+        # A box in a rack takes its floor from the column it sits in.
+        column = next(
+            (
+                item
+                for item in load_columns(session, rack)
+                if rack is not None and item.index == enclosure.column
+            ),
+            None,
+        )
+        if column is not None:
+            floor_width = column.box_width_mm
+            floor_depth = column.box_depth_mm
+
+    context = {
+        "enclosure": enclosure,
+        "floor_area_cm2": area_cm2(floor_width, floor_depth),
+        "animal": animal,
+        "species": session.get(Species, animal.species_id) if animal is not None else None,
+        "rack": rack,
+        "cabinet": cabinet,
+        "compartment": compartment,
+        "entities": resolve_for_enclosure(session, enclosure),
+        "targets": targets,
+        "maintenance": list(
+            session.scalars(
+                select(MaintenanceItem).where(MaintenanceItem.enclosure_id == enclosure.id)
+            )
+        ),
+        "history": list(
+            session.scalars(
+                select(Placement)
+                .where(Placement.enclosure_id == enclosure.id)
+                .order_by(Placement.moved_at.desc())
+                .limit(10)
+            )
+        ),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="housing/enclosure.html", context=context
+    )
+
+
+@router.post("/import", name="housing_import")
+async def housing_import(request: Request, session: SessionDep) -> Response:
+    """Build the housing from the description left on the storage share."""
+    path = _document_path()
+    target = request.url_for("housing_list").path
+    if not path.is_file():
+        return RedirectResponse(f"{target}?error=missing", status_code=HTTPStatus.SEE_OTHER)
+    try:
+        report = apply_housing_file(session, path)
+    except HousingDocumentError:
+        session.rollback()
+        return RedirectResponse(f"{target}?error=document", status_code=HTTPStatus.SEE_OTHER)
+    session.commit()
+    built = report.cabinets + report.racks + report.compartments
+    return RedirectResponse(f"{target}?imported={built}", status_code=HTTPStatus.SEE_OTHER)
