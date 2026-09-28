@@ -259,6 +259,7 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "entities": entities,
         "readings": readings_for(session, enclosure, entities),
         "targets": targets,
+        "changed": bool(request.query_params.get("changed")),
         "maintenance": upkeep.for_enclosure(session, enclosure.id),
         "maintenance_actions": list(MaintenanceAction),
         "today": datetime.now(UTC).date(),

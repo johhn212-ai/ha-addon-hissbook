@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:02+0200\n"
+"POT-Creation-Date: 2026-09-28 04:17+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1160,11 +1160,144 @@ msgstr "jistič"
 msgid "bimetal"
 msgstr "bimetal"
 
+msgid "Change"
+msgstr "Upravit"
+
+msgid "A name is needed, without slashes, up to 64 characters."
+msgstr "Název je povinný, bez lomítek, nejvýše 64 znaků."
+
+msgid "Another place already has that name."
+msgstr "Takový název už má jiné místo."
+
+msgid "Pick what kind of place this is."
+msgstr "Vyber, o jaké místo jde."
+
+msgid "A floor is both sides in whole millimetres, between 20 and 5000, or neither."
+msgstr "Podlaha se zadává oběma stranami v celých milimetrech, od 20 do 5000, nebo vůbec."
+
+msgid "A box in a rack takes its floor from the column it sits in. Change the column instead."
+msgstr "Box v racku má podlahu podle sloupce, ve kterém je. Uprav sloupec."
+
+msgid "Pick what the entity measures or controls."
+msgstr "Vyber, co entita měří nebo ovládá."
+
+msgid "Pick which part of the year this applies to."
+msgstr "Vyber, na kterou část roku to platí."
+
+msgid "A range needs at least one figure, and figures are degrees or percent with at most one decimal."
+msgstr "Rozsah potřebuje aspoň jedno číslo; zadávají se stupně nebo procenta nejvýše na jedno desetinné místo."
+
+msgid "The lower figure of a range cannot be above the upper one."
+msgstr "Dolní hodnota rozsahu nemůže být nad horní."
+
+msgid "An entity identifier looks like sensor.terarium_teplo."
+msgstr "Identifikátor entity vypadá jako sensor.terarium_teplo."
+
+msgid "An interval is between 1 and 3650 days."
+msgstr "Interval je od 1 do 3650 dnů."
+
+msgid "That date cannot be read."
+msgstr "Tohle datum nejde přečíst."
+
+msgid "The change could not be saved."
+msgstr "Změnu se nepodařilo uložit."
+
+msgid "The place itself"
+msgstr "Samotné místo"
+
+msgid "Name of the place"
+msgstr "Název"
+
+msgid "Kind of place"
+msgstr "Druh místa"
+
+msgid "Floor width in mm"
+msgstr "Šířka podlahy v mm"
+
+msgid "Floor depth in mm"
+msgstr "Hloubka podlahy v mm"
+
+msgid "The floor of a box in a rack comes from the column it sits in, so it is not typed here."
+msgstr "Podlaha boxu v racku se bere ze sloupce, ve kterém box je, takže se sem nezadává."
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Target ranges"
+msgstr "Cílové rozsahy"
+
+msgid "A range here overrides the one the species carries. Leave a figure empty to say nothing about that end."
+msgstr "Rozsah zadaný tady má přednost před tím, který nese druh. Prázdné pole znamená, že se o tom konci nic netvrdí."
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Day"
+msgstr "Den"
+
+msgid "Night"
+msgstr "Noc"
+
+msgid "Day from"
+msgstr "Den od"
+
+msgid "Day to"
+msgstr "Den do"
+
+msgid "Night from"
+msgstr "Noc od"
+
+msgid "Night to"
+msgstr "Noc do"
+
+msgid "Add range"
+msgstr "Přidat rozsah"
+
+msgid "Entities"
+msgstr "Entity"
+
+msgid "Whether an entity exists is Home Assistant's to say. One that never answers shows a dash and nothing else stops."
+msgstr "Jestli entita existuje, řekne Home Assistant. Ta, která neodpovídá, se zobrazí jako pomlčka a nic dalšího se nezastaví."
+
+msgid "Entity"
+msgstr "Entita"
+
+msgid "Label"
+msgstr "Popisek"
+
+msgid "Attach"
+msgstr "Připojit"
+
+msgid "Parts fitted here"
+msgstr "Díly namontované tady"
+
+#, python-format
+msgid "every %(days)s days"
+msgstr "každých %(days)s dnů"
+
+msgid "Remove this part and everything recorded about it?"
+msgstr "Smazat tento díl i všechno, co je o něm zapsané?"
+
+msgid "Kind of part"
+msgstr "Druh dílu"
+
+msgid "Every so many days"
+msgstr "Jednou za kolik dnů"
+
+msgid "Fitted on"
+msgstr "Namontováno dne"
+
+msgid "Add part"
+msgstr "Přidat díl"
+
 msgid "Occupied"
 msgstr "Obsazeno"
 
 msgid "Free"
 msgstr "Volné"
+
+msgid "Saved."
+msgstr "Uloženo."
 
 msgid "Who lives here"
 msgstr "Kdo tu bydlí"
@@ -1223,10 +1356,6 @@ msgstr "Přihrádka"
 
 msgid "Floor area"
 msgstr "Plocha dna"
-
-#, python-format
-msgid "every %(days)s days"
-msgstr "každých %(days)s dnů"
 
 msgid "Who was here before"
 msgstr "Kdo tu byl dřív"

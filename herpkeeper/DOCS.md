@@ -65,6 +65,22 @@ It is asked once. The keeper is standing at the scale and can see which it is,
 so pressing **Record it anyway** stores the figure as typed. Nothing is
 refused that was not already outside what a scale shows.
 
+## Changing a place
+
+The housing description is how a collection is built: twenty boxes in a rack are
+twenty lines of YAML and one upload. It is not how a collection is corrected.
+Every box, terrarium and incubator has a **Change** button on its own card, and
+from there you can rename it, measure its floor, add or remove a target range,
+attach or detach a Home Assistant entity, and add or remove a part that wears
+out.
+
+A box in a rack takes its floor from the column it sits in, so that figure is
+not typed on the box — the rack is what to change.
+
+Cabinets and racks are still described in the file. Their measurements are what
+the drawings are made of, and a wrong figure there is a wrong picture of your own
+furniture.
+
 ## Upkeep
 
 A UVB tube still lights long after it has stopped emitting anything useful, so

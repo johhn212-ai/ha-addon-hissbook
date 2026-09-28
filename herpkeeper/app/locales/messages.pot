@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.19\n"
+"Project-Id-Version: HerpKeeper 0.0.20\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:02+0200\n"
+"POT-Creation-Date: 2026-09-28 04:17+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1174,10 +1174,155 @@ msgstr ""
 msgid "bimetal"
 msgstr ""
 
+msgid "Change"
+msgstr ""
+
+msgid "A name is needed, without slashes, up to 64 characters."
+msgstr ""
+
+msgid "Another place already has that name."
+msgstr ""
+
+msgid "Pick what kind of place this is."
+msgstr ""
+
+msgid ""
+"A floor is both sides in whole millimetres, between 20 and 5000, or "
+"neither."
+msgstr ""
+
+msgid ""
+"A box in a rack takes its floor from the column it sits in. Change the "
+"column instead."
+msgstr ""
+
+msgid "Pick what the entity measures or controls."
+msgstr ""
+
+msgid "Pick which part of the year this applies to."
+msgstr ""
+
+msgid ""
+"A range needs at least one figure, and figures are degrees or percent "
+"with at most one decimal."
+msgstr ""
+
+msgid "The lower figure of a range cannot be above the upper one."
+msgstr ""
+
+msgid "An entity identifier looks like sensor.terarium_teplo."
+msgstr ""
+
+msgid "An interval is between 1 and 3650 days."
+msgstr ""
+
+msgid "That date cannot be read."
+msgstr ""
+
+msgid "The change could not be saved."
+msgstr ""
+
+msgid "The place itself"
+msgstr ""
+
+msgid "Name of the place"
+msgstr ""
+
+msgid "Kind of place"
+msgstr ""
+
+msgid "Floor width in mm"
+msgstr ""
+
+msgid "Floor depth in mm"
+msgstr ""
+
+msgid ""
+"The floor of a box in a rack comes from the column it sits in, so it is "
+"not typed here."
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Target ranges"
+msgstr ""
+
+msgid ""
+"A range here overrides the one the species carries. Leave a figure empty "
+"to say nothing about that end."
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Night"
+msgstr ""
+
+msgid "Day from"
+msgstr ""
+
+msgid "Day to"
+msgstr ""
+
+msgid "Night from"
+msgstr ""
+
+msgid "Night to"
+msgstr ""
+
+msgid "Add range"
+msgstr ""
+
+msgid "Entities"
+msgstr ""
+
+msgid ""
+"Whether an entity exists is Home Assistant's to say. One that never "
+"answers shows a dash and nothing else stops."
+msgstr ""
+
+msgid "Entity"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Attach"
+msgstr ""
+
+msgid "Parts fitted here"
+msgstr ""
+
+#, python-format
+msgid "every %(days)s days"
+msgstr ""
+
+msgid "Remove this part and everything recorded about it?"
+msgstr ""
+
+msgid "Kind of part"
+msgstr ""
+
+msgid "Every so many days"
+msgstr ""
+
+msgid "Fitted on"
+msgstr ""
+
+msgid "Add part"
+msgstr ""
+
 msgid "Occupied"
 msgstr ""
 
 msgid "Free"
+msgstr ""
+
+msgid "Saved."
 msgstr ""
 
 msgid "Who lives here"
@@ -1238,10 +1383,6 @@ msgid "Compartment"
 msgstr ""
 
 msgid "Floor area"
-msgstr ""
-
-#, python-format
-msgid "every %(days)s days"
 msgstr ""
 
 msgid "Who was here before"
