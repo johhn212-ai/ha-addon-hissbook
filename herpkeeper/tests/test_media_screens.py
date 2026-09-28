@@ -245,8 +245,11 @@ def test_a_photograph_shows_up_on_the_list_of_animals(
         _upload(client, animal_id, _png())
         after = client.get("/animals")
 
-    assert "card-thumb" not in before.text
-    assert "card-thumb" in after.text
+    # Before, the card shows the species' picture; after, the animal's own.
+    assert "/thumb" not in before.text
+    assert "card-thumb is-species" in before.text
+    assert "/thumb" in after.text
+    assert "card-thumb is-species" not in after.text
 
 
 def test_asking_for_a_document_that_does_not_exist_is_a_plain_not_found(

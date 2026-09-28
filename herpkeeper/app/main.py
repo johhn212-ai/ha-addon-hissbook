@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import mimetypes
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -40,6 +41,10 @@ from app.settings import get_settings
 from app.templating import STATIC_DIR, build_templates
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
+
+# The slim base image has no /etc/mime.types, and the Python it runs does not
+# map .webp on its own, so the species pictures went out as octet-stream.
+mimetypes.add_type("image/webp", ".webp")
 
 
 class HealthResponse(BaseModel):

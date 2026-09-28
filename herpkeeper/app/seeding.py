@@ -64,6 +64,9 @@ SUBSTRATES_FILE: Final[str] = "substrates.yaml"
 SPECIES_SUBSTRATE_FILE: Final[str] = "species_substrate.yaml"
 PLANTS_FILE: Final[str] = "plants.yaml"
 SPECIES_PLANT_FILE: Final[str] = "species_plant.yaml"
+SPECIES_PHOTOS_FILE: Final[str] = "species_photos.yaml"
+# The pictures the photo seed names, served as static files.
+PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "species"
 
 # What a dismissal can be of. A species takes everything the files say about it
 # with it - genes, housing, climate, diet - and a feeder species its sizes. A
@@ -154,12 +157,14 @@ class SeedReport:
     plants_updated: int = 0
     plant_verdicts_added: int = 0
     plant_verdicts_updated: int = 0
+    photos_updated: int = 0
 
     @property
     def changed(self) -> bool:
         """Whether anything at all was written."""
         return bool(
-            self.plants_added
+            self.photos_updated
+            or self.plants_added
             or self.plants_updated
             or self.plant_verdicts_added
             or self.plant_verdicts_updated
@@ -815,6 +820,52 @@ def _apply_species_plants(
     return added, updated
 
 
+PHOTO_FIELDS: Final[tuple[str, ...]] = (
+    "file",
+    "title",
+    "author",
+    "license",
+    "license_url",
+    "source",
+    "credit_line",
+)
+PHOTO_REQUIRED: Final[tuple[str, ...]] = ("file", "author", "license", "source")
+
+
+def _photo_values(code: str, row: dict[str, Any], photos: Path) -> dict[str, str]:
+    missing = [field for field in PHOTO_REQUIRED if not row.get(field)]
+    if missing:
+        message = f"The photo seed gives {code} no {', '.join(missing)}"
+        raise SeedError(message)
+    name = str(row["file"])
+    if "/" in name or "\\" in name or not (photos / name).is_file():
+        message = f"The photo seed names a picture for {code} that is not shipped: {name}"
+        raise SeedError(message)
+    return {field: str(row[field]) for field in PHOTO_FIELDS if row.get(field)}
+
+
+def _apply_species_photos(
+    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed, photos: Path
+) -> int:
+    """Put the shipped picture and its credit on each shipped species.
+
+    The picture is not something the keeper edits, so it follows the file even
+    on a species whose other fields the keeper has made their own. A species the
+    keeper wrote themselves under a code the file names gets nothing.
+    """
+    updated = 0
+    for code, row in (data or {}).items():
+        species = _species_for(session, code, dismissed, "species photo")
+        if species is None or species.source is not RecordSource.BUILTIN:
+            continue
+        values = _photo_values(code, row, photos)
+        if species.photo != values:
+            species.photo = values
+            updated += 1
+    session.flush()
+    return updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -843,8 +894,12 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     verdicts_added, verdicts_updated = _apply_species_plants(
         session, _read(SPECIES_PLANT_FILE, source), gone
     )
+    photos_updated = _apply_species_photos(
+        session, _read(SPECIES_PHOTOS_FILE, source), gone, PHOTOS_DIR
+    )
 
     report = SeedReport(
+        photos_updated=photos_updated,
         plants_added=plants_added,
         plants_updated=plants_updated,
         plant_verdicts_added=verdicts_added,
@@ -894,6 +949,7 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "plants_updated": plants_updated,
                 "plant_verdicts_added": verdicts_added,
                 "plant_verdicts_updated": verdicts_updated,
+                "photos_updated": photos_updated,
             },
         )
     return report
