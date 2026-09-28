@@ -94,9 +94,17 @@ out.
 A box in a rack takes its floor from the column it sits in, so that figure is
 not typed on the box — the rack is what to change.
 
-Cabinets and racks are still described in the file. Their measurements are what
-the drawings are made of, and a wrong figure there is a wrong picture of your own
-furniture.
+A rack has its own **Change** screen: the name, the shelves, the pitch, the
+divider, the position pattern, and the columns. Adding a column adds a box on
+every shelf; removing one takes its boxes with it. **Nothing here ever loses a
+box with an animal in it** — shrinking a rack past an occupied box is refused
+and the boxes are named, so you move the animals first.
+
+Every box is named from the rack's pattern, so renaming the rack renames its
+boxes and printed labels stop matching. The screen says so before you save.
+
+Cabinets are still described in the file. Their measurements are what the
+elevations are drawn from.
 
 ## Upkeep
 

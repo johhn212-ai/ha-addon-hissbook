@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.22
+
+- A rack has its own Change screen: the name, the shelves, the pitch, the
+  divider, the position pattern and the columns. Adding a column adds a box on
+  every shelf; removing one takes its boxes with it.
+- Nothing here ever loses a box with an animal in it. Shrinking a rack past an
+  occupied box is refused and the boxes are named, so the keeper moves the
+  animals first and then shrinks it. An empty box outside the new grid goes,
+  because that is what shrinking means.
+- Every box is named from the rack's pattern, so renaming the rack renames its
+  boxes - and the screen says so before saving, because printed labels stop
+  matching. A rename that would collide with a place outside the rack is
+  refused and the clashes are named.
+- A column takes a catalogue tub whole, or all three of its own measurements,
+  or none at all: a rack described before the tubs are bought is a normal case.
+- Cabinets stay in the file. Their measurements are what the elevations are
+  drawn from.
+
 ## 0.0.21
 
 - Labels. Every animal's identifier prints as a code - HK:PR-0001 - on a sheet
