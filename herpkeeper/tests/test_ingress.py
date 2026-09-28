@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
+
+from starlette.types import Message, Receive
+
+from app.ingress import MAX_TOKEN_SCAN, _read_head, _resume
 from tests.conftest import ClientFactory
 
 INGRESS_PREFIX = "/api/hassio_ingress/abcdef0123456789"
@@ -81,3 +86,51 @@ def test_panel_is_served_behind_the_prefix(build_client: ClientFactory) -> None:
 
     assert response.status_code == 200
     assert "HerpKeeper" in response.text
+
+
+def _stream(chunks: list[bytes]) -> Receive:
+    """Return an ASGI receive channel that hands over the chunks given."""
+    remaining = list(chunks)
+
+    async def receive() -> Message:
+        body = remaining.pop(0) if remaining else b""
+        return {"type": "http.request", "body": body, "more_body": bool(remaining)}
+
+    return receive
+
+
+def test_a_large_upload_is_not_pulled_into_memory_to_find_the_token() -> None:
+    """The guard needs the first few kilobytes. The rest stays in the stream.
+
+    Buffering the whole body here would undo the work Starlette does to spool a
+    file to disk, and fifteen megabytes in the memory of the machine an add-on
+    runs on is fifteen megabytes that machine may not have.
+    """
+    chunks = [b"a" * 4096, b"b" * 4096, b"c" * 4096, b"d" * 4096]
+    head, pending = asyncio.run(_read_head(_stream(chunks), MAX_TOKEN_SCAN))
+
+    assert len(head) == MAX_TOKEN_SCAN
+    assert pending
+
+    resume = _resume(head, pending, _stream(chunks[2:]))
+
+    async def drain() -> bytes:
+        parts: list[bytes] = []
+        more = True
+        while more:
+            message = await resume()
+            parts.append(message["body"])
+            more = message["more_body"]
+        return b"".join(parts)
+
+    assert asyncio.run(drain()) == b"".join(chunks)
+
+
+def test_a_body_without_a_limit_is_read_whole() -> None:
+    """A form with no file is small, and parsing it needs all of it."""
+    chunks = [b"csrf_token=abc", b"&value=1"]
+
+    head, pending = asyncio.run(_read_head(_stream(chunks), None))
+
+    assert head == b"".join(chunks)
+    assert not pending

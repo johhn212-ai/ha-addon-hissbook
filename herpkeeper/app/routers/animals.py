@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
+from app import media
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
@@ -143,6 +144,7 @@ async def list_animals(request: Request, session: SessionDep) -> Response:
         "rows": rows,
         "filters": filters,
         "total": service.count_animals(session),
+        "covers": media.cover_ids(session, [row.animal.id for row in rows]),
         **_reference_data(session),
     }
     return _templates(request).TemplateResponse(
@@ -211,6 +213,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     carried = service.carried_genes(session, [animal.id])[animal.id]
     combos = combo_lookup(list(session.scalars(select(NamedCombo))))
     logged = _just_logged(request, session, animal.id)
+    # Asked once per screen. Reading the gallery without it would stat every
+    # file against a share that may be asleep.
+    share = media.share_ready()
     context = {
         "animal": animal,
         "species": session.get(Species, animal.species_id),
@@ -221,6 +226,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
         "chart": weight_chart(weight_series(session, animal.id)),
         "recent": list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS))),
+        "share_ready": share,
+        "photos": media.photos_for(session, animal.id) if share else [],
+        "papers": media.papers_for(session, animal.id) if share else [],
         "logged": logged,
         "failed": request.query_params.get("failed"),
         "failure": request.query_params.get("reason"),

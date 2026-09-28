@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/quick_log.html" as log with context %}
 {% import "partials/weight_chart.html" as figure with context %}
+{% import "partials/media.html" as files with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
@@ -129,5 +130,10 @@
     <p class="muted">{{ _("Nothing recorded yet.") }}</p>
     {% endif %}
   </section>
+</div>
+
+<div class="columns">
+  {{ files.gallery(animal, photos, share_ready) }}
+  {{ files.papers(animal, papers, share_ready) }}
 </div>
 {% endblock %}

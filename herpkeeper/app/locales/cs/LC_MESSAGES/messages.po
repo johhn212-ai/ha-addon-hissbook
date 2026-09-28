@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:57+0200\n"
+"POT-Creation-Date: 2026-09-28 02:40+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -89,12 +89,8 @@ msgid "This gene belongs to another species."
 msgstr "Tento gen patří jinému druhu."
 
 #, python-brace-format
-msgid ""
-"The compartment does not fit: it needs {needed} mm of the {available} mm "
-"there are."
-msgstr ""
-"Přihrádka se nevejde: potřebuje {needed} mm z {available} mm, které tam "
-"jsou."
+msgid "The compartment does not fit: it needs {needed} mm of the {available} mm there are."
+msgstr "Přihrádka se nevejde: potřebuje {needed} mm z {available} mm, které tam jsou."
 
 #, python-brace-format
 msgid "The compartment overlaps {label}."
@@ -406,6 +402,15 @@ msgstr "U tohoto genu se popisuje neurologický wobble."
 msgid "The super form of this gene is linked to a neurological wobble."
 msgstr "U super formy tohoto genu se popisuje neurologický wobble."
 
+msgid "Photo"
+msgstr "Fotka"
+
+msgid "Proof of origin"
+msgstr "Doklad o původu"
+
+msgid "Invoice"
+msgstr "Faktura"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -450,27 +455,19 @@ msgid "The position {position} is already used by another enclosure."
 msgstr "Označení {position} už používá jiné umístění."
 
 #, python-brace-format
-msgid ""
-"The positions being removed are not empty: {positions}. Move those "
-"animals first."
+msgid "The positions being removed are not empty: {positions}. Move those animals first."
 msgstr "Rušené pozice nejsou prázdné: {positions}. Nejdřív ta zvířata přesuňte."
 
 msgid "A rack needs at least one column."
 msgstr "Rack musí mít aspoň jeden sloupec."
 
 #, python-brace-format
-msgid ""
-"The columns and the dividers add up to {total} mm but the space is "
-"{available} mm."
+msgid "The columns and the dividers add up to {total} mm but the space is {available} mm."
 msgstr "Sloupce i s přepážkami dávají {total} mm, ale místa je {available} mm."
 
 #, python-brace-format
-msgid ""
-"{count} shelves at a pitch of {pitch} mm need {total} mm but the space is"
-" {available} mm."
-msgstr ""
-"{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je "
-"{available} mm."
+msgid "{count} shelves at a pitch of {pitch} mm need {total} mm but the space is {available} mm."
+msgstr "{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je {available} mm."
 
 #, python-brace-format
 msgid "{low} to {high}"
@@ -625,14 +622,10 @@ msgstr "Poslední povedená byla %(when)s."
 msgid "There has never been one that did."
 msgstr "Zatím se nepovedla ani jedna."
 
-msgid ""
-"Check that the storage share is connected and that backup_path points "
-"into it."
+msgid "Check that the storage share is connected and that backup_path points into it."
 msgstr "Zkontroluj, že je sdílené úložiště připojené a že do něj míří backup_path."
 
-msgid ""
-"Nothing has been backed up yet. The first copy is made tonight at half "
-"past two."
+msgid "Nothing has been backed up yet. The first copy is made tonight at half past two."
 msgstr "Zatím se nic nezálohovalo. První kopie vznikne dnes v noci o půl třetí."
 
 msgid "Edit"
@@ -741,12 +734,8 @@ msgstr "Otec"
 msgid "Dam"
 msgstr "Matka"
 
-msgid ""
-"Pick the gene and how the animal carries it. A possible het also needs a "
-"percentage."
-msgstr ""
-"Vyberte gen a v jaké podobě ho zvíře nese. U možného hetu doplňte "
-"procento."
+msgid "Pick the gene and how the animal carries it. A possible het also needs a percentage."
+msgstr "Vyberte gen a v jaké podobě ho zvíře nese. U možného hetu doplňte procento."
 
 msgid "Add another gene"
 msgstr "Přidat další gen"
@@ -831,13 +820,8 @@ msgstr "Vylíhlo se"
 msgid "Create the hatchlings"
 msgstr "Založit mláďata"
 
-msgid ""
-"Each one gets its own identifier, both parents, this clutch, unknown sex "
-"and the status juvenile. Their genetics are left empty until somebody "
-"looks."
-msgstr ""
-"Každé dostane vlastní číslo, oba rodiče, tuhle snůšku, neurčené pohlaví a"
-" stav mládě. Genetika zůstane prázdná, dokud se na ni někdo nepodívá."
+msgid "Each one gets its own identifier, both parents, this clutch, unknown sex and the status juvenile. Their genetics are left empty until somebody looks."
+msgstr "Každé dostane vlastní číslo, oba rodiče, tuhle snůšku, neurčené pohlaví a stav mládě. Genetika zůstane prázdná, dokud se na ni někdo nepodívá."
 
 msgid "Every fertile egg of this clutch is accounted for."
 msgstr "Všechna oplozená vejce z téhle snůšky jsou vyřízená."
@@ -959,12 +943,8 @@ msgstr "Spočítat"
 msgid "Those two are different species. Pick a pair of the same species."
 msgstr "Tihle dva jsou jiný druh. Vyber pár stejného druhu."
 
-msgid ""
-"That pairing has more distinct outcomes than a table can usefully show. "
-"Narrow it down by picking parents with fewer genes."
-msgstr ""
-"Tohle krytí má víc různých výsledků, než se dá rozumně vypsat do tabulky."
-" Zkus rodiče s méně geny."
+msgid "That pairing has more distinct outcomes than a table can usefully show. Narrow it down by picking parents with fewer genes."
+msgstr "Tohle krytí má víc různých výsledků, než se dá rozumně vypsat do tabulky. Zkus rodiče s méně geny."
 
 #, python-format
 msgid "From %(dam)s × %(sire)s"
@@ -986,12 +966,8 @@ msgstr "Co vzejde"
 msgid "Warnings"
 msgstr "Varování"
 
-msgid ""
-"Percentages are per egg, not per clutch. A quarter does not mean one in "
-"four hatchlings will be it."
-msgstr ""
-"Procenta platí na vejce, ne na snůšku. Čtvrtina neznamená, že každé "
-"čtvrté mládě to bude."
+msgid "Percentages are per egg, not per clutch. A quarter does not mean one in four hatchlings will be it."
+msgstr "Procenta platí na vejce, ne na snůšku. Čtvrtina neznamená, že každé čtvrté mládě to bude."
 
 msgid "Pick both parents"
 msgstr "Vyber oba rodiče"
@@ -1012,9 +988,7 @@ msgstr "%(occupied)s z %(places)s"
 msgid "Elevation"
 msgstr "Nárys"
 
-msgid ""
-"Drawn from the figures on record, 1 mm to 1 unit. Click a compartment to "
-"open it."
+msgid "Drawn from the figures on record, 1 mm to 1 unit. Click a compartment to open it."
 msgstr "Kreslené z uložených kót, 1 mm na jednotku. Kliknutím se přihrádka otevře."
 
 #, python-format
@@ -1087,16 +1061,10 @@ msgid "inherited"
 msgstr "zděděno"
 
 msgid "A dash means Home Assistant had no reading for that entity just now."
-msgstr ""
-"Pomlčka znamená, že Home Assistant pro tu entitu právě teď žádnou hodnotu"
-" neměl."
+msgstr "Pomlčka znamená, že Home Assistant pro tu entitu právě teď žádnou hodnotu neměl."
 
-msgid ""
-"No entity reaches this place yet. Attach one to the box, its shelf, its "
-"rack, the cabinet or the room."
-msgstr ""
-"Na tohle místo zatím nedosáhne žádná entita. Přiřaď ji k boxu, jeho "
-"police, racku, skříni nebo místnosti."
+msgid "No entity reaches this place yet. Attach one to the box, its shelf, its rack, the cabinet or the room."
+msgstr "Na tohle místo zatím nedosáhne žádná entita. Přiřaď ji k boxu, jeho police, racku, skříni nebo místnosti."
 
 msgid "Target range"
 msgstr "Cílové pásmo"
@@ -1161,20 +1129,12 @@ msgid "No description found at %(path)s."
 msgstr "V %(path)s žádný popis není."
 
 #, python-format
-msgid ""
-"What is in %(folder)s: %(files)s. Rename the file, or point the "
-"housing_file option at it."
-msgstr ""
-"Ve složce %(folder)s je: %(files)s. Přejmenuj soubor, nebo volbu "
-"housing_file nasměruj na něj."
+msgid "What is in %(folder)s: %(files)s. Rename the file, or point the housing_file option at it."
+msgstr "Ve složce %(folder)s je: %(files)s. Přejmenuj soubor, nebo volbu housing_file nasměruj na něj."
 
 #, python-format
-msgid ""
-"There is nothing in %(folder)s. Only the share is mounted into the add-"
-"on, so the path has to start with /share."
-msgstr ""
-"Ve složce %(folder)s není nic. Do add-onu je namapované jen sdílené "
-"úložiště, takže cesta musí začínat /share."
+msgid "There is nothing in %(folder)s. Only the share is mounted into the add-on, so the path has to start with /share."
+msgstr "Ve složce %(folder)s není nic. Do add-onu je namapované jen sdílené úložiště, takže cesta musí začínat /share."
 
 msgid "The description could not be read. The log says which figure is wrong."
 msgstr "Popis se nepodařilo přečíst. V logu je, která kóta je špatně."
@@ -1223,23 +1183,15 @@ msgid "Nothing is described yet"
 msgstr "Zatím není nic popsané"
 
 #, python-format
-msgid ""
-"Choose the description above and it is read in at once. It can also be "
-"left at %(path)s on the share."
-msgstr ""
-"Vyber popis nahoře a rovnou se načte. Nebo ho můžeš nechat ležet na "
-"sdíleném úložišti v %(path)s."
+msgid "Choose the description above and it is read in at once. It can also be left at %(path)s on the share."
+msgstr "Vyber popis nahoře a rovnou se načte. Nebo ho můžeš nechat ležet na sdíleném úložišti v %(path)s."
 
 msgid "The grid"
 msgstr "Mřížka"
 
 #, python-format
-msgid ""
-"Bottom shelf last, the way it stands. Pitch %(pitch)s mm, shelf %(shelf)s"
-" mm, so a box is %(box)s mm high."
-msgstr ""
-"Spodní police dole, jak to stojí. Rozteč %(pitch)s mm, police %(shelf)s "
-"mm, takže box je %(box)s mm vysoký."
+msgid "Bottom shelf last, the way it stands. Pitch %(pitch)s mm, shelf %(shelf)s mm, so a box is %(box)s mm high."
+msgstr "Spodní police dole, jak to stojí. Rozteč %(pitch)s mm, police %(shelf)s mm, takže box je %(box)s mm vysoký."
 
 msgid "free"
 msgstr "volné"
@@ -1279,9 +1231,7 @@ msgstr "Tihle dva jsou jiný druh."
 msgid "That pair is already recorded for this season."
 msgstr "Tenhle pár už je pro sezónu zapsaný."
 
-msgid ""
-"The eggs do not add up: fertile and slugs together cannot be more than "
-"what was laid."
+msgid "The eggs do not add up: fertile and slugs together cannot be more than what was laid."
 msgstr "Vejce nesedí: oplozená a neoplozená dohromady nemůžou být víc než snesená."
 
 msgid "That is more hatchlings than the clutch has fertile eggs left."
@@ -1320,6 +1270,51 @@ msgstr "Pravděpodobnost v procentech"
 msgid "Remove this gene"
 msgstr "Odebrat tento gen"
 
+msgid "File"
+msgstr "Soubor"
+
+msgid "What it is"
+msgstr "Co to je"
+
+msgid "Upload"
+msgstr "Nahrát"
+
+#, python-format
+msgid "Photos are converted to WebP, at most %(edge)s px, and their location data is removed. Up to %(size)s MB."
+msgstr "Fotky se převedou na WebP, nejvýše %(edge)s px, a odstraní se z nich údaje o místě. Nejvýše %(size)s MB."
+
+msgid "The storage share is not available right now, so files cannot be uploaded or shown. Everything else works."
+msgstr "Sdílené úložiště teď není dostupné, takže soubory nelze nahrát ani zobrazit. Všechno ostatní funguje."
+
+msgid "Remove this file for good?"
+msgstr "Smazat tento soubor natrvalo?"
+
+msgid "Photos"
+msgstr "Fotky"
+
+#, python-format
+msgid "%(count)s photo"
+msgid_plural "%(count)s photos"
+msgstr[0] "%(count)s fotka"
+msgstr[1] "%(count)s fotky"
+msgstr[2] "%(count)s fotek"
+
+#, python-format
+msgid "Photo of %(name)s"
+msgstr "Fotka – %(name)s"
+
+msgid "Not on the share"
+msgstr "Není na úložišti"
+
+msgid "No photo yet."
+msgstr "Zatím žádná fotka."
+
+msgid "Paperwork"
+msgstr "Doklady"
+
+msgid "Nothing filed yet."
+msgstr "Zatím žádné doklady."
+
 msgid "A weight is between 1 and 20000 grams."
 msgstr "Váha je 1 až 20 000 gramů."
 
@@ -1329,9 +1324,7 @@ msgstr "Délka je 1 až 10 000 milimetrů."
 msgid "A feeding is between 1 and 20 prey items."
 msgstr "Krmení je 1 až 20 kusů kořisti."
 
-msgid ""
-"This entry is too old to be taken back. Remove it from the timeline "
-"instead."
+msgid "This entry is too old to be taken back. Remove it from the timeline instead."
 msgstr "Tenhle zápis je na vrácení příliš starý. Smaž ho na časové ose."
 
 msgid "This entry is not complete."
@@ -1419,4 +1412,3 @@ msgstr "Zatím jedno vážení."
 #, python-format
 msgid "%(count)s weighings, %(change)s g since the first."
 msgstr "%(count)s vážení, %(change)s g od prvního."
-

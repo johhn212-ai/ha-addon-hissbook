@@ -59,6 +59,37 @@ def _token_in_multipart(body: bytes) -> str:
     return value[:end].strip() if end >= 0 else value.strip()
 
 
+async def _read_head(receive: Receive, limit: int | None) -> tuple[bytes, bool]:
+    """Read the start of the body, returning it and whether more is still to come."""
+    chunks: list[bytes] = []
+    read = 0
+    more_body = True
+    while more_body and (limit is None or read < limit):
+        message = await receive()
+        if message["type"] != "http.request":
+            more_body = False
+            break
+        chunk = message.get("body", b"")
+        chunks.append(chunk)
+        read += len(chunk)
+        more_body = message.get("more_body", False)
+    return b"".join(chunks), more_body
+
+
+def _resume(head: bytes, pending: bool, receive: Receive) -> Receive:
+    """Return a channel that hands over what was read, then the rest of the stream."""
+    handed = False
+
+    async def resume() -> Message:
+        nonlocal handed
+        if handed:
+            return await receive()
+        handed = True
+        return {"type": "http.request", "body": head, "more_body": pending}
+
+    return resume
+
+
 class IngressMiddleware:
     """Apply the ingress path prefix, the access control list and the caller identity.
 
@@ -200,20 +231,15 @@ class CsrfMiddleware:
         if not multipart and not content_type.startswith(FORM_CONTENT_TYPE):
             return receive, ""
 
-        chunks: list[bytes] = []
-        more_body = True
-        while more_body:
-            message = await receive()
-            if message["type"] != "http.request":
-                break
-            chunks.append(message.get("body", b""))
-            more_body = message.get("more_body", False)
-        body = b"".join(chunks)
-
-        async def replay() -> Message:
-            return {"type": "http.request", "body": body, "more_body": False}
+        # A form that carries a file is read only as far as the token: the rest
+        # of a fifteen megabyte upload stays in the stream, where Starlette
+        # spools it to disk instead of holding it in the memory of whatever the
+        # add-on is running on. A form without a file has no such body.
+        limit = MAX_TOKEN_SCAN if multipart else None
+        head, pending = await _read_head(receive, limit)
+        resume = _resume(head, pending, receive)
 
         if multipart:
-            return replay, _token_in_multipart(body)
-        fields = dict(parse_qsl(body.decode("utf-8", errors="replace")))
-        return replay, fields.get(CSRF_FIELD, "")
+            return resume, _token_in_multipart(head)
+        fields = dict(parse_qsl(head.decode("utf-8", errors="replace")))
+        return resume, fields.get(CSRF_FIELD, "")

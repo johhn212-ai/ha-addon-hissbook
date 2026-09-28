@@ -1,6 +1,6 @@
 [project]
 name = "herpkeeper"
-version = "0.0.15"
+version = "0.0.16"
 description = "Reptile collection, breeding and feeder colony records as a Home Assistant add-on"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
@@ -9,6 +9,8 @@ dependencies = [
     "fastapi>=0.121.0",
     "jinja2>=3.1.6",
     "alembic>=1.16.0",
+    "pillow>=11.3.0",
+    "pillow-heif>=1.1.0",
     "pydantic-settings>=2.12.0",
     "python-multipart>=0.0.20",
     "pyyaml>=6.0.2",
