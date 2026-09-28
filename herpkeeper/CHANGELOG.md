@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.0.33
+
+**Česky**
+
+- **Každý dodaný druh má fotku.** 21 fotografií z Wikimedia Commons, jen s
+  volnými licencemi (CC0, public domain, CC BY, CC BY-SA). U každé je ověřený
+  autor, licence a to, že na ní je opravdu daný druh; u druhů s barevnými
+  morfami je to přírodní zbarvení.
+- **Katalog** ukazuje u každého druhu náhled s autorem, **karta druhu** velkou
+  fotku s autorem, licencí a odkazem na zdroj, jak to licence vyžadují. Autor,
+  který si přál vlastní řádek kreditu, ho dostal přesně.
+- **Zvíře bez vlastní fotky** ukazuje v seznamu fotku svého druhu, označenou
+  jako ilustrační. Vlastní nahraná fotka má vždy přednost.
+- Fotky jsou zmenšené na 800 px, bez metadat, celkem asi 2,5 MB; seznam autorů
+  a licencí je v `static/species/ATTRIBUTION.md`.
+
+**English**
+
+- **Every shipped species has a photograph.** 21 pictures from Wikimedia
+  Commons, free licences only (CC0, public domain, CC BY, CC BY-SA). Each was
+  checked for its author, its licence and that it shows the species; where a
+  species comes in colour morphs, the picture shows the wild colouring.
+- **The catalogue** shows a thumbnail with the author beside each species, and
+  **the species card** the picture with its author, licence and source, as the
+  licences ask. An author who asked for a credit line of their own gets exactly
+  that line.
+- **An animal with no photograph of its own** shows its species' picture in
+  the list, marked as a picture of the species. A photograph of the animal
+  itself always comes first.
+- The pictures are 800 px wide, stripped of metadata, about 2.5 MB together;
+  the authors and licences are listed in `static/species/ATTRIBUTION.md`.
+
 ## 0.0.32
 
 **Česky**
@@ -65,6 +97,22 @@
 
 ## 0.0.31
 
+**Česky**
+
+- **Řebříček už není u želvy zelenavé uvedený jako základní luční bylina.** The
+  Tortoise Table ho hodnotí jako „nekrmit“ - obsahuje furokumariny, které mohou
+  pod UVB poškodit oči - a druhý zdroj, který by to rozhodl jedním nebo druhým
+  směrem, chybí, takže ho jídelníček ani chovatelská příručka neuvádějí, místo
+  aby ho doporučovaly.
+- **Jídelníček uvádí, který důvod patří ke které zelenině.** Špenát a mangold
+  se omezují kvůli šťavelanům, brukvovitá zelenina kvůli goitrogenům;
+  poznámka dřív přisuzovala oba důvody všem třem.
+- Pokud dodaný řádek jídelníčku nebo chovatelskou příručku nikdo nezměnil,
+  oprava se do nich propíše při příštím startu; co chovatel upravil, zůstane,
+  jak je.
+
+**English**
+
 - **Yarrow is no longer named as a staple weed for Hermann's tortoise.** The
   Tortoise Table rates it "do not feed" - it carries furocoumarins, which can
   hurt the eyes under UVB - and no second source settles it either way, so it
@@ -76,6 +124,33 @@
   the next start; one the keeper has edited is left as it is.
 
 ## 0.0.30
+
+**Česky**
+
+- **Katalog ví, čím se dá vystlat dno boxu.** Dodává se čtrnáct substrátů - od
+  osikových hoblin a kokosové štěpky přes zeminovou směs a rašeliník až po holé
+  dno - a karta každého druhu uvádí, na kterém z nich ho chovat nejlépe, který
+  postačí a na kterém ho nechovat nikdy, i s důvodem. Pro 21 dodaných druhů je
+  připraveno 89 takových hodnocení ze stejných zdrojů jako zbytek katalogu;
+  hodnocení, které nepotvrdil druhý zdroj, tam není.
+- **Cedr a borovice se nehodí pro žádný druh.** Jsou to jediné dva substráty
+  hodnocené pro všechny druhy najednou, protože je každý chovatelský zdroj
+  uvádí mezi substráty, kterým je třeba se vyhnout. Vlastní hodnocení druhu na
+  jeho kartě má přednost před hodnocením pro všechny druhy.
+- **Neohodnocený neznamená nevhodný.** Substrát, pro který druh nemá hodnocení,
+  na jeho kartě chybí a karta to uvádí, místo aby se hádalo jedním nebo druhým
+  směrem.
+- **Díl „Substrát“ říká, o jaký substrát jde.** Díl druhu „Substrát“ může
+  u místa odkazovat na substrát z katalogu. Formulář řadí nahoru substráty
+  nejlépe hodnocené pro toho, kdo tam bydlí, a nevhodné až na konec; místo se
+  substrátem, na kterém některý z jeho obyvatel nesmí nikdy být, to ukáže na
+  své kartě i s důvodem. Uložení se neodmítne - změnit to je na chovateli,
+  který vanu připravil.
+- **Substráty i hodnocení může chovatel měnit.** Nové substráty jde přidávat,
+  hodnocení druhu měnit na jeho kartě a odebraný dodaný substrát se už nevrátí.
+  Substrát, který ještě některé místo používá, odebrat nejde.
+
+**English**
 
 - **The catalogue knows what a box can be floored with.** Fourteen substrates
   ship - from aspen and coconut husk chips to a soil mix, sphagnum and a bare
@@ -101,6 +176,33 @@
 
 ## 0.0.29
 
+**Česky**
+
+- **Krmení odepíše zkrmené ze zásoby.** Formulář krmení má jedinou volbu pro
+  to, co se zkrmilo a odkud to je: vrh myší v odchovném boxu, velikost švábů
+  v jednom boxu nebo velikost odjinud, která se neodepisuje odnikud - třeba
+  sáček mražených myší z obchodu. Nabízí se jen to, co ještě zbývá, a jen to,
+  co druh žere, takže krajta královská vidí vrhy a agama vousatá box se šváby.
+  Krmení i pohyb se zapisují v jedné transakci: pokud se pohyb zapsat nepodaří,
+  neuloží se ani krmení.
+- **Myš se vždy odepisuje z vrhu.** Velikost určí vrh - tu, kterou má v den
+  krmení - a pohyb ji zaznamená, takže šest osrstěných myší zkrmených v březnu
+  se v červnu pořád ukazuje jako osrstěné. Samotná velikost se z kolonie
+  hlodavců nikdy neodepisuje, protože by pak žádnému vrhu kus neubyl.
+- **Když dochází zásoba, krmení se stejně zapíše.** Počet, který klesne pod
+  nulu, je nesoulad; přehled ho teď ukáže i s velikostí, které se týká, a vyzve
+  k přepočítání boxu. Jsou tam vypsané i velikosti pod nastavenou hranicí,
+  vedle počtu chovaných kusů každého krmného druhu.
+- **Odmítnutou živou kořist jde vrátit do zásoby.** Jedno klepnutí na časové
+  ose ji zapíše zpět do vrhu nebo boxu, ze kterého pochází - a to jen jednou.
+  Odmítnutá rozmražená kořist se vyhazuje, takže se u ní vrácení nenabízí,
+  stejně jako u kořisti, která byla sežrána.
+- **Krmení vzaté zpět vrátí zásobu.** Vrácení krmení tlačítkem „Vrátit“ i jeho
+  pozdější smazání z časové osy odstraní také pohyb, který krmení zapsalo,
+  takže vrh nebo box má zase tolik, kolik měl předtím.
+
+**English**
+
 - **A feed takes what it fed off the stock.** The feed form has one choice for
   what was fed and where it came from: a litter of mice in a grow-out box, a
   size of roaches in one bin, or a size from elsewhere - a bag of frozen mice
@@ -125,6 +227,44 @@
   or bin counts what it held before.
 
 ## 0.0.28
+
+**Česky**
+
+- **Každý druh má jídelníček a formulář krmení se z něj skládá.** Jídelníček
+  tvoří hodnocení jednotlivých skupin potravy - základ, občas, výjimečně,
+  nikdy - s poznámkou, o co se opírá. Dodané druhy ho mají připravený: 83 řádků
+  ze stejných zdrojů jako zbytek katalogu. Zapsaný jídelníček je uzavřený
+  seznam: želvě zelenavé se nabídne listová zelenina a luční byliny, květy,
+  seno a všechno ostatní, co žere, ale nikdy myš, ať už někdo zapsal „hlodavci:
+  nikdy“, nebo ne. Druhu, kterému jídelníček nikdo nezapsal, se nabízí všechno,
+  protože co žere, ví chovatel, a ne add-on.
+- **Krmení zaznamená, co se zkrmilo, a jen to, co k němu patří.** Jedno
+  klepnutí na „Nakrmeno“ zapíše základ jídelníčku. Delší formulář se ptá na
+  skupinu, velikost z krmných chovů, počet - nejvýš 20 kusů celé kořisti nebo
+  200 kusů hmyzu - a také na to, jestli byla kořist živá a čím byl hmyz
+  poprášený. Želvy se formulář neptá na počet, stav kořisti ani svlek a délka
+  se u ní měří po krunýři. Salát se už neukládá jako „1 ×, rozmražená“.
+- **Krmení, které jídelníček vylučuje, se odmítne** a jedna věta vysvětlí
+  proč - myš pro želvu, velikost švábů jako „listová zelenina“, padesát myší
+  naráz. Kontrola běží na serveru, takže stará záložka prohlížeče i ručně
+  poskládaný požadavek dostanou stejnou odpověď.
+- **Jídelníček jde upravit na kartě druhu.** Řádek, který chovatel změní, je od
+  té chvíle jeho a seed ho nechá být; řádky, na které nesáhl, dál dostávají
+  opravy. Krmný druh teď uvádí svou skupinu potravy a takový, který nikdo
+  nezařadil, se nabízí jen tam, kde není zapsaný žádný jídelníček.
+- **Odebraný dodaný druh se už nevrátí.** Dosud ho seed při příštím startu
+  vrátil i s klimatem, ustájením a jídelníčkem. Totéž platilo pro krmný druh
+  a platilo by i pro odebraný řádek jídelníčku. Add-on si teď pamatuje, co
+  chovatel odebral.
+- **Kód dodaného druhu už nejde změnit.** Seed hledá druh podle kódu;
+  přejmenovaný druh by se dodal znovu vedle sebe sama a oba by se přetahovaly
+  o značku, až by add-on odmítl nastartovat. Kdyby nové vydání katalogu někdy
+  chtělo značku, kterou už má vlastní druh chovatele, dodaný druh teď počká
+  a add-on nastartuje.
+- **Druhy se řadí podle názvu** v jazyce čtenáře ve formuláři zvířete i na
+  archu štítků a nové zvíře má předvybraný druh, kterého je v chovu nejvíc.
+
+**English**
 
 - **Each species has a menu, and the feed form is built from it.** A diet is a
   verdict per group of food - staple, now and then, as a treat, never - with a
@@ -161,6 +301,57 @@
   the label sheet, and a new animal starts on the species kept most.
 
 ## 0.0.27
+
+**Česky**
+
+- **V katalogu je dvacet jedna druhů** místo tří. Hadi: krajta královská,
+  užovka červená, korálovka kalifornská, hroznýš královský, užovka proužkovaná.
+  Ještěři: agama vousatá, gekončík noční, pagekon řasnatý, chameleon jemenský,
+  tilikva obrovská. Suchozemské želvy a jedna vodní: želva zelenavá,
+  žlutohnědá, pardálí a ostruhatá, želva nádherná. Obojživelníci: axolotl
+  mexický, rohatka ozdobná, rosnička siná. Bezobratlí: sklípkan kadeřavý,
+  mnohonožka obrovská, stonožka rodu *Scolopendra*. Ke každému druhu je
+  chovatelská příručka v obou jazycích a zdroje, ze kterých vznikla - šest až
+  sedmnáct na druh.
+- **Každý údaj pochází nejméně ze dvou nezávislých zdrojů a tam, kde se dva
+  najít nepodařilo, je pole prázdné.** Zůstávají tak skutečné mezery: u žádného
+  z hadů není hmotnost dospělce, u korálovky chybí údaje o inkubaci
+  a u hroznýše index UV záření. Mezera se zobrazí jako „neuvedeno“; číslo by
+  vypadalo jako fakt.
+- **Cílové teplo a vlhkost** se dodávají s druhem, podle role a části roku -
+  želva zelenavá dostane i zimování. Seed vždy jen doplní chybějící cíl, takže
+  chovatel, který si zapsal vlastní, si ho ponechá a oprava dodaného rozsahu se
+  dostane do čerstvé instalace, místo aby posunula číslo, na které se už někdo
+  může spoléhat.
+- **Velikostní pásma pro osm z nových druhů.** Pásmo, které neříkalo, pro která
+  zvířata platí - podlaha pro „dospělce“ bez udané hmotnosti -, se vynechalo,
+  místo aby se použilo i na čerstvě vylíhlé mládě, což by pásmo bez hranic
+  udělalo. V chovatelské příručce ta podlaha zůstává; panel podle ní jen
+  neposuzuje box. Mezera mezi dvěma pásmy je velikost, kterou nikdo nepotvrdil,
+  a panel u ní uvede „neznámé“, místo aby si vypůjčil nejbližší pásmo.
+- **Každý chráněný druh uvádí své zařazení.** Všechny druhy v příloze A nebo B
+  mají krátké, neutrální vysvětlení, co zařazení znamená v České republice,
+  i se zdrojem, ze kterého pochází. Želva nádherná uvádí, že je na unijním
+  seznamu invazních nepůvodních druhů, což je jiný režim než přílohy a pro ni
+  ten podstatný.
+- **Čeština prošla korekturou řádek po řádku.** Změnilo se 224 z 324 řetězců
+  a několik změn bylo víc než typografie: stonožka *kouše*, ne *bodá*; had má
+  brýle, ne víčka; larva prodávaná jako krmivo je bráněnka hnědá, ne bzučivka;
+  a chameleon vylučuje uráty, ne močovinu. Kde čeština říkala něco, co
+  angličtina ne, říká teď totéž co angličtina.
+- **Vyřešilo se pět míst, kde si rešerše sama odporovala**: údaj o výhřevném
+  místě, který uváděl jen dolní mez vlastního rozsahu, věta o délce života,
+  která si protiřečila, mnohonožka, které v jednom oddílu přibývá při svlékání
+  jeden článek a v jiném několik, noční „pokles“, který žádným poklesem nebyl,
+  a období snášení, které trvalo „do července a dál do léta“. Kadeřávek nemá
+  vysoký obsah šťavelanů - to má špenát - a u obou afrických želv je to
+  opravené v obou jazycích.
+- Čtyři druhy nemají interval krmení, na kterém by se shodly dva zdroje, ať už
+  pro mláďata, nebo vůbec. Pole je povinné, protože určuje rozestup připomínek,
+  takže obsahuje interval pro dospělce nebo sedm dní a chovatelská příručka to
+  výslovně uvádí.
+
+**English**
 
 - **Twenty-one species in the catalogue** instead of three. Snakes: ball python,
   corn snake, California kingsnake, common boa, common garter snake. Lizards:
@@ -211,6 +402,55 @@
 
 ## 0.0.26
 
+**Česky**
+
+- **Druh jde zapsat.** Add-on dosud znal přesně tři druhy a ty přicházely
+  v souboru: většina chovatelů - ti, kdo chovají užovku červenou, gekončíka
+  nočního nebo želvu zelenavou - ho nemohla používat vůbec. Teď je tu katalog
+  a k němu formulář, pro chované druhy i pro ty, které se chovají jako krmivo.
+- **Seed už nepřepisuje, co zapíšete.** `species`, `gene`, `named_combo`,
+  `housing_rule`, `feeder_species` a `feeder_item` teď nesou, komu patří
+  a jestli byly upravené. Seed zapíše, co chybí, dodaný řádek, na který nikdo
+  nesáhl, srovná se souborem a všechno ostatní nechá být. Soubory výslovně
+  říkají, ať si čísla upravíte podle vlastní praxe; dosud však další restart
+  vrátil všechna zpátky a výjimkou byl jen `feeder_item.min_stock` - tentýž
+  problém, jen tenkrát odhalený na jediném místě.
+- **Druh má profil.** Do jaké velikosti dorůstá, jak dlouho žije, kdy je
+  aktivní, kolik ultrafialového světla potřebuje a při jakém indexu, zda se
+  svléká, zda se zimuje, jaké má nároky na chovatele, do které přílohy CITES
+  a které přílohy EU patří, chovatelská příručka o osmi oddílech v obou
+  jazycích a zdroje, ze kterých pochází každý údaj. Všechno je nepovinné: údaj,
+  který nikdo nedokázal ověřit, zůstane prázdný a karta ukáže „neuvedeno“, což
+  je pravda, místo čísla, které pravda být nemusí.
+- **Zařazení se zapisuje jako fakt, nikdy jako rada.** Karta uvede přílohu
+  CITES i přílohu EU, doplní, co přesně platí právě pro tento druh, a pak
+  vyzve, ať si to ověříte u úřadu, který u vás vydává doklady.
+- Tři dodané druhy prošly novou rešerší od nuly. Každý údaj, který je teď na
+  jejich kartách, pochází nejméně ze dvou nezávislých zdrojů a tam, kde se dva
+  najít nepodařilo, je pole prázdné. Inkubační okno krajty královské se mění
+  z 52-60 dní na **58-62 dní při 31 °C**: starý údaj byl ve specifikaci bez
+  jakéhokoli zdroje, nový stojí na dvou. Intervaly krmení zůstaly záměrně tak,
+  jak byly dodány, protože jsou to rozestupy připomínek, ne tvrzení o zvířeti,
+  a posunout interval chovateli pod rukama, když už ho používá, nic nepřinese.
+- Do `species` se nepřidala žádná omezení CHECK. Přidat je do existující
+  tabulky SQLite znamená tabulku přestavět a na tuhle tabulku ukazují `animal`,
+  `gene`, `housing_rule`, `climate_target` i `named_combo` - ze stejného důvodu
+  je nemá ani `enclosure`. Že minimum není vyšší než maximum, se místo toho
+  kontroluje ve formuláři a při načítání seedu a obojí pokrývají testy.
+- Chovatelská příručka se upravuje v jazyce, ve kterém je panel právě
+  zobrazený, a druhý jazyk zůstane přesně tak, jak byl. Český chovatel, který
+  opravuje český odstavec, tím o anglickém nic neřekl.
+- Druh jde smazat, jen když na něj nic neukazuje: žádná zvířata včetně
+  archivovaných a žádné geny. Krmný druh jde smazat, jen když ho nechová žádná
+  kolonie, a zmizí s ním i jeho velikosti.
+- **Šesté slovo se dvěma významy, zachycené testem, a ne snímkem obrazovky.**
+  `Warmth and humidity` byl nadpisem oddílu chovatelské příručky i tabulky
+  cílových rozsahů; tabulka teď nese nadpis `Target warmth and humidity`.
+  `Name` už je jméno osoby a `Size` už je rozměr boxu, takže katalog se ptá na
+  `Species name` a `Life stage`.
+
+**English**
+
 - **A species can be written down.** Until now the add-on knew exactly three,
   and they arrived in a file: anyone keeping a corn snake, a leopard gecko or a
   Hermann's tortoise - which is most keepers - could not use it at all. There is
@@ -260,6 +500,18 @@
 
 ## 0.0.25
 
+**Česky**
+
+- Kolonii, ke které se nikdy nic nezapsalo, jde smazat. Jakmile na ni ukazuje
+  vrh nebo pohyb, čísla na obrazovce Krmivo se už z těchto řádků počítala,
+  takže se kolonie ukončí, a ne smaže - stejný rozdíl, jaký evidence už dělá
+  mezi archivací a smazáním zvířete. Karta nabízí tlačítko, jen dokud je
+  kolonie prázdná, ale nabídka není pojistka: vrh zapsaný z jiného telefonu
+  mezi načtením stránky a stisknutím tlačítka se tady odmítne, místo aby se
+  předpokládalo, že žádný není, a karta se vrátí s vysvětlením.
+
+**English**
+
 - A colony nothing has ever been written against can be taken away. The moment a
   litter or a movement points at it, the numbers on the stock screen were counted
   from those rows, so the colony is closed rather than removed - the same
@@ -270,6 +522,52 @@
   away, and the card comes back saying so.
 
 ## 0.0.24
+
+**Česky**
+
+- Krmné kolonie. Obrazovka se vším, čím se dá krmit, a karta pro každou chovnou
+  skupinu, odchovný box a box nakoupeného krmiva. Mastomysi, švábi argentinští
+  i sklad cvrčků dostávají záznamy, které každý z nich skutečně potřebuje,
+  místo jedné šablony natažené na všechny tři.
+- Zásoba se počítá dvojím způsobem, protože jsou dva druhy zásoby. Kolonie
+  hlodavců se počítá po vrzích: zbývá počet narozených plus pohyby zapsané
+  k vrhu; do které velikosti to patří, se dopočítá z dnešního věku vrhu.
+  Z holých, které se narodily před třemi týdny, jsou teď skokani a nikdo je
+  nemusel přesouvat z jednoho řádku seznamu na jiný. Box se šváby a box
+  s cvrčky se počítají jako součet pohybů, protože z pohledu záznamů v nich nic
+  do jiné velikosti nedoroste.
+- Pro vrh se nezapisuje pohyb `birth`. Specifikace chtěla oba vzorce najednou -
+  součet pohybů i počet narozených plus pohyby - a oba zároveň platit nemůžou:
+  pohyb narození by každé zvíře započítal dvakrát. Specifikace teď říká, který
+  vzorec platí kde.
+- Dávka cvrčků není tabulka. Nákup je pohyb s datem a cenou a to, kolik z něj
+  v boxu ještě zbývá, se dopočítává: nejstarší se zkrmují první, takže co
+  zbývá, patří k nejnovějším nákupům. Dávka starší než `cricket_max_age_days`,
+  ve které ještě něco zbývá, se ukáže na první obrazovce. Když se cvrček zkrmí,
+  nemusí se nic zapisovat, což je jediný způsob, jak udržet počet cvrčků
+  pravdivý.
+- Inventura boxu zapíše rozdíl a nic jiného. Inventura, která souhlasí se
+  záznamy, nezapíše žádný pohyb, protože nulový pohyb je řádek historie, který
+  říká, že se nic nestalo.
+- Hranice pro každou velikost, nastavená na obrazovce Krmivo. Pod ní se
+  velikost hlásí jako nízká; pod nulou jako chybná a nápravou je inventura.
+  Nulová hranice nikdy nic neoznačí jako nízké a právě s ní se nová instalace
+  dodává - varování před velikostí, kterou chovatel nepoužívá, je jen šum.
+- Krmné druhy mají vlastní tabulku. Chovaný druh nese značku zvířat, dva
+  intervaly krmení a inkubační okno, všechno povinné, a myš nemá nic z toho.
+  Společná tabulka by znamenala vymýšlet pro každý krmný druh čtyři hodnoty
+  a na každé obrazovce, která nabízí druh, pamatovat na vyřazení krmiva ze
+  seznamu; stačí jeden zapomenutý filtr a šváb se nabízí jako druh nového hada.
+- Velikosti nesou pořadí, ve kterém se zobrazují. Holé, osrstěné, skokan,
+  odrostlé, dospělé není abecední pořadí a řadit podle věku jde jen u hlodavců.
+- Druh kolonie nejde po jejím založení změnit. Každý pohyb a každý vrh, který
+  se k ní zapsal, ukazuje na velikosti tohoto druhu, takže by to nebyla úprava,
+  ale jiná kolonie.
+- Názvy uložené v databázi - druhy, geny, pravidla ustájení, velikosti krmiva -
+  se čtou přes jednu pomocnou funkci, a ne přes stejný fallback opsaný v osmi
+  šablonách.
+
+**English**
 
 - Feeder colonies. A screen for what there is to feed with, and a card for every
   breeding group, grow-out box and bin of bought food. Mastomys, dubia and a
@@ -316,6 +614,25 @@
 
 ## 0.0.23
 
+**Česky**
+
+- Skříň má vlastní obrazovku úprav: vnější rozměry, bočnice, sokl a přihrádky,
+  na které je rozdělená. Spolu s #26 a #28 se tak z panelu dá upravit celé
+  ustájení; soubor zůstává nejrychlejší cestou, jak popsat celou sbírku
+  najednou, a obrazovky slouží k pozdějším opravám.
+- Skříň nejde zmenšit tak, aby z ní vyčnívaly její vlastní přihrádky.
+  Přihrádka, která přečnívá přes bok své skříně, nedává na výkrese smysl, takže
+  se překážející přihrádky vyjmenují a je třeba je nejdřív posunout nebo
+  odebrat.
+- Přihrádka, ve které je zvíře, se neodebere: přihrádka typu terárium vlastní
+  box, který pro ni vznikl, a odebráním přihrádky zmizí i box.
+- Přihrádka typu rack se jen odpojí. Rack, jeho sloupce i boxy existují dál -
+  jen už nejsou ve skříni. Rack se maže samostatným tlačítkem na jeho vlastní
+  obrazovce.
+- Rack nemůže stát ve dvou skříních zároveň.
+
+**English**
+
 - A cabinet has its own Change screen: its outside measurements, its panels and
   plinth, and the compartments cut into it. With #26 and #28 that is the whole
   of the housing editable from the panel; the file stays the fastest way to
@@ -331,6 +648,25 @@
 - A rack cannot stand in two cabinets at once.
 
 ## 0.0.22
+
+**Česky**
+
+- Rack má vlastní obrazovku úprav: název, police, rozteč, přepážka, vzor
+  označení a sloupce. Přidáním sloupce přibude box na každé polici; odebráním
+  sloupce zmizí i jeho boxy.
+- Box se zvířetem se tu nikdy neztratí. Zmenšení racku, při kterém by zmizel
+  obsazený box, se odmítne a dotčené boxy se vyjmenují, takže chovatel nejdřív
+  přesune zvířata a pak rack zmenší. Prázdný box mimo novou mřížku zmizí,
+  protože přesně to zmenšení znamená.
+- Každý box se pojmenovává podle vzoru racku, takže přejmenování racku
+  přejmenuje i jeho boxy - a obrazovka na to upozorní ještě před uložením,
+  protože vytištěné štítky přestanou sedět. Přejmenování, které by se střetlo
+  s názvem místa mimo rack, se odmítne a kolize se vyjmenují.
+- Sloupec dostane buď celou vanu z katalogu, nebo všechny tři vlastní rozměry,
+  nebo vůbec nic: rack popsaný dřív, než se koupí vany, je běžný případ.
+- Skříně zůstávají v souboru. Z jejich rozměrů se kreslí nárysy.
+
+**English**
 
 - A rack has its own Change screen: the name, the shelves, the pitch, the
   divider, the position pattern and the columns. Adding a column adds a box on
@@ -350,6 +686,25 @@
 
 ## 0.0.21
 
+**Česky**
+
+- Štítky. Označení každého zvířete se tiskne jako kód - HK:PR-0001 - na arch
+  připravený k tisku a vedle kódu stojí označení, jméno a latinský název. Všech
+  čtyřicet van v racku vypadá stejně a označení napsané na malířské pásce se
+  otře.
+- Políčko vedle seznamu zvířat kódy zase načte. Hardwarová čtečka napíše, co
+  přečte, a stiskne Enter; fotoaparát telefonu kód přečte, aby ho šlo napsat;
+  a HK:PR-0001, hk:pr-0001 i samotné PR-0001 jsou tentýž kód. Čárový kód
+  z pytle s krmivem políčko ohlásí jako cizí, místo aby otevřelo náhodné zvíře.
+- Kód je záměrně označení, a ne webová adresa. Adresa add-onu je ingress cesta
+  Supervisoru, která je v každé instalaci jiná a při přeinstalování add-onu se
+  mění, takže arch vytištěný dnes by byl za rok arch mrtvých odkazů.
+- Štítek je kus papíru na obrazovce stejně jako mimo ni: bílý s černým kódem,
+  ať je motiv jakýkoli. Čtečka namířená na světlý kód na tmavém panelu vidí
+  invertovaný symbol a ten většina čteček nepřečte.
+
+**English**
+
 - Labels. Every animal's identifier prints as a code - HK:PR-0001 - on a sheet
   laid out for paper, with the identifier, the name and the latin name beside
   it. A rack of forty tubs all look the same and the identifier written on
@@ -367,6 +722,30 @@
   panel reads an inverted symbol and most of them will not.
 
 ## 0.0.20
+
+**Česky**
+
+- Úprava místa přímo z jeho karty. Popisem ustájení se sbírka zakládá - dvacet
+  boxů je dvacet řádků YAML a jedno nahrání - a opravy se jím nedělají.
+  Chovatel, který si všiml, že prostřední terárium je hluboké 460 mm, a ne 560,
+  by neměl muset hledat soubor, upravovat ho a znovu načítat.
+- Na obrazovce úprav: název, druh místa, podlaha, poznámky; přidávání
+  a odebírání cílových rozsahů; připojování a odpojování entit Home Assistantu;
+  přidávání a odebírání dílů, které se opotřebovávají.
+- Box v racku si nemůže nárokovat vlastní podlahu. Je to vana, kterou drží
+  sloupec, a kdyby se jeden box mohl lišit, údaje racku by pro tuto pozici
+  lhaly.
+- Zadání cílového rozsahu nebo entity pro roli, která už je obsazená, nahradí
+  původní záznam, místo aby přidalo druhý: zadat ho znovu znamená, že ten první
+  byl špatně.
+- Odebrání dílu smaže i jeho historii, a to v tomto pořadí - obráceně to cizí
+  klíč nedovolí.
+- Skříně a racky se dál popisují v souboru. Z jejich rozměrů vznikají výkresy.
+- Opraveno mimochodem; všechny tři chyby se našly díky snímkům obrazovek, ne
+  testem: „Name“ se u místa v češtině četlo jako jméno člověka a „Kind“
+  sloužilo zároveň pro druh místa i pro druh dílu.
+
+**English**
 
 - Changing a place from its own card. The housing description is how a
   collection is built - twenty boxes are twenty lines of YAML and one upload -
@@ -391,6 +770,20 @@
 
 ## 0.0.19
 
+**Česky**
+
+- Váha vyšší než trojnásobek předchozího vážení nebo nižší než jeho třetina se
+  neuloží rovnou, ale panel se na ni nejdřív zeptá. Přesně tak vypadá chybějící
+  nebo přebývající nula a žádný chovaný plaz si svou váhu během tří měsíců sám
+  od sebe neztrojnásobí ani nesníží na třetinu; po víc než třech měsících to ale
+  rostoucí mládě opravdu dokáže, a tak dotaz ustoupí stranou, místo aby
+  vyvolával planý poplach.
+- Dotaz padne jen jednou. Chovatel stojí u váhy a vidí, co z toho platí, takže
+  tlačítko Zapsat i tak uloží číslo přesně tak, jak bylo zadané. Nic, co už dřív
+  spadalo do rozsahu, který váha může ukázat, se neodmítá.
+
+**English**
+
 - A weighing more than three times, or less than a third of, the one before it
   is questioned rather than stored. That is what a missing or an extra zero
   looks like, and no kept reptile does either to itself inside three months;
@@ -401,6 +794,30 @@
   within what a scale shows is refused.
 
 ## 0.0.18
+
+**Česky**
+
+- Údržba: interval u dílu se zapisoval od začátku, ale nic se z něj nepočítalo.
+  Teď už ano. Nová obrazovka vypisuje všechny díly od toho, který je na řadě
+  nejdřív, a úvodní obrazovka ukazuje, co je po termínu nebo na řadě do čtrnácti
+  dnů - to je dost času objednat trubici a počkat, až dorazí.
+- Ne každý úkon vynuluje odpočet. Výměna dílu ano a montáž také; kontrola ne,
+  protože zkontrolovaná trubice je pořád stejně stará. Čištění vynuluje substrát
+  a filtr a nic jiného.
+- Díl bez data montáže a bez jakéhokoli záznamu hlásí neznámé stáří, místo aby
+  se počítal jako v pořádku. Právě o takové trubici je dobré vědět: díl, který
+  mlčky projde, vypadá úplně stejně jako díl, který v pořádku je.
+- Odstraněný díl je vyřazený, ne po termínu.
+- Co se s dílem udělalo, jde zapsat z obrazovky údržby nebo z karty boxu a datum
+  v budoucnosti se odmítne.
+- Opraveno: druh údržby „filter“ se do češtiny přeložil slovesem „filtrovat“,
+  protože stejné anglické slovo bylo i na tlačítku v seznamu zvířat. Test teď
+  selže, kdykoli slovo nabízené v popisku používá některá obrazovka
+  i samostatně - to je stejná chyba, kvůli které v 0.0.11 stálo v menu „Chovné“.
+- Menu dostalo pátou položku a přestalo se vejít na displej telefonu; teď se
+  posouvá do strany, místo aby z lišty vytlačilo název aplikace.
+
+**English**
 
 - Upkeep: the interval on a part was recorded from the start and nothing
   counted from it. Now it does. A new screen lists every part soonest due
@@ -423,6 +840,31 @@
   sideways instead of pushing the brand off the bar.
 
 ## 0.0.17
+
+**Česky**
+
+- Přesun zvířete přímo z obrazovky. Každý přesun se zapíše i s důvodem -
+  příchod, odchov, páření, karanténa, prodej. Údaj u zvířete totiž říká jen to,
+  kde je teď, a po napadení roztoči se člověk ptá, kdo byl v březnu v tom boxu.
+- Místo se porovná s pravidlem ustájení pro daný druh. Upozornění zazní jednou
+  a jasně a přesun pak projde na druhé stisknutí: chovatel se na zvíře dívá,
+  tabulka ne. Pravidlo označené jako závazné přesun naopak odmítne, a právě
+  k tomu takové označení slouží.
+- Úvodní obrazovka se ozve u zvířete, kterému přestal stačit box, protože k tomu
+  dojde samo, aniž by kdokoli cokoli přesouval.
+- Pravidla ustájení jde teď zapsat i jako pásmo - taková váha, tolik podlahy -
+  a ne jen jako násobek délky zvířete. Váha se zapisuje při každém krmení; délka
+  se měří nanejvýš jednou za rok, pokud vůbec, takže pravidlo, které jde použít
+  jen na délku, odpoví u většiny sbírky „není známo“. Pravidla pro tři dodávané
+  druhy přicházejí s add-onem jako minima, která uvádějí chovatelé, a dají se
+  upravit podle vlastní praxe.
+- Kde není zapsaná váha ani délka, netvrdí se nic. Prázdná odpověď je lepší než
+  uklidňující.
+- Opraveno: popisky ve formuláři nového zvířete stály vedle polí místo nad nimi.
+  Pravidlo přidané v 0.0.16 pro formulář nahrávání předefinovalo třídu, kterou
+  už používaly ostatní formuláře.
+
+**English**
 
 - Moving an animal from the screen. Every move is written down with the reason
   for it - arrival, a grow out, a pairing, quarantine, a sale - because the
@@ -447,6 +889,38 @@
   rest of the forms were already using.
 
 ## 0.0.16
+
+**Česky**
+
+- Fotky a doklady na kartě zvířete. Fotka se převede na WebP s delší stranou
+  nejvýše 1600 px a s náhledem 400 px pro seznamy. Nejnovější fotka pak
+  zastupuje zvíře všude, kde se vypisuje.
+- Přijme se i HEIC rovnou z iPhonu a snímek, který fotoaparát uložil otočený na
+  bok, se před zahozením metadat narovná - údaj o orientaci se nejdřív uplatní,
+  a ne jen zahodí. Právě jeho zahození jinak nechává každou fotku na výšku
+  ležet.
+- Nic z toho, co do snímku zapsal fotoaparát, se do uloženého souboru nedostane.
+  Fotka zvířete nese informaci o tom, kde je zvíře chované, a to nepatří do
+  souboru, který může putovat ke kupci.
+- O tom, co je soubor zač, rozhodují jeho první bajty, ne to, jak ho nazval
+  prohlížeč: tentýž snímek přijde z galerie telefonu jako image/heic a z jeho
+  správce souborů jako application/octet-stream a typ, který pošle klient,
+  žádnou kontrolou není. Soubor nad 15 MB nebo obrázek s víc pixely, než je
+  rozumné dekódovat, se odmítne dřív, než se cokoli zapíše.
+- Doklady si ponechají název, který jim dal chovatel, protože fakturu člověk
+  hledá podle názvu; fotka ne, protože na tu se člověk dívá.
+- Když sdílené úložiště není dostupné, karta dál funguje: galerie to oznámí
+  jedním řádkem, nahrávání odpoví zprávou místo chybové stránky a fotka, jejíž
+  soubor chybí, ukáže prázdný rámeček, místo aby ze záznamu zmizela.
+- Média a zálohy se teď ve výchozím nastavení ukládají do /share/herpkeeper,
+  jediné složky, kterou má každá instalace, místo na sdílenou složku NAS, kterou
+  je potřeba nejdřív přidat. Patří pořád na NAS; teď je to ale změna jedné
+  volby, a ne rozdíl mezi tím, jestli add-on funguje, nebo ne.
+- Ochrana požadavků už kvůli nalezení tokenu formuláře nenačítá do paměti celý
+  nahrávaný soubor. Přečte začátek těla požadavku a zbytek nechá v proudu, odkud
+  se průběžně odkládá na disk.
+
+**English**
 
 - Photographs and paperwork on the animal's card. A photograph is converted to
   WebP at most 1600 px on its long edge, with a 400 px thumbnail for the lists,
@@ -479,6 +953,33 @@
 
 ## 0.0.15
 
+**Česky**
+
+- Chovná sezóna: páry, pozorování, vejce a líhnutí. Sezóna běží od července do
+  července, protože tou dobou se už vylíhla vejce z minulé sezóny a plánují se
+  páry na tu příští.
+- Pár je jeden samec a jedna samice jednoho druhu v jedné sezóně a kontroluje se
+  každá z těch podmínek: žádné zvíře samo se sebou, žádná dvě zvířata stejného
+  pohlaví, žádné dva různé druhy, žádný stejný pár dvakrát v jedné sezóně.
+  Stejný pár v další sezóně je v pořádku.
+- Milníky se zapisují průběžně, jak je chovatel vidí - přisazení, spojení,
+  oddělení, ovulace, svlek před snůškou - a hned první z nich přepne pár do
+  stavu Probíhá.
+- U vajec se vedou tři počty: snesená, oplozená a neoplozená. Oplozená
+  a neoplozená dohromady nemůžou být víc než snesená. Termín líhnutí se dopočítá
+  z druhu a zobrazí se jako rozpětí, kterým ve skutečnosti je, s počtem
+  zbývajících dní.
+- Líhnutí založí zvířata: každé s vlastním číslem v řadě svého druhu, oběma
+  rodiči, snůškou, neurčeným pohlavím a stavem mládě. Nikdy jich není víc, než
+  kolik zbývá oplozených vajec, a snůška se může líhnout několik dní, protože
+  mláďata nenařezávají vejce všechna stejného rána.
+- Genetika mláďat zůstává prázdná. Kalkulátor říká, co je pravděpodobné; záznam
+  říká, co někdo skutečně viděl.
+- Přehled ukazuje sezónu: co je v inkubaci, i s odpočtem, a kolik párů právě
+  probíhá.
+
+**English**
+
 - The breeding season: pairings, what was seen, eggs, and the hatch. A season
   runs from July to July, because by then last season's eggs have hatched and
   next season's pairings are being planned.
@@ -502,6 +1003,22 @@
 
 ## 0.0.14
 
+**Česky**
+
+- Kalkulátor krytí: z vlastní evidence se vybere samec a samice a kalkulátor
+  ukáže, co může z krytí vzejít, s pravděpodobností každého výsledku a s názvem
+  morfu, jak ho používají chovatelé. Každé varování, které gen nese, mimo jiné
+  wobble u Spidera, se zobrazí u výsledků, kterých se týká.
+- Čísla platí na jedno vejce a obrazovka to výslovně uvádí. Čtvrtina neznamená
+  každé čtvrté mládě.
+- Hety se počítají podle toho, co bude vidět ve vaně, ne podle genotypu: dva het
+  rodiče dají čtvrtinu vizuálních jedinců a ze zbylých tří nevizuálních nesou
+  gen dva. Panel píše 66% poss het, stejně jako chovatelé.
+- Dvě zvířata různých druhů se odmítnou, a když má krytí víc výsledků, než se dá
+  rozumně ukázat v tabulce, kalkulátor to oznámí, místo aby je vypsal.
+
+**English**
+
 - The pairing calculator: pick a male and a female from your own records and
   see what the pairing can produce, with the chance of each outcome and the
   morph name the hobby uses. Every warning a gene carries, the wobble of Spider
@@ -515,6 +1032,29 @@
   outcomes than a table can usefully show says so rather than printing it.
 
 ## 0.0.13
+
+**Česky**
+
+- Úvodní obrazovka už není uvítání, ale přehled. Odpovídá na tři otázky, které
+  si chovatel klade, když stojí ve dveřích: koho je čas nakrmit, jestli něco
+  není mimo rozsah a jestli je sbírka zazálohovaná.
+- Co je na řadě, se počítá z intervalu krmení daného druhu a z posledního
+  krmení, které zvíře skutečně přijalo, takže odmítnutí odpočet nevynuluje.
+  Mládě je na řadě podle kratšího intervalu. Co je po termínu, uvádí, o kolik
+  dní, od nejdelšího zpoždění, a má u sebe tlačítko, kterým se krmení zapíše
+  rovnou odtud.
+- Zvíře, které ještě nikdy nebylo krmeno, má vlastní seznam, místo aby bylo jen
+  číslem schovaným v tom, co je na řadě: nic nemůže být po termínu, když se
+  nikdy nic nezapsalo. U prodaných a uhynulých zvířat není na řadě vůbec nic.
+- Čeština teď počítá správně. Má pro počty tři tvary a panel používal jeden
+  z nich na všechno, takže psal „1 zvířat“ tam, kde člověk řekne „1 zvíře“.
+  Každé místo, kde se číslo potká s podstatným jménem, teď nese všechny tři
+  tvary a test odmítne množné číslo, kterému některý tvar chybí.
+- Místo, jehož hodnota leží mimo všechno, co by kdy mělo ukazovat, je uvedené
+  nahoře i s tím, co ukazuje a co by ukazovat mělo. Mlčení Home Assistantu není
+  poplach: dokud poprvé neodpoví, nic se jako chybné nehlásí.
+
+**English**
 
 - The first screen is an overview rather than a welcome. It answers the three
   questions asked standing in the doorway: who is due to be fed, is anything
@@ -536,6 +1076,25 @@
 
 ## 0.0.12
 
+**Česky**
+
+- Box teď ukazuje skutečně naměřené hodnoty. Hodnoty entit připojených k boxu,
+  jeho polici, racku, skříni nebo místnosti se zjistí z Home Assistantu a objeví
+  se na kartě vedle rozsahu, který má místo dodržet.
+- Hodnota mimo všechno, co by místo kdy mělo ukazovat, se označí jako „moc
+  nízko“ nebo „moc vysoko“. Nic tady nerozhoduje, kde končí den a začíná noc:
+  hodnota mezi denním a nočním rozsahem není správná pro žádný z nich, ale ani
+  chybná, a nechává se být.
+- Žádná obrazovka nikdy nečeká na Home Assistant. Dotazy obstarává jednou za
+  minutu úloha na pozadí, Home Assistant má na odpověď pět sekund a stránka jen
+  čte, co už je v paměti. Když se Home Assistant restartuje, na obrazovce se to
+  tak vůbec neprojeví: poslední hodnoty zůstanou na kartě a stránka se otevře
+  stejně rychle jako vždycky.
+- Po neúspěšném pokusu úloha jednu minutu vynechá a chybějící hodnota znamená
+  pomlčku a jeden řádek v logu, ne chybovou stránku.
+
+**English**
+
 - A box now shows what it actually reads. The entities attached to it, its
   shelf, its rack, its cabinet or its room are asked of Home Assistant and
   their readings appear on the card beside the range the place should hold.
@@ -552,6 +1111,25 @@
   reading is a dash and one line in the log, not an error page.
 
 ## 0.0.11
+
+**Česky**
+
+- Databáze se každou noc o půl třetí zkopíruje na sdílené úložiště, a to vlastní
+  zálohovací funkcí SQLite, ne kopírováním bajtů, protože databázi, která se
+  právě používá, nejde zkopírovat soubor po souboru tak, aby to pořád byla
+  databáze. Kopie se zkontroluje dřív, než cokoli nahradí, takže přerušená
+  záloha nikdy nezaujme místo dobré, a kopie starší než `backup_keep_days` se
+  mažou.
+- Každý pokus se zapíše a panel řekne, co z toho platí: kdy byla sbírka
+  naposledy bezpečně na sdíleném úložišti, nebo že záloha selhává a od kdy.
+  Nepřipojené úložiště dřív nezanechalo vůbec žádnou stopu, a to vypadá úplně
+  stejně jako zazálohovaná sbírka.
+- Neúspěšná záloha add-on nikdy neshodí. NAS, který o půl třetí spí, znamená
+  zapsané selhání a další pokus příští noc.
+- Vlastní záloha Home Assistantu teď přes `backup_pre` nejdřív zapracuje
+  write-ahead log do databáze, takže zkopíruje celou databázi.
+
+**English**
 
 - The database is copied to the storage share every night at half past two,
   with SQLite's own backup rather than by copying bytes, because a database in
@@ -570,6 +1148,21 @@
 
 ## 0.0.10
 
+**Česky**
+
+- Popis ustájení jde teď předat panelu přímo: stačí vybrat soubor na obrazovce
+  Umístění a hned se načte. Žádné sdílené úložiště, žádná cesta, žádná volba
+  add-onu, nic psaného do terminálu. Načítání ze sdíleného úložiště zůstává pro
+  popis, který je ve správě verzí nebo ho zapisuje něco jiného.
+- Soubor, který není popisem, se odmítne celý i s důvodem: nic nebylo vybráno,
+  soubor je mnohem větší než popis, není v UTF-8 nebo ho nejde přečíst jako
+  YAML. Nic nezůstane napůl postavené.
+- Ochrana požadavků teď najde svůj token i ve formuláři, který nese soubor.
+  Dosud ho četla jen z obyčejného formuláře, takže nahrání souboru by bylo
+  odmítnuto jako podvržené.
+
+**English**
+
 - The housing description can now be handed straight to the panel: choose the
   file on the Housing screen and it is read in at once. No share, no path, no
   add-on option, nothing typed into a terminal. Reading it from the share stays
@@ -583,6 +1176,19 @@
 
 ## 0.0.9
 
+**Česky**
+
+- Panelu jde teď nastavit, aby zůstal tmavý nebo světlý, místo aby se řídil
+  telefonem nebo počítačem, na kterém je otevřený. Nová volba `theme` přijímá
+  `auto`, `light` nebo `dark`; `auto` odpovídá dosavadnímu chování.
+- Když popis ustájení není tam, kam míří nastavení, obrazovka teď ukáže, co v té
+  složce skutečně je, takže jde na první pohled rozeznat špatný název souboru od
+  špatné složky. Pokud je složka prázdná, řekne to a připomene, že do add-onu je
+  namapované jen sdílené úložiště, a proto cesta do konfigurační složky nemůže
+  nikdy fungovat.
+
+**English**
+
 - The panel can be told to stay dark or light instead of following the phone
   or the desktop it is opened on. The new `theme` option takes `auto`, `light`
   or `dark`; `auto` is what it did before.
@@ -593,6 +1199,30 @@
   path under the configuration folder can never work.
 
 ## 0.0.8
+
+**Česky**
+
+- Zapsat, co se stalo, je teď na jedno ťuknutí. Karta zvířete nabízí pět věcí,
+  které chovatel řeší, když stojí před rackem - Nakrmeno, Odmítl, Svlek, Trus -
+  a po jednom poli pro váhu a poznámku. Každý zápis jde hned vzít zpět: odpověď
+  řekne, co se zapsalo, a nabídne jeho vrácení.
+- V rozbalovací části rychlého zápisu je všechno ostatní: délka i se způsobem
+  měření, doplněk, co zvířeti je a co se s tím udělalo, a krmení popsané do
+  detailu - co bylo podáno, kolik kusů, jakým způsobem a jestli to zvíře
+  sežralo.
+- Každý druh záznamu se před uložením zkontroluje podle vlastního schématu. Váha
+  musí být od 1 do 20 000 gramů, což zachytí jak údaj z váhy, která se ještě
+  neustálila, tak palec, který naťukal 12000 místo 1200; délka od 1 do 10 000
+  milimetrů; krmení od jednoho do dvaceti kusů. Odmítnutý zápis řekne, které
+  číslo bylo špatně, a nezapíše vůbec nic.
+- Časová osa ukazuje všechno, co je o jednom zvířeti zapsané, od nejnovějšího,
+  zúžené na zaškrtnuté druhy záznamů. Záznam z ní jde natrvalo smazat, protože
+  historii, kterou nikdo nemůže opravit, lidé přestanou používat.
+- Karta vykresluje vývoj váhy jako graf sestavený na serveru, bez knihovny
+  stahované odkudkoli. Zvládá i tři historie, na kterých naivní graf selže:
+  žádné vážení, právě jedno a dlouhou řadu stejných hodnot.
+
+**English**
 
 - Recording what happened is now one tap. The animal's card carries the five
   things a keeper does standing in front of the rack — fed, refused, shed,
@@ -616,6 +1246,76 @@
   figures.
 
 ## 0.0.7
+
+**Česky**
+
+- Add-on teď ví, kde každé zvíře doopravdy je. V místnosti stojí skříně, skříň
+  je rozdělená na přihrádky ve výškách, v jakých je vyrobil truhlář,
+  a v přihrádce je buď terárium, nebo celý chovný rack. Všechno se zapisuje
+  v milimetrech, takže na obrazovce je přesně to, co se postavilo.
+- Rack se popisuje tak, jak byl koupen nebo vyroben: kolik má polic, v jaké
+  rozteči, jak tlusté jsou police a přepážky a pro každý sloupec jeden záznam
+  s jeho šířkou a vanou, která do něj patří. Boxy se pak vytvoří samy, jeden na
+  každou polici v každém sloupci, a každý dostane kód, který jde přečíst nahlas.
+  Police a sloupce se číslují nebo označují písmeny podle libosti, případně se
+  popíšou ručně.
+- Přidání police, rozšíření sloupce, přidání nebo odebrání sloupce zachová boxy,
+  ve kterých už je zvíře, a ohlásí, co by se nevešlo, místo aby se rack potichu
+  přečísloval kolem svých obyvatel.
+- Než se rack přijme, porovná se s přihrádkou, do které patří. Rack, který je
+  o milimetr příliš široký nebo vysoký, se odmítne i s údajem, který nesedí,
+  a zobrazí se zbývající místo, abyste věděli, kolik ho máte.
+- Entity Home Assistantu se už nepřipojují jen k umístění. Senzor nebo spínač
+  jde připojit k místnosti, skříni, okruhu, celému racku, jedné polici, jednomu
+  sloupci nebo jednomu boxu a box čte všechno, co na něj dosáhne, od
+  nejkonkrétnějšího. Jedno teplotní čidlo na polici tak slouží všem boxům na té
+  polici, aniž by se muselo zadávat dvacetkrát, a přesně tak se popisuje tepelná
+  zóna.
+- Teplotu a vlhkost, které má místo držet, jde zapsat pro druh nebo pro
+  umístění, zvlášť pro den a noc, i s částí roku, takže se konečně dá porovnat,
+  co zvíře potřebuje, s tím, co ukazuje čidlo.
+- Pravidla ustájení zaznamenávají, kolik podlahy potřebuje zvíře dané váhy nebo
+  délky, takže se dá poznat, že je box příliš malý, ještě než se do něj zvíře
+  přestěhuje.
+- Každý přesun se uchovává: které zvíře, odkud, kam, kdy a proč.
+- Okruhy zaznamenávají, co místo napájí: topení, světlo, termostat a jistič, na
+  kterém visí, i se jmenovitým příkonem a teplotou, na kterou je nastavená
+  bimetalová pojistka.
+- Údržba se zapisuje pro každé místo: substrát, svítidlo, filtr, termostat,
+  i s tím, jak často je na řadě a kdy se naposledy dělala.
+- Celé ustájení jde jednou popsat v jediném souboru na sdíleném úložišti
+  a načíst, čímž najednou vzniknou místnosti, vany, racky, skříně, přihrádky,
+  okruhy, cílové rozsahy i údržba. Opakované načtení stejného souboru nic
+  nezmění, takže oprava se udělá v souboru a ten se načte znovu.
+- Nové obrazovky Umístění to všechno ukazují: každou skříň nakreslenou v měřítku
+  s přihrádkami a boxy uvnitř racků, samotný rack v podobě mřížky a jednotlivé
+  boxy či terária s obyvatelem, entitami, které na ně dosáhnou, cílovým
+  rozsahem, údržbou a s tím, kdo tam byl dřív. Každý tvar je odkazem na to, co
+  zobrazuje.
+- Písmo se řídí velikostí kresby, na které je, takže kód na racku širokém 486 mm
+  už není vysázený stejně velký jako název skříně široké dva metry. Rack
+  s jediným sloupcem se také už neroztahuje přes celý panel.
+- Přehled rack jen pojmenuje a jeho boxy nekreslí, protože ve velikosti karty by
+  kód boxu měřil pár pixelů. Boxy se kreslí na vlastní stránce skříně, kde je na
+  ně místo.
+- V přehledu Umístění se skříně kreslí ve vzájemném poměru: nejširší vyplní svou
+  kartu a ostatní se kreslí ve stejném měřítku, takže skříň široká 1600 mm je
+  viditelně širší než skříň o šířce 1000 mm, místo aby obě vyplnily celou kartu.
+- Když není nikdo přihlášený, v rohu se nezobrazuje žádné jméno. Mimo Home
+  Assistant tam panel ukazoval slovo „unknown“.
+- Písmo na kresbě se měří podle tvaru, ve kterém stojí. Popisek se vysází co
+  největší, při nedostatku místa přijde o druhý řádek a jakmile by byl příliš
+  malý na přečtení, vynechá se úplně, takže nic nepřeteče ze své přihrádky do
+  sousední.
+- Slovo, které je v obou jazycích stejné, třeba Rack, se už nehlásí jako
+  chybějící překlad. Místo porovnání obou řetězců se teď zjišťuje, jestli zprávu
+  obsahuje katalog překladů.
+- Panel dostal vlastní vzhled: písmo pro nadpisy a jiné pro čísla, barevnou
+  paletu, která se řídí světlým nebo tmavým motivem Home Assistantu, karty,
+  štítky a legendu ke kresbám. Nic se nenačítá z internetu, takže panel funguje
+  i v domě bez připojení a nikomu cizímu neprozrazuje, co chováte.
+
+**English**
 
 - The add-on now knows where every animal actually sits. A room holds cabinets,
   a cabinet is divided into compartments at the heights the joiner cut them, and
@@ -686,6 +1386,36 @@
 
 ## 0.0.6
 
+**Česky**
+
+- Zvířata jde zapisovat, vypisovat, otevírat, upravovat a odebírat. Seznam
+  ukazuje pro každé zvíře jednu kartu s označením, názvem morfu, stavem a údaji,
+  které člověk hledá nejdřív, a jde ho zúžit podle druhu, pohlaví, stavu
+  a umístění a hledáním v označení a jménu.
+- Každé zvíře má vlastní číslo: kód druhu a pořadové číslo, například `PR-0001`,
+  takže dvě zvířata nikdy nemají stejné označení, ani když se přidají ve stejnou
+  chvíli.
+- Název morfu se skládá z genů, které zvíře nese, v pořadí, v jakém ho píšou
+  chovatelé: nejdřív viditelné geny, pak vizuální recesivní geny, pak plné hety
+  a nakonec možné hety s procentem. Dva geny jednoho komplexu se nahradí názvem,
+  který pro tu dvojici používají chovatelé, takže Lesser s Mojave se píše jako
+  BEL a dva Yellow Belly jako Ivory.
+- Formulář přijme jen takovou formu, v jaké může zvíře gen skutečně nést:
+  u recesivního genu het, možný het nebo vizuál, u dominantního nebo neúplně
+  dominantního single nebo super. Možný het potřebuje procento od 1 do 99,
+  pravděpodobnost u čehokoli jiného se odmítne, stejný gen nejde uvést dvakrát
+  a zvíře nemůže nést tři geny jednoho komplexu.
+- Gen, před kterým chovatelé varují, se u zvířete označí i s vypsaným varováním,
+  mimo jiné wobble u Spidera.
+- Uložení zvířete, které mezitím změnil někdo jiný, se odmítne, místo aby se
+  jeho změna přepsala.
+- Odebrání zvířete ho odstraní ze seznamu, ale jeho záznam zůstane, takže
+  potomci o rodiče nepřijdou.
+- Obrazovky jsou kompletně v češtině. Angličtina je zdrojový jazyk a už nemá
+  vlastní katalog překladů.
+
+**English**
+
 - Animals can be recorded, listed, opened, edited and removed. The list shows
   one card per animal with its identifier, morph name, status and the facts you
   look for first, and it narrows by species, sex, status, enclosure and a search
@@ -714,6 +1444,24 @@
 
 ## 0.0.5
 
+**Česky**
+
+- Add-on má teď databázi. Vytvoří se při prvním spuštění, při každém dalším se
+  zaktualizuje a leží v datovém adresáři add-onu, takže ji Home Assistant
+  zálohuje spolu se vším ostatním.
+- Celá struktura záznamů je hotová: zvířata s genetikou a rodiči, události,
+  umístění, páry, snůšky, prodeje, dokumenty, připomínky, výdaje a kolonie
+  krmných zvířat s pohyby zásob.
+- Krajty královské, agamy vousaté a želvy pardálí se dodávají jako známé druhy,
+  spolu se seznamem genů krajty královské, genovými komplexy a dvojicemi, které
+  chovatelé znají pod vlastním názvem, jako BEL, Ivory a Highway. Referenční
+  data jsou uložená v upravitelném YAML a jejich opětovné načtení nic nezmění,
+  takže aktualizace nikdy nezdvojí ani nepřepíše, co už tam je.
+- Peníze se ukládají přesně, ne jako binární číslo s plovoucí čárkou, a každé
+  časové razítko se ukládá v UTC a načítá zpět i s časovým pásmem.
+
+**English**
+
 - The add-on now has a database. It is created on first start, brought up to
   date on every start, and lives in the add-on data directory so Home Assistant
   backs it up with everything else.
@@ -730,12 +1478,45 @@
 
 ## 0.0.4
 
+**Česky**
+
+- Opraveno: soubor stylů i všechny ostatní statické soubory vracely v panelu
+  přes ingress chybu 404, takže se panel vykresloval bez stylů. Prefix ingressu
+  se teď vrací zpět do cesty požadavku, jak vyžaduje specifikace ASGI, takže
+  připojené aplikace správně vyhodnocují vlastní cesty.
+
+**English**
+
 - Fixed the stylesheet and every other asset returning 404 behind the ingress
   panel, which made the panel render unstyled. The ingress prefix is now added
   back to the request path, as the ASGI specification requires, so mounted
   applications resolve their own paths correctly.
 
 ## 0.0.3
+
+**Česky**
+
+- Panel běží přes ingress Home Assistantu: každý odkaz a soubor stylů teď nese
+  prefix cesty ingressu, takže add-on funguje v postranním panelu i v mobilní
+  aplikaci Companion.
+- K add-onu smí přistupovat jen Supervisor. Požadavky z jakékoli jiné adresy se
+  odmítnou a kontrola používá skutečnou adresu protistrany, ne přeposlanou
+  hlavičku, kterou si volající může nastavit sám.
+- Přihlášený uživatel Home Assistantu se čte z hlaviček ingressu a zobrazuje se
+  v horní liště; od příštího úkolu se bude zapisovat ke každému záznamu.
+- Každý požadavek, který mění stav, potřebuje token CSRF, který se vydává
+  v cookie SameSite a vrací zpět v hlavičce nebo v poli formuláře.
+- Chyby vracejí přeloženou stránku, u požadavků HTMX vložený fragment a klientům
+  API JSON. Výpisy zásobníku zůstávají v logu.
+- Logy jsou strukturované: každý řádek nese ID požadavku, uživatele a cestu,
+  a to jako čitelný text nebo jako JSON.
+- K dispozici je čeština i angličtina. Jazyk se řídí volbou add-onu, nebo
+  prohlížečem, když volba zůstane na `auto`. Kalendářní data, čísla a částky se
+  řídí jazykem, nastaveným časovým pásmem a nastavenou měnou.
+- Volby se načítají ze Supervisoru a pro vývoj je lze přepsat proměnnými
+  prostředí s prefixem `HERPKEEPER_`.
+
+**English**
 
 - The panel is served through Home Assistant ingress: every link and stylesheet
   now carries the ingress path prefix, so the add-on works inside the sidebar
@@ -759,6 +1540,20 @@
 
 ## 0.0.2
 
+**Česky**
+
+- Add-on teď obsahuje samotnou aplikaci: službu FastAPI na portu ingressu
+  s endpointem pro kontrolu stavu a kostrou panelu.
+- Základní obraz je teď napevno nastavený na `python:3.12-slim-bookworm` přímo
+  v Dockerfilu. Supervisor nahrazoval základní obraz uvedený v `build.yaml`
+  vlastním základem na Alpine, kde `apt-get` neexistuje, a obraz se proto
+  nepodařilo sestavit.
+- Odstraněn soubor `build.yaml`. Základní obraz už nejde přepsat mimo
+  Dockerfile, takže lokální sestavení, sestavení v CI i v Home Assistantu
+  zůstávají totožná.
+
+**English**
+
 - The add-on now ships the application itself: a FastAPI service on the ingress
   port with a health endpoint and the panel shell.
 - Pinned the base image to `python:3.12-slim-bookworm` directly in the
@@ -769,5 +1564,12 @@
   Dockerfile, which keeps the local, CI and Home Assistant builds identical.
 
 ## 0.0.1
+
+**Česky**
+
+- Kostra repozitáře: konfigurace add-onu, překlady voleb (en, cs), dokumentace.
+  Samotná aplikace zatím není součástí.
+
+**English**
 
 - Repository skeleton: add-on configuration, option translations (en, cs), documentation. The application itself is not included yet.

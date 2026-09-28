@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/species_photo.html" as photo with context %}
 
 {# Two columns and three, not five: the panel is read on a phone in front of the
    rack, and there is no room there for a table that has to scroll sideways.
@@ -36,12 +37,18 @@
       {% for entry in entries %}
       <tr>
         <td>
-          <a href="{{ path('catalogue_species', species_id=entry.species.id) }}">{{ local_text(entry.species.name_i18n) }}</a>
-          <span class="muted latin">{{ entry.species.latin }}</span>
-          <br>
-          <span class="chip small">{{ species_group_label(entry.species.group) }}</span>
-          {% if entry.species.experience %}<span class="muted">{{ experience_label(entry.species.experience) }}</span>{% endif %}
-          {% if entry.animals %}<span class="muted">· {% trans count=entry.animals %}{{ count }} animal kept{% pluralize %}{{ count }} animals kept{% endtrans %}</span>{% endif %}
+          <div class="with-thumb">
+            {{ photo.thumb(entry.species) }}
+            <div>
+              <a href="{{ path('catalogue_species', species_id=entry.species.id) }}">{{ local_text(entry.species.name_i18n) }}</a>
+              <span class="muted latin">{{ entry.species.latin }}</span>
+              <br>
+              <span class="chip small">{{ species_group_label(entry.species.group) }}</span>
+              {% if entry.species.experience %}<span class="muted">{{ experience_label(entry.species.experience) }}</span>{% endif %}
+              {% if entry.animals %}<span class="muted"> · {% trans count=entry.animals %}{{ count }} animal kept{% pluralize %}{{ count }} animals kept{% endtrans %}</span>{% endif %}
+              {% if entry.species.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.species.photo.author }}</div>{% endif %}
+            </div>
+          </div>
         </td>
         <td>
           {% if entry.species.cites.value != 'none' %}<span class="chip small warn-low">{{ cites_label(entry.species.cites) }}</span>{% endif %}

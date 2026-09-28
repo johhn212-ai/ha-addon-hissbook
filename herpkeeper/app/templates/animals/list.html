@@ -72,6 +72,13 @@
       <span class="card-thumb">
         <img src="{{ path('media_thumb', document_id=covers[row.animal.id]) }}" loading="lazy" alt="">
       </span>
+      {# An animal with no photograph of its own shows its species', and says so,
+         with the credit the picture's licence asks for. #}
+      {% elif row.species.photo %}
+      <span class="card-thumb is-species">
+        <img src="{{ static('species/' ~ row.species.photo.file) }}" loading="lazy" alt="">
+        <span class="card-thumb-note">{{ _("Picture of the species · %(author)s", author=row.species.photo.author) }}</span>
+      </span>
       {% endif %}
       <h2 class="card-title">{{ row.animal.name or row.morph }}</h2>
       {% if row.animal.name %}<p class="card-morph">{{ row.morph }}</p>{% endif %}

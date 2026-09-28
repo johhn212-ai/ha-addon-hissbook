@@ -1,0 +1,158 @@
+# One photograph per shipped species, from Wikimedia Commons.
+#
+# Only free licences the add-on may redistribute: CC0, public domain, CC BY,
+# CC BY-SA. The author and the licence are shown with the picture, as the
+# licences ask. Each record was checked against the Commons API when the
+# picture was taken in; the pictures themselves are in static/species, cut
+# down to 800 pixels wide and stripped of their metadata. static/species/
+# ATTRIBUTION.md lists the same credits.
+
+python_regius:
+  file: python_regius.webp
+  title: Boa-tengrela.jpg
+  author: Bound8
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Boa-tengrela.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+pantherophis_guttatus:
+  file: pantherophis_guttatus.webp
+  title: Kornnatter (Pantherophis guttatus), Seitenansicht.jpg
+  author: Peter Paplanus
+  license: CC BY 2.0
+  source: https://commons.wikimedia.org/wiki/File:Kornnatter_(Pantherophis_guttatus),_Seitenansicht.jpg
+  license_url: https://creativecommons.org/licenses/by/2.0
+lampropeltis_californiae:
+  file: lampropeltis_californiae.webp
+  title: California Kingsnake (Lampropeltis getula californiae).JPG
+  author: Connor Long
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:California_Kingsnake_(Lampropeltis_getula_californiae).JPG
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+boa_constrictor_imperator:
+  file: boa_constrictor_imperator.webp
+  title: Boidae- Boa imperator imperator (Central American Boa) - 49791411307.jpg
+  author: Kristof Zyskowski & Yulia Bereshpolova
+  license: CC BY 2.0
+  source: https://commons.wikimedia.org/wiki/File:Boidae-_Boa_imperator_imperator_(Central_American_Boa)_-_49791411307.jpg
+  license_url: https://creativecommons.org/licenses/by/2.0
+thamnophis_sirtalis:
+  file: thamnophis_sirtalis.webp
+  title: California Red-Sided Garter Snake (Thamnophis sirtalis infernalis).jpg
+  author: Jaden Clark
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:California_Red-Sided_Garter_Snake_(Thamnophis_sirtalis_infernalis).jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+pogona_vitticeps:
+  file: pogona_vitticeps.webp
+  title: Pogona vitticeps 2009 G4.jpg
+  author: George Chernilevsky
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Pogona_vitticeps_2009_G4.jpg
+eublepharis_macularius:
+  file: eublepharis_macularius.webp
+  title: Eublepharis macularius.jpg
+  author: Kerstin Franke (Tinie)
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Eublepharis_macularius.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+correlophus_ciliatus:
+  file: correlophus_ciliatus.webp
+  title: Correlophus ciliatus 33605620.jpg
+  author: Lennart Hudel
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Correlophus_ciliatus_33605620.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+chamaeleo_calyptratus:
+  file: chamaeleo_calyptratus.webp
+  title: Yemen Chameleon (cropped).jpg
+  author: Chiswick Chap
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Yemen_Chameleon_(cropped).jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+tiliqua_scincoides:
+  file: tiliqua_scincoides.webp
+  title: Tiliqua scincoides intermedia, Northern Blue-Tongued Skink (captive bred specimen).JPG
+  author: Stefan3345
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Tiliqua_scincoides_intermedia,_Northern_Blue-Tongued_Skink_(captive_bred_specimen).JPG
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+testudo_hermanni:
+  file: testudo_hermanni.webp
+  title: Hermanni boettgeri Pag.jpg
+  author: Palauenc05
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Hermanni_boettgeri_Pag.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+testudo_graeca:
+  file: testudo_graeca.webp
+  title: Tunisian tortoise (Testudo graeca nabeulensis) male Cap Bon 2.jpg
+  author: Charles J. Sharp
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Tunisian_tortoise_(Testudo_graeca_nabeulensis)_male_Cap_Bon_2.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+stigmochelys_pardalis:
+  file: stigmochelys_pardalis.webp
+  title: Makalali Game Reserve (ZA), Leopardenschildkröte -- 2024 -- 1445.jpg
+  author: Dietmar Rabich
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Makalali_Game_Reserve_(ZA),_Leopardenschildkr%C3%B6te_--_2024_--_1445.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: Dietmar Rabich / Wikimedia Commons / “Makalali Game Reserve (ZA), Leopardenschildkröte
+    -- 2024 -- 1445” / CC BY-SA 4.0
+centrochelys_sulcata:
+  file: centrochelys_sulcata.webp
+  title: Spornschildkröte im Tierpark Bad Liebenstein.jpg
+  author: Stephan van Helden
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Spornschildkr%C3%B6te_im_Tierpark_Bad_Liebenstein.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+trachemys_scripta_elegans:
+  file: trachemys_scripta_elegans.webp
+  title: Tortuga de orejas rojas (Trachemys scripta elegans), jardín botánico de Tallin, Estonia, 2012-08-12,
+    DD 01.JPG
+  author: Diego Delso
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Tortuga_de_orejas_rojas_(Trachemys_scripta_elegans),_jard%C3%ADn_bot%C3%A1nico_de_Tallin,_Estonia,_2012-08-12,_DD_01.JPG
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+ambystoma_mexicanum:
+  file: ambystoma_mexicanum.webp
+  title: Ambystoma mexicanum.003 - Aquarium Finisterrae.jpg
+  author: Fernando Losada Rodríguez
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum.003_-_Aquarium_Finisterrae.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+ceratophrys_ornata:
+  file: ceratophrys_ornata.webp
+  title: Ceratophrys ornata 6849925.jpg
+  author: Leonel Roget
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Ceratophrys_ornata_6849925.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+ranoidea_caerulea:
+  file: ranoidea_caerulea.webp
+  title: Litoria caerulea - Darwin NT.jpg
+  author: Bidgee
+  license: CC BY 3.0
+  source: https://commons.wikimedia.org/wiki/File:Litoria_caerulea_-_Darwin_NT.jpg
+  license_url: https://creativecommons.org/licenses/by/3.0
+tliltocatl_albopilosus:
+  file: tliltocatl_albopilosus.webp
+  title: Tliltocatl albopilosus 1.jpg
+  author: DigitalLem0n
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Tliltocatl_albopilosus_1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+archispirostreptus_gigas:
+  file: archispirostreptus_gigas.webp
+  title: సన్జిబార్లో మిల్లీపెడ్.jpg
+  author: Dr Peter James Chisholm
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:%E0%B0%B8%E0%B0%A8%E0%B1%8D%E0%B0%9C%E0%B0%BF%E0%B0%AC%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%B2%E0%B1%8B_%E0%B0%AE%E0%B0%BF%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B1%80%E0%B0%AA%E0%B1%86%E0%B0%A1%E0%B1%8D.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+scolopendra_dehaani:
+  file: scolopendra_dehaani.webp
+  title: Scolopendra dehaani Vietnam ベトナムオオムカデ M イエローレッグ AD W.jpg
+  author: Gaison64
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Scolopendra_dehaani_Vietnam_%E3%83%99%E3%83%88%E3%83%8A%E3%83%A0%E3%82%AA%E3%82%AA%E3%83%A0%E3%82%AB%E3%83%87_M_%E3%82%A4%E3%82%A8%E3%83%AD%E3%83%BC%E3%83%AC%E3%83%83%E3%82%B0_AD_W.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0

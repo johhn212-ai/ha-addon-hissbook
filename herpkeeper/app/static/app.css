@@ -736,6 +736,50 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 
 .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* A species' picture standing in for an animal that has none of its own: it
+   says so on the picture, with the credit its licence asks for. */
+.card-thumb.is-species { position: relative; }
+.card-thumb-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.68rem;
+  color: #fff;
+  background: rgb(0 0 0 / 55%);
+}
+
+/* A species' photograph on its card, with the credit under it, and the same
+   picture as a thumbnail beside its name in the catalogue. */
+.species-photo { margin: 0 0 var(--gap); max-width: 40rem; }
+.species-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.species-photo figcaption { font-size: 0.75rem; }
+.with-thumb { display: flex; gap: 0.75rem; align-items: flex-start; }
+.species-thumb {
+  flex: none;
+  width: 4rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.credit { font-size: 0.7rem; }
+
+/* On a phone the thumbnail gives the name the width it needs, or the table
+   of species runs wider than the screen. */
+@media (max-width: 34rem) {
+  .with-thumb { gap: 0.5rem; }
+  .species-thumb { width: 2.75rem; height: 2.75rem; }
+}
+
 .thumbs {
   list-style: none;
   margin: 0 0 1rem;

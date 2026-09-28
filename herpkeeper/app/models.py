@@ -215,6 +215,10 @@ class Species(Reference, Base):
     # and a keeper who disagrees with one is entitled to see where.
     sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # The picture shipped for the species and its credit: `file` in
+    # static/species, `author`, `license`, `license_url`, `source`, and an
+    # exact `credit_line` where the author asked for one.
+    photo: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
 class SpeciesDiet(Reference, Base):

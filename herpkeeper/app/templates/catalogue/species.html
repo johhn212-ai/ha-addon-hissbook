@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/species_photo.html" as photo with context %}
 
 {# Units that read the same in both languages are written out rather than sent
    through the catalogue, which would add a message for every one of them and
@@ -52,6 +53,8 @@
     {% endif %}
   </div>
 </div>
+
+{{ photo.figure(species) }}
 
 {% if listed %}
 <section class="panel">
