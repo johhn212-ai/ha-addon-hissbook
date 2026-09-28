@@ -220,9 +220,9 @@ testudo_hermanni:
 - group: greens
   role: staple
   note:
-    cs: 'Základ tvoří planě rostoucí byliny: pampeliška, jitrocel, jetel, mléč, řebříček.
+    cs: 'Základ tvoří planě rostoucí byliny: pampeliška, jitrocel, jetel a mléč.
       Mají vysoký obsah vlákniny a vápníku.'
-    en: 'Wild weeds form the base of the diet: dandelion, plantain, clover, sow thistle, yarrow.
+    en: 'Wild weeds form the base of the diet: dandelion, plantain, clover and sow thistle.
       High in fibre and calcium.'
 - group: flower
   role: staple
@@ -233,10 +233,10 @@ testudo_hermanni:
 - group: vegetable
   role: occasional
   note:
-    cs: Listová zelenina jen doplňkově. Špenát, mangold a brukvovitou zeleninu omezte kvůli
-      šťavelanům a goitrogenům.
-    en: Leafy vegetables only as a supplement. Limit spinach, chard and brassicas because
-      of oxalates and goitrogens.
+    cs: Listová zelenina jen doplňkově. Špenát a mangold omezte kvůli šťavelanům, brukvovitou
+      zeleninu kvůli goitrogenům.
+    en: Leafy vegetables only as a supplement. Limit spinach and chard for their oxalates
+      and brassicas for their goitrogens.
 - group: hay
   role: occasional
   note:
