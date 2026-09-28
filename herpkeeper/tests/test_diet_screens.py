@@ -8,6 +8,7 @@ the rodents in the feeder room.
 
 from __future__ import annotations
 
+import re
 from http import HTTPStatus
 from typing import Any
 
@@ -82,6 +83,33 @@ def test_a_ball_python_is_offered_the_rodent_sizes(build_client: ClientFactory) 
     assert 'name="prey_state"' in page.text
     assert 'name="dusted"' not in page.text
     assert 'max="20"' in page.text
+
+
+def _prey_choice(text: str) -> str:
+    found = re.search(r'<select name="prey_state">(.*?)</select>', text, re.DOTALL)
+    assert found is not None
+    return found.group(1)
+
+
+def test_the_prey_state_starts_where_the_animal_was_last_fed(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        animal_id = _animal("python_regius")
+        before = client.get(f"/animals/{animal_id}")
+        _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {"type": "feed", "accepted": "true", "prey_state": "live"},
+        )
+        after = client.get(f"/animals/{animal_id}")
+        _post(client, f"/animals/{animal_id}/events", {"type": "feed", "accepted": "true"})
+
+    assert '<option value="">' in _prey_choice(before.text)
+    assert "selected" not in _prey_choice(before.text)
+    assert '<option value="">' not in _prey_choice(after.text)
+    assert '<option value="live" selected>' in _prey_choice(after.text)
+    assert [feed.get("prey_state") for feed in _feeds()] == ["live", "live"]
 
 
 def test_a_bearded_dragon_is_asked_about_dusting(build_client: ClientFactory) -> None:

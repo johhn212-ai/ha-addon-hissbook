@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from app import diet, feeders, feeding
 from app import events as log
 from app.db import session_scope
-from app.enums import ColonyKind, EventType, StockReason
+from app.enums import ColonyKind, EventType, PreyState, StockReason
 from app.events import REASON_NOT_BACK, REASON_SOURCE, EventError
 from app.migrate import upgrade_to_head
 from app.models import (
@@ -375,6 +375,54 @@ def test_a_refusal_not_taken_from_stock_cannot_be_put_back(seeded_session: Sessi
 
     with pytest.raises(EventError):
         feeding.put_back(seeded_session, event)
+
+
+def test_the_usual_prey_state_is_the_last_one_recorded(seeded_session: Session) -> None:
+    animal, species = _animal(seeded_session, "python_regius")
+    other, _ = _animal(seeded_session, "python_regius", uid="T-0002")
+    assert diet.usual_prey_state(seeded_session, animal.id) is None
+
+    for days, state in ((21, "frozen_thawed"), (14, "prekilled"), (7, "live")):
+        feeding.feed(
+            seeded_session,
+            animal,
+            species,
+            {"accepted": "false" if state == "live" else "true", "prey_state": state},
+            now=NOW - timedelta(days=days),
+        )
+    feeding.feed(
+        seeded_session, other, species, {"accepted": "true", "prey_state": "prekilled"}, now=NOW
+    )
+    # A feed that says nothing about the prey does not wipe what the others said.
+    log.record(
+        seeded_session,
+        EventType.FEED,
+        animal=animal,
+        payload={"accepted": "true", "prey": "a synthetic snack"},
+        ts=NOW,
+    )
+
+    assert diet.usual_prey_state(seeded_session, animal.id) is PreyState.LIVE
+    assert diet.usual_prey_state(seeded_session, other.id) is PreyState.PREKILLED
+
+
+def test_one_tap_feeds_the_way_the_animal_was_last_fed(seeded_session: Session) -> None:
+    animal, species = _animal(seeded_session, "python_regius")
+    first = feeding.feed(seeded_session, animal, species, {"accepted": "true"}, now=NOW)
+    feeding.feed(
+        seeded_session,
+        animal,
+        species,
+        {"accepted": "true", "prey_state": "live"},
+        now=NOW + timedelta(days=7),
+    )
+
+    tapped = feeding.feed(
+        seeded_session, animal, species, {"accepted": "true"}, now=NOW + timedelta(days=14)
+    )
+
+    assert "prey_state" not in first.payload
+    assert tapped.payload["prey_state"] == "live"
 
 
 def test_the_form_offers_what_is_left_of_what_the_species_eats(seeded_session: Session) -> None:

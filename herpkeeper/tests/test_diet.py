@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from app import diet
 from app import species as catalogue
 from app.db import session_scope
-from app.enums import DietRole, EventType, FeederKind, FoodGroup, RecordSource
+from app.enums import DietRole, EventType, FeederKind, FoodGroup, PreyState, RecordSource
 from app.events import REASON_COUNT, REASON_DIET, REASON_FEEDER, EventError, validate_payload
 from app.i18n import gettext
 from app.migrate import upgrade_to_head
@@ -139,13 +139,61 @@ def test_a_species_nobody_has_written_a_diet_for_is_offered_everything(
     )
 
 
-def test_one_tap_records_the_staple(seeded_session: Session) -> None:
+def test_one_tap_records_the_staple_and_assumes_no_prey_state(seeded_session: Session) -> None:
     assert _feed(seeded_session, "python_regius", accepted="true") == {
         "accepted": True,
         "food_group": "rodent",
         "count": 1,
-        "prey_state": "frozen_thawed",
     }
+
+
+@pytest.mark.parametrize("usual", list(PreyState))
+def test_one_tap_offers_whole_prey_the_usual_way(seeded_session: Session, usual: PreyState) -> None:
+    prepared = diet.prepare_feed(
+        seeded_session, _species(seeded_session, "python_regius"), {"accepted": "true"}, usual=usual
+    )
+
+    assert prepared["prey_state"] == usual.value
+
+
+def test_a_prey_state_given_beats_the_usual_one(seeded_session: Session) -> None:
+    prepared = diet.prepare_feed(
+        seeded_session,
+        _species(seeded_session, "python_regius"),
+        {"accepted": "true", "prey_state": "frozen_thawed"},
+        usual=PreyState.LIVE,
+    )
+
+    assert prepared["prey_state"] == "frozen_thawed"
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        "python_regius",
+        "pantherophis_guttatus",
+        "lampropeltis_californiae",
+        "boa_constrictor_imperator",
+    ],
+)
+def test_a_snake_care_sheet_does_not_say_thawed_only(seeded_session: Session, code: str) -> None:
+    """Every source read offers pre-killed prey alongside thawed, never thawed alone."""
+    care = _species(seeded_session, code).care_i18n
+    assert care is not None
+
+    assert "usmrcen" in care["cs"]["diet"] + care["cs"]["health"]
+    assert "killed" in care["en"]["diet"] + care["en"]["health"]
+
+
+def test_a_salad_takes_no_usual_prey_state(seeded_session: Session) -> None:
+    prepared = diet.prepare_feed(
+        seeded_session,
+        _species(seeded_session, "testudo_hermanni"),
+        {"accepted": "true"},
+        usual=PreyState.LIVE,
+    )
+
+    assert "prey_state" not in prepared
 
 
 def test_a_salad_carries_no_count_no_prey_state_and_no_dusting(
@@ -391,7 +439,7 @@ def test_a_note_is_changed_in_one_language_only(seeded_session: Session) -> None
     line = diet.diet_of(seeded_session, python)[0]
     assert line.note_i18n is not None
     assert line.note_i18n["cs"] == "Rozmražené myši."
-    assert line.note_i18n["en"].startswith("Thawed mice")
+    assert line.note_i18n["en"].startswith("Pre-killed or thawed mice")
 
 
 def test_saving_the_form_unchanged_changes_nothing(seeded_session: Session) -> None:

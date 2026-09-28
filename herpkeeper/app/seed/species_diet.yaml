@@ -17,8 +17,10 @@ python_regius:
 - group: rodent
   role: staple
   note:
-    cs: Rozmražené myši nebo potkani o obvodu nepřesahujícím nejsilnější místo těla hada.
-    en: Thawed mice or rats no thicker than the snake's widest point.
+    cs: Usmrcené či rozmražené myši nebo potkani o obvodu nepřesahujícím nejsilnější místo
+      těla hada. Živý hlodavec může hada vážně pokousat.
+    en: Pre-killed or thawed mice or rats no thicker than the snake's widest point. A live
+      rodent can bite the snake badly.
 
 pantherophis_guttatus:
 - group: rodent

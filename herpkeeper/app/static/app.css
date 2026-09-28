@@ -753,10 +753,14 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 /* A species' photograph on its card, with the credit under it, and the same
    picture as a thumbnail beside its name in the catalogue. */
 .species-photo { margin: 0 0 var(--gap); max-width: 40rem; }
+/* A portrait photo at full width would fill two screens; it is capped in
+   height and keeps its proportions instead. */
 .species-photo img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: min(28rem, 70vh);
   border-radius: var(--radius);
   border: 1px solid var(--line);
 }

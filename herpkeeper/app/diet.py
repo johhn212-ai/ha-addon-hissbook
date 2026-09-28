@@ -37,7 +37,7 @@ from typing import Any, Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.enums import DietRole, FoodGroup, PreyState, RecordSource
+from app.enums import DietRole, EventType, FoodGroup, PreyState, RecordSource
 from app.events import (
     MAX_INSECT_COUNT,
     MAX_PREY_COUNT,
@@ -232,13 +232,45 @@ def _count_for(group: FoodGroup, raw: object) -> int:
     return number
 
 
-def prepare_feed(session: Session, species: Species, payload: dict[str, Any]) -> dict[str, Any]:
+def usual_prey_state(session: Session, animal_id: int) -> PreyState | None:
+    """Return how the animal's whole prey was offered the last time anyone said.
+
+    A keeper feeds one way - live, prekilled, or frozen and thawed - and keeps
+    to it, so the way last recorded is the best guess for the next feed, and a
+    guess of the add-on's own would be worse. An animal never recorded with a
+    prey state has no usual way, and none is assumed.
+    """
+    state = Event.payload["prey_state"].as_string()
+    last = session.scalar(
+        select(state)
+        .where(Event.animal_id == animal_id, Event.type == EventType.FEED, state.is_not(None))
+        .order_by(Event.ts.desc(), Event.id.desc())
+        .limit(1)
+    )
+    if last is None:
+        return None
+    try:
+        return PreyState(last)
+    except ValueError:
+        # Written by a version that knew a state this one does not. That is no
+        # reason to refuse a feed; it is only no guess.
+        return None
+
+
+def prepare_feed(
+    session: Session,
+    species: Species,
+    payload: dict[str, Any],
+    *,
+    usual: PreyState | None = None,
+) -> dict[str, Any]:
     """Return a feed's payload made consistent with what the animal eats.
 
     Fills what the form left to the diet - the group of a one-tap feed, the
-    group of a named size, the prey state of whole prey - and takes away what a
-    group does not carry, so a salad is not stored as "1 x, frozen and thawed".
-    Raises EventError for a feed the diet rules out.
+    group of a named size, and for whole prey the way the animal is usually
+    offered it - and takes away what a group does not carry, so a salad is not
+    stored as "1 x, frozen and thawed". Raises EventError for a feed the diet
+    rules out.
 
     Where the food came from - a colony, a litter - is never taken from the
     form. The stock works that out when it deducts what was fed.
@@ -270,7 +302,8 @@ def prepare_feed(session: Session, species: Species, payload: dict[str, Any]) ->
     else:
         prepared.pop("count", None)
     if group in WHOLE_PREY:
-        prepared.setdefault("prey_state", PreyState.FROZEN_THAWED.value)
+        if "prey_state" not in prepared and usual is not None:
+            prepared["prey_state"] = usual.value
     else:
         prepared.pop("prey_state", None)
     if group not in INSECTS:

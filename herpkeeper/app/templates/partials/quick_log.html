@@ -12,7 +12,7 @@
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
+{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
 {% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
@@ -54,8 +54,9 @@
   <div class="inline-error" role="alert"><span>{{ reason(failure) }}</span></div>
   {% endif %}
 
-  {# One tap records the staple of the species' diet. What exactly, and how
-     many, is the longer form further down. #}
+  {# One tap records the staple of the species' diet, whole prey offered the
+     way it was last time. What exactly, and how many, is the longer form
+     further down. #}
   <div class="taps">
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -160,9 +161,12 @@
       {% if menu.prey %}
       <label class="field">
         <span>{{ _("Offered") }}</span>
+        {# Starts where the animal was last fed, so a keeper who feeds live
+           says so once. With nothing on record nothing is assumed. #}
         <select name="prey_state">
+          {% if not usual %}<option value="">—</option>{% endif %}
           {% for state in prey_states %}
-          <option value="{{ state.value }}">{{ prey_state_label(state) }}</option>
+          <option value="{{ state.value }}"{% if usual and state == usual %} selected{% endif %}>{{ prey_state_label(state) }}</option>
           {% endfor %}
         </select>
       </label>

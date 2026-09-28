@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.0.35
+
+**Česky**
+
+- **Rychlý zápis si pamatuje, jak zvíře krmíte.** „Nakrmeno“ jedním klepnutím
+  dřív u hada vždy zapsalo rozmraženou kořist. Teď zapíše způsob z posledního
+  krmení toho zvířete (živá, usmrcená, rozmražená) a stejně je předvyplněný
+  i výběr v podrobném zápisu. Kdo krmí živými, řekne to jednou. U zvířete bez
+  takového záznamu se nic nepředpokládá a pole zůstane prázdné.
+- Pozor na starší záznamy: krmení zapsaná jedním klepnutím do verze 0.0.34 nesou
+  „rozmražená“. Pokud krmíte jinak, zvolte jednou správný způsob v podrobném
+  zápisu a dál už se drží.
+- **Krajta královská a užovka červená: „usmrcené či rozmražené“, ne jen
+  „rozmražené“.** Všech pět dohledaných zdrojů (ReptiFiles, RSPCA, LafeberVet,
+  Chicago Exotics Animal Hospital, PetMD) doporučuje usmrcenou nebo rozmraženou
+  kořist, protože živý hlodavec může hada vážně pokousat. Tahle věta je teď
+  v příručce i v jídelníčku krajty. Že by živá kořist byla vhodnější, netvrdí
+  žádný z nich; aplikace ale krmení živou kořistí plně eviduje.
+- Svislá fotka druhu nebo rostliny už nezabere dvě obrazovky; výška je omezená.
+
+**English**
+
+- **The quick log remembers how the animal is fed.** One tap on "Fed" used to
+  record every snake's prey as frozen and thawed. It now records the way the
+  animal was last fed (live, prekilled, frozen and thawed), and the detailed
+  form starts on the same choice. A keeper who feeds live says so once. An
+  animal with nothing on record gets no guess; the field stays empty.
+- Mind older records: feeds recorded by one tap up to 0.0.34 say "frozen and
+  thawed". If that is not how you feed, pick the right way once in the detailed
+  form and it sticks.
+- **Ball python and corn snake: "pre-killed or thawed", not "thawed" alone.**
+  All five sources found (ReptiFiles, RSPCA, LafeberVet, Chicago Exotics Animal
+  Hospital, PetMD) recommend pre-killed or thawed prey, because a live rodent
+  can bite the snake badly. That sentence is now in the care sheet and the ball
+  python's menu. None of them says live prey is better; the add-on records live
+  feeding in full all the same.
+- A portrait photo of a species or a plant no longer fills two screens; its
+  height is capped.
+
 ## 0.0.34
 
 **Česky**
