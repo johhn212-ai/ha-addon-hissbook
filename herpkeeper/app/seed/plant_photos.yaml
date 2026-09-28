@@ -1,0 +1,582 @@
+# One photograph per shipped plant, from Wikimedia Commons.
+#
+# Only free licences the add-on may redistribute: CC0, public domain, CC BY,
+# CC BY-SA. A plant to feed is shown as it is picked or bought; a poisonous
+# one as it grows, so it can be told apart in a pen. The author and the
+# licence are shown with the picture; each record was checked against the
+# Commons API when the picture was taken in. static/plants/ATTRIBUTION.md
+# lists the same credits.
+
+taraxacum_officinale:
+  file: taraxacum_officinale.webp
+  title: Mniszek lekarski (Taraxacum) - 2023.05.01.jpg
+  author: Aw58
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Mniszek_lekarski_(Taraxacum)_-_2023.05.01.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+plantago_lanceolata:
+  file: plantago_lanceolata.webp
+  title: Plantago lanceolata kz09.jpg
+  author: Krzysztof Ziarnek, Kenraiz
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Plantago_lanceolata_kz09.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+plantago_major:
+  file: plantago_major.webp
+  title: 20130817Plantago major1.jpg
+  author: AnRo0002
+  license: CC0
+  source: https://commons.wikimedia.org/wiki/File:20130817Plantago_major1.jpg
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
+trifolium_repens:
+  file: trifolium_repens.webp
+  title: 20170503Trifolium repens1.jpg
+  author: AnRo0002
+  license: CC0
+  source: https://commons.wikimedia.org/wiki/File:20170503Trifolium_repens1.jpg
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
+sonchus_oleraceus:
+  file: sonchus_oleraceus.webp
+  title: GT Smooth Sow-Thistle.jpg
+  author: Ian Alexander
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:GT_Smooth_Sow-Thistle.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+malva_sylvestris:
+  file: malva_sylvestris.webp
+  title: Malva sylvestris 3 RF.jpg
+  author: Robert Flogaus-Faust
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Malva_sylvestris_3_RF.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+stellaria_media:
+  file: stellaria_media.webp
+  title: Stellaria media 3 RF.jpg
+  author: Robert Flogaus-Faust
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Stellaria_media_3_RF.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+lamium_album:
+  file: lamium_album.webp
+  title: Lamium album 2 RF.jpg
+  author: Robert Flogaus-Faust
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Lamium_album_2_RF.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+lamium_purpureum:
+  file: lamium_purpureum.webp
+  title: Lamium purpureum 5 RF.jpg
+  author: Robert Flogaus-Faust
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Lamium_purpureum_5_RF.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+hypochaeris_radicata:
+  file: hypochaeris_radicata.webp
+  title: Hypochaeris radicata sl1.jpg
+  author: Stefan.lefnaer
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Hypochaeris_radicata_sl1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+leontodon_spp:
+  file: leontodon_spp.webp
+  title: Leontodon hispidus kz07.jpg
+  author: Krzysztof Ziarnek, Kenraiz
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Leontodon_hispidus_kz07.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+crepis_spp:
+  file: crepis_spp.webp
+  title: Crepis biennis sl1.jpg
+  author: Stefan.lefnaer
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Crepis_biennis_sl1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+cichorium_intybus:
+  file: cichorium_intybus.webp
+  title: Cichorium intybus kz06.jpg
+  author: Krzysztof Ziarnek, Kenraiz
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Cichorium_intybus_kz06.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+valerianella_locusta:
+  file: valerianella_locusta.webp
+  title: Au marché - mâche.JPG
+  author: Dinkum
+  license: CC0
+  source: https://commons.wikimedia.org/wiki/File:Au_march%C3%A9_-_m%C3%A2che.JPG
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
+opuntia_spp:
+  file: opuntia_spp.webp
+  title: Opuntia ficus-indica qtl1.jpg
+  author: Quartl
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Opuntia_ficus-indica_qtl1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+morus_alba:
+  file: morus_alba.webp
+  title: Morus alba L. (33904755928).jpg
+  author: Dinesh Valke from Thane, India
+  license: CC BY-SA 2.0
+  source: https://commons.wikimedia.org/wiki/File:Morus_alba_L._(33904755928).jpg
+  license_url: https://creativecommons.org/licenses/by-sa/2.0
+cichorium_endivia:
+  file: cichorium_endivia.webp
+  title: Krop andijvie 2025.jpg
+  author: JopkeB
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Krop_andijvie_2025.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+lactuca_sativa_longifolia:
+  file: lactuca_sativa_longifolia.webp
+  title: Romaine lettuce.jpg
+  author: Rainer Zenz
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+lactuca_sativa_capitata:
+  file: lactuca_sativa_capitata.webp
+  title: AlfaceDSC7265.jpg
+  author: CostaPPPR
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:AlfaceDSC7265.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+brassica_oleracea_sabellica:
+  file: brassica_oleracea_sabellica.webp
+  title: Brassica oleracea var. acephala 02.jpg
+  author: Σ64
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._acephala_02.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+brassica_rapa_chinensis:
+  file: brassica_rapa_chinensis.webp
+  title: Bok choy -1.jpg
+  author: claralieu
+  license: CC BY 2.0
+  source: https://commons.wikimedia.org/wiki/File:Bok_choy_-1.jpg
+  license_url: https://creativecommons.org/licenses/by/2.0
+spinacia_oleracea:
+  file: spinacia_oleracea.webp
+  title: Spinach leaves.png
+  author: Tiia Monto
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Spinach_leaves.png
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+brassica_oleracea_capitata:
+  file: brassica_oleracea_capitata.webp
+  title: Chou cabus blanc 01.jpg
+  author: Coyau
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  credit_line: Coyau / Wikimedia Commons
+nasturtium_officinale:
+  file: nasturtium_officinale.webp
+  title: Nasturtium officinale kz21.jpg
+  author: Krzysztof Ziarnek, Kenraiz
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Nasturtium_officinale_kz21.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+eruca_vesicaria_sativa:
+  file: eruca_vesicaria_sativa.webp
+  title: Eruca sativa 001.JPG
+  author: H. Zell
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Eruca_sativa_001.JPG
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+brassica_juncea:
+  file: brassica_juncea.webp
+  title: Cải bẹ xanh.jpg
+  author: Bùi Thụy Đào Nguyên
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:C%E1%BA%A3i_b%E1%BA%B9_xanh.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+petroselinum_crispum:
+  file: petroselinum_crispum.webp
+  title: Parsley - Würzburg market - DSC02959.JPG
+  author: Daderot
+  license: CC0
+  source: https://commons.wikimedia.org/wiki/File:Parsley_-_W%C3%BCrzburg_market_-_DSC02959.JPG
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
+beta_vulgaris_cicla:
+  file: beta_vulgaris_cicla.webp
+  title: Rainbow chard for sale at the Campbell farmers market.jpg
+  author: Grendelkhan
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Rainbow_chard_for_sale_at_the_Campbell_farmers_market.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+brassica_oleracea_italica:
+  file: brassica_oleracea_italica.webp
+  title: Brocoli 03.jpg
+  author: Coyau
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Brocoli_03.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  credit_line: Coyau / Wikimedia Commons
+capsicum_annuum:
+  file: capsicum_annuum.webp
+  title: Red bell pepper.jpg
+  author: AntanO
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: Anton Croos / Wikimedia Commons / CC BY-SA 4.0
+daucus_carota_sativus:
+  file: daucus_carota_sativus.webp
+  title: Münster, Domplatz, Wochenmarkt -- 2019 -- 2663.jpg
+  author: Dietmar Rabich
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Domplatz,_Wochenmarkt_--_2019_--_2663.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: Dietmar Rabich / Wikimedia Commons / “Münster, Domplatz, Wochenmarkt -- 2019 -- 2663” /
+    CC BY-SA 4.0
+cucurbita_pepo:
+  file: cucurbita_pepo.webp
+  title: Zucchini-Whole.jpg
+  author: Evan-Amos
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Zucchini-Whole.jpg
+cucurbita_moschata:
+  file: cucurbita_moschata.webp
+  title: Cucurbita moschata Butternut 2012 G2.jpg
+  author: George Chernilevsky
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg
+cucumis_sativus:
+  file: cucumis_sativus.webp
+  title: Ryerson Market cucumbers on sale.jpg
+  author: Jason Zhang
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+pisum_sativum:
+  file: pisum_sativum.webp
+  title: Peas in pods 2016 G1.jpg
+  author: George Chernilevsky
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Peas_in_pods_2016_G1.jpg
+solanum_lycopersicum:
+  file: solanum_lycopersicum.webp
+  title: 2012 07 26 016 Cocktailtomaten.jpg
+  author: Friedrich Haag
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:2012_07_26_016_Cocktailtomaten.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: © Friedrich Haag / Wikimedia Commons / “2012 07 26 016 Cocktailtomaten” / CC BY-SA 4.0
+malus_domestica:
+  file: malus_domestica.webp
+  title: Apples in basket 2018 G1.jpg
+  author: George Chernilevsky
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg
+fragaria_x_ananassa:
+  file: fragaria_x_ananassa.webp
+  title: Garden strawberry (Fragaria × ananassa) single2.jpg
+  author: Ivar Leidus
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+musa_spp:
+  file: musa_spp.webp
+  title: Bananas on black background 02.jpg
+  author: Krzysztof Golik
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+citrullus_lanatus:
+  file: citrullus_lanatus.webp
+  title: Watermelon.jpg
+  author: USDA photo by Scott Bauer
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Watermelon.jpg
+vitis_vinifera:
+  file: vitis_vinifera.webp
+  title: Uva nera da vino - grappoli 1.jpg
+  author: Anna.Massini
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Uva_nera_da_vino_-_grappoli_1.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+prunus_persica:
+  file: prunus_persica.webp
+  title: Autumn Red peaches.jpg
+  author: Jack Dykinga, USDA
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg
+pyrus_communis:
+  file: pyrus_communis.webp
+  title: Pear DS.jpg
+  author: 'Augustus Binu : flickr'
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Pear_DS.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+vaccinium_corymbosum:
+  file: vaccinium_corymbosum.webp
+  title: Blueberries 3872x2592.jpg
+  author: Chaotic42
+  license: CC BY 3.0
+  source: https://commons.wikimedia.org/wiki/File:Blueberries_3872x2592.jpg
+  license_url: https://creativecommons.org/licenses/by/3.0
+carica_papaya:
+  file: carica_papaya.webp
+  title: Papaya - longitudinal section.jpg
+  author: Ivar Leidus
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Papaya_-_longitudinal_section.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+mangifera_indica:
+  file: mangifera_indica.webp
+  title: Chopped Amrapali mango on a tree, Kurigram, Bangladesh.jpg
+  author: Tanvir Rahat
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Chopped_Amrapali_mango_on_a_tree,_Kurigram,_Bangladesh.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+ficus_carica:
+  file: ficus_carica.webp
+  title: Fig (Ficus carica) fruits.jpg
+  author: Ivar Leidus
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica)_fruits.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+hibiscus_syriacus:
+  file: hibiscus_syriacus.webp
+  title: Hibiscus-syriacus.jpg
+  author: Chrumps
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Hibiscus-syriacus.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+rosa_spp:
+  file: rosa_spp.webp
+  title: Rosa 'Nostalgie' (d.j.b) 02.jpg
+  author: Dominicus Johannes Bergsma
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Rosa_%27Nostalgie%27_(d.j.b)_02.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+viola_x_wittrockiana:
+  file: viola_x_wittrockiana.webp
+  title: Bratek.jpg
+  author: Kudak
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Bratek.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+viola_odorata:
+  file: viola_odorata.webp
+  title: 20190320 Viola odorata 1.jpg
+  author: AnRo0002
+  license: CC0
+  source: https://commons.wikimedia.org/wiki/File:20190320_Viola_odorata_1.jpg
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
+calendula_officinalis:
+  file: calendula_officinalis.webp
+  title: Calendula (Calendula officinalis).jpg
+  author: Ввласенко
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Calendula_(Calendula_officinalis).jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+phleum_pratense:
+  file: phleum_pratense.webp
+  title: Timothy Grass (Phleum pratense) - Oslo, Norway 2020-08-03.jpg
+  author: Ryan Hodnett
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Timothy_Grass_(Phleum_pratense)_-_Oslo,_Norway_2020-08-03.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+poaceae:
+  file: poaceae.webp
+  title: West Yellowstone (MT, USA), Wiese an der Old Airport Road -- 2022 -- 2392.jpg
+  author: Dietmar Rabich
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:West_Yellowstone_(MT,_USA),_Wiese_an_der_Old_Airport_Road_--_2022_--_2392.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: Dietmar Rabich / Wikimedia Commons / “West Yellowstone (MT, USA), Wiese an der Old Airport
+    Road -- 2022 -- 2392” / CC BY-SA 4.0
+ranunculus_spp:
+  file: ranunculus_spp.webp
+  title: Ranunculus repens LC0036.jpg
+  author: Jörg Hempel
+  license: CC BY-SA 2.0 de
+  source: https://commons.wikimedia.org/wiki/File:Ranunculus_repens_LC0036.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/2.0/de/deed.en
+narcissus_spp:
+  file: narcissus_spp.webp
+  title: Münster, Park Sentmaring -- 2017 -- 9215.jpg
+  author: Dietmar Rabich
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Park_Sentmaring_--_2017_--_9215.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: Dietmar Rabich / Wikimedia Commons / “Münster, Park Sentmaring -- 2017 -- 9215” / CC BY-SA
+    4.0
+digitalis_purpurea:
+  file: digitalis_purpurea.webp
+  title: Digitalis purpurea 2 RF.jpg
+  author: Robert Flogaus-Faust
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_2_RF.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+convallaria_majalis:
+  file: convallaria_majalis.webp
+  title: Lelietje-van-dalen of meiklokje (Convallaria majalis). 14-05-2021 (actm.) 02.jpg
+  author: Agnes Monkelbaan
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Lelietje-van-dalen_of_meiklokje_(Convallaria_majalis)._14-05-2021_(actm.)_02.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+taxus_baccata:
+  file: taxus_baccata.webp
+  title: Taxus baccata Lviv.JPG
+  author: Mykola Swarnyk
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Taxus_baccata_Lviv.JPG
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+hedera_helix:
+  file: hedera_helix.webp
+  title: 2017-07-28 (063) Hedera helix (Efeu) on northside at Haltgraben in Frankenfels.jpg
+  author: GT1976
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:2017-07-28_(063)_Hedera_helix_(Efeu)_on_northside_at_Haltgraben_in_Frankenfels.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+rhododendron_spp:
+  file: rhododendron_spp.webp
+  title: Rhododendron 02.JPG
+  author: Dominicus Johannes Bergsma
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Rhododendron_02.JPG
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+nerium_oleander:
+  file: nerium_oleander.webp
+  title: Nerium oleander flowers leaves.jpg
+  author: Alvesgaspar
+  license: CC BY 2.5
+  source: https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers_leaves.jpg
+  license_url: https://creativecommons.org/licenses/by/2.5
+laburnum_anagyroides:
+  file: laburnum_anagyroides.webp
+  title: Inflorescence of Laburnum anagyroides in May.jpg
+  author: Ввласенко
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Inflorescence_of_Laburnum_anagyroides_in_May.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+atropa_bella_donna:
+  file: atropa_bella_donna.webp
+  title: Atropa belladonna Prague 2011 2.jpg
+  author: Karelj
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Atropa_belladonna_Prague_2011_2.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+colchicum_autumnale:
+  file: colchicum_autumnale.webp
+  title: Colchicum autumnale TK 2021-09-25 1.jpg
+  author: T. Kebert
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_TK_2021-09-25_1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+aconitum_spp:
+  file: aconitum_spp.webp
+  title: Aconitum napellus Grigna.JPG
+  author: Francesco Bellamoli
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Aconitum_napellus_Grigna.JPG
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+conium_maculatum:
+  file: conium_maculatum.webp
+  title: Conium maculatum - kërcelli.jpg
+  author: Ulisi
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Conium_maculatum_-_k%C3%ABrcelli.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+jacobaea_vulgaris:
+  file: jacobaea_vulgaris.webp
+  title: Ragwort (Jacobaea vulgaris) - Ullensvang, Norway 2021-07-28.jpg
+  author: Ryan Hodnett
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Ragwort_(Jacobaea_vulgaris)_-_Ullensvang,_Norway_2021-07-28.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+lupinus_spp:
+  file: lupinus_spp.webp
+  title: Lupinus polyphyllus UA 2015 G5.jpg
+  author: George Chernilevsky
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Lupinus_polyphyllus_UA_2015_G5.jpg
+tulipa_spp:
+  file: tulipa_spp.webp
+  title: Tulipa gesneriana, 2026, Poland (18).jpg
+  author: Igor123121
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Tulipa_gesneriana,_2026,_Poland_(18).jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+hyacinthus_orientalis:
+  file: hyacinthus_orientalis.webp
+  title: Hyacinthus orientalis 'Blue Jacket' Hiacynt wschodni 2023-04-16 01.jpg
+  author: Agnieszka Kwiecień, Nova
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Hyacinthus_orientalis_%27Blue_Jacket%27_Hiacynt_wschodni_2023-04-16_01.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+hydrangea_spp:
+  file: hydrangea_spp.webp
+  title: Hydrangea macrophylla.JPG
+  author: Lestat (Jan Mehlich)
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla.JPG
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+ligustrum_vulgare:
+  file: ligustrum_vulgare.webp
+  title: Ligustrum vulgare flowers TK 2022-06-10 1.jpg
+  author: T. Kebert
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Ligustrum_vulgare_flowers_TK_2022-06-10_1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+prunus_laurocerasus:
+  file: prunus_laurocerasus.webp
+  title: Cherry laurel in flower, Meadowbrook, Seattle, Washington - 02.jpg
+  author: Joe Mabel
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Cherry_laurel_in_flower,_Meadowbrook,_Seattle,_Washington_-_02.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+buxus_sempervirens:
+  file: buxus_sempervirens.webp
+  title: Buxus sempervirens RF.jpg
+  author: Robert Flogaus-Faust
+  license: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Buxus_sempervirens_RF.jpg
+  license_url: https://creativecommons.org/licenses/by/4.0
+helleborus_spp:
+  file: helleborus_spp.webp
+  title: Klagenfurt Villacher Vorstadt Botanischer Garten Helleborus niger 05042018 2857.jpg
+  author: Johann Jaritz
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Klagenfurt_Villacher_Vorstadt_Botanischer_Garten_Helleborus_niger_05042018_2857.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  credit_line: Johann Jaritz / CC BY-SA 4.0
+delphinium_spp:
+  file: delphinium_spp.webp
+  title: Delphinium x cultorum1.jpg
+  author: KENPEI
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Delphinium_x_cultorum1.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+iris_spp:
+  file: iris_spp.webp
+  title: Iris pseudacorus iris des marais.jpg
+  author: Myrabella
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Iris_pseudacorus_iris_des_marais.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  credit_line: Myrabella / Wikimedia Commons / CC BY-SA 3.0
+rheum_rhabarbarum:
+  file: rheum_rhabarbarum.webp
+  title: Rabarbra.jpg
+  author: Kasschei
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Rabarbra.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+allium_cepa:
+  file: allium_cepa.webp
+  title: Oignons-FR-2013.jpg
+  author: JLPC
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Oignons-FR-2013.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  credit_line: JLPC / Wikimedia Commons / CC BY-SA 3.0
+persea_americana:
+  file: persea_americana.webp
+  title: Avocado Hass - single and halved.jpg
+  author: Ivar Leidus
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0

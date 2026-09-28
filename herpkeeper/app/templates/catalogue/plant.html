@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/species_photo.html" as photo with context %}
 
 {% block title %}{{ local_text(plant.name_i18n) }} · HerpKeeper{% endblock %}
 
@@ -30,6 +31,8 @@
     </form>
   </div>
 </div>
+
+{{ photo.figure(plant, 'plants') }}
 
 <section class="panel">
   <h2>{{ _("The plant") }}</h2>

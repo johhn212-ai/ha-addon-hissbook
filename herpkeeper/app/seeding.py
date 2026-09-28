@@ -65,8 +65,10 @@ SPECIES_SUBSTRATE_FILE: Final[str] = "species_substrate.yaml"
 PLANTS_FILE: Final[str] = "plants.yaml"
 SPECIES_PLANT_FILE: Final[str] = "species_plant.yaml"
 SPECIES_PHOTOS_FILE: Final[str] = "species_photos.yaml"
-# The pictures the photo seed names, served as static files.
+PLANT_PHOTOS_FILE: Final[str] = "plant_photos.yaml"
+# The pictures the photo seeds name, served as static files.
 PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "species"
+PLANT_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "plants"
 
 # What a dismissal can be of. A species takes everything the files say about it
 # with it - genes, housing, climate, diet - and a feeder species its sizes. A
@@ -866,6 +868,28 @@ def _apply_species_photos(
     return updated
 
 
+def _apply_plant_photos(
+    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed, photos: Path
+) -> int:
+    """Put the shipped picture and its credit on each shipped plant, as on a species."""
+    updated = 0
+    for code, row in (data or {}).items():
+        if (DISMISSED_PLANT, code) in dismissed:
+            continue
+        plant = session.scalar(select(Plant).where(Plant.code == code))
+        if plant is None:
+            message = f"The plant photo seed names an unknown plant: {code}"
+            raise SeedError(message)
+        if plant.source is not RecordSource.BUILTIN:
+            continue
+        values = _photo_values(code, row, photos)
+        if plant.photo != values:
+            plant.photo = values
+            updated += 1
+    session.flush()
+    return updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -896,7 +920,7 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     )
     photos_updated = _apply_species_photos(
         session, _read(SPECIES_PHOTOS_FILE, source), gone, PHOTOS_DIR
-    )
+    ) + _apply_plant_photos(session, _read(PLANT_PHOTOS_FILE, source), gone, PLANT_PHOTOS_DIR)
 
     report = SeedReport(
         photos_updated=photos_updated,

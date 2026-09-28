@@ -250,11 +250,14 @@ testudo_hermanni:
     en: Grass-based commercial tortoise pellets can be used as a supplement, not as the base
       of the diet.
 - group: fruit
-  role: treat
+  role: never
   note:
-    cs: Ovoce není běžnou součástí potravy druhu; podávejte ho nanejvýš výjimečně a v malém
-      množství.
-    en: Fruit is not a normal part of the diet; offer at most rarely and in small amounts.
+    cs: Nepodávat. Ovoce obsahuje hodně cukru (zažívací potíže, průjem, přemnožení střevních
+      parazitů). Některé české zdroje ho občas jako pamlsek připouštějí; řídíme se přísnějším
+      doporučením.
+    en: Do not feed. Fruit is high in sugar (digestive upset, diarrhoea, overgrowth of gut
+      parasites). Some Czech sources allow fruit as an occasional treat; the stricter advice is
+      followed.
 - group: insect_soft
   role: never
   note:
@@ -291,10 +294,14 @@ testudo_graeca:
     cs: Granule na bázi trav pro suchozemské želvy jen jako doplněk.
     en: Grass-based tortoise pellets as a supplement only.
 - group: fruit
-  role: treat
+  role: never
   note:
-    cs: Nanejvýš výjimečně a v malém množství; vysoký obsah cukru narušuje střevní mikroflóru.
-    en: At most rarely and in small amounts; the sugar load disrupts gut flora.
+    cs: Nepodávat. Ovoce obsahuje hodně cukru (zažívací potíže, průjem, přemnožení střevních
+      parazitů). Některé české zdroje ho občas jako pamlsek připouštějí; řídíme se přísnějším
+      doporučením.
+    en: Do not feed. Fruit is high in sugar (digestive upset, diarrhoea, overgrowth of gut
+      parasites). Some Czech sources allow fruit as an occasional treat; the stricter advice is
+      followed.
 - group: insect_soft
   role: never
   note:

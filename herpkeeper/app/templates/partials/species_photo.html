@@ -11,17 +11,17 @@ Wikimedia Commons
 {% endif %}
 {% endmacro %}
 
-{% macro figure(species) %}
-{% if species.photo %}
+{% macro figure(item, folder='species') %}
+{% if item.photo %}
 <figure class="species-photo">
-  <img src="{{ static('species/' ~ species.photo.file) }}" alt="{{ local_text(species.name_i18n) }}" loading="lazy">
-  <figcaption class="muted">{{ credit(species.photo) }}</figcaption>
+  <img src="{{ static(folder ~ '/' ~ item.photo.file) }}" alt="{{ local_text(item.name_i18n) }}" loading="lazy">
+  <figcaption class="muted">{{ credit(item.photo) }}</figcaption>
 </figure>
 {% endif %}
 {% endmacro %}
 
-{% macro thumb(species) %}
-{% if species.photo %}
-<img class="species-thumb" src="{{ static('species/' ~ species.photo.file) }}" alt="" loading="lazy">
+{% macro thumb(item, folder='species') %}
+{% if item.photo %}
+<img class="species-thumb" src="{{ static(folder ~ '/' ~ item.photo.file) }}" alt="" loading="lazy">
 {% endif %}
 {% endmacro %}

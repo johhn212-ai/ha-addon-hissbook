@@ -85,30 +85,49 @@ def test_a_tortoise_is_fed_dandelion_and_kept_away_from_buttercups(
     assert hermanni["taraxacum_officinale"] is PlantVerdict.FREELY
     assert hermanni["ranunculus_spp"] is PlantVerdict.NEVER
     assert hermanni["lactuca_sativa_capitata"] is PlantVerdict.NEVER
-    # Fruit is a rare treat for a Mediterranean tortoise and no food at all for
-    # a grassland one.
-    assert hermanni["malus_domestica"] is PlantVerdict.SPARINGLY
+    # No fruit for either kind of tortoise: the sources split, and the stricter
+    # side is kept.
+    assert hermanni["malus_domestica"] is PlantVerdict.NEVER
     assert sulcata["malus_domestica"] is PlantVerdict.NEVER
 
 
-def test_the_leopard_tortoise_menu_agrees_with_its_plants(seeded_session: Session) -> None:
-    """Fruit is never for a leopard tortoise on its menu, as it is plant by plant."""
-    pardalis = _species(seeded_session, "stigmochelys_pardalis")
+@pytest.mark.parametrize(
+    "code",
+    ["stigmochelys_pardalis", "centrochelys_sulcata", "testudo_hermanni", "testudo_graeca"],
+)
+def test_a_tortoise_menu_agrees_with_its_plants_about_fruit(
+    seeded_session: Session, code: str
+) -> None:
+    """Fruit is never for a tortoise on its menu, as it is plant by plant."""
+    tortoise = _species(seeded_session, code)
     line = seeded_session.scalar(
         select(SpeciesDiet).where(
-            SpeciesDiet.species_id == pardalis.id, SpeciesDiet.food_group == FoodGroup.FRUIT
+            SpeciesDiet.species_id == tortoise.id, SpeciesDiet.food_group == FoodGroup.FRUIT
         )
     )
     fruit = [
         verdict
-        for code, verdict in _verdicts(seeded_session, "stigmochelys_pardalis").items()
-        if _plant(seeded_session, code).food_group is FoodGroup.FRUIT
+        for plant_code, verdict in _verdicts(seeded_session, code).items()
+        if _plant(seeded_session, plant_code).food_group is FoodGroup.FRUIT
     ]
 
     assert line is not None
     assert line.role is DietRole.NEVER
     assert fruit
     assert set(fruit) == {PlantVerdict.NEVER}
+
+
+@pytest.mark.parametrize("code", ["testudo_hermanni", "testudo_graeca"])
+def test_a_mediterranean_care_sheet_blames_fruit_only_for_what_sources_say(
+    seeded_session: Session, code: str
+) -> None:
+    """Sugar, diarrhoea and gut parasites have sources; pyramiding from fruit has none."""
+    care = _species(seeded_session, code).care_i18n or {}
+    english = care["en"]["diet"]
+
+    assert "Fruit does not belong" in english
+    assert "Sources disagree" in english
+    assert "Fruit and any animal protein" not in english
 
 
 def test_a_snake_has_no_verdict_on_any_plant(seeded_session: Session) -> None:
