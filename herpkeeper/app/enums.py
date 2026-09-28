@@ -438,6 +438,9 @@ class StockReason(StrEnum):
     CULL = "cull"
     CENSUS = "census"
     TRANSFER = "transfer"
+    # Live prey offered, refused and taken back out of the box. The column is a
+    # plain string with no check, so a new reason needs no migration.
+    RETURN = "return"
 
 
 class ReminderKind(StrEnum):

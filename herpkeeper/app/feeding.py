@@ -1,0 +1,347 @@
+"""A feed that takes what it fed off the stock, in the same breath.
+
+The feed event has carried a size, a colony and a litter since T05, and they
+stayed empty until the colonies existed and until a feed knew what the animal
+eats. This is where the two meet.
+
+*One transaction.* The event and the movement it causes are written in the same
+session and committed together. A feed whose movement cannot be written is not
+stored either, because a timeline saying "fed a hopper" while the colony still
+counts it is exactly the mismatch the stock screen exists to catch.
+
+*Where it came from is chosen, not guessed.* A rodent is taken from a litter,
+and the litter decides the size - the size of that litter today, which is what
+the movement records. A roach or a cricket is taken from one size in one bin.
+What was fed can also come from outside the stock altogether - a bag of frozen
+mice from the shop - and then nothing is taken off anything. The stock is never
+refused for running short: a count that goes below nothing is a mismatch the
+stock screen shows, with a count of the bin to settle it, and refusing the feed
+would only mean the feed was not recorded.
+
+*A refusal of live prey can be put back.* Frozen prey that was refused is
+thrown away, so its movement stays. A live one walks back into its box, and one
+tap writes the same number back against the same size, litter and colony -
+once.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from typing import Any
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app import diet, events, feeders
+from app.enums import EventType, FeederKind, PreyState, StockReason
+from app.events import REASON_NOT_BACK, REASON_SOURCE, EventError
+from app.models import (
+    Animal,
+    Colony,
+    Event,
+    FeederItem,
+    FeederSpecies,
+    Litter,
+    Species,
+    StockMovement,
+)
+
+# How a source is written in the form: the size of a litter, one size in one
+# bin, or a size that comes from outside the stock.
+LITTER: str = "litter"
+STOCK: str = "stock"
+ITEM: str = "item"
+
+
+@dataclass(frozen=True)
+class Source:
+    """Something a feed can be taken from, and how much of it is left."""
+
+    value: str
+    colony: Colony
+    item: FeederItem
+    litter: Litter | None
+    remaining: int
+
+
+@dataclass(frozen=True)
+class Offered:
+    """One feeder species as the feed form offers it: from the stock, or not."""
+
+    species: FeederSpecies
+    stock: list[Source]
+    items: list[FeederItem]
+
+
+def _active_colonies(session: Session, species_id: int) -> list[Colony]:
+    return list(
+        session.scalars(
+            select(Colony)
+            .where(Colony.species_id == species_id, Colony.active.is_(True))
+            .order_by(Colony.name, Colony.id)
+        )
+    )
+
+
+def offered(session: Session, menu: diet.FeedMenu, today: date | None = None) -> list[Offered]:
+    """Return what the feed form can take a feed from, species by species.
+
+    Only the feeders the menu offers are here, so a tortoise's form has no
+    colony to take a mouse from. A litter or a bin with nothing left in it is
+    not offered; the size itself still is, as food from outside the stock.
+    """
+    day = today or feeders.today_utc()
+    found: list[Offered] = []
+    for choice in menu.feeders:
+        stock: list[Source] = []
+        for colony in _active_colonies(session, choice.species.id):
+            if choice.species.kind is FeederKind.RODENT:
+                for entry in feeders.litters_of(session, colony.id, choice.items, day):
+                    if entry.item is None or entry.remaining <= 0:
+                        continue
+                    stock.append(
+                        Source(
+                            value=f"{LITTER}:{entry.litter.id}",
+                            colony=colony,
+                            item=entry.item,
+                            litter=entry.litter,
+                            remaining=entry.remaining,
+                        )
+                    )
+                continue
+            held = feeders.colony_quantities(session, colony.id)
+            for item in choice.items:
+                left = held.get(item.id, 0)
+                if left > 0:
+                    stock.append(
+                        Source(
+                            value=f"{STOCK}:{item.id}:{colony.id}",
+                            colony=colony,
+                            item=item,
+                            litter=None,
+                            remaining=left,
+                        )
+                    )
+        found.append(Offered(species=choice.species, stock=stock, items=choice.items))
+    return found
+
+
+def _number(raw: str) -> int:
+    try:
+        return int(raw)
+    except ValueError as error:
+        raise EventError(REASON_SOURCE) from error
+
+
+def _from_litter(session: Session, litter_id: int, day: date) -> Source:
+    litter = session.get(Litter, litter_id)
+    if litter is None:
+        raise EventError(REASON_SOURCE)
+    colony = session.get(Colony, litter.colony_id)
+    if colony is None or not colony.active:
+        raise EventError(REASON_SOURCE)
+    item = feeders.size_for_age(
+        feeders.items_of(session, colony.species_id), (day - litter.born_date).days
+    )
+    if item is None:
+        raise EventError(REASON_SOURCE)
+    return Source(
+        value=f"{LITTER}:{litter.id}", colony=colony, item=item, litter=litter, remaining=0
+    )
+
+
+def _from_bin(session: Session, item_id: int, colony_id: int) -> Source:
+    item = session.get(FeederItem, item_id)
+    colony = session.get(Colony, colony_id)
+    if item is None or colony is None or not colony.active:
+        raise EventError(REASON_SOURCE)
+    feeder = session.get(FeederSpecies, colony.species_id)
+    # A rodent is taken from a litter, never from a size: the size of a litter
+    # is worked out from its age, and a movement against the size alone would
+    # not come off any litter at all.
+    if feeder is None or feeder.kind is FeederKind.RODENT or item.species_id != colony.species_id:
+        raise EventError(REASON_SOURCE)
+    return Source(
+        value=f"{STOCK}:{item.id}:{colony.id}", colony=colony, item=item, litter=None, remaining=0
+    )
+
+
+def resolve(session: Session, raw: str, day: date) -> tuple[FeederItem, Source | None]:
+    """Return the size a feed names, and the stock it comes from if any.
+
+    Raises EventError for anything that is not one of the three shapes, or that
+    points at a litter or bin that is gone, closed or of another species.
+    """
+    kind, _, rest = raw.partition(":")
+    if kind == ITEM:
+        item = session.get(FeederItem, _number(rest))
+        if item is None:
+            raise EventError(REASON_SOURCE)
+        return item, None
+    if kind == LITTER:
+        source = _from_litter(session, _number(rest), day)
+        return source.item, source
+    if kind == STOCK:
+        item_part, _, colony_part = rest.partition(":")
+        source = _from_bin(session, _number(item_part), _number(colony_part))
+        return source.item, source
+    raise EventError(REASON_SOURCE)
+
+
+def feed(
+    session: Session,
+    animal: Animal,
+    species: Species,
+    payload: dict[str, Any],
+    *,
+    source: str | None = None,
+    note: str | None = None,
+    user: str | None = None,
+    now: datetime | None = None,
+) -> Event:
+    """Record a feed, and take what was fed off the stock it came from.
+
+    Nothing is committed here. The caller commits once, so the event and the
+    movement are stored together or not at all.
+    """
+    moment = now or datetime.now(UTC)
+    given = dict(payload)
+    taken: Source | None = None
+    if source not in (None, ""):
+        item, taken = resolve(session, str(source), moment.date())
+        named = given.get("feeder_item_id")
+        if named not in (None, "") and str(named) != str(item.id):
+            raise EventError(REASON_SOURCE)
+        given["feeder_item_id"] = str(item.id)
+
+    prepared = diet.prepare_feed(session, species, given)
+    if taken is not None:
+        prepared["colony_id"] = taken.colony.id
+        if taken.litter is not None:
+            prepared["litter_id"] = taken.litter.id
+
+    event = events.record(
+        session,
+        EventType.FEED,
+        animal=animal,
+        payload=prepared,
+        note=note,
+        user=user,
+        ts=moment,
+    )
+    if taken is not None:
+        feeders.record(
+            session,
+            taken.colony,
+            taken.item,
+            -int(event.payload.get("count") or 1),
+            StockReason.FEED,
+            litter=taken.litter,
+            ts=event.ts,
+            user=user,
+            event_id=event.id,
+        )
+    return event
+
+
+def _movements(session: Session, event_id: int) -> list[StockMovement]:
+    return list(
+        session.scalars(
+            select(StockMovement)
+            .where(StockMovement.event_id == event_id)
+            .order_by(StockMovement.id)
+        )
+    )
+
+
+def can_put_back(event: Event, movements: list[StockMovement]) -> bool:
+    """Whether this feed was live prey, refused, taken from stock and not yet returned."""
+    if event.type is not EventType.FEED:
+        return False
+    if event.payload.get("accepted", True):
+        return False
+    if event.payload.get("prey_state") != PreyState.LIVE.value:
+        return False
+    if any(movement.reason is StockReason.RETURN for movement in movements):
+        return False
+    return any(movement.reason is StockReason.FEED and movement.delta < 0 for movement in movements)
+
+
+def put_back(session: Session, event: Event, user: str | None = None) -> StockMovement:
+    """Write a refused live prey back into the box it came out of."""
+    movements = _movements(session, event.id)
+    if not can_put_back(event, movements):
+        raise EventError(REASON_NOT_BACK)
+    taken = next(
+        movement
+        for movement in movements
+        if movement.reason is StockReason.FEED and movement.delta < 0
+    )
+    colony = session.get(Colony, taken.colony_id) if taken.colony_id is not None else None
+    item = session.get(FeederItem, taken.feeder_item_id)
+    if colony is None or item is None:
+        raise EventError(REASON_NOT_BACK)
+    litter = session.get(Litter, taken.litter_id) if taken.litter_id is not None else None
+    return feeders.record(
+        session,
+        colony,
+        item,
+        -taken.delta,
+        StockReason.RETURN,
+        litter=litter,
+        user=user,
+        event_id=event.id,
+    )
+
+
+def returnable(session: Session, entries: list[Event]) -> set[int]:
+    """Return the ids of the feeds among these that can still be put back."""
+    candidates = [
+        event
+        for event in entries
+        if event.type is EventType.FEED
+        and not event.payload.get("accepted", True)
+        and event.payload.get("colony_id") is not None
+    ]
+    if not candidates:
+        return set()
+    by_event: dict[int, list[StockMovement]] = {event.id: [] for event in candidates}
+    for movement in session.scalars(
+        select(StockMovement).where(StockMovement.event_id.in_(list(by_event)))
+    ):
+        if movement.event_id is not None:
+            by_event[movement.event_id].append(movement)
+    return {event.id for event in candidates if can_put_back(event, by_event[event.id])}
+
+
+def put_back_ids(session: Session, entries: list[Event]) -> set[int]:
+    """Return the ids of the feeds among these whose prey was put back."""
+    ids = [event.id for event in entries if event.type is EventType.FEED]
+    if not ids:
+        return set()
+    return {
+        movement.event_id
+        for movement in session.scalars(
+            select(StockMovement).where(
+                StockMovement.event_id.in_(ids), StockMovement.reason == StockReason.RETURN
+            )
+        )
+        if movement.event_id is not None
+    }
+
+
+__all__ = [
+    "ITEM",
+    "LITTER",
+    "STOCK",
+    "Offered",
+    "Source",
+    "can_put_back",
+    "feed",
+    "offered",
+    "put_back",
+    "put_back_ids",
+    "resolve",
+    "returnable",
+]

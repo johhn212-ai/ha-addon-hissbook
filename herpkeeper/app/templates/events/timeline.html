@@ -48,6 +48,13 @@
         {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
         {% if entry.user %}<span class="muted by">{{ entry.user }}</span>{% endif %}
       </span>
+      {% if entry.id in returnable %}
+      <form method="post" action="{{ path('events_put_back', event_id=entry.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="back" value="timeline">
+        <button class="link" type="submit">{{ _("Put it back") }}</button>
+      </form>
+      {% endif %}
       <form method="post" action="{{ path('events_delete', event_id=entry.id) }}"
             onsubmit="return confirm('{{ _("Remove this entry for good?") }}')">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.28\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 17:38+0000\n"
+"POT-Creation-Date: 2026-09-28 18:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -506,6 +506,9 @@ msgstr ""
 msgid "moved"
 msgstr ""
 
+msgid "put back"
+msgstr ""
+
 msgid "Snake"
 msgstr ""
 
@@ -857,6 +860,20 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
+msgid "Less than nothing"
+msgstr ""
+
+msgid "Running low"
+msgstr ""
+
+msgid ""
+"Somewhere the records count to less than nothing. Count the bin and write"
+" the difference down."
+msgstr ""
+
+msgid "Everything is above the threshold set for it."
+msgstr ""
+
 msgid "Cabinets"
 msgstr ""
 
@@ -1009,6 +1026,9 @@ msgid "Weight of %(name)s over time"
 msgstr ""
 
 msgid "Lately"
+msgstr ""
+
+msgid "Put it back"
 msgstr ""
 
 msgid "Nothing recorded yet."
@@ -1777,12 +1797,6 @@ msgstr ""
 msgid "Prey size"
 msgstr ""
 
-msgid "Less than nothing"
-msgstr ""
-
-msgid "Running low"
-msgstr ""
-
 msgid "Litters"
 msgstr ""
 
@@ -1905,19 +1919,11 @@ msgstr ""
 msgid "Still going"
 msgstr ""
 
-msgid ""
-"Somewhere the records count to less than nothing. Count the bin and write"
-" the difference down."
-msgstr ""
-
 #, python-format
 msgid "%(count)s species is running low"
 msgid_plural "%(count)s species are running low"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Everything is above the threshold set for it."
-msgstr ""
 
 msgid "Old batches"
 msgstr ""
@@ -2721,6 +2727,16 @@ msgid "The size chosen is not of the food chosen."
 msgstr ""
 
 msgid ""
+"That cannot be taken from the stock chosen. The litter or bin may have "
+"been closed in the meantime."
+msgstr ""
+
+msgid ""
+"Only live prey that was refused and taken from the stock can be put back,"
+" and only once."
+msgstr ""
+
+msgid ""
 "This entry is too old to be taken back. Remove it from the timeline "
 "instead."
 msgstr ""
@@ -2776,7 +2792,25 @@ msgstr ""
 msgid "Food"
 msgstr ""
 
-msgid "Feeder size"
+msgid "Food item"
+msgstr ""
+
+#, python-format
+msgid "%(name)s from your stock"
+msgstr ""
+
+#, python-format
+msgid "litter of %(when)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s left"
+msgid_plural "%(count)s left"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(name)s from elsewhere"
 msgstr ""
 
 msgid "Count"

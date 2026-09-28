@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
 from starlette.exceptions import HTTPException
 
-from app import diet
+from app import diet, feeding
 from app import events as service
 from app.db import get_db_session
 from app.enums import EventType
@@ -93,19 +93,24 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
                 request, animal_id, check=doubt.grams, was=doubt.last_grams, ago=doubt.days
             )
 
+    note = str(form.get("note") or "") or None
+    user = request.scope.get("state", {}).get("user") or None
+    species = session.get(Species, animal.species_id)
     try:
-        if kind is EventType.FEED:
-            species = session.get(Species, animal.species_id)
-            if species is not None:
-                payload = diet.prepare_feed(session, species, payload)
-        event = service.record(
-            session,
-            kind,
-            animal=animal,
-            payload=payload,
-            note=str(form.get("note") or "") or None,
-            user=request.scope.get("state", {}).get("user") or None,
-        )
+        if kind is EventType.FEED and species is not None:
+            event = feeding.feed(
+                session,
+                animal,
+                species,
+                payload,
+                source=str(form.get("feeder") or "") or None,
+                note=note,
+                user=user,
+            )
+        else:
+            event = service.record(
+                session, kind, animal=animal, payload=payload, note=note, user=user
+            )
     except service.EventError as error:
         session.rollback()
         return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
@@ -147,7 +152,7 @@ async def delete_event(request: Request, session: SessionDep, event_id: int) -> 
     if event is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     animal_id = event.animal_id
-    session.delete(event)
+    service.remove(session, event)
     session.commit()
     if animal_id is None:
         return RedirectResponse(
@@ -157,6 +162,28 @@ async def delete_event(request: Request, session: SessionDep, event_id: int) -> 
         request.url_for("events_timeline", animal_id=animal_id).path,
         status_code=HTTPStatus.SEE_OTHER,
     )
+
+
+@router.post("/events/{event_id}/put-back", name="events_put_back")
+async def put_back(request: Request, session: SessionDep, event_id: int) -> Response:
+    """Write refused live prey back into the box it was taken out of."""
+    event = session.get(Event, event_id)
+    if event is None or event.animal_id is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    animal_id = event.animal_id
+    form = await request.form()
+    try:
+        feeding.put_back(session, event, user=request.scope.get("state", {}).get("user") or None)
+    except service.EventError as error:
+        session.rollback()
+        return _back_to(request, animal_id, reason=error.reason)
+    session.commit()
+    if form.get("back") == "timeline":
+        return RedirectResponse(
+            request.url_for("events_timeline", animal_id=animal_id).path,
+            status_code=HTTPStatus.SEE_OTHER,
+        )
+    return _back_to(request, animal_id)
 
 
 @router.get("/animals/{animal_id}/events", response_class=HTMLResponse, name="events_timeline")
@@ -182,6 +209,8 @@ async def timeline(request: Request, session: SessionDep, animal_id: int) -> Res
         "species": species,
         "entries": entries,
         "feeders_named": diet.feeders_named(session, entries),
+        "returnable": feeding.returnable(session, entries),
+        "put_back": feeding.put_back_ids(session, entries),
         "kinds": offered,
         "selected": {kind.value for kind in kinds},
         "shown": len(entries),

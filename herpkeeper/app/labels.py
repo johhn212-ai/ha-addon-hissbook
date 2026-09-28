@@ -389,6 +389,7 @@ _STOCK_REASON: Final[dict[StockReason, str]] = {
     StockReason.CULL: N_("culled"),
     StockReason.CENSUS: N_("counted"),
     StockReason.TRANSFER: N_("moved"),
+    StockReason.RETURN: N_("put back"),
 }
 
 

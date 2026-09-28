@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import diet, media, placement
+from app import diet, feeding, media, placement
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
@@ -253,11 +253,15 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     where = session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None
     species = session.get(Species, animal.species_id)
     recent = list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS)))
+    menu = diet.menu_for(session, species) if species is not None else None
     context = {
         "animal": animal,
         "species": species,
-        "menu": diet.menu_for(session, species) if species is not None else None,
+        "menu": menu,
+        "offered": feeding.offered(session, menu) if menu is not None else [],
         "feeders_named": diet.feeders_named(session, recent),
+        "returnable": feeding.returnable(session, recent),
+        "put_back": feeding.put_back_ids(session, recent),
         "enclosure": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
         "carried": carried,
         "morph": compose_morph_name(carried, combos),
