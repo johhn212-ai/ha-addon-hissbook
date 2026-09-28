@@ -10,23 +10,35 @@ Home Assistant measures and controls the enclosures (temperature, humidity, ligh
 
 ## Storage
 
-Photos, documents and backups belong on a NAS:
+Photos, documents and backups are written to Home Assistant's own share by
+default — `/share/herpkeeper/media` and `/share/herpkeeper/backup` — because that
+is the one folder every installation has. Nothing needs setting up for the add-on
+to work.
+
+They belong on a NAS all the same, because a share that lives on the same disk as
+Home Assistant is not a backup of it:
 
 1. Create a shared folder on the NAS with a dedicated user that can access only that folder.
 2. In Home Assistant go to **Settings → System → Storage → Add network storage**, choose usage **Share** and name it, for example, `nas`.
-3. Set `media_path` to `/share/nas/herpkeeper` and `backup_path` to `/share/nas/herpkeeper/backup`.
+3. Set `media_path` to `/share/nas/herpkeeper/media` and `backup_path` to `/share/nas/herpkeeper/backup`.
 
 The database stays inside the add-on and is included in Home Assistant backups.
 
+## Photos and paperwork
+
+Each animal's card takes photographs and documents. A photograph is converted to
+WebP at most 1600 px on its long edge, with a 400 px thumbnail for the lists, and
+the camera's metadata — including where the picture was taken — is not kept. HEIC
+straight off an iPhone is accepted, as are JPEG, PNG, WebP and PDF; anything else
+is refused, and so is a file over 15 MB. The type is decided by what the bytes
+are, not by what the browser calls them.
+
+When the share is not reachable the card still works: the gallery says so and the
+upload is refused with a message instead of an error page.
+
 ## Housing
 
-A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet.
-
-The simplest way is to hand the file to the panel: on the Housing screen choose **Choose a description…** and pick the file. It is read in at once, wherever it is on the computer you are sitting at.
-
-The other way is to leave it on the storage share, where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read it from the share**. Only the share is mounted into the add-on, so that path has to start with `/share`; a path under the Home Assistant configuration folder is invisible to it.
-
-Reading the same description again changes nothing, so a correction is made in the file and read in once more.
+A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet. Put the file where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read the housing description** on the Housing screen. Reading the same file again changes nothing, so a correction is made in the file and read in once more.
 
 Everything is in whole millimetres, the figures from the joinery drawing or the tub's data sheet. Names are yours; the rest is measured.
 

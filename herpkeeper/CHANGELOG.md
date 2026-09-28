@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.0.16
+
+- Photographs and paperwork on the animal's card. A photograph is converted to
+  WebP at most 1600 px on its long edge, with a 400 px thumbnail for the lists,
+  and the newest photograph stands for the animal wherever it is listed.
+- HEIC straight off an iPhone is accepted, and a picture the camera stored
+  sideways is turned upright before its metadata is discarded - the orientation
+  tag is acted on rather than thrown away, which is what otherwise leaves every
+  portrait lying down.
+- Nothing the camera wrote survives into the stored file. A photograph of an
+  animal carries where the animal is kept, and that does not belong in a file
+  that may be sent to a buyer.
+- What a file is, is decided by its first bytes and not by what the browser
+  called it: the same picture arrives as image/heic from a phone's library and
+  as application/octet-stream from its files app, and a type sent by the client
+  is not a check. A file over 15 MB, or a picture with more pixels than is
+  sensible to decode, is refused before anything is written.
+- Paperwork keeps the name the keeper gave it, because an invoice is looked for
+  by name; a photograph does not, because it is looked at.
+- When the storage share is not reachable the card still works: the gallery
+  says so in one line, the upload answers with a message rather than an error
+  page, and a photograph whose file has gone shows an empty frame instead of
+  disappearing from the record.
+- Media and backups now default to /share/herpkeeper, the one folder every
+  installation has, instead of a NAS share that has to be added first. A NAS is
+  still where they belong; it is now a change of one option rather than the
+  difference between working and not.
+- The request guard no longer reads a whole upload into memory to find the form
+  token. It reads the head of the body and leaves the rest in the stream, where
+  it is spooled to disk.
+
 ## 0.0.15
 
 - The breeding season: pairings, what was seen, eggs, and the hatch. A season

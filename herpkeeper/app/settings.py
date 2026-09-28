@@ -39,8 +39,12 @@ class Settings(BaseSettings):
     timezone: str = ""
     currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
     database_path: Path = Path("/data/herpkeeper.db")
-    media_path: Path = Path("/share/nas/herpkeeper/media")
-    backup_path: Path = Path("/share/nas/herpkeeper/backup")
+    # Only the Supervisor's own share is mapped into the add-on, so these
+    # default to a folder inside it. A NAS added as network storage appears
+    # under it as /share/<name>, and pointing these there is a change of one
+    # option rather than a default that fails on a fresh install.
+    media_path: Path = Path("/share/herpkeeper/media")
+    backup_path: Path = Path("/share/herpkeeper/backup")
     # The housing description is small and belongs where a keeper can drop a
     # file, which is not necessarily where the photos are kept.
     housing_file: Path = Path("/share/herpkeeper/housing.yaml")

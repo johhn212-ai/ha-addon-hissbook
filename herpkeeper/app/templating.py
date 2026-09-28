@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
 
 from app import __version__
-from app.enums import LengthMeasure, PreyState, SupplementKind
+from app.enums import DocumentKind, LengthMeasure, PreyState, SupplementKind
 from app.i18n import (
     DEFAULT_LANGUAGE,
     format_date,
@@ -23,6 +23,7 @@ from app.i18n import (
 from app.labels import (
     circuit_kind_label,
     compartment_kind_label,
+    document_kind_label,
     enclosure_kind_label,
     entity_role_label,
     entity_scope_label,
@@ -42,6 +43,7 @@ from app.labels import (
     supplement_kind_label,
     zygosity_label,
 )
+from app.media import FULL_EDGE_PX, MAX_BYTES
 from app.settings import get_settings
 from app.units import millimetres, range_label, tenths
 
@@ -105,9 +107,14 @@ def build_templates() -> Jinja2Templates:
         prey_state_label=prey_state_label,
         length_measure_label=length_measure_label,
         supplement_kind_label=supplement_kind_label,
+        document_kind_label=document_kind_label,
         length_measures=list(LengthMeasure),
         prey_states=list(PreyState),
         supplement_kinds=list(SupplementKind),
+        photo_kinds=[DocumentKind.PHOTO],
+        paper_kinds=[kind for kind in DocumentKind if kind is not DocumentKind.PHOTO],
+        full_edge_px=FULL_EDGE_PX,
+        max_upload_mb=MAX_BYTES // (1024 * 1024),
         gene_warning=gene_warning,
         tenths=tenths,
         range_label=range_label,

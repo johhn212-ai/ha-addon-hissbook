@@ -9,6 +9,7 @@ from app.enums import (
     AnimalStatus,
     CircuitKind,
     CompartmentKind,
+    DocumentKind,
     EnclosureKind,
     EntityRole,
     EntityScope,
@@ -326,3 +327,16 @@ def gene_warning(gene: Gene) -> str:
     if gene.super_wobble:
         parts.append(gettext(SUPER_WOBBLE_WARNING))
     return " ".join(parts)
+
+
+_DOCUMENT_KIND: Final[dict[DocumentKind, str]] = {
+    DocumentKind.PHOTO: N_("Photo"),
+    DocumentKind.ORIGIN: N_("Proof of origin"),
+    DocumentKind.INVOICE: N_("Invoice"),
+    DocumentKind.OTHER: N_("Other"),
+}
+
+
+def document_kind_label(kind: DocumentKind | str) -> str:
+    """Return the translated name of what an uploaded file is."""
+    return _from_value(_DOCUMENT_KIND, DocumentKind, kind)

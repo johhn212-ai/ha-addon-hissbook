@@ -59,6 +59,11 @@
         <span class="uid">{{ row.animal.uid }}</span>
         <span class="chip status-{{ row.animal.status.value }}">{{ status_label(row.animal.status) }}</span>
       </div>
+      {% if covers.get(row.animal.id) %}
+      <span class="card-thumb">
+        <img src="{{ path('media_thumb', document_id=covers[row.animal.id]) }}" loading="lazy" alt="">
+      </span>
+      {% endif %}
       <h2 class="card-title">{{ row.animal.name or row.morph }}</h2>
       {% if row.animal.name %}<p class="card-morph">{{ row.morph }}</p>{% endif %}
       <dl class="card-facts">
