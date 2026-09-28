@@ -103,8 +103,15 @@ and the boxes are named, so you move the animals first.
 Every box is named from the rack's pattern, so renaming the rack renames its
 boxes and printed labels stop matching. The screen says so before you save.
 
-Cabinets are still described in the file. Their measurements are what the
-elevations are drawn from.
+A cabinet has its own **Change** screen too: its outside measurements, its
+panels and plinth, and the compartments cut into it. The origin of a compartment
+is the inner bottom left corner and height grows upwards, the way a drawing is
+read. A cabinet will not shrink past its own compartments, and a compartment
+that holds an animal is not removed; a rack compartment is only detached, and
+the rack goes on existing.
+
+The file is still the fastest way to describe a whole collection at once. The
+screens are for correcting it afterwards.
 
 ## Upkeep
 

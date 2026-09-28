@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.22\n"
+"Project-Id-Version: HerpKeeper 0.0.23\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:46+0200\n"
+"POT-Creation-Date: 2026-09-28 04:59+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1172,6 +1172,12 @@ msgstr ""
 msgid "%(occupied)s of %(places)s"
 msgstr ""
 
+msgid "Change"
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
 msgid "Elevation"
 msgstr ""
 
@@ -1218,7 +1224,132 @@ msgstr ""
 msgid "bimetal"
 msgstr ""
 
-msgid "Change"
+#, python-format
+msgid "inside %(width)s × %(height)s mm"
+msgstr ""
+
+msgid "A cabinet needs a name."
+msgstr ""
+
+msgid "Another cabinet already has that name."
+msgstr ""
+
+msgid ""
+"A cabinet is between 100 and 10000 mm wide and between 100 and 5000 mm "
+"tall."
+msgstr ""
+
+msgid ""
+"The panels and the plinth have to leave an inside: at most 100 mm of "
+"panel, and less than the cabinet itself."
+msgstr ""
+
+msgid "A plinth is at most 500 mm."
+msgstr ""
+
+msgid "A depth is between 50 and 2000 mm."
+msgstr ""
+
+#, python-format
+msgid ""
+"These compartments would end up outside the cabinet: %(names)s. Move or "
+"remove them first."
+msgstr ""
+
+msgid "Pick what the compartment holds."
+msgstr ""
+
+msgid "That level and column already hold a compartment."
+msgstr ""
+
+msgid "A rack compartment needs a rack that is not already in a cabinet."
+msgstr ""
+
+#, python-format
+msgid "This compartment still holds an animal: %(names)s. Move it first."
+msgstr ""
+
+msgid "The change could not be saved."
+msgstr ""
+
+msgid "The cabinet itself"
+msgstr ""
+
+msgid ""
+"These are the figures every elevation is drawn from. They are the ones on"
+" the joinery drawing, in whole millimetres."
+msgstr ""
+
+msgid "Name of the cabinet"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Outside width in mm"
+msgstr ""
+
+msgid "Outside height in mm"
+msgstr ""
+
+msgid "Panel in mm"
+msgstr ""
+
+msgid "Plinth in mm"
+msgstr ""
+
+msgid "Depth at the front in mm"
+msgstr ""
+
+msgid "Depth at the back in mm"
+msgstr ""
+
+msgid "Where it stands"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid ""
+"The origin is the inner bottom left corner and height grows upwards, the "
+"way a drawing is read: the floor of a terrarium in the middle sits at "
+"1000 mm."
+msgstr ""
+
+msgid "From the corner"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Remove this compartment?"
+msgstr ""
+
+msgid "Nothing is cut into this cabinet yet."
+msgstr ""
+
+msgid "Rack, for a rack compartment"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Column"
+msgstr ""
+
+msgid "From the left in mm"
+msgstr ""
+
+msgid "From the floor in mm"
+msgstr ""
+
+msgid "Width in mm"
+msgstr ""
+
+msgid "Height in mm"
+msgstr ""
+
+msgid "Add compartment"
 msgstr ""
 
 msgid "A name is needed, without slashes, up to 64 characters."
@@ -1263,9 +1394,6 @@ msgstr ""
 msgid "That date cannot be read."
 msgstr ""
 
-msgid "The change could not be saved."
-msgstr ""
-
 msgid "The place itself"
 msgstr ""
 
@@ -1284,9 +1412,6 @@ msgstr ""
 msgid ""
 "The floor of a box in a rack comes from the column it sits in, so it is "
 "not typed here."
-msgstr ""
-
-msgid "Back"
 msgstr ""
 
 msgid "Target ranges"
@@ -1332,9 +1457,6 @@ msgstr ""
 msgid "Entity"
 msgstr ""
 
-msgid "Label"
-msgstr ""
-
 msgid "Attach"
 msgstr ""
 
@@ -1364,9 +1486,6 @@ msgid "Occupied"
 msgstr ""
 
 msgid "Free"
-msgstr ""
-
-msgid "Saved."
 msgstr ""
 
 msgid "Who lives here"
@@ -1529,9 +1648,6 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-msgid "Column"
-msgstr ""
-
 msgid "Width"
 msgstr ""
 
@@ -1623,9 +1739,6 @@ msgstr ""
 msgid "Position pattern"
 msgstr ""
 
-msgid "Where it stands"
-msgstr ""
-
 msgid ""
 "A column is one width of tub. Adding one adds a box on every shelf; "
 "removing one takes its boxes with it, unless an animal is in one of them."
@@ -1635,9 +1748,6 @@ msgid "Tub"
 msgstr ""
 
 msgid "Remove this column and its boxes?"
-msgstr ""
-
-msgid "Width in mm"
 msgstr ""
 
 msgid "Tub from the catalogue"

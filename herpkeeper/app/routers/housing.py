@@ -161,6 +161,7 @@ async def housing_cabinet(request: Request, session: SessionDep, cabinet_id: int
     view = elevation(session, cabinet)
     context = {
         "cabinet": cabinet,
+        "changed": bool(request.query_params.get("changed")),
         "room": session.get(Room, cabinet.room_id) if cabinet.room_id else None,
         "view": view,
         "drawing": cabinet_drawing(view, **_hrefs(request)),
