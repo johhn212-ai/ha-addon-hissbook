@@ -73,7 +73,12 @@
       </label>
       <label class="field-row">
         <span>{{ _("Code") }}</span>
+        {% if species and species.source.value == 'builtin' %}
+        <span class="static uid">{{ species.code }}</span>
+        <input type="hidden" name="code" value="{{ species.code }}">
+        {% else %}
         <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% endif %}
         {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
       </label>
       <label class="field-row">

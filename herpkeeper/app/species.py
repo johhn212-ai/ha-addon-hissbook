@@ -38,7 +38,9 @@ from app.models import (
     Gene,
     HousingRule,
     Species,
+    SpeciesDiet,
 )
+from app.seeding import DISMISSED_FEEDER, DISMISSED_SPECIES, dismiss
 
 # The order the care sheet reads in: what it is, where it lives, what it needs,
 # what it eats, what it stands on, how it is handled, what goes wrong, and how
@@ -176,7 +178,11 @@ def mark_customised(row: Species | FeederSpecies) -> None:
 
 
 def delete(session: Session, species: Species) -> bool:
-    """Take a species away, but only while nothing points at it."""
+    """Take a species away, but only while nothing points at it.
+
+    A shipped species is remembered as taken away, or the seed would put it
+    back at the next start along with everything the files say about it.
+    """
     if not entry_of(session, species).removable:
         return False
     for target in session.scalars(
@@ -185,6 +191,10 @@ def delete(session: Session, species: Species) -> bool:
         session.delete(target)
     for rule in session.scalars(select(HousingRule).where(HousingRule.species_id == species.id)):
         session.delete(rule)
+    for line in session.scalars(select(SpeciesDiet).where(SpeciesDiet.species_id == species.id)):
+        session.delete(line)
+    if species.source is RecordSource.BUILTIN:
+        dismiss(session, DISMISSED_SPECIES, species.code)
     session.delete(species)
     session.flush()
     return True
@@ -194,12 +204,15 @@ def delete_feeder(session: Session, species: FeederSpecies) -> bool:
     """Take a feeder species away, but only while no colony keeps it.
 
     The sizes go with it. A size with no species is a line on the stock screen
-    nothing can ever put a number against.
+    nothing can ever put a number against. A shipped one is remembered as taken
+    away, for the reason a shipped species is.
     """
     if not feeder_entry_of(session, species).removable:
         return False
     for item in session.scalars(select(FeederItem).where(FeederItem.species_id == species.id)):
         session.delete(item)
+    if species.source is RecordSource.BUILTIN:
+        dismiss(session, DISMISSED_FEEDER, species.code)
     session.delete(species)
     session.flush()
     return True

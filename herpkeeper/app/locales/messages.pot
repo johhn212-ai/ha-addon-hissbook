@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.26\n"
+"Project-Id-Version: HerpKeeper 0.0.28\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 15:59+0000\n"
+"POT-Creation-Date: 2026-09-28 17:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,15 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+msgid "Choose one of the offered verdicts."
+msgstr ""
+
+msgid "A note is at most 300 characters."
+msgstr ""
+
+msgid "A note needs a verdict to belong to. Choose one, or clear the note."
+msgstr ""
 
 msgid "The request could not be processed."
 msgstr ""
@@ -615,6 +624,54 @@ msgid "Roach"
 msgstr ""
 
 msgid "Cricket"
+msgstr ""
+
+msgid "Rodents"
+msgstr ""
+
+msgid "Birds"
+msgstr ""
+
+msgid "Larvae and worms"
+msgstr ""
+
+msgid "Crickets, roaches and locusts"
+msgstr ""
+
+msgid "Fish and aquatic prey"
+msgstr ""
+
+msgid "Eggs as food"
+msgstr ""
+
+msgid "Leafy greens and weeds"
+msgstr ""
+
+msgid "Other vegetables"
+msgstr ""
+
+msgid "Fruit"
+msgstr ""
+
+msgid "Flowers"
+msgstr ""
+
+msgid "Hay and dry grass"
+msgstr ""
+
+msgid "Prepared diet"
+msgstr ""
+
+msgid "Staple"
+msgstr ""
+
+msgid "Now and then"
+msgstr ""
+
+msgid "As a treat"
+msgstr ""
+
+msgid "Never"
 msgstr ""
 
 msgid "Normal"
@@ -1277,6 +1334,34 @@ msgstr ""
 msgid "Pair them"
 msgstr ""
 
+msgid "On the menu"
+msgstr ""
+
+msgid ""
+"The feed form offers what has a verdict here and nothing else, except "
+"what is marked never. A species with nothing written down is offered "
+"everything."
+msgstr ""
+
+msgid ""
+"A line you change becomes yours, and a new edition of the catalogue "
+"leaves it alone. A line you take off stays off."
+msgstr ""
+
+msgid ""
+"A note is written in the language the panel is in. The other language is "
+"kept as it was."
+msgstr ""
+
+msgid "How often"
+msgstr ""
+
+msgid "Not on the menu"
+msgstr ""
+
+msgid "Leave it"
+msgstr ""
+
 msgid "Add a feeder species"
 msgstr ""
 
@@ -1300,13 +1385,19 @@ msgstr ""
 msgid "What it is"
 msgstr ""
 
+msgid "Eaten as"
+msgstr ""
+
+msgid ""
+"What it is to the animal eating it decides which species it is offered "
+"to. Left empty, it is offered only to a species whose menu nobody has "
+"written down."
+msgstr ""
+
 msgid ""
 "How its stock is counted cannot change once it exists: every movement and"
 " every litter written against it was counted by the rule it had at the "
 "time."
-msgstr ""
-
-msgid "Leave it"
 msgstr ""
 
 msgid "Add a species"
@@ -1548,6 +1639,19 @@ msgid "Incubation warmth"
 msgstr ""
 
 msgid "Hatches after"
+msgstr ""
+
+msgid "Change the menu"
+msgstr ""
+
+msgid ""
+"The feed form offers what is listed here and nothing else, except what is"
+" marked never."
+msgstr ""
+
+msgid ""
+"Nobody has written down what it eats yet, so the feed form offers "
+"everything."
 msgstr ""
 
 msgid "Target warmth and humidity"
@@ -2603,7 +2707,17 @@ msgstr ""
 msgid "A length is between 1 and 10000 millimetres."
 msgstr ""
 
-msgid "A feeding is between 1 and 20 prey items."
+msgid ""
+"That many cannot be one feeding: up to 20 whole prey, or up to 200 "
+"insects."
+msgstr ""
+
+msgid ""
+"This species does not eat that. If yours does, add it to the species' "
+"menu in the catalogue."
+msgstr ""
+
+msgid "The size chosen is not of the food chosen."
 msgstr ""
 
 msgid ""
@@ -2659,22 +2773,10 @@ msgstr ""
 msgid "Something else"
 msgstr ""
 
-msgid "Length in millimetres"
+msgid "Food"
 msgstr ""
 
-msgid "Measured as"
-msgstr ""
-
-msgid "Symptom"
-msgstr ""
-
-msgid "Treatment"
-msgstr ""
-
-msgid "Prey"
-msgstr ""
-
-msgid "mouse, medium"
+msgid "Feeder size"
 msgstr ""
 
 msgid "Count"
@@ -2683,16 +2785,34 @@ msgstr ""
 msgid "Offered"
 msgstr ""
 
+msgid "Insects dusted with"
+msgstr ""
+
+msgid "What exactly"
+msgstr ""
+
 msgid "Taken"
 msgstr ""
 
-msgid "took"
+msgid "Carapace length in millimetres"
 msgstr ""
 
-msgid "refused"
+msgid "Length in millimetres"
+msgstr ""
+
+msgid "Symptom"
+msgstr ""
+
+msgid "Treatment"
 msgstr ""
 
 msgid "prey"
+msgstr ""
+
+msgid "dusted with"
+msgstr ""
+
+msgid "refused"
 msgstr ""
 
 msgid "in one piece"

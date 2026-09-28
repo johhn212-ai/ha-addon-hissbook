@@ -1,0 +1,532 @@
+# What each shipped species makes of each group of food.
+#
+# staple: the base of the diet. occasional: offered now and then. treat: rarely.
+# never: a group a keeper might reach for, left out on purpose - the note says why.
+#
+# A species' lines are a closed list: the feed form offers what they name and
+# nothing else, so a group with no line is not offered either. A species with no
+# lines at all is offered everything, because nobody has said what it eats.
+#
+# The verdict is on the group, not on a single food, so a feeder added later
+# arrives with an answer. The notes say what the verdict rests on; every one was
+# read in at least two independent sources.
+#
+# A line saved from the panel belongs to the keeper, and the seed leaves it alone.
+
+python_regius:
+- group: rodent
+  role: staple
+  note:
+    cs: Rozmražené myši nebo potkani o obvodu nepřesahujícím nejsilnější místo těla hada.
+    en: Thawed mice or rats no thicker than the snake's widest point.
+
+pantherophis_guttatus:
+- group: rodent
+  role: staple
+- group: bird
+  role: occasional
+- group: egg
+  role: occasional
+  note:
+    cs: Ve volné přírodě bere i ptačí vejce; v zajetí jde o zpestření, ne o základ.
+    en: Takes bird eggs in the wild; in captivity this is variety, not a staple.
+
+lampropeltis_californiae:
+- group: rodent
+  role: staple
+- group: bird
+  role: occasional
+- group: egg
+  role: occasional
+  note:
+    cs: Ve volné přírodě bere ptačí, hadí i želví vejce.
+    en: In the wild it takes bird, snake and turtle eggs.
+
+boa_constrictor_imperator:
+- group: rodent
+  role: staple
+  note:
+    cs: Dorůstající zvířata přecházejí z myší na potkany a králíky o obvodu odpovídajícím
+      nejsilnějšímu místu těla.
+    en: Growing animals move from mice to rats and rabbits matched to the snake's mid-body
+      girth.
+- group: bird
+  role: occasional
+
+thamnophis_sirtalis:
+- group: rodent
+  role: staple
+  note:
+    cs: Rozmražené myši jsou základem složky potravy tvořené celými obratlovci.
+    en: Thawed mice form the backbone of the whole-vertebrate part of the diet.
+- group: aquatic
+  role: staple
+  note:
+    cs: Celé ryby, zejména losos a pstruh, které mají nízký obsah thiaminázy. Ryby bohaté
+      na thiaminázu způsobují nedostatek vitaminu B1 s neurologickými příznaky.
+    en: Whole fish, especially salmon and trout, which are low in thiaminase. Thiaminase-rich
+      fish cause vitamin B1 deficiency with neurological signs.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Žížaly z chovu (skupina zahrnuje i další bezobratlé s měkkým tělem); nikdy nepoužívejte
+      žížaly ze zahrady – kvůli parazitům a pesticidům.
+    en: Captive-bred earthworms (this group also covers soft-bodied invertebrates); never
+      garden worms, because of parasites and pesticides.
+
+pogona_vitticeps:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, švábi a saranče tvoří základ živočišné složky. U dospělců podíl hmyzu klesá
+      zhruba na 20–30 % příjmu.
+    en: Crickets, roaches and locusts form the animal component. In adults insects drop to
+      roughly 20-30% of intake.
+- group: greens
+  role: staple
+  note:
+    cs: Listová zelenina denně; u dospělců 70–80 % denní dávky. Vhodné jsou druhy s příznivým
+      poměrem Ca:P.
+    en: Leafy greens daily; 70-80% of the adult ration. Choose species with a favourable Ca:P
+      ratio.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Mouční červi a zavíječ voskový jsou tučné; podávat jen zřídka.
+    en: Mealworms and waxworms are fatty; offer sparingly.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Dýně, mrkev a paprika jako doplněk k listové zelenině.
+    en: Squash, carrot and bell pepper as a supplement to leafy greens.
+- group: fruit
+  role: treat
+  note:
+    cs: Ovoce jen výjimečně – vysoký obsah cukru a nepříznivý poměr Ca:P.
+    en: Fruit only rarely - high sugar and an unfavourable Ca:P ratio.
+
+eublepharis_macularius:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci a švábi (např. Blaptica dubia) tvoří základ. Kořist by neměla být širší než
+      polovina šířky hlavy.
+    en: Crickets and roaches (e.g. Blaptica dubia) are the staple. Prey should be no wider
+      than half the head width.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Housenky bource morušového, larvy bráněnky a mouční červi jako zpestření; larvy zavíječe
+      voskového jsou velmi tučné a hodí se jen jako výjimečný pamlsek.
+    en: Silkworms, black soldier fly larvae and mealworms add variety; waxworms are very fatty
+      and belong to rare treats.
+- group: rodent
+  role: treat
+  note:
+    cs: Novorozená myš (holátko) jen příležitostně, zpravidla pro samice vyčerpané snůškou.
+      Není součástí běžné dávky.
+    en: A newborn pinky mouse only occasionally, typically for females depleted after laying.
+      Not part of the routine ration.
+- group: greens
+  role: never
+  note:
+    cs: Gekončík je striktní hmyzožravec a rostlinnou potravu netráví.
+    en: The leopard gecko is a strict insectivore and cannot digest plant matter.
+
+correlophus_ciliatus:
+- group: pellet
+  role: staple
+  note:
+    cs: Komerční prášková směs pro pagekony (CGD) rozmíchaná s vodou je plnohodnotné základní
+      krmivo a pokrývá potřebu vápníku i vitaminů.
+    en: A commercial powdered crested gecko diet (CGD) mixed with water is a complete staple
+      and covers calcium and vitamin needs.
+- group: insect_hard
+  role: occasional
+  note:
+    cs: Cvrčci nebo švábi jednou až dvakrát týdně jako doplněk k práškové směsi; posypávejte
+      je vápníkem.
+    en: Crickets or roaches once or twice weekly alongside the powdered diet; dust with calcium.
+- group: fruit
+  role: treat
+  note:
+    cs: Čerstvé ovocné pyré jen výjimečně – nenahrazuje komerční směs a narušuje poměr Ca:P.
+    en: Fresh fruit puree only rarely - it does not replace the commercial diet and skews
+      the Ca:P ratio.
+
+chamaeleo_calyptratus:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, saranče a švábi tvoří základ. Kořist by neměla být větší než šířka hlavy mezi
+      očima.
+    en: Crickets, locusts and roaches form the staple. Prey should not exceed the width of
+      the head between the eyes.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Housenky bource morušového a larvy bráněnky zpestřují dávku a mají příznivější složení
+      než mouční červi.
+    en: Silkworms and black soldier fly larvae add variety and have a better profile than
+      mealworms.
+- group: greens
+  role: occasional
+  note:
+    cs: Na rozdíl od většiny chameleonů přijímá chameleon jemenský i rostlinnou potravu –
+      listy a jemnou zeleninu. Je to zdroj vody a vlákniny.
+    en: Unlike most chameleons, the veiled will take plant matter - leaves and tender vegetables.
+      It is a source of water and fibre.
+- group: flower
+  role: occasional
+  note:
+    cs: Květy ibišku a pampelišky jsou přirozenou a bezpečnou součástí dávky.
+    en: Hibiscus and dandelion flowers are a natural and safe part of the diet.
+
+tiliqua_scincoides:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Švábi, cvrčci a hlemýždi jsou přirozenou živočišnou složkou. U mláďat tvoří hmyz asi
+      polovinu dávky.
+    en: Roaches, crickets and snails are the natural animal component. In juveniles insects
+      make up about half the ration.
+- group: greens
+  role: staple
+  note:
+    cs: Listová zelenina tvoří zhruba 45–60 % dávky dospělého zvířete. Vybírejte druhy s příznivým
+      poměrem Ca:P.
+    en: Leafy greens make up roughly 45-60% of the adult ration. Choose species with a favourable
+      Ca:P ratio.
+- group: rodent
+  role: occasional
+  note:
+    cs: Holátka jako zdroj bílkovin, ne jako pravidelná složka – obsah tuku vede k obezitě.
+    en: Pinky mice as a protein source rather than a regular item - the fat content leads
+      to obesity.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Dýně, mrkev a paprika doplňují listovou zeleninu.
+    en: Squash, carrot and bell pepper supplement the leafy greens.
+- group: fruit
+  role: occasional
+  note:
+    cs: Bobule a měkké ovoce jsou součástí potravy ve volné přírodě; v zajetí je omezte zhruba
+      na 10 % dávky.
+    en: Berries and soft fruit are part of the wild diet; in captivity keep them to about
+      10% of the ration.
+
+testudo_hermanni:
+- group: greens
+  role: staple
+  note:
+    cs: 'Základ tvoří planě rostoucí byliny: pampeliška, jitrocel, jetel, mléč, řebříček.
+      Mají vysoký obsah vlákniny a vápníku.'
+    en: 'Wild weeds form the base of the diet: dandelion, plantain, clover, sow thistle, yarrow.
+      High in fibre and calcium.'
+- group: flower
+  role: staple
+  note:
+    cs: Květy pampelišky, jetele, ibišku a slézu jsou přirozenou a ochotně přijímanou složkou.
+    en: Dandelion, clover, hibiscus and mallow flowers are a natural and readily accepted
+      component.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Listová zelenina jen doplňkově. Špenát, mangold a brukvovitou zeleninu omezte kvůli
+      šťavelanům a goitrogenům.
+    en: Leafy vegetables only as a supplement. Limit spinach, chard and brassicas because
+      of oxalates and goitrogens.
+- group: hay
+  role: occasional
+  note:
+    cs: Luční seno doplňuje vlákninu hlavně v zimě, kdy je čerstvých bylin nedostatek.
+    en: Meadow hay supplements fibre mainly in winter, when fresh weeds are scarce.
+- group: pellet
+  role: occasional
+  note:
+    cs: Komerční granule pro suchozemské želvy na bázi trav lze použít jako doplněk, ne jako
+      základ.
+    en: Grass-based commercial tortoise pellets can be used as a supplement, not as the base
+      of the diet.
+- group: fruit
+  role: treat
+  note:
+    cs: Ovoce není běžnou součástí potravy druhu; podávejte ho nanejvýš výjimečně a v malém
+      množství.
+    en: Fruit is not a normal part of the diet; offer at most rarely and in small amounts.
+- group: insect_soft
+  role: never
+  note:
+    cs: V zajetí se druh krmí jako striktně býložravý. Živočišná bílkovina vede k pyramidování
+      krunýře a k poškození ledvin.
+    en: In captivity the species is managed as a strict herbivore. Animal protein causes shell
+      pyramiding and renal damage.
+
+testudo_graeca:
+- group: greens
+  role: staple
+  note:
+    cs: 'Planě rostoucí byliny s vysokým obsahem vlákniny: pampeliška, jitrocel, jetel, mléč,
+      čekanka.'
+    en: 'High-fibre wild weeds: dandelion, plantain, clover, sow thistle, chicory.'
+- group: flower
+  role: staple
+  note:
+    cs: Květy bylin a jedlých okrasných rostlin jsou přirozenou složkou potravy.
+    en: Weed and edible ornamental flowers are a natural dietary component.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Listová zelenina pouze doplňkově; špenát, mangold a brukvovitou zeleninu omezte.
+    en: Leafy vegetables only as a supplement; limit spinach, chard and brassicas.
+- group: hay
+  role: occasional
+  note:
+    cs: Luční seno jako zdroj vlákniny mimo vegetační sezonu.
+    en: Meadow hay as a fibre source outside the growing season.
+- group: pellet
+  role: occasional
+  note:
+    cs: Granule na bázi trav pro suchozemské želvy jen jako doplněk.
+    en: Grass-based tortoise pellets as a supplement only.
+- group: fruit
+  role: treat
+  note:
+    cs: Nanejvýš výjimečně a v malém množství; vysoký obsah cukru narušuje střevní mikroflóru.
+    en: At most rarely and in small amounts; the sugar load disrupts gut flora.
+- group: insect_soft
+  role: never
+  note:
+    cs: V zajetí se druh krmí jako striktně býložravý; živočišná bílkovina poškozuje ledviny
+      a způsobuje pyramidování krunýře.
+    en: Managed as a strict herbivore in captivity; animal protein damages the kidneys and
+      causes pyramiding.
+
+stigmochelys_pardalis:
+- group: greens
+  role: staple
+  note:
+    cs: Širokolisté plevele a tmavě zelená listová zelenina bohatá na vápník.
+    en: Broad-leaved weeds and dark leafy greens high in calcium.
+- group: hay
+  role: staple
+  note:
+    cs: Travní seno je základem jídelníčku; poskytuje vlákninu potřebnou pro správné kvašení
+      v tlustém střevě.
+    en: Grass hay is the base of the diet, supplying the fibre needed for correct hindgut
+      fermentation.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Jen doplňkově; omezte špenát (šťavelany) a brukvovitou zeleninu (goitrogeny) a nepodávejte
+      ledový salát.
+    en: Supplement only; limit spinach (oxalates) and brassicas (goitrogens) and avoid iceberg
+      lettuce.
+- group: flower
+  role: occasional
+  note:
+    cs: Květy plevelů a jedlých okrasných rostlin jako zpestření.
+    en: Weed and edible ornamental flowers add variety.
+- group: pellet
+  role: occasional
+  note:
+    cs: Granule na bázi trav jako doplněk, zejména mimo vegetační sezonu.
+    en: Grass-based pellets as a supplement, especially outside the growing season.
+- group: fruit
+  role: treat
+  note:
+    cs: Savanový druh; ovoce není součástí přirozené potravy a podává se nanejvýš výjimečně.
+    en: A savannah species; fruit is not part of the natural diet and is offered at most exceptionally.
+- group: insect_soft
+  role: never
+  note:
+    cs: Rostlinná složka tvoří kolem 98 % přirozené potravy; živočišná bílkovina vede k pyramidování
+      a k onemocnění ledvin.
+    en: Plant material makes up around 98 % of the natural diet; animal protein causes pyramiding
+      and renal disease.
+
+centrochelys_sulcata:
+- group: greens
+  role: staple
+  note:
+    cs: Trávy a širokolisté plevele, ve venkovním výběhu přímá pastva na trávníku.
+    en: Grasses and broad-leaved weeds, with direct grazing on a lawn when housed outdoors.
+- group: hay
+  role: staple
+  note:
+    cs: Travní seno tvoří většinu potravy; druh je pastevec s vysokou potřebou vlákniny.
+    en: Grass hay makes up most of the diet; this is a grazer with a high fibre requirement.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Listová zelenina jen doplňkově; šťavnatá zelenina s nízkým obsahem vlákniny se nehodí.
+    en: Leafy vegetables only as a supplement; watery low-fibre vegetables are unsuitable.
+- group: flower
+  role: occasional
+  note:
+    cs: Květy plevelů a jedlých okrasných rostlin jako doplněk.
+    en: Weed and edible ornamental flowers as a supplement.
+- group: pellet
+  role: occasional
+  note:
+    cs: Granule na bázi trav jako doplněk mimo vegetační sezonu.
+    en: Grass-based pellets as a supplement outside the growing season.
+- group: insect_soft
+  role: never
+  note:
+    cs: Přebytek živočišné bílkoviny vede k rychlému růstu, pyramidování krunýře a poškození
+      ledvin.
+    en: Excess animal protein causes rapid growth, shell pyramiding and renal damage.
+- group: fruit
+  role: never
+  note:
+    cs: Sahelský pastevec; cukry z ovoce narušují kvašení v tlustém střevě a vyvolávají průjmy.
+    en: A Sahelian grazer; the sugars in fruit disrupt hindgut fermentation and cause diarrhoea.
+
+trachemys_scripta_elegans:
+- group: greens
+  role: staple
+  note:
+    cs: U dospělých zvířat tvoří rostlinná složka nejméně polovinu potravy – vodní rostliny
+      a listová zelenina.
+    en: In adults, plant material makes up at least half the diet — aquatic plants and leafy
+      greens.
+- group: pellet
+  role: staple
+  note:
+    cs: Komerční granule pro vodní želvy, nejvýše čtvrtina denní dávky.
+    en: Commercial aquatic turtle pellets, at most a quarter of the daily ration.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Žížaly a larvy hmyzu jako součást živočišné složky, ne jako základ.
+    en: Earthworms and insect larvae as part of the animal share, not as a base.
+- group: aquatic
+  role: occasional
+  note:
+    cs: Ryby a vodní bezobratlí, nejvýše čtvrtina dávky; mláďata přijímají více živočišné
+      potravy než dospělci.
+    en: Fish and aquatic invertebrates at most a quarter of the ration; juveniles take more
+      animal matter than adults.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Tmavě zelená listová zelenina; ledový salát nemá výživovou hodnotu.
+    en: Dark leafy vegetables; iceberg lettuce has no nutritional value.
+- group: fruit
+  role: treat
+  note:
+    cs: Jen výjimečně a v malém množství.
+    en: Only occasionally and in small amounts.
+
+ambystoma_mexicanum:
+- group: insect_soft
+  role: staple
+  note:
+    cs: Žížaly nakrájené na kousky odpovídající šířce hlavy jsou základem krmné dávky.
+    en: Earthworm sections sized to the width of the head form the basis of the ration.
+- group: aquatic
+  role: occasional
+  note:
+    cs: Nitěnky, patentky a žábronožky doplňují jídelníček; živé krmné rybky mohou zanést
+      parazity.
+    en: Blackworms, bloodworms and brine shrimp supplement the diet; live feeder fish can
+      introduce parasites.
+- group: pellet
+  role: occasional
+  note:
+    cs: Klesající granule pro axolotly nebo lososové granule slouží jako doplněk, ne jako
+      výhradní krmivo.
+    en: Sinking axolotl or salmon pellets serve as a supplement, not as the sole food.
+
+ceratophrys_ornata:
+- group: insect_soft
+  role: staple
+  note:
+    cs: Žížaly, dendrobeny a housenky bource morušového tvoří základ; jsou dobře stravitelné
+      a obsahují málo chitinu.
+    en: Earthworms, dendrobaenas and silkworms form the base — digestible and low in chitin.
+- group: insect_hard
+  role: occasional
+  note:
+    cs: Švábi a cvrčci se podávají posypaní vápníkem s vitaminem D3.
+    en: Roaches and crickets are offered dusted with calcium plus vitamin D3.
+- group: rodent
+  role: treat
+  note:
+    cs: Myší holata nejvýše jednou měsíčně – častější podávání vede k obezitě a onemocnění
+      jater.
+    en: Pinky mice no more than once a month; more often leads to obesity and liver disease.
+
+ranoidea_caerulea:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, švábi a saranče posypaní vápníkem s D3 dvakrát až třikrát týdně, multivitamin
+      jednou týdně.
+    en: Crickets, roaches and locusts dusted with calcium plus D3 two to three times a week,
+      multivitamin weekly.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Žížaly, dendrobeny a housenky bource morušového jako zpestření; larvy zavíječe voskového
+      jen výjimečně – jsou velmi tučné.
+    en: Earthworms, dendrobaenas and silkworms for variety; waxworms only rarely — they are
+      very fatty.
+
+tliltocatl_albopilosus:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Švábi a cvrčci o velikosti nepřesahující délku zadečku sklípkana.
+    en: Roaches and crickets no larger than the spider's abdomen.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Mouční červi nebo larvy zavíječe voskového jen občas – jsou tučné a mouční červi se
+      dokážou zahrabat do substrátu.
+    en: Mealworms or waxworms only occasionally — they are fatty, and mealworms can burrow
+      into the substrate.
+- group: rodent
+  role: never
+  note:
+    cs: Obratlovčí kořist je zbytečná, znečišťuje terárium a kořist větší než zadeček může
+      sklípkana poranit.
+    en: Vertebrate prey is unnecessary, fouls the enclosure, and prey larger than the abdomen
+      can injure the spider.
+
+archispirostreptus_gigas:
+- group: greens
+  role: staple
+  note:
+    cs: Tlející listí a trouch tvrdých listnáčů jsou základní potravou a musí být v teráriu
+      trvale k dispozici.
+    en: Decaying hardwood leaf litter and rotted wood are the basic food and must be available
+      at all times.
+- group: vegetable
+  role: staple
+  note:
+    cs: Okurka, mrkev, batáty a listová zelenina jako doplněk; zbytky se odstraňují dříve,
+      než zplesniví.
+    en: Cucumber, carrot, sweet potato and leafy greens as a supplement; remove leftovers
+      before they mould.
+- group: fruit
+  role: occasional
+  note:
+    cs: Jablko, pomeranč nebo hroznové víno jen v malém množství – cukr láká octomilky a hrbilky.
+    en: Apple, orange or grapes in small amounts only — the sugar attracts fruit flies and
+      phorid flies.
+
+scolopendra_dehaani:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Švábi, cvrčci a larvy potemníka tvoří základ; ve volné přírodě loví hmyz a pavouky.
+    en: Roaches, crickets and mealworms are the staple; the wild diet is insects and spiders.
+- group: rodent
+  role: occasional
+  note:
+    cs: Myší holata nejvýše přibližně jednou měsíčně; v přírodě druh loví i drobné obratlovce.
+    en: Pinky mice roughly once a month at most; the species does take small vertebrates in
+      the wild.

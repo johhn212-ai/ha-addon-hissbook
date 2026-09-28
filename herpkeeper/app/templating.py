@@ -36,6 +36,7 @@ from app.labels import (
     cites_label,
     colony_kind_label,
     compartment_kind_label,
+    diet_role_label,
     document_kind_label,
     enclosure_kind_label,
     entity_role_label,
@@ -44,6 +45,7 @@ from app.labels import (
     event_type_label,
     experience_label,
     feeder_kind_label,
+    food_group_label,
     gene_warning,
     length_measure_label,
     maintenance_action_label,
@@ -156,5 +158,7 @@ def build_templates() -> Jinja2Templates:
         record_source_label=record_source_label,
         care_section_label=care_section_label,
         feeder_kind_label=feeder_kind_label,
+        food_group_label=food_group_label,
+        diet_role_label=diet_role_label,
     )
     return Jinja2Templates(env=environment, context_processors=[_request_context])

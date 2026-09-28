@@ -4,8 +4,13 @@
 # kind decides how the stock is counted. A rodent is counted by the litter,
 # because a litter is what ages from one size into the next. A roach bin and a
 # box of bought crickets are counted by the movements written against each size.
+#
+# food_group is what the feeder is to the animal eating it, which is how a diet
+# is written (species_diet.yaml). It is not the same question as kind: a
+# mealworm is counted like a roach and eaten like a larva.
 - code: mastomys_natalensis
   kind: rodent
+  food_group: rodent
   latin: Mastomys natalensis
   name:
     en: Natal multimammate mouse
@@ -13,6 +18,7 @@
 
 - code: blaptica_dubia
   kind: roach
+  food_group: insect_hard
   latin: Blaptica dubia
   name:
     en: Dubia roach
@@ -22,6 +28,7 @@
 # sizes and the age of the batch, so the species is left open.
 - code: cricket
   kind: cricket
+  food_group: insect_hard
   name:
     en: Cricket
     cs: Cvrček

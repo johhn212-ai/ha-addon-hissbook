@@ -2,13 +2,16 @@
 {% macro reason(code) %}
 {% if code == 'weight' %}{{ _("A weight is between 1 and 20000 grams.") }}
 {% elif code == 'length' %}{{ _("A length is between 1 and 10000 millimetres.") }}
-{% elif code == 'count' %}{{ _("A feeding is between 1 and 20 prey items.") }}
+{% elif code == 'count' %}{{ _("That many cannot be one feeding: up to 20 whole prey, or up to 200 insects.") }}
+{% elif code == 'diet' %}{{ _("This species does not eat that. If yours does, add it to the species' menu in the catalogue.") }}
+{% elif code == 'feeder' %}{{ _("The size chosen is not of the food chosen.") }}
 {% elif code == 'undo_late' %}{{ _("This entry is too old to be taken back. Remove it from the timeline instead.") }}
 {% elif code %}{{ _("This entry is not complete.") }}
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
+{% macro quick_log(animal, species=none, menu=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
+{% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
 
@@ -49,6 +52,8 @@
   <div class="inline-error" role="alert"><span>{{ reason(failure) }}</span></div>
   {% endif %}
 
+  {# One tap records the staple of the species' diet. What exactly, and how
+     many, is the longer form further down. #}
   <div class="taps">
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -62,11 +67,13 @@
       <input type="hidden" name="accepted" value="false">
       <button class="tap refused" type="submit">{{ _("Refused") }}</button>
     </form>
+    {% if species is none or species.sheds %}
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="type" value="shed">
       <button class="tap" type="submit">{{ _("Shed") }}</button>
     </form>
+    {% endif %}
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="type" value="defecation">
@@ -96,24 +103,90 @@
     <button class="button" type="submit">{{ _("Record") }}</button>
   </form>
 
-  <details class="more">
+  <details class="more"{% if failed == 'feed' %} open{% endif %}>
     <summary>{{ _("Something else") }}</summary>
+
+    {% if menu %}
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="feed">
+      <label class="field">
+        <span>{{ _("Food") }}</span>
+        <select name="food_group">
+          {% if not menu.known %}<option value="">—</option>{% endif %}
+          {% for offer in menu.offers %}
+          <option value="{{ offer.group.value }}" {% if offer.group == menu.default %}selected{% endif %}>
+            {{ food_group_label(offer.group) }}{% if offer.role and offer.role.value != 'staple' %} · {{ diet_role_label(offer.role)|lower }}{% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+      {% if menu.feeders %}
+      <label class="field">
+        <span>{{ _("Feeder size") }}</span>
+        <select name="feeder_item_id">
+          <option value="">—</option>
+          {% for choice in menu.feeders %}
+          <optgroup label="{{ local_text(choice.species.name_i18n) }}">
+            {% for item in choice.items %}
+            <option value="{{ item.id }}">{{ local_text(item.name_i18n) }}</option>
+            {% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      {% if menu.counted %}
+      <label class="field">
+        <span>{{ _("Count") }}</span>
+        <input type="number" name="count" inputmode="numeric" min="1" max="{{ menu.most }}" value="1">
+      </label>
+      {% endif %}
+      {% if menu.prey %}
+      <label class="field">
+        <span>{{ _("Offered") }}</span>
+        <select name="prey_state">
+          {% for state in prey_states %}
+          <option value="{{ state.value }}">{{ prey_state_label(state) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      {% if menu.insects %}
+      <label class="field">
+        <span>{{ _("Insects dusted with") }}</span>
+        <select name="dusted">
+          <option value="">—</option>
+          {% for kind in supplement_kinds %}
+          <option value="{{ kind.value }}">{{ supplement_kind_label(kind) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      <label class="field">
+        <span>{{ _("What exactly") }}</span>
+        <input type="text" name="prey" maxlength="200">
+      </label>
+      <label class="field">
+        <span>{{ _("Taken") }}</span>
+        <select name="accepted">
+          <option value="true">{{ _("yes") }}</option>
+          <option value="false">{{ _("no") }}</option>
+        </select>
+      </label>
+      <button class="button" type="submit">{{ _("Record") }}</button>
+    </form>
+    {% endif %}
 
     <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="type" value="length">
       <label class="field">
-        <span>{{ _("Length in millimetres") }}</span>
+        <span>{% if chelonian %}{{ _("Carapace length in millimetres") }}{% else %}{{ _("Length in millimetres") }}{% endif %}</span>
         <input type="number" name="mm" inputmode="numeric" min="1" max="10000" required>
       </label>
-      <label class="field">
-        <span>{{ _("Measured as") }}</span>
-        <select name="measure">
-          {% for measure in length_measures %}
-          <option value="{{ measure.value }}">{{ length_measure_label(measure) }}</option>
-          {% endfor %}
-        </select>
-      </label>
+      {# A tortoise is measured along the shell, anything else nose to tail. #}
+      <input type="hidden" name="measure" value="{{ 'scl' if chelonian else 'total' }}">
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
 
@@ -144,45 +217,24 @@
       </label>
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
-
-    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <input type="hidden" name="type" value="feed">
-      <label class="field">
-        <span>{{ _("Prey") }}</span>
-        <input type="text" name="prey" maxlength="200" placeholder="{{ _("mouse, medium") }}">
-      </label>
-      <label class="field narrow">
-        <span>{{ _("Count") }}</span>
-        <input type="number" name="count" inputmode="numeric" min="1" max="20" value="1">
-      </label>
-      <label class="field">
-        <span>{{ _("Offered") }}</span>
-        <select name="prey_state">
-          {% for state in prey_states %}
-          <option value="{{ state.value }}">{{ prey_state_label(state) }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <label class="field narrow">
-        <span>{{ _("Taken") }}</span>
-        <select name="accepted">
-          <option value="true">{{ _("yes") }}</option>
-          <option value="false">{{ _("no") }}</option>
-        </select>
-      </label>
-      <button class="button" type="submit">{{ _("Record") }}</button>
-    </form>
   </details>
 </section>
 {% endmacro %}
 
 {% macro entry_line(entry) %}
 {%- if entry.type.value == 'feed' -%}
-  {% if entry.payload.get('accepted', true) %}{{ _("took") }}{% else %}{{ _("refused") }}{% endif %}
-  {{ entry.payload.get('count', 1) }}×
-  {{ entry.payload.get('prey') or _("prey") }}
-  <span class="muted">({{ prey_state_label(entry.payload.get('prey_state', 'frozen_thawed')) }})</span>
+  {# What was fed comes first and needs no verb: "took leafy greens" would have
+     to decline the label and know the animal's sex to say it in Czech. A feed
+     that was refused says so at the end. Every later piece opens with its own
+     space, because the environment trims the line break after a tag. #}
+  {% set fed = entry.payload %}
+  {% set named = feeders_named.get(fed.get('feeder_item_id')) if feeders_named is defined else none %}
+  {% if fed.get('count') %}{{ fed.get('count') }}× {% endif %}
+  {%- if named %}{{ local_text(named.species.name_i18n) }} {{ local_text(named.item.name_i18n) }}{% elif fed.get('food_group') %}{{ food_group_label(fed.get('food_group')) }}{% elif fed.get('prey') %}{{ fed.get('prey') }}{% else %}{{ _("prey") }}{% endif %}
+  {% if fed.get('prey') and (named or fed.get('food_group')) %} <span class="muted">· {{ fed.get('prey') }}</span>{% endif %}
+  {% if fed.get('prey_state') %} <span class="muted">({{ prey_state_label(fed.get('prey_state')) }})</span>{% endif %}
+  {% if fed.get('dusted') %} <span class="muted">· {{ _("dusted with") }} {% for kind in fed.get('dusted') %}{{ supplement_kind_label(kind) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+  {% if not fed.get('accepted', true) %} · {{ _("refused") }}{% endif %}
 {%- elif entry.type.value == 'weight' -%}
   <span class="uid">{{ entry.payload.get('grams') }} g</span>
 {%- elif entry.type.value == 'length' -%}

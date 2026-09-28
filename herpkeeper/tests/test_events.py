@@ -73,7 +73,7 @@ def test_the_refusal_says_which_figure_was_wrong() -> None:
     with pytest.raises(EventError) as length:
         validate_payload(EventType.LENGTH, {"mm": "0"})
     with pytest.raises(EventError) as count:
-        validate_payload(EventType.FEED, {"count": "99"})
+        validate_payload(EventType.FEED, {"count": "999"})
 
     assert weight.value.reason == REASON_WEIGHT
     assert length.value.reason == REASON_LENGTH
@@ -99,12 +99,28 @@ def test_a_feeding_keeps_what_was_offered_and_whether_it_was_taken() -> None:
     }
 
 
-def test_a_feeding_with_nothing_said_is_one_thawed_item_taken() -> None:
-    assert validate_payload(EventType.FEED, {}) == {
-        "count": 1,
+def test_a_feeding_with_nothing_said_says_only_that_it_was_taken() -> None:
+    """What was fed, and how many, is the diet's to fill in, not the payload's."""
+    assert validate_payload(EventType.FEED, {}) == {"accepted": True}
+
+
+def test_a_feeding_keeps_each_supplement_once() -> None:
+    payload = validate_payload(
+        EventType.FEED,
+        {"food_group": "insect_hard", "count": "40", "dusted": ["calcium", "d3", "calcium"]},
+    )
+
+    assert payload == {
         "accepted": True,
-        "prey_state": PreyState.FROZEN_THAWED.value,
+        "food_group": "insect_hard",
+        "count": 40,
+        "dusted": [SupplementKind.CALCIUM.value, SupplementKind.D3.value],
     }
+
+
+def test_a_feeding_dusted_with_what_nobody_gives_is_refused() -> None:
+    with pytest.raises(EventError):
+        validate_payload(EventType.FEED, {"dusted": ["coffee"]})
 
 
 def test_a_length_needs_a_measure_it_knows() -> None:

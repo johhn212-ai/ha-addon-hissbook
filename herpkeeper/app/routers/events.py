@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
 from starlette.exceptions import HTTPException
 
+from app import diet
 from app import events as service
 from app.db import get_db_session
 from app.enums import EventType
@@ -42,8 +43,15 @@ def _animal(session: Session, animal_id: int) -> Animal:
 
 def _payload_from(kind: EventType, form: FormData) -> dict[str, Any]:
     """Pick out of the form only what this kind of event carries."""
-    fields = service.PAYLOADS[kind].model_fields
-    return {name: form.get(name) for name in fields if form.get(name) is not None}
+    payload: dict[str, Any] = {}
+    for name in service.PAYLOADS[kind].model_fields:
+        if name in service.LISTS:
+            values = [value for value in form.getlist(name) if value]
+            if values:
+                payload[name] = values
+        elif form.get(name) is not None:
+            payload[name] = form.get(name)
+    return payload
 
 
 def _back_to(request: Request, animal_id: int, **params: str | int) -> RedirectResponse:
@@ -86,6 +94,10 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
             )
 
     try:
+        if kind is EventType.FEED:
+            species = session.get(Species, animal.species_id)
+            if species is not None:
+                payload = diet.prepare_feed(session, species, payload)
         event = service.record(
             session,
             kind,
@@ -95,6 +107,7 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
             user=request.scope.get("state", {}).get("user") or None,
         )
     except service.EventError as error:
+        session.rollback()
         return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
 
     session.commit()
@@ -150,6 +163,7 @@ async def delete_event(request: Request, session: SessionDep, event_id: int) -> 
 async def timeline(request: Request, session: SessionDep, animal_id: int) -> Response:
     """Show everything recorded about one animal, newest first."""
     animal = _animal(session, animal_id)
+    species = session.get(Species, animal.species_id)
     kinds: set[EventType] = set()
     raw = request.query_params.getlist("type")
     for value in raw:
@@ -159,11 +173,16 @@ async def timeline(request: Request, session: SessionDep, animal_id: int) -> Res
             continue
 
     entries = list(session.scalars(service.timeline(animal.id, kinds).limit(TIMELINE_PAGE)))
+    # A tortoise is not offered a filter for sheds it cannot have.
+    offered = [
+        kind for kind in EventType if kind is not EventType.SHED or species is None or species.sheds
+    ]
     context = {
         "animal": animal,
-        "species": session.get(Species, animal.species_id),
+        "species": species,
         "entries": entries,
-        "kinds": list(EventType),
+        "feeders_named": diet.feeders_named(session, entries),
+        "kinds": offered,
         "selected": {kind.value for kind in kinds},
         "shown": len(entries),
         "page_size": TIMELINE_PAGE,

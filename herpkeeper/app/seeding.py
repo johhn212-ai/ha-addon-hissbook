@@ -17,10 +17,12 @@ from app.enums import (
     Activity,
     Brumation,
     CitesAppendix,
+    DietRole,
     EntityRole,
     EuAnnex,
     Experience,
     FeederKind,
+    FoodGroup,
     Inheritance,
     RecordSource,
     Season,
@@ -35,7 +37,9 @@ from app.models import (
     HousingRule,
     NamedCombo,
     Reference,
+    SeedDismissal,
     Species,
+    SpeciesDiet,
 )
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
@@ -48,10 +52,54 @@ HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
 FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
 FEEDER_ITEMS_FILE: Final[str] = "feeder_items.yaml"
 CLIMATE_FILE: Final[str] = "climate_targets.yaml"
+DIET_FILE: Final[str] = "species_diet.yaml"
+
+# What a dismissal can be of. A species takes everything the files say about it
+# with it - genes, housing, climate, diet - and a feeder species its sizes.
+DISMISSED_SPECIES: Final[str] = "species"
+DISMISSED_FEEDER: Final[str] = "feeder_species"
+DISMISSED_DIET: Final[str] = "species_diet"
+
+type Dismissed = set[tuple[str, str]]
 
 
 class SeedError(RuntimeError):
     """The shipped reference data could not be applied."""
+
+
+def diet_key(species_code: str, group: FoodGroup) -> str:
+    """Spell a diet line the way a dismissal of it is stored."""
+    return f"{species_code}:{group.value}"
+
+
+def dismiss(session: Session, kind: str, key: str) -> None:
+    """Remember that the keeper took a shipped row away, so it stays away."""
+    present = session.scalar(
+        select(SeedDismissal.id).where(SeedDismissal.kind == kind, SeedDismissal.key == key)
+    )
+    if present is None:
+        session.add(SeedDismissal(kind=kind, key=key))
+        session.flush()
+
+
+def _dismissed(session: Session) -> Dismissed:
+    return {(row.kind, row.key) for row in session.scalars(select(SeedDismissal))}
+
+
+def _species_for(session: Session, code: str, dismissed: Dismissed, what: str) -> Species | None:
+    """Return the species a seed file names, or None if the keeper took it away.
+
+    A dismissed species is skipped whole, even when the keeper has since written
+    a species of their own under the same code: the shipped genes and diet of a
+    species they removed are not theirs to receive.
+    """
+    if (DISMISSED_SPECIES, code) in dismissed:
+        return None
+    species = session.scalar(select(Species).where(Species.code == code))
+    if species is None:
+        message = f"The {what} seed names an unknown species: {code}"
+        raise SeedError(message)
+    return species
 
 
 @dataclass(frozen=True)
@@ -70,12 +118,16 @@ class SeedReport:
     feeder_items_added: int = 0
     feeder_items_updated: int = 0
     climate_targets_added: int = 0
+    diet_added: int = 0
+    diet_updated: int = 0
 
     @property
     def changed(self) -> bool:
         """Whether anything at all was written."""
         return bool(
-            self.climate_targets_added
+            self.diet_added
+            or self.diet_updated
+            or self.climate_targets_added
             or self.species_added
             or self.species_updated
             or self.genes_added
@@ -224,12 +276,33 @@ def _species_values(row: dict[str, Any]) -> dict[str, Any]:
     return values
 
 
-def _apply_species(session: Session, rows: list[dict[str, Any]]) -> tuple[int, int]:
+def _apply_species(
+    session: Session, rows: list[dict[str, Any]], dismissed: Dismissed
+) -> tuple[int, int]:
     added = updated = 0
     for row in rows:
+        if (DISMISSED_SPECIES, row["code"]) in dismissed:
+            continue
         species = session.scalar(select(Species).where(Species.code == row["code"]))
         values = _species_values(row)
         if species is None:
+            holder = session.scalar(
+                select(Species.code).where(Species.uid_prefix == values["uid_prefix"])
+            )
+            if holder is not None:
+                # A keeper's own species already answers to the letters a new
+                # edition of the seed wants. Their animals' UIDs are built from
+                # them, so theirs wins, and the shipped species waits - with
+                # everything the files say about it - until the keeper frees
+                # the prefix. Refusing to start over it would be worse.
+                _LOGGER.warning(
+                    "The shipped species %s wants the prefix %s, which %s already has",
+                    row["code"],
+                    values["uid_prefix"],
+                    holder,
+                )
+                dismissed.add((DISMISSED_SPECIES, row["code"]))
+                continue
             session.add(Species(code=row["code"], **_shipped(values)))
             added += 1
             continue
@@ -238,13 +311,14 @@ def _apply_species(session: Session, rows: list[dict[str, Any]]) -> tuple[int, i
     return added, updated
 
 
-def _apply_genes(session: Session, data: dict[str, list[dict[str, Any]]]) -> tuple[int, int]:
+def _apply_genes(
+    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+) -> tuple[int, int]:
     added = updated = 0
     for species_code, rows in data.items():
-        species = session.scalar(select(Species).where(Species.code == species_code))
+        species = _species_for(session, species_code, dismissed, "gene")
         if species is None:
-            message = f"The gene seed names an unknown species: {species_code}"
-            raise SeedError(message)
+            continue
         for row in rows:
             gene = session.scalar(
                 select(Gene).where(Gene.species_id == species.id, Gene.name == row["name"])
@@ -266,13 +340,14 @@ def _apply_genes(session: Session, data: dict[str, list[dict[str, Any]]]) -> tup
     return added, updated
 
 
-def _apply_named_combos(session: Session, data: dict[str, list[dict[str, Any]]]) -> int:
+def _apply_named_combos(
+    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+) -> int:
     added = 0
     for species_code, rows in data.items():
-        species = session.scalar(select(Species).where(Species.code == species_code))
+        species = _species_for(session, species_code, dismissed, "named combo")
         if species is None:
-            message = f"The named combo seed names an unknown species: {species_code}"
-            raise SeedError(message)
+            continue
         genes = {
             gene.name: gene
             for gene in session.scalars(select(Gene).where(Gene.species_id == species.id))
@@ -318,14 +393,13 @@ RULE_FIELDS: Final[tuple[str, ...]] = (
 
 
 def _apply_housing_rules(
-    session: Session, data: dict[str, list[dict[str, Any]]]
+    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
 ) -> tuple[int, int]:
     added = updated = 0
     for species_code, rows in data.items():
-        species = session.scalar(select(Species).where(Species.code == species_code))
+        species = _species_for(session, species_code, dismissed, "housing rule")
         if species is None:
-            message = f"The housing rule seed names an unknown species: {species_code}"
-            raise SeedError(message)
+            continue
         for row in rows:
             rule = session.scalar(
                 select(HousingRule).where(
@@ -346,14 +420,19 @@ def _apply_housing_rules(
     return added, updated
 
 
-def _apply_feeder_species(session: Session, rows: list[dict[str, Any]]) -> tuple[int, int]:
+def _apply_feeder_species(
+    session: Session, rows: list[dict[str, Any]], dismissed: Dismissed
+) -> tuple[int, int]:
     added = updated = 0
     for row in rows:
+        if (DISMISSED_FEEDER, row["code"]) in dismissed:
+            continue
         species = session.scalar(select(FeederSpecies).where(FeederSpecies.code == row["code"]))
         values = {
             "kind": FeederKind(row["kind"]),
             "name_i18n": row["name"],
             "latin": row.get("latin"),
+            "food_group": FoodGroup(row["food_group"]) if row.get("food_group") else None,
         }
         if species is None:
             session.add(FeederSpecies(code=row["code"], **_shipped(values)))
@@ -373,9 +452,13 @@ ITEM_FIELDS: Final[tuple[str, ...]] = (
 )
 
 
-def _apply_feeder_items(session: Session, data: dict[str, list[dict[str, Any]]]) -> tuple[int, int]:
+def _apply_feeder_items(
+    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+) -> tuple[int, int]:
     added = updated = 0
     for species_code, rows in data.items():
+        if (DISMISSED_FEEDER, species_code) in dismissed:
+            continue
         species = session.scalar(select(FeederSpecies).where(FeederSpecies.code == species_code))
         if species is None:
             message = f"The feeder item seed names an unknown feeder species: {species_code}"
@@ -425,7 +508,9 @@ def _climate_values(code: str, row: dict[str, Any]) -> dict[str, int | None]:
     return values
 
 
-def _apply_climate_targets(session: Session, data: dict[str, list[dict[str, Any]]] | None) -> int:
+def _apply_climate_targets(
+    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+) -> int:
     """Add the targets a species is missing, and never touch one that is there.
 
     A species-wide target is what every box of the species is judged against,
@@ -437,10 +522,9 @@ def _apply_climate_targets(session: Session, data: dict[str, list[dict[str, Any]
     """
     added = 0
     for species_code, rows in (data or {}).items():
-        species = session.scalar(select(Species).where(Species.code == species_code))
+        species = _species_for(session, species_code, dismissed, "climate")
         if species is None:
-            message = f"The climate seed names an unknown species: {species_code}"
-            raise SeedError(message)
+            continue
         for row in rows:
             try:
                 role = EntityRole(row["role"])
@@ -465,20 +549,73 @@ def _apply_climate_targets(session: Session, data: dict[str, list[dict[str, Any]
     return added
 
 
+def _apply_species_diet(
+    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write each species' verdict on each group of food.
+
+    Reference data like the species itself: a missing line is added, a shipped
+    line nobody has touched is kept in step with the file, a line the keeper
+    has saved is theirs, and a line they took away stays away.
+    """
+    added = updated = 0
+    for species_code, rows in (data or {}).items():
+        species = _species_for(session, species_code, dismissed, "diet")
+        if species is None:
+            continue
+        seen: set[FoodGroup] = set()
+        for row in rows:
+            try:
+                group = FoodGroup(row["group"])
+                role = DietRole(row["role"])
+            except (KeyError, ValueError) as error:
+                message = f"The diet seed gives {species_code} a line it cannot read: {row}"
+                raise SeedError(message) from error
+            if group in seen:
+                message = f"The diet seed gives {species_code} two verdicts on {group.value}"
+                raise SeedError(message)
+            seen.add(group)
+            if (DISMISSED_DIET, diet_key(species_code, group)) in dismissed:
+                continue
+            values = {"role": role, "note_i18n": row.get("note")}
+            line = session.scalar(
+                select(SpeciesDiet).where(
+                    SpeciesDiet.species_id == species.id, SpeciesDiet.food_group == group
+                )
+            )
+            if line is None:
+                session.add(
+                    SpeciesDiet(species_id=species.id, food_group=group, **_shipped(values))
+                )
+                added += 1
+                continue
+            updated += int(_apply(line, values))
+    session.flush()
+    return added, updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
-    species_added, species_updated = _apply_species(session, _read(SPECIES_FILE, source))
-    genes_added, genes_updated = _apply_genes(session, _read(GENES_FILE, source))
-    combos_added = _apply_named_combos(session, _read(NAMED_COMBOS_FILE, source))
-    rules_added, rules_updated = _apply_housing_rules(session, _read(HOUSING_RULES_FILE, source))
-    feeders_added, feeders_updated = _apply_feeder_species(
-        session, _read(FEEDER_SPECIES_FILE, source)
+    gone = _dismissed(session)
+    species_added, species_updated = _apply_species(session, _read(SPECIES_FILE, source), gone)
+    genes_added, genes_updated = _apply_genes(session, _read(GENES_FILE, source), gone)
+    combos_added = _apply_named_combos(session, _read(NAMED_COMBOS_FILE, source), gone)
+    rules_added, rules_updated = _apply_housing_rules(
+        session, _read(HOUSING_RULES_FILE, source), gone
     )
-    items_added, items_updated = _apply_feeder_items(session, _read(FEEDER_ITEMS_FILE, source))
-    climate_added = _apply_climate_targets(session, _read(CLIMATE_FILE, source))
+    feeders_added, feeders_updated = _apply_feeder_species(
+        session, _read(FEEDER_SPECIES_FILE, source), gone
+    )
+    items_added, items_updated = _apply_feeder_items(
+        session, _read(FEEDER_ITEMS_FILE, source), gone
+    )
+    climate_added = _apply_climate_targets(session, _read(CLIMATE_FILE, source), gone)
+    diet_added, diet_updated = _apply_species_diet(session, _read(DIET_FILE, source), gone)
 
     report = SeedReport(
+        diet_added=diet_added,
+        diet_updated=diet_updated,
         climate_targets_added=climate_added,
         species_added=species_added,
         species_updated=species_updated,
@@ -508,6 +645,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "feeder_items_added": items_added,
                 "feeder_items_updated": items_updated,
                 "climate_targets_added": climate_added,
+                "diet_added": diet_added,
+                "diet_updated": diet_updated,
             },
         )
     return report

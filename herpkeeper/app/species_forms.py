@@ -26,10 +26,21 @@ from app.enums import (
     EuAnnex,
     Experience,
     FeederKind,
+    FoodGroup,
     SpeciesGroup,
     UvbNeed,
 )
 from app.i18n import N_, gettext
+
+# What a feeder kept in a box can be to the animal eating it. Greens and hay
+# are bought, not bred, and a colony of them is not a thing.
+FEEDER_GROUPS: Final[tuple[FoodGroup, ...]] = (
+    FoodGroup.RODENT,
+    FoodGroup.BIRD,
+    FoodGroup.AQUATIC,
+    FoodGroup.INSECT_HARD,
+    FoodGroup.INSECT_SOFT,
+)
 
 CODE_PATTERN: Final[re.Pattern[str]] = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
 PREFIX_PATTERN: Final[re.Pattern[str]] = re.compile(r"^[A-Z][A-Z0-9]{0,7}$")
@@ -305,6 +316,10 @@ class FeederSpeciesForm:
     name_en: str = ""
     latin: str = ""
     kind: FeederKind = FeederKind.RODENT
+    # What it is to the animal eating it. Left empty, it is offered only to a
+    # species whose diet nobody has written down, because it cannot be judged
+    # against one that has.
+    food_group: FoodGroup | None = None
     errors: dict[str, str] = field(default_factory=dict)
 
     @property
@@ -348,6 +363,13 @@ def parse_feeder_species_form(data: FormData, *, require_kind: bool = True) -> F
             form.kind = FeederKind(raw)
         except ValueError:
             errors["kind"] = gettext(ERROR_NOT_A_CHOICE)
+
+    raw = _text(data, "food_group")
+    if raw:
+        group = next((one for one in FEEDER_GROUPS if one.value == raw), None)
+        if group is None:
+            errors["food_group"] = gettext(ERROR_NOT_A_CHOICE)
+        form.food_group = group
     return form
 
 
@@ -361,6 +383,7 @@ __all__ = [
     "ERROR_PREFIX_SHAPE",
     "ERROR_PREFIX_TAKEN",
     "ERROR_REQUIRED",
+    "FEEDER_GROUPS",
     "FeederSpeciesForm",
     "SpeciesForm",
     "parse_feeder_species_form",

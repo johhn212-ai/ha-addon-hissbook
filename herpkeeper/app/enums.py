@@ -104,6 +104,42 @@ class EuAnnex(StrEnum):
     D = "d"
 
 
+class FoodGroup(StrEnum):
+    """What kind of food something is, which is what a diet is written in.
+
+    A diet is kept by group rather than by item on purpose. A new size of
+    cricket, a new supplier's roach or a weed a keeper found in the garden
+    belongs to a group the species already has a verdict on, so nothing has to
+    be written twice and nothing new arrives without one.
+
+    The invertebrates are split by their shell, because the research the
+    shipped diets come from splits them that way: larvae and worms on one side,
+    crickets, roaches and locusts on the other.
+    """
+
+    RODENT = "rodent"
+    BIRD = "bird"
+    INSECT_SOFT = "insect_soft"
+    INSECT_HARD = "insect_hard"
+    AQUATIC = "aquatic"
+    EGG = "egg"
+    GREENS = "greens"
+    VEGETABLE = "vegetable"
+    FRUIT = "fruit"
+    FLOWER = "flower"
+    HAY = "hay"
+    PELLET = "pellet"
+
+
+class DietRole(StrEnum):
+    """How much of a species' food a group should be."""
+
+    STAPLE = "staple"
+    OCCASIONAL = "occasional"
+    TREAT = "treat"
+    NEVER = "never"
+
+
 class Sex(StrEnum):
     """Recorded sex of an animal."""
 

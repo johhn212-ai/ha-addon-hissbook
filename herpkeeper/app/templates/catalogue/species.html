@@ -136,6 +136,31 @@
   </table>
 </section>
 
+<section class="panel" id="diet">
+  <div class="panel-head">
+    <h2>{{ _("On the menu") }}</h2>
+    <a class="link" href="{{ path('catalogue_diet', species_id=species.id) }}">{{ _("Change the menu") }}</a>
+  </div>
+  {% if diet %}
+  <p class="muted">{{ _("The feed form offers what is listed here and nothing else, except what is marked never.") }}</p>
+  <table class="table">
+    <tbody>
+      {% for line in diet %}
+      <tr>
+        <th scope="row">{{ food_group_label(line.food_group) }}</th>
+        <td>
+          <span class="chip small{% if line.role.value == 'never' %} warn-low{% endif %}">{{ diet_role_label(line.role) }}</span>
+          {% if line.note_i18n %}<div class="muted">{{ local_text(line.note_i18n) }}</div>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("Nobody has written down what it eats yet, so the feed form offers everything.") }}</p>
+  {% endif %}
+</section>
+
 {% if climate %}
 <section class="panel">
   <div class="panel-head">

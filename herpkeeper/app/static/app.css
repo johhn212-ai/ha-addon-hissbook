@@ -657,6 +657,10 @@ a { color: var(--sand); }
 }
 
 .tap-row .field { flex: 1 1 9rem; }
+/* A text box keeps the width the browser gives it unless told otherwise, and on
+   a phone that is wider than the field around it. */
+.tap-row .field > input,
+.tap-row .field > select { max-width: 100%; }
 .tap-row .button { min-height: 44px; }
 
 .more > summary { cursor: pointer; color: var(--fg-muted); font-size: 0.85rem; padding: 0.35rem 0; }

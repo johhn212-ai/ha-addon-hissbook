@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 15:59+0000\n"
+"POT-Creation-Date: 2026-09-28 17:38+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -17,6 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+msgid "Choose one of the offered verdicts."
+msgstr "Vyberte jedno z nabízených hodnocení."
+
+msgid "A note is at most 300 characters."
+msgstr "Poznámka může mít nejvýš 300 znaků."
+
+msgid "A note needs a verdict to belong to. Choose one, or clear the note."
+msgstr "Poznámka musí patřit k nějakému hodnocení. Vyberte ho, nebo poznámku smažte."
 
 msgid "The request could not be processed."
 msgstr "Požadavek se nepodařilo zpracovat."
@@ -613,6 +622,54 @@ msgstr "Šváb"
 
 msgid "Cricket"
 msgstr "Cvrček"
+
+msgid "Rodents"
+msgstr "Hlodavci"
+
+msgid "Birds"
+msgstr "Ptáci"
+
+msgid "Larvae and worms"
+msgstr "Larvy a červi"
+
+msgid "Crickets, roaches and locusts"
+msgstr "Cvrčci, švábi a sarančata"
+
+msgid "Fish and aquatic prey"
+msgstr "Ryby a vodní kořist"
+
+msgid "Eggs as food"
+msgstr "Vejce jako krmivo"
+
+msgid "Leafy greens and weeds"
+msgstr "Listová zelenina a luční byliny"
+
+msgid "Other vegetables"
+msgstr "Ostatní zelenina"
+
+msgid "Fruit"
+msgstr "Ovoce"
+
+msgid "Flowers"
+msgstr "Květy"
+
+msgid "Hay and dry grass"
+msgstr "Seno a suchá tráva"
+
+msgid "Prepared diet"
+msgstr "Hotové krmivo"
+
+msgid "Staple"
+msgstr "Základ"
+
+msgid "Now and then"
+msgstr "Občas"
+
+msgid "As a treat"
+msgstr "Výjimečně"
+
+msgid "Never"
+msgstr "Nikdy"
 
 msgid "Normal"
 msgstr "Normal"
@@ -1264,6 +1321,27 @@ msgstr "Vyber"
 msgid "Pair them"
 msgstr "Spárovat"
 
+msgid "On the menu"
+msgstr "Jídelníček"
+
+msgid "The feed form offers what has a verdict here and nothing else, except what is marked never. A species with nothing written down is offered everything."
+msgstr "Formulář krmení nabízí jen skupiny, u kterých je tu hodnocení, kromě označených „nikdy“. Druhu, u kterého není zapsané nic, se nabízí všechno."
+
+msgid "A line you change becomes yours, and a new edition of the catalogue leaves it alone. A line you take off stays off."
+msgstr "Řádek, který změníte, je od té chvíle váš a nové vydání katalogu ho nechá být. Řádek, který odeberete, se už nevrátí."
+
+msgid "A note is written in the language the panel is in. The other language is kept as it was."
+msgstr "Poznámka se píše v jazyce, ve kterém je panel. Druhý jazyk zůstane, jak byl."
+
+msgid "How often"
+msgstr "Jak často"
+
+msgid "Not on the menu"
+msgstr "Není v jídelníčku"
+
+msgid "Leave it"
+msgstr "Nechat být"
+
 msgid "Add a feeder species"
 msgstr "Přidat krmný druh"
 
@@ -1285,11 +1363,14 @@ msgstr "Kód"
 msgid "What it is"
 msgstr "Co to je"
 
+msgid "Eaten as"
+msgstr "Skupina potravy"
+
+msgid "What it is to the animal eating it decides which species it is offered to. Left empty, it is offered only to a species whose menu nobody has written down."
+msgstr "Podle toho, čím je pro zvíře, které ho žere, se rozhoduje, kterým druhům se nabídne. Když zůstane prázdné, nabídne se jen druhům, jejichž jídelníček nikdo nezapsal."
+
 msgid "How its stock is counted cannot change once it exists: every movement and every litter written against it was counted by the rule it had at the time."
 msgstr "Způsob počítání zásoby se po vzniku nemění: každý pohyb i každý vrh se počítal podle pravidla, které platilo tehdy."
-
-msgid "Leave it"
-msgstr "Nechat být"
 
 msgid "Add a species"
 msgstr "Přidat druh"
@@ -1519,6 +1600,15 @@ msgstr "Teplota inkubace"
 
 msgid "Hatches after"
 msgstr "Líhne se za"
+
+msgid "Change the menu"
+msgstr "Upravit jídelníček"
+
+msgid "The feed form offers what is listed here and nothing else, except what is marked never."
+msgstr "Formulář krmení nabízí jen to, co je tu uvedené, kromě položek označených „nikdy“."
+
+msgid "Nobody has written down what it eats yet, so the feed form offers everything."
+msgstr "Zatím nikdo nezapsal, co žere, takže formulář krmení nabízí všechno."
 
 msgid "Target warmth and humidity"
 msgstr "Cílové teplo a vlhkost"
@@ -2514,8 +2604,14 @@ msgstr "Váha je 1 až 20 000 gramů."
 msgid "A length is between 1 and 10000 millimetres."
 msgstr "Délka je 1 až 10 000 milimetrů."
 
-msgid "A feeding is between 1 and 20 prey items."
-msgstr "Krmení je 1 až 20 kusů kořisti."
+msgid "That many cannot be one feeding: up to 20 whole prey, or up to 200 insects."
+msgstr "Tolik nemůže být jedno krmení: nejvýš 20 kusů celé kořisti, nebo nejvýš 200 kusů hmyzu."
+
+msgid "This species does not eat that. If yours does, add it to the species' menu in the catalogue."
+msgstr "Tenhle druh tohle nežere. Pokud tvoje zvíře ano, přidej to do jídelníčku druhu v katalogu."
+
+msgid "The size chosen is not of the food chosen."
+msgstr "Zvolená velikost nepatří ke zvolené potravě."
 
 msgid "This entry is too old to be taken back. Remove it from the timeline instead."
 msgstr "Tenhle zápis je na vrácení příliš starý. Smaž ho na časové ose."
@@ -2569,23 +2665,11 @@ msgstr "Váha v gramech"
 msgid "Something else"
 msgstr "Něco jiného"
 
-msgid "Length in millimetres"
-msgstr "Délka v milimetrech"
+msgid "Food"
+msgstr "Potrava"
 
-msgid "Measured as"
-msgstr "Měřeno jako"
-
-msgid "Symptom"
-msgstr "Příznak"
-
-msgid "Treatment"
-msgstr "Léčba"
-
-msgid "Prey"
-msgstr "Kořist"
-
-msgid "mouse, medium"
-msgstr "myš, střední"
+msgid "Feeder size"
+msgstr "Velikost krmiva"
 
 msgid "Count"
 msgstr "Počet"
@@ -2593,17 +2677,35 @@ msgstr "Počet"
 msgid "Offered"
 msgstr "Podáno"
 
+msgid "Insects dusted with"
+msgstr "Poprášení hmyzu"
+
+msgid "What exactly"
+msgstr "Co přesně"
+
 msgid "Taken"
 msgstr "Sežráno"
 
-msgid "took"
-msgstr "sežral"
+msgid "Carapace length in millimetres"
+msgstr "Délka krunýře v milimetrech"
 
-msgid "refused"
-msgstr "odmítl"
+msgid "Length in millimetres"
+msgstr "Délka v milimetrech"
+
+msgid "Symptom"
+msgstr "Příznak"
+
+msgid "Treatment"
+msgstr "Léčba"
 
 msgid "prey"
 msgstr "kořist"
+
+msgid "dusted with"
+msgstr "poprášeno:"
+
+msgid "refused"
+msgstr "odmítnuto"
 
 msgid "in one piece"
 msgstr "v celku"
