@@ -101,6 +101,38 @@
     </section>
 
     <section class="panel">
+      <div class="panel-head">
+        <h2>{{ _("Season %(season)s", season=view.season) }}</h2>
+        <a class="link" href="{{ path('breeding_season') }}">{{ _("Open") }}</a>
+      </div>
+      {% if view.hatching %}
+      <ul class="timeline full">
+        {% for down in view.hatching %}
+        <li>
+          <span class="what">
+            <a href="{{ path('breeding_clutch_detail', clutch_id=down.clutch.id) }}">
+              {{ _("Clutch of %(when)s", when=format_date(down.clutch.laid_date, 'short')) }}
+            </a>
+            <span class="muted uid">{{ down.clutch.eggs_fertile }} {{ _("fertile") }}</span>
+          </span>
+          <span class="when">
+            {% if down.overdue %}<span class="chip small warn-high">{{ _("past the window") }}</span>
+            {% elif down.due %}<span class="chip small status-breeding">{{ _("any day now") }}</span>
+            {% else %}<span class="chip small">{% trans count=down.days_to_first %}{{ count }} day to go{% pluralize %}{{ count }} days to go{% endtrans %}</span>
+            {% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if view.pairings %}
+      <p class="muted">{% trans count=view.pairings|length %}{{ count }} pairing is running.{% pluralize %}{{ count }} pairings are running.{% endtrans %}</p>
+      {% elif not view.hatching %}
+      <p class="muted">{{ _("Nothing is paired and nothing is incubating.") }}</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
       <h2>{{ _("Backup") }}</h2>
       {% if view.last_backup and not view.last_backup.error %}
       <p>{{ _("The collection was copied to the share on %(when)s.", when=format_datetime(view.last_backup.finished_at, 'short')) }}</p>

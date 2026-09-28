@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:34+0200\n"
+"POT-Creation-Date: 2026-09-28 01:57+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -373,6 +373,33 @@ msgstr "vápník s D3"
 msgid "multivitamin"
 msgstr "multivitamin"
 
+msgid "Planned"
+msgstr "Plánováno"
+
+msgid "Running"
+msgstr "Probíhá"
+
+msgid "Finished"
+msgstr "Dokončeno"
+
+msgid "Did not take"
+msgstr "Nezabralo"
+
+msgid "Introduced"
+msgstr "Přisazeno"
+
+msgid "Locked"
+msgstr "Spojení"
+
+msgid "Separated"
+msgstr "Odděleno"
+
+msgid "Ovulation"
+msgstr "Ovulace"
+
+msgid "Pre-lay shed"
+msgstr "Svlek před snůškou"
+
 msgid "This gene is linked to a neurological wobble."
 msgstr "U tohoto genu se popisuje neurologický wobble."
 
@@ -455,6 +482,9 @@ msgstr "Zvířata"
 msgid "Housing"
 msgstr "Umístění"
 
+msgid "Calculator"
+msgstr "Kalkulátor"
+
 msgid "Signed in as"
 msgstr "Přihlášen jako"
 
@@ -532,6 +562,40 @@ msgstr "Home Assistant zatím neodpověděl, takže se nezobrazují žádné hod
 
 msgid "Everything that is measured is within range."
 msgstr "Všechno měřené je v rozsahu."
+
+#, python-format
+msgid "Season %(season)s"
+msgstr "Sezóna %(season)s"
+
+#, python-format
+msgid "Clutch of %(when)s"
+msgstr "Snůška z %(when)s"
+
+msgid "fertile"
+msgstr "oplozených"
+
+msgid "past the window"
+msgstr "po termínu"
+
+msgid "any day now"
+msgstr "každým dnem"
+
+#, python-format
+msgid "%(count)s day to go"
+msgid_plural "%(count)s days to go"
+msgstr[0] "zbývá %(count)s den"
+msgstr[1] "zbývají %(count)s dny"
+msgstr[2] "zbývá %(count)s dní"
+
+#, python-format
+msgid "%(count)s pairing is running."
+msgid_plural "%(count)s pairings are running."
+msgstr[0] "Probíhá %(count)s pár."
+msgstr[1] "Probíhají %(count)s páry."
+msgstr[2] "Probíhá %(count)s párů."
+
+msgid "Nothing is paired and nothing is incubating."
+msgstr "Nic není spárované a nic se neinkubuje."
 
 msgid "Backup"
 msgstr "Záloha"
@@ -727,11 +791,142 @@ msgstr "Zkuste širší filtr, nebo filtry zrušte."
 msgid "Add the first animal and it will show up here."
 msgstr "Přidejte první zvíře a objeví se tady."
 
-msgid "Timeline"
-msgstr "Časová osa"
+msgid "Clutch"
+msgstr "Snůška"
+
+msgid "The eggs"
+msgstr "Vejce"
+
+msgid "Laid"
+msgstr "Sneseno"
+
+msgid "Fertile"
+msgstr "Oplozených"
+
+msgid "Slugs"
+msgstr "Neoplozených"
+
+msgid "Temperature"
+msgstr "Teplota"
+
+msgid "Hatching"
+msgstr "Líhnutí"
+
+msgid "Hatch"
+msgstr "Líhnutí"
+
+#, python-format
+msgid "%(count)s fertile egg is still to hatch."
+msgid_plural "%(count)s fertile eggs are still to hatch."
+msgstr[0] "Zbývá vylíhnout %(count)s oplozené vejce."
+msgstr[1] "Zbývá vylíhnout %(count)s oplozená vejce."
+msgstr[2] "Zbývá vylíhnout %(count)s oplozených vajec."
+
+msgid "How many"
+msgstr "Kolik"
+
+msgid "Hatched on"
+msgstr "Vylíhlo se"
+
+msgid "Create the hatchlings"
+msgstr "Založit mláďata"
+
+msgid ""
+"Each one gets its own identifier, both parents, this clutch, unknown sex "
+"and the status juvenile. Their genetics are left empty until somebody "
+"looks."
+msgstr ""
+"Každé dostane vlastní číslo, oba rodiče, tuhle snůšku, neurčené pohlaví a"
+" stav mládě. Genetika zůstane prázdná, dokud se na ni někdo nepodívá."
+
+msgid "Every fertile egg of this clutch is accounted for."
+msgstr "Všechna oplozená vejce z téhle snůšky jsou vyřízená."
+
+#, python-format
+msgid "%(count)s hatchling"
+msgid_plural "%(count)s hatchlings"
+msgstr[0] "%(count)s mládě"
+msgstr[1] "%(count)s mláďata"
+msgstr[2] "%(count)s mláďat"
+
+msgid "What was seen"
+msgstr "Co bylo pozorováno"
+
+msgid "Nothing noted yet. An introduction, a lock, ovulation, a pre-lay shed."
+msgstr "Zatím nic zapsaného. Přisazení, spojení, ovulace, svlek před snůškou."
+
+msgid "What happened"
+msgstr "Co se stalo"
+
+msgid "On"
+msgstr "Dne"
+
+msgid "Record"
+msgstr "Zapsat"
+
+msgid "Clutches"
+msgstr "Snůšky"
+
+msgid "Eggs"
+msgstr "Vejce"
+
+msgid "slugs"
+msgstr "neoplozených"
+
+msgid "No eggs recorded from this pairing."
+msgstr "Z tohohle páru nejsou zapsaná žádná vejce."
+
+msgid "Record eggs"
+msgstr "Zapsat snůšku"
+
+msgid "Laid on"
+msgstr "Sneseno dne"
+
+msgid "Eggs laid"
+msgstr "Snesených vajec"
+
+msgid "Incubation temperature"
+msgstr "Teplota inkubace"
+
+msgid "Record the clutch"
+msgstr "Zapsat snůšku"
+
+msgid "The hatching window is worked out from the species."
+msgstr "Termín líhnutí se dopočítá z druhu."
+
+#, python-format
+msgid "%(count)s pairing"
+msgid_plural "%(count)s pairings"
+msgstr[0] "%(count)s pár"
+msgstr[1] "%(count)s páry"
+msgstr[2] "%(count)s párů"
+
+msgid "Season"
+msgstr "Sezóna"
 
 msgid "Show"
 msgstr "Zobrazit"
+
+msgid "Incubating"
+msgstr "V inkubaci"
+
+msgid "Pairings"
+msgstr "Páry"
+
+msgid "Nothing is paired for this season yet."
+msgstr "Pro tuhle sezónu zatím není spárované nic."
+
+msgid "Put a pair together"
+msgstr "Založit pár"
+
+msgid "Choose"
+msgstr "Vyber"
+
+msgid "Pair them"
+msgstr "Spárovat"
+
+msgid "Timeline"
+msgstr "Časová osa"
 
 msgid "All"
 msgstr "Vše"
@@ -757,9 +952,6 @@ msgstr "Kalkulátor krytí"
 
 msgid "What a pairing can produce, and how likely each outcome is."
 msgstr "Co může z krytí vzejít a s jakou pravděpodobností."
-
-msgid "Choose"
-msgstr "Vyber"
 
 msgid "Work it out"
 msgstr "Spočítat"
@@ -1075,6 +1267,41 @@ msgstr "V měřítku"
 msgid "Grid of %(name)s to scale"
 msgstr "Mřížka %(name)s v měřítku"
 
+msgid "An animal cannot be paired with itself."
+msgstr "Zvíře nejde spárovat samo se sebou."
+
+msgid "A pairing is one male and one female."
+msgstr "Pár je jeden samec a jedna samice."
+
+msgid "Those two are different species."
+msgstr "Tihle dva jsou jiný druh."
+
+msgid "That pair is already recorded for this season."
+msgstr "Tenhle pár už je pro sezónu zapsaný."
+
+msgid ""
+"The eggs do not add up: fertile and slugs together cannot be more than "
+"what was laid."
+msgstr "Vejce nesedí: oplozená a neoplozená dohromady nemůžou být víc než snesená."
+
+msgid "That is more hatchlings than the clutch has fertile eggs left."
+msgstr "To je víc mláďat, než kolik zbývá oplozených vajec."
+
+msgid "This clutch has no fertile egg left to hatch."
+msgstr "V téhle snůšce nezbývá žádné oplozené vejce."
+
+msgid "Enter the day the eggs were laid."
+msgstr "Zadej den snůšky."
+
+msgid "Pick both animals."
+msgstr "Vyber obě zvířata."
+
+msgid "That could not be recorded."
+msgstr "Tohle se zapsat nedá."
+
+msgid "no window; the species has no incubation on record"
+msgstr "bez termínu, druh nemá zapsanou inkubaci"
+
 msgid "Occupied box"
 msgstr "Obsazený box"
 
@@ -1131,9 +1358,6 @@ msgstr "Trus"
 
 msgid "Weight in grams"
 msgstr "Váha v gramech"
-
-msgid "Record"
-msgstr "Zapsat"
 
 msgid "Something else"
 msgstr "Něco jiného"

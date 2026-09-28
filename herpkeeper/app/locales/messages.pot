@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.13\n"
+"Project-Id-Version: HerpKeeper 0.0.15\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 01:34+0200\n"
+"POT-Creation-Date: 2026-09-28 01:57+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -370,6 +370,33 @@ msgstr ""
 msgid "multivitamin"
 msgstr ""
 
+msgid "Planned"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "Did not take"
+msgstr ""
+
+msgid "Introduced"
+msgstr ""
+
+msgid "Locked"
+msgstr ""
+
+msgid "Separated"
+msgstr ""
+
+msgid "Ovulation"
+msgstr ""
+
+msgid "Pre-lay shed"
+msgstr ""
+
 msgid "This gene is linked to a neurological wobble."
 msgstr ""
 
@@ -450,6 +477,9 @@ msgstr ""
 msgid "Housing"
 msgstr ""
 
+msgid "Calculator"
+msgstr ""
+
 msgid "Signed in as"
 msgstr ""
 
@@ -523,6 +553,38 @@ msgid "Home Assistant has not answered yet, so no readings are shown."
 msgstr ""
 
 msgid "Everything that is measured is within range."
+msgstr ""
+
+#, python-format
+msgid "Season %(season)s"
+msgstr ""
+
+#, python-format
+msgid "Clutch of %(when)s"
+msgstr ""
+
+msgid "fertile"
+msgstr ""
+
+msgid "past the window"
+msgstr ""
+
+msgid "any day now"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day to go"
+msgid_plural "%(count)s days to go"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s pairing is running."
+msgid_plural "%(count)s pairings are running."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing is paired and nothing is incubating."
 msgstr ""
 
 msgid "Backup"
@@ -716,10 +778,136 @@ msgstr ""
 msgid "Add the first animal and it will show up here."
 msgstr ""
 
-msgid "Timeline"
+msgid "Clutch"
+msgstr ""
+
+msgid "The eggs"
+msgstr ""
+
+msgid "Laid"
+msgstr ""
+
+msgid "Fertile"
+msgstr ""
+
+msgid "Slugs"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "Hatching"
+msgstr ""
+
+msgid "Hatch"
+msgstr ""
+
+#, python-format
+msgid "%(count)s fertile egg is still to hatch."
+msgid_plural "%(count)s fertile eggs are still to hatch."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "How many"
+msgstr ""
+
+msgid "Hatched on"
+msgstr ""
+
+msgid "Create the hatchlings"
+msgstr ""
+
+msgid ""
+"Each one gets its own identifier, both parents, this clutch, unknown sex "
+"and the status juvenile. Their genetics are left empty until somebody "
+"looks."
+msgstr ""
+
+msgid "Every fertile egg of this clutch is accounted for."
+msgstr ""
+
+#, python-format
+msgid "%(count)s hatchling"
+msgid_plural "%(count)s hatchlings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "What was seen"
+msgstr ""
+
+msgid "Nothing noted yet. An introduction, a lock, ovulation, a pre-lay shed."
+msgstr ""
+
+msgid "What happened"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Record"
+msgstr ""
+
+msgid "Clutches"
+msgstr ""
+
+msgid "Eggs"
+msgstr ""
+
+msgid "slugs"
+msgstr ""
+
+msgid "No eggs recorded from this pairing."
+msgstr ""
+
+msgid "Record eggs"
+msgstr ""
+
+msgid "Laid on"
+msgstr ""
+
+msgid "Eggs laid"
+msgstr ""
+
+msgid "Incubation temperature"
+msgstr ""
+
+msgid "Record the clutch"
+msgstr ""
+
+msgid "The hatching window is worked out from the species."
+msgstr ""
+
+#, python-format
+msgid "%(count)s pairing"
+msgid_plural "%(count)s pairings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Season"
 msgstr ""
 
 msgid "Show"
+msgstr ""
+
+msgid "Incubating"
+msgstr ""
+
+msgid "Pairings"
+msgstr ""
+
+msgid "Nothing is paired for this season yet."
+msgstr ""
+
+msgid "Put a pair together"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Pair them"
+msgstr ""
+
+msgid "Timeline"
 msgstr ""
 
 msgid "All"
@@ -744,9 +932,6 @@ msgid "Pairing calculator"
 msgstr ""
 
 msgid "What a pairing can produce, and how likely each outcome is."
-msgstr ""
-
-msgid "Choose"
 msgstr ""
 
 msgid "Work it out"
@@ -1042,6 +1227,41 @@ msgstr ""
 msgid "Grid of %(name)s to scale"
 msgstr ""
 
+msgid "An animal cannot be paired with itself."
+msgstr ""
+
+msgid "A pairing is one male and one female."
+msgstr ""
+
+msgid "Those two are different species."
+msgstr ""
+
+msgid "That pair is already recorded for this season."
+msgstr ""
+
+msgid ""
+"The eggs do not add up: fertile and slugs together cannot be more than "
+"what was laid."
+msgstr ""
+
+msgid "That is more hatchlings than the clutch has fertile eggs left."
+msgstr ""
+
+msgid "This clutch has no fertile egg left to hatch."
+msgstr ""
+
+msgid "Enter the day the eggs were laid."
+msgstr ""
+
+msgid "Pick both animals."
+msgstr ""
+
+msgid "That could not be recorded."
+msgstr ""
+
+msgid "no window; the species has no incubation on record"
+msgstr ""
+
 msgid "Occupied box"
 msgstr ""
 
@@ -1097,9 +1317,6 @@ msgid "Stool"
 msgstr ""
 
 msgid "Weight in grams"
-msgstr ""
-
-msgid "Record"
 msgstr ""
 
 msgid "Something else"

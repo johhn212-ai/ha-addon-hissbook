@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.15
+
+- The breeding season: pairings, what was seen, eggs, and the hatch. A season
+  runs from July to July, because by then last season's eggs have hatched and
+  next season's pairings are being planned.
+- A pairing is one male and one female of one species in one season, and each
+  of those is checked: not an animal with itself, not two of a sex, not two
+  species, not the same pair twice in a season. The same pair next season is
+  fine.
+- Milestones are noted as they are seen — introduced, locked, separated,
+  ovulation, pre-lay shed — and the first one sets the pairing running.
+- Eggs are counted three ways: laid, fertile and slugs. Fertile and slugs
+  together cannot be more than what was laid, and the hatching window is worked
+  out from the species, shown as the span it is with a count of the days left.
+- The hatch creates the animals: each with its own identifier in the species'
+  series, both parents, the clutch, unknown sex and the status juvenile. Never
+  more than the fertile eggs left, and a clutch can hatch over several days,
+  because eggs do not all cut on the same morning.
+- A hatchling's genetics are left empty. The calculator says what is likely; a
+  record says what somebody looked at.
+- The overview shows the season: what is incubating with its countdown, and how
+  many pairings are running.
+
 ## 0.0.14
 
 - The pairing calculator: pick a male and a female from your own records and
