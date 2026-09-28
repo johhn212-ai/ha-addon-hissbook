@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 17:38+0000\n"
+"POT-Creation-Date: 2026-09-28 18:04+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -503,6 +503,9 @@ msgstr "inventura"
 msgid "moved"
 msgstr "přesunuto"
 
+msgid "put back"
+msgstr "vráceno do zásoby"
+
 msgid "Snake"
 msgstr "Had"
 
@@ -851,6 +854,18 @@ msgstr "U těchhle zatím nebylo zapsané žádné krmení, takže nemá co být
 msgid "Open"
 msgstr "Otevřít"
 
+msgid "Less than nothing"
+msgstr "Méně než nic"
+
+msgid "Running low"
+msgstr "Málo"
+
+msgid "Somewhere the records count to less than nothing. Count the bin and write the difference down."
+msgstr "Někde záznamy dávají méně než nic. Přepočítejte box a zapište rozdíl."
+
+msgid "Everything is above the threshold set for it."
+msgstr "Všechno je nad nastavenou hranicí."
+
 msgid "Cabinets"
 msgstr "Skříně"
 
@@ -1003,6 +1018,9 @@ msgstr "Vývoj váhy: %(name)s"
 
 msgid "Lately"
 msgstr "Poslední záznamy"
+
+msgid "Put it back"
+msgstr "Vrátit do zásoby"
 
 msgid "Nothing recorded yet."
 msgstr "Zatím nic zapsaného."
@@ -1729,12 +1747,6 @@ msgstr "Sečteno přes všechny kolonie tohoto druhu."
 msgid "Prey size"
 msgstr "Velikost"
 
-msgid "Less than nothing"
-msgstr "Méně než nic"
-
-msgid "Running low"
-msgstr "Málo"
-
 msgid "Litters"
 msgstr "Vrhy"
 
@@ -1854,18 +1866,12 @@ msgstr "Chováno od"
 msgid "Still going"
 msgstr "Stále běží"
 
-msgid "Somewhere the records count to less than nothing. Count the bin and write the difference down."
-msgstr "Někde záznamy dávají méně než nic. Přepočítejte box a zapište rozdíl."
-
 #, python-format
 msgid "%(count)s species is running low"
 msgid_plural "%(count)s species are running low"
 msgstr[0] "U %(count)s druhu je málo krmiva"
 msgstr[1] "U %(count)s druhů je málo krmiva"
 msgstr[2] "U %(count)s druhů je málo krmiva"
-
-msgid "Everything is above the threshold set for it."
-msgstr "Všechno je nad nastavenou hranicí."
 
 msgid "Old batches"
 msgstr "Staré dávky"
@@ -2613,6 +2619,12 @@ msgstr "Tenhle druh tohle nežere. Pokud tvoje zvíře ano, přidej to do jídel
 msgid "The size chosen is not of the food chosen."
 msgstr "Zvolená velikost nepatří ke zvolené potravě."
 
+msgid "That cannot be taken from the stock chosen. The litter or bin may have been closed in the meantime."
+msgstr "Ze zvolené zásoby to vzít nejde. Vrh nebo box mezitím mohl být uzavřen."
+
+msgid "Only live prey that was refused and taken from the stock can be put back, and only once."
+msgstr "Vrátit do zásoby jde jen odmítnutá živá kořist vzatá ze zásoby, a to jen jednou."
+
 msgid "This entry is too old to be taken back. Remove it from the timeline instead."
 msgstr "Tenhle zápis je na vrácení příliš starý. Smaž ho na časové ose."
 
@@ -2668,8 +2680,27 @@ msgstr "Něco jiného"
 msgid "Food"
 msgstr "Potrava"
 
-msgid "Feeder size"
-msgstr "Velikost krmiva"
+msgid "Food item"
+msgstr "Krmivo"
+
+#, python-format
+msgid "%(name)s from your stock"
+msgstr "%(name)s ze zásoby"
+
+#, python-format
+msgid "litter of %(when)s"
+msgstr "vrh z %(when)s"
+
+#, python-format
+msgid "%(count)s left"
+msgid_plural "%(count)s left"
+msgstr[0] "zbývá %(count)s"
+msgstr[1] "zbývají %(count)s"
+msgstr[2] "zbývá %(count)s"
+
+#, python-format
+msgid "%(name)s from elsewhere"
+msgstr "%(name)s odjinud"
 
 msgid "Count"
 msgstr "Počet"

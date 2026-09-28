@@ -329,6 +329,23 @@ def _movement_quantities(session: Session, items: list[FeederItem]) -> dict[int,
     return quantities
 
 
+def colony_quantities(session: Session, colony_id: int) -> dict[int, int]:
+    """Return the sum of the deltas written against each size in one colony.
+
+    The stock screen counts a roach or cricket size across every bin, which is
+    what there is to feed with. A feed has to be taken out of one bin, and this
+    is what each bin holds.
+    """
+    quantities: dict[int, int] = {}
+    for movement in session.scalars(
+        select(StockMovement).where(StockMovement.colony_id == colony_id)
+    ):
+        quantities[movement.feeder_item_id] = (
+            quantities.get(movement.feeder_item_id, 0) + movement.delta
+        )
+    return quantities
+
+
 def stock_of(
     session: Session,
     feeder: FeederSpecies,
@@ -561,6 +578,7 @@ __all__ = [
     "at_midday",
     "batches_of",
     "colonies",
+    "colony_quantities",
     "count_litter",
     "count_size",
     "delete_colony",

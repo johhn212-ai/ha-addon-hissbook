@@ -671,6 +671,9 @@ a { color: var(--sand); }
 .link { color: var(--sand); text-decoration: none; font-size: 0.85rem; }
 .link:hover { text-decoration: underline; }
 .link.danger { color: var(--rose); background: none; border: 0; cursor: pointer; font-family: inherit; }
+/* A form's button that reads as a link: "Fed" on the overview, "Put it back"
+   on a timeline. Without this it kept the browser's grey box. */
+button.link { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 
 /* Timeline: when, what, and a way to take a wrong entry out. */
 .timeline li { display: flex; align-items: baseline; gap: 0.6rem; }

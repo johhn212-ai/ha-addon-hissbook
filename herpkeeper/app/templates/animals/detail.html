@@ -107,7 +107,7 @@
   </section>
 </div>
 
-{{ log.quick_log(animal, species=species, menu=menu, logged=logged, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago) }}
+{{ log.quick_log(animal, species=species, menu=menu, offered=offered, logged=logged, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago) }}
 
 <div class="columns">
   <section class="panel">
@@ -130,6 +130,12 @@
           {{ log.entry_line(entry) }}
           {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
         </span>
+        {% if entry.id in returnable %}
+        <form method="post" action="{{ path('events_put_back', event_id=entry.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link" type="submit">{{ _("Put it back") }}</button>
+        </form>
+        {% endif %}
       </li>
       {% endfor %}
     </ul>

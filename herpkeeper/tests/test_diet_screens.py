@@ -163,12 +163,12 @@ def test_a_size_is_shown_by_its_name_on_the_timeline(build_client: ClientFactory
     with build_client(env=ENGLISH) as client:
         animal_id = _animal("python_regius")
         page = client.get(f"/animals/{animal_id}")
-        start = page.text.index('name="feeder_item_id"')
-        item_id = page.text[start:].split('<option value="', 2)[2].split('"', 1)[0]
+        start = page.text.index('name="feeder"')
+        item_id = page.text[start:].split('value="item:', 1)[1].split('"', 1)[0]
         _post(
             client,
             f"/animals/{animal_id}/events",
-            {"type": "feed", "feeder_item_id": item_id, "accepted": "true"},
+            {"type": "feed", "feeder": f"item:{item_id}", "accepted": "true"},
         )
 
         card = client.get(f"/animals/{animal_id}")

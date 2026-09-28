@@ -5,12 +5,14 @@
 {% elif code == 'count' %}{{ _("That many cannot be one feeding: up to 20 whole prey, or up to 200 insects.") }}
 {% elif code == 'diet' %}{{ _("This species does not eat that. If yours does, add it to the species' menu in the catalogue.") }}
 {% elif code == 'feeder' %}{{ _("The size chosen is not of the food chosen.") }}
+{% elif code == 'source' %}{{ _("That cannot be taken from the stock chosen. The litter or bin may have been closed in the meantime.") }}
+{% elif code == 'not_back' %}{{ _("Only live prey that was refused and taken from the stock can be put back, and only once.") }}
 {% elif code == 'undo_late' %}{{ _("This entry is too old to be taken back. Remove it from the timeline instead.") }}
 {% elif code %}{{ _("This entry is not complete.") }}
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, species=none, menu=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
+{% macro quick_log(animal, species=none, menu=none, offered=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
 {% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
@@ -121,15 +123,28 @@
           {% endfor %}
         </select>
       </label>
-      {% if menu.feeders %}
+      {# What was fed and where it came from, in one choice: a litter or a bin
+         takes it off the stock, a size on its own was bought in or thawed from
+         a bag and takes nothing off anything. #}
+      {% if offered %}
       <label class="field">
-        <span>{{ _("Feeder size") }}</span>
-        <select name="feeder_item_id">
+        <span>{{ _("Food item") }}</span>
+        <select name="feeder">
           <option value="">—</option>
-          {% for choice in menu.feeders %}
-          <optgroup label="{{ local_text(choice.species.name_i18n) }}">
-            {% for item in choice.items %}
-            <option value="{{ item.id }}">{{ local_text(item.name_i18n) }}</option>
+          {% for block in offered %}
+          {% set name = local_text(block.species.name_i18n) %}
+          {% if block.stock %}
+          <optgroup label="{{ _('%(name)s from your stock', name=name) }}">
+            {% for source in block.stock %}
+            <option value="{{ source.value }}">
+              {{ local_text(source.item.name_i18n) }} · {{ source.colony.name }}{% if source.litter %} · {{ _("litter of %(when)s", when=format_date(source.litter.born_date, 'short')) }}{% endif %} · {% trans count=source.remaining %}{{ count }} left{% pluralize %}{{ count }} left{% endtrans %}
+            </option>
+            {% endfor %}
+          </optgroup>
+          {% endif %}
+          <optgroup label="{{ _('%(name)s from elsewhere', name=name) }}">
+            {% for item in block.items %}
+            <option value="item:{{ item.id }}">{{ local_text(item.name_i18n) }}</option>
             {% endfor %}
           </optgroup>
           {% endfor %}
@@ -235,6 +250,7 @@
   {% if fed.get('prey_state') %} <span class="muted">({{ prey_state_label(fed.get('prey_state')) }})</span>{% endif %}
   {% if fed.get('dusted') %} <span class="muted">· {{ _("dusted with") }} {% for kind in fed.get('dusted') %}{{ supplement_kind_label(kind) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
   {% if not fed.get('accepted', true) %} · {{ _("refused") }}{% endif %}
+  {% if put_back is defined and entry.id in put_back %} · {{ stock_reason_label('return') }}{% endif %}
 {%- elif entry.type.value == 'weight' -%}
   <span class="uid">{{ entry.payload.get('grams') }} g</span>
 {%- elif entry.type.value == 'length' -%}

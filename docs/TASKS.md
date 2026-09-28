@@ -38,7 +38,7 @@ Z T06 vypadlo do vlastní práce (viz issue #1): editace ustájení v UI (dnes j
 | T1b-22 ✅ | Balík 21 druhů (hadi, ještěři, želvy, obojživelníci, bezobratlí) s cílovým klimatem a pásmy ustájení; každý údaj ověřený ve dvou nezávislých zdrojích | T1b-21 | Neověřený údaj zůstane prázdný; karta uvádí zdroje |
 | T1b-23 ✅ | Co který druh žere: `species_diet` po skupinách potravy (základ, občas, výjimečně, nikdy), skupina u krmného druhu, formulář krmení podle druhu, editor jídelníčku, `seed_dismissal` pro odebrané dodané řádky | T05, T1b-21 | Želvě se nenabídne myš a podvržený zápis se odmítne; salát nemá počet ani stav kořisti; hmyz jde poprášit a počítat do 200; odebraný dodaný druh nebo řádek jídelníčku se po restartu nevrátí |
 | T1b-24 | Podestýlky: katalog podkladů s výchozím hodnocením, výjimky podle druhu, napojení na údržbu | T1b-22 | Druhu se nabídnou jen vhodné podklady; nevhodný má důvod |
-| T19 | Propojení krmení se zásobou: výběr krmiva a zdroje v rychlém zápisu, odečet v jedné transakci s událostí, „vrátit do zásoby“ u odmítnuté živé kořisti, zásoby a nesoulad na přehledu | T05, T09, T18, T1b-23 | Selhání zápisu pohybu vrátí i událost (rollback testem); záporná zásoba se zobrazí jako nesoulad s odkazem na inventuru; nízká zásoba podle `min_stock` je na přehledu |
+| T19 ✅ | Propojení krmení se zásobou: výběr krmiva a zdroje v rychlém zápisu, odečet v jedné transakci s událostí, „vrátit do zásoby“ u odmítnuté živé kořisti, zásoby a nesoulad na přehledu | T05, T09, T18, T1b-23 | Selhání zápisu pohybu vrátí i událost (rollback testem); záporná zásoba se zobrazí jako nesoulad s odkazem na inventuru; nízká zásoba podle `min_stock` je na přehledu |
 
 ## Fáze 2
 

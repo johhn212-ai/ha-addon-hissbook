@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.0.29
+
+- **A feed takes what it fed off the stock.** The feed form has one choice for
+  what was fed and where it came from: a litter of mice in a grow-out box, a
+  size of roaches in one bin, or a size from elsewhere - a bag of frozen mice
+  from the shop - which takes nothing off anything. Only what is left and only
+  what the species eats is offered, so a ball python sees the litters and a
+  bearded dragon the roach bin. The feed and the movement are written in one
+  transaction: if the movement cannot be written, the feed is not stored
+  either.
+- **A mouse always comes off a litter.** The litter decides the size - the size
+  it is on the day of the feed - and the movement records it, so six fuzzies fed
+  in March still read as fuzzies in June. A size on its own is never taken off a
+  rodent colony, because no litter would count one fewer.
+- **Running short does not stop a feed from being recorded.** A count that goes
+  below nothing is a mismatch, and the overview now says so with the size it is
+  in and asks for the bin to be counted. Sizes below the threshold set for them
+  are listed there as well, next to how many of each feeder species are kept.
+- **Refused live prey can be put back.** One tap on the timeline writes it back
+  into the litter or bin it came out of - once. Thawed prey that was refused is
+  thrown away and is not offered; neither is prey that was eaten.
+- **Taking a feed back gives the stock back.** Undoing a feed, or removing it
+  from the timeline later, removes the movement it wrote as well, so the litter
+  or bin counts what it held before.
+
 ## 0.0.28
 
 - **Each species has a menu, and the feed form is built from it.** A diet is a

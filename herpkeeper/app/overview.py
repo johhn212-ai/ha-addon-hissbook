@@ -19,12 +19,25 @@ from typing import Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import feeders
 from app.backup import last_run, last_success
 from app.breeding import Countdown, countdown, incubating, season_of
 from app.entities import resolve_for_enclosure
 from app.enums import AnimalStatus, EventType, PairingStatus
+from app.feeders import SizeStock, SpeciesStock
 from app.ha_client import HomeAssistant, get_client
-from app.models import Animal, BackupRun, Cabinet, Enclosure, Event, Pairing, Rack, Species
+from app.models import (
+    Animal,
+    BackupRun,
+    Cabinet,
+    Colony,
+    Enclosure,
+    Event,
+    FeederSpecies,
+    Pairing,
+    Rack,
+    Species,
+)
 from app.placement import Outgrown, outgrown
 from app.readings import Reading, readings_for
 from app.upkeep import Upkeep, due_now
@@ -71,6 +84,36 @@ class Wrong:
     reading: Reading
 
 
+@dataclass(frozen=True)
+class Short:
+    """One feeder size that is running low, or that counts to less than nothing."""
+
+    species: FeederSpecies
+    size: SizeStock
+
+
+def feeder_stock(session: Session, today: date) -> tuple[list[SpeciesStock], list[Short]]:
+    """Return the stock of every feeder species kept, and the sizes that need looking at.
+
+    A species nobody keeps a colony of has nothing to say on the first screen.
+    A size below its threshold is running low; a size the records count to
+    less than nothing is a mismatch that a count of the bin settles, and it is
+    listed first, because it is the one that is wrong rather than merely short.
+    """
+    kept = set(session.scalars(select(Colony.species_id)))
+    if not kept:
+        return [], []
+    blocks = [block for block in feeders.stock(session, today) if block.species.id in kept]
+    short = [
+        Short(species=block.species, size=size)
+        for block in blocks
+        for size in block.sizes
+        if size.negative or size.low
+    ]
+    short.sort(key=lambda entry: (not entry.size.negative, entry.size.quantity))
+    return blocks, short
+
+
 @dataclass
 class Overview:
     """Everything the first screen shows."""
@@ -91,6 +134,13 @@ class Overview:
     hatching: list[Countdown] = field(default_factory=list)
     outgrown: list[Outgrown] = field(default_factory=list)
     upkeep: list[Upkeep] = field(default_factory=list)
+    feeders: list[SpeciesStock] = field(default_factory=list)
+    short: list[Short] = field(default_factory=list)
+
+    @property
+    def mismatch(self) -> bool:
+        """Whether any feeder size counts to less than nothing."""
+        return any(entry.size.negative for entry in self.short)
 
     @property
     def free(self) -> int:
@@ -184,7 +234,10 @@ def build(
     this_season = season_of(day)
     due, never = feeding_due(session, day)
     places, occupied = _counted(session)
+    stocked, short = feeder_stock(session, day)
     return Overview(
+        feeders=stocked,
+        short=short,
         due=due,
         never_fed=never,
         wrong=out_of_range(session, source),
@@ -211,4 +264,13 @@ def build(
     )
 
 
-__all__ = ["Due", "Overview", "Wrong", "build", "feeding_due", "out_of_range"]
+__all__ = [
+    "Due",
+    "Overview",
+    "Short",
+    "Wrong",
+    "build",
+    "feeder_stock",
+    "feeding_due",
+    "out_of_range",
+]

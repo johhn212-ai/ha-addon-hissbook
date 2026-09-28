@@ -22,7 +22,7 @@ from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
 from app.enums import EventType, FoodGroup, LengthMeasure, PreyState, SupplementKind
-from app.models import Animal, Enclosure, Event
+from app.models import Animal, Enclosure, Event, StockMovement
 
 # A hatchling ball python weighs about 60 g and the heaviest reticulated
 # python on record is well under 200 kg, but a keeper's scale reads grams and
@@ -54,6 +54,8 @@ REASON_UNDO_LATE: Final[str] = "undo_late"
 REASON_SUBJECT: Final[str] = "subject"
 REASON_DIET: Final[str] = "diet"
 REASON_FEEDER: Final[str] = "feeder"
+REASON_SOURCE: Final[str] = "source"
+REASON_NOT_BACK: Final[str] = "not_back"
 
 # Payload fields a form sends as several values under one name.
 LISTS: Final[frozenset[str]] = frozenset({"dusted"})
@@ -287,6 +289,22 @@ def undo(session: Session, event: Event, now: datetime | None = None) -> None:
     """Take back a record made moments ago."""
     if not can_undo(event, now):
         raise EventError(REASON_UNDO_LATE)
+    remove(session, event)
+
+
+def remove(session: Session, event: Event) -> None:
+    """Take a record out of the timeline, and what it did to the feeder stock.
+
+    A feed taken from a colony wrote a movement against it. A feed that did not
+    happen did not take anything out of the box either, so the movement goes
+    with the event - and would otherwise stop the event being deleted at all,
+    since it points at it.
+    """
+    for movement in session.scalars(
+        select(StockMovement).where(StockMovement.event_id == event.id)
+    ):
+        session.delete(movement)
+    session.flush()
     session.delete(event)
     session.flush()
 

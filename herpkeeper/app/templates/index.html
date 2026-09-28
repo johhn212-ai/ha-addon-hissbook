@@ -129,6 +129,43 @@
   </section>
 
   <div class="stack">
+    {% if view.feeders %}
+    <section class="panel">
+      <div class="panel-head">
+        <h2>{{ _("Feeders") }}</h2>
+        <a class="link" href="{{ path('feeders_stock') }}">{{ _("Open") }}</a>
+      </div>
+      <dl class="facts">
+        {% for block in view.feeders %}
+        <div><dt>{{ local_text(block.species.name_i18n) }}</dt><dd class="uid">{{ block.total }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% if view.short %}
+      <ul class="timeline full">
+        {% for entry in view.short %}
+        <li>
+          <span class="what">
+            {{ local_text(entry.species.name_i18n) }}
+            <span class="muted">· {{ local_text(entry.size.item.name_i18n) }}</span>
+          </span>
+          <span class="uid reading {% if entry.size.negative %}high{% else %}low{% endif %}">{{ entry.size.quantity }}</span>
+          {% if entry.size.negative %}
+          <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
+          {% else %}
+          <span class="chip small warn-low">{{ _("Running low") }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if view.mismatch %}
+      <p class="muted">{{ _("Somewhere the records count to less than nothing. Count the bin and write the difference down.") }}</p>
+      {% endif %}
+      {% else %}
+      <p class="muted">{{ _("Everything is above the threshold set for it.") }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
     <section class="panel">
       <div class="panel-head">
         <h2>{{ _("Housing") }}</h2>
