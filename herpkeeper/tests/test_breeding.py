@@ -154,9 +154,9 @@ def test_a_clutch_takes_its_window_from_the_species(seeded_session: Session) -> 
         seeded_session, female, LAID, eggs_total=8, eggs_fertile=7, eggs_slug=1, pairing=pairing
     )
 
-    # A ball python incubates 52 to 60 days in the shipped reference data.
-    assert clutch.hatch_from == date(2026, 7, 11)
-    assert clutch.hatch_to == date(2026, 7, 19)
+    # A ball python incubates 58 to 62 days in the shipped reference data.
+    assert clutch.hatch_from == date(2026, 7, 17)
+    assert clutch.hatch_to == date(2026, 7, 21)
     assert clutch.incubation_temp_c is not None
     assert pairing.status is PairingStatus.DONE
 
@@ -182,10 +182,10 @@ def test_the_countdown_says_how_long_is_left(seeded_session: Session) -> None:
     clutch = create_clutch(seeded_session, female, LAID, eggs_total=8, eggs_fertile=8)
 
     waiting = countdown(clutch, today=date(2026, 7, 1))
-    open_window = countdown(clutch, today=date(2026, 7, 15))
+    open_window = countdown(clutch, today=date(2026, 7, 19))
     past = countdown(clutch, today=date(2026, 7, 25))
 
-    assert waiting.days_to_first == 10
+    assert waiting.days_to_first == 16
     assert not waiting.due
     assert open_window.due
     assert not open_window.overdue

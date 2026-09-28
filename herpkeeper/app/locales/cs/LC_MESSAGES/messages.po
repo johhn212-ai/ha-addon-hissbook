@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 15:12+0000\n"
+"POT-Creation-Date: 2026-09-28 15:59+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -494,6 +494,126 @@ msgstr "inventura"
 msgid "moved"
 msgstr "přesunuto"
 
+msgid "Snake"
+msgstr "Had"
+
+msgid "Lizard"
+msgstr "Ještěr"
+
+msgid "Tortoise"
+msgstr "Suchozemská želva"
+
+msgid "Water turtle"
+msgstr "Vodní želva"
+
+msgid "Amphibian"
+msgstr "Obojživelník"
+
+msgid "Invertebrate"
+msgstr "Bezobratlý"
+
+msgid "Active by day"
+msgstr "Aktivní ve dne"
+
+msgid "Active at dusk"
+msgstr "Aktivní za soumraku"
+
+msgid "Active by night"
+msgstr "Aktivní v noci"
+
+msgid "UV not needed"
+msgstr "není potřeba"
+
+msgid "UV helps"
+msgstr "prospívá"
+
+msgid "UV needed"
+msgstr "nutné"
+
+msgid "Not cooled"
+msgstr "Bez zimování"
+
+msgid "Cooling optional"
+msgstr "Zimování volitelné"
+
+msgid "Cooling advised"
+msgstr "Zimování se doporučuje"
+
+msgid "Beginner"
+msgstr "Pro začátečníka"
+
+msgid "Some experience"
+msgstr "Pro pokročilého"
+
+msgid "Experienced keepers"
+msgstr "Pro zkušeného chovatele"
+
+msgid "Not on CITES"
+msgstr "Není v CITES"
+
+msgid "CITES Appendix I"
+msgstr "CITES příloha I"
+
+msgid "CITES Appendix II"
+msgstr "CITES příloha II"
+
+msgid "CITES Appendix III"
+msgstr "CITES příloha III"
+
+msgid "In no annex"
+msgstr "V žádné příloze"
+
+msgid "EU Annex A"
+msgstr "Příloha A EU"
+
+msgid "EU Annex B"
+msgstr "Příloha B EU"
+
+msgid "EU Annex C"
+msgstr "Příloha C EU"
+
+msgid "EU Annex D"
+msgstr "Příloha D EU"
+
+msgid "Shipped with the add-on"
+msgstr "Dodáno s add-onem"
+
+msgid "Written here"
+msgstr "Zapsáno tady"
+
+msgid "About the species"
+msgstr "O druhu"
+
+msgid "What it lives in"
+msgstr "V čem žije"
+
+msgid "Warmth and humidity"
+msgstr "Teplo a vlhkost"
+
+msgid "What it eats"
+msgstr "Co žere"
+
+msgid "Ground and bedding"
+msgstr "Podklad a podestýlka"
+
+msgid "Handling"
+msgstr "Manipulace"
+
+msgid "Health and what goes wrong"
+msgstr "Zdraví a časté potíže"
+
+msgid "Breeding this species"
+msgstr "Rozmnožování druhu"
+
+msgid "Rodent"
+msgstr "Hlodavec"
+
+msgid "Roach"
+msgstr "Šváb"
+
+msgid "Cricket"
+msgstr "Cvrček"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -552,6 +672,31 @@ msgstr "Sloupce i s přepážkami dávají {total} mm, ale místa je {available}
 msgid "{count} shelves at a pitch of {pitch} mm need {total} mm but the space is {available} mm."
 msgstr "{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je {available} mm."
 
+msgid "Enter a number, a decimal point is allowed."
+msgstr "Zadejte číslo, desetinná čárka je povolená."
+
+msgid "Use lowercase letters, digits and underscores, starting with a letter."
+msgstr "Použijte malá písmena, číslice a podtržítka, na začátku písmeno."
+
+msgid "Use one to eight capital letters or digits."
+msgstr "Použijte jedno až osm velkých písmen nebo číslic."
+
+msgid "A species with this code already exists."
+msgstr "Druh s tímto kódem už existuje."
+
+msgid "Another species already marks its animals with this."
+msgstr "Touto značkou už označuje svá zvířata jiný druh."
+
+msgid "Give the name in at least one language."
+msgstr "Zadejte název alespoň v jednom jazyce."
+
+msgid "The smallest value cannot be above the largest."
+msgstr "Nejmenší hodnota nemůže být vyšší než největší."
+
+#, python-brace-format
+msgid "List at most {count} sources."
+msgstr "Uveďte nejvýše {count} zdrojů."
+
 #, python-brace-format
 msgid "{low} to {high}"
 msgstr "{low} až {high}"
@@ -570,6 +715,9 @@ msgstr "Krmivo"
 
 msgid "Calculator"
 msgstr "Kalkulátor"
+
+msgid "Catalogue"
+msgstr "Katalog"
 
 msgid "Signed in as"
 msgstr "Přihlášen jako"
@@ -1116,6 +1264,301 @@ msgstr "Vyber"
 msgid "Pair them"
 msgstr "Spárovat"
 
+msgid "Add a feeder species"
+msgstr "Přidat krmný druh"
+
+msgid "A feeder carries no mark, no feeding interval and no incubation window, which is why it has a table of its own."
+msgstr "Krmný druh nemá značku, interval krmení ani inkubační okno, proto má vlastní tabulku."
+
+msgid "Czech name"
+msgstr "Český název"
+
+msgid "English name"
+msgstr "Anglický název"
+
+msgid "Latin name"
+msgstr "Latinský název"
+
+msgid "Code"
+msgstr "Kód"
+
+msgid "What it is"
+msgstr "Co to je"
+
+msgid "How its stock is counted cannot change once it exists: every movement and every litter written against it was counted by the rule it had at the time."
+msgstr "Způsob počítání zásoby se po vzniku nemění: každý pohyb i každý vrh se počítal podle pravidla, které platilo tehdy."
+
+msgid "Leave it"
+msgstr "Nechat být"
+
+msgid "Add a species"
+msgstr "Přidat druh"
+
+msgid "Change this species"
+msgstr "Upravit druh"
+
+msgid "Only the name, the latin name, the mark and the two feeding intervals are asked for. Everything else is filled in if you know it and left empty if you do not."
+msgstr "Povinné jsou jen název, latinský název, značka a dva intervaly krmení. Ostatní vyplňte, pokud to víte, a nechte prázdné, pokud ne."
+
+msgid "Which species"
+msgstr "O jaký druh jde"
+
+msgid "The mark goes in front of every animal's number, as in PR-0001."
+msgstr "Značka stojí před číslem každého zvířete, například PR-0001."
+
+msgid "Mark on the animals"
+msgstr "Značka zvířat"
+
+msgid "Defaults for a new animal"
+msgstr "Výchozí hodnoty pro nové zvíře"
+
+msgid "These set when the panel asks for the next feed. They are the spacing of a reminder, not a rule about the animal."
+msgstr "Určují, kdy panel připomene další krmení. Je to rozestup připomínky, ne pravidlo o zvířeti."
+
+msgid "Feed a youngster every, in days"
+msgstr "Mládě krmit každých, ve dnech"
+
+msgid "Feed a grown one every, in days"
+msgstr "Dospělce krmit každých, ve dnech"
+
+msgid "Incubation warmth in °C"
+msgstr "Teplota inkubace ve °C"
+
+msgid "Hatches after, at the earliest"
+msgstr "Líhne se nejdříve za, ve dnech"
+
+msgid "Hatches after, at the latest"
+msgstr "Líhne se nejpozději za, ve dnech"
+
+msgid "The animal"
+msgstr "Zvíře"
+
+msgid "Leave empty whatever you do not know. The card says so rather than guessing."
+msgstr "Co nevíte, nechte prázdné. Karta to napíše, místo aby hádala."
+
+msgid "Grown-up length from, in mm"
+msgstr "Délka dospělce od, v mm"
+
+msgid "Grown-up length to, in mm"
+msgstr "Délka dospělce do, v mm"
+
+msgid "Grown-up weight from, in g"
+msgstr "Hmotnost dospělce od, v g"
+
+msgid "Grown-up weight to, in g"
+msgstr "Hmotnost dospělce do, v g"
+
+msgid "Lives for, in years"
+msgstr "Dožívá se, v letech"
+
+msgid "Oldest one recorded, in years"
+msgstr "Nejstarší zaznamenaný, v letech"
+
+msgid "Awake"
+msgstr "Aktivita"
+
+msgid "not written down"
+msgstr "neuvedeno"
+
+msgid "Ultraviolet"
+msgstr "Ultrafialové světlo"
+
+msgid "Ultraviolet index from"
+msgstr "Index UV záření od"
+
+msgid "Ultraviolet index to"
+msgstr "Index UV záření do"
+
+msgid "Over winter"
+msgstr "Přes zimu"
+
+msgid "Asks of the keeper"
+msgstr "Nároky na chovatele"
+
+msgid "Sheds its skin"
+msgstr "Svléká se"
+
+msgid "How it is listed"
+msgstr "Jak je chráněný"
+
+msgid "Recorded as fact. The panel never tells you what a listing obliges you to do."
+msgstr "Zapisuje se jako fakt. Panel nikdy neříká, jaké povinnosti ze zařazení plynou."
+
+msgid "On CITES"
+msgstr "V CITES"
+
+msgid "In an EU annex"
+msgstr "V příloze EU"
+
+msgid "The care sheet"
+msgstr "Chovatelská příručka"
+
+msgid "Written in the language the panel is in. The other language is left exactly as it was."
+msgstr "Píše se v jazyce panelu. Druhý jazyk zůstane přesně tak, jak byl."
+
+msgid "Where this came from"
+msgstr "Odkud to je"
+
+msgid "One source per line, written as a title, a vertical bar and a link."
+msgstr "Jeden zdroj na řádek, ve tvaru název, svislítko a odkaz."
+
+msgid "Sources"
+msgstr "Zdroje"
+
+msgid "Your own note"
+msgstr "Vlastní poznámka"
+
+msgid "What the add-on knows about the animals you keep, and about what you feed them."
+msgstr "Co add-on ví o zvířatech, která chováte, a o tom, čím je krmíte."
+
+msgid "Kept animals"
+msgstr "Chovaná zvířata"
+
+#, python-format
+msgid "%(count)s species in the catalogue"
+msgid_plural "%(count)s species in the catalogue"
+msgstr[0] "%(count)s druh v katalogu"
+msgstr[1] "%(count)s druhy v katalogu"
+msgstr[2] "%(count)s druhů v katalogu"
+
+msgid "Species name"
+msgstr "Název druhu"
+
+msgid "Protected"
+msgstr "Chráněný"
+
+#, python-format
+msgid "%(count)s animal kept"
+msgid_plural "%(count)s animals kept"
+msgstr[0] "%(count)s chované zvíře"
+msgstr[1] "%(count)s chovaná zvířata"
+msgstr[2] "%(count)s chovaných zvířat"
+
+msgid "no"
+msgstr "ne"
+
+msgid "No species yet. Write the first one down and the animals can follow."
+msgstr "Zatím žádný druh. Zapište první a zvířata můžou následovat."
+
+msgid "Kept as food"
+msgstr "Chované jako krmivo"
+
+msgid "Colonies"
+msgstr "Kolonie"
+
+msgid "Change it"
+msgstr "Úprava"
+
+msgid "Change"
+msgstr "Upravit"
+
+msgid "Take this feeder species away for good?"
+msgstr "Opravdu krmný druh nenávratně smazat?"
+
+msgid "Take this feeder species away"
+msgstr "Smazat krmný druh"
+
+msgid "Nothing is kept as food yet."
+msgstr "Zatím se nic nechová jako krmivo."
+
+msgid "Take this species away for good?"
+msgstr "Opravdu druh nenávratně smazat?"
+
+msgid "Take this species away"
+msgstr "Smazat druh"
+
+msgid "Records point at it, so it stays."
+msgstr "Ukazují na něj záznamy, takže zůstává."
+
+msgid "What a listing means for one animal depends on where you are and on the papers it came with. Check it with the authority that issues them where you live."
+msgstr "Co zařazení znamená pro konkrétní zvíře, závisí na tom, kde jste, a na dokladech, se kterými přišlo. Ověřte si to u úřadu, který je u vás vydává."
+
+msgid "Anything left empty is something nobody could corroborate."
+msgstr "Co je prázdné, to se nepodařilo ověřit ze dvou zdrojů."
+
+msgid "Grown-up length"
+msgstr "Délka dospělce"
+
+msgid "Grown-up weight"
+msgstr "Hmotnost dospělce"
+
+msgid "Lives for"
+msgstr "Dožívá se"
+
+#, python-format
+msgid "%(count)s year"
+msgid_plural "%(count)s years"
+msgstr[0] "%(count)s rok"
+msgstr[1] "%(count)s roky"
+msgstr[2] "%(count)s let"
+
+msgid "Oldest one recorded"
+msgstr "Nejstarší zaznamenaný"
+
+msgid "Ultraviolet index"
+msgstr "Index UV záření"
+
+msgid "yes"
+msgstr "ano"
+
+msgid "Feed a youngster every"
+msgstr "Mládě krmit každých"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s den"
+msgstr[1] "%(count)s dny"
+msgstr[2] "%(count)s dní"
+
+msgid "Feed a grown one every"
+msgstr "Dospělce krmit každých"
+
+msgid "Incubation warmth"
+msgstr "Teplota inkubace"
+
+msgid "Hatches after"
+msgstr "Líhne se za"
+
+msgid "Target warmth and humidity"
+msgstr "Cílové teplo a vlhkost"
+
+msgid "A box of this species is judged against these unless it carries its own."
+msgstr "Box s tímto druhem se posuzuje podle nich, pokud nemá vlastní."
+
+msgid "Measured"
+msgstr "Měřeno"
+
+msgid "Part of the year"
+msgstr "Část roku"
+
+msgid "By day"
+msgstr "Ve dne"
+
+msgid "By night"
+msgstr "V noci"
+
+msgid "How much floor it wants"
+msgstr "Kolik podlahy potřebuje"
+
+msgid "The clear inside floor, by how heavy the animal is."
+msgstr "Čistá vnitřní podlaha podle hmotnosti zvířete."
+
+msgid "Life stage"
+msgstr "Životní fáze"
+
+msgid "Weighing"
+msgstr "Váží"
+
+msgid "At least"
+msgstr "Nejméně"
+
+msgid "refused below this"
+msgstr "pod tím se odmítá"
+
+msgid "Every figure above was read in at least two of these."
+msgstr "Každý údaj výše je z nejméně dvou z nich."
+
 #, python-format
 msgid "%(count)s label"
 msgid_plural "%(count)s labels"
@@ -1145,9 +1588,6 @@ msgstr "%(code)s je kód z téhle sbírky, ale žádné zvíře takové označen
 #, python-format
 msgid "That is not a code from this collection. They look like %(example)sPR-0001."
 msgstr "Tohle není kód z téhle sbírky. Vypadají jako %(example)sPR-0001."
-
-msgid "Code"
-msgstr "Kód"
 
 msgid "Timeline"
 msgstr "Časová osa"
@@ -1222,13 +1662,6 @@ msgstr "Velikost dnes"
 
 msgid "Left of it"
 msgstr "Zbývá"
-
-#, python-format
-msgid "%(count)s day"
-msgid_plural "%(count)s days"
-msgstr[0] "%(count)s den"
-msgstr[1] "%(count)s dny"
-msgstr[2] "%(count)s dní"
 
 msgid "no size matches this age"
 msgstr "tomuto věku neodpovídá žádná velikost"
@@ -1319,9 +1752,6 @@ msgstr "Jedna chovná skupina, jeden odchovný box nebo jeden box nakoupeného k
 msgid "Name of the colony"
 msgstr "Název kolonie"
 
-msgid "What it is"
-msgstr "Co to je"
-
 msgid "Where it stands"
 msgstr "Kde stojí"
 
@@ -1333,9 +1763,6 @@ msgstr "Chováno od"
 
 msgid "Still going"
 msgstr "Stále běží"
-
-msgid "Leave it"
-msgstr "Nechat být"
 
 msgid "Somewhere the records count to less than nothing. Count the bin and write the difference down."
 msgstr "Někde záznamy dávají méně než nic. Přepočítejte box a zapište rozdíl."
@@ -1369,9 +1796,6 @@ msgstr "od %(low)s dní"
 
 msgid "This species has no sizes yet."
 msgstr "Tento druh ještě nemá žádné velikosti."
-
-msgid "Colonies"
-msgstr "Kolonie"
 
 msgid "Colony"
 msgstr "Kolonie"
@@ -1435,9 +1859,6 @@ msgstr "Spárovat tu jde každé zvíře, které máš zapsané i s genetikou."
 #, python-format
 msgid "%(occupied)s of %(places)s"
 msgstr "%(occupied)s z %(places)s"
-
-msgid "Change"
-msgstr "Upravit"
 
 msgid "Saved."
 msgstr "Uloženo."
@@ -1757,9 +2178,6 @@ msgstr "Na tohle místo zatím nedosáhne žádná entita. Přiřaď ji k boxu, 
 
 msgid "Target range"
 msgstr "Cílové pásmo"
-
-msgid "By day"
-msgstr "Ve dne"
 
 msgid "At night"
 msgstr "V noci"
@@ -2177,12 +2595,6 @@ msgstr "Podáno"
 
 msgid "Taken"
 msgstr "Sežráno"
-
-msgid "yes"
-msgstr "ano"
-
-msgid "no"
-msgstr "ne"
 
 msgid "took"
 msgstr "sežral"

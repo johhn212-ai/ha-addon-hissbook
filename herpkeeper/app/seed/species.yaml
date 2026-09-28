@@ -1,37 +1,462 @@
-# Species shipped with the add-on. Edit the intervals to match your own practice;
-# they are only the defaults a new animal starts from.
+# Species shipped with the add-on.
+#
+# Every figure here was read in at least two independent sources, and anything
+# two sources could not agree on was left out rather than guessed: an empty
+# field reads as "not written down" on the card, which is true, and a number would
+# not necessarily be.
+#
+# Adjust anything to your own practice. Since 0.0.26 the seed leaves a row alone
+# once it has been saved from the panel, so an adjustment survives a restart.
+#
+# The two feeding intervals are the spacing of a reminder rather than a claim
+# about the animal, which is why they are the only fields that must be filled
+# in. They are the ones this add-on has always shipped, kept as they were so an
+# upgrade does not move a reminder under a keeper who is already using it.
+
 - code: python_regius
   latin: Python regius
   uid_prefix: PR
+  group: snake
   name:
     en: Ball python
     cs: Krajta královská
   feed_interval_juvenile_days: 7
   feed_interval_adult_days: 14
-  incubation_temp_c: 31.1
-  incubation_days_min: 52
-  incubation_days_max: 60
+  incubation_temp_c: 31.0
+  incubation_days_min: 58
+  incubation_days_max: 62
+  adult_length_mm_min: 1000
+  adult_length_mm_max: 1500
+  lifespan_years_typical: 20
+  lifespan_years_max: 47
+  activity: nocturnal
+  uvb: beneficial
+  uvi_min: 0.7
+  uvi_max: 1.0
+  sheds: true
+  brumation: none
+  experience: intermediate
+  cites: ii
+  eu_annex: b
+  care:
+    cs:
+      overview: Krajta královská je nejmenší africká krajta a žije v savanách a světlých lesích
+        západní a střední Afriky. Dospělci měří většinou 100–150 cm a mají mohutnou stavbu
+        těla. Je to klidný, ale plachý a na stres citlivý had, který se při vyrušení stočí
+        do klubka. Kdo si pohlídá teplotu a vlhkost, ten ji zvládne; kvůli citlivosti na chyby
+        v chovu ale není vhodná jako úplně první had pro někoho, kdo se o ni předem nic nedozvěděl.
+      housing: Podlahová plocha musí být alespoň tak dlouhá, jak je dlouhý had, a hluboká
+        nejméně polovinu jeho délky – pro dospělce tedy minimálně 120 × 60 cm. Deutscher Tierschutzbund
+        (německý spolek na ochranu zvířat) doporučuje z hlediska pohody zvířat spíše 200 ×
+        100 cm. Terárium musí mít dva úkryty stejné velikosti, jeden na teplé a jeden na chladné
+        straně, aby si had nemusel vybírat mezi bezpečím a teplotou. Vodní miska musí být
+        dost velká, aby se do ní vešel celý.
+      climate: Vyhřívané místo držte na 30 až 33 °C, zbytek terária na 25 až 31 °C a v noci
+        nechte teplotu klesnout na 20 až 25 °C. Vlhkost udržujte na 50 až 60 %; před svlékáním
+        ji krátkodobě zvyšte rosením. Topení vždy řiďte termostatem – nechráněné topné těleso
+        je nejčastější příčinou popálenin. Nízké UVB v pásmu UV indexu 0,7 až 1,0 nad vyhřívaným
+        místem není nutné k přežití, ale podporuje tvorbu vitaminu D.
+      diet: Krajta královská je výhradně masožravá a ve volné přírodě loví téměř jen hlodavce.
+        V zajetí podávejte rozmražené myši nebo potkany o obvodu nepřesahujícím nejsilnější
+        místo těla. Mláďata krmte přibližně po šesti dnech, dospělce po 7 až 14 dnech podle
+        hmotnosti. Odmítání potravy je u tohoto druhu běžné, zejména v zimě a u samců v období
+        páření; sledujte hmotnost, ne počet krmení.
+      substrate: 'Nejlépe se osvědčí osika, organická substrátová zemina nebo papírová podestýlka.
+        Cedr a borovice jsou nepřípustné – jejich aromatické silice dráždí dýchací cesty a
+        způsobují neurologické potíže. Samotný písek nepoužívejte: dráždí kůži a při spolknutí
+        hrozí ucpání střev.'
+      handling: Jde o plachý druh, který snáší manipulaci lépe, pokud je krátká a pravidelná.
+        Po nakrmení hada 48 hodin nechte v klidu, jinak hrozí vyvržení potravy. Před svlékáním,
+        kdy má zakalené oči, manipulaci vynechte.
+      health: Nejčastější problémy jsou záněty dýchacích cest (pískání, bublání, dýchání s
+        otevřenou tlamou), vyvrhování potravy, roztoči, vnitřní parazité, neúplné svlékání
+        se zbytky kůže a očních štítků (brýlí) a popáleniny od neregulovaného topení. Většina
+        z nich má původ v nesprávné teplotě nebo vlhkosti, takže prvním krokem je vždy kontrola
+        techniky. Zadržené oční štítky zvlášť ukazují na dlouhodobě nízkou vlhkost. Hubnutí
+        spojené s odmítáním potravy déle než jednu sezonu je důvodem k návštěvě veterináře.
+      breeding: Samice snášejí v průměru šest až osm vajec. Osvědčená inkubace probíhá při
+        31 °C a trvá zhruba 58 až 62 dní. Během inkubace se udržuje vlhkost okolo 80 až 90
+        %. Ke spuštění reprodukčního cyklu se používá noční pokles teploty (například z 32
+        °C přes den na 26 °C v noci), nikoli pravá zimní pauza.
+    en:
+      overview: The ball python is the smallest African python, native to the savannas and
+        open forest of West and Central Africa. Adults are typically 100-150 cm and heavily
+        built. It is a calm but shy, stress-sensitive snake that curls into a ball when disturbed.
+        It is manageable for anyone who gets the heating and humidity right, but its sensitivity
+        to husbandry errors makes it a poor blind first choice.
+      housing: Floor length must be at least the snake's own total length and floor depth
+        at least half that — a minimum of 120 × 60 cm for an adult. The German animal welfare
+        federation recommends 200 × 100 cm on welfare grounds. Provide two identical hides,
+        one at each end, so the snake never has to trade security for temperature. The water
+        bowl should be large enough for the snake to submerge.
+      climate: Hold the basking zone at 30-33 °C, the rest of the enclosure at 25-31 °C, and
+        let night fall to 20-25 °C. Keep humidity at 50-60 %, raising it briefly before a
+        shed. Always run heating through a thermostat; unguarded heat sources are the commonest
+        cause of burns. Low-level UVB giving a UV index of 0.7-1.0 over the basking spot is
+        not essential but supports vitamin D synthesis.
+      diet: Ball pythons are strict carnivores and take almost entirely rodents in the wild.
+        Feed thawed mice or rats no thicker than the snake's widest point. Feed juveniles
+        about every six days and adults every 7-14 days depending on weight. Refusing food
+        is normal in this species, especially in winter and in breeding males; track body
+        weight rather than counting meals.
+      substrate: Aspen, organic reptile soil and paper-based beddings all work well. Cedar
+        and pine are unacceptable — their aromatic oils cause respiratory and neurological
+        problems. Do not use plain sand; it irritates the skin and can obstruct the gut if
+        ingested.
+      handling: This is a shy species that tolerates handling better when sessions are short
+        and regular. Leave the snake alone for 48 hours after a meal to avoid regurgitation.
+        Skip handling while the eyes are clouded before a shed.
+      health: The commonest problems are respiratory infection (wheezing, bubbling, open-mouth
+        breathing), regurgitation, snake mites, internal parasites, incomplete sheds with
+        retained skin and eye caps, and thermal burns from unregulated heating. Most trace
+        back to wrong temperature or humidity, so check the equipment first. Retained eye
+        caps in particular point to chronically low humidity. Weight loss combined with a
+        refusal to feed lasting beyond one season warrants a vet.
+      breeding: Clutches average six to eight eggs. Proven incubation is at 31 °C for about
+        58-62 days. Hold 80-90 % relative humidity in the incubator. Cycling is triggered
+        by a night-time temperature drop (for example 32 °C by day falling to 26 °C at night),
+        not by a true winter rest.
+  sources:
+  - title: The Reptile Database — Python regius
+    url: https://reptile-database.reptarium.cz/species?genus=Python&species=regius
+  - title: Animal Diversity Web (University of Michigan) — Python regius
+    url: https://animaldiversity.org/accounts/Python_regius/
+  - title: RSPCA — How to care for a royal python
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython
+  - title: Merck Veterinary Manual — Important Husbandry Requirements for Selected Reptiles
+    url: https://www.merckvetmanual.com/multimedia/table/important-husbandry-requirements-for-selected-reptiles
+  - title: Merck Veterinary Manual — Providing a Home for a Reptile (substrates)
+    url: https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile
+  - title: Chicago Exotics Animal Hospital — Ball Python Care
+    url: https://www.exoticpetvet.com/ball-python-care.html
+  - title: 'LafeberVet — Basic Information Sheet: Boas and Pythons'
+    url: https://lafeber.com/vet/basic-information-boas-and-pythons/
+  - title: Deutscher Tierschutzbund — Steckbrief Königspython (Python regius)
+    url: https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Steckbriefe_Infos/Steckbrief_Koenigspython_DTSchB.pdf
+  - title: BMEL — Mindestanforderungen an die Haltung von Reptilien (Gutachten)
+    url: https://www.berlin.de/sen/uvk/_assets/natur-gruen/naturschutz/artenschutz/handelsartenschutz/reptilien.pdf
+  - title: Schweizerische Tierschutzverordnung, Anhang 2 (Reptilien)
+    url: https://www.dght-schweiz.ch/download/tschv2020-reptilien.pdf
+  - title: Baines et al. 2016, How much UV-B does my reptile need? The UV-Tool, JZAR 4(1):42-63
+    url: https://jzar.org/jzar/article/download/150/89/872
+  - title: Aubret et al. 2003, Clutch size manipulation, hatching success and offspring phenotype
+      in Python regius, Biol. J. Linn. Soc.
+    url: https://www.cebc.cnrs.fr/wp-content/uploads/publipdf/2003/ABJLS78.pdf
+  - title: Follicular Growth Evaluation, Oviposition and Egg Hatching in the Ball Python (Python
+      regius), Animals (MDPI)
+    url: https://www.mdpi.com/2076-2615/16/16/2555
+  - title: AnAge database — Python regius
+    url: https://genomics.senescence.info/species/entry.php?species=Python_regius
+  - title: 'D''Cruze et al., Betting the farm: a review of ball python and other reptile trade
+      from Togo, Nature Conservation (CITES listing)'
+    url: https://www.sciencedirect.com/org/science/article/pii/S1314694720000020
+  - title: BioLib.cz — Python regius (krajta královská)
+    url: https://www.biolib.cz/cz/taxon/id58469/
+  - title: Zoo Brno — Krajta královská
+    url: https://www.zoobrno.cz/zvirata/python-regius
+
 
 - code: pogona_vitticeps
   latin: Pogona vitticeps
   uid_prefix: PV
+  group: lizard
   name:
-    en: Bearded dragon
+    en: Central bearded dragon
     cs: Agama vousatá
   feed_interval_juvenile_days: 1
   feed_interval_adult_days: 2
   incubation_temp_c: 29.0
   incubation_days_min: 55
-  incubation_days_max: 75
+  incubation_days_max: 90
+  adult_length_mm_min: 400
+  adult_length_mm_max: 600
+  lifespan_years_typical: 10
+  lifespan_years_max: 15
+  activity: diurnal
+  uvb: required
+  uvi_min: 3.0
+  uvi_max: 6.0
+  sheds: true
+  brumation: optional
+  experience: beginner
+  cites: none
+  eu_annex: none
+  care:
+    cs:
+      overview: Agama vousatá je denní, zemní až polostromová agama ze suchých oblastí vnitrozemí
+        Austrálie. V zajetí patří k nejsnáze chovatelným ještěrům a je vhodná i pro začátečníka.
+        Dorůstá zhruba 40–60 cm celkové délky včetně ocasu a běžně se dožívá 10–15 let. Dlouho
+        se vyhřívá na slunci, takže silné světlo, teplo a UVB jsou pro ni zásadní.
+      housing: 'Dospělé zvíře potřebuje terárium s podlahovou plochou nejméně 120 × 60 cm
+        s výškou kolem 60 cm. Mláďata lze odchovávat v menším prostoru od 60 × 30 cm, ale
+        rostou rychle. Uvnitř musí být jednoznačný teplotní gradient: vyhřívaná plošina pod
+        zářičem na jedné straně, chladný úkryt na druhé. Vhodné jsou větve a ploché kameny
+        pod výhřevným místem, po kterých agama šplhá a na kterých se vyhřívá. Zvířata se chovají
+        zásadně jednotlivě – dospělí samci se navzájem nesnesou.'
+      climate: 'Povrchová teplota výhřevného místa má být 38–42 °C, chladný konec 22–26 °C
+        a noční teplota může klesnout na 16–22 °C. Vlhkost udržujte nízkou, kolem 30–40 %.
+        UVB je nutností, ne doplňkem: cílem je UV index 3–6 přímo na výhřevném místě a téměř
+        nulový ve stínu, aby si zvíře mohlo expozici samo regulovat. Zářivku měňte podle údajů
+        výrobce, obvykle po 6–12 měsících, protože UVB výkon klesá dřív než viditelné světlo.'
+      diet: Mláďata jsou převážně hmyzožravá a krmí se denně, u dospělců podíl hmyzu klesá
+        zhruba na 20–30 % a zbytek tvoří listová zelenina podávaná každý den. Hmyz krmte 24–48
+        hodin před podáním kvalitní potravou (gut-loading). Poměr Ca:P v krmném hmyzu je přirozeně
+        nepříznivý, proto hmyz posypávejte vápníkem bez D3 dvakrát až třikrát týdně a multivitamin
+        s vitaminem A podávejte dvakrát až třikrát měsíčně. Pokud je UVB dostatečné, vápník
+        s D3 není potřeba a jeho nadbytek škodí. Cílový poměr Ca:P v celkové dávce je nejméně
+        2:1.
+      substrate: Osvědčená je směs organické hlíny a jemného písku, která drží tvar a umožňuje
+        hrabání. Pro karanténu, nemocná nebo poraněná zvířata je lepší papír nebo papírové
+        utěrky. Kalcitový (vápenatý) písek, drcené ořechové skořápky a kukuřičné granule nepoužívejte
+        – agamy je pozřou a hrozí ucpání trávicího traktu. Cedr a borovice jsou kvůli aromatickým
+        olejům vyloučené.
+      handling: Agamy vousaté si na manipulaci zvyknou dobře a snášejí ji klidněji než většina
+        ještěrů. Zvíře podebírejte zespodu s oporou celého těla a hrudníku, nikdy ho nezvedejte
+        za ocas ani za končetiny. Po každé manipulaci si umyjte ruce – plazi běžně vylučují
+        salmonely. Čerstvě dovezená nebo zesláblá zvířata nechte nejprve několik týdnů v klidu.
+      health: Nejčastějším problémem je metabolické onemocnění kostí (MBD) z nedostatku UVB
+        nebo vápníku; projevuje se měkkou čelistí, otoky končetin, třesem a zlomeninami. Dále
+        se objevuje ucpání trávicího traktu po pozření substrátu, adenovirová infekce, kokcidióza
+        a u samic zadržení vajec (dystokie). Obezita z přebytku tučného hmyzu a nedostatku
+        pohybu je běžná u dospělců. Trvale vysoká vlhkost nad 60 % vede k zánětům dýchacích
+        cest a kůže. Ztráta chuti k jídlu spojená s letargií při normální pokojové teplotě
+        není brumace, ale důvod k veterinární prohlídce.
+      breeding: 'Před rozmnožováním se obvykle zařazuje zimní klid (brumace) při snížené teplotě
+        a zkrácené fotoperiodě; v zajetí není nutný pro zdraví zvířete, ale zlepšuje výsledky
+        páření. Pohlavní dospělosti dosahují agamy v 1–2 letech. Samice klade 10–30 vajec
+        ve snůšce a může mít během sezony i několik snůšek za sebou, což ji značně vyčerpává
+        – proto zajistěte dostatek vápníku a snáškový box s vlhkým substrátem. Inkubace při
+        zhruba 29 °C trvá 55–90 dní. Pozor: inkubace při teplotách kolem 36 °C způsobuje obrácení
+        pohlaví geneticky samčích (ZZ) embryí na samice.'
+    en:
+      overview: The central bearded dragon is a diurnal, ground-dwelling to semi-arboreal
+        agamid from the dry interior of Australia. It is among the easiest lizards to keep
+        and is a sound choice for a first reptile. Adults reach roughly 40-60 cm total length
+        including the tail and commonly live 10-15 years. It is a committed open-sun basker,
+        so strong light, heat and UVB are not optional extras.
+      housing: 'An adult needs at least 120 × 60 cm of floor space with around 60 cm of height.
+        Hatchlings can start in 60 × 30 cm but outgrow it quickly. The enclosure must have
+        an unambiguous thermal gradient: a raised basking platform under the lamp at one end,
+        a cool hide at the other. Branches and flat stones beneath the basking lamp give the
+        animal something to climb and a surface that holds heat. House bearded dragons singly
+        - adult males will not tolerate each other.'
+      climate: 'Basking surface temperature should be 38-42 °C, the cool end 22-26 °C, with
+        a night drop to 16-22 °C. Keep humidity low, around 30-40%. UVB is a requirement rather
+        than an enhancement: aim for UV index 3-6 at the basking site and zero UV in shade
+        so the animal can self-regulate its dose. Replace the lamp on the manufacturer''s
+        schedule, typically every 6-12 months, because UVB output falls long before visible
+        light does.'
+      diet: Hatchlings are largely insectivorous and are fed daily; in adults insects fall
+        to roughly 20-30% of intake with leafy greens offered every day. Gut-load feeder insects
+        on good food 24-48 hours before use. Feeder insects have an inherently poor Ca:P ratio,
+        so dust with calcium without D3 two to three times weekly and give a vitamin A-containing
+        multivitamin two to three times monthly. Where UVB is adequate, calcium with D3 is
+        unnecessary and oversupplementation is harmful. Target a whole-diet Ca:P ratio of
+        at least 2:1.
+      substrate: 'A mix of organic topsoil and fine sand works well: it holds its shape and
+        allows digging. For quarantine, sick or injured animals, paper or paper towel is preferable.
+        Avoid calcium-carbonate sand, crushed walnut shell and corncob - dragons ingest them
+        and impaction follows. Cedar and pine are excluded because of their aromatic oils.'
+      handling: Bearded dragons habituate to handling well and tolerate it more calmly than
+        most lizards. Scoop the animal from below supporting the whole body and chest; never
+        lift by the tail or a limb. Wash hands after every session - reptiles routinely shed
+        Salmonella. Leave newly acquired or debilitated animals undisturbed for the first
+        few weeks.
+      health: The commonest problem is metabolic bone disease from inadequate UVB or calcium,
+        seen as a rubbery jaw, swollen limbs, tremors and fractures. Also common are gut impaction
+        after substrate ingestion, adenovirus infection, coccidiosis and egg binding in females.
+        Obesity from excess fatty insects and too little space is frequent in adults. Sustained
+        humidity above 60% leads to respiratory and skin infection. Anorexia with lethargy
+        at normal room temperature is not brumation and warrants a veterinary examination.
+      breeding: Breeding is usually preceded by a winter cooling period (brumation) with reduced
+        temperature and shortened photoperiod; it is not required for health in captivity
+        but improves mating results. Sexual maturity is reached at 1-2 years. A female lays
+        10-30 eggs per clutch and may produce several clutches in a season, which is physically
+        costly - provide ample calcium and a lay box with damp substrate. Incubation at around
+        29 °C takes 55-90 days. Note that incubation near 36 °C reverses genetically male
+        (ZZ) embryos into functional females.
+  sources:
+  - title: RSPCA - Bearded dragon care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/bearded+dragon+care+sheet+(pdf+350kb).pdf
+  - title: Animal Diversity Web (University of Michigan) - Pogona vitticeps
+    url: https://animaldiversity.org/accounts/Pogona_vitticeps/
+  - title: Husbandry Manual for Bearded Dragons, genus Pogona (NSW FMPA)
+    url: https://nswfmpa.org/Husbandry%20Manuals/Published%20Manuals/Reptilia/Bearded%20Dragons%20(Nelson).pdf
+  - title: LafeberVet - Clinical Medicine of Bearded Dragons
+    url: https://lafeber.com/vet/clin-med-bearded-dragons/
+  - title: Merck Veterinary Manual - Management of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-of-reptiles
+  - title: VCA Animal Hospitals - Brumation in Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/brumation-in-bearded-dragons
+  - title: reptile-care.de - Pogona vitticeps
+    url: http://www.reptile-care.de/species/Iguania/Agamidae/Pogona-vitticeps.html
+  - title: ReptiFiles - Bearded Dragon Care Sheet
+    url: https://reptifiles.com/wp-content/uploads/2020/10/Bearded-Dragon-Care-Sheet-PDF.pdf
+  - title: Licht im Terrarium - Ferguson-Zonen (UV-Tool species assignments)
+    url: https://www.licht-im-terrarium.de/vitamind/ferguson
+  - title: Scientific Reports - Developmental asynchrony and antagonism of sex determination
+      pathways in a lizard with temperature-induced sex reversal
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6173690/
+  - title: The Reptile Database - Pogona vitticeps
+    url: https://reptile-database.reptarium.cz/species?genus=Pogona&species=vitticeps
+
 
 - code: stigmochelys_pardalis
   latin: Stigmochelys pardalis
   uid_prefix: SP
+  group: tortoise
   name:
     en: Leopard tortoise
     cs: Želva pardálí
   feed_interval_juvenile_days: 1
   feed_interval_adult_days: 1
-  incubation_temp_c: 30.0
-  incubation_days_min: 130
-  incubation_days_max: 200
+  incubation_days_min: 100
+  incubation_days_max: 180
+  adult_length_mm_min: 300
+  adult_length_mm_max: 700
+  adult_weight_g_min: 10000
+  adult_weight_g_max: 20000
+  lifespan_years_typical: 50
+  lifespan_years_max: 75
+  activity: diurnal
+  uvb: required
+  uvi_min: 2.9
+  uvi_max: 7.4
+  sheds: false
+  brumation: none
+  experience: advanced
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: Čeleď Testudinidae je vedena v příloze II CITES; druh spadá do přílohy B nařízení
+      Rady (ES) č. 338/97. Na exempláře přílohy B se nevztahuje registrační povinnost podle
+      § 23 zákona č. 100/2004 Sb., držitel však musí na výzvu České inspekce životního prostředí
+      nebo celních orgánů prokázat jejich původ podle § 24 téhož zákona a při převodu předat
+      písemný doklad o původu.
+    en: The family Testudinidae is listed in CITES Appendix II and the species falls under
+      Annex B of Council Regulation (EC) No 338/97. Annex B specimens are not subject to the
+      registration duty under § 23 of Czech Act No. 100/2004 Coll., but the keeper must prove
+      their origin on demand by the environmental inspectorate or customs under § 24 of that
+      Act, and must pass written proof of origin on at transfer.
+  care:
+    cs:
+      overview: Želva pardálí je velká africká suchozemská želva savan a suchých travnatých
+        oblastí od Etiopie po Jihoafrickou republiku. Dospělci běžně dorůstají 30–45 cm délky
+        krunýře a 10–20 kg, výjimečně podstatně více. Nezimuje a celoročně vyžaduje teplo,
+        v přírodě však omezuje aktivitu během období sucha. Jde o dlouhověký druh s velkými
+        nároky na prostor, vhodný pro zkušené chovatele.
+      housing: Mláďata lze odchovat ve vnitřní ubikaci o ploše kolem 1 m², dospělé zvíře potřebuje
+        podle rakouské vyhlášky o chovu zvířat nejméně 6 m² pro jedno až dvě zvířata nad 35
+        cm krunýře. V teplém období je ideální venkovní výběh s travnatým porostem, prosluněnou
+        plochou a stinným úkrytem. Pro zimní období je nutná vytápěná ubikace, skleník nebo
+        zateplená stavba s dostatkem světla. Výběh musí mít pevné ohrazení – dospělá zvířata
+        mají značnou sílu a plot podhrabou nebo prorazí.
+      climate: Vyhřívací místo udržujte na 32–35 °C, okolní denní teplotu na 26–30 °C a noční
+        na 20–24 °C. Trvalý pokles pod 15 °C je rizikový a vyžaduje přitápění. Druh snáší
+        suché prostředí lépe než trvale vysokou vlhkost, mláďata však potřebují vlhčí úkryt,
+        aby nedocházelo k pyramidování krunýře. UVB záření je nezbytné, druh patří do Fergusonovy
+        zóny 3. Zimní spánek se neprovádí, zvíře je aktivní celý rok.
+      diet: Základem je travní seno a širokolisté plevele s vysokým obsahem vlákniny, doplněné
+        tmavě zelenou listovou zeleninou. Poměr Ca:P má být zhruba 2:1; vápník se doplňuje
+        uhličitanem vápenatým nebo sépiovou kostí, u mláďat pravidelněji. Omezte špenát kvůli
+        šťavelanům, brukvovitou zeleninu (kapustu, kadeřávek, zelí) kvůli goitrogenům a šťavnatou
+        zeleninu s nízkým obsahem vlákniny. Ovoce a živočišná bílkovina do jídelníčku nepatří
+        – způsobují průjmy, pyramidování a zatížení ledvin. Voda musí být stále dostupná a
+        dvakrát týdně je vhodná desetiminutová koupel.
+      substrate: Osvědčí se směs zeminy a rašeliny, cypřišová mulčovací kůra nebo travnatý
+        povrch venkovního výběhu. Vrstva musí být dostatečně hluboká, aby si zvíře mohlo vyhrabat
+        mělký úkryt. Nepoužívá se písek ani jiný jemný, snadno polykatelný materiál, stejně
+        jako cedrové a borové hobliny.
+      handling: Dospělé zvíře je těžké a manipulace s ním vyžaduje dvě osoby nebo přepravní
+        vozík. Zvedejte vždy za boky krunýře a nikdy nezvedejte želvu vysoko nad zem. Manipulaci
+        omezte na krmení, kontrolu zdraví a přesun do zimní ubikace. Zvířata se rychle stávají
+        důvěřivými, ale opakované nošení jim nesvědčí.
+      health: Nejčastěji se objevuje metabolické kostní onemocnění, močové konkrementy, dehydratace
+        a onemocnění dýchacích cest; příznaky zahrnují měkký krunýř, apatii, sípání a výtok
+        z nosu. Pyramidování krunýře je důsledkem příliš suchého odchovu a stravy chudé na
+        vlákninu. Druh je citlivý na chlad a vlhko – trvale nízké teploty vedou k rýmě a zánětu
+        plic. Nechovejte ji společně se středomořskými želvami – každá skupina nese jiné patogeny
+        a navzájem si je přenášejí. Pravidelná kontrola hmotnosti a vyprazdňování odhalí problémy
+        včas.
+      breeding: Samice klade 5–30 vajec, v jedné sezoně i několik snůšek za sebou. Inkubace
+        je dlouhá a výrazně závisí na teplotě; v zajetí se běžně udává 100–180 dní, v přírodě
+        i podstatně déle. Pohlaví je závislé na teplotě inkubace, vyšší teploty dávají samice.
+        Druh nezimuje, reprodukční cyklus se stimuluje střídáním vlhčího a sušího období.
+        Odchov mláďat vyžaduje vyšší vlhkost v úkrytu a stravu s vysokým podílem vlákniny,
+        jinak dochází k pyramidování.
+    en:
+      overview: A large African land tortoise of savannah and dry grassland from Ethiopia
+        to South Africa. Adults commonly reach 30–45 cm carapace length and 10–20 kg, exceptionally
+        much more. It does not hibernate and needs warmth year round, although in the wild
+        it reduces activity through the dry season. It is a long-lived species with heavy
+        space requirements, suited to experienced keepers.
+      housing: Hatchlings can be reared indoors in about 1 m², while the Austrian animal husbandry
+        regulation requires at least 6 m² for one or two animals over 35 cm carapace length.
+        In warm weather an outdoor pen with grass cover, a sunlit area and a shaded retreat
+        is ideal. A heated building, greenhouse or insulated shed with good light is necessary
+        for winter. Fencing must be solid — adult animals are strong and will dig under or
+        push through weak barriers.
+      climate: Hold the basking site at 32–35 °C, ambient daytime temperature at 26–30 °C
+        and night at 20–24 °C. Sustained temperatures below 15 °C are risky and call for supplementary
+        heating. The species tolerates dry conditions better than permanently high humidity,
+        but hatchlings need a humid retreat to prevent pyramiding. UVB is essential; the species
+        sits in Ferguson zone 3. No hibernation is given — the animal stays active all year.
+      diet: Grass hay and high-fibre broad-leaved weeds form the base, supplemented with dark
+        leafy greens. Aim for a calcium to phosphorus ratio of about 2:1, supplementing with
+        calcium carbonate or cuttlebone, more often for juveniles. Limit spinach for its oxalates,
+        brassicas such as kale and cabbage for their goitrogens, and watery low-fibre vegetables.
+        Fruit and animal protein have no place in the diet — they cause diarrhoea, pyramiding
+        and renal strain. Water must always be available and a ten minute soak twice weekly
+        is beneficial.
+      substrate: A soil and peat mix, cypress mulch or the grass surface of an outdoor pen
+        all work. The layer must be deep enough for the animal to scrape out a shallow retreat.
+        Sand and other fine, easily swallowed materials are not used, nor are cedar and pine
+        shavings.
+      handling: An adult is heavy and moving it takes two people or a trolley. Always lift
+        at the sides of the shell and never carry the animal high off the ground. Restrict
+        handling to feeding, health checks and moving to winter quarters. These tortoises
+        become confident quickly, but repeated carrying does not suit them.
+      health: The commonest problems are metabolic bone disease, bladder stones, dehydration
+        and respiratory disease, presenting as a soft shell, lethargy, wheezing and nasal
+        discharge. Shell pyramiding follows from rearing that is too dry and a diet too low
+        in fibre. The species is sensitive to cold and damp — sustained low temperatures lead
+        to rhinitis and pneumonia. Do not mix it with Mediterranean tortoises, between which
+        different pathogens circulate. Regular weight and output checks catch problems early.
+      breeding: Females lay 5–30 eggs and may produce several clutches in one season. Incubation
+        is long and strongly temperature dependent; 100–180 days is the usual captive figure,
+        and considerably longer in the wild. Sex is determined by incubation temperature,
+        higher temperatures producing females. The species does not hibernate, and the reproductive
+        cycle is stimulated by alternating wetter and drier periods. Rearing hatchlings needs
+        a humid retreat and a high-fibre diet, otherwise pyramiding follows.
+  sources:
+  - title: Animal Diversity Web, University of Michigan Museum of Zoology — leopard tortoise
+      (Psammobates/Stigmochelys pardalis)
+    url: https://animaldiversity.org/accounts/Psammobates_pardalis/
+  - title: 'LafeberVet / Latney & Penn — Care of the Leopard Tortoise: Husbandry & Diet Information'
+    url: https://lafeber.com/vet/wp-content/uploads/Leopard-Tortoise-Latney-Penn.pdf
+  - title: SANBI (South African National Biodiversity Institute) — Leopard tortoise
+    url: https://www.sanbi.org/animal-of-the-week/leopard-tortoise/
+  - title: 'Zoo Praha — lexikon zvířat: želva pardálí'
+    url: https://www.zoopraha.cz/zvirata-a-expozice/lexikon-zvirat?d=321-zelva-pardali&start=
+  - title: British Herpetological Society, Herpetological Bulletin 80 (2002) — Keeping and
+      breeding Leopard Tortoises
+    url: https://www.thebhs.org/publications/the-herpetological-bulletin/issue-number-80-summer-2002/2831-hb080-06/file
+  - title: British Chelonia Group — The Leopard Tortoise care sheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/leopard
+  - title: 2. Tierhaltungsverordnung (Austria), Anlage 3 — Mindestanforderungen an die Haltung
+      von Reptilien
+    url: https://www.vetmeduni.ac.at/fileadmin/_migrated/content_uploads/Anlage_3_Reptilien_2012.pdf
+  - title: Commission Regulation (EU) 2023/966 — Annexes to Council Regulation (EC) No 338/97
+    url: https://eur-lex.europa.eu/eli/reg/2023/966/oj
+  - title: Celní správa ČR — Informace pro veřejnost k provádění CITES (zákon č. 100/2004
+      Sb., § 23, § 24)
+    url: https://celnisprava.gov.cz/cz/dalsi-kompetence/ochrana-spolecnosti-a-zivotniho-prostredi/Documents/CITES/INFO_CITES_ver.pdf
+  - title: Licht im Terrarium — Ferguson-Zonen (after Ferguson et al. 2010; Baines et al.
+      2016, JZAR 4(1):42–63)
+    url: https://www.licht-im-terrarium.de/vitamind/ferguson
+  - title: Merck Veterinary Manual — Providing a Home for a Reptile (substrates)
+    url: https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile
+  - title: UC Davis School of Veterinary Medicine — Desert Tortoise Care (herbivorous chelonian
+      diet)
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/desert-tortoise-care
+

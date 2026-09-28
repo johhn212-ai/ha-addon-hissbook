@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{% if feeder %}{{ local_text(feeder.name_i18n) }}{% else %}{{ _("Add a feeder species") }}{% endif %} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <span class="sep">›</span>
+  {% if feeder %}{{ local_text(feeder.name_i18n) }}{% else %}{{ _("Add a feeder species") }}{% endif %}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{% if feeder %}{{ local_text(feeder.name_i18n) }}{% else %}{{ _("Add a feeder species") }}{% endif %}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("A feeder carries no mark, no feeding interval and no incubation window, which is why it has a table of its own.") }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post"
+      action="{% if feeder %}{{ path('catalogue_feeder_save', species_id=feeder.id) }}{% else %}{{ path('catalogue_feeder_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Czech name") }}</span>
+        <input class="field grow" type="text" name="name_cs" maxlength="64" value="{{ form.name_cs }}">
+        {% if form.errors.get('name_cs') %}<span class="error">{{ form.errors.get('name_cs') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("English name") }}</span>
+        <input class="field grow" type="text" name="name_en" maxlength="64" value="{{ form.name_en }}">
+        {% if form.errors.get('name_en') %}<span class="error">{{ form.errors.get('name_en') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Latin name") }}</span>
+        <input class="field grow" type="text" name="latin" maxlength="128" value="{{ form.latin }}">
+        {% if form.errors.get('latin') %}<span class="error">{{ form.errors.get('latin') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Code") }}</span>
+        <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("What it is") }}</span>
+        {% if feeder %}
+        <span class="static">{{ feeder_kind_label(feeder.kind) }}</span>
+        {% else %}
+        <select class="field" name="kind">
+          {% for kind in feeder_kinds %}
+          <option value="{{ kind.value }}" {% if kind.value == form.kind.value %}selected{% endif %}>{{ feeder_kind_label(kind) }}</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+        {% if form.errors.get('kind') %}<span class="error">{{ form.errors.get('kind') }}</span>{% endif %}
+      </label>
+    </div>
+    {% if feeder %}
+    <p class="muted">{{ _("How its stock is counted cannot change once it exists: every movement and every litter written against it was counted by the rule it had at the time.") }}</p>
+    {% endif %}
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{{ path('catalogue_list') }}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

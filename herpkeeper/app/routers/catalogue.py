@@ -1,0 +1,395 @@
+"""The catalogue: the species the add-on knows, and the sheet for each one.
+
+One screen listing what is kept and what is kept as food, one card per species
+carrying everything the add-on knows about it, and the forms that let a keeper
+write down a species the add-on has never heard of - which, before this, was
+every species but three.
+"""
+
+from __future__ import annotations
+
+import logging
+from http import HTTPStatus
+from typing import Annotated, Any, Final
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from starlette.exceptions import HTTPException
+
+from app import species as service
+from app import species_forms as forms
+from app.db import get_db_session
+from app.enums import (
+    Activity,
+    Brumation,
+    CitesAppendix,
+    EuAnnex,
+    Experience,
+    FeederKind,
+    SpeciesGroup,
+    UvbNeed,
+)
+from app.i18n import get_language, gettext
+from app.models import FeederSpecies, Species
+
+router = APIRouter(prefix="/catalogue", tags=["catalogue"])
+
+SessionDep = Annotated[Session, Depends(get_db_session)]
+
+_LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
+
+
+def _templates(request: Request) -> Any:  # noqa: ANN401
+    return request.app.state.templates
+
+
+def _choices() -> dict[str, Any]:
+    return {
+        "groups": list(SpeciesGroup),
+        "activities": list(Activity),
+        "uvb_needs": list(UvbNeed),
+        "brumations": list(Brumation),
+        "experiences": list(Experience),
+        "cites_appendices": list(CitesAppendix),
+        "eu_annexes": list(EuAnnex),
+        "feeder_kinds": list(FeederKind),
+        "sections": service.CARE_SECTIONS,
+    }
+
+
+def _species_or_404(session: Session, species_id: int) -> Species:
+    species = session.get(Species, species_id)
+    if species is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return species
+
+
+def _feeder_or_404(session: Session, species_id: int) -> FeederSpecies:
+    species = session.get(FeederSpecies, species_id)
+    if species is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return species
+
+
+def _form_of(species: Species, language: str) -> forms.SpeciesForm:
+    """Fill the form from a species already written down."""
+    names = species.name_i18n or {}
+    document = species.care_i18n or {}
+    written = document.get(language) or {}
+    lines = [
+        f"{entry.get('title', '')} | {entry['url']}" if entry.get("url") else entry.get("title", "")
+        for entry in (species.sources or [])
+    ]
+    return forms.SpeciesForm(
+        code=species.code,
+        name_cs=names.get("cs", ""),
+        name_en=names.get("en", ""),
+        latin=species.latin,
+        uid_prefix=species.uid_prefix,
+        group=species.group,
+        feed_interval_juvenile_days=species.feed_interval_juvenile_days,
+        feed_interval_adult_days=species.feed_interval_adult_days,
+        incubation_temp_c=species.incubation_temp_c,
+        incubation_days_min=species.incubation_days_min,
+        incubation_days_max=species.incubation_days_max,
+        adult_length_mm_min=species.adult_length_mm_min,
+        adult_length_mm_max=species.adult_length_mm_max,
+        adult_weight_g_min=species.adult_weight_g_min,
+        adult_weight_g_max=species.adult_weight_g_max,
+        lifespan_years_typical=species.lifespan_years_typical,
+        lifespan_years_max=species.lifespan_years_max,
+        activity=species.activity,
+        uvb=species.uvb,
+        uvi_min_tenths=species.uvi_min_tenths,
+        uvi_max_tenths=species.uvi_max_tenths,
+        sheds=species.sheds,
+        brumation=species.brumation,
+        experience=species.experience,
+        cites=species.cites,
+        eu_annex=species.eu_annex,
+        care=dict(written),
+        sources=list(species.sources or []),
+        sources_text="\n".join(lines),
+        notes=species.notes or "",
+    )
+
+
+def _taken(session: Session, form: forms.SpeciesForm, species: Species | None) -> None:
+    """Refuse a code or a prefix another species already answers to."""
+    by_code = session.scalar(select(Species).where(Species.code == form.code))
+    if by_code is not None and (species is None or by_code.id != species.id):
+        form.errors["code"] = gettext(forms.ERROR_CODE_TAKEN)
+    by_prefix = session.scalar(select(Species).where(Species.uid_prefix == form.uid_prefix))
+    if by_prefix is not None and (species is None or by_prefix.id != species.id):
+        form.errors["uid_prefix"] = gettext(forms.ERROR_PREFIX_TAKEN)
+
+
+def _write(species: Species, form: forms.SpeciesForm, language: str) -> None:
+    """Put the form on the species, keeping what the form could not carry.
+
+    The form edits the care sheet in the language the panel is being read in.
+    The other language is left exactly as it was, because a Czech keeper
+    correcting a Czech paragraph has not said anything about the English one.
+    """
+    document = dict(species.care_i18n or {})
+    if form.care:
+        document[language] = form.care
+    else:
+        document.pop(language, None)
+
+    species.code = form.code
+    species.name_i18n = form.name_i18n
+    species.latin = form.latin
+    species.uid_prefix = form.uid_prefix
+    species.group = form.group
+    species.feed_interval_juvenile_days = form.feed_interval_juvenile_days or 7
+    species.feed_interval_adult_days = form.feed_interval_adult_days or 14
+    species.incubation_temp_c = form.incubation_temp_c
+    species.incubation_days_min = form.incubation_days_min
+    species.incubation_days_max = form.incubation_days_max
+    species.adult_length_mm_min = form.adult_length_mm_min
+    species.adult_length_mm_max = form.adult_length_mm_max
+    species.adult_weight_g_min = form.adult_weight_g_min
+    species.adult_weight_g_max = form.adult_weight_g_max
+    species.lifespan_years_typical = form.lifespan_years_typical
+    species.lifespan_years_max = form.lifespan_years_max
+    species.activity = form.activity
+    species.uvb = form.uvb
+    species.uvi_min_tenths = form.uvi_min_tenths
+    species.uvi_max_tenths = form.uvi_max_tenths
+    species.sheds = form.sheds
+    species.brumation = form.brumation
+    species.experience = form.experience
+    species.cites = form.cites
+    species.eu_annex = form.eu_annex
+    species.care_i18n = document or None
+    species.sources = form.sources or None
+    species.notes = form.notes or None
+    service.mark_customised(species)
+
+
+@router.get("", response_class=HTMLResponse, name="catalogue_list")
+async def catalogue(request: Request, session: SessionDep) -> Response:
+    """Show every species the add-on knows, kept and kept as food."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/list.html",
+        context={
+            "entries": service.listing(session),
+            "feeders": service.feeder_listing(session),
+        },
+    )
+
+
+@router.get("/new", response_class=HTMLResponse, name="catalogue_new")
+async def new_species(request: Request) -> Response:
+    """Show the empty species form."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/form.html",
+        context={"form": forms.SpeciesForm(), "species": None, **_choices()},
+    )
+
+
+@router.post("/new", name="catalogue_create")
+async def create_species(request: Request, session: SessionDep) -> Response:
+    """Write down a species the add-on did not know."""
+    language = get_language()
+    form = forms.parse_species_form(await request.form(), service.CARE_SECTIONS)
+    _taken(session, form, None)
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/form.html",
+            context={"form": form, "species": None, **_choices()},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    species = Species(
+        code=form.code,
+        name_i18n=form.name_i18n,
+        latin=form.latin,
+        uid_prefix=form.uid_prefix,
+        feed_interval_juvenile_days=form.feed_interval_juvenile_days or 7,
+        feed_interval_adult_days=form.feed_interval_adult_days or 14,
+    )
+    _write(species, form, language)
+    session.add(species)
+    session.commit()
+    _LOGGER.info("Wrote down the species %s", species.code)
+    target = request.url_for("catalogue_species", species_id=species.id).path
+    return RedirectResponse(f"{target}?created=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/feeders/new", response_class=HTMLResponse, name="catalogue_feeder_new")
+async def new_feeder(request: Request) -> Response:
+    """Show the empty feeder species form."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/feeder_form.html",
+        context={"form": forms.FeederSpeciesForm(), "feeder": None, **_choices()},
+    )
+
+
+def _feeder_taken(
+    session: Session, form: forms.FeederSpeciesForm, feeder: FeederSpecies | None
+) -> None:
+    found = session.scalar(select(FeederSpecies).where(FeederSpecies.code == form.code))
+    if found is not None and (feeder is None or found.id != feeder.id):
+        form.errors["code"] = gettext(forms.ERROR_CODE_TAKEN)
+
+
+@router.post("/feeders/new", name="catalogue_feeder_create")
+async def create_feeder(request: Request, session: SessionDep) -> Response:
+    """Write down a feeder species the add-on did not know."""
+    form = forms.parse_feeder_species_form(await request.form())
+    _feeder_taken(session, form, None)
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/feeder_form.html",
+            context={"form": form, "feeder": None, **_choices()},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    feeder = FeederSpecies(
+        code=form.code,
+        kind=form.kind,
+        name_i18n=form.name_i18n,
+        latin=form.latin or None,
+    )
+    service.mark_customised(feeder)
+    session.add(feeder)
+    session.commit()
+    _LOGGER.info("Wrote down the feeder species %s", feeder.code)
+    target = request.url_for("catalogue_list").path
+    return RedirectResponse(f"{target}?created=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/feeders/{species_id}/edit", response_class=HTMLResponse, name="catalogue_feeder_edit")
+async def edit_feeder(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show the feeder species form filled in."""
+    feeder = _feeder_or_404(session, species_id)
+    names = feeder.name_i18n or {}
+    form = forms.FeederSpeciesForm(
+        code=feeder.code,
+        name_cs=names.get("cs", ""),
+        name_en=names.get("en", ""),
+        latin=feeder.latin or "",
+        kind=feeder.kind,
+    )
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/feeder_form.html",
+        context={"form": form, "feeder": feeder, **_choices()},
+    )
+
+
+@router.post("/feeders/{species_id}/edit", name="catalogue_feeder_save")
+async def save_feeder(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Save a change to a feeder species.
+
+    How its stock is counted is fixed once it exists, for the reason a colony's
+    species is: every movement and every litter written against it was counted
+    by the rule it had at the time.
+    """
+    feeder = _feeder_or_404(session, species_id)
+    form = forms.parse_feeder_species_form(await request.form(), require_kind=False)
+    form.kind = feeder.kind
+    _feeder_taken(session, form, feeder)
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/feeder_form.html",
+            context={"form": form, "feeder": feeder, **_choices()},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    feeder.code = form.code
+    feeder.name_i18n = form.name_i18n
+    feeder.latin = form.latin or None
+    service.mark_customised(feeder)
+    session.commit()
+    _LOGGER.info("Saved the feeder species %s", feeder.code)
+    target = request.url_for("catalogue_list").path
+    return RedirectResponse(f"{target}?saved=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/feeders/{species_id}/delete", name="catalogue_feeder_delete")
+async def delete_feeder(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Take away a feeder species no colony keeps."""
+    feeder = _feeder_or_404(session, species_id)
+    if not service.delete_feeder(session, feeder):
+        session.rollback()
+        raise HTTPException(status_code=HTTPStatus.CONFLICT)
+    session.commit()
+    _LOGGER.info("Removed the feeder species %s", species_id)
+    target = request.url_for("catalogue_list").path
+    return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/{species_id}", response_class=HTMLResponse, name="catalogue_species")
+async def species_card(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show everything the add-on knows about one species."""
+    species = _species_or_404(session, species_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/species.html",
+        context={
+            "entry": service.entry_of(session, species),
+            "species": species,
+            "care": service.care_of(species, get_language()),
+            "climate": service.climate_of(session, species),
+            "rules": service.rules_of(session, species),
+            "listed": service.listed(species),
+            "shipped": service.shipped(species),
+        },
+    )
+
+
+@router.get("/{species_id}/edit", response_class=HTMLResponse, name="catalogue_edit")
+async def edit_species(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show the species form filled in."""
+    species = _species_or_404(session, species_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/form.html",
+        context={"form": _form_of(species, get_language()), "species": species, **_choices()},
+    )
+
+
+@router.post("/{species_id}/edit", name="catalogue_save")
+async def save_species(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Save a change to a species."""
+    species = _species_or_404(session, species_id)
+    language = get_language()
+    form = forms.parse_species_form(await request.form(), service.CARE_SECTIONS)
+    _taken(session, form, species)
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/form.html",
+            context={"form": form, "species": species, **_choices()},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    _write(species, form, language)
+    session.commit()
+    _LOGGER.info("Saved the species %s", species.code)
+    target = request.url_for("catalogue_species", species_id=species.id).path
+    return RedirectResponse(f"{target}?saved=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/{species_id}/delete", name="catalogue_delete")
+async def delete_species(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Take away a species nothing points at."""
+    species = _species_or_404(session, species_id)
+    if not service.delete(session, species):
+        session.rollback()
+        raise HTTPException(status_code=HTTPStatus.CONFLICT)
+    session.commit()
+    _LOGGER.info("Removed the species %s", species_id)
+    target = request.url_for("catalogue_list").path
+    return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)

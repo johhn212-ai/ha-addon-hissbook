@@ -23,6 +23,87 @@ class Zygosity(StrEnum):
     POSSIBLE_HET = "poss_het"
 
 
+class SpeciesGroup(StrEnum):
+    """What kind of animal a kept species is.
+
+    The group is not decoration. It decides which questions a screen asks: a
+    tortoise is never offered a shed to record, a snake is never measured by its
+    carapace, and an invertebrate has no incubation window worth a field.
+    """
+
+    SNAKE = "snake"
+    LIZARD = "lizard"
+    TORTOISE = "tortoise"
+    TURTLE = "turtle"
+    AMPHIBIAN = "amphibian"
+    INVERTEBRATE = "invertebrate"
+    OTHER = "other"
+
+
+class RecordSource(StrEnum):
+    """Whether a row of reference data was shipped or written by the keeper.
+
+    A shipped row is kept up to date by the seed. A row the keeper wrote, or a
+    shipped row they have edited, is theirs: the seed reads it and leaves it
+    alone, because a default that undoes what somebody typed is worse than no
+    default at all.
+    """
+
+    BUILTIN = "builtin"
+    OWN = "own"
+
+
+class Activity(StrEnum):
+    """When a species is awake."""
+
+    DIURNAL = "diurnal"
+    CREPUSCULAR = "crepuscular"
+    NOCTURNAL = "nocturnal"
+
+
+class UvbNeed(StrEnum):
+    """How much a species needs ultraviolet light."""
+
+    NONE = "none"
+    BENEFICIAL = "beneficial"
+    REQUIRED = "required"
+
+
+class Brumation(StrEnum):
+    """Whether a species is cooled over winter."""
+
+    NONE = "none"
+    OPTIONAL = "optional"
+    RECOMMENDED = "recommended"
+
+
+class Experience(StrEnum):
+    """How much keeping a species asks of the keeper."""
+
+    BEGINNER = "beginner"
+    INTERMEDIATE = "intermediate"
+    ADVANCED = "advanced"
+
+
+class CitesAppendix(StrEnum):
+    """Which CITES appendix a species is listed in."""
+
+    NONE = "none"
+    ONE = "i"
+    TWO = "ii"
+    THREE = "iii"
+
+
+class EuAnnex(StrEnum):
+    """Which annex of Council Regulation (EC) No 338/97 a species falls under."""
+
+    NONE = "none"
+    A = "a"
+    B = "b"
+    C = "c"
+    D = "d"
+
+
 class Sex(StrEnum):
     """Recorded sex of an animal."""
 

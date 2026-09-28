@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{# Two columns and three, not five: the panel is read on a phone in front of the
+   rack, and there is no room there for a table that has to scroll sideways.
+   What does not fit is on the card, one tap away. #}
+
+{% block title %}{{ _("Catalogue") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Catalogue") }}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("What the add-on knows about the animals you keep, and about what you feed them.") }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('catalogue_new') }}">{{ _("Add a species") }}</a>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Kept animals") }}</h2>
+    <span class="muted">{% trans count=entries|length %}{{ count }} species in the catalogue{% pluralize %}{{ count }} species in the catalogue{% endtrans %}</span>
+  </div>
+  {% if entries %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Species name") }}</th>
+        <th scope="col">{{ _("Protected") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in entries %}
+      <tr>
+        <td>
+          <a href="{{ path('catalogue_species', species_id=entry.species.id) }}">{{ local_text(entry.species.name_i18n) }}</a>
+          <span class="muted latin">{{ entry.species.latin }}</span>
+          <br>
+          <span class="chip small">{{ species_group_label(entry.species.group) }}</span>
+          {% if entry.species.experience %}<span class="muted">{{ experience_label(entry.species.experience) }}</span>{% endif %}
+          {% if entry.animals %}<span class="muted">· {% trans count=entry.animals %}{{ count }} animal kept{% pluralize %}{{ count }} animals kept{% endtrans %}</span>{% endif %}
+        </td>
+        <td>
+          {% if entry.species.cites.value != 'none' %}<span class="chip small warn-low">{{ cites_label(entry.species.cites) }}</span>{% endif %}
+          {% if entry.species.eu_annex.value != 'none' %}<span class="chip small warn-low">{{ eu_annex_label(entry.species.eu_annex) }}</span>{% endif %}
+          {% if entry.species.cites.value == 'none' and entry.species.eu_annex.value == 'none' %}<span class="muted">{{ _("no") }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("No species yet. Write the first one down and the animals can follow.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Kept as food") }}</h2>
+    <a class="button ghost" href="{{ path('catalogue_feeder_new') }}">{{ _("Add a feeder species") }}</a>
+  </div>
+  {% if feeders %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Species name") }}</th>
+        <th scope="col">{{ _("Colonies") }}</th>
+        <th scope="col">{{ _("Change it") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in feeders %}
+      <tr>
+        <td>
+          {{ local_text(entry.species.name_i18n) }}
+          {% if entry.species.latin %}<span class="muted latin">{{ entry.species.latin }}</span>{% endif %}
+          <br>
+          <span class="chip small">{{ feeder_kind_label(entry.species.kind) }}</span>
+        </td>
+        <td><span class="uid">{{ entry.colonies }}</span></td>
+        <td>
+          <a href="{{ path('catalogue_feeder_edit', species_id=entry.species.id) }}">{{ _("Change") }}</a>
+          {% if entry.removable %}
+          <form method="post" action="{{ path('catalogue_feeder_delete', species_id=entry.species.id) }}"
+                onsubmit="return confirm('{{ _("Take this feeder species away for good?") }}')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link danger" type="submit">{{ _("Take this feeder species away") }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("Nothing is kept as food yet.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}
