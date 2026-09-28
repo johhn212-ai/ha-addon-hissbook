@@ -52,6 +52,7 @@ from app.enums import (
     PairingEventType,
     PairingStatus,
     PlacementReason,
+    PlantVerdict,
     RecordSource,
     ReminderKind,
     SaleChannel,
@@ -271,6 +272,46 @@ class SpeciesSubstrate(Reference, Base):
         ForeignKey("substrate.id"), nullable=False, index=True
     )
     rating: Mapped[SubstrateRating] = enum_column(SubstrateRating, nullable=False)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class Plant(Reference, Base):
+    """A plant a keeper picks for an animal, or has to keep out of its pen.
+
+    `toxic` marks the plants that harm whatever eats them - a foxglove, a yew -
+    as against those that are only a poor food for some species, like iceberg
+    lettuce for a tortoise. The poisonous ones are the list a keeper checks an
+    outdoor pen against.
+    """
+
+    __tablename__ = "plant"
+
+    code: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    latin: Mapped[str | None] = mapped_column(String(96), nullable=True)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    food_group: Mapped[FoodGroup] = enum_column(FoodGroup, nullable=False)
+    parts_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    toxic: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # A title and a link per source, as on a species.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+
+
+class SpeciesPlant(Reference, Base):
+    """What one species makes of one plant.
+
+    A plant with no line for a species is not known for it. It is offered in
+    the feed form only to a species nobody has rated any plant for.
+    """
+
+    __tablename__ = "species_plant"
+    __table_args__ = (UniqueConstraint("species_id", "plant_id", name="uq_species_plant_pair"),)
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    plant_id: Mapped[int] = mapped_column(ForeignKey("plant.id"), nullable=False, index=True)
+    verdict: Mapped[PlantVerdict] = enum_column(PlantVerdict, nullable=False)
     note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
@@ -1104,6 +1145,7 @@ __all__ = [
     "Pairing",
     "PairingEvent",
     "Placement",
+    "Plant",
     "Rack",
     "RackColumn",
     "Reference",
@@ -1113,6 +1155,7 @@ __all__ = [
     "SeedDismissal",
     "Species",
     "SpeciesDiet",
+    "SpeciesPlant",
     "SpeciesSubstrate",
     "StockMovement",
     "Substrate",

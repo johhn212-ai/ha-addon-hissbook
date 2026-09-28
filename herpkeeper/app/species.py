@@ -39,6 +39,7 @@ from app.models import (
     HousingRule,
     Species,
     SpeciesDiet,
+    SpeciesPlant,
     SpeciesSubstrate,
 )
 from app.seeding import DISMISSED_FEEDER, DISMISSED_SPECIES, dismiss
@@ -198,6 +199,10 @@ def delete(session: Session, species: Species) -> bool:
         select(SpeciesSubstrate).where(SpeciesSubstrate.species_id == species.id)
     ):
         session.delete(rating)
+    for verdict in session.scalars(
+        select(SpeciesPlant).where(SpeciesPlant.species_id == species.id)
+    ):
+        session.delete(verdict)
     if species.source is RecordSource.BUILTIN:
         dismiss(session, DISMISSED_SPECIES, species.code)
     session.delete(species)

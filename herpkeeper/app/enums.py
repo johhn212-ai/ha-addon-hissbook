@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
+from typing import Final
 
 
 class Inheritance(StrEnum):
@@ -437,6 +438,31 @@ class SubstrateRating(StrEnum):
     RECOMMENDED = "recommended"
     USABLE = "usable"
     NEVER = "never"
+
+
+class PlantVerdict(StrEnum):
+    """What a plant is to a species that eats plants.
+
+    The scale of the plant databases keepers use: feed freely, in moderation,
+    sparingly, not at all. It says how far the plant itself can be trusted;
+    how large a part of the diet its food group is, is the menu's business.
+    """
+
+    FREELY = "freely"
+    MODERATION = "moderation"
+    SPARINGLY = "sparingly"
+    NEVER = "never"
+
+
+# The food groups a plant can belong to. A plant is never a rodent or an insect,
+# and a pellet is made, not grown.
+PLANT_GROUPS: Final[tuple[FoodGroup, ...]] = (
+    FoodGroup.GREENS,
+    FoodGroup.VEGETABLE,
+    FoodGroup.FRUIT,
+    FoodGroup.FLOWER,
+    FoodGroup.HAY,
+)
 
 
 class StockReason(StrEnum):

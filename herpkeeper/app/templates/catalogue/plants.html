@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Plants") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <span class="sep">›</span>
+  {{ _("Plants") }}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("Plants") }}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("What a plant-eating animal can be fed, and what must not grow where it lives. What each species makes of a plant is on the plant's card and on the species' card.") }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('catalogue_plant_new') }}">{{ _("Add a plant") }}</a>
+  </div>
+</div>
+
+{% if poisonous %}
+<p class="lead"><a class="link" href="#poisonous">{% trans count=poisonous|length %}{{ count }} poisonous plant to keep out of a pen{% pluralize %}{{ count }} poisonous plants to keep out of a pen{% endtrans %}</a></p>
+{% endif %}
+
+{% for shelf in shelves %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ food_group_label(shelf.group) }}</h2>
+    <span class="muted">{% trans count=shelf.entries|length %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</span>
+  </div>
+  <table class="table">
+    <tbody>
+      {% for entry in shelf.entries %}
+      <tr>
+        <td>
+          <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
+          {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
+          {% if not entry.rated %}<span class="muted"> · {{ _("no species has a verdict on it yet") }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+
+<section class="panel" id="poisonous">
+  <div class="panel-head">
+    <h2>{{ _("Poisonous: keep them out of the pen") }}</h2>
+  </div>
+  <p class="muted">{{ _("These harm whatever eats them. An outdoor pen, and anything planted in a terrarium, is checked against this list.") }}</p>
+  {% if poisonous %}
+  <table class="table">
+    <tbody>
+      {% for entry in poisonous %}
+      <tr>
+        <td>
+          <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
+          {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
+          {% if entry.plant.parts_i18n %}<div class="muted">{{ local_text(entry.plant.parts_i18n) }}</div>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("No plant is marked as poisonous.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

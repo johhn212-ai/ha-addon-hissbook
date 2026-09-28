@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Plants") }} · {{ local_text(species.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("Which plants it can be fed") }}</h1>
+    <p class="subtitle">
+      <span class="latin">{{ species.latin }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post" action="{{ path('catalogue_plant_verdicts_save', species_id=species.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <p class="muted">{{ _("A verdict left empty means this species has none on the plant, and the feed form does not suggest it.") }}</p>
+    {% if species.source.value == 'builtin' %}
+    <p class="muted">{{ _("A line you change becomes yours, and a new edition of the catalogue leaves it alone. A line you take off stays off.") }}</p>
+    {% endif %}
+    <p class="muted">{{ _("A note is written in the language the panel is in. The other language is kept as it was.") }}</p>
+  </section>
+
+  {% for group in plant_groups %}
+  {% set lines = form.lines|selectattr('plant.food_group', 'equalto', group)|list %}
+  {% if lines %}
+  <section class="panel">
+    <h2>{{ food_group_label(group) }}</h2>
+    <div class="stack">
+      {% for line in lines %}
+      <div>
+        <h3>
+          {{ local_text(line.plant.name_i18n) }}
+          {% if line.plant.toxic %}<span class="chip small warn-high">{{ _("Poisonous") }}</span>{% endif %}
+        </h3>
+        <div class="grid">
+          <label class="field-row">
+            <span>{{ _("Verdict") }}</span>
+            <select class="field" name="verdict_{{ line.plant.id }}">
+              <option value="">{{ _("No verdict") }}</option>
+              {% for verdict in plant_verdicts %}
+              <option value="{{ verdict.value }}" {% if line.verdict == verdict %}selected{% endif %}>{{ plant_verdict_label(verdict) }}</option>
+              {% endfor %}
+            </select>
+            {% if form.errors.get(line.plant.id) %}<span class="error">{{ form.errors.get(line.plant.id) }}</span>{% endif %}
+          </label>
+          <label class="field-row">
+            <span>{{ _("Note") }}</span>
+            <input class="field grow" type="text" name="note_{{ line.plant.id }}" maxlength="300" value="{{ line.note }}">
+          </label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+
+  <section class="panel">
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{{ path('catalogue_species', species_id=species.id) }}#plants">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

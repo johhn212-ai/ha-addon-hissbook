@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.29\n"
+"Project-Id-Version: HerpKeeper 0.0.31\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 18:38+0000\n"
+"POT-Creation-Date: 2026-09-28 20:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -683,6 +683,15 @@ msgstr ""
 msgid "Usable"
 msgstr ""
 
+msgid "Feed freely"
+msgstr ""
+
+msgid "In moderation"
+msgstr ""
+
+msgid "Sparingly"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -696,6 +705,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "{percent}% poss het {gene}"
+msgstr ""
+
+msgid "A plant with this code already exists."
 msgstr ""
 
 #, python-brace-format
@@ -1610,6 +1622,29 @@ msgstr ""
 msgid "Nothing is kept as food yet."
 msgstr ""
 
+msgid "Plants"
+msgstr ""
+
+msgid "Open the plants"
+msgstr ""
+
+msgid ""
+"What a plant-eating animal can be fed, and what must not grow where it "
+"lives."
+msgstr ""
+
+#, python-format
+msgid "%(count)s plant"
+msgid_plural "%(count)s plants"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s poisonous plant to keep out of a pen"
+msgid_plural "%(count)s poisonous plants to keep out of a pen"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Substrates"
 msgstr ""
 
@@ -1635,6 +1670,95 @@ msgid "Take this substrate away for good?"
 msgstr ""
 
 msgid "Take this substrate away"
+msgstr ""
+
+msgid "Poisonous"
+msgstr ""
+
+msgid "Take this plant away for good?"
+msgstr ""
+
+msgid "Take this plant away"
+msgstr ""
+
+msgid "The plant"
+msgstr ""
+
+msgid ""
+"It harms whatever eats it. Keep it out of an outdoor pen and out of a "
+"planted terrarium."
+msgstr ""
+
+msgid "What is poisonous"
+msgstr ""
+
+msgid "What is fed"
+msgstr ""
+
+msgid "What each species makes of it"
+msgstr ""
+
+msgid ""
+"No species has a verdict on this plant yet. A species' verdicts are "
+"changed on its card."
+msgstr ""
+
+msgid ""
+"Every verdict above rests on at least two of these. Where they disagree, "
+"the stricter one is kept."
+msgstr ""
+
+msgid "Add a plant"
+msgstr ""
+
+msgid ""
+"What each species makes of the plant is set on the species' card, not "
+"here."
+msgstr ""
+
+msgid "Food group"
+msgstr ""
+
+msgid "Which parts"
+msgstr ""
+
+msgid "Poisonous to whatever eats it"
+msgstr ""
+
+msgid ""
+"The parts and the note are written in the language the panel is in. The "
+"other language is kept as it was."
+msgstr ""
+
+msgid "Which plants it can be fed"
+msgstr ""
+
+msgid ""
+"A verdict left empty means this species has none on the plant, and the "
+"feed form does not suggest it."
+msgstr ""
+
+msgid "No verdict"
+msgstr ""
+
+msgid ""
+"What a plant-eating animal can be fed, and what must not grow where it "
+"lives. What each species makes of a plant is on the plant's card and on "
+"the species' card."
+msgstr ""
+
+msgid "no species has a verdict on it yet"
+msgstr ""
+
+msgid "Poisonous: keep them out of the pen"
+msgstr ""
+
+msgid ""
+"These harm whatever eats them. An outdoor pen, and anything planted in a "
+"terrarium, is checked against this list."
+msgstr ""
+
+msgid "No plant is marked as poisonous."
 msgstr ""
 
 msgid "What it can be kept on"
@@ -1740,6 +1864,22 @@ msgid ""
 msgstr ""
 
 msgid "No substrate has been rated for this species yet."
+msgstr ""
+
+msgid "Change the verdicts"
+msgstr ""
+
+msgid ""
+"A plant that is not listed has no verdict for this species, and the feed "
+"form does not suggest it. Why a plant is where it is, is on its card."
+msgstr ""
+
+msgid ""
+"No plant has a verdict for this species yet, so the feed form suggests "
+"every plant that is not poisonous."
+msgstr ""
+
+msgid "Poisonous plants to keep out of a pen"
 msgstr ""
 
 msgid "Target warmth and humidity"

@@ -100,6 +100,18 @@
   {% endif %}
 </section>
 
+<section class="panel" id="plants">
+  <div class="panel-head">
+    <h2>{{ _("Plants") }}</h2>
+    <a class="button ghost" href="{{ path('catalogue_plants') }}">{{ _("Open the plants") }}</a>
+  </div>
+  <p class="muted">{{ _("What a plant-eating animal can be fed, and what must not grow where it lives.") }}</p>
+  <p>
+    <span class="muted">{% trans count=plant_count %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</span>
+    {% if poisonous_count %}<a class="link" href="{{ path('catalogue_plants') }}#poisonous">{% trans count=poisonous_count %}{{ count }} poisonous plant to keep out of a pen{% pluralize %}{{ count }} poisonous plants to keep out of a pen{% endtrans %}</a>{% endif %}
+  </p>
+</section>
+
 <section class="panel" id="substrates">
   <div class="panel-head">
     <h2>{{ _("Substrates") }}</h2>

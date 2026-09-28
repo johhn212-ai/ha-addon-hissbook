@@ -1,0 +1,2413 @@
+# Plants a keeper picks for an animal, and plants that must be kept out of its pen.
+#
+# Every verdict in species_plant.yaml was read in at least two independent
+# sources; a plant only one source graded is not here. `toxic` marks the plants
+# that harm whatever eats them - the list an outdoor pen is checked against - as
+# against those that are only a poor food for some species, like iceberg
+# lettuce for a tortoise. The Czech names were checked in two botanical sources
+# each (Pladias, BOTANY.cz, BioLib, Czech Wikipedia); where a food has a name of
+# its own ("jablko"), it goes first and the plant follows in brackets.
+#
+# A plant saved from the panel belongs to the keeper, and the seed leaves it
+# alone. One the keeper removes is not put back.
+
+- code: taraxacum_officinale
+  latin: Taraxacum officinale
+  name:
+    en: Dandelion
+    cs: Pampeliška lékařská
+  group: greens
+  parts:
+    en: leaves and flowers
+    cs: listy a květy
+  note:
+    en: 'One of the most widely recommended wild foods: tortoise sources list it among the basic wild
+      plants, and bearded-dragon sources list dandelion greens among the main greens.'
+    cs: Patří k nejčastěji doporučovaným planým rostlinám. Zdroje o želvách ji řadí mezi základní krmné
+      byliny, zdroje o agamách mezi hlavní listovou zeleninu.
+  sources:
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: The Tortoise Table - Dandelion (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=5&c=6
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (occasional)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Mendelova univerzita - pampeliška lékařská (Czech name)
+    url: https://web2.mendelu.cz/af_211_multitext/systematika/ucebni_text/system/krytosemenne/dvoudelozne/hvezdnicovite/Taraxacum_officinale.html
+  - title: Květena ČR - pampeliška (smetánka) lékařská (Czech name)
+    url: http://www.kvetenacr.cz/detail.asp?IDdetail=132
+  - title: Pladias (Czech name) - Taraxacum sect. Taraxacum
+    url: https://pladias.cz/taxon/overview/Taraxacum%20sect.%20Taraxacum
+- code: plantago_lanceolata
+  latin: Plantago lanceolata
+  name:
+    en: Ribwort plantain
+    cs: Jitrocel kopinatý
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Recommended as a basic wild food for Mediterranean and grassland tortoises.
+    cs: Doporučuje se jako základní planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
+  sources:
+  - title: The Tortoise Table - Plantain (Ribwort)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=807&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Plantago lanceolata
+    url: https://pladias.cz/taxon/overview/Plantago%20lanceolata
+  - title: Wikipedie - Jitrocel kopinatý (Czech name)
+    url: https://cs.wikipedia.org/wiki/Jitrocel_kopinat%C3%BD
+- code: plantago_major
+  latin: Plantago major
+  name:
+    en: Greater plantain
+    cs: Jitrocel větší
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Recommended as a basic wild food for Mediterranean and grassland tortoises.
+    cs: Doporučuje se jako základní planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
+  sources:
+  - title: The Tortoise Table - Plantain (Broadleaf)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=806&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Plantago major
+    url: https://pladias.cz/taxon/overview/Plantago%20major
+  - title: BOTANY.cz - jitrocel větší (Czech name)
+    url: https://botany.cz/cs/plantago-major/
+- code: trifolium_repens
+  latin: Trifolium repens
+  name:
+    en: White clover
+    cs: Jetel plazivý
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: The Tortoise Table and Tortoise Trust both advise feeding clover to Mediterranean tortoises in
+      moderation because it is relatively high in protein.
+    cs: Podle The Tortoise Table i Tortoise Trust se má jetel středomořským želvám dávat střídmě, protože
+      obsahuje poměrně hodně bílkovin.
+  sources:
+  - title: The Tortoise Table - Clover (Trifolium spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=96&c=6
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (occasional)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Pladias (Czech name) - Trifolium repens
+    url: https://pladias.cz/taxon/overview/Trifolium%20repens
+  - title: Wikipedie - Jetel plazivý (Czech name)
+    url: https://cs.wikipedia.org/wiki/Jetel_plaziv%C3%BD
+- code: sonchus_oleraceus
+  latin: Sonchus oleraceus
+  name:
+    en: Smooth sow thistle
+    cs: Mléč zelinný
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Recommended as a basic wild food for Mediterranean and grassland tortoises.
+    cs: Doporučuje se jako základní planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
+  sources:
+  - title: The Tortoise Table - Sow Thistle (Sonchus spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=209&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: Pladias (Czech name) - Sonchus oleraceus
+    url: https://pladias.cz/taxon/overview/Sonchus%20oleraceus
+  - title: Wikipedie - Mléč zelinný (Czech name)
+    url: https://cs.wikipedia.org/wiki/Ml%C3%A9%C4%8D_zelinn%C3%BD
+- code: malva_sylvestris
+  latin: Malva sylvestris
+  name:
+    en: Common mallow
+    cs: Sléz lesní
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Mallows (Malva spp.) are recommended as a regular food for tortoises.
+    cs: Slézy (rod Malva) se doporučují jako pravidelná potrava pro želvy.
+  sources:
+  - title: The Tortoise Table - Mallow (Malva spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=363&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Malva sylvestris
+    url: https://pladias.cz/taxon/overview/Malva%20sylvestris
+  - title: BOTANY.cz - sléz lesní (Czech name)
+    url: https://botany.cz/cs/malva-sylvestris/
+- code: stellaria_media
+  latin: Stellaria media
+  name:
+    en: Common chickweed
+    cs: Ptačinec žabinec
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Recommended as a regular wild food for Mediterranean and grassland tortoises.
+    cs: Doporučuje se jako pravidelná planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
+  sources:
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: The Tortoise Table - Chickweed (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=86&c=6
+  - title: Pladias (Czech name) - Stellaria media
+    url: https://pladias.cz/taxon/overview/Stellaria%20media
+  - title: Wikipedie - Ptačinec prostřední (Czech name)
+    url: https://cs.wikipedia.org/wiki/Pta%C4%8Dinec_prost%C5%99edn%C3%AD
+- code: lamium_album
+  latin: Lamium album
+  name:
+    en: White dead-nettle
+    cs: Hluchavka bílá
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Recommended as a regular wild food for Mediterranean and grassland tortoises.
+    cs: Doporučuje se jako pravidelná planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
+  sources:
+  - title: The Tortoise Table - White Deadnettle
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=774&c=6
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: Pladias (Czech name) - Lamium album
+    url: https://pladias.cz/taxon/overview/Lamium%20album
+  - title: Květena ČR - hluchavka bílá (Czech name)
+    url: http://www.kvetenacr.cz/detail.asp?IDdetail=171
+- code: lamium_purpureum
+  latin: Lamium purpureum
+  name:
+    en: Red dead-nettle
+    cs: Hluchavka nachová
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: A suitable regular wild food for grassland tortoises.
+    cs: Vhodná pravidelná planá potrava pro želvy ostruhaté a pardálí.
+  sources:
+  - title: The Tortoise Table - Deadnettle (Lamium purpureum)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=397&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: Pladias (Czech name) - Lamium purpureum
+    url: https://pladias.cz/taxon/overview/Lamium%20purpureum
+  - title: Wikipedie - Hluchavka nachová (Czech name)
+    url: https://cs.wikipedia.org/wiki/Hluchavka_nachov%C3%A1
+- code: hypochaeris_radicata
+  latin: Hypochaeris radicata
+  name:
+    en: Cat's-ear
+    cs: Prasetník kořenatý
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Recommended as a basic food plant for tortoises.
+    cs: Doporučuje se jako základní krmná rostlina pro želvy.
+  sources:
+  - title: The Tortoise Table - Cat's Ear
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=81&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: Pladias (Czech name) - Hypochaeris radicata
+    url: https://pladias.cz/taxon/overview/Hypochaeris%20radicata
+  - title: BOTANY.cz - prasetník kořenatý (Czech name)
+    url: https://botany.cz/cs/hypochaeris-radicata/
+- code: leontodon_spp
+  latin: Leontodon spp.
+  name:
+    en: Hawkbits
+    cs: Máchelka (rod Leontodon)
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Recommended as a basic food plant for tortoises.
+    cs: Doporučuje se jako základní krmná rostlina pro želvy.
+  sources:
+  - title: The Tortoise Table - Hawkbit (Leontodon spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=127&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: Pladias (Czech name) - Leontodon
+    url: https://pladias.cz/taxon/overview/Leontodon
+  - title: Portál ISOP (AOPK ČR) - máchelka srstnatá (Czech name)
+    url: https://portal.nature.cz/w/druh-37913
+- code: crepis_spp
+  latin: Crepis spp.
+  name:
+    en: Hawk's-beards
+    cs: Škarda (rod Crepis)
+  group: greens
+  parts:
+    en: above-ground parts (leaves, stems, flowers)
+    cs: nadzemní části (listy, stonky, květy)
+  note:
+    en: Recommended as a basic food plant for tortoises.
+    cs: Doporučuje se jako základní krmná rostlina pro želvy.
+  sources:
+  - title: The Tortoise Table - Hawk's-beard (Crepis spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=146&c=6
+  - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
+    url: https://www.tortoisetrust.org/articles/plantfoods.html
+  - title: Pladias (Czech name) - Crepis
+    url: https://pladias.cz/taxon/overview/Crepis
+  - title: Wikipedie - Škarda (Czech name)
+    url: https://cs.wikipedia.org/wiki/%C5%A0karda
+- code: cichorium_intybus
+  latin: Cichorium intybus
+  name:
+    en: Chicory
+    cs: Čekanka obecná
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Listed among the staple greens for bearded dragons.
+    cs: Uvádí se mezi základní listovou zeleninou pro agamy.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: The Tortoise Table - Chicory (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=87&c=6
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Cichorium intybus
+    url: https://pladias.cz/taxon/data/Cichorium%20intybus
+  - title: Wikipedie - Čekanka obecná (Czech name)
+    url: https://cs.wikipedia.org/wiki/%C4%8Cekanka_obecn%C3%A1
+- code: valerianella_locusta
+  latin: Valerianella locusta
+  name:
+    en: Lamb's lettuce (corn salad)
+    cs: Kozlíček polníček
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Both tortoise sources consider it a suitable salad leaf for regular feeding.
+    cs: Zdroje o želvách ho považují za vhodnou listovou zeleninu k pravidelnému krmení.
+  sources:
+  - title: The Tortoise Table - Lamb's Lettuce
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=686&c=8
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: Pladias (Czech name) - Valerianella locusta
+    url: https://pladias.cz/taxon/overview/Valerianella%20locusta
+  - title: BOTANY.cz - kozlíček polníček (Czech name)
+    url: https://botany.cz/cs/valerianella-locusta/
+- code: opuntia_spp
+  latin: Opuntia spp.
+  name:
+    en: Prickly pear cactus (pads)
+    cs: Opuncie (rod Opuntia)
+  group: greens
+  parts:
+    en: pads (cladodes)
+    cs: stonkové články
+  note:
+    en: The pads are recommended as a regular food for tortoises.
+    cs: Stonkové články se doporučují jako pravidelná potrava pro želvy.
+  sources:
+  - title: The Tortoise Table - Opuntia Cactus
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=262&c=3
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: BOTANY.cz - opuncie mexická (Czech name)
+    url: https://botany.cz/cs/opuntia-ficus-indica/
+  - title: Wikipedie - Opuncie mexická (Czech name)
+    url: https://cs.wikipedia.org/wiki/Opuncie_mexick%C3%A1
+- code: morus_alba
+  latin: Morus alba
+  name:
+    en: White mulberry (leaves)
+    cs: Morušovník bílý
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: The leaves are listed as a safe regular food for tortoises.
+    cs: Listy se uvádějí jako bezpečná pravidelná potrava pro želvy.
+  sources:
+  - title: The Tortoise Table - Mulberry Tree (Morus spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=257&c=4
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Morus alba
+    url: https://pladias.cz/taxon/overview/Morus%20alba
+  - title: Wikipedie - Morušovník bílý (Czech name)
+    url: https://cs.wikipedia.org/wiki/Moru%C5%A1ovn%C3%ADk_b%C3%ADl%C3%BD
+- code: cichorium_endivia
+  latin: Cichorium endivia
+  name:
+    en: Endive / escarole / frisée
+    cs: Endivie (čekanka štěrbák)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Endive and escarole are listed among the staple greens for bearded dragons.
+    cs: Endivie (štěrbák) se uvádí mezi základní listovou zeleninou pro agamy.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: The Tortoise Table - Endive (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=112&c=8
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Cichorium endivia
+    url: https://pladias.cz/taxon/overview/Cichorium%20endivia
+  - title: NZIP (MZ ČR) - Štěrbák (endivie) (Czech name)
+    url: https://www.nzip.cz/clanek/1056-sterbak-endivie
+- code: lactuca_sativa_longifolia
+  latin: Lactuca sativa var. longifolia
+  name:
+    en: Romaine (cos) lettuce
+    cs: Římský salát (locika setá)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Lettuce is mostly water and low in fibre; tortoise sources allow it only in limited amounts. Bearded-dragon
+      sources list romaine among the regular greens.
+    cs: Salát obsahuje hlavně vodu a málo vlákniny; zdroje o želvách ho připouštějí jen v omezeném množství.
+      Zdroje o agamách řadí římský salát mezi běžnou listovou zeleninu.
+  sources:
+  - title: The Tortoise Table - Romaine Lettuce (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=85&c=8
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: ReptiFiles - Bearded Dragon Vegetables & Fruits (avoid lettuce)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-vegetables-fruits/
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Lactuca sativa
+    url: https://pladias.cz/taxon/data/Lactuca%20sativa
+  - title: Wikipedie - Římský salát (Czech name)
+    url: https://cs.wikipedia.org/wiki/%C5%98%C3%ADmsk%C3%BD_sal%C3%A1t
+- code: lactuca_sativa_capitata
+  latin: Lactuca sativa var. capitata (iceberg type)
+  name:
+    en: Iceberg lettuce
+    cs: Ledový salát (locika setá)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: 'Not poisonous, but nutritionally poor: mostly water with very little fibre, vitamins or minerals.
+      Tortoise Trust and RSPCA advise against using it as food.'
+    cs: 'Není jedovatý, ale je nutričně chudý: obsahuje hlavně vodu a velmi málo vlákniny, vitaminů a
+      minerálních látek. Tortoise Trust i RSPCA ho jako krmivo nedoporučují.'
+  sources:
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: The Tortoise Table - Iceberg Lettuce (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=179&c=8
+  - title: Pladias (Czech name) - Lactuca sativa
+    url: https://pladias.cz/taxon/data/Lactuca%20sativa
+  - title: BioLib - Lactuca sativa var. capitata (salát hlávkový) (Czech name)
+    url: https://www.biolib.cz/cz/taxon/id141181/
+  - title: Zahradnictví FLOS - salát hlávkový ledový (Czech name)
+    url: https://www.zahradnictvi-flos.cz/lactuca-sativa-var-capitata-larsen-salat-hlavkovy-ledovy-larsen.html
+- code: brassica_oleracea_sabellica
+  latin: Brassica oleracea var. sabellica
+  name:
+    en: Kale
+    cs: Kapusta kadeřavá (kadeřávek)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: A brassica containing goitrogens, substances that can interfere with thyroid function; feed only
+      as part of a varied diet.
+    cs: Brukvovitá zelenina s obsahem goitrogenů, tedy látek, které mohou narušovat činnost štítné žlázy;
+      krmte ji jen jako součást pestré stravy.
+  sources:
+  - title: The Tortoise Table - Kale (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=529&c=8
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (staple)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon (staple)
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat? (staple)
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: BOTANY.cz - kapusta kadeřavá (kadeřávek) (Czech name)
+    url: https://botany.cz/cs/brassica-sabellica/
+  - title: Wikipedie - Kapusta kadeřavá (Czech name)
+    url: https://cs.wikipedia.org/wiki/Kapusta_kade%C5%99av%C3%A1
+- code: brassica_rapa_chinensis
+  latin: Brassica rapa subsp. chinensis
+  name:
+    en: Bok choy (pak choi)
+    cs: Pak choi
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: A brassica; tortoise sources advise feeding brassicas only as part of a varied diet. Bearded-dragon
+      sources list it among the staple greens.
+    cs: Brukvovitá zelenina; zdroje o želvách doporučují zkrmovat brukvovité jen jako součást pestré stravy.
+      Zdroje o agamách ji řadí mezi základní listovou zeleninu.
+  sources:
+  - title: The Tortoise Table - Chinese Cabbage (Brassica rapa; feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=231&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+- code: spinacia_oleracea
+  latin: Spinacia oleracea
+  name:
+    en: Spinach
+    cs: Špenát setý
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: High in oxalic acid, which binds calcium and prevents its absorption. Not poisonous, but tortoise
+      sources advise against it; for bearded dragons feed it only sparingly.
+    cs: Obsahuje hodně kyseliny šťavelové, která váže vápník a brání jeho vstřebávání. Není jedovatý,
+      ale zdroje o želvách ho nedoporučují; agamám ho dávejte jen střídmě.
+  sources:
+  - title: The Tortoise Table - Spinach (do not feed)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=608&c=8
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: RSPCA - How to care for your bearded dragon (diet) (do not feed)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (occasional mixer)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: ReptiFiles - Bearded Dragon Vegetables & Fruits (avoid)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-vegetables-fruits/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon (daily)
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet) (safe)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Spinacia oleracea
+    url: https://pladias.cz/taxon/overview/Spinacia%20oleracea
+  - title: Wikipedie - Špenát setý (Czech name)
+    url: https://cs.wikipedia.org/wiki/%C5%A0pen%C3%A1t_set%C3%BD
+- code: brassica_oleracea_capitata
+  latin: Brassica oleracea var. capitata
+  name:
+    en: Cabbage
+    cs: Zelí (brukev zelná)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Not poisonous. The Tortoise Table and RSPCA advise against feeding it to Mediterranean tortoises;
+      for bearded dragons limit it because it contains goitrogens.
+    cs: Není jedovaté. Tortoise Table i RSPCA ho středomořským želvám nedoporučují; agamám ho dávejte
+      jen omezeně, protože obsahuje goitrogeny.
+  sources:
+  - title: The Tortoise Table - Cabbage (do not feed)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=621&c=8
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised) (small amounts)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises (part of varied diet)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Pladias (Czech name) - Brassica oleracea
+    url: https://pladias.cz/taxon/overview/Brassica%20oleracea
+  - title: ÚKZÚZ Rostlinolékařský portál - brukev zelná zelí (Czech name)
+    url: https://mze.gov.cz/public/app/srs_pub/fytoportal/public/?key=%22c18ccd9cbe2ba381e37b810d0c4137f6%22
+- code: nasturtium_officinale
+  latin: Nasturtium officinale
+  name:
+    en: Watercress
+    cs: Potočnice lékařská
+  group: greens
+  parts:
+    en: leaves and stems
+    cs: listy a stonky
+  note:
+    en: Listed as a regular green for sulcata tortoises and as a staple green for bearded dragons.
+    cs: Uvádí se jako běžná zelenina pro želvy ostruhaté a jako základní listová zelenina pro agamy.
+  sources:
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: The Tortoise Table - Watercress (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=897&c=8
+  - title: Pladias (Czech name) - Nasturtium officinale
+    url: https://pladias.cz/taxon/overview/Nasturtium%20officinale
+  - title: Wikipedie - Potočnice lékařská (Czech name)
+    url: https://cs.wikipedia.org/wiki/Poto%C4%8Dnice_l%C3%A9ka%C5%99sk%C3%A1
+- code: eruca_vesicaria_sativa
+  latin: Eruca vesicaria subsp. sativa
+  name:
+    en: Rocket (arugula)
+    cs: Roketa setá
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Listed among the staple greens for bearded dragons.
+    cs: Uvádí se mezi základní listovou zeleninou pro agamy.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: The Tortoise Table - Rocket (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=175&c=8
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Eruca sativa
+    url: https://pladias.cz/taxon/overview/Eruca%20sativa
+  - title: Wikipedie - Roketa setá (Czech name)
+    url: https://cs.wikipedia.org/wiki/Roketa_set%C3%A1
+- code: brassica_juncea
+  latin: Brassica juncea
+  name:
+    en: Mustard greens
+    cs: Brukev sítinovitá (hořčice sareptská)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Listed among the staple greens for bearded dragons.
+    cs: Uvádí se mezi základní listovou zeleninou pro agamy.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons (lists it but advises
+      caution)
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: BOTANY.cz - brukev sítinovitá (Czech name)
+    url: https://botany.cz/cs/brassica-juncea/
+  - title: ÚKZÚZ Rostlinolékařský portál - hořčice sareptská (brukev sítinovitá) (Czech name)
+    url: https://rlportal.ukzuz.cz/rlp/public/?key=%22c18ccd9cbe2ba381e37b810d0ca4d720%22
+- code: petroselinum_crispum
+  latin: Petroselinum crispum
+  name:
+    en: Parsley
+    cs: Petržel obecná
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Only an occasional addition for bearded dragons.
+    cs: Pro agamy jen občasná příměs.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons (main greens)
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: Pladias (Czech name) - Petroselinum crispum
+    url: https://pladias.cz/taxon/overview/Petroselinum%20crispum
+  - title: BioLib - Petroselinum crispum (petržel obecná) (Czech name)
+    url: https://www.biolib.cz/cz/taxon/id40283/
+- code: beta_vulgaris_cicla
+  latin: Beta vulgaris (Cicla Group)
+  name:
+    en: Swiss chard
+    cs: Mangold (řepa obecná)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: Contains oxalates, which reduce calcium absorption; feed only sparingly.
+    cs: Obsahuje šťavelany, které snižují vstřebávání vápníku; krmte jen střídmě.
+  sources:
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: ReptiFiles - Bearded Dragon Vegetables & Fruits (staple)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-vegetables-fruits/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon (daily)
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: BioLib - Beta vulgaris group Cicla (mangold) (Czech name)
+    url: https://www.biolib.cz/cz/taxon/id38652/
+  - title: Wikipedie - Mangold (Czech name)
+    url: https://cs.wikipedia.org/wiki/Mangold
+- code: brassica_oleracea_italica
+  latin: Brassica oleracea var. italica
+  name:
+    en: Broccoli
+    cs: Brokolice (brukev zelná)
+  group: vegetable
+  parts:
+    en: florets
+    cs: růžice
+  note:
+    en: Contains goitrogens. Not poisonous, but the Tortoise Table and RSPCA advise against feeding it
+      to tortoises; for bearded dragons it is only an occasional vegetable.
+    cs: Obsahuje goitrogeny. Není jedovatá, ale Tortoise Table i RSPCA ji želvám nedoporučují; pro agamy
+      je jen občasnou zeleninou.
+  sources:
+  - title: The Tortoise Table - Broccoli (do not feed)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=622&c=8
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons (main vegetables)
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat? (staple)
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Pladias (Czech name) - Brassica oleracea
+    url: https://pladias.cz/taxon/overview/Brassica%20oleracea
+  - title: ÚKZÚZ Rostlinolékařský portál - brukev zelná brokolice (Czech name)
+    url: https://mze.gov.cz/public/app/srs_pub/fytoportal/public/?key=%22c18ccd9cbe2ba381e37b810d0c721aa8%22
+- code: capsicum_annuum
+  latin: Capsicum annuum
+  name:
+    en: Bell pepper
+    cs: Paprika setá
+  group: vegetable
+  parts:
+    en: fruit (flesh)
+    cs: plod (dužina)
+  note:
+    en: Not suitable for Mediterranean tortoises according to both tortoise sources; an occasional mixer
+      vegetable for bearded dragons.
+    cs: Zdroje o želvách ji pro středomořské želvy nedoporučují; pro agamy je občasnou příměsí.
+  sources:
+  - title: The Tortoise Table - Sweet Pepper (do not feed)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=632&c=8
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons (main vegetables)
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: Pladias (Czech name) - Capsicum annuum
+    url: https://pladias.cz/taxon/data/Capsicum%20annuum
+  - title: Wikipedie - Paprika setá (Czech name)
+    url: https://cs.wikipedia.org/wiki/Paprika_set%C3%A1
+- code: daucus_carota_sativus
+  latin: Daucus carota subsp. sativus
+  name:
+    en: Carrot
+    cs: Mrkev obecná setá
+  group: vegetable
+  parts:
+    en: root, grated
+    cs: kořen, nastrouhaný
+  note:
+    en: An occasional vegetable for bearded dragons, usually grated.
+    cs: Pro agamy občasná zelenina, obvykle nastrouhaná.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat? (staple)
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Pladias (Czech name) - Daucus carota subsp. sativus
+    url: https://pladias.cz/taxon/overview/Daucus%20carota%20subsp.%20sativus
+  - title: BioLib - mrkev obecná setá (Czech name)
+    url: https://www.biolib.cz/cz/taxon/id40373/
+- code: cucurbita_pepo
+  latin: Cucurbita pepo
+  name:
+    en: Courgette (zucchini)
+    cs: Cuketa (tykev obecná)
+  group: vegetable
+  parts:
+    en: fruit
+    cs: plod
+  note:
+    en: Only an occasional addition for bearded dragons.
+    cs: Pro agamy jen občasná příměs.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat? (staple)
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Pladias (Czech name) - Cucurbita pepo
+    url: https://pladias.cz/taxon/overview/Cucurbita%20pepo
+  - title: Wikipedie - Tykev obecná (Czech name)
+    url: https://cs.wikipedia.org/wiki/Tykev_obecn%C3%A1
+- code: cucurbita_moschata
+  latin: Cucurbita moschata
+  name:
+    en: Butternut squash
+    cs: Tykev pižmová
+  group: vegetable
+  parts:
+    en: flesh
+    cs: dužina
+  note:
+    en: Only an occasional treat for grassland tortoises; an occasional vegetable for bearded dragons.
+    cs: Pro želvy ostruhaté a pardálí jen občasná pochoutka; pro agamy občasná zelenina.
+  sources:
+  - title: The Tortoise Table - Squash (Cucurbita spp.; feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=627&c=8
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: RSPCA - How to care for your bearded dragon (diet)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon
+  - title: Pladias (Czech name) - Cucurbita moschata
+    url: https://pladias.cz/taxon/overview/Cucurbita%20moschata
+  - title: BOTANY.cz - tykev pižmová (Czech name)
+    url: https://botany.cz/cs/cucurbita-moschata/
+- code: cucumis_sativus
+  latin: Cucumis sativus
+  name:
+    en: Cucumber
+    cs: Okurka setá
+  group: vegetable
+  parts:
+    en: fruit
+    cs: plod
+  note:
+    en: Only an occasional addition for bearded dragons.
+    cs: Pro agamy jen občasná příměs.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: Pladias (Czech name) - Cucumis sativus
+    url: https://pladias.cz/taxon/overview/Cucumis%20sativus
+  - title: BOTANY.cz - okurka setá (Czech name)
+    url: https://botany.cz/cs/cucumis-sativus/
+- code: pisum_sativum
+  latin: Pisum sativum
+  name:
+    en: Pea
+    cs: Hrách setý
+  group: vegetable
+  parts:
+    en: peas, pods and shoots
+    cs: semena (hrášek), lusky a výhonky
+  note:
+    en: Too high in protein for tortoises and contains phytic acid, which hinders calcium absorption;
+      high-protein diets are linked to kidney problems. For bearded dragons only occasionally.
+    cs: Pro želvy obsahuje příliš mnoho bílkovin a také kyselinu fytovou, která zhoršuje vstřebávání vápníku;
+      strava bohatá na bílkoviny se pojí s poškozením ledvin. Agamám jen občas.
+  sources:
+  - title: The Tortoise Table - Pea (do not feed)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=705&c=8
+  - title: RSPCA - Spur-thighed, Hermann's, marginated and Horsfield's tortoises (care leaflet, PDF)
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Spur-thighed,%20Hermann's,%20marginated%20and%20Horsfield's%20tortoises%20(PDF%20124KB)/a072c67f-ebce-a7cf-542c-c7a4061182f8?download=true&version=3.0
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat? (staple)
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Pladias (Czech name) - Pisum sativum
+    url: https://pladias.cz/taxon/data/Pisum%20sativum
+  - title: Portál ISOP (AOPK ČR) - hrách setý (Czech name)
+    url: https://portal.nature.cz/w/druh-38745
+- code: solanum_lycopersicum
+  latin: Solanum lycopersicum
+  name:
+    en: Tomato
+    cs: Rajče (lilek rajče)
+  group: vegetable
+  parts:
+    en: ripe fruit only (bearded dragons); leaves, stems and unripe fruit are toxic
+    cs: jen zralý plod (agamy); listy, stonky a nezralé plody jsou jedovaté
+  note:
+    en: Leaves, stems and unripe fruit contain toxic glycoalkaloids (solanine, tomatine). Tortoise sources
+      advise against the whole plant, fruit included; for bearded dragons ripe fruit is listed only as
+      a treat.
+    cs: Listy, stonky a nezralé plody obsahují jedovaté glykoalkaloidy (solanin, tomatin). Zdroje o želvách
+      nedoporučují celou rostlinu včetně plodů; pro agamy se zralé plody uvádějí jen jako pochoutka.
+  sources:
+  - title: The Tortoise Table - Tomato (do not feed)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=448&c=8
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Solanum lycopersicum
+    url: https://pladias.cz/taxon/overview/Solanum%20lycopersicum
+  - title: BOTANY.cz - lilek rajče (Czech name)
+    url: https://botany.cz/cs/solanum-lycopersicum/
+- code: malus_domestica
+  latin: Malus domestica
+  name:
+    en: Apple
+    cs: Jablko (jabloň domácí)
+  group: fruit
+  parts:
+    en: fruit flesh without seeds
+    cs: dužina plodu bez jader
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat. The seeds contain cyanogenic compounds.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+      Jádra obsahují kyanogenní látky.
+  sources:
+  - title: The Tortoise Table - Apple (Fruit; feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=28&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Pladias (Czech name) - Malus domestica
+    url: https://pladias.cz/taxon/overview/Malus%20domestica
+  - title: BOTANY.cz - jabloň domácí (Czech name)
+    url: https://botany.cz/cs/malus-domestica/
+- code: fragaria_x_ananassa
+  latin: Fragaria × ananassa
+  name:
+    en: Strawberry
+    cs: Jahoda (jahodník zahradní)
+  group: fruit
+  parts:
+    en: fruit
+    cs: plod
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Strawberry (feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=293&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Fragaria ×ananassa
+    url: https://pladias.cz/taxon/overview/Fragaria%20%C3%97ananassa
+  - title: BioLib - Fragaria × ananassa (jahodník zahradní) (Czech name)
+    url: https://www.biolib.cz/cz/taxon/id39824/
+- code: musa_spp
+  latin: Musa spp. (cultivated bananas)
+  name:
+    en: Banana
+    cs: Banán (banánovník)
+  group: fruit
+  parts:
+    en: fruit
+    cs: plod
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Banana (Fruit; feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=688&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Wikipedie - Banánovník (Czech name)
+    url: https://cs.wikipedia.org/wiki/Ban%C3%A1novn%C3%ADk
+  - title: Herbář Wendys - Banánovník (Musa paradisiaca) (Czech name)
+    url: https://botanika.wendys.cz/index.php/19-fr-polivka-uzitkove-a-pametihodne-rostliny-cizich-zemi/926-bananovnik-musa-paradisiaca
+- code: citrullus_lanatus
+  latin: Citrullus lanatus
+  name:
+    en: Watermelon
+    cs: Vodní meloun (lubenice obecná)
+  group: fruit
+  parts:
+    en: flesh
+    cs: dužina
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Melon (Citrullus lanatus; feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=624&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Pladias (Czech name) - Citrullus lanatus
+    url: https://pladias.cz/taxon/overview/Citrullus%20lanatus
+  - title: Wikipedie - Lubenice obecná (Czech name)
+    url: https://cs.wikipedia.org/wiki/Lubenice_obecn%C3%A1
+- code: vitis_vinifera
+  latin: Vitis vinifera
+  name:
+    en: Grape
+    cs: Hroznové víno (réva vinná)
+  group: fruit
+  parts:
+    en: fruit (grapes)
+    cs: plody (bobule)
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Grape (feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=139&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Vitis vinifera
+    url: https://pladias.cz/taxon/data/Vitis%20vinifera
+  - title: Wikipedie - Réva vinná (Czech name)
+    url: https://cs.wikipedia.org/wiki/R%C3%A9va_vinn%C3%A1
+- code: prunus_persica
+  latin: Prunus persica
+  name:
+    en: Peach
+    cs: Broskev (broskvoň obecná)
+  group: fruit
+  parts:
+    en: fruit flesh
+    cs: dužina plodu
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Peach (Fruit; feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=614&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Prunus persica
+    url: https://pladias.cz/taxon/data/Prunus%20persica
+  - title: BOTANY.cz - broskvoň obecná (Czech name)
+    url: https://botany.cz/cs/prunus-persica/
+- code: pyrus_communis
+  latin: Pyrus communis
+  name:
+    en: Pear
+    cs: Hruška (hrušeň obecná)
+  group: fruit
+  parts:
+    en: fruit flesh
+    cs: dužina plodu
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Pear (Fruit; feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=607&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Pyrus communis
+    url: https://pladias.cz/taxon/overview/Pyrus%20communis
+  - title: BOTANY.cz - hrušeň obecná (Czech name)
+    url: https://botany.cz/cs/pyrus-communis/
+- code: vaccinium_corymbosum
+  latin: Vaccinium corymbosum
+  name:
+    en: Blueberry
+    cs: Kanadská borůvka (brusnice chocholičnatá)
+  group: fruit
+  parts:
+    en: fruit
+    cs: plody
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Blueberry (feed sparingly)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=854&c=8
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises (no fruit)
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Vaccinium corymbosum
+    url: https://pladias.cz/taxon/overview/Vaccinium%20corymbosum
+  - title: Wikipedie - Brusnice chocholičnatá (Czech name)
+    url: https://cs.wikipedia.org/wiki/Brusnice_chocholi%C4%8Dnat%C3%A1
+- code: carica_papaya
+  latin: Carica papaya
+  name:
+    en: Papaya
+    cs: Papája (papája obecná)
+  group: fruit
+  parts:
+    en: fruit flesh
+    cs: dužina plodu
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: PetMD (S. Perry, DVM) - What Do Bearded Dragons Eat?
+    url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
+  - title: Wikipedie - Papája obecná (Czech name)
+    url: https://cs.wikipedia.org/wiki/Pap%C3%A1ja_obecn%C3%A1
+  - title: BiOOO encyklopedie - Papája obecná (Carica papaya) (Czech name)
+    url: https://encyklopedie.biooo.cz/vyhledat-slozeni/papaja-obecna-carica-papaya/
+- code: mangifera_indica
+  latin: Mangifera indica
+  name:
+    en: Mango
+    cs: Mango (mangovník indický)
+  group: fruit
+  parts:
+    en: fruit flesh
+    cs: dužina plodu
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: BOTANY.cz - mangovník indický (Czech name)
+    url: https://botany.cz/cs/mangifera-indica/
+  - title: Wikipedie - Mangovník indický (Czech name)
+    url: https://cs.wikipedia.org/wiki/Mangovn%C3%ADk_indick%C3%BD
+- code: ficus_carica
+  latin: Ficus carica
+  name:
+    en: Fig
+    cs: Fík (fíkovník smokvoň)
+  group: fruit
+  parts:
+    en: fruit
+    cs: plod
+  note:
+    en: For Mediterranean tortoises, fruit should be at most a minor part of the diet; grassland species
+      (sulcata, leopard) should not be given fruit at all, because their digestion is not adapted to it.
+      For bearded dragons fruit is a sugary treat.
+    cs: U středomořských želv má ovoce tvořit nanejvýš malou část stravy; želvám ostruhatým a pardálím
+      se nemá dávat vůbec, protože jejich trávení na ně není uzpůsobené. Pro agamy je ovoce sladkou pochoutkou.
+  sources:
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: The Tortoise Table - Tortoise Diet (fruit, salads, brassicas)
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet (occasional treat)
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: Pladias (Czech name) - Ficus carica
+    url: https://pladias.cz/taxon/data/Ficus%20carica
+  - title: BOTANY.cz - fíkovník smokvoň (Czech name)
+    url: https://botany.cz/cs/ficus-carica/
+- code: hibiscus_syriacus
+  latin: Hibiscus syriacus
+  name:
+    en: Hibiscus (rose of Sharon)
+    cs: Ibišek syrský
+  group: flower
+  parts:
+    en: flowers and leaves
+    cs: květy a listy
+  note:
+    en: Flowers and leaves are recommended for tortoises; for bearded dragons they are a treat.
+    cs: Květy a listy se doporučují pro želvy; pro agamy jsou pochoutkou.
+  sources:
+  - title: The Tortoise Table - Hibiscus (Rose of Sharon)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=237&c=4
+  - title: The Tortoise Table - Hibiscus (China Rose)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=711&c=4
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: NC State Veterinary Hospital, Nutrition Service - How to Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+  - title: Pladias (Czech name) - Hibiscus syriacus
+    url: https://pladias.cz/taxon/overview/Hibiscus%20syriacus
+  - title: BOTANY.cz - ibišek syrský (Czech name)
+    url: https://botany.cz/cs/hibiscus-syriacus/
+- code: rosa_spp
+  latin: Rosa spp.
+  name:
+    en: Rose
+    cs: Růže (rod Rosa)
+  group: flower
+  parts:
+    en: petals and leaves
+    cs: okvětní lístky a listy
+  note:
+    en: Leaves and petals are recommended for Mediterranean tortoises; for bearded dragons the petals
+      are a treat.
+    cs: Listy a okvětní lístky se doporučují pro středomořské želvy; pro agamy jsou okvětní lístky pochoutkou.
+  sources:
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: British Chelonia Group - Caresheet for Mediterranean Tortoises
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/caremed
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: The Tortoise Table - Rose (feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=654&c=5
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: UC Davis School of Veterinary Medicine - Bearded Dragon Care
+    url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (occasional)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Pladias (Czech name) - Rosa
+    url: https://pladias.cz/taxon/overview/Rosa
+  - title: Wikipedie - Růže (Czech name)
+    url: https://cs.wikipedia.org/wiki/R%C5%AF%C5%BEe
+- code: viola_x_wittrockiana
+  latin: Viola × wittrockiana
+  name:
+    en: Garden pansy
+    cs: Violka zahradní (maceška)
+  group: flower
+  parts:
+    en: flowers
+    cs: květy
+  note:
+    en: The flowers are a suitable food for Mediterranean tortoises.
+    cs: Květy jsou vhodnou potravou pro středomořské želvy.
+  sources:
+  - title: The Tortoise Table - Pansy
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=212&c=5
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: Pladias (Czech name) - Viola ×wittrockiana
+    url: https://pladias.cz/taxon/flora/Viola%20%C3%97wittrockiana
+  - title: Wikipedie - Violka zahradní (Czech name)
+    url: https://cs.wikipedia.org/wiki/Violka_zahradn%C3%AD
+- code: viola_odorata
+  latin: Viola odorata
+  name:
+    en: Sweet violet
+    cs: Violka vonná
+  group: flower
+  parts:
+    en: flowers
+    cs: květy
+  note:
+    en: The flowers are a suitable food for tortoises.
+    cs: Květy jsou vhodnou potravou pro želvy.
+  sources:
+  - title: The Tortoise Table - Violet (Viola spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=227&c=6
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Viola odorata
+    url: https://pladias.cz/taxon/data/Viola%20odorata
+  - title: Portál ISOP (AOPK ČR) - violka vonná (Czech name)
+    url: https://portal.nature.cz/w/druh-40595
+- code: calendula_officinalis
+  latin: Calendula officinalis
+  name:
+    en: Pot marigold
+    cs: Měsíček lékařský
+  group: flower
+  parts:
+    en: flowers
+    cs: květy
+  note:
+    en: The flowers are a suitable food for Mediterranean tortoises.
+    cs: Květy jsou vhodnou potravou pro středomořské želvy.
+  sources:
+  - title: The Tortoise Table - Marigold (Calendula spp.)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=313&c=5
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: Pladias (Czech name) - Calendula officinalis
+    url: https://pladias.cz/taxon/overview/Calendula%20officinalis
+  - title: BOTANY.cz - měsíček lékařský (Czech name)
+    url: https://botany.cz/cs/calendula-officinalis/
+- code: phleum_pratense
+  latin: Phleum pratense
+  name:
+    en: Timothy grass
+    cs: Bojínek luční
+  group: hay
+  parts:
+    en: fresh grass or hay
+    cs: čerstvá tráva nebo seno
+  note:
+    en: A suitable grass for grassland tortoises.
+    cs: Vhodná tráva pro želvy ostruhaté a pardálí.
+  sources:
+  - title: The Tortoise Table - Timothy Grass
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=726&c=2
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Phleum pratense
+    url: https://pladias.cz/taxon/overview/Phleum%20pratense
+  - title: Wikipedie - Bojínek luční (Czech name)
+    url: https://cs.wikipedia.org/wiki/Boj%C3%ADnek_lu%C4%8Dn%C3%AD
+- code: poaceae
+  latin: Poaceae (mixed meadow grasses)
+  name:
+    en: Meadow grass and meadow hay
+    cs: Lipnicovité (luční tráva, luční seno)
+  group: hay
+  parts:
+    en: fresh grass and hay
+    cs: čerstvá tráva a seno
+  note:
+    en: Grass and hay are a recommended source of fibre for Mediterranean tortoises and an essential part
+      of the diet of grassland species.
+    cs: Tráva a seno jsou doporučeným zdrojem vlákniny pro středomořské želvy a nezbytnou součástí stravy
+      želv ostruhatých a pardálích.
+  sources:
+  - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
+    url: https://www.tortoisetrust.com/post/winter-feeding-a-practical-guide-revised
+  - title: 'LafeberVet - Basic Information Sheet: Mediterranean Tortoises'
+    url: https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/
+  - title: Tortoise Trust - Feeding Mediterranean Tortoises
+    url: https://www.tortoisetrust.org/articles/basicmedfood.htm
+  - title: British Chelonia Group - Sulcata (Centrochelys sulcata) caresheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: Tortoise Trust - Feeding and Nutrition FAQ
+    url: https://www.tortoisetrust.org/articles/Feeding_FAQ.htm
+  - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Pladias (Czech name) - Poaceae
+    url: https://pladias.cz/taxon/overview/Poaceae
+  - title: Wikipedie - Lipnicovité (Czech name)
+    url: https://cs.wikipedia.org/wiki/Lipnicovit%C3%A9
+- code: ranunculus_spp
+  latin: Ranunculus spp.
+  name:
+    en: Buttercups
+    cs: Pryskyřník (rod Ranunculus)
+  group: greens
+  parts:
+    en: whole plant (sap)
+    cs: celá rostlina (šťáva)
+  toxic: true
+  note:
+    en: Contains protoanemonin, an irritant that affects the digestive tract.
+    cs: Obsahuje protoanemonin, dráždivou látku, která postihuje trávicí trakt.
+  sources:
+  - title: The Tortoise Table - Buttercup
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=71&c=6
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: ASPCA Animal Poison Control - Buttercup
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/buttercup
+  - title: Pladias - Ranunculus (pryskyřník) (Czech name)
+    url: https://www.pladias.cz/taxon/overview/Ranunculus
+  - title: Wikipedie - Pryskyřník (Czech name)
+    url: https://cs.wikipedia.org/wiki/Prysky%C5%99n%C3%ADk
+- code: narcissus_spp
+  latin: Narcissus spp.
+  name:
+    en: Daffodils
+    cs: Narcis (rod Narcissus)
+  group: flower
+  parts:
+    en: whole plant, including the bulb
+    cs: celá rostlina včetně cibule
+  toxic: true
+  note:
+    en: Contains toxic alkaloids (e.g. lycorine) that cause digestive upset.
+    cs: Obsahuje jedovaté alkaloidy (např. lykorin), které vyvolávají zažívací potíže.
+  sources:
+  - title: The Tortoise Table - Daffodil
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=252&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Narcissus
+    url: https://pladias.cz/taxon/overview/Narcissus
+  - title: Wikipedie - Narcis (rostlina) (Czech name)
+    url: https://cs.wikipedia.org/wiki/Narcis_(rostlina)
+- code: digitalis_purpurea
+  latin: Digitalis purpurea
+  name:
+    en: Foxglove
+    cs: Náprstník červený
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain cardiac glycosides.
+    cs: Všechny části obsahují srdeční glykosidy.
+  sources:
+  - title: The Tortoise Table - Foxglove (Wild)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=124&c=6
+  - title: The Tortoise Table - Foxglove (Cultivated)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=888&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: ASPCA Animal Poison Control - Foxglove
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/foxglove
+  - title: Pladias (Czech name) - Digitalis purpurea
+    url: https://pladias.cz/taxon/data/Digitalis%20purpurea
+  - title: BOTANY.cz - náprstník červený (Czech name)
+    url: https://botany.cz/cs/digitalis-purpurea/
+- code: convallaria_majalis
+  latin: Convallaria majalis
+  name:
+    en: Lily of the valley
+    cs: Konvalinka vonná
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain the cardiac glycosides convallarin and convallamarin.
+    cs: Všechny části obsahují srdeční glykosidy konvalarin a konvalamarin.
+  sources:
+  - title: The Tortoise Table - Lily of the Valley
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=222&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: ASPCA Animal Poison Control - Lily of the Valley
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lily-valley
+  - title: Pladias (Czech name) - Convallaria majalis
+    url: https://pladias.cz/taxon/overview/Convallaria%20majalis
+  - title: BOTANY.cz - konvalinka vonná (Czech name)
+    url: https://botany.cz/cs/convallaria-majalis/
+- code: taxus_baccata
+  latin: Taxus baccata
+  name:
+    en: Yew
+    cs: Tis červený
+  group: greens
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: Highly toxic; the toxins (taxine alkaloids) act on the heart.
+    cs: Vysoce jedovatý; toxiny (taxinové alkaloidy) působí na srdce.
+  sources:
+  - title: The Tortoise Table - Yew
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=405&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: ASPCA Animal Poison Control - Yew
+    url: https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/yew
+  - title: ASPCA - Toxic substances to be wary of around your birds, reptiles and amphibians
+    url: https://www.aspca.org/news/toxic-substances-be-wary-around-your-birds-reptiles-and-amphibians
+  - title: Pladias (Czech name) - Taxus baccata
+    url: https://pladias.cz/taxon/data/Taxus%20baccata
+  - title: BOTANY.cz - tis červený (Czech name)
+    url: https://botany.cz/cs/taxus-baccata/
+- code: hedera_helix
+  latin: Hedera helix
+  name:
+    en: English ivy
+    cs: Břečťan popínavý
+  group: greens
+  parts:
+    en: leaves and berries
+    cs: listy a bobule
+  toxic: true
+  note:
+    en: Contains saponins.
+    cs: Obsahuje saponiny.
+  sources:
+  - title: The Tortoise Table - Ivy (English Ivy)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=341&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: ASPCA - Toxic substances to be wary of around your birds, reptiles and amphibians
+    url: https://www.aspca.org/news/toxic-substances-be-wary-around-your-birds-reptiles-and-amphibians
+  - title: Pladias (Czech name) - Hedera helix
+    url: https://pladias.cz/taxon/overview/Hedera%20helix
+  - title: BOTANY.cz - břečťan popínavý (Czech name)
+    url: https://botany.cz/cs/hedera-helix/
+- code: rhododendron_spp
+  latin: Rhododendron spp. (incl. azaleas)
+  name:
+    en: Rhododendron and azalea
+    cs: Pěnišník (rododendron, azalka)
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: Contains grayanotoxins (andromedotoxin), which affect the heart.
+    cs: Obsahuje grayanotoxiny (andromedotoxin), které působí na srdce.
+  sources:
+  - title: The Tortoise Table - Rhododendron
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=347&c=4
+  - title: The Tortoise Table - Azalea
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=348&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: ASPCA - Toxic substances to be wary of around your birds, reptiles and amphibians
+    url: https://www.aspca.org/news/toxic-substances-be-wary-around-your-birds-reptiles-and-amphibians
+  - title: Wikipedie - Pěnišník (Czech name)
+    url: https://cs.wikipedia.org/wiki/P%C4%9Bni%C5%A1n%C3%ADk
+  - title: ČESKÉSTAVBY.cz - Azalka, rododendron, pěnišník (Czech name)
+    url: https://www.ceskestavby.cz/rostliny/rhododendron-azalka-penisnik.html
+- code: nerium_oleander
+  latin: Nerium oleander
+  name:
+    en: Oleander
+    cs: Oleandr obecný
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain cardiac glycosides (oleandrin and others).
+    cs: Všechny části obsahují srdeční glykosidy (oleandrin aj.).
+  sources:
+  - title: The Tortoise Table - Oleander
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=266&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: BOTANY.cz - oleandr obecný (Czech name)
+    url: https://botany.cz/cs/nerium-oleander/
+  - title: Wikipedie - Oleandr obecný (Czech name)
+    url: https://cs.wikipedia.org/wiki/Oleandr_obecn%C3%BD
+- code: laburnum_anagyroides
+  latin: Laburnum anagyroides
+  name:
+    en: Laburnum (golden chain)
+    cs: Štědřenec odvislý
+  group: flower
+  parts:
+    en: all parts, especially the seeds
+    cs: všechny části, zejména semena
+  toxic: true
+  note:
+    en: All parts, especially the seeds, contain the alkaloid cytisine.
+    cs: Všechny části, zejména semena, obsahují alkaloid cytisin.
+  sources:
+  - title: The Tortoise Table - Laburnum
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=422&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: Pladias (Czech name) - Laburnum anagyroides
+    url: https://pladias.cz/taxon/overview/Laburnum%20anagyroides
+  - title: BOTANY.cz - štědřenec odvislý (Czech name)
+    url: https://botany.cz/cs/laburnum-anagyroides/
+- code: atropa_bella_donna
+  latin: Atropa bella-donna
+  name:
+    en: Deadly nightshade
+    cs: Rulík zlomocný
+  group: greens
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain tropane alkaloids, including atropine.
+    cs: Všechny části obsahují tropanové alkaloidy včetně atropinu.
+  sources:
+  - title: The Tortoise Table - Deadly Nightshade
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=230&c=6
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Pladias (Czech name) - Atropa bella-donna
+    url: https://pladias.cz/taxon/data/Atropa%20bella-donna
+  - title: BOTANY.cz - rulík zlomocný (Czech name)
+    url: https://botany.cz/cs/atropa-bella-donna/
+- code: colchicum_autumnale
+  latin: Colchicum autumnale
+  name:
+    en: Autumn crocus (meadow saffron)
+    cs: Ocún jesenní
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain colchicine.
+    cs: Všechny části obsahují kolchicin.
+  sources:
+  - title: The Tortoise Table - Autumn Crocus
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=359&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Pladias (Czech name) - Colchicum autumnale
+    url: https://pladias.cz/taxon/overview/Colchicum%20autumnale
+  - title: BOTANY.cz - ocún jesenní (Czech name)
+    url: https://botany.cz/cs/colchicum-autumnale/
+- code: aconitum_spp
+  latin: Aconitum spp.
+  name:
+    en: Monkshood
+    cs: Oměj (rod Aconitum)
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain highly toxic alkaloids (aconitine) that affect the heart.
+    cs: Všechny části obsahují vysoce jedovaté alkaloidy (akonitin), které působí na srdce.
+  sources:
+  - title: The Tortoise Table - Aconite (Monkshood)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=150&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Aconitum
+    url: https://pladias.cz/taxon/overview/Aconitum
+  - title: Wikipedie - Oměj (Czech name)
+    url: https://cs.wikipedia.org/wiki/Om%C4%9Bj
+- code: conium_maculatum
+  latin: Conium maculatum
+  name:
+    en: Poison hemlock
+    cs: Bolehlav plamatý
+  group: greens
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: Contains the alkaloid coniine; acutely toxic.
+    cs: Obsahuje alkaloid koniin; je prudce jedovatý.
+  sources:
+  - title: The Tortoise Table - Hemlock
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=152&c=6
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Conium maculatum
+    url: https://pladias.cz/taxon/data/Conium%20maculatum
+  - title: Portál ISOP (AOPK ČR) - bolehlav plamatý (Czech name)
+    url: https://portal.nature.cz/w/druh-36314
+- code: jacobaea_vulgaris
+  latin: Jacobaea vulgaris (syn. Senecio jacobaea)
+  name:
+    en: Common ragwort
+    cs: Starček přímětník
+  group: greens
+  parts:
+    en: whole plant
+    cs: celá rostlina
+  toxic: true
+  note:
+    en: Contains pyrrolizidine alkaloids that damage the liver.
+    cs: Obsahuje pyrrolizidinové alkaloidy, které poškozují játra.
+  sources:
+  - title: The Tortoise Table - Ragwort
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=249&c=6
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Senecio jacobaea
+    url: https://pladias.cz/taxon/overview/Senecio%20jacobaea
+  - title: BOTANY.cz - starček přímětník (Czech name)
+    url: https://botany.cz/cs/senecio-jacobaea/
+- code: lupinus_spp
+  latin: Lupinus spp.
+  name:
+    en: Lupins
+    cs: Lupina (vlčí bob; rod Lupinus)
+  group: flower
+  parts:
+    en: all parts, especially the seeds
+    cs: všechny části, zejména semena
+  toxic: true
+  note:
+    en: Contains toxic alkaloids; the seeds are especially toxic.
+    cs: Obsahuje jedovaté alkaloidy; zvlášť jedovatá jsou semena.
+  sources:
+  - title: The Tortoise Table - Lupin
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=344&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: Pladias (Czech name) - Lupinus
+    url: https://pladias.cz/taxon/overview/Lupinus
+  - title: Wikipedie - Lupina (Czech name)
+    url: https://cs.wikipedia.org/wiki/Vl%C4%8D%C3%AD_bob
+- code: tulipa_spp
+  latin: Tulipa spp.
+  name:
+    en: Tulips
+    cs: Tulipán (rod Tulipa)
+  group: flower
+  parts:
+    en: whole plant, especially the bulb
+    cs: celá rostlina, zejména cibule
+  toxic: true
+  note:
+    en: Contains irritant substances (tuliposide), especially in the bulb, that irritate the skin.
+    cs: Obsahuje dráždivé látky (tulipozid), zejména v cibuli, které dráždí kůži.
+  sources:
+  - title: The Tortoise Table - Tulip
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=361&c=5
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Tulipa sylvestris
+    url: https://pladias.cz/taxon/data/Tulipa%20sylvestris
+  - title: Wikipedie - Tulipán (Czech name)
+    url: https://cs.wikipedia.org/wiki/Tulip%C3%A1n
+- code: hyacinthus_orientalis
+  latin: Hyacinthus orientalis
+  name:
+    en: Hyacinth
+    cs: Hyacint východní
+  group: flower
+  parts:
+    en: whole plant, including the bulb
+    cs: celá rostlina včetně cibule
+  toxic: true
+  note:
+    en: Irritates the mouth and digestive tract; the sap also irritates the skin.
+    cs: Dráždí ústa a trávicí trakt; šťáva rostliny dráždí i kůži.
+  sources:
+  - title: The Tortoise Table - Hyacinth
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=398&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Hyacinthus orientalis
+    url: https://pladias.cz/taxon/overview/Hyacinthus%20orientalis
+  - title: BOTANY.cz - hyacint východní (Czech name)
+    url: https://botany.cz/cs/hyacinthus-orientalis/
+- code: hydrangea_spp
+  latin: Hydrangea spp.
+  name:
+    en: Hydrangea
+    cs: Hortenzie (rod Hydrangea)
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: Contains a cyanogenic glycoside.
+    cs: Obsahuje kyanogenní glykosid.
+  sources:
+  - title: The Tortoise Table - Hydrangea
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=170&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Wikipedie - Hortenzie (Czech name)
+    url: https://cs.wikipedia.org/wiki/Hortenzie
+  - title: BOTANY.cz - hortenzie velkolistá (Czech name)
+    url: https://botany.cz/cs/hydrangea-macrophylla/
+- code: ligustrum_vulgare
+  latin: Ligustrum vulgare
+  name:
+    en: Privet
+    cs: Ptačí zob obecný
+  group: greens
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts contain toxic glycosides.
+    cs: Všechny části obsahují jedovaté glykosidy.
+  sources:
+  - title: The Tortoise Table - Privet
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=279&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Ligustrum vulgare
+    url: https://pladias.cz/taxon/overview/Ligustrum%20vulgare
+  - title: Wikipedie - Ptačí zob obecný (Czech name)
+    url: https://cs.wikipedia.org/wiki/Pta%C4%8D%C3%AD_zob_obecn%C3%BD
+- code: prunus_laurocerasus
+  latin: Prunus laurocerasus
+  name:
+    en: Cherry laurel
+    cs: Bobkovišeň lékařská
+  group: greens
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: 'Cyanogenic: it releases hydrogen cyanide.'
+    cs: Je kyanogenní – uvolňuje kyanovodík.
+  sources:
+  - title: The Tortoise Table - Laurel (Prunus laurocerasus)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=77&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Pladias (Czech name) - Prunus laurocerasus
+    url: https://pladias.cz/taxon/overview/Prunus%20laurocerasus
+  - title: BOTANY.cz - bobkovišeň lékařská (Czech name)
+    url: https://botany.cz/cs/prunus-laurocerasus/
+- code: buxus_sempervirens
+  latin: Buxus sempervirens
+  name:
+    en: Box
+    cs: Zimostráz vždyzelený
+  group: greens
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: The whole plant is toxic and causes digestive upset (vomiting, diarrhoea).
+    cs: Celá rostlina je jedovatá a vyvolává zažívací potíže (zvracení, průjem).
+  sources:
+  - title: The Tortoise Table - Box
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=61&c=4
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Buxus sempervirens
+    url: https://pladias.cz/taxon/data/Buxus%20sempervirens
+  - title: Wikipedie - Zimostráz vždyzelený (Czech name)
+    url: https://cs.wikipedia.org/wiki/Zimostr%C3%A1z_v%C5%BEdyzelen%C3%BD
+- code: helleborus_spp
+  latin: Helleborus spp.
+  name:
+    en: Hellebores (Christmas rose)
+    cs: Čemeřice (rod Helleborus)
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts are toxic.
+    cs: Všechny části jsou jedovaté.
+  sources:
+  - title: The Tortoise Table - Hellebore
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=151&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: Pladias (Czech name) - Helleborus
+    url: https://pladias.cz/taxon/overview/Helleborus
+  - title: Wikipedie - Čemeřice (Czech name)
+    url: https://cs.wikipedia.org/wiki/%C4%8Ceme%C5%99ice
+- code: delphinium_spp
+  latin: Delphinium spp.
+  name:
+    en: Delphinium (larkspur)
+    cs: Stračka (rod Delphinium)
+  group: flower
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: Contains the toxic alkaloid delphinine.
+    cs: Obsahuje jedovatý alkaloid delfinin.
+  sources:
+  - title: The Tortoise Table - Delphinium (Larkspur)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=487&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants A–G (after Barnard, Reptile Keeper's
+      Handbook)
+    url: https://www.anapsid.org/resources/plants-ag.html
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias (Czech name) - Delphinium
+    url: https://pladias.cz/taxon/overview/Delphinium
+  - title: Wikipedie - Stračka (Czech name)
+    url: https://cs.wikipedia.org/wiki/Stra%C4%8Dka
+- code: iris_spp
+  latin: Iris spp.
+  name:
+    en: Iris
+    cs: Kosatec (rod Iris)
+  group: flower
+  parts:
+    en: whole plant, especially the rhizomes
+    cs: celá rostlina, zejména oddenky
+  toxic: true
+  note:
+    en: Contains the glycoside iridin, which causes digestive upset; the rhizomes are the most toxic part.
+    cs: Obsahuje glykosid iridin, který vyvolává zažívací potíže; nejjedovatější jsou oddenky.
+  sources:
+  - title: The Tortoise Table - Iris
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=233&c=5
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants H–N
+    url: https://www.anapsid.org/resources/plants-hn.html
+  - title: 'Sawnee Animal Clinic (veterinary clinic) - Bearded Dragon Diet: unsafe plants'
+    url: https://www.sawneevet.com/blog/bearded-dragon-diet
+  - title: Pladias - Iris (kosatec) (Czech name)
+    url: https://pladias.cz/en/taxon/overview/Iris
+  - title: Wikipedie - Kosatec (Czech name)
+    url: https://cs.wikipedia.org/wiki/Kosatec
+- code: rheum_rhabarbarum
+  latin: Rheum rhabarbarum
+  name:
+    en: Rhubarb
+    cs: Rebarbora (reveň kadeřavá)
+  group: vegetable
+  parts:
+    en: whole plant, especially the leaves
+    cs: celá rostlina, zejména listy
+  toxic: true
+  note:
+    en: Very high in oxalic acid, especially in the leaves; oxalic acid binds calcium.
+    cs: Obsahuje velké množství kyseliny šťavelové, zejména v listech; ta váže vápník.
+  sources:
+  - title: The Tortoise Table - Rhubarb
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=228&c=8
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: ReptiFiles - Bearded Dragon Vegetables & Fruits
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-vegetables-fruits/
+  - title: Pladias (Czech name) - Rheum rhabarbarum
+    url: https://pladias.cz/taxon/overview/Rheum%20rhabarbarum
+  - title: BOTANY.cz - reveň kadeřavá (Czech name)
+    url: https://botany.cz/cs/rheum-rhabarbarum/
+- code: allium_cepa
+  latin: Allium cepa
+  name:
+    en: Onion
+    cs: Cibule kuchyňská
+  group: vegetable
+  parts:
+    en: all parts
+    cs: všechny části
+  toxic: true
+  note:
+    en: All parts are harmful and cause digestive problems.
+    cs: Všechny části jsou škodlivé a vyvolávají zažívací potíže.
+  sources:
+  - title: The Tortoise Table - Onion
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=629&c=8
+  - title: Melissa Kaplan's Anapsid.org - Harmful & Poisonous Plants O–Z
+    url: https://www.anapsid.org/resources/plants-oz.html
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: ReptiFiles - Bearded Dragon Vegetables & Fruits
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-vegetables-fruits/
+  - title: Pladias (Czech name) - Allium cepa
+    url: https://pladias.cz/taxon/overview/Allium%20cepa
+  - title: BOTANY.cz - cibule kuchyňská (Czech name)
+    url: https://botany.cz/cs/allium-cepa/
+- code: persea_americana
+  latin: Persea americana
+  name:
+    en: Avocado
+    cs: Avokádo (hruškovec přelahodný)
+  group: fruit
+  parts:
+    en: all parts, including the fruit
+    cs: všechny části včetně plodu
+  toxic: true
+  note:
+    en: Contains the toxin persin.
+    cs: Obsahuje toxin persin.
+  sources:
+  - title: The Tortoise Table - Avocado Fruit
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=703&c=8
+  - title: Tortoise Trust (A. C. Highfield, 2025) - Toxic Plants and Tortoises
+    url: https://www.tortoisetrust.com/post/toxic-plants-and-tortoises
+  - title: ReptiFiles - What Do Bearded Dragons Eat?
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: ReptiFiles - Bearded Dragon Vegetables & Fruits
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-vegetables-fruits/
+  - title: ASPCA - Toxic substances to be wary of around your birds, reptiles and amphibians
+    url: https://www.aspca.org/news/toxic-substances-be-wary-around-your-birds-reptiles-and-amphibians
+  - title: Wikipedie - Hruškovec přelahodný (Czech name)
+    url: https://cs.wikipedia.org/wiki/Hru%C5%A1kovec_p%C5%99elahodn%C3%BD
+  - title: VOŠ a SZeŠ Benešov, databáze rostlin - hruškovec přelahodný (Czech name)
+    url: https://www.zemsbn.cz/databaze-rostlin/hruskovec-prelahodny

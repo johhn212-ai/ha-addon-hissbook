@@ -31,6 +31,7 @@ from app.enums import (
     PairingEventType,
     PairingStatus,
     PlacementReason,
+    PlantVerdict,
     PreyState,
     RecordSource,
     Season,
@@ -582,3 +583,16 @@ _SUBSTRATE_RATING: Final[dict[SubstrateRating, str]] = {
 def substrate_rating_label(rating: SubstrateRating | str) -> str:
     """Return the translated name of what a substrate is to a species."""
     return _from_value(_SUBSTRATE_RATING, SubstrateRating, rating)
+
+
+_PLANT_VERDICT: Final[dict[PlantVerdict, str]] = {
+    PlantVerdict.FREELY: N_("Feed freely"),
+    PlantVerdict.MODERATION: N_("In moderation"),
+    PlantVerdict.SPARINGLY: N_("Sparingly"),
+    PlantVerdict.NEVER: N_("Never"),
+}
+
+
+def plant_verdict_label(verdict: PlantVerdict | str) -> str:
+    """Return the translated name of what a plant is to a species."""
+    return _from_value(_PLANT_VERDICT, PlantVerdict, verdict)

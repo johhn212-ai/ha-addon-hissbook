@@ -12,7 +12,7 @@
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, species=none, menu=none, offered=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
+{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
 {% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
@@ -178,10 +178,19 @@
         </select>
       </label>
       {% endif %}
+      {# Only a suggestion: what the species is rated for among the plants its
+         menu has room for. Anything else can still be typed. #}
       <label class="field">
         <span>{{ _("What exactly") }}</span>
-        <input type="text" name="prey" maxlength="200">
+        <input type="text" name="prey" maxlength="200"{% if plants %} list="plants-{{ animal.id }}"{% endif %}>
       </label>
+      {% if plants %}
+      <datalist id="plants-{{ animal.id }}">
+        {% for plant in plants %}
+        <option value="{{ local_text(plant.name_i18n) }}"></option>
+        {% endfor %}
+      </datalist>
+      {% endif %}
       <label class="field">
         <span>{{ _("Taken") }}</span>
         <select name="accepted">

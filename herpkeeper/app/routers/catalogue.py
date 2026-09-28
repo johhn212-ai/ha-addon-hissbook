@@ -18,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import diet, substrates
+from app import diet, plants, substrates
 from app import species as service
 from app import species_forms as forms
 from app.db import get_db_session
@@ -185,6 +185,8 @@ async def catalogue(request: Request, session: SessionDep) -> Response:
             "entries": service.listing(session),
             "feeders": service.feeder_listing(session),
             "substrates": substrates.listing(session),
+            "plant_count": len(plants.every(session)),
+            "poisonous_count": len(plants.poisonous(session)),
         },
     )
 
@@ -348,14 +350,23 @@ async def delete_feeder(request: Request, session: SessionDep, species_id: int) 
 async def species_card(request: Request, session: SessionDep, species_id: int) -> Response:
     """Show everything the add-on knows about one species."""
     species = _species_or_404(session, species_id)
+    menu = diet.diet_of(session, species)
+    plant_verdicts = plants.grouped(session, species)
     return _templates(request).TemplateResponse(
         request=request,
         name="catalogue/species.html",
         context={
             "entry": service.entry_of(session, species),
             "species": species,
-            "diet": diet.diet_of(session, species),
+            "diet": menu,
             "substrate_verdicts": substrates.verdicts(session, species),
+            "plant_verdicts": plant_verdicts,
+            # A snake's card has no room for plants; a species whose menu names
+            # a plant group, or that has a verdict on a plant, has.
+            "eats_plants": bool(plant_verdicts)
+            or plants.eats_plants(
+                line.food_group for line in menu if line.role is not DietRole.NEVER
+            ),
             "care": service.care_of(species, get_language()),
             "climate": service.climate_of(session, species),
             "rules": service.rules_of(session, species),

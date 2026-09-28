@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.0.32
+
+**Česky**
+
+- **Katalog rostlin.** Dodává se 81 rostlin: 54, kterými lze krmit želvu nebo
+  agamu - pampeliška, jitrocel, sléz, ibišek, opuncie, zelenina a ovoce z
+  obchodu - a 27 jedovatých, které nesmí růst tam, kde zvíře žije: pryskyřník,
+  náprstník, konvalinka, tis, břečťan, oleandr, starček a další. Každá rostlina
+  má kartu s tím, co se zkrmuje nebo co je jedovaté, proč, a se zdroji; české
+  názvy jsou ověřené ve dvou botanických zdrojích.
+- **Každý druh má u každé rostliny hodnocení** na škále rostlinných databází:
+  volně, s mírou, střídmě, nikdy. Dodává se 303 hodnocení pro želvu
+  zelenavou, želvu žlutohnědou, želvu ostruhatou, želvu pardálí a agamu
+  vousatou, každé ze dvou nezávislých zdrojů; kde se zdroje rozešly dva proti
+  dvěma, platí přísnější varianta. Rostlina, kterou hodnotil jen jeden zdroj -
+  kopřiva, lichořeřišnice, sedmikráska, řebříček a dalších devět - v katalogu
+  není, místo aby se hádalo.
+- **Karta druhu ukazuje rostliny podle hodnocení** a hodnocení se tam dá
+  změnit. Karta hada panel rostlin nemá.
+- **Jedovaté rostliny mají vlastní seznam** pro kontrolu venkovního výběhu nebo
+  osázeného terária. Jedovatá rostlina není potravou pro nic.
+- **Formulář krmení našeptává rostliny** v poli „Co přesně“: jen ty, které má
+  druh hodnocené jinak než „nikdy“, a jen ve skupinách, které nabízí jeho
+  jídelníček. Cokoli jiného jde pořád napsat. Druh bez jakéhokoli hodnocení
+  dostane nabídku všech rostlin, které nejsou jedovaté.
+- **Želva pardálí ovoce nedostává vůbec.** Zdroje se dělí dva proti dvěma, zda
+  snese trochu; jídelníček teď drží přísnější stranu, stejně jako hodnocení
+  rostlin a chovatelská příručka.
+- Rostliny i hodnocení může chovatel měnit; odebraná dodaná rostlina se už
+  nevrátí.
+- Changelog se od této verze píše česky i anglicky.
+
+**English**
+
+- **A catalogue of plants.** 81 plants ship: 54 a tortoise or a bearded dragon
+  can be fed - dandelion, plantain, mallow, hibiscus, opuntia, the shop greens
+  and fruit - and 27 poisonous ones that must not grow where it lives:
+  buttercup, foxglove, lily of the valley, yew, ivy, oleander, ragwort and the
+  rest. Each plant has a card with what is fed or what is poisonous, why, and
+  the sources behind it; the Czech names were checked in two botanical sources
+  each.
+- **Each species says what it makes of each plant**, on the scale the plant
+  databases use: feed freely, in moderation, sparingly, never. 303 verdicts ship
+  for the two Mediterranean tortoises, the sulcata, the leopard tortoise and
+  the bearded dragon, each read in at least two independent sources; where two
+  levels each had two sources behind them, the stricter one is kept. A plant
+  only one source graded - nettle, nasturtium, daisy, yarrow and nine more - is
+  left out rather than guessed at.
+- **The species card lists its plants by verdict**, and the verdicts can be
+  changed there. A snake's card has no plant panel.
+- **Poisonous plants have a list of their own**, for checking an outdoor pen
+  or a planted terrarium. A poisonous plant is never food for anything.
+- **The feed form suggests plants** in "What exactly": only the ones the
+  species is rated for, short of never, in the food groups its menu offers.
+  Anything else can still be typed. A species nobody has rated any plant for
+  is offered every plant that is not poisonous.
+- **Fruit is never for a leopard tortoise.** The sources split two against two
+  on whether a little is tolerable; the menu now keeps the stricter side, as the
+  plant verdicts and the care sheet already did.
+- Plants and verdicts are the keeper's to change; a shipped one taken away
+  stays away.
+- From this version on the changelog is written in Czech and in English.
+
 ## 0.0.31
 
 - **Yarrow is no longer named as a staple weed for Hermann's tortoise.** The
