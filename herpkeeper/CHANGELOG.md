@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.31
+
+- **Yarrow is no longer named as a staple weed for Hermann's tortoise.** The
+  Tortoise Table rates it "do not feed" - it carries furocoumarins, which can
+  hurt the eyes under UVB - and no second source settles it either way, so it
+  is left out of the menu and the care sheet rather than recommended.
+- **The menu says which reason goes with which vegetable.** Spinach and chard
+  are limited for their oxalates and brassicas for their goitrogens; the note
+  used to put the two reasons on all three.
+- A shipped menu line or care sheet nobody has changed takes the correction at
+  the next start; one the keeper has edited is left as it is.
+
 ## 0.0.30
 
 - **The catalogue knows what a box can be floored with.** Fourteen substrates
