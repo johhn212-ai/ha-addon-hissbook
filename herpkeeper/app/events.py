@@ -49,6 +49,14 @@ REASON_COUNT: Final[str] = "count"
 REASON_UNDO_LATE: Final[str] = "undo_late"
 REASON_SUBJECT: Final[str] = "subject"
 
+# A weighing this far from the last one is a typed digit until the keeper says
+# otherwise. Three times or a third catches the two mistakes a phone keyboard
+# actually makes - a missing zero and an extra one - and no kept reptile does
+# either to itself inside three months. Past that a growing juvenile genuinely
+# can, so the question steps aside rather than crying wolf.
+SUSPECT_FACTOR: Final[int] = 3
+SUSPECT_WITHIN: Final[timedelta] = timedelta(days=90)
+
 
 class Payload(BaseModel):
     """What every payload has in common: nothing beyond what is declared."""
@@ -162,6 +170,58 @@ def validate_payload(kind: EventType, values: dict[str, Any]) -> dict[str, Any]:
     except ValidationError as error:
         raise EventError(_reason_for(kind, error)) from error
     return payload.model_dump(mode="json", exclude_none=True)
+
+
+@dataclass(frozen=True)
+class Doubt:
+    """A weighing that does not sit with the one before it."""
+
+    grams: int
+    last_grams: int
+    last_at: datetime
+    days: int
+
+    @property
+    def heavier(self) -> bool:
+        """Whether the new figure is the larger of the two."""
+        return self.grams > self.last_grams
+
+
+def doubtful_weight(
+    session: Session, animal_id: int, grams: int, at: datetime | None = None
+) -> Doubt | None:
+    """Return why a weighing is worth questioning, or None if it is not.
+
+    This does not refuse anything. A weight far from the last one is usually a
+    digit and occasionally a real animal, and only the keeper standing in front
+    of the scale can tell which.
+
+    It cannot catch everything: 950 typed as 590 is a transposition no rule
+    distinguishes from a fortnight off food. What it catches is the missing or
+    extra zero, which is the mistake that actually happens.
+    """
+    moment = at or datetime.now(UTC)
+    previous = latest(session, animal_id, EventType.WEIGHT)
+    if previous is None:
+        return None
+    try:
+        before = int(previous.payload.get("grams"))  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    if before <= 0:
+        return None
+
+    gap = moment - previous.ts
+    if gap > SUSPECT_WITHIN or gap < timedelta(0):
+        return None
+    if before / SUSPECT_FACTOR < grams < before * SUSPECT_FACTOR:
+        return None
+    return Doubt(
+        grams=grams,
+        last_grams=before,
+        last_at=previous.ts,
+        days=max(gap.days, 0),
+    )
 
 
 def record(

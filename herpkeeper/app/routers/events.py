@@ -54,6 +54,16 @@ def _back_to(request: Request, animal_id: int, **params: str | int) -> RedirectR
     )
 
 
+def _doubt_about(session: Session, animal_id: int, grams: Any) -> service.Doubt | None:  # noqa: ANN401
+    """Return the doubt about a weight typed into the quick log, if there is one."""
+    try:
+        weight = int(str(grams))
+    except (TypeError, ValueError):
+        # Not a number at all; the payload check is what answers that.
+        return None
+    return service.doubtful_weight(session, animal_id, weight)
+
+
 @router.post("/animals/{animal_id}/events", name="events_log")
 async def log_event(request: Request, session: SessionDep, animal_id: int) -> Response:
     """Write one event about one animal and go back to its page."""
@@ -65,12 +75,22 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
     except ValueError as error:
         raise HTTPException(status_code=HTTPStatus.BAD_REQUEST) from error
 
+    payload = _payload_from(kind, form)
+    if kind is EventType.WEIGHT and form.get("confirm") != "1":
+        # A weight far from the last one is a typed digit until the keeper
+        # standing at the scale says otherwise. Asked once, and only once.
+        doubt = _doubt_about(session, animal.id, payload.get("grams"))
+        if doubt is not None:
+            return _back_to(
+                request, animal_id, check=doubt.grams, was=doubt.last_grams, ago=doubt.days
+            )
+
     try:
         event = service.record(
             session,
             kind,
             animal=animal,
-            payload=_payload_from(kind, form),
+            payload=payload,
             note=str(form.get("note") or "") or None,
             user=request.scope.get("state", {}).get("user") or None,
         )

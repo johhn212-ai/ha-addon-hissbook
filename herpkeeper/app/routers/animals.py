@@ -46,6 +46,15 @@ def _just_logged(request: Request, session: Session, animal_id: int) -> Event | 
     return event
 
 
+def _questioned(request: Request) -> dict[str, int | None]:
+    """Return the weighing the quick log is asking about, if it is asking."""
+    numbers: dict[str, int | None] = {}
+    for name in ("check", "was", "ago"):
+        raw = request.query_params.get(name)
+        numbers[name] = int(raw) if raw and raw.isdigit() else None
+    return numbers
+
+
 def _reference_data(session: Session) -> dict[str, Any]:
     return {
         "species_list": list(session.scalars(select(Species).order_by(Species.code))),
@@ -235,6 +244,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "failed": request.query_params.get("failed"),
         "failure": request.query_params.get("reason"),
         "undone": bool(request.query_params.get("undone")),
+        **_questioned(request),
     }
     return _templates(request).TemplateResponse(
         request=request, name="animals/detail.html", context=context
