@@ -67,7 +67,7 @@
   <section class="panel">
     <h2>{{ _("Details") }}</h2>
     <dl class="facts">
-      <div><dt>{{ _("Species") }}</dt><dd>{{ species.name_i18n.get(lang) or species.name_i18n.get('en') }} <span class="muted latin">{{ species.latin }}</span></dd></div>
+      <div><dt>{{ _("Species") }}</dt><dd>{{ local_text(species.name_i18n) }} <span class="muted latin">{{ species.latin }}</span></dd></div>
       <div><dt>{{ _("Sex") }}</dt><dd>{{ sex_label(animal.sex) }}</dd></div>
       <div>
         <dt>{{ _("Hatched") }}</dt>

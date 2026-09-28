@@ -35,6 +35,7 @@ from app.enums import (
     EntityScope,
     EventType,
     ExpenseCategory,
+    FeederKind,
     HatchPrecision,
     Inheritance,
     MaintenanceAction,
@@ -793,6 +794,25 @@ class Expense(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class FeederSpecies(Base):
+    """A species kept as food rather than as a pet.
+
+    Separate from `species` on purpose. A kept species carries a UID prefix,
+    two feeding intervals and an incubation window, none of which a mouse has;
+    putting mastomys in the same table would mean inventing values for all
+    three and remembering, in every screen that offers a species, to leave the
+    food out of the list. One forgotten filter and a cockroach is on offer as
+    the species of a new snake.
+    """
+
+    __tablename__ = "feeder_species"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    kind: Mapped[FeederKind] = enum_column(FeederKind, nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    latin: Mapped[str | None] = mapped_column(String(128), nullable=True)
+
+
 class FeederItem(Base):
     """One size class of one feeder species."""
 
@@ -801,9 +821,15 @@ class FeederItem(Base):
         UniqueConstraint("species_id", "size_code", name="uq_feeder_item_species_size"),
     )
 
-    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    species_id: Mapped[int] = mapped_column(
+        ForeignKey("feeder_species.id"), nullable=False, index=True
+    )
     size_code: Mapped[str] = mapped_column(String(32), nullable=False)
     name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    # Pinky, fuzzy, hopper, weaned, adult is not alphabetical order and only
+    # the rodents have ages to sort by, so the order the sizes are shown in is
+    # written down rather than worked out.
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     age_from_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     age_to_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     unit_weight_g: Mapped[float | None] = mapped_column(nullable=True)
@@ -816,7 +842,9 @@ class Colony(Base):
     __tablename__ = "colony"
 
     kind: Mapped[ColonyKind] = enum_column(ColonyKind, nullable=False)
-    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    species_id: Mapped[int] = mapped_column(
+        ForeignKey("feeder_species.id"), nullable=False, index=True
+    )
     enclosure_id: Mapped[int | None] = mapped_column(ForeignKey("enclosure.id"), nullable=True)
     name: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
     founded_at: Mapped[DateValue | None] = mapped_column(Date, nullable=True)

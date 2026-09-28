@@ -31,13 +31,13 @@
         {% if animal %}
         <input type="hidden" name="species_id" value="{{ form.species_id }}">
         <output class="static">
-          {% for species in species_list %}{% if species.id == form.species_id %}{{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}{% endif %}{% endfor %}
+          {% for species in species_list %}{% if species.id == form.species_id %}{{ local_text(species.name_i18n) }}{% endif %}{% endfor %}
         </output>
         {% else %}
         <select class="field" name="species_id" data-species-select>
           {% for species in species_list %}
           <option value="{{ species.id }}" {% if species.id == form.species_id %}selected{% endif %}>
-            {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}
+            {{ local_text(species.name_i18n) }}
           </option>
           {% endfor %}
         </select>

@@ -38,7 +38,7 @@
       <a class="occupant" href="{{ path('animals_detail', animal_id=animal.id) }}">
         <span class="occupant-name">{{ animal.name or animal.uid }}</span>
         <span class="uid">{{ animal.uid }}</span>
-        <span class="muted">{{ sex_label(animal.sex) }} · {{ status_label(animal.status) }}{% if species %} · {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}{% endif %}</span>
+        <span class="muted">{{ sex_label(animal.sex) }} · {{ status_label(animal.status) }}{% if species %} · {{ local_text(species.name_i18n) }}{% endif %}</span>
       </a>
       {% if fit and fit.too_small %}
       <div class="inline-error" role="status">

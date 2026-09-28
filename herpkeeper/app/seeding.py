@@ -11,8 +11,8 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.enums import Inheritance
-from app.models import Gene, HousingRule, NamedCombo, Species
+from app.enums import FeederKind, Inheritance
+from app.models import FeederItem, FeederSpecies, Gene, HousingRule, NamedCombo, Species
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -21,6 +21,8 @@ SPECIES_FILE: Final[str] = "species.yaml"
 GENES_FILE: Final[str] = "genes.yaml"
 NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
 HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
+FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
+FEEDER_ITEMS_FILE: Final[str] = "feeder_items.yaml"
 
 
 class SeedError(RuntimeError):
@@ -38,6 +40,10 @@ class SeedReport:
     combos_added: int = 0
     rules_added: int = 0
     rules_updated: int = 0
+    feeder_species_added: int = 0
+    feeder_species_updated: int = 0
+    feeder_items_added: int = 0
+    feeder_items_updated: int = 0
 
     @property
     def changed(self) -> bool:
@@ -50,6 +56,10 @@ class SeedReport:
             or self.combos_added
             or self.rules_added
             or self.rules_updated
+            or self.feeder_species_added
+            or self.feeder_species_updated
+            or self.feeder_items_added
+            or self.feeder_items_updated
         )
 
 
@@ -197,6 +207,75 @@ def _apply_housing_rules(
     return added, updated
 
 
+def _apply_feeder_species(session: Session, rows: list[dict[str, Any]]) -> tuple[int, int]:
+    added = updated = 0
+    for row in rows:
+        species = session.scalar(select(FeederSpecies).where(FeederSpecies.code == row["code"]))
+        values = {
+            "kind": FeederKind(row["kind"]),
+            "name_i18n": row["name"],
+            "latin": row.get("latin"),
+        }
+        if species is None:
+            session.add(FeederSpecies(code=row["code"], **values))
+            added += 1
+            continue
+        if any(getattr(species, key) != value for key, value in values.items()):
+            for key, value in values.items():
+                setattr(species, key, value)
+            updated += 1
+    session.flush()
+    return added, updated
+
+
+# Written out rather than taken from the row, so a value an earlier edition of
+# the seed set is cleared when a later one stops naming it.
+ITEM_FIELDS: Final[tuple[str, ...]] = (
+    "age_from_days",
+    "age_to_days",
+    "unit_weight_g",
+)
+
+
+def _apply_feeder_items(session: Session, data: dict[str, list[dict[str, Any]]]) -> tuple[int, int]:
+    added = updated = 0
+    for species_code, rows in data.items():
+        species = session.scalar(select(FeederSpecies).where(FeederSpecies.code == species_code))
+        if species is None:
+            message = f"The feeder item seed names an unknown feeder species: {species_code}"
+            raise SeedError(message)
+        for row in rows:
+            item = session.scalar(
+                select(FeederItem).where(
+                    FeederItem.species_id == species.id,
+                    FeederItem.size_code == row["size_code"],
+                )
+            )
+            values: dict[str, Any] = {field: row.get(field) for field in ITEM_FIELDS}
+            values["name_i18n"] = row["name"]
+            values["sort_order"] = int(row["sort_order"])
+            if item is None:
+                # min_stock is the keeper's threshold, not ours: the seed sets it
+                # once and never touches it again, or every restart would undo
+                # the number they typed in.
+                session.add(
+                    FeederItem(
+                        species_id=species.id,
+                        size_code=row["size_code"],
+                        min_stock=int(row.get("min_stock", 0)),
+                        **values,
+                    )
+                )
+                added += 1
+                continue
+            if any(getattr(item, key) != value for key, value in values.items()):
+                for key, value in values.items():
+                    setattr(item, key, value)
+                updated += 1
+    session.flush()
+    return added, updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -204,6 +283,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     genes_added, genes_updated = _apply_genes(session, _read(GENES_FILE, source))
     combos_added = _apply_named_combos(session, _read(NAMED_COMBOS_FILE, source))
     rules_added, rules_updated = _apply_housing_rules(session, _read(HOUSING_RULES_FILE, source))
+    feeders_added, feeders_updated = _apply_feeder_species(
+        session, _read(FEEDER_SPECIES_FILE, source)
+    )
+    items_added, items_updated = _apply_feeder_items(session, _read(FEEDER_ITEMS_FILE, source))
 
     report = SeedReport(
         species_added=species_added,
@@ -213,6 +296,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         combos_added=combos_added,
         rules_added=rules_added,
         rules_updated=rules_updated,
+        feeder_species_added=feeders_added,
+        feeder_species_updated=feeders_updated,
+        feeder_items_added=items_added,
+        feeder_items_updated=items_updated,
     )
     if report.changed:
         _LOGGER.info(
@@ -225,6 +312,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "combos_added": combos_added,
                 "rules_added": rules_added,
                 "rules_updated": rules_updated,
+                "feeder_species_added": feeders_added,
+                "feeder_species_updated": feeders_updated,
+                "feeder_items_added": items_added,
+                "feeder_items_updated": items_updated,
             },
         )
     return report

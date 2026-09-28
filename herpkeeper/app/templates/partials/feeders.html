@@ -1,0 +1,38 @@
+{# A colony card carries several forms and one of them can fail. The message
+   belongs under the field that caused it, on that form only: the same field
+   name appears on four of them, and a message shown on all four would say the
+   date is wrong on the form the keeper did not touch. #}
+{% macro field_error(errors, failed_form, which, field) %}
+{% if errors and failed_form == which and errors.get(field) %}
+<span class="error">{{ errors.get(field) }}</span>
+{% endif %}
+{% endmacro %}
+
+
+{% macro size_field(items, errors, failed_form, which) %}
+<label class="field-row">
+  <span>{{ _("Prey size") }}</span>
+  <select class="field" name="item_id" required>
+    {% for item in items %}
+    <option value="{{ item.id }}">{{ local_text(item.name_i18n) }}</option>
+    {% endfor %}
+  </select>
+  {{ field_error(errors, failed_form, which, 'item_id') }}
+</label>
+{% endmacro %}
+
+
+{% macro litter_field(litters, errors, failed_form, which) %}
+<label class="field-row">
+  <span>{{ _("Which litter") }}</span>
+  <select class="field" name="litter_id">
+    <option value="">{{ _("not a particular litter") }}</option>
+    {% for entry in litters %}
+    <option value="{{ entry.litter.id }}">
+      {{ format_date(entry.litter.born_date, 'short') }} · {{ entry.remaining }}
+    </option>
+    {% endfor %}
+  </select>
+  {{ field_error(errors, failed_form, which, 'litter_id') }}
+</label>
+{% endmacro %}

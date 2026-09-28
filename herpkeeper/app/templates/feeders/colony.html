@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% import "partials/feeders.html" as feeders with context %}
+
+{% block title %}{{ colony.name }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('feeders_stock') }}">{{ _("Feeders") }}</a>
+  <span class="sep">›</span>
+  {{ colony.name }}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ colony.name }}</h1>
+    <p class="subtitle">
+      <span class="chip small">{{ colony_kind_label(colony.kind) }}</span>
+      {{ local_text(feeder.name_i18n) }}
+      {% if enclosure %} · {{ enclosure.name }}{% endif %}
+      {% if colony.founded_at %} · {{ _("kept since %(when)s", when=format_date(colony.founded_at, 'medium')) }}{% endif %}
+      {% if not colony.active %} · <span class="chip small">{{ _("Closed") }}</span>{% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('feeders_colony_edit', colony_id=colony.id) }}">{{ _("Change this colony") }}</a>
+  </div>
+</div>
+
+{% if errors %}
+<div class="inline-error" role="alert">
+  <span>{{ errors.values() | first }}</span>
+</div>
+{% endif %}
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("In stock") }}</h2>
+    <span class="muted">{{ _("Counted across every colony of this species.") }}</span>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Prey size") }}</th>
+        <th scope="col">{{ _("In stock") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for size in stock.sizes %}
+      <tr>
+        <td>{{ local_text(size.item.name_i18n) }}</td>
+        <td>
+          <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
+          {% if size.negative %}<span class="chip small warn-high">{{ _("Less than nothing") }}</span>
+          {% elif size.low %}<span class="chip small warn-low">{{ _("Running low") }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if feeder.kind.value == 'rodent' %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Litters") }}</h2>
+    <span class="muted">{{ _("A litter moves into the next size on its own, by its age.") }}</span>
+  </div>
+  {% if litters %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Born") }}</th>
+        <th scope="col">{{ _("Age") }}</th>
+        <th scope="col">{{ _("Size today") }}</th>
+        <th scope="col">{{ _("Left of it") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in litters %}
+      <tr>
+        <td>
+          {{ format_date(entry.litter.born_date, 'medium') }}
+          {% if entry.litter.note %}<span class="muted notes">{{ entry.litter.note }}</span>{% endif %}
+        </td>
+        <td>{% trans count=entry.age_days %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}</td>
+        <td>
+          {% if entry.item %}{{ local_text(entry.item.name_i18n) }}
+          {% else %}<span class="muted">{{ _("no size matches this age") }}</span>{% endif %}
+        </td>
+        <td>
+          <span class="uid {% if entry.negative %}reading high{% endif %}">{{ entry.remaining }}</span>
+          {% if entry.negative %}<span class="chip small warn-high">{{ _("Less than nothing") }}</span>{% endif %}
+          <span class="muted">{{ _("of %(born)s", born=entry.litter.count_born) }}</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("Nothing has been born here yet, or every litter is used up.") }}</p>
+  {% endif %}
+
+  <form class="form grid" method="post" action="{{ path('feeders_litter_add', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row">
+      <span>{{ _("Born") }}</span>
+      <input class="field" type="date" name="born_date" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}" required>
+      {{ feeders.field_error(errors, failed_form, 'litter', 'born_date') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("How many") }}</span>
+      <input class="field narrow" type="number" name="count_born" min="1" step="1" required>
+      {{ feeders.field_error(errors, failed_form, 'litter', 'count_born') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("Note") }}</span>
+      <input class="field grow" type="text" name="note" maxlength="500">
+    </label>
+    <button class="button add" type="submit">{{ _("Write the litter down") }}</button>
+  </form>
+</section>
+{% endif %}
+
+{% if feeder.kind.value == 'cricket' %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Batches") }}</h2>
+    <span class="muted">{{ _("The oldest are fed off first, so what is left belongs to the newest purchase.") }}</span>
+  </div>
+  {% if batches %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Bought on") }}</th>
+        <th scope="col">{{ _("Prey size") }}</th>
+        <th scope="col">{{ _("Left of it") }}</th>
+        <th scope="col">{{ _("Age") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for batch in batches %}
+      <tr>
+        <td>
+          {{ format_date(batch.movement.ts.date(), 'medium') }}
+          {% if batch.movement.supplier %}<span class="muted">{{ batch.movement.supplier }}</span>{% endif %}
+        </td>
+        <td>{{ local_text(batch.item.name_i18n) }}</td>
+        <td><span class="uid">{{ batch.remaining }}</span> <span class="muted">{{ _("of %(born)s", born=batch.movement.delta) }}</span></td>
+        <td>
+          {% if batch.stale %}
+          <span class="chip small warn-high">{% trans count=batch.age_days %}{{ count }} day old{% pluralize %}{{ count }} days old{% endtrans %}</span>
+          {% else %}
+          <span class="muted">{% trans count=batch.age_days %}{{ count }} day old{% pluralize %}{{ count }} days old{% endtrans %}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("No batch has anything left in it.") }}</p>
+  {% endif %}
+
+  <form class="form grid" method="post" action="{{ path('feeders_purchase', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ feeders.size_field(items, errors, failed_form, 'purchase') }}
+    <label class="field-row">
+      <span>{{ _("How many") }}</span>
+      <input class="field narrow" type="number" name="count" min="1" step="1" required>
+      {{ feeders.field_error(errors, failed_form, 'purchase', 'count') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("Bought on") }}</span>
+      <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      {{ feeders.field_error(errors, failed_form, 'purchase', 'day') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("Price each") }}</span>
+      <input class="field narrow" type="text" name="unit_price" inputmode="decimal">
+      {{ feeders.field_error(errors, failed_form, 'purchase', 'unit_price') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("Supplier") }}</span>
+      <input class="field grow" type="text" name="supplier" maxlength="128">
+      {{ feeders.field_error(errors, failed_form, 'purchase', 'supplier') }}
+    </label>
+    <button class="button add" type="submit">{{ _("Write the purchase down") }}</button>
+  </form>
+</section>
+{% endif %}
+
+{% if feeder.kind.value == 'roach' %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Harvest") }}</h2>
+    <span class="muted">{{ _("What was sieved out of the bin and is ready to feed with.") }}</span>
+  </div>
+  <form class="form grid" method="post" action="{{ path('feeders_harvest', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ feeders.size_field(items, errors, failed_form, 'harvest') }}
+    <label class="field-row">
+      <span>{{ _("How many") }}</span>
+      <input class="field narrow" type="number" name="count" min="1" step="1" required>
+      {{ feeders.field_error(errors, failed_form, 'harvest', 'count') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("When") }}</span>
+      <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      {{ feeders.field_error(errors, failed_form, 'harvest', 'day') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("Note") }}</span>
+      <input class="field grow" type="text" name="note" maxlength="500">
+    </label>
+    <button class="button add" type="submit">{{ _("Write the harvest down") }}</button>
+  </form>
+</section>
+{% endif %}
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Count what is there") }}</h2>
+    <span class="muted">{{ _("The difference between your count and the records is what gets written down.") }}</span>
+  </div>
+  <form class="form grid" method="post" action="{{ path('feeders_count', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ feeders.size_field(items, errors, failed_form, 'count') }}
+    {% if litters %}{{ feeders.litter_field(litters, errors, failed_form, 'count') }}{% endif %}
+    <label class="field-row">
+      <span>{{ _("Counted") }}</span>
+      <input class="field narrow" type="number" name="count" min="0" step="1" required>
+      {{ feeders.field_error(errors, failed_form, 'count', 'count') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("When") }}</span>
+      <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      {{ feeders.field_error(errors, failed_form, 'count', 'day') }}
+    </label>
+    <button class="button add" type="submit">{{ _("Write the count down") }}</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Losses") }}</h2>
+    <span class="muted">{{ _("What died and what was put down, kept apart on purpose.") }}</span>
+  </div>
+  <form class="form grid" method="post" action="{{ path('feeders_loss', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ feeders.size_field(items, errors, failed_form, 'loss') }}
+    {% if litters %}{{ feeders.litter_field(litters, errors, failed_form, 'loss') }}{% endif %}
+    <label class="field-row">
+      <span>{{ _("How many") }}</span>
+      <input class="field narrow" type="number" name="count" min="1" step="1" required>
+      {{ feeders.field_error(errors, failed_form, 'loss', 'count') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("What happened") }}</span>
+      <select class="field" name="reason">
+        <option value="death">{{ stock_reason_label('death') }}</option>
+        <option value="cull">{{ stock_reason_label('cull') }}</option>
+      </select>
+      {{ feeders.field_error(errors, failed_form, 'loss', 'reason') }}
+    </label>
+    <label class="field-row">
+      <span>{{ _("When") }}</span>
+      <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      {{ feeders.field_error(errors, failed_form, 'loss', 'day') }}
+    </label>
+    <button class="button add" type="submit">{{ _("Write the loss down") }}</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>{{ _("What has been written here") }}</h2>
+  {% if history %}
+  <ul class="timeline full">
+    {% for movement in history %}
+    <li>
+      <span class="when">{{ format_date(movement.ts.date(), 'medium') }}</span>
+      <span class="what">
+        <span class="uid">{{ '+' if movement.delta > 0 else '' }}{{ movement.delta }}</span>
+        {% set item = items_by_id.get(movement.feeder_item_id) %}
+        {% if item %}{{ local_text(item.name_i18n) }}{% endif %}
+        <span class="chip small">{{ stock_reason_label(movement.reason) }}</span>
+        {% if movement.unit_price is not none %}<span class="muted">{{ format_money(movement.unit_price) }}</span>{% endif %}
+      </span>
+      {% if movement.note %}<span class="note">{{ movement.note }}</span>{% endif %}
+      {% if movement.user %}<span class="by">{{ movement.user }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("Nothing has been written against this colony yet.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}
