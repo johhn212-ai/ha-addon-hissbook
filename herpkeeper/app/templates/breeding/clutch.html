@@ -7,7 +7,7 @@
 <div class="page-head">
   <div>
     <p class="crumb">
-      <a href="{{ path('breeding_season') }}">{{ _("Breeding") }}</a>
+      <a href="{{ path('breeding_season') }}">{{ _("Breeding season") }}</a>
       {% if pairing %}<span class="sep">/</span> <a href="{{ path('breeding_pairing', pairing_id=pairing.id) }}">{{ _("Pairing") }}</a>{% endif %}
     </p>
     <h1>{{ _("Clutch of %(when)s", when=format_date(clutch.laid_date, 'long')) }}</h1>

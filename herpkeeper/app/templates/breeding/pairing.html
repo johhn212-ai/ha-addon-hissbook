@@ -6,7 +6,7 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <p class="crumb"><a href="{{ path('breeding_season') }}">{{ _("Breeding") }}</a></p>
+    <p class="crumb"><a href="{{ path('breeding_season') }}">{{ _("Breeding season") }}</a></p>
     <h1>
       {{ male.name or male.uid if male else '—' }} × {{ female.name or female.uid if female else '—' }}
     </h1>
