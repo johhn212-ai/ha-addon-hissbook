@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.0.38
+
+**Česky**
+
+- **Plán krmiva na dva týdny** (Krmivo → Plán krmiva na dva týdny). U každého
+  zvířete, jehož základem jsou hlodavci, spočítá krmení v intervalu druhu od
+  posledního přijatého krmení a velikost kořisti podle jeho poslední váhy.
+  Pro každou velikost ukáže potřebu na 7 a 14 dní, kolik je jich dnes ve
+  vrzích a první den, kdy krmivo chybí, i s počtem krmení, na která nezbude.
+- **Vrhy v plánu rostou.** Plán jde den po dni, vrhy stárnou a přecházejí do
+  dalších velikostí a každé krmení se bere z nejstaršího vrhu správné
+  velikosti. Nenarozené vrhy a koupené mražené hlodavce plán nepočítá.
+- **Výpadek do 14 dní je připomínka** na obrazovce Připomínky i v ranní
+  notifikaci.
+- Nová volba `prey_percent`: vaše pravidlo pro velikost kořisti v procentech
+  váhy zvířete (výchozí 10). Plán vybere velikost, jejíž typická váha je
+  nejblíž; při shodě menší. Zvíře bez vážení nebo velikosti bez typické váhy
+  plán vypíše zvlášť, nic si nedomýšlí.
+
+**English**
+
+- **A feed plan for two weeks** (Feeders → Feed plan for two weeks). For every
+  animal whose staple is rodents it counts the feeds on the species' interval
+  from the last accepted feed, and the prey size from its last weighing. For
+  each size it shows what is wanted in 7 and 14 days, how many are in the
+  litters today, and the first day a feed goes uncovered, with how many feeds
+  go short.
+- **The litters grow in the plan.** It walks the fortnight day by day, ages the
+  litters into their next sizes, and takes each feed from the oldest litter of
+  the right size. Litters not yet born and rodents bought frozen are not
+  counted.
+- **A shortfall within 14 days is a reminder**, on the Reminders screen and in
+  the morning notification.
+- New option `prey_percent`: your rule for prey size as a percentage of the
+  animal's weight (default 10). The plan picks the size whose typical weight is
+  nearest, the smaller on a tie. An animal never weighed, or sizes without a
+  typical weight, are listed apart; nothing is guessed.
+
 ## 0.0.37
 
 **Česky**

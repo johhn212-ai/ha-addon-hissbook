@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.36\n"
+"Project-Id-Version: HerpKeeper 0.0.37\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 22:38+0000\n"
+"POT-Creation-Date: 2026-09-28 23:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -804,6 +804,12 @@ msgstr ""
 #, python-format
 msgid "%(size)s is running low: %(count)s left, the threshold is %(least)s"
 msgstr ""
+
+#, python-format
+msgid "%(size)s runs out on %(day)s, %(num)s feed short in two weeks"
+msgid_plural "%(size)s runs out on %(day)s, %(num)s feeds short in two weeks"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "The oldest batch of %(name)s is %(num)s day old"
@@ -2221,11 +2227,76 @@ msgstr ""
 msgid "Still going"
 msgstr ""
 
+msgid "Feed plan"
+msgstr ""
+
+#, python-format
+msgid "%(count)s size runs out within two weeks"
+msgid_plural "%(count)s sizes run out within two weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The litters cover the next two weeks."
+msgstr ""
+
+msgid "No animal with rodents as its staple has a size worked out yet."
+msgstr ""
+
+#, python-format
+msgid ""
+"Rodents only: each animal is fed on its species' interval from its last "
+"feed, one rodent a feed, of the size nearest %(percent)s %% of its last "
+"weighing. Litters are aged day by day; litters not yet born and rodents "
+"bought frozen are not counted."
+msgstr ""
+
+msgid "Sizes"
+msgstr ""
+
+msgid "Feeder size"
+msgstr ""
+
+msgid "Next 7 days"
+msgstr ""
+
+msgid "Next 14 days"
+msgstr ""
+
+msgid "In the litters today"
+msgstr ""
+
+msgid "Runs out"
+msgstr ""
+
+#, python-format
+msgid "%(count)s feed short"
+msgid_plural "%(count)s feeds short"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Animal"
+msgstr ""
+
+msgid "Last weight"
+msgstr ""
+
+msgid "Due in the fortnight"
+msgstr ""
+
+msgid "Weigh it to work out a size."
+msgstr ""
+
+msgid "The sizes have no typical weight set."
+msgstr ""
+
 #, python-format
 msgid "%(count)s species is running low"
 msgid_plural "%(count)s species are running low"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Feed plan for two weeks"
+msgstr ""
 
 msgid "Old batches"
 msgstr ""
@@ -3296,9 +3367,6 @@ msgid "Time"
 msgstr ""
 
 msgid "Repeat every (days)"
-msgstr ""
-
-msgid "Animal"
 msgstr ""
 
 msgid "Without a time it is due at the morning time set in the options."

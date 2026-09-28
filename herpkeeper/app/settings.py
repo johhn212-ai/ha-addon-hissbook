@@ -64,6 +64,10 @@ class Settings(BaseSettings):
     ha_url: str = ""
     ha_token: str = ""
     cricket_max_age_days: int = Field(default=14, ge=1, le=90)
+    # The keeper's rule for the size of a prey item: this share of the
+    # animal's last weighing, in per cent. The feed plan picks the size whose
+    # typical weight is nearest to it.
+    prey_percent: int = Field(default=10, ge=1, le=50)
 
     dev_mode: bool = False
     log_level: str = "INFO"

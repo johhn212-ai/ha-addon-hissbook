@@ -29,3 +29,6 @@ configuration:
   cricket_max_age_days:
     name: Max cricket batch age (days)
     description: Stored cricket batches older than this are flagged with a warning.
+  prey_percent:
+    name: Prey size (% of the animal's weight)
+    description: The feed plan picks the rodent size whose typical weight is nearest this share of the animal's last weighing. Your rule, not a recommendation.

@@ -36,7 +36,7 @@ from typing import Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import feeders, notify, overview, upkeep
+from app import feeders, notify, overview, plan, upkeep
 from app.breeding import countdown, incubating
 from app.enums import EventType, FeederKind, ReminderKind
 from app.i18n import (
@@ -85,6 +85,7 @@ class Topic(StrEnum):
     UPKEEP = "upkeep"
     HATCH = "hatch"
     STOCK = "stock"
+    PLAN = "plan"
     CRICKETS = "crickets"
     OWN = "own"
 
@@ -96,9 +97,10 @@ ORDER: Final[dict[Topic, int]] = {
     Topic.FEED: 1,
     Topic.HATCH: 2,
     Topic.STOCK: 3,
-    Topic.CRICKETS: 4,
-    Topic.UPKEEP: 5,
-    Topic.WEIGH: 6,
+    Topic.PLAN: 4,
+    Topic.CRICKETS: 5,
+    Topic.UPKEEP: 6,
+    Topic.WEIGH: 7,
 }
 # Keys under these stand only while the state they describe does.
 WHILE_TRUE: Final[frozenset[Topic]] = frozenset({Topic.STOCK, Topic.CRICKETS})
@@ -280,6 +282,38 @@ def _stock(session: Session, today: date) -> list[Notice]:
     return found
 
 
+def _plan(session: Session, today: date) -> list[Notice]:
+    """Sizes the litters will not cover in the next fortnight.
+
+    The key carries the day the size runs out, so the same forecast goes once,
+    and a forecast that moves - a litter lost, an animal added - is news again.
+    """
+    found: list[Notice] = []
+    for size in plan.build(session, today).shortfalls:
+        if size.short_on is None:
+            continue
+        found.append(
+            Notice(
+                key=f"plan:{size.item.id}:{size.short_on.isoformat()}",
+                topic=Topic.PLAN,
+                line=ngettext(
+                    "%(size)s runs out on %(day)s, %(num)s feed short in two weeks",
+                    "%(size)s runs out on %(day)s, %(num)s feeds short in two weeks",
+                    size.missing,
+                )
+                % {
+                    "size": (
+                        f"{local_text(size.feeder.name_i18n)} {local_text(size.item.name_i18n)}"
+                    ),
+                    "day": format_date(size.short_on, "short"),
+                    "num": size.missing,
+                },
+                route="feeders_plan",
+            )
+        )
+    return found
+
+
 def _crickets(session: Session, today: date) -> list[Notice]:
     kept = set(session.scalars(select(Colony.species_id).where(Colony.active.is_(True))))
     found: list[Notice] = []
@@ -340,6 +374,7 @@ def gather(session: Session, now: datetime | None = None) -> list[Notice]:
         *_feeding(session, today),
         *_hatching(session, today),
         *_stock(session, today),
+        *_plan(session, today),
         *_crickets(session, today),
         *_upkeep(session, today),
         *_weighing(session, today),
