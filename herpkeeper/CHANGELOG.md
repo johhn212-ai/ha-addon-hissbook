@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.23
+
+- A cabinet has its own Change screen: its outside measurements, its panels and
+  plinth, and the compartments cut into it. With #26 and #28 that is the whole
+  of the housing editable from the panel; the file stays the fastest way to
+  describe a collection at once, and the screens are for correcting it after.
+- A cabinet will not shrink past its own compartments. A compartment hanging
+  over the side of the cabinet it is in is a drawing of nothing, so the
+  compartments in the way are named and moved or removed first.
+- A compartment that holds an animal is not removed: a terrarium compartment
+  owns the box made for it, and taking the compartment away takes the box.
+- A rack compartment is only detached. The rack, its columns and its boxes go
+  on existing - they are simply not in a cabinet any more. Deleting a rack is
+  its own button on the rack's own screen.
+- A rack cannot stand in two cabinets at once.
+
 ## 0.0.22
 
 - A rack has its own Change screen: the name, the shelves, the pitch, the

@@ -15,7 +15,14 @@
     </p>
     {% if cabinet.location %}<p class="muted">{{ cabinet.location }}</p>{% endif %}
   </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('cabinet_edit', cabinet_id=cabinet.id) }}">{{ _("Change") }}</a>
+  </div>
 </div>
+
+{% if changed %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
 
 <div class="columns wide">
   <section class="panel figure-panel">

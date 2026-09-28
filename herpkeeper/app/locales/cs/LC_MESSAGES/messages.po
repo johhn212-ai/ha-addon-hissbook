@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:46+0200\n"
+"POT-Creation-Date: 2026-09-28 04:59+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1154,6 +1154,12 @@ msgstr "Spárovat tu jde každé zvíře, které máš zapsané i s genetikou."
 msgid "%(occupied)s of %(places)s"
 msgstr "%(occupied)s z %(places)s"
 
+msgid "Change"
+msgstr "Upravit"
+
+msgid "Saved."
+msgstr "Uloženo."
+
 msgid "Elevation"
 msgstr "Nárys"
 
@@ -1199,8 +1205,122 @@ msgstr "jistič"
 msgid "bimetal"
 msgstr "bimetal"
 
-msgid "Change"
-msgstr "Upravit"
+#, python-format
+msgid "inside %(width)s × %(height)s mm"
+msgstr "uvnitř %(width)s × %(height)s mm"
+
+msgid "A cabinet needs a name."
+msgstr "Skříň musí mít název."
+
+msgid "Another cabinet already has that name."
+msgstr "Takový název už má jiná skříň."
+
+msgid "A cabinet is between 100 and 10000 mm wide and between 100 and 5000 mm tall."
+msgstr "Skříň je široká 100 až 10000 mm a vysoká 100 až 5000 mm."
+
+msgid "The panels and the plinth have to leave an inside: at most 100 mm of panel, and less than the cabinet itself."
+msgstr "Bočnice a sokl musí nechat vnitřek: bočnice nejvýše 100 mm a míň, než měří sama skříň."
+
+msgid "A plinth is at most 500 mm."
+msgstr "Sokl je nejvýše 500 mm."
+
+msgid "A depth is between 50 and 2000 mm."
+msgstr "Hloubka je 50 až 2000 mm."
+
+#, python-format
+msgid "These compartments would end up outside the cabinet: %(names)s. Move or remove them first."
+msgstr "Tyhle přihrádky by skončily mimo skříň: %(names)s. Nejdřív je posuň nebo odeber."
+
+msgid "Pick what the compartment holds."
+msgstr "Vyber, co přihrádka drží."
+
+msgid "That level and column already hold a compartment."
+msgstr "V tomhle patře a sloupci už přihrádka je."
+
+msgid "A rack compartment needs a rack that is not already in a cabinet."
+msgstr "Přihrádka pro rack potřebuje rack, který ještě není v žádné skříni."
+
+#, python-format
+msgid "This compartment still holds an animal: %(names)s. Move it first."
+msgstr "V téhle přihrádce ještě je zvíře: %(names)s. Nejdřív ho přesuň."
+
+msgid "The change could not be saved."
+msgstr "Změnu se nepodařilo uložit."
+
+msgid "The cabinet itself"
+msgstr "Samotná skříň"
+
+msgid "These are the figures every elevation is drawn from. They are the ones on the joinery drawing, in whole millimetres."
+msgstr "Z těchhle čísel se kreslí každý nárys. Jsou to ta z truhlářského výkresu, v celých milimetrech."
+
+msgid "Name of the cabinet"
+msgstr "Název skříně"
+
+msgid "Label"
+msgstr "Popisek"
+
+msgid "Outside width in mm"
+msgstr "Vnější šířka v mm"
+
+msgid "Outside height in mm"
+msgstr "Vnější výška v mm"
+
+msgid "Panel in mm"
+msgstr "Bočnice v mm"
+
+msgid "Plinth in mm"
+msgstr "Sokl v mm"
+
+msgid "Depth at the front in mm"
+msgstr "Hloubka vpředu v mm"
+
+msgid "Depth at the back in mm"
+msgstr "Hloubka vzadu v mm"
+
+msgid "Where it stands"
+msgstr "Kde stojí"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "The origin is the inner bottom left corner and height grows upwards, the way a drawing is read: the floor of a terrarium in the middle sits at 1000 mm."
+msgstr "Počátek je vnitřní levý dolní roh a výška roste nahoru, jak se čte výkres: dno terária uprostřed je v 1000 mm."
+
+msgid "From the corner"
+msgstr "Od rohu"
+
+msgid "Size"
+msgstr "Rozměr"
+
+msgid "Remove this compartment?"
+msgstr "Odebrat tuhle přihrádku?"
+
+msgid "Nothing is cut into this cabinet yet."
+msgstr "V téhle skříni zatím nic není."
+
+msgid "Rack, for a rack compartment"
+msgstr "Rack, pro přihrádku s rackem"
+
+msgid "None"
+msgstr "Žádný"
+
+msgid "Column"
+msgstr "Sloupec"
+
+msgid "From the left in mm"
+msgstr "Zleva v mm"
+
+msgid "From the floor in mm"
+msgstr "Ode dna v mm"
+
+msgid "Width in mm"
+msgstr "Šířka v mm"
+
+msgid "Height in mm"
+msgstr "Výška v mm"
+
+msgid "Add compartment"
+msgstr "Přidat přihrádku"
 
 msgid "A name is needed, without slashes, up to 64 characters."
 msgstr "Název je povinný, bez lomítek, nejvýše 64 znaků."
@@ -1238,9 +1358,6 @@ msgstr "Interval je od 1 do 3650 dnů."
 msgid "That date cannot be read."
 msgstr "Tohle datum nejde přečíst."
 
-msgid "The change could not be saved."
-msgstr "Změnu se nepodařilo uložit."
-
 msgid "The place itself"
 msgstr "Samotné místo"
 
@@ -1258,9 +1375,6 @@ msgstr "Hloubka podlahy v mm"
 
 msgid "The floor of a box in a rack comes from the column it sits in, so it is not typed here."
 msgstr "Podlaha boxu v racku se bere ze sloupce, ve kterém box je, takže se sem nezadává."
-
-msgid "Back"
-msgstr "Zpět"
 
 msgid "Target ranges"
 msgstr "Cílové rozsahy"
@@ -1301,9 +1415,6 @@ msgstr "Jestli entita existuje, řekne Home Assistant. Ta, která neodpovídá, 
 msgid "Entity"
 msgstr "Entita"
 
-msgid "Label"
-msgstr "Popisek"
-
 msgid "Attach"
 msgstr "Připojit"
 
@@ -1334,9 +1445,6 @@ msgstr "Obsazeno"
 
 msgid "Free"
 msgstr "Volné"
-
-msgid "Saved."
-msgstr "Uloženo."
 
 msgid "Who lives here"
 msgstr "Kdo tu bydlí"
@@ -1491,9 +1599,6 @@ msgstr "volné"
 msgid "Columns"
 msgstr "Sloupce"
 
-msgid "Column"
-msgstr "Sloupec"
-
 msgid "Width"
 msgstr "Šířka"
 
@@ -1577,9 +1682,6 @@ msgstr "Přepážka v mm"
 msgid "Position pattern"
 msgstr "Vzor označení"
 
-msgid "Where it stands"
-msgstr "Kde stojí"
-
 msgid "A column is one width of tub. Adding one adds a box on every shelf; removing one takes its boxes with it, unless an animal is in one of them."
 msgstr "Sloupec je jedna šířka vany. Přidáním vznikne box na každé polici; odebráním zmizí i jeho boxy, ledaže je v některém zvíře."
 
@@ -1588,9 +1690,6 @@ msgstr "Vana"
 
 msgid "Remove this column and its boxes?"
 msgstr "Odebrat tento sloupec i s jeho boxy?"
-
-msgid "Width in mm"
-msgstr "Šířka v mm"
 
 msgid "Tub from the catalogue"
 msgstr "Vana z katalogu"
