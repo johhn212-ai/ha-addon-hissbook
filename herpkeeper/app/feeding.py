@@ -215,7 +215,9 @@ def feed(
             raise EventError(REASON_SOURCE)
         given["feeder_item_id"] = str(item.id)
 
-    prepared = diet.prepare_feed(session, species, given)
+    prepared = diet.prepare_feed(
+        session, species, given, usual=diet.usual_prey_state(session, animal.id)
+    )
     if taken is not None:
         prepared["colony_id"] = taken.colony.id
         if taken.litter is not None:

@@ -264,6 +264,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
             if species is not None and menu is not None
             else []
         ),
+        "usual": (
+            diet.usual_prey_state(session, animal.id) if menu is not None and menu.prey else None
+        ),
         "feeders_named": diet.feeders_named(session, recent),
         "returnable": feeding.returnable(session, recent),
         "put_back": feeding.put_back_ids(session, recent),
