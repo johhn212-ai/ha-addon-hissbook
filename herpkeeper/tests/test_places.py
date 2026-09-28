@@ -369,7 +369,9 @@ def test_a_target_typed_on_the_screen_is_judged_against_on_the_card(
 
     assert "31.5" in page.text
     with session_scope() as session:
-        target = session.scalar(select(ClimateTarget))
+        # The species come with targets of their own since 0.0.27, so the one
+        # typed here is found by the place it was typed for.
+        target = session.scalar(select(ClimateTarget).where(ClimateTarget.enclosure_id == place_id))
         assert target is not None
         assert target.day_min_tenths == 315
 

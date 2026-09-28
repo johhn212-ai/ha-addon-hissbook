@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.0.27
+
+- **Twenty-one species in the catalogue** instead of three. Snakes: ball python,
+  corn snake, California kingsnake, common boa, common garter snake. Lizards:
+  bearded dragon, leopard gecko, crested gecko, veiled chameleon, blue-tongued
+  skink. Tortoises and a turtle: Hermann's, spur-thighed, leopard and African
+  spurred tortoise, red-eared slider. Amphibians: axolotl, Argentine horned
+  frog, White's tree frog. Invertebrates: curly hair tarantula, giant African
+  millipede, a *Scolopendra* centipede. Each has a care sheet in both languages
+  and the sources it was written from - between six and seventeen per species.
+- **Every figure was read in at least two independent sources, and where two
+  could not be found the field is empty.** That leaves real holes: no grown-up
+  weight for any of the snakes, no incubation figures for the kingsnake, no
+  ultraviolet index for the boa. A hole reads as "not written down"; a number
+  would have read as a fact.
+- **Targets for warmth and humidity** come with the species, by role and by part
+  of the year - a Hermann's tortoise gets its winter. The seed only ever adds a
+  target that is missing, so a keeper who has written their own keeps it, and a
+  correction to a shipped range reaches a fresh install rather than moving a
+  number someone may be relying on.
+- **Size bands for eight of the new species.** A band that did not say which
+  animals it was for - an "adult" floor with no weight - was left out rather
+  than applied to a hatchling, which is what an unbounded band would have done.
+  The floor is still in the care sheet; the panel simply does not judge a box
+  by it. A gap between two bands is a size nobody corroborated, and the panel
+  says "not known" for it rather than borrowing the nearest band.
+- **Each protected species says what its listing is.** Every species in Annex A
+  or B carries a short, neutral statement of what the listing means in the
+  Czech Republic, with the source it came from. The red-eared slider says it is
+  on the EU list of invasive alien species, which is a different regime from
+  the annexes and the one that matters for it.
+- **The Czech was proofread line by line.** 224 of 324 strings changed, and a
+  few of the changes were more than typography: a centipede *bites* and does not
+  *sting*, a snake has eye caps and no eyelids, the larva sold as feed is the
+  black soldier fly and not a blowfly, and a chameleon passes urates rather than
+  urea. Wherever the Czech had said something the English did not, it now says
+  what the English says.
+- **Five places where the research disagreed with itself were resolved**: a
+  basking figure that named only the bottom of its own range, a lifespan
+  sentence that contradicted itself, a millipede that gains one segment per
+  moult in one section and several in another, a night "drop" that was not one,
+  and a laying season that ran "to July, and into the summer". Kale is not high
+  in oxalate - spinach is - and that is corrected in both languages for both
+  African tortoises.
+- Four species have no feeding interval two sources agreed on, for juveniles or
+  at all. The field is required, because it is the spacing of a reminder, so it
+  takes the adult interval or seven days, and the care sheet says so in as many
+  words.
+
 ## 0.0.26
 
 - **A species can be written down.** Until now the add-on knew exactly three,

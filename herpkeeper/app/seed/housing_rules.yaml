@@ -106,3 +106,172 @@ stigmochelys_pardalis:
       This species outgrows any indoor enclosure. An adult belongs in a heated
       pen outdoors for the warm half of the year; what is indoors is where it
       overwinters.
+
+
+# The species below came with the catalogue in 0.0.27. A band states the weight it
+# starts at only where two sources put one there; a gap between two bands is an
+# animal size nobody could corroborate a floor for, and the panel says "not known"
+# for it rather than borrowing the nearest band.
+
+pantherophis_guttatus:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  weight_from_g: 300
+  min_width_mm: 1500
+  min_depth_mm: 750
+lampropeltis_californiae:
+- code: hatchling
+  name:
+    en: Hatchling
+    cs: Mládě
+  weight_to_g: 100
+  min_width_mm: 300
+  min_depth_mm: 150
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  weight_from_g: 400
+  min_width_mm: 1200
+  min_depth_mm: 600
+boa_constrictor_imperator:
+- code: neonate
+  name:
+    en: Neonate
+    cs: Mládě
+  weight_to_g: 300
+  min_width_mm: 600
+  min_depth_mm: 300
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  weight_from_g: 3000
+  min_width_mm: 2000
+  min_depth_mm: 1000
+thamnophis_sirtalis:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  weight_from_g: 80
+  min_width_mm: 1000
+  min_depth_mm: 500
+testudo_hermanni:
+- code: hatchling
+  name:
+    en: Hatchling
+    cs: Mládě
+  weight_to_g: 100
+  min_width_mm: 1000
+  min_depth_mm: 500
+- code: juvenile
+  name:
+    en: Juvenile
+    cs: Odrostlé mládě
+  weight_to_g: 500
+  min_width_mm: 1250
+  min_depth_mm: 800
+  weight_from_g: 100
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 2000
+  min_depth_mm: 1000
+  weight_from_g: 500
+testudo_graeca:
+- code: hatchling
+  name:
+    en: Hatchling
+    cs: Mládě
+  weight_to_g: 100
+  min_width_mm: 1000
+  min_depth_mm: 500
+- code: juvenile
+  name:
+    en: Juvenile
+    cs: Odrostlé mládě
+  weight_to_g: 500
+  min_width_mm: 1250
+  min_depth_mm: 800
+  weight_from_g: 100
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 2000
+  min_depth_mm: 1000
+  weight_from_g: 500
+centrochelys_sulcata:
+- code: hatchling
+  name:
+    en: Hatchling
+    cs: Mládě
+  weight_to_g: 200
+  min_width_mm: 1400
+  min_depth_mm: 700
+- code: juvenile
+  name:
+    en: Juvenile
+    cs: Odrostlé mládě
+  weight_to_g: 4000
+  min_width_mm: 2000
+  min_depth_mm: 1250
+  weight_from_g: 200
+- code: subadult
+  name:
+    en: Subadult
+    cs: Subadult
+  weight_to_g: 15000
+  min_width_mm: 2500
+  min_depth_mm: 1600
+  weight_from_g: 4000
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  weight_to_g: 35000
+  min_width_mm: 3000
+  min_depth_mm: 2000
+  weight_from_g: 15000
+- code: large_adult
+  name:
+    en: Large adult
+    cs: Velký dospělec
+  min_width_mm: 4000
+  min_depth_mm: 2500
+  weight_from_g: 35000
+trachemys_scripta_elegans:
+- code: hatchling
+  name:
+    en: Hatchling
+    cs: Mládě
+  weight_to_g: 150
+  min_width_mm: 1200
+  min_depth_mm: 850
+- code: juvenile
+  name:
+    en: Juvenile
+    cs: Odrostlé mládě
+  weight_to_g: 500
+  min_width_mm: 1500
+  min_depth_mm: 950
+  weight_from_g: 150
+- code: subadult
+  name:
+    en: Subadult
+    cs: Subadult
+  weight_to_g: 1200
+  min_width_mm: 1800
+  min_depth_mm: 1050
+  weight_from_g: 500
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 2000
+  min_depth_mm: 1100
+  weight_from_g: 1200

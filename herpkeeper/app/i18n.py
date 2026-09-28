@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import unicodedata
 from contextvars import ContextVar
 from datetime import date, datetime, tzinfo
 from decimal import Decimal
@@ -162,7 +163,53 @@ def local_text(mapping: dict[str, str] | None) -> str:
     """
     if not mapping:
         return ""
-    return mapping.get(get_language()) or mapping.get(DEFAULT_LANGUAGE) or ""
+    # A keeper can now write a species down in one language only, and a name
+    # in Czech is a better label on the English screen than no label at all.
+    return (
+        mapping.get(get_language())
+        or mapping.get(DEFAULT_LANGUAGE)
+        or next((value for value in mapping.values() if value), "")
+    )
+
+
+# Czech keeps four letters of its own after their base letter, and "ch" as one
+# letter between h and i. A Czech keeper looks for the veiled chameleon under
+# Ch, after the boa, not under C. Every other diacritic sorts with its base
+# letter. Placing the letter just after its base is done by appending a
+# character that sorts after everything a name contains.
+_AFTER: Final[str] = chr(0xFFFF)
+_CZECH_OWN: Final[dict[str, str]] = {"č": "c", "ř": "r", "š": "s", "ž": "z"}
+
+
+def _bare(character: str) -> str:
+    return "".join(
+        part for part in unicodedata.normalize("NFKD", character) if not unicodedata.combining(part)
+    )
+
+
+def collation_key(text: str, language: str | None = None) -> tuple[str, str]:
+    """Return a key that sorts names the way a reader of the language expects.
+
+    The second half of the key breaks ties by the folded original, so two
+    names that differ only in an accent still come out in the same order
+    every time.
+    """
+    folded = text.casefold()
+    if (language or get_language()) != "cs":
+        return ("".join(_bare(character) for character in folded), folded)
+
+    parts: list[str] = []
+    index = 0
+    while index < len(folded):
+        if folded.startswith("ch", index):
+            parts.append("h" + _AFTER)
+            index += 2
+            continue
+        character = folded[index]
+        own = _CZECH_OWN.get(character)
+        parts.append(own + _AFTER if own is not None else _bare(character))
+        index += 1
+    return ("".join(parts), folded)
 
 
 def format_date(value: date, fmt: str = "medium") -> str:

@@ -16,12 +16,13 @@ from tests.conftest import ClientFactory
 ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
 CZECH = {"HERPKEEPER_LANGUAGE": "cs"}
 
+# A species the add-on does not ship, so writing it down is a real addition.
 FILLED = {
-    "code": "pantherophis_guttatus",
-    "name_cs": "Užovka červená",
-    "name_en": "Corn snake",
-    "latin": "Pantherophis guttatus",
-    "uid_prefix": "pg",
+    "code": "heterodon_nasicus",
+    "name_cs": "",
+    "name_en": "Western hognose snake",
+    "latin": "Heterodon nasicus",
+    "uid_prefix": "hn",
     "group": "snake",
     "feed_interval_juvenile_days": "5",
     "feed_interval_adult_days": "10",
@@ -97,9 +98,9 @@ def test_a_species_can_be_written_down(build_client: ClientFactory) -> None:
 
     assert response.status_code == HTTPStatus.SEE_OTHER
     with session_scope() as session:
-        written = session.scalar(select(Species).where(Species.code == "pantherophis_guttatus"))
+        written = session.scalar(select(Species).where(Species.code == "heterodon_nasicus"))
         assert written is not None
-        assert written.uid_prefix == "PG"
+        assert written.uid_prefix == "HN"
         assert written.source is RecordSource.OWN
         assert written.customised is True
 
@@ -128,9 +129,7 @@ def test_a_mark_another_species_uses_is_refused(build_client: ClientFactory) -> 
 
     assert response.status_code == HTTPStatus.BAD_REQUEST
     with session_scope() as session:
-        assert (
-            session.scalar(select(Species).where(Species.code == "pantherophis_guttatus")) is None
-        )
+        assert session.scalar(select(Species).where(Species.code == "heterodon_nasicus")) is None
 
 
 def test_a_weight_range_the_wrong_way_round_is_refused(build_client: ClientFactory) -> None:
