@@ -88,6 +88,7 @@ def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str,
         "today": today,
         "errors": {},
         "failed_form": None,
+        "can_delete": not service.has_history(session, colony.id),
     }
     if feeder.kind is FeederKind.RODENT:
         context["litters"] = service.litters_of(session, colony.id, items, today)
@@ -295,20 +296,50 @@ async def save_colony(request: Request, session: SessionDep, colony_id: int) -> 
 
 
 def _refused(
-    request: Request, session: Session, colony: Colony, which: str, errors: dict[str, str]
+    request: Request,
+    session: Session,
+    colony: Colony,
+    which: str,
+    errors: dict[str, str],
+    status: HTTPStatus = HTTPStatus.BAD_REQUEST,
 ) -> Response:
     """Send the colony card back with the messages on the form that failed."""
     return _templates(request).TemplateResponse(
         request=request,
         name="feeders/colony.html",
         context=_colony_context(session, colony, errors=errors, failed_form=which),
-        status_code=HTTPStatus.BAD_REQUEST,
+        status_code=status,
     )
 
 
 def _done(request: Request, colony: Colony, what: str) -> Response:
     target = request.url_for("feeders_colony", colony_id=colony.id).path
     return RedirectResponse(f"{target}?{what}=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/{colony_id}/delete", name="feeders_colony_delete")
+async def remove_colony(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Take away a colony that nothing has been written against.
+
+    The card only offers this while the colony is empty, but the offer is not
+    the guard: a litter written from another phone between the page loading and
+    the button being pressed has to be answered here, not assumed away.
+    """
+    colony = _colony_or_404(session, colony_id)
+    if not service.delete_colony(session, colony):
+        session.rollback()
+        return _refused(
+            request,
+            session,
+            colony,
+            "delete",
+            {"delete": gettext(forms.ERROR_COLONY_HAS_HISTORY)},
+            HTTPStatus.CONFLICT,
+        )
+    session.commit()
+    _LOGGER.info("Removed colony %s", colony_id)
+    target = request.url_for("feeders_stock").path
+    return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)
 
 
 @router.post("/{colony_id}/litter", name="feeders_litter_add")

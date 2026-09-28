@@ -43,6 +43,9 @@ ERROR_NAME_TAKEN: Final[str] = N_("A colony of this name already exists.")
 ERROR_UNKNOWN_SIZE: Final[str] = N_("This size does not belong to the species of this colony.")
 ERROR_UNKNOWN_LITTER: Final[str] = N_("This litter belongs to another colony.")
 ERROR_NOT_A_LOSS: Final[str] = N_("Pick whether the animals died or were culled.")
+ERROR_COLONY_HAS_HISTORY: Final[str] = N_(
+    "Something has already been written against this colony, so it can only be closed."
+)
 
 
 def _text(data: FormData, key: str) -> str | None:

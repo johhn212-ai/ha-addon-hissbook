@@ -459,3 +459,75 @@ def test_the_feeders_screen_is_in_the_menu(build_client: ClientFactory) -> None:
         page = client.get("/")
 
     assert "/feeders" in page.text
+
+
+def test_an_empty_colony_offers_to_be_taken_away(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("blaptica_dubia", ColonyKind.ROACH, "Bin one")
+
+        page = client.get(f"/feeders/{colony_id}")
+
+    assert "Take it away" in page.text
+    assert f"/feeders/{colony_id}/delete" in page.text
+
+
+def test_a_colony_with_records_offers_no_way_to_take_it_away(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("blaptica_dubia", ColonyKind.ROACH, "Bin one")
+        client.post(
+            f"/feeders/{colony_id}/harvest",
+            data={
+                "csrf_token": _token(client, f"/feeders/{colony_id}"),
+                "item_id": str(_size_id("blaptica_dubia", "adult")),
+                "count": "10",
+            },
+        )
+
+        page = client.get(f"/feeders/{colony_id}")
+
+    assert "Take it away" not in page.text
+    assert "can only be closed" in page.text
+
+
+def test_an_empty_colony_is_taken_away(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("blaptica_dubia", ColonyKind.ROACH, "Bin one")
+
+        response = client.post(
+            f"/feeders/{colony_id}/delete",
+            data={"csrf_token": _token(client, f"/feeders/{colony_id}")},
+            follow_redirects=False,
+        )
+
+    assert response.status_code == HTTPStatus.SEE_OTHER
+    with session_scope() as session:
+        assert session.get(Colony, colony_id) is None
+
+
+def test_a_colony_with_records_is_refused_even_if_the_button_is_forged(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("mastomys_natalensis", ColonyKind.RODENT_BREEDING, "Group one")
+        client.post(
+            f"/feeders/{colony_id}/litter",
+            data={
+                "csrf_token": _token(client, f"/feeders/{colony_id}"),
+                "born_date": datetime.now(UTC).date().isoformat(),
+                "count_born": "8",
+            },
+        )
+
+        response = client.post(
+            f"/feeders/{colony_id}/delete",
+            data={"csrf_token": _token(client, f"/feeders/{colony_id}")},
+        )
+
+    assert response.status_code == HTTPStatus.CONFLICT
+    assert "can only be closed" in response.text
+    with session_scope() as session:
+        colony = session.get(Colony, colony_id)
+        assert colony is not None
+        assert session.scalar(select(Litter).where(Litter.colony_id == colony_id)) is not None

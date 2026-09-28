@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.25
+
+- A colony nothing has ever been written against can be taken away. The moment a
+  litter or a movement points at it, the numbers on the stock screen were counted
+  from those rows, so the colony is closed rather than removed - the same
+  distinction the collection already makes between archiving an animal and
+  deleting one. The card offers the button only while the colony is empty, but
+  the offer is not the guard: a litter written from another phone between the
+  page loading and the button being pressed is refused here rather than assumed
+  away, and the card comes back saying so.
+
 ## 0.0.24
 
 - Feeder colonies. A screen for what there is to feed with, and a card for every

@@ -391,3 +391,59 @@ def test_the_history_of_a_colony_comes_back_newest_first(seeded_session: Session
     history = feeders.movements_of(seeded_session, colony.id)
 
     assert [movement.id for movement in history] == [second.id, first.id]
+
+
+def test_a_colony_nothing_was_written_against_has_no_history(seeded_session: Session) -> None:
+    colony = _colony(seeded_session, "blaptica_dubia", ColonyKind.ROACH, "D2")
+
+    assert feeders.has_history(seeded_session, colony.id) is False
+
+
+def test_a_movement_gives_a_colony_a_history(seeded_session: Session) -> None:
+    colony = _colony(seeded_session, "blaptica_dubia", ColonyKind.ROACH, "D3")
+    feeders.record(
+        seeded_session,
+        colony,
+        _size(seeded_session, "blaptica_dubia", "adult"),
+        10,
+        StockReason.HARVEST,
+    )
+
+    assert feeders.has_history(seeded_session, colony.id) is True
+
+
+def test_a_litter_gives_a_colony_a_history(seeded_session: Session) -> None:
+    colony = _colony(seeded_session, "mastomys_natalensis", ColonyKind.RODENT_BREEDING, "M9")
+    feeders.add_litter(seeded_session, colony, TODAY, 7)
+
+    assert feeders.has_history(seeded_session, colony.id) is True
+
+
+def test_an_empty_colony_can_be_taken_away(seeded_session: Session) -> None:
+    colony = _colony(seeded_session, "blaptica_dubia", ColonyKind.ROACH, "D4")
+    colony_id = colony.id
+
+    assert feeders.delete_colony(seeded_session, colony) is True
+    assert seeded_session.get(Colony, colony_id) is None
+
+
+def test_a_colony_with_a_litter_is_left_where_it_is(seeded_session: Session) -> None:
+    colony = _colony(seeded_session, "mastomys_natalensis", ColonyKind.RODENT_BREEDING, "M10")
+    feeders.add_litter(seeded_session, colony, TODAY, 7)
+
+    assert feeders.delete_colony(seeded_session, colony) is False
+    assert seeded_session.get(Colony, colony.id) is not None
+
+
+def test_a_colony_with_a_movement_is_left_where_it_is(seeded_session: Session) -> None:
+    colony = _colony(seeded_session, "blaptica_dubia", ColonyKind.ROACH, "D5")
+    feeders.record(
+        seeded_session,
+        colony,
+        _size(seeded_session, "blaptica_dubia", "adult"),
+        10,
+        StockReason.HARVEST,
+    )
+
+    assert feeders.delete_colony(seeded_session, colony) is False
+    assert seeded_session.get(Colony, colony.id) is not None

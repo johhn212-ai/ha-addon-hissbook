@@ -210,6 +210,37 @@ def colonies(session: Session, *, active_only: bool = False) -> list[Colony]:
     return list(session.scalars(statement))
 
 
+def has_history(session: Session, colony_id: int) -> bool:
+    """Whether anything has ever been written against this colony.
+
+    A colony nobody has written to is a name typed wrong, and taking it away
+    loses nothing. The moment a litter or a movement points at it, the numbers
+    on the stock screen were counted from those rows, so the colony is closed
+    rather than removed — the same distinction the collection already makes
+    between archiving an animal and deleting one.
+    """
+    litter = session.scalar(select(Litter.id).where(Litter.colony_id == colony_id).limit(1))
+    if litter is not None:
+        return True
+    movement = session.scalar(
+        select(StockMovement.id).where(StockMovement.colony_id == colony_id).limit(1)
+    )
+    return movement is not None
+
+
+def delete_colony(session: Session, colony: Colony) -> bool:
+    """Take a colony away, but only while nothing has been written against it.
+
+    Returns whether it went. A colony with records is left exactly as it was,
+    so a caller that ignores the answer cannot lose anything by it.
+    """
+    if has_history(session, colony.id):
+        return False
+    session.delete(colony)
+    session.flush()
+    return True
+
+
 def movements_of(session: Session, colony_id: int, limit: int | None = None) -> list[StockMovement]:
     """Return what has been written against one colony, most recent first."""
     statement = (
@@ -532,6 +563,8 @@ __all__ = [
     "colonies",
     "count_litter",
     "count_size",
+    "delete_colony",
+    "has_history",
     "items_of",
     "litters_of",
     "movements_of",
