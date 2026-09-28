@@ -12,6 +12,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
+from app import substrates
 from app import upkeep as service
 from app.db import get_db_session
 from app.enums import MaintenanceAction
@@ -46,6 +47,7 @@ def _context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
         "actions": list(MaintenanceAction),
         "today": today,
         "soon_days": service.SOON_DAYS,
+        "substrate_by_id": substrates.by_id(session),
         **extra,
     }
 

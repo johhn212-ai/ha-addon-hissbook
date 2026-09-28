@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.30
+
+- **The catalogue knows what a box can be floored with.** Fourteen substrates
+  ship - from aspen and coconut husk chips to a soil mix, sphagnum and a bare
+  floor - and each species card says which of them it is best kept on, which
+  will do and which it should never be kept on, with the reason. The 21
+  shipped species come with 89 such ratings, read in the same sources as the
+  rest of the catalogue; a rating no second source backed is not there.
+- **Cedar and pine are wrong for everything.** They are the only two substrates
+  rated for every species at once, because every care source lists them among
+  the substrates to avoid. A species' own rating on its card overrides the one
+  for every species.
+- **Not rated is not unsuitable.** A substrate a species has no rating for is
+  left off its card, which says so, instead of being guessed at either way.
+- **A substrate part says what it is.** A part of the substrate kind in a place
+  can name the substrate from the catalogue. The form lists the ones rated best
+  for whoever lives there first and the wrong ones last, and a place holding a
+  substrate that one of its occupants should never be on shows it on its card,
+  with the reason. Saving it is not refused - the keeper who put the tub
+  together is the one to change it.
+- **Substrates and ratings are the keeper's to change.** New substrates can be
+  added, the ratings of a species changed on its card, and a shipped substrate
+  taken away stays away. One that a place still uses cannot be taken away.
+
 ## 0.0.29
 
 - **A feed takes what it fed off the stock.** The feed form has one choice for

@@ -18,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import diet
+from app import diet, substrates
 from app import species as service
 from app import species_forms as forms
 from app.db import get_db_session
@@ -35,7 +35,7 @@ from app.enums import (
     UvbNeed,
 )
 from app.i18n import get_language, gettext
-from app.models import FeederSpecies, Species
+from app.models import FeederSpecies, Species, Substrate
 
 router = APIRouter(prefix="/catalogue", tags=["catalogue"])
 
@@ -184,6 +184,7 @@ async def catalogue(request: Request, session: SessionDep) -> Response:
         context={
             "entries": service.listing(session),
             "feeders": service.feeder_listing(session),
+            "substrates": substrates.listing(session),
         },
     )
 
@@ -354,6 +355,7 @@ async def species_card(request: Request, session: SessionDep, species_id: int) -
             "entry": service.entry_of(session, species),
             "species": species,
             "diet": diet.diet_of(session, species),
+            "substrate_verdicts": substrates.verdicts(session, species),
             "care": service.care_of(species, get_language()),
             "climate": service.climate_of(session, species),
             "rules": service.rules_of(session, species),
@@ -453,3 +455,135 @@ async def save_diet(request: Request, session: SessionDep, species_id: int) -> R
     _LOGGER.info("Saved the diet of %s, %s lines changed", species.code, changed)
     target = request.url_for("catalogue_species", species_id=species.id).path
     return RedirectResponse(f"{target}?saved=1#diet", status_code=HTTPStatus.SEE_OTHER)
+
+
+def _substrate_or_404(session: Session, substrate_id: int) -> Substrate:
+    found = session.get(Substrate, substrate_id)
+    if found is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return found
+
+
+def _substrate_taken(
+    session: Session, form: substrates.SubstrateForm, substrate: Substrate | None
+) -> None:
+    found = session.scalar(select(Substrate).where(Substrate.code == form.code))
+    if found is not None and (substrate is None or found.id != substrate.id):
+        form.errors["code"] = gettext(forms.ERROR_CODE_TAKEN)
+
+
+def _substrate_page(
+    request: Request,
+    form: substrates.SubstrateForm,
+    substrate: Substrate | None,
+    status: HTTPStatus = HTTPStatus.OK,
+) -> Response:
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/substrate_form.html",
+        context={"form": form, "substrate": substrate, **_choices()},
+        status_code=status,
+    )
+
+
+def _to_substrates(request: Request, **params: int) -> RedirectResponse:
+    target = request.url_for("catalogue_list").path
+    query = "&".join(f"{key}={value}" for key, value in params.items())
+    return RedirectResponse(f"{target}?{query}#substrates", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/substrates/new", response_class=HTMLResponse, name="catalogue_substrate_new")
+async def new_substrate(request: Request) -> Response:
+    """Show the empty substrate form."""
+    return _substrate_page(request, substrates.SubstrateForm(), None)
+
+
+@router.post("/substrates/new", name="catalogue_substrate_create")
+async def create_substrate(request: Request, session: SessionDep) -> Response:
+    """Write down a substrate the add-on did not know."""
+    form = substrates.parse_substrate_form(await request.form())
+    _substrate_taken(session, form, None)
+    if not form.valid:
+        return _substrate_page(request, form, None, HTTPStatus.BAD_REQUEST)
+    substrate = Substrate(code=form.code, name_i18n=form.name_i18n)
+    substrates.write_substrate(substrate, form, get_language())
+    session.add(substrate)
+    session.commit()
+    _LOGGER.info("Wrote down the substrate %s", substrate.code)
+    return _to_substrates(request, created=1)
+
+
+@router.get(
+    "/substrates/{substrate_id}/edit",
+    response_class=HTMLResponse,
+    name="catalogue_substrate_edit",
+)
+async def edit_substrate(request: Request, session: SessionDep, substrate_id: int) -> Response:
+    """Show the substrate form filled in."""
+    substrate = _substrate_or_404(session, substrate_id)
+    return _substrate_page(
+        request, substrates.form_of_substrate(substrate, get_language()), substrate
+    )
+
+
+@router.post("/substrates/{substrate_id}/edit", name="catalogue_substrate_save")
+async def save_substrate(request: Request, session: SessionDep, substrate_id: int) -> Response:
+    """Save a change to a substrate. A shipped one keeps its code, as a species does."""
+    substrate = _substrate_or_404(session, substrate_id)
+    form = substrates.parse_substrate_form(await request.form())
+    if substrate.source is RecordSource.BUILTIN:
+        form.code = substrate.code
+        form.errors.pop("code", None)
+    _substrate_taken(session, form, substrate)
+    if not form.valid:
+        return _substrate_page(request, form, substrate, HTTPStatus.BAD_REQUEST)
+    substrates.write_substrate(substrate, form, get_language())
+    session.commit()
+    _LOGGER.info("Saved the substrate %s", substrate.code)
+    return _to_substrates(request, saved=1)
+
+
+@router.post("/substrates/{substrate_id}/delete", name="catalogue_substrate_delete")
+async def delete_substrate(request: Request, session: SessionDep, substrate_id: int) -> Response:
+    """Take away a substrate no place is using."""
+    substrate = _substrate_or_404(session, substrate_id)
+    if not substrates.delete(session, substrate):
+        session.rollback()
+        raise HTTPException(status_code=HTTPStatus.CONFLICT)
+    session.commit()
+    _LOGGER.info("Removed the substrate %s", substrate_id)
+    return _to_substrates(request, removed=1)
+
+
+@router.get("/{species_id}/substrates", response_class=HTMLResponse, name="catalogue_ratings")
+async def edit_ratings(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show what the species makes of each substrate, to be changed."""
+    species = _species_or_404(session, species_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/ratings_form.html",
+        context={
+            "species": species,
+            "form": substrates.ratings_form_of(session, species, get_language()),
+            **_choices(),
+        },
+    )
+
+
+@router.post("/{species_id}/substrates", name="catalogue_ratings_save")
+async def save_ratings(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Save what the species makes of each substrate."""
+    species = _species_or_404(session, species_id)
+    form = substrates.parse_ratings_form(await request.form(), substrates.every(session))
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/ratings_form.html",
+            context={"species": species, "form": form, **_choices()},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+    changed = substrates.save_ratings(session, species, form, get_language())
+    session.commit()
+    _LOGGER.info("Saved the substrate ratings of %s, %s lines changed", species.code, changed)
+    target = request.url_for("catalogue_species", species_id=species.id).path
+    return RedirectResponse(f"{target}?saved=1#substrates", status_code=HTTPStatus.SEE_OTHER)

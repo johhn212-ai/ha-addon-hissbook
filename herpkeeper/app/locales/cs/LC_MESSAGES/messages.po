@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 18:04+0000\n"
+"POT-Creation-Date: 2026-09-28 18:38+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -674,6 +674,12 @@ msgstr "Výjimečně"
 msgid "Never"
 msgstr "Nikdy"
 
+msgid "Recommended"
+msgstr "Doporučeno"
+
+msgid "Usable"
+msgstr "Lze použít"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -756,6 +762,9 @@ msgstr "Nejmenší hodnota nemůže být vyšší než největší."
 #, python-brace-format
 msgid "List at most {count} sources."
 msgstr "Uveďte nejvýše {count} zdrojů."
+
+msgid "Choose one of the offered ratings."
+msgstr "Vyberte jedno z nabízených hodnocení."
 
 #, python-brace-format
 msgid "{low} to {high}"
@@ -1560,6 +1569,48 @@ msgstr "Smazat krmný druh"
 msgid "Nothing is kept as food yet."
 msgstr "Zatím se nic nechová jako krmivo."
 
+msgid "Substrates"
+msgstr "Substráty"
+
+msgid "Add a substrate"
+msgstr "Přidat substrát"
+
+msgid "A substrate rated for every species says so here; the rest are rated on each species' card."
+msgstr "Substrát hodnocený pro všechny druhy to má uvedené tady, ostatní se hodnotí na kartě každého druhu."
+
+#, python-format
+msgid "For every species: %(rating)s"
+msgstr "Pro všechny druhy: %(rating)s"
+
+#, python-format
+msgid "in %(count)s place"
+msgid_plural "in %(count)s places"
+msgstr[0] "použitý na %(count)s místě"
+msgstr[1] "použitý na %(count)s místech"
+msgstr[2] "použitý na %(count)s místech"
+
+msgid "Take this substrate away for good?"
+msgstr "Opravdu substrát nenávratně smazat?"
+
+msgid "Take this substrate away"
+msgstr "Smazat substrát"
+
+msgid "What it can be kept on"
+msgstr "Na čem se dá chovat"
+
+msgid "A rating left empty means this species has no verdict of its own. Where the substrate has one for every species, that one holds."
+msgstr "Prázdné hodnocení znamená, že tento druh nemá vlastní verdikt. Pokud má substrát hodnocení pro všechny druhy, platí to."
+
+msgid "Rating"
+msgstr "Hodnocení"
+
+#, python-format
+msgid "As for every species: %(rating)s"
+msgstr "Jako u všech druhů: %(rating)s"
+
+msgid "Not rated"
+msgstr "Bez hodnocení"
+
 msgid "Take this species away for good?"
 msgstr "Opravdu druh nenávratně smazat?"
 
@@ -1628,6 +1679,18 @@ msgstr "Formulář krmení nabízí jen to, co je tu uvedené, kromě položek o
 msgid "Nobody has written down what it eats yet, so the feed form offers everything."
 msgstr "Zatím nikdo nezapsal, co žere, takže formulář krmení nabízí všechno."
 
+msgid "Change the ratings"
+msgstr "Upravit hodnocení"
+
+msgid "for every species"
+msgstr "pro všechny druhy"
+
+msgid "A substrate that is not listed has not been rated for this species, which is not the same as unsuitable."
+msgstr "Substrát, který tu chybí, zatím pro tento druh nikdo nehodnotil – to neznamená, že je nevhodný."
+
+msgid "No substrate has been rated for this species yet."
+msgstr "Pro tento druh zatím není ohodnocený žádný substrát."
+
 msgid "Target warmth and humidity"
 msgstr "Cílové teplo a vlhkost"
 
@@ -1666,6 +1729,15 @@ msgstr "pod tím se odmítá"
 
 msgid "Every figure above was read in at least two of these."
 msgstr "Každý údaj výše je z nejméně dvou z nich."
+
+msgid "What the floor of a box or terrarium is covered with. Each species rates it on its own card."
+msgstr "Čím je vystlané dno boxu nebo terária. Každý druh ho hodnotí na své kartě."
+
+msgid "For every species"
+msgstr "Pro všechny druhy"
+
+msgid "A rating for every species is for the few substrates that are wrong or right whatever lives on them, like cedar. A species' own rating on its card overrides it."
+msgstr "Hodnocení pro všechny druhy je pro těch pár substrátů, které jsou špatné nebo dobré bez ohledu na to, co na nich žije, třeba cedr. Vlastní hodnocení druhu na jeho kartě má přednost."
 
 #, python-format
 msgid "%(count)s label"
@@ -2154,6 +2226,9 @@ msgstr "Interval je od 1 do 3650 dnů."
 msgid "That date cannot be read."
 msgstr "Tohle datum nejde přečíst."
 
+msgid "Pick the substrate from the catalogue, or leave it empty."
+msgstr "Vyberte substrát z katalogu, nebo pole nechte prázdné."
+
 msgid "The place itself"
 msgstr "Samotné místo"
 
@@ -2221,11 +2296,18 @@ msgstr "Díly namontované tady"
 msgid "every %(days)s days"
 msgstr "každých %(days)s dnů"
 
+#, python-format
+msgid "Unsuitable for: %(species)s"
+msgstr "Nevhodný pro: %(species)s"
+
 msgid "Remove this part and everything recorded about it?"
 msgstr "Smazat tento díl i všechno, co je o něm zapsané?"
 
 msgid "Kind of part"
 msgstr "Druh dílu"
+
+msgid "Which substrate, for a substrate"
+msgstr "Který substrát (když jde o substrát)"
 
 msgid "Every so many days"
 msgstr "Jednou za kolik dnů"

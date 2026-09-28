@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.28\n"
+"Project-Id-Version: HerpKeeper 0.0.29\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 18:04+0000\n"
+"POT-Creation-Date: 2026-09-28 18:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -677,6 +677,12 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
+msgid "Recommended"
+msgstr ""
+
+msgid "Usable"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -764,6 +770,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "List at most {count} sources."
+msgstr ""
+
+msgid "Choose one of the offered ratings."
 msgstr ""
 
 #, python-brace-format
@@ -1601,6 +1610,51 @@ msgstr ""
 msgid "Nothing is kept as food yet."
 msgstr ""
 
+msgid "Substrates"
+msgstr ""
+
+msgid "Add a substrate"
+msgstr ""
+
+msgid ""
+"A substrate rated for every species says so here; the rest are rated on "
+"each species' card."
+msgstr ""
+
+#, python-format
+msgid "For every species: %(rating)s"
+msgstr ""
+
+#, python-format
+msgid "in %(count)s place"
+msgid_plural "in %(count)s places"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Take this substrate away for good?"
+msgstr ""
+
+msgid "Take this substrate away"
+msgstr ""
+
+msgid "What it can be kept on"
+msgstr ""
+
+msgid ""
+"A rating left empty means this species has no verdict of its own. Where "
+"the substrate has one for every species, that one holds."
+msgstr ""
+
+msgid "Rating"
+msgstr ""
+
+#, python-format
+msgid "As for every species: %(rating)s"
+msgstr ""
+
+msgid "Not rated"
+msgstr ""
+
 msgid "Take this species away for good?"
 msgstr ""
 
@@ -1674,6 +1728,20 @@ msgid ""
 "everything."
 msgstr ""
 
+msgid "Change the ratings"
+msgstr ""
+
+msgid "for every species"
+msgstr ""
+
+msgid ""
+"A substrate that is not listed has not been rated for this species, which"
+" is not the same as unsuitable."
+msgstr ""
+
+msgid "No substrate has been rated for this species yet."
+msgstr ""
+
 msgid "Target warmth and humidity"
 msgstr ""
 
@@ -1711,6 +1779,20 @@ msgid "refused below this"
 msgstr ""
 
 msgid "Every figure above was read in at least two of these."
+msgstr ""
+
+msgid ""
+"What the floor of a box or terrarium is covered with. Each species rates "
+"it on its own card."
+msgstr ""
+
+msgid "For every species"
+msgstr ""
+
+msgid ""
+"A rating for every species is for the few substrates that are wrong or "
+"right whatever lives on them, like cedar. A species' own rating on its "
+"card overrides it."
 msgstr ""
 
 #, python-format
@@ -2229,6 +2311,9 @@ msgstr ""
 msgid "That date cannot be read."
 msgstr ""
 
+msgid "Pick the substrate from the catalogue, or leave it empty."
+msgstr ""
+
 msgid "The place itself"
 msgstr ""
 
@@ -2302,10 +2387,17 @@ msgstr ""
 msgid "every %(days)s days"
 msgstr ""
 
+#, python-format
+msgid "Unsuitable for: %(species)s"
+msgstr ""
+
 msgid "Remove this part and everything recorded about it?"
 msgstr ""
 
 msgid "Kind of part"
+msgstr ""
+
+msgid "Which substrate, for a substrate"
 msgstr ""
 
 msgid "Every so many days"

@@ -33,6 +33,7 @@
     {% elif failure == 'entity' %}{{ _("An entity identifier looks like sensor.terarium_teplo.") }}
     {% elif failure == 'interval' %}{{ _("An interval is between 1 and 3650 days.") }}
     {% elif failure == 'date' %}{{ _("That date cannot be read.") }}
+    {% elif failure == 'substrate' %}{{ _("Pick the substrate from the catalogue, or leave it empty.") }}
     {% else %}{{ _("The change could not be saved.") }}{% endif %}
   </span>
 </div>
@@ -206,10 +207,15 @@
       <span class="file-name">
         <span class="chip small">{{ maintenance_kind_label(part.kind) }}</span>
         {% if part.label %}{{ part.label }}{% endif %}
+        {% set made_of = substrate_by_id.get(part.substrate_id) if part.substrate_id else none %}
+        {% if made_of %}{{ local_text(made_of.name_i18n) }}{% endif %}
         <span class="muted">
           {% if part.interval_days %}{{ _("every %(days)s days", days=part.interval_days) }}{% endif %}
           {% if part.installed_on %} · {{ format_date(part.installed_on, 'medium') }}{% endif %}
         </span>
+        {% for clash in clashes.get(part.id, []) %}
+        <span class="chip small warn-high"{% if clash.note_i18n %} title="{{ local_text(clash.note_i18n) }}"{% endif %}>{{ _("Unsuitable for: %(species)s", species=local_text(clash.species.name_i18n)) }}</span>
+        {% endfor %}
       </span>
       <span class="file-side">
         <form method="post" action="{{ path('place_part_delete', item_id=part.id) }}"
@@ -230,6 +236,15 @@
       <select class="field" name="kind">
         {% for kind in part_kinds %}
         <option value="{{ kind.value }}">{{ maintenance_kind_label(kind) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Which substrate, for a substrate") }}</span>
+      <select class="field" name="substrate_id">
+        <option value="">—</option>
+        {% for choice in substrate_choices %}
+        <option value="{{ choice.substrate.id }}">{{ local_text(choice.substrate.name_i18n) }}{% if choice.worst %} · {{ substrate_rating_label(choice.worst)|lower }}{% endif %}</option>
         {% endfor %}
       </select>
     </label>

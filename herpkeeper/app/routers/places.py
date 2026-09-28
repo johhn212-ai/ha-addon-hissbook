@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import places
+from app import places, substrates
 from app.db import get_db_session
 from app.enums import EnclosureKind, EntityRole, MaintenanceKind, Season
 from app.models import ClimateTarget, Enclosure, EntityBinding, MaintenanceItem, Rack
@@ -73,6 +73,9 @@ def _context(session: Session, enclosure: Enclosure, **extra: Any) -> dict[str, 
                 .order_by(MaintenanceItem.id)
             )
         ),
+        "substrate_choices": substrates.choices_for(session, enclosure.id),
+        "substrate_by_id": substrates.by_id(session),
+        "clashes": substrates.clashes(session, enclosure.id),
         **extra,
     }
 

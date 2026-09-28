@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("What it can be kept on") }} · {{ local_text(species.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("What it can be kept on") }}</h1>
+    <p class="subtitle">
+      <span class="latin">{{ species.latin }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post" action="{{ path('catalogue_ratings_save', species_id=species.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <p class="muted">{{ _("A rating left empty means this species has no verdict of its own. Where the substrate has one for every species, that one holds.") }}</p>
+    {% if species.source.value == 'builtin' %}
+    <p class="muted">{{ _("A line you change becomes yours, and a new edition of the catalogue leaves it alone. A line you take off stays off.") }}</p>
+    {% endif %}
+    <p class="muted">{{ _("A note is written in the language the panel is in. The other language is kept as it was.") }}</p>
+
+    <div class="stack">
+      {% for line in form.lines %}
+      <div>
+        <h3>{{ local_text(line.substrate.name_i18n) }}</h3>
+        <div class="grid">
+          <label class="field-row">
+            <span>{{ _("Rating") }}</span>
+            <select class="field" name="rating_{{ line.substrate.id }}">
+              <option value="">{% if line.substrate.default_rating %}{{ _("As for every species: %(rating)s", rating=substrate_rating_label(line.substrate.default_rating)|lower) }}{% else %}{{ _("Not rated") }}{% endif %}</option>
+              {% for rating in substrate_ratings %}
+              <option value="{{ rating.value }}" {% if line.rating == rating %}selected{% endif %}>{{ substrate_rating_label(rating) }}</option>
+              {% endfor %}
+            </select>
+            {% if form.errors.get(line.substrate.id) %}<span class="error">{{ form.errors.get(line.substrate.id) }}</span>{% endif %}
+          </label>
+          <label class="field-row">
+            <span>{{ _("Note") }}</span>
+            <input class="field grow" type="text" name="note_{{ line.substrate.id }}" maxlength="300" value="{{ line.note }}">
+          </label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{{ path('catalogue_species', species_id=species.id) }}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

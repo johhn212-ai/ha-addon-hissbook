@@ -41,6 +41,7 @@ from app.models import (
     EntityBinding,
     MaintenanceItem,
     MaintenanceLog,
+    Substrate,
 )
 
 # Why a change was refused.
@@ -56,6 +57,7 @@ REASON_ORDER: Final[str] = "order"
 REASON_ENTITY: Final[str] = "entity"
 REASON_INTERVAL: Final[str] = "interval"
 REASON_DATE: Final[str] = "date"
+REASON_SUBSTRATE: Final[str] = "substrate"
 
 MAX_NAME: Final[int] = 64
 MAX_LABEL: Final[int] = 64
@@ -262,6 +264,14 @@ def save_part(session: Session, enclosure: Enclosure, form: Any) -> MaintenanceI
     kind = _member(form.get("kind"), MaintenanceKind, REASON_KIND)
     interval = _whole(form.get("interval_days"), 1, MAX_INTERVAL_DAYS, REASON_INTERVAL)
     installed = _date(form.get("installed_on"))
+    # Only a substrate part is made of a substrate. The field is on the form
+    # for every kind, and a lamp that was left pointing at cedar says nothing.
+    substrate_id: int | None = None
+    if kind is MaintenanceKind.SUBSTRATE:
+        chosen = _whole(form.get("substrate_id"), 1, 2**31 - 1, REASON_SUBSTRATE)
+        if chosen is not None and session.get(Substrate, chosen) is None:
+            raise PlaceError(REASON_SUBSTRATE)
+        substrate_id = chosen
     item = MaintenanceItem(
         kind=kind,
         label=_text(form.get("label"), MAX_LABEL) or None,
@@ -269,6 +279,7 @@ def save_part(session: Session, enclosure: Enclosure, form: Any) -> MaintenanceI
         interval_days=interval,
         installed_on=installed,
         notes=_text(form.get("notes"), MAX_NOTES) or None,
+        substrate_id=substrate_id,
     )
     session.add(item)
     session.flush()
@@ -314,6 +325,7 @@ __all__ = [
     "REASON_RANGE",
     "REASON_ROLE",
     "REASON_SEASON",
+    "REASON_SUBSTRATE",
     "REASON_TAKEN",
     "PlaceError",
     "PlaceForm",

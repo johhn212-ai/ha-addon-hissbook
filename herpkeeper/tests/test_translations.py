@@ -119,7 +119,8 @@ def test_a_plural_carries_every_form_the_language_has(language: str) -> None:
 
 # Words a label table and a screen both ask for where both uses genuinely mean
 # the same thing: a heading over the weights is the same word as the name of a
-# weighing, and a filter offering "Male" means the sex it is filtering on. A
+# weighing, a filter offering "Male" means the sex it is filtering on, and the
+# column over the substrate catalogue names what a substrate part is made of. A
 # word that is not on this list and is used twice is a mistake waiting to be
 # translated wrongly.
 SAME_MEANING: Final[frozenset[str]] = frozenset(
@@ -133,6 +134,7 @@ SAME_MEANING: Final[frozenset[str]] = frozenset(
         "Pairing",
         "Rack",
         "Shed",
+        "Substrate",
         "Supplement",
         "Terrarium",
         "Weight",

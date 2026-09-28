@@ -454,7 +454,8 @@ a { color: var(--sand); }
 }
 
 .gene-row .error { grid-column: 1 / -1; }
-.form-actions { display: flex; gap: 0.5rem; }
+/* The buttons stand clear of the hint above them rather than touching it. */
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
 /* Housing: cabinets drawn to scale */
 .cabinets {
@@ -781,8 +782,9 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   flex: 1 1 13rem;
   min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.2rem 0.5rem;
 }
 
 .files .file-name a, .files .file-name > .muted { min-width: 0; overflow-wrap: break-word; }
@@ -814,84 +816,6 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   background: color-mix(in srgb, var(--sand) 12%, transparent);
 }
 
-/* A reading that is where it should be needs no colour; one that is not does. */
-.reading.low { color: var(--sky); font-weight: 600; }
-.reading.high { color: var(--rust); font-weight: 600; }
-.chip.warn-low { background: color-mix(in srgb, var(--sky) 18%, transparent); color: var(--sky); }
-.chip.warn-high { background: color-mix(in srgb, var(--rust) 20%, transparent); color: var(--rust); }
-
-/* The calculator: the chance is the column the eye goes to. */
-.chance { font-weight: 700; color: var(--fg); }
-
-/* Photographs and paperwork. A picture is the fastest way to tell two young
-   animals of the same morph apart, so the thumbnail is given room on the card
-   rather than tucked into a corner. */
-.card-thumb {
-  display: block;
-  margin: 0.6rem 0 0;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius-small);
-  background: var(--raised);
-}
-
-.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.thumbs {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-}
-
-.thumbs li { display: grid; gap: 0.3rem; }
-
-.thumbs img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  display: block;
-  border-radius: var(--radius-small);
-  border: 1px solid var(--line);
-  background: var(--raised);
-}
-
-.thumb-missing {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 0.5rem;
-  text-align: center;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-small);
-  color: var(--fg-muted);
-  font-size: 0.75rem;
-}
-
-.thumb-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
-.thumb-foot .when { font-size: 0.72rem; }
-
-/* One document, one row where there is room for one. On a phone the name keeps
-   the line and the date and the button drop below it together, rather than the
-   file name being broken up letter by letter to make everything fit. */
-.files { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.6rem; }
-.files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
-
-.files .file-name {
-  flex: 1 1 13rem;
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.files .file-name a, .files .file-name > .muted { min-width: 0; overflow-wrap: break-word; }
-.files .file-side { margin-left: auto; display: flex; align-items: baseline; gap: 0.8rem; }
-.files .when { font-size: 0.75rem; white-space: nowrap; }
-.chip.missing { background: color-mix(in srgb, var(--rust) 18%, transparent); color: var(--rust); }
-
 /* Moving an animal: three fields and the button on one line where there is
    room, and the button beside the last field rather than under it. */
 .move-form { align-items: end; }
@@ -905,7 +829,9 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .upkeep li {
   display: grid;
   gap: 0.35rem 1rem;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* The part keeps room for its own name in a half-width panel; the due line
+     beside it wraps instead of squeezing the name to a word per line. */
+  grid-template-columns: minmax(12rem, 1fr) auto;
   align-items: baseline;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--line);
@@ -914,7 +840,10 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .upkeep li:last-child { border-bottom: 0; padding-bottom: 0; }
 .upkeep li.is-retired { opacity: 0.55; }
 .upkeep-name { font-family: var(--display); font-weight: 700; }
-.upkeep-what { display: grid; gap: 0.15rem; min-width: 0; }
+.upkeep-what { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; min-width: 0; }
+/* A warning names a species, and a long name wraps inside its chip rather than
+   running under the due line beside it. */
+.upkeep-what > .chip { justify-self: start; max-width: 100%; white-space: normal; }
 .upkeep-when { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
 .upkeep-done { grid-column: 1 / -1; align-items: end; }
 .upkeep-done .button { min-height: 44px; justify-self: start; }

@@ -27,6 +27,7 @@ from app.enums import (
     RecordSource,
     Season,
     SpeciesGroup,
+    SubstrateRating,
     UvbNeed,
 )
 from app.models import (
@@ -40,6 +41,8 @@ from app.models import (
     SeedDismissal,
     Species,
     SpeciesDiet,
+    SpeciesSubstrate,
+    Substrate,
 )
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
@@ -53,12 +56,17 @@ FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
 FEEDER_ITEMS_FILE: Final[str] = "feeder_items.yaml"
 CLIMATE_FILE: Final[str] = "climate_targets.yaml"
 DIET_FILE: Final[str] = "species_diet.yaml"
+SUBSTRATES_FILE: Final[str] = "substrates.yaml"
+SPECIES_SUBSTRATE_FILE: Final[str] = "species_substrate.yaml"
 
 # What a dismissal can be of. A species takes everything the files say about it
-# with it - genes, housing, climate, diet - and a feeder species its sizes.
+# with it - genes, housing, climate, diet - and a feeder species its sizes. A
+# substrate takes every species' verdict on it.
 DISMISSED_SPECIES: Final[str] = "species"
 DISMISSED_FEEDER: Final[str] = "feeder_species"
 DISMISSED_DIET: Final[str] = "species_diet"
+DISMISSED_SUBSTRATE: Final[str] = "substrate"
+DISMISSED_SPECIES_SUBSTRATE: Final[str] = "species_substrate"
 
 type Dismissed = set[tuple[str, str]]
 
@@ -70,6 +78,11 @@ class SeedError(RuntimeError):
 def diet_key(species_code: str, group: FoodGroup) -> str:
     """Spell a diet line the way a dismissal of it is stored."""
     return f"{species_code}:{group.value}"
+
+
+def substrate_key(species_code: str, substrate_code: str) -> str:
+    """Spell a species' verdict on a substrate the way a dismissal of it is stored."""
+    return f"{species_code}:{substrate_code}"
 
 
 def dismiss(session: Session, kind: str, key: str) -> None:
@@ -120,12 +133,20 @@ class SeedReport:
     climate_targets_added: int = 0
     diet_added: int = 0
     diet_updated: int = 0
+    substrates_added: int = 0
+    substrates_updated: int = 0
+    ratings_added: int = 0
+    ratings_updated: int = 0
 
     @property
     def changed(self) -> bool:
         """Whether anything at all was written."""
         return bool(
-            self.diet_added
+            self.substrates_added
+            or self.substrates_updated
+            or self.ratings_added
+            or self.ratings_updated
+            or self.diet_added
             or self.diet_updated
             or self.climate_targets_added
             or self.species_added
@@ -594,6 +615,91 @@ def _apply_species_diet(
     return added, updated
 
 
+def _rating(value: Any, where: str) -> SubstrateRating | None:  # noqa: ANN401
+    if value is None:
+        return None
+    try:
+        return SubstrateRating(value)
+    except ValueError as error:
+        message = f"The substrate seed gives {where} a rating it does not know: {value!r}"
+        raise SeedError(message) from error
+
+
+def _apply_substrates(
+    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write the substrate catalogue, leaving what the keeper owns alone."""
+    added = updated = 0
+    for row in rows or []:
+        code = row["code"]
+        if (DISMISSED_SUBSTRATE, code) in dismissed:
+            continue
+        values = {
+            "name_i18n": row["name"],
+            "default_rating": _rating(row.get("default_rating"), code),
+            "note_i18n": row.get("note"),
+        }
+        substrate = session.scalar(select(Substrate).where(Substrate.code == code))
+        if substrate is None:
+            session.add(Substrate(code=code, **_shipped(values)))
+            added += 1
+            continue
+        updated += int(_apply(substrate, values))
+    session.flush()
+    return added, updated
+
+
+def _apply_species_substrates(
+    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write each species' verdict on each substrate, like its diet."""
+    added = updated = 0
+    for species_code, rows in (data or {}).items():
+        species = _species_for(session, species_code, dismissed, "species substrate")
+        if species is None:
+            continue
+        seen: set[str] = set()
+        for row in rows:
+            code = row["substrate"]
+            if code in seen:
+                message = f"The species substrate seed rates {code} twice for {species_code}"
+                raise SeedError(message)
+            seen.add(code)
+            if (DISMISSED_SUBSTRATE, code) in dismissed or (
+                DISMISSED_SPECIES_SUBSTRATE,
+                substrate_key(species_code, code),
+            ) in dismissed:
+                continue
+            substrate = session.scalar(select(Substrate).where(Substrate.code == code))
+            if substrate is None:
+                message = f"The species substrate seed names an unknown substrate: {code}"
+                raise SeedError(message)
+            values = {
+                "rating": _rating(row.get("rating"), f"{species_code}/{code}"),
+                "note_i18n": row.get("note"),
+            }
+            if values["rating"] is None:
+                message = f"The species substrate seed gives {species_code}/{code} no rating"
+                raise SeedError(message)
+            line = session.scalar(
+                select(SpeciesSubstrate).where(
+                    SpeciesSubstrate.species_id == species.id,
+                    SpeciesSubstrate.substrate_id == substrate.id,
+                )
+            )
+            if line is None:
+                session.add(
+                    SpeciesSubstrate(
+                        species_id=species.id, substrate_id=substrate.id, **_shipped(values)
+                    )
+                )
+                added += 1
+                continue
+            updated += int(_apply(line, values))
+    session.flush()
+    return added, updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -612,8 +718,18 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     )
     climate_added = _apply_climate_targets(session, _read(CLIMATE_FILE, source), gone)
     diet_added, diet_updated = _apply_species_diet(session, _read(DIET_FILE, source), gone)
+    substrates_added, substrates_updated = _apply_substrates(
+        session, _read(SUBSTRATES_FILE, source), gone
+    )
+    ratings_added, ratings_updated = _apply_species_substrates(
+        session, _read(SPECIES_SUBSTRATE_FILE, source), gone
+    )
 
     report = SeedReport(
+        substrates_added=substrates_added,
+        substrates_updated=substrates_updated,
+        ratings_added=ratings_added,
+        ratings_updated=ratings_updated,
         diet_added=diet_added,
         diet_updated=diet_updated,
         climate_targets_added=climate_added,
@@ -647,6 +763,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "climate_targets_added": climate_added,
                 "diet_added": diet_added,
                 "diet_updated": diet_updated,
+                "substrates_added": substrates_added,
+                "substrates_updated": substrates_updated,
+                "ratings_added": ratings_added,
+                "ratings_updated": ratings_updated,
             },
         )
     return report

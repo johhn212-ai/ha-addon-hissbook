@@ -1,0 +1,79 @@
+# What the floor of a box or terrarium can be covered with.
+#
+# default_rating holds for every species that has no line of its own in
+# species_substrate.yaml. Only cedar and pine carry one: the care sources list
+# both as substrates to avoid for every animal the add-on ships. Everything
+# else is rated species by species, and a substrate a species has no rating for
+# is not known for it - which the card says, rather than calling it unsuitable.
+#
+# A substrate saved from the panel belongs to the keeper, and the seed leaves it
+# alone. One the keeper removes is not put back.
+
+- code: aspen
+  name:
+    en: Aspen shavings
+    cs: Osikové hobliny
+- code: pine_shavings
+  name:
+    en: Pine shavings
+    cs: Borové hobliny
+  default_rating: never
+  note:
+    en: Pine releases aromatic oils like cedar, and the care sources list the two together among
+      the substrates to avoid. None recommends kiln-dried pine.
+    cs: Borovice uvolňuje aromatické silice stejně jako cedr a chovatelské zdroje je uvádějí spolu
+      mezi substráty, kterým se vyhnout. Žádný nedoporučuje ani technicky sušené borové hobliny.
+- code: cedar
+  name:
+    en: Cedar shavings
+    cs: Cedrové hobliny
+  default_rating: never
+  note:
+    en: Cedar's aromatic oils irritate the skin and harm the airways and the nervous system. Every
+      care source lists it among the substrates to avoid.
+    cs: Aromatické silice cedru dráždí kůži a poškozují dýchací cesty a nervovou soustavu. Všechny
+      chovatelské zdroje ho řadí mezi substráty, kterým se vyhnout.
+- code: coco_chips
+  name:
+    en: Coconut husk chips
+    cs: Kokosová štěpka
+- code: coco_fibre
+  name:
+    en: Coconut fibre (coir)
+    cs: Kokosové vlákno
+- code: soil_sand
+  name:
+    en: Soil mix
+    cs: Zeminová směs
+- code: paper
+  name:
+    en: Paper (towel, newspaper)
+    cs: Papír (utěrky, noviny)
+- code: bark
+  name:
+    en: Bark and wood
+    cs: Kůra a dřevo
+- code: cypress_mulch
+  name:
+    en: Cypress mulch
+    cs: Cypřišový mulč
+- code: sand
+  name:
+    en: Sand on its own
+    cs: Samotný písek
+- code: hay
+  name:
+    en: Hay
+    cs: Seno
+- code: moss
+  name:
+    en: Sphagnum moss
+    cs: Rašeliník
+- code: bioactive
+  name:
+    en: Bioactive set-up
+    cs: Bioaktivní substrát
+- code: bare
+  name:
+    en: Bare floor
+    cs: Holé dno

@@ -99,4 +99,45 @@
   <p class="muted">{{ _("Nothing is kept as food yet.") }}</p>
   {% endif %}
 </section>
+
+<section class="panel" id="substrates">
+  <div class="panel-head">
+    <h2>{{ _("Substrates") }}</h2>
+    <a class="button ghost" href="{{ path('catalogue_substrate_new') }}">{{ _("Add a substrate") }}</a>
+  </div>
+  <p class="muted">{{ _("A substrate rated for every species says so here; the rest are rated on each species' card.") }}</p>
+  {% if substrates %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Substrate") }}</th>
+        <th scope="col">{{ _("Change it") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in substrates %}
+      <tr>
+        <td>
+          {{ local_text(entry.substrate.name_i18n) }}
+          {% if entry.substrate.default_rating %}
+          <span class="chip small{% if entry.substrate.default_rating.value == 'never' %} warn-high{% endif %}">{{ _("For every species: %(rating)s", rating=substrate_rating_label(entry.substrate.default_rating)|lower) }}</span>
+          {% endif %}
+          {% if entry.used %}<span class="muted">· {% trans count=entry.used %}in {{ count }} place{% pluralize %}in {{ count }} places{% endtrans %}</span>{% endif %}
+        </td>
+        <td>
+          <a href="{{ path('catalogue_substrate_edit', substrate_id=entry.substrate.id) }}">{{ _("Change") }}</a>
+          {% if entry.removable %}
+          <form method="post" action="{{ path('catalogue_substrate_delete', substrate_id=entry.substrate.id) }}"
+                onsubmit="return confirm('{{ _("Take this substrate away for good?") }}')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link danger" type="submit">{{ _("Take this substrate away") }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
 {% endblock %}
