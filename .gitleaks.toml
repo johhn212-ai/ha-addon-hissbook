@@ -1,0 +1,16 @@
+# The default rules, and one exception.
+#
+# The seed files cite public web pages as sources. The Czech plant-protection
+# portal (ÚKZÚZ) addresses a record by an id in a `key=` query parameter, which
+# the generic API key rule takes for a secret once the link is percent-decoded.
+# Only links to that portal, and only in the seed files, are let through.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public source links to the Czech plant-protection portal in the seed data"
+condition = "AND"
+regexTarget = "line"
+regexes = ['''https://(rlportal\.ukzuz\.cz|mze\.gov\.cz)/\S*\?key=''']
+paths = ['''(^|/)herpkeeper/app/seed/[^/]+\.yaml$''']

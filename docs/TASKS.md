@@ -38,8 +38,9 @@ Z T06 vypadlo do vlastní práce (viz issue #1): editace ustájení v UI (dnes j
 | T1b-22 ✅ | Balík 21 druhů (hadi, ještěři, želvy, obojživelníci, bezobratlí) s cílovým klimatem a pásmy ustájení; každý údaj ověřený ve dvou nezávislých zdrojích | T1b-21 | Neověřený údaj zůstane prázdný; karta uvádí zdroje |
 | T1b-23 ✅ | Co který druh žere: `species_diet` po skupinách potravy (základ, občas, výjimečně, nikdy), skupina u krmného druhu, formulář krmení podle druhu, editor jídelníčku, `seed_dismissal` pro odebrané dodané řádky | T05, T1b-21 | Želvě se nenabídne myš a podvržený zápis se odmítne; salát nemá počet ani stav kořisti; hmyz jde poprášit a počítat do 200; odebraný dodaný druh nebo řádek jídelníčku se po restartu nevrátí |
 | T1b-24 ✅ | Podestýlky: katalog podkladů (`substrate`) s hodnocením pro všechny druhy, hodnocení podle druhu (`species_substrate`), podklad u dílu údržby (`maintenance_item.substrate_id`) | T1b-22 | Karta druhu ukazuje hodnocené podklady s důvodem a neohodnocený podklad nevydává za nevhodný; díl údržby nabídne podklady od doporučených po nevhodné pro obyvatele místa; nevhodný podklad na místě svítí s důvodem; cedrové a borové hobliny jsou nevhodné pro všechny druhy |
-| T1b-25 ✅ | Oprava jídelníčku a příručky želvy zelenohnědé: bez řebříčku mezi základními bylinami (The Tortoise Table: nekrmit, druhý zdroj chybí), důvody omezení zeleniny přiřazené správně (špenát a mangold šťavelany, brukvovitá goitrogeny) | T1b-23 | Nezměněný dodaný řádek převezme opravu při startu, upravený chovatelem zůstane |
-| T1b-26 | Katalog rostlin: krmné a jedovaté rostliny s verdiktem podle druhu, panel na kartě druhu, přehled jedovatých rostlin pro venkovní výběh, nabídka rostlin ve formuláři krmení | T1b-23 | Každý verdikt ze dvou nezávislých zdrojů, jinak chybí; rostlina, kterou druh nemá dostat, se mu v krmení nenabídne; jedovatá rostlina má důvod |
+| T1b-25 ✅ | Oprava jídelníčku a příručky želvy zelenavé: bez řebříčku mezi základními bylinami (The Tortoise Table: nekrmit, druhý zdroj chybí), důvody omezení zeleniny přiřazené správně (špenát a mangold šťavelany, brukvovitá goitrogeny) | T1b-23 | Nezměněný dodaný řádek převezme opravu při startu, upravený chovatelem zůstane |
+| T1b-26 ✅ | Katalog rostlin (`plant`, 81 dodaných: 54 krmných, 27 jedovatých) s hodnocením podle druhu (`species_plant`: volně / s mírou / střídmě / nikdy), panel na kartě druhu, karta rostliny se zdroji, přehled jedovatých rostlin pro výběh, našeptávání rostlin ve formuláři krmení | T1b-23 | Každý verdikt ze dvou nezávislých zdrojů, jinak chybí; rostlina, kterou druh nemá dostat, se mu v krmení nenabídne; jedovatá rostlina má důvod a je „nikdy“ pro všechny; druh bez hodnocení dostane všechno, co není jedovaté |
+| T1b-27 | Fotky druhů: jedna fotka na druh z Wikimedia Commons, jen CC0 / public domain / CC BY / CC BY-SA, autor a licence u fotky i v souboru s atribucemi; v katalogu a na kartě druhu | T1b-22 | Každá fotka má ověřitelnou licenci a autora; bez fotky se karta zobrazí jako dřív |
 | T19 ✅ | Propojení krmení se zásobou: výběr krmiva a zdroje v rychlém zápisu, odečet v jedné transakci s událostí, „vrátit do zásoby“ u odmítnuté živé kořisti, zásoby a nesoulad na přehledu | T05, T09, T18, T1b-23 | Selhání zápisu pohybu vrátí i událost (rollback testem); záporná zásoba se zobrazí jako nesoulad s odkazem na inventuru; nízká zásoba podle `min_stock` je na přehledu |
 
 ## Fáze 2
@@ -60,6 +61,14 @@ Z T06 vypadlo do vlastní práce (viz issue #1): editace ustájení v UI (dnes j
 | T15 | Prodej: stavy, záloha, kanál, anonymizace kupce, certifikát původu a genetiky v PDF, text inzerátu v jazyce UI | T04, T11 | PDF s diakritikou (DejaVuSans); text inzerátu obsahuje morf, pohlaví, datum líhnutí, cenu v nastavené měně, stav krmení |
 | T16 | Náklady + sezónní přehled výnos vs. náklady, včetně krmiva z nákupních dávek | T15, T18 | Součty sedí s daty v DB, filtr podle sezóny |
 | T17 | Export CSV/JSON všech tabulek (ZIP) | T03 | Export je kompletní a znovu importovatelný do čisté DB testem |
+
+## Až nakonec: vzhled a ovládání
+
+Nejdřív funkce, aby appka chovatelům dávala co nejvíc; vzhled a ovládání se přepracují až po nich, najednou a podle schváleného návrhu.
+
+| ID | Úkol | Závisí na | Akceptace |
+|---|---|---|---|
+| T30 | Přepracování vzhledu a ovládání: audit obrazovek, klikací návrh ve dvou variantách ke schválení, design systém (barvy, typografie, rozestupy, komponenty, světlý i tmavý motiv), přestavba obrazovek po částech | T17 | Návrh schválený uživatelem; každá část vlastní PR se screenshoty před a po na 1280 a 390 px |
 
 ## Ruční kroky mimo vývoj
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 18:38+0000\n"
+"POT-Creation-Date: 2026-09-28 20:09+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -680,6 +680,15 @@ msgstr "Doporučeno"
 msgid "Usable"
 msgstr "Lze použít"
 
+msgid "Feed freely"
+msgstr "Volně"
+
+msgid "In moderation"
+msgstr "S mírou"
+
+msgid "Sparingly"
+msgstr "Střídmě"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -694,6 +703,9 @@ msgstr "het {gene}"
 #, python-brace-format
 msgid "{percent}% poss het {gene}"
 msgstr "{percent}% poss het {gene}"
+
+msgid "A plant with this code already exists."
+msgstr "Rostlina s tímto kódem už existuje."
 
 #, python-brace-format
 msgid "A position may only use {rack}, {shelf} and {column}."
@@ -1569,6 +1581,29 @@ msgstr "Smazat krmný druh"
 msgid "Nothing is kept as food yet."
 msgstr "Zatím se nic nechová jako krmivo."
 
+msgid "Plants"
+msgstr "Rostliny"
+
+msgid "Open the plants"
+msgstr "Otevřít rostliny"
+
+msgid "What a plant-eating animal can be fed, and what must not grow where it lives."
+msgstr "Čím lze krmit zvíře, které jí rostliny, a co nesmí růst tam, kde žije."
+
+#, python-format
+msgid "%(count)s plant"
+msgid_plural "%(count)s plants"
+msgstr[0] "%(count)s rostlina"
+msgstr[1] "%(count)s rostliny"
+msgstr[2] "%(count)s rostlin"
+
+#, python-format
+msgid "%(count)s poisonous plant to keep out of a pen"
+msgid_plural "%(count)s poisonous plants to keep out of a pen"
+msgstr[0] "%(count)s jedovatá rostlina, která nepatří do výběhu"
+msgstr[1] "%(count)s jedovaté rostliny, které nepatří do výběhu"
+msgstr[2] "%(count)s jedovatých rostlin, které nepatří do výběhu"
+
 msgid "Substrates"
 msgstr "Substráty"
 
@@ -1594,6 +1629,78 @@ msgstr "Opravdu substrát nenávratně smazat?"
 
 msgid "Take this substrate away"
 msgstr "Smazat substrát"
+
+msgid "Poisonous"
+msgstr "Jedovatá"
+
+msgid "Take this plant away for good?"
+msgstr "Opravdu rostlinu nenávratně smazat?"
+
+msgid "Take this plant away"
+msgstr "Smazat rostlinu"
+
+msgid "The plant"
+msgstr "O rostlině"
+
+msgid "It harms whatever eats it. Keep it out of an outdoor pen and out of a planted terrarium."
+msgstr "Škodí všemu, co ji sní. Nepatří do venkovního výběhu ani do osázeného terária."
+
+msgid "What is poisonous"
+msgstr "Co je jedovaté"
+
+msgid "What is fed"
+msgstr "Co se zkrmuje"
+
+msgid "What each species makes of it"
+msgstr "Jak ji hodnotí jednotlivé druhy"
+
+msgid "No species has a verdict on this plant yet. A species' verdicts are changed on its card."
+msgstr "Tuto rostlinu zatím nehodnotí žádný druh. Hodnocení druhu se mění na jeho kartě."
+
+msgid "Every verdict above rests on at least two of these. Where they disagree, the stricter one is kept."
+msgstr "Každé hodnocení výše stojí aspoň na dvou z nich. Kde se rozcházejí, platí přísnější."
+
+msgid "Add a plant"
+msgstr "Přidat rostlinu"
+
+msgid "What each species makes of the plant is set on the species' card, not here."
+msgstr "Jak rostlinu hodnotí jednotlivé druhy, se nastavuje na kartě druhu, ne tady."
+
+msgid "Food group"
+msgstr "Skupina potravy"
+
+msgid "Which parts"
+msgstr "Které části"
+
+msgid "Poisonous to whatever eats it"
+msgstr "Jedovatá pro všechno, co ji sní"
+
+msgid "The parts and the note are written in the language the panel is in. The other language is kept as it was."
+msgstr "Části a poznámka se píšou v jazyce panelu. Druhý jazyk zůstane, jak byl."
+
+msgid "Which plants it can be fed"
+msgstr "Rostliny ke krmení"
+
+msgid "A verdict left empty means this species has none on the plant, and the feed form does not suggest it."
+msgstr "Prázdné hodnocení znamená, že tento druh rostlinu nehodnotí, a formulář krmení ji nenabídne."
+
+msgid "No verdict"
+msgstr "Bez hodnocení"
+
+msgid "What a plant-eating animal can be fed, and what must not grow where it lives. What each species makes of a plant is on the plant's card and on the species' card."
+msgstr "Čím lze krmit zvíře, které jí rostliny, a co nesmí růst tam, kde žije. Jak rostlinu hodnotí jednotlivé druhy, najdete na kartě rostliny i na kartě druhu."
+
+msgid "no species has a verdict on it yet"
+msgstr "zatím ji nehodnotí žádný druh"
+
+msgid "Poisonous: keep them out of the pen"
+msgstr "Jedovaté: do výběhu nepatří"
+
+msgid "These harm whatever eats them. An outdoor pen, and anything planted in a terrarium, is checked against this list."
+msgstr "Škodí všemu, co je sní. Podle tohoto seznamu se kontroluje venkovní výběh i všechno, co je vysázené v teráriu."
+
+msgid "No plant is marked as poisonous."
+msgstr "Žádná rostlina není označená jako jedovatá."
 
 msgid "What it can be kept on"
 msgstr "Na čem se dá chovat"
@@ -1690,6 +1797,18 @@ msgstr "Substrát, který tu chybí, zatím pro tento druh nikdo nehodnotil – 
 
 msgid "No substrate has been rated for this species yet."
 msgstr "Pro tento druh zatím není ohodnocený žádný substrát."
+
+msgid "Change the verdicts"
+msgstr "Upravit hodnocení"
+
+msgid "A plant that is not listed has no verdict for this species, and the feed form does not suggest it. Why a plant is where it is, is on its card."
+msgstr "Rostlina, která tu chybí, nemá pro tento druh hodnocení a formulář krmení ji nenabídne. Proč je rostlina zařazená tak, jak je, najdete na její kartě."
+
+msgid "No plant has a verdict for this species yet, so the feed form suggests every plant that is not poisonous."
+msgstr "Pro tento druh zatím není ohodnocená žádná rostlina, takže formulář krmení nabízí všechny rostliny, které nejsou jedovaté."
+
+msgid "Poisonous plants to keep out of a pen"
+msgstr "Jedovaté rostliny, které nepatří do výběhu"
 
 msgid "Target warmth and humidity"
 msgstr "Cílové teplo a vlhkost"

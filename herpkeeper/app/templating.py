@@ -11,9 +11,11 @@ from starlette.requests import Request
 
 from app import __version__
 from app.enums import (
+    PLANT_GROUPS,
     ColonyKind,
     DocumentKind,
     LengthMeasure,
+    PlantVerdict,
     PreyState,
     StockReason,
     SubstrateRating,
@@ -55,6 +57,7 @@ from app.labels import (
     pairing_event_label,
     pairing_status_label,
     placement_reason_label,
+    plant_verdict_label,
     precision_label,
     prey_state_label,
     record_source_label,
@@ -164,5 +167,8 @@ def build_templates() -> Jinja2Templates:
         diet_role_label=diet_role_label,
         substrate_rating_label=substrate_rating_label,
         substrate_ratings=list(SubstrateRating),
+        plant_verdict_label=plant_verdict_label,
+        plant_verdicts=list(PlantVerdict),
+        plant_groups=list(PLANT_GROUPS),
     )
     return Jinja2Templates(env=environment, context_processors=[_request_context])

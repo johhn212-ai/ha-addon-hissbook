@@ -187,6 +187,35 @@
   {% endif %}
 </section>
 
+{% if eats_plants %}
+<section class="panel" id="plants">
+  <div class="panel-head">
+    <h2>{{ _("Which plants it can be fed") }}</h2>
+    <a class="link" href="{{ path('catalogue_plant_verdicts', species_id=species.id) }}">{{ _("Change the verdicts") }}</a>
+  </div>
+  {% if plant_verdicts %}
+  <table class="table">
+    <tbody>
+      {% for group in plant_verdicts %}
+      <tr>
+        <th scope="row">
+          <span class="chip small{% if group.verdict.value == 'never' %} warn-high{% endif %}">{{ plant_verdict_label(group.verdict) }}</span>
+        </th>
+        <td>
+          {% for line in group.lines %}<a href="{{ path('catalogue_plant', plant_id=line.plant.id) }}">{{ local_text(line.plant.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">{{ _("A plant that is not listed has no verdict for this species, and the feed form does not suggest it. Why a plant is where it is, is on its card.") }}</p>
+  {% else %}
+  <p class="muted">{{ _("No plant has a verdict for this species yet, so the feed form suggests every plant that is not poisonous.") }}</p>
+  {% endif %}
+  <p><a class="link" href="{{ path('catalogue_plants') }}#poisonous">{{ _("Poisonous plants to keep out of a pen") }}</a></p>
+</section>
+{% endif %}
+
 {% if climate %}
 <section class="panel">
   <div class="panel-head">

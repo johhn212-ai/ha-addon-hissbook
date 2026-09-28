@@ -334,10 +334,12 @@ stigmochelys_pardalis:
     cs: Granule na bázi trav jako doplněk, zejména mimo vegetační sezonu.
     en: Grass-based pellets as a supplement, especially outside the growing season.
 - group: fruit
-  role: treat
+  role: never
   note:
-    cs: Savanový druh; ovoce není součástí přirozené potravy a podává se nanejvýš výjimečně.
-    en: A savannah species; fruit is not part of the natural diet and is offered at most exceptionally.
+    cs: Travožravec savany; ovoce do jeho přirozené potravy nepatří. Zdroje se rozcházejí v tom,
+      zda snese malé množství, a platí přísnější varianta - vůbec ne.
+    en: A savannah grazer; fruit is not part of its natural diet. Sources disagree whether a
+      little is tolerable, and the stricter view is kept - none.
 - group: insect_soft
   role: never
   note:

@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import (
+    PLANT_GROUPS,
     Activity,
     Brumation,
     CitesAppendix,
@@ -24,6 +25,7 @@ from app.enums import (
     FeederKind,
     FoodGroup,
     Inheritance,
+    PlantVerdict,
     RecordSource,
     Season,
     SpeciesGroup,
@@ -37,10 +39,12 @@ from app.models import (
     Gene,
     HousingRule,
     NamedCombo,
+    Plant,
     Reference,
     SeedDismissal,
     Species,
     SpeciesDiet,
+    SpeciesPlant,
     SpeciesSubstrate,
     Substrate,
 )
@@ -58,15 +62,19 @@ CLIMATE_FILE: Final[str] = "climate_targets.yaml"
 DIET_FILE: Final[str] = "species_diet.yaml"
 SUBSTRATES_FILE: Final[str] = "substrates.yaml"
 SPECIES_SUBSTRATE_FILE: Final[str] = "species_substrate.yaml"
+PLANTS_FILE: Final[str] = "plants.yaml"
+SPECIES_PLANT_FILE: Final[str] = "species_plant.yaml"
 
 # What a dismissal can be of. A species takes everything the files say about it
 # with it - genes, housing, climate, diet - and a feeder species its sizes. A
-# substrate takes every species' verdict on it.
+# substrate or a plant takes every species' verdict on it.
 DISMISSED_SPECIES: Final[str] = "species"
 DISMISSED_FEEDER: Final[str] = "feeder_species"
 DISMISSED_DIET: Final[str] = "species_diet"
 DISMISSED_SUBSTRATE: Final[str] = "substrate"
 DISMISSED_SPECIES_SUBSTRATE: Final[str] = "species_substrate"
+DISMISSED_PLANT: Final[str] = "plant"
+DISMISSED_SPECIES_PLANT: Final[str] = "species_plant"
 
 type Dismissed = set[tuple[str, str]]
 
@@ -83,6 +91,11 @@ def diet_key(species_code: str, group: FoodGroup) -> str:
 def substrate_key(species_code: str, substrate_code: str) -> str:
     """Spell a species' verdict on a substrate the way a dismissal of it is stored."""
     return f"{species_code}:{substrate_code}"
+
+
+def plant_key(species_code: str, plant_code: str) -> str:
+    """Spell a species' verdict on a plant the way a dismissal of it is stored."""
+    return f"{species_code}:{plant_code}"
 
 
 def dismiss(session: Session, kind: str, key: str) -> None:
@@ -137,12 +150,20 @@ class SeedReport:
     substrates_updated: int = 0
     ratings_added: int = 0
     ratings_updated: int = 0
+    plants_added: int = 0
+    plants_updated: int = 0
+    plant_verdicts_added: int = 0
+    plant_verdicts_updated: int = 0
 
     @property
     def changed(self) -> bool:
         """Whether anything at all was written."""
         return bool(
-            self.substrates_added
+            self.plants_added
+            or self.plants_updated
+            or self.plant_verdicts_added
+            or self.plant_verdicts_updated
+            or self.substrates_added
             or self.substrates_updated
             or self.ratings_added
             or self.ratings_updated
@@ -700,6 +721,100 @@ def _apply_species_substrates(
     return added, updated
 
 
+def _verdict(value: Any, where: str) -> PlantVerdict:  # noqa: ANN401
+    try:
+        return PlantVerdict(value)
+    except ValueError as error:
+        message = f"The plant seed gives {where} a verdict it does not know: {value!r}"
+        raise SeedError(message) from error
+
+
+def _plant_values(row: dict[str, Any]) -> dict[str, Any]:
+    code = row["code"]
+    try:
+        group = FoodGroup(row.get("group"))
+    except ValueError as error:
+        message = f"The plant seed puts {code} in a food group it does not know"
+        raise SeedError(message) from error
+    if group not in PLANT_GROUPS:
+        message = f"The plant seed puts {code} in {group.value}, which no plant belongs to"
+        raise SeedError(message)
+    return {
+        "latin": row.get("latin"),
+        "name_i18n": row["name"],
+        "food_group": group,
+        "parts_i18n": row.get("parts"),
+        "toxic": bool(row.get("toxic", False)),
+        "note_i18n": row.get("note"),
+        "sources": row.get("sources"),
+    }
+
+
+def _apply_plants(
+    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write the plant catalogue, leaving what the keeper owns alone."""
+    added = updated = 0
+    for row in rows or []:
+        code = row["code"]
+        if (DISMISSED_PLANT, code) in dismissed:
+            continue
+        values = _plant_values(row)
+        plant = session.scalar(select(Plant).where(Plant.code == code))
+        if plant is None:
+            session.add(Plant(code=code, **_shipped(values)))
+            added += 1
+            continue
+        updated += int(_apply(plant, values))
+    session.flush()
+    return added, updated
+
+
+def _apply_species_plants(
+    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write each species' verdict on each plant, like its substrates."""
+    added = updated = 0
+    for species_code, rows in (data or {}).items():
+        species = _species_for(session, species_code, dismissed, "species plant")
+        if species is None:
+            continue
+        seen: set[str] = set()
+        for row in rows:
+            code = row["plant"]
+            if code in seen:
+                message = f"The species plant seed rates {code} twice for {species_code}"
+                raise SeedError(message)
+            seen.add(code)
+            if (DISMISSED_PLANT, code) in dismissed or (
+                DISMISSED_SPECIES_PLANT,
+                plant_key(species_code, code),
+            ) in dismissed:
+                continue
+            plant = session.scalar(select(Plant).where(Plant.code == code))
+            if plant is None:
+                message = f"The species plant seed names an unknown plant: {code}"
+                raise SeedError(message)
+            values = {
+                "verdict": _verdict(row.get("verdict"), f"{species_code}/{code}"),
+                "note_i18n": row.get("note"),
+            }
+            line = session.scalar(
+                select(SpeciesPlant).where(
+                    SpeciesPlant.species_id == species.id, SpeciesPlant.plant_id == plant.id
+                )
+            )
+            if line is None:
+                session.add(
+                    SpeciesPlant(species_id=species.id, plant_id=plant.id, **_shipped(values))
+                )
+                added += 1
+                continue
+            updated += int(_apply(line, values))
+    session.flush()
+    return added, updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -724,8 +839,16 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     ratings_added, ratings_updated = _apply_species_substrates(
         session, _read(SPECIES_SUBSTRATE_FILE, source), gone
     )
+    plants_added, plants_updated = _apply_plants(session, _read(PLANTS_FILE, source), gone)
+    verdicts_added, verdicts_updated = _apply_species_plants(
+        session, _read(SPECIES_PLANT_FILE, source), gone
+    )
 
     report = SeedReport(
+        plants_added=plants_added,
+        plants_updated=plants_updated,
+        plant_verdicts_added=verdicts_added,
+        plant_verdicts_updated=verdicts_updated,
         substrates_added=substrates_added,
         substrates_updated=substrates_updated,
         ratings_added=ratings_added,
@@ -767,6 +890,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "substrates_updated": substrates_updated,
                 "ratings_added": ratings_added,
                 "ratings_updated": ratings_updated,
+                "plants_added": plants_added,
+                "plants_updated": plants_updated,
+                "plant_verdicts_added": verdicts_added,
+                "plant_verdicts_updated": verdicts_updated,
             },
         )
     return report
