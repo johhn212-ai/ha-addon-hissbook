@@ -2,6 +2,7 @@
 {% import "partials/quick_log.html" as log with context %}
 {% import "partials/weight_chart.html" as figure with context %}
 {% import "partials/media.html" as files with context %}
+{% import "partials/pedigree.html" as lineage with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
@@ -144,6 +145,10 @@
     {% endif %}
   </section>
 </div>
+
+{% if pedigree and pedigree.known %}
+{{ lineage.chart(pedigree) }}
+{% endif %}
 
 <div class="columns">
   {{ files.gallery(animal, photos, share_ready) }}

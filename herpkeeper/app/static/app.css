@@ -945,3 +945,40 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   .label { border-color: #999; }
   @page { size: A4; margin: 8mm; }
 }
+
+/* Pedigree: three columns filled top to bottom over eight rows, so a parent
+   spans four rows, a grandparent two and a great-grandparent one. */
+.pedigree-head,
+.pedigree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.pedigree-head { margin: 0 0 0.35rem; font-size: 0.75rem; color: var(--fg-muted); }
+.pedigree { grid-template-rows: repeat(8, auto); grid-auto-flow: column; }
+.pg-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.pg-g1 { grid-row: span 4; }
+.pg-g2 { grid-row: span 2; }
+.pg-slot.is-unknown { border-style: dashed; background: transparent; }
+.pg-role { font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-muted); }
+.pg-name { font-weight: 600; }
+.pg-morph { font-size: 0.8rem; color: var(--fg-muted); }
+.pg-unknown { color: var(--fg-muted); }
+@media (max-width: 40rem) {
+  .pedigree-head, .pedigree { gap: 0.3rem; }
+  .pg-slot { padding: 0.3rem 0.35rem; font-size: 0.8rem; }
+  .pg-morph { font-size: 0.72rem; }
+}

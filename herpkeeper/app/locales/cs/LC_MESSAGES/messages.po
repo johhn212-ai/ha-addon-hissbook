@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 21:49+0000\n"
+"POT-Creation-Date: 2026-09-28 22:23+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -3092,6 +3092,26 @@ msgstr "Doklady"
 msgid "Nothing filed yet."
 msgstr "Zatím žádné doklady."
 
+msgid "Pedigree"
+msgstr "Rodokmen"
+
+msgid "Grandparents"
+msgstr "Prarodiče"
+
+msgid "Great-grandparents"
+msgstr "Praprarodiče"
+
+#, python-format
+msgid "%(count)s× in this pedigree"
+msgstr "%(count)s× v rodokmenu"
+
+msgid ""
+"An animal in more than one place means line breeding, or a parent "
+"recorded wrongly."
+msgstr ""
+"Zvíře na více místech rodokmenu znamená liniovou plemenitbu, nebo chybně "
+"zapsaného rodiče."
+
 msgid "A weight is between 1 and 20000 grams."
 msgstr "Váha je 1 až 20 000 gramů."
 
@@ -3319,3 +3339,4 @@ msgid ""
 msgstr ""
 "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak "
 "často je potřeba se o ně postarat."
+

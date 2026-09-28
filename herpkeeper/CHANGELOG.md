@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.0.36
+
+**Česky**
+
+- **Rodokmen na kartě zvířete, tři generace zpět.** Rodiče, prarodiče
+  a praprarodiče: u každého kód, jméno a morf, s odkazem na jeho kartu. Místo,
+  které nikdo nezapsal, je vidět jako „není známo“, nic nechybí a nic nespadne.
+  Zvíře bez zapsaných rodičů rodokmen nemá, stejně jako dosud.
+- **Zvíře, které je v rodokmenu víckrát, je označené** („2× v rodokmenu“)
+  s vysvětlivkou: jde o liniovou plemenitbu, nebo o chybně zapsaného rodiče.
+- Předek odebraný ze seznamu zvířat v rodokmenu zůstává, jen bez odkazu.
+- Rodokmen se načte třemi dotazy do databáze, po jednom na generaci, ne
+  čtrnácti. Chybný záznam, ve kterém je zvíře vlastním předkem, nezpůsobí
+  zacyklení.
+
+**English**
+
+- **A pedigree on the animal card, three generations back.** Parents,
+  grandparents and great-grandparents, each with identifier, name and morph and
+  a link to its card. A place nobody recorded shows as "unknown"; nothing is
+  missing and nothing fails. An animal with no recorded parents has no pedigree,
+  as before.
+- **An animal that appears more than once is marked** ("2× in this pedigree")
+  with a note: that is line breeding, or a parent recorded wrongly.
+- An ancestor removed from the animal list stays in the pedigree, without a
+  link.
+- The pedigree is read in three queries, one per generation, not fourteen. A
+  record that makes an animal its own ancestor cannot make it loop.
+
 ## 0.0.35
 
 **Česky**
