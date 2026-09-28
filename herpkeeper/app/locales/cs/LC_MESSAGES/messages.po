@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 22:23+0000\n"
+"POT-Creation-Date: 2026-09-28 22:38+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -766,6 +766,69 @@ msgstr ""
 "{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je "
 "{available} mm."
 
+msgid "Say what the reminder is about, in at most 200 characters."
+msgstr "Napište, čeho se připomínka týká, nejvýš 200 znaků."
+
+msgid "Pick the day it is due."
+msgstr "Vyberte den, kdy má připomínka přijít."
+
+msgid "A time is written as hours and minutes, like 08:30."
+msgstr "Čas se píše jako hodiny a minuty, například 08:30."
+
+msgid "Repeat every 1 to 365 days, or leave it empty."
+msgstr "Opakování po 1 až 365 dnech, nebo nechte prázdné."
+
+msgid "Pick an animal from the list, or none."
+msgstr "Vyberte zvíře ze seznamu, nebo žádné."
+
+msgid "due today"
+msgstr "dnes"
+
+#, python-format
+msgid "overdue since %(day)s"
+msgstr "po termínu od %(day)s"
+
+#, python-format
+msgid "Feed %(animal)s (%(when)s)"
+msgstr "Nakrmit %(animal)s (%(when)s)"
+
+#, python-format
+msgid "Weigh %(animal)s (%(when)s)"
+msgstr "Zvážit %(animal)s (%(when)s)"
+
+#, python-format
+msgid "See to %(part)s (%(when)s)"
+msgstr "Údržba: %(part)s (%(when)s)"
+
+#, python-format
+msgid "The clutch of %(female)s may hatch from %(day)s"
+msgstr "Snůška samice %(female)s se může líhnout od %(day)s"
+
+#, python-format
+msgid "%(size)s counts to %(count)s; count the box"
+msgstr "%(size)s: podle záznamů %(count)s, spočítejte box"
+
+#, python-format
+msgid "%(size)s is running low: %(count)s left, the threshold is %(least)s"
+msgstr "%(size)s dochází: zbývá %(count)s, hranice je %(least)s"
+
+#, python-format
+msgid "The oldest batch of %(name)s is %(num)s day old"
+msgid_plural "The oldest batch of %(name)s is %(num)s days old"
+msgstr[0] "Nejstarší dávka (%(name)s) je stará %(num)s den"
+msgstr[1] "Nejstarší dávka (%(name)s) je stará %(num)s dny"
+msgstr[2] "Nejstarší dávka (%(name)s) je stará %(num)s dní"
+
+#, python-format
+msgid "…and %(num)s more in the panel"
+msgid_plural "…and %(num)s more in the panel"
+msgstr[0] "…a %(num)s další v panelu"
+msgstr[1] "…a %(num)s další v panelu"
+msgstr[2] "…a %(num)s dalších v panelu"
+
+msgid "HerpKeeper reminders"
+msgstr "Připomínky HerpKeeper"
+
 msgid "Enter a number, a decimal point is allowed."
 msgstr "Zadejte číslo, desetinná čárka je povolená."
 
@@ -798,6 +861,9 @@ msgstr "Vyberte jedno z nabízených hodnocení."
 msgid "{low} to {high}"
 msgstr "{low} až {high}"
 
+msgid "A test notification. If you can read this, reminders will reach you."
+msgstr "Zkušební notifikace. Pokud ji čtete, připomínky k vám dorazí."
+
 msgid "Animals"
 msgstr "Zvířata"
 
@@ -806,6 +872,9 @@ msgstr "Umístění"
 
 msgid "Upkeep"
 msgstr "Údržba"
+
+msgid "Reminders"
+msgstr "Připomínky"
 
 msgid "Feeders"
 msgstr "Krmivo"
@@ -839,6 +908,15 @@ msgstr[0] "obsazeno %(occupied)s z %(count)s místa"
 msgstr[1] "obsazeno %(occupied)s ze %(count)s míst"
 msgstr[2] "obsazeno %(occupied)s ze %(count)s míst"
 
+msgid "Your reminders"
+msgstr "Vaše připomínky"
+
+msgid "Everything"
+msgstr "Vše"
+
+msgid "Done"
+msgstr "Hotovo"
+
 msgid "Reading wrong now"
 msgstr "Právě mimo rozsah"
 
@@ -850,9 +928,6 @@ msgstr "moc vysoko"
 
 msgid "Due to be seen to"
 msgstr "Čeká na údržbu"
-
-msgid "Everything"
-msgstr "Vše"
 
 msgid "Outgrown its place"
 msgstr "Nestačí jim místo"
@@ -3307,6 +3382,101 @@ msgstr "Zatím jedno vážení."
 msgid "%(count)s weighings, %(change)s g since the first."
 msgstr "%(count)s vážení, %(change)s g od prvního."
 
+msgid "Feeder stock"
+msgstr "Zásoba krmiva"
+
+msgid "Old crickets"
+msgstr "Stará dávka cvrčků"
+
+msgid "To weigh"
+msgstr "Ke zvážení"
+
+msgid "Done, next turn"
+msgstr "Hotovo, další termín"
+
+msgid "Delete this reminder?"
+msgstr "Smazat tuto připomínku?"
+
+msgid "Delete"
+msgstr "Smazat"
+
+#, python-format
+msgid ""
+"Notifications go through notify.%(service)s at the morning time set in "
+"the options; your own reminders at their time."
+msgstr ""
+"Notifikace odcházejí přes notify.%(service)s v ranní čas nastavený ve "
+"volbách, vaše vlastní připomínky ve svůj čas."
+
+msgid ""
+"No notify service is set in the add-on options, so reminders are shown "
+"only here."
+msgstr ""
+"Ve volbách doplňku není nastavená notifikační služba, připomínky jsou "
+"proto vidět jen tady."
+
+msgid "Send a test notification"
+msgstr "Poslat zkušební notifikaci"
+
+msgid ""
+"Home Assistant took the test notification. If it does not arrive, check "
+"the notify service in Home Assistant."
+msgstr ""
+"Home Assistant zkušební notifikaci přijal. Pokud nedorazí, zkontrolujte "
+"notifikační službu v Home Assistantu."
+
+msgid ""
+"No notify service is set. Put its name, such as mobile_app_your_phone, "
+"into the add-on options."
+msgstr ""
+"Notifikační služba není nastavená. Vložte její název, například "
+"mobile_app_vas_telefon, do voleb doplňku."
+
+msgid ""
+"The notify service in the options is not a name Home Assistant uses. Copy"
+" it from Developer tools, Actions, notify."
+msgstr ""
+"Notifikační služba ve volbách nemá tvar, jaký Home Assistant používá. "
+"Zkopírujte ji z Nástrojů pro vývojáře, Akce, notify."
+
+msgid "The add-on has no access to Home Assistant, so it cannot send anything."
+msgstr "Doplněk nemá přístup k Home Assistantu, a proto nemůže nic poslat."
+
+msgid "Home Assistant did not take the notification. The add-on log says why."
+msgstr "Home Assistant notifikaci nepřijal. Proč, uvádí protokol doplňku."
+
+msgid "Reminder saved."
+msgstr "Připomínka je uložená."
+
+msgid "Due now"
+msgstr "Na řadě teď"
+
+msgid "Nothing is due."
+msgstr "Nic nečeká."
+
+msgid ""
+"Nothing written down yet. The vet on Thursday, a tube to order: write it "
+"below."
+msgstr "Zatím nic. Veterinář ve čtvrtek, zářivka k objednání: napište to níž."
+
+msgid "New reminder"
+msgstr "Nová připomínka"
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "Repeat every (days)"
+msgstr "Opakovat po (dnech)"
+
+msgid "Animal"
+msgstr "Zvíře"
+
+msgid "Without a time it is due at the morning time set in the options."
+msgstr "Bez času přijde v ranní čas nastavený ve volbách."
+
+msgid "Save reminder"
+msgstr "Uložit připomínku"
+
 #, python-format
 msgid "%(count)s part is overdue"
 msgid_plural "%(count)s parts are overdue"
@@ -3320,9 +3490,6 @@ msgid_plural "%(count)s parts fall due within %(days)s days"
 msgstr[0] "do %(days)s dnů je na řadě %(count)s díl"
 msgstr[1] "do %(days)s dnů jsou na řadě %(count)s díly"
 msgstr[2] "do %(days)s dnů je na řadě %(count)s dílů"
-
-msgid "Nothing is due."
-msgstr "Nic nečeká."
 
 msgid "That date is not one this can be recorded on."
 msgstr "K tomuto datu to nejde zapsat."

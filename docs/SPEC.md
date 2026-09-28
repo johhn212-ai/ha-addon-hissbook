@@ -67,7 +67,7 @@ Platná verze je v repozitáři. Klíčové body:
 - `homeassistant_api: true`, `hassio_api: true`, `services: [mqtt:want]`
 - `map: [{type: share, read_only: false}]`
 - `backup_pre: python -m app.backup --checkpoint`
-- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `cricket_max_age_days`
+- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`
 - `image` zapnout až od první release z CI; do té doby HA sestavuje image lokálně z Dockerfile.
 
 Dockerfile: `python:3.12-slim`, balíčky `fonts-dejavu-core`, instalace přes `uv sync --frozen --no-dev`, kompilace `.mo` při buildu. Spuštění:
@@ -122,7 +122,8 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 | `clutch` | `female_id`, `pairing_id`, `laid_date`, `eggs_total`, `eggs_fertile`, `eggs_slug`, `incubator_id`, `incubation_temp_c`, `hatch_from`, `hatch_to` (dopočet z druhu), `hatched_count` |
 | `sale` | `animal_id` (unikátní), `asking_price`, `price`, `channel` (`marketplace`/`social`/`expo`/`direct`/`other`), `channel_note`, `buyer_name`, `buyer_contact`, `deposit`, `reserved_at`, `sold_at` |
 | `document` | `animal_id`, `kind` (`photo`/`origin`/`invoice`/`other`), `path`, `original_name`, `mime`, `size` |
-| `reminder` | `animal_id` nebo `enclosure_id`, `kind`, `due_at`, `repeat_days`, `done_at`, `notified_at` |
+| `reminder` | nejvýš jedno z `animal_id` / `enclosure_id` (CHECK, migrace 0012; připomínka může být i o celé sbírce), `kind` (vlastní připomínky `custom`), `due_at`, `repeat_days`, `done_at`, `notified_at`, `note`. Jen to, co chovatel napíše sám; co vyplývá ze záznamů (krmení, vážení, údržba, líhnutí, zásoba, stáří cvrčků), se počítá a neukládá. Hotová opakovaná připomínka se posune o celé kroky od termínu. |
+| `sent_notice` | `key` (unikátní, např. `feed:<zvíře>:<den termínu>`, `stock:<velikost>`), `sent_at`. Co už odešlo notifikací, aby neodešlo znovu; klíč stavu (nízká zásoba, stará dávka cvrčků) se po skončení stavu smaže, ostatní po 90 dnech. |
 | `expense` | `date`, `category` (`food`/`energy`/`equipment`/`vet`/`animals`/`other`), `amount`, `note` |
 | `feeder_species` | `code`, `kind` (`rodent`/`roach`/`cricket`), `name_i18n`, `latin` (volitelně), `food_group` (čím je krmivo pro zvíře, které ho žere; prázdné = nabídne se jen druhu bez jídelníčku). Samostatná tabulka, ne `species`: chovaný druh má povinný `uid_prefix`, oba intervaly krmení a inkubační okno, a mastomys nemá ani jedno. Ve společné tabulce by se čtyři hodnoty musely vymýšlet a každý výběr druhu v appce by musel krmivo filtrovat. `kind` říká, jak se zásoba počítá. |
 | `feeder_item` | `species_id` (→ `feeder_species`), `size_code`, `name_i18n`, `sort_order` (pořadí na obrazovce; pinky, fuzzy, hopper, weaned, adult není abecedně a věk mají jen hlodavci), `age_from_days`, `age_to_days` (jen hlodavci; poslední velikost bez horní hranice), `unit_weight_g` (orientačně), `min_stock` (práh nízké zásoby, 0 = nikdy nevaruj) |
@@ -184,7 +185,7 @@ Geny krajty královské:
 **Fáze 2**
 13. Genetický kalkulátor (samec × samice z evidence): výsledky podle pravděpodobnosti, název morfu, 100% hety a „X% poss het“, varování wobble / super_wobble / `warning_i18n`.
 14. Entity HA u boxů a na přehledu, jen čtení: teplota, vlhkost, stav světla, UVB a topení (cache 60 s, timeout 5 s).
-15. Připomínky přes `notify_service`: krmení podle intervalu druhu, vážení, výměna UVB, blížící se líhnutí, nízká zásoba krmiva, stará dávka cvrčků.
+15. Připomínky přes `notify_service`: krmení podle intervalu druhu, vážení, údržba (včetně výměny UVB), blížící se líhnutí (3 dny před oknem), nízká zásoba krmiva a nesoulad, stará dávka cvrčků, vlastní připomínky chovatele. Vypočtené odcházejí jednou notifikací v `notify_time`, vlastní ve svůj čas; každá věc jednou (`sent_notice`, `notified_at`). Obrazovka Připomínky, zkušební notifikace, vlastní připomínky na přehledu.
 16. Publikace entit do HA (§8).
 17. Plán krmiva: týdenní potřeba podle zvířat (interval druhu, velikost kořisti z váhy zvířete podle nastavitelného pravidla) proti zásobě a projekci vrhů mastomysů; upozornění na výpadek dopředu.
 18. Rodokmen na kartě zvířete (3 generace).

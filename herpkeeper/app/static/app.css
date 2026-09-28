@@ -137,6 +137,10 @@ a { color: var(--sand); }
   margin: 0 auto;
   padding: var(--gap);
   display: grid;
+  /* One column that never grows past the screen: an auto column takes the
+     widest thing in it, and one wide form row made a whole card 430 px wide
+     on a 390 px phone. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
   align-content: start;
 }
@@ -624,7 +628,9 @@ a { color: var(--sand); }
 
 /* Quick log: the buttons a keeper hits standing in front of the rack, with
    one thumb, in bad light. Nothing smaller than a fingertip. */
-.quick { display: grid; gap: 0.75rem; }
+/* minmax(0, 1fr), not auto: the feeder list names a litter, a colony and
+   what is left, and at its natural width it pushed the card past a phone. */
+.quick { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
 
 .taps {
   display: grid;
@@ -657,7 +663,7 @@ a { color: var(--sand); }
   gap: 0.6rem;
 }
 
-.tap-row .field { flex: 1 1 9rem; }
+.tap-row .field { flex: 1 1 9rem; min-width: 0; }
 /* A text box keeps the width the browser gives it unless told otherwise, and on
    a phone that is wider than the field around it. */
 .tap-row .field > input,
@@ -665,7 +671,7 @@ a { color: var(--sand); }
 .tap-row .button { min-height: 44px; }
 
 .more > summary { cursor: pointer; color: var(--fg-muted); font-size: 0.85rem; padding: 0.35rem 0; }
-.more[open] { display: grid; gap: 0.75rem; }
+.more[open] { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
 
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 
@@ -982,3 +988,12 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   .pg-slot { padding: 0.3rem 0.35rem; font-size: 0.8rem; }
   .pg-morph { font-size: 0.72rem; }
 }
+
+/* Reminders: what is due, under its topic, and the keeper's own with their
+   two buttons, which wrap under the text on a phone. */
+.reminder-topic { margin: 0.9rem 0 0.35rem; font-size: 0.85rem; color: var(--fg-muted); }
+.reminder-topic:first-of-type { margin-top: 0.25rem; }
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.plain-list a { overflow-wrap: anywhere; }
+.reminder-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.pg-slot .chip { white-space: normal; max-width: 100%; }

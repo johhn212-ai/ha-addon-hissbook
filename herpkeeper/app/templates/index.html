@@ -14,6 +14,28 @@
   </div>
 </div>
 
+{% if own_due %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Your reminders") }}</h2>
+    <a class="link" href="{{ path('reminders_list') }}">{{ _("Everything") }}</a>
+  </div>
+  <ul class="timeline full">
+    {% for reminder in own_due %}
+    <li>
+      <span class="what">{{ reminder.note }}</span>
+      <span class="uid">{{ format_datetime(reminder.due_at, 'short') }}</span>
+      <form method="post" action="{{ path('reminders_done', reminder_id=reminder.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="back" value="overview">
+        <button class="link" type="submit">{{ _("Done") }}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if view.wrong %}
 <section class="panel">
   <h2>{{ _("Reading wrong now") }}</h2>

@@ -20,6 +20,12 @@ configuration:
   notify_service:
     name: Notifikační služba
     description: Název notify služby pro připomínky, např. mobile_app_muj_telefon. Prázdné = připomínky jen v appce.
+  notify_time:
+    name: Čas ranních notifikací
+    description: Kdy se posílají připomínky vyplývající ze záznamů (krmení, vážení, údržba, líhnutí, zásoba) ve tvaru HH:MM v časovém pásmu doplňku. Vlastní připomínky přijdou ve svůj čas.
+  weigh_every_days:
+    name: Vážit po (dnech)
+    description: Zvíře, které tolik dní nikdo nezvážil, dostane připomínku. 0 připomínky vážení vypne.
   cricket_max_age_days:
     name: Max. stáří dávky cvrčků (dny)
     description: Starší skladované dávky cvrčků se označí varováním.

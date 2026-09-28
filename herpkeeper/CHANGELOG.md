@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.0.37
+
+**Česky**
+
+- **Připomínky a notifikace do telefonu přes Home Assistant.** Nová obrazovka
+  Připomínky ukazuje, co je na řadě: zvířata ke krmení, zvířata dlouho
+  nevážená, údržbu, snůšky tři dny před oknem líhnutí, velikosti krmiva pod
+  hranicí nebo v nesouladu a starou dávku cvrčků. To všechno se počítá ze
+  záznamů, nic z toho se neukládá.
+- **Vlastní připomínky**: veterinář ve čtvrtek, zářivka k objednání. Jednou,
+  nebo opakovaně po zadaném počtu dní, ke zvířeti, nebo k ničemu konkrétnímu.
+  Opakovaná se po odškrtnutí posune o celé kroky od svého termínu. Připomínky,
+  které už jsou na řadě, se ukazují i na přehledu.
+- **Notifikace**: s vyplněnou volbou `notify_service` odejde každé ráno
+  v `notify_time` (výchozí 08:00) jedna zpráva se vším novým; vlastní
+  připomínky přijdou ve svůj čas. Každá věc odejde jednou – totéž zvíře se
+  stejným termínem podruhé ne, nový termín ano. Velikost krmiva, která dojde
+  znovu po doplnění, je znovu zpráva. Klepnutí otevře panel. Tlačítko „Poslat
+  zkušební notifikaci“ hned ukáže, jestli služba funguje. Bez služby se nic
+  neposílá a vše je vidět jen v panelu.
+- Nové volby `notify_time` a `weigh_every_days` (výchozí 30 dní, 0 připomínky
+  vážení vypne). Název služby jde zadat s `notify.` i bez něj.
+- Karta zvířete byla na telefonu širší než obrazovka (430 px na 390 px) už
+  od dřívějších verzí; stránka teď drží šířku displeje.
+- Migrace 0012: připomínka nemusí patřit zvířeti ani místu, nová tabulka
+  odeslaných notifikací.
+
+**English**
+
+- **Reminders and notifications to your phone through Home Assistant.** A new
+  Reminders screen shows what is due: animals to feed, animals not weighed for
+  a while, upkeep, clutches three days before their hatching window, feeder
+  sizes below their threshold or counting below zero, and an old batch of
+  crickets. All of it is worked out from the records; none of it is stored.
+- **Your own reminders**: the vet on Thursday, a tube to order. Once, or every
+  so many days, about an animal or about nothing in particular. A repeating one
+  moves on by whole steps from its due date when you tick it off. Reminders
+  already due show on the overview too.
+- **Notifications**: with `notify_service` set, one message with everything new
+  goes out every morning at `notify_time` (default 08:00); your own reminders
+  go at their own time. Each thing goes out once – the same animal on the same
+  due date not twice, a new due date again. A feeder size that runs low again
+  after it was topped up is news again. A tap opens the panel. "Send a test
+  notification" shows at once whether the service works. Without a service
+  nothing is sent and everything is shown in the panel only.
+- New options `notify_time` and `weigh_every_days` (default 30 days, 0 turns
+  weighing reminders off). The service name works with or without `notify.`.
+- The animal card was wider than a phone (430 px on a 390 px screen) since
+  earlier versions; the page now keeps to the width of the display.
+- Migration 0012: a reminder need not belong to an animal or a place, and a
+  new table records the notifications sent.
+
 ## 0.0.36
 
 **Česky**

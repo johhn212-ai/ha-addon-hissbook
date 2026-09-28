@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.36\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 22:23+0000\n"
+"POT-Creation-Date: 2026-09-28 22:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -759,6 +759,67 @@ msgid ""
 " {available} mm."
 msgstr ""
 
+msgid "Say what the reminder is about, in at most 200 characters."
+msgstr ""
+
+msgid "Pick the day it is due."
+msgstr ""
+
+msgid "A time is written as hours and minutes, like 08:30."
+msgstr ""
+
+msgid "Repeat every 1 to 365 days, or leave it empty."
+msgstr ""
+
+msgid "Pick an animal from the list, or none."
+msgstr ""
+
+msgid "due today"
+msgstr ""
+
+#, python-format
+msgid "overdue since %(day)s"
+msgstr ""
+
+#, python-format
+msgid "Feed %(animal)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "Weigh %(animal)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "See to %(part)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "The clutch of %(female)s may hatch from %(day)s"
+msgstr ""
+
+#, python-format
+msgid "%(size)s counts to %(count)s; count the box"
+msgstr ""
+
+#, python-format
+msgid "%(size)s is running low: %(count)s left, the threshold is %(least)s"
+msgstr ""
+
+#, python-format
+msgid "The oldest batch of %(name)s is %(num)s day old"
+msgid_plural "The oldest batch of %(name)s is %(num)s days old"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "…and %(num)s more in the panel"
+msgid_plural "…and %(num)s more in the panel"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "HerpKeeper reminders"
+msgstr ""
+
 msgid "Enter a number, a decimal point is allowed."
 msgstr ""
 
@@ -791,6 +852,9 @@ msgstr ""
 msgid "{low} to {high}"
 msgstr ""
 
+msgid "A test notification. If you can read this, reminders will reach you."
+msgstr ""
+
 msgid "Animals"
 msgstr ""
 
@@ -798,6 +862,9 @@ msgid "Housing"
 msgstr ""
 
 msgid "Upkeep"
+msgstr ""
+
+msgid "Reminders"
 msgstr ""
 
 msgid "Feeders"
@@ -830,6 +897,15 @@ msgid_plural "%(occupied)s of %(count)s places taken"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Your reminders"
+msgstr ""
+
+msgid "Everything"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
 msgid "Reading wrong now"
 msgstr ""
 
@@ -840,9 +916,6 @@ msgid "too high"
 msgstr ""
 
 msgid "Due to be seen to"
-msgstr ""
-
-msgid "Everything"
 msgstr ""
 
 msgid "Outgrown its place"
@@ -3149,6 +3222,91 @@ msgstr ""
 msgid "%(count)s weighings, %(change)s g since the first."
 msgstr ""
 
+msgid "Feeder stock"
+msgstr ""
+
+msgid "Old crickets"
+msgstr ""
+
+msgid "To weigh"
+msgstr ""
+
+msgid "Done, next turn"
+msgstr ""
+
+msgid "Delete this reminder?"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+#, python-format
+msgid ""
+"Notifications go through notify.%(service)s at the morning time set in "
+"the options; your own reminders at their time."
+msgstr ""
+
+msgid ""
+"No notify service is set in the add-on options, so reminders are shown "
+"only here."
+msgstr ""
+
+msgid "Send a test notification"
+msgstr ""
+
+msgid ""
+"Home Assistant took the test notification. If it does not arrive, check "
+"the notify service in Home Assistant."
+msgstr ""
+
+msgid ""
+"No notify service is set. Put its name, such as mobile_app_your_phone, "
+"into the add-on options."
+msgstr ""
+
+msgid ""
+"The notify service in the options is not a name Home Assistant uses. Copy"
+" it from Developer tools, Actions, notify."
+msgstr ""
+
+msgid "The add-on has no access to Home Assistant, so it cannot send anything."
+msgstr ""
+
+msgid "Home Assistant did not take the notification. The add-on log says why."
+msgstr ""
+
+msgid "Reminder saved."
+msgstr ""
+
+msgid "Due now"
+msgstr ""
+
+msgid "Nothing is due."
+msgstr ""
+
+msgid ""
+"Nothing written down yet. The vet on Thursday, a tube to order: write it "
+"below."
+msgstr ""
+
+msgid "New reminder"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Repeat every (days)"
+msgstr ""
+
+msgid "Animal"
+msgstr ""
+
+msgid "Without a time it is due at the morning time set in the options."
+msgstr ""
+
+msgid "Save reminder"
+msgstr ""
+
 #, python-format
 msgid "%(count)s part is overdue"
 msgid_plural "%(count)s parts are overdue"
@@ -3160,9 +3318,6 @@ msgid "%(count)s part falls due within %(days)s days"
 msgid_plural "%(count)s parts fall due within %(days)s days"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Nothing is due."
-msgstr ""
 
 msgid "That date is not one this can be recorded on."
 msgstr ""
