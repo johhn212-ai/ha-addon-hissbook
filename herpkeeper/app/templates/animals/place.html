@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% macro verdict_note(verdict) %}
+{% if verdict.too_small %}
+<span class="chip small warn-high">{{ _("Too small") }}</span>
+{% elif verdict.code == 'no_floor' %}
+<span class="chip small">{{ _("Floor not measured") }}</span>
+{% endif %}
+{% endmacro %}
+
+{% macro needed(verdict) %}
+{% if verdict.need.long_mm and verdict.need.short_mm %}
+{{ _("The rule asks for %(long)s × %(short)s mm", long=verdict.need.long_mm, short=verdict.need.short_mm) }}
+{% elif verdict.need.area_cm2 %}
+{{ _("The rule asks for %(area)s cm²", area=verdict.need.area_cm2) }}
+{% endif %}
+{% endmacro %}
+
+{% block title %}{{ animal.uid }} · {{ _("Move") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.name or animal.uid }}</a>
+    </p>
+    <h1>{{ _("Move") }}</h1>
+    <p class="subtitle">
+      <span class="uid">{{ animal.uid }}</span>
+      {% if current %}
+      <span class="muted">{{ _("now in %(place)s", place=current.name) }}</span>
+      {% else %}
+      <span class="muted">{{ _("not in any place") }}</span>
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure == 'same_place' %}{{ _("The animal is already there.") }}
+    {% elif failure == 'too_small' %}{{ _("This place is too small for the animal, and the rule for this species is one you asked to have enforced.") }}
+    {% elif failure == 'gone' %}{{ _("That place no longer exists.") }}
+    {% else %}{{ _("The move could not be recorded.") }}{% endif %}
+  </span>
+</div>
+{% endif %}
+
+{% if warned %}
+{% set caution = verdicts.get(warned) %}
+<div class="inline-error" role="alert">
+  <span>
+    {{ _("This place is smaller than the rule asks for.") }}
+    {% if caution %}
+    {{ needed(caution) }}{% if caution.floor.known %} · {{ _("it is %(long)s × %(short)s mm", long=caution.floor.long_mm, short=caution.floor.short_mm) }}{% endif %}.
+    {% endif %}
+    {{ _("Press Move again to record it anyway.") }}
+  </span>
+</div>
+{% endif %}
+
+<form class="panel grid move-form" method="post" action="{{ path('placement_move', animal_id=animal.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if warned %}<input type="hidden" name="confirm" value="1">{% endif %}
+
+  <label class="field-row">
+    <span>{{ _("Where to") }}</span>
+    {# Nothing is chosen to begin with. A list whose first entry takes the
+       animal out of the housing would do that to anybody who presses the
+       button without reading it. #}
+    <select class="field" name="enclosure_id" required>
+      <option value="" disabled {% if not warned %}selected{% endif %}>{{ _("Choose a place") }}</option>
+      {% for place in places %}
+      {% set verdict = verdicts.get(place.id) %}
+      {% if not (current and place.id == current.id) %}
+      <option value="{{ place.id }}" {% if warned == place.id %}selected{% endif %}>
+        {{ place.name }}{% if where[place.id] %} · {{ where[place.id] }}{% endif %}{% if place.id in occupied %} · {{ _("occupied") }}{% endif %}{% if verdict and verdict.too_small %} · {{ _("too small") }}{% endif %}
+      </option>
+      {% endif %}
+      {% endfor %}
+      <option value="none">{{ _("Nowhere — take it out of the housing") }}</option>
+    </select>
+  </label>
+
+  <label class="field-row">
+    <span>{{ _("Why") }}</span>
+    <select class="field" name="reason">
+      {% for reason in reasons %}
+      <option value="{{ reason.value }}" {% if reason.value == 'move' %}selected{% endif %}>{{ placement_reason_label(reason) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label class="field-row">
+    <span>{{ _("Note") }}</span>
+    <input class="field" type="text" name="note" maxlength="200">
+  </label>
+
+  <button class="button" type="submit">{{ _("Move") }}</button>
+</form>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("What the rule says") }}</h2>
+    {% set here = verdicts.get(current.id) if current else none %}
+    {% if here and here.rule %}
+    <dl class="facts">
+      <div>
+        <dt>{{ _("Rule") }}</dt>
+        <dd>{{ here.rule.name_i18n.get(lang) or here.rule.name_i18n.get('en') }}</dd>
+      </div>
+      <div>
+        <dt>{{ _("Asks for") }}</dt>
+        <dd>{{ needed(here) }}{% if here.need.from_length %} <span class="muted">{{ _("from the last length measured") }}</span>{% endif %}</dd>
+      </div>
+      <div>
+        <dt>{{ _("This place") }}</dt>
+        <dd>
+          {% if here.floor.known %}
+          {{ here.floor.long_mm }} × {{ here.floor.short_mm }} mm
+          <span class="muted">({{ here.floor.area_cm2 }} cm²)</span>
+          {% else %}<span class="muted">{{ _("not measured") }}</span>{% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>{{ _("Verdict") }}</dt>
+        <dd>
+          {% if here.fits %}{{ _("Big enough") }}
+          {% elif here.too_small %}<span class="reading high">{{ _("Too small") }}</span>
+          {% else %}<span class="muted">{{ _("Not known") }}</span>{% endif %}
+        </dd>
+      </div>
+    </dl>
+    {% elif here and here.code == 'no_size' %}
+    <p class="muted">{{ _("No weight and no length are on record, so no rule can be matched. Record a weighing and this will answer.") }}</p>
+    {% else %}
+    <p class="muted">{{ _("No housing rule is set for this species.") }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Where it has been") }}</h2>
+    {% if history %}
+    <ul class="timeline">
+      {% for entry in history %}
+      <li>
+        <span class="when uid">{{ format_datetime(entry.moved_at, 'short') }}</span>
+        <span class="what">
+          <span class="chip small">{{ placement_reason_label(entry.reason) }}</span>
+          {% set place = places | selectattr('id', 'equalto', entry.enclosure_id) | first %}
+          {% if place %}{{ place.name }}{% else %}<span class="muted">{{ _("out of the housing") }}</span>{% endif %}
+          {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _("No move is on record.") }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

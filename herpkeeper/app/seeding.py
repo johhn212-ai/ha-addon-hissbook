@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import Inheritance
-from app.models import Gene, NamedCombo, Species
+from app.models import Gene, HousingRule, NamedCombo, Species
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -20,6 +20,7 @@ SEED_DIR: Final[Path] = Path(__file__).parent / "seed"
 SPECIES_FILE: Final[str] = "species.yaml"
 GENES_FILE: Final[str] = "genes.yaml"
 NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
+HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
 
 
 class SeedError(RuntimeError):
@@ -35,6 +36,8 @@ class SeedReport:
     genes_added: int = 0
     genes_updated: int = 0
     combos_added: int = 0
+    rules_added: int = 0
+    rules_updated: int = 0
 
     @property
     def changed(self) -> bool:
@@ -45,6 +48,8 @@ class SeedReport:
             or self.genes_added
             or self.genes_updated
             or self.combos_added
+            or self.rules_added
+            or self.rules_updated
         )
 
 
@@ -146,12 +151,59 @@ def _apply_named_combos(session: Session, data: dict[str, list[dict[str, Any]]])
     return added
 
 
+# Written out rather than taken from the row, so a key the seed file does not
+# name is cleared on an animal a previous edition of the seed gave it to.
+RULE_FIELDS: Final[tuple[str, ...]] = (
+    "weight_from_g",
+    "weight_to_g",
+    "length_from_mm",
+    "length_to_mm",
+    "min_width_mm",
+    "min_depth_mm",
+    "length_factor_tenths",
+    "width_factor_tenths",
+    "min_floor_area_cm2",
+    "notes",
+)
+
+
+def _apply_housing_rules(
+    session: Session, data: dict[str, list[dict[str, Any]]]
+) -> tuple[int, int]:
+    added = updated = 0
+    for species_code, rows in data.items():
+        species = session.scalar(select(Species).where(Species.code == species_code))
+        if species is None:
+            message = f"The housing rule seed names an unknown species: {species_code}"
+            raise SeedError(message)
+        for row in rows:
+            rule = session.scalar(
+                select(HousingRule).where(
+                    HousingRule.species_id == species.id, HousingRule.code == row["code"]
+                )
+            )
+            values: dict[str, Any] = {field: row.get(field) for field in RULE_FIELDS}
+            values["name_i18n"] = row["name"]
+            values["strict"] = bool(row.get("strict", False))
+            if rule is None:
+                session.add(HousingRule(species_id=species.id, code=row["code"], **values))
+                added += 1
+                continue
+            if any(getattr(rule, key) != value for key, value in values.items()):
+                for key, value in values.items():
+                    setattr(rule, key, value)
+                updated += 1
+    session.flush()
+    return added, updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
     species_added, species_updated = _apply_species(session, _read(SPECIES_FILE, source))
     genes_added, genes_updated = _apply_genes(session, _read(GENES_FILE, source))
     combos_added = _apply_named_combos(session, _read(NAMED_COMBOS_FILE, source))
+    rules_added, rules_updated = _apply_housing_rules(session, _read(HOUSING_RULES_FILE, source))
 
     report = SeedReport(
         species_added=species_added,
@@ -159,6 +211,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         genes_added=genes_added,
         genes_updated=genes_updated,
         combos_added=combos_added,
+        rules_added=rules_added,
+        rules_updated=rules_updated,
     )
     if report.changed:
         _LOGGER.info(
@@ -169,6 +223,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "genes_added": genes_added,
                 "genes_updated": genes_updated,
                 "combos_added": combos_added,
+                "rules_added": rules_added,
+                "rules_updated": rules_updated,
             },
         )
     return report

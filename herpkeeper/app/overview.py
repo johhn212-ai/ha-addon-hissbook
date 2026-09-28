@@ -25,6 +25,7 @@ from app.entities import resolve_for_enclosure
 from app.enums import AnimalStatus, EventType, PairingStatus
 from app.ha_client import HomeAssistant, get_client
 from app.models import Animal, BackupRun, Cabinet, Enclosure, Event, Pairing, Rack, Species
+from app.placement import Outgrown, outgrown
 from app.readings import Reading, readings_for
 
 # An animal whose status says it is not being kept for feeding is not overdue.
@@ -87,6 +88,7 @@ class Overview:
     season: str = ""
     pairings: list[Pairing] = field(default_factory=list)
     hatching: list[Countdown] = field(default_factory=list)
+    outgrown: list[Outgrown] = field(default_factory=list)
 
     @property
     def free(self) -> int:
@@ -202,6 +204,7 @@ def build(
             )
         ),
         hatching=[countdown(clutch, day) for clutch in incubating(session)],
+        outgrown=outgrown(session),
     )
 
 

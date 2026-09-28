@@ -1,18 +1,18 @@
 {% macro upload_form(animal, kinds) %}
-<form class="media-upload" method="post" enctype="multipart/form-data"
+<form class="media-upload grid" method="post" enctype="multipart/form-data"
       action="{{ path('media_upload', animal_id=animal.id) }}">
   {# The token comes first on purpose: the request guard reads only the head of
      a multipart body, and a token behind a fifteen megabyte file is a token
      nobody finds. #}
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-  <label class="field">
+  <label class="field-row">
     <span>{{ _("File") }}</span>
-    <input type="file" name="file" required
+    <input class="field" type="file" name="file" required
            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,application/pdf">
   </label>
-  <label class="field">
+  <label class="field-row">
     <span>{{ _("What it is") }}</span>
-    <select name="kind">
+    <select class="field" name="kind">
       {% for kind in kinds %}
       <option value="{{ kind.value }}">{{ document_kind_label(kind) }}</option>
       {% endfor %}
@@ -93,15 +93,19 @@
   <ul class="files">
     {% for shown in documents %}
     <li>
-      <span class="chip small">{{ document_kind_label(shown.document.kind) }}</span>
-      {% if shown.present %}
-      <a href="{{ path('media_file', document_id=shown.document.id) }}" target="_blank" rel="noopener">{{ shown.document.original_name }}</a>
-      {% else %}
-      <span class="muted">{{ shown.document.original_name }}</span>
-      <span class="chip small missing">{{ _("Not on the share") }}</span>
-      {% endif %}
-      <span class="muted when">{{ format_date(shown.document.created_at, 'short') }}</span>
-      {{ remove_button(shown) }}
+      <span class="file-name">
+        <span class="chip small">{{ document_kind_label(shown.document.kind) }}</span>
+        {% if shown.present %}
+        <a href="{{ path('media_file', document_id=shown.document.id) }}" target="_blank" rel="noopener">{{ shown.document.original_name }}</a>
+        {% else %}
+        <span class="muted">{{ shown.document.original_name }}</span>
+        <span class="chip small missing">{{ _("Not on the share") }}</span>
+        {% endif %}
+      </span>
+      <span class="file-side">
+        <span class="muted when">{{ format_date(shown.document.created_at, 'short') }}</span>
+        {{ remove_button(shown) }}
+      </span>
     </li>
     {% endfor %}
   </ul>

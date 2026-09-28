@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import media
+from app import media, placement
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
@@ -216,6 +216,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     # Asked once per screen. Reading the gallery without it would stat every
     # file against a share that may be asleep.
     share = media.share_ready()
+    where = session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None
     context = {
         "animal": animal,
         "species": session.get(Species, animal.species_id),
@@ -226,6 +227,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
         "chart": weight_chart(weight_series(session, animal.id)),
         "recent": list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS))),
+        "fit": placement.judge(session, animal, where) if where is not None else None,
         "share_ready": share,
         "photos": media.photos_for(session, animal.id) if share else [],
         "papers": media.papers_for(session, animal.id) if share else [],

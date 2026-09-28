@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.16\n"
+"Project-Id-Version: HerpKeeper 0.0.17\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 02:40+0200\n"
+"POT-Creation-Date: 2026-09-28 03:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -519,6 +519,12 @@ msgstr ""
 msgid "too high"
 msgstr ""
 
+msgid "Outgrown its place"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
 msgid "To feed"
 msgstr ""
 
@@ -681,6 +687,9 @@ msgstr ""
 msgid "Not assigned"
 msgstr ""
 
+msgid "Too small"
+msgstr ""
+
 msgid "Parents"
 msgstr ""
 
@@ -785,6 +794,107 @@ msgid "Try a wider filter, or clear the filters."
 msgstr ""
 
 msgid "Add the first animal and it will show up here."
+msgstr ""
+
+msgid "Floor not measured"
+msgstr ""
+
+#, python-format
+msgid "The rule asks for %(long)s × %(short)s mm"
+msgstr ""
+
+#, python-format
+msgid "The rule asks for %(area)s cm²"
+msgstr ""
+
+#, python-format
+msgid "now in %(place)s"
+msgstr ""
+
+msgid "not in any place"
+msgstr ""
+
+msgid "The animal is already there."
+msgstr ""
+
+msgid ""
+"This place is too small for the animal, and the rule for this species is "
+"one you asked to have enforced."
+msgstr ""
+
+msgid "That place no longer exists."
+msgstr ""
+
+msgid "The move could not be recorded."
+msgstr ""
+
+msgid "This place is smaller than the rule asks for."
+msgstr ""
+
+#, python-format
+msgid "it is %(long)s × %(short)s mm"
+msgstr ""
+
+msgid "Press Move again to record it anyway."
+msgstr ""
+
+msgid "Where to"
+msgstr ""
+
+msgid "Choose a place"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "too small"
+msgstr ""
+
+msgid "Nowhere — take it out of the housing"
+msgstr ""
+
+msgid "Why"
+msgstr ""
+
+msgid "What the rule says"
+msgstr ""
+
+msgid "Rule"
+msgstr ""
+
+msgid "Asks for"
+msgstr ""
+
+msgid "from the last length measured"
+msgstr ""
+
+msgid "This place"
+msgstr ""
+
+msgid "not measured"
+msgstr ""
+
+msgid "Verdict"
+msgstr ""
+
+msgid "Big enough"
+msgstr ""
+
+msgid ""
+"No weight and no length are on record, so no rule can be matched. Record "
+"a weighing and this will answer."
+msgstr ""
+
+msgid "No housing rule is set for this species."
+msgstr ""
+
+msgid "Where it has been"
+msgstr ""
+
+msgid "out of the housing"
+msgstr ""
+
+msgid "No move is on record."
 msgstr ""
 
 msgid "Clutch"

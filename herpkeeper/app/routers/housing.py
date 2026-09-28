@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
+from app import placement
 from app.db import get_db_session
 from app.drawing import cabinet_drawing, rack_drawing
 from app.entities import resolve_for_enclosure
@@ -249,6 +250,7 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "enclosure": enclosure,
         "floor_area_cm2": area_cm2(floor_width, floor_depth),
         "animal": animal,
+        "fit": placement.judge(session, animal, enclosure) if animal is not None else None,
         "species": session.get(Species, animal.species_id) if animal is not None else None,
         "rack": rack,
         "cabinet": cabinet,
