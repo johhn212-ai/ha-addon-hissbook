@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import diet, feeding, media, placement, plants
+from app import diet, feeding, media, pedigree, placement, plants
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
@@ -275,6 +275,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "morph": compose_morph_name(carried, combos),
         "sire": session.get(Animal, animal.sire_id) if animal.sire_id else None,
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
+        "pedigree": pedigree.of(session, animal),
         "chart": weight_chart(weight_series(session, animal.id)),
         "recent": recent,
         "fit": placement.judge(session, animal, where) if where is not None else None,

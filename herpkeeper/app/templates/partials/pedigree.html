@@ -1,0 +1,38 @@
+{# Three generations back: two, four and eight places. The grid flows down each
+   column before it moves right, so a parent spans the rows its own ancestors
+   take up, and no cell has to be told where it sits. #}
+{% macro chart(pedigree) %}
+<section class="panel">
+  <h2>{{ _("Pedigree") }}</h2>
+  <div class="pedigree-head" aria-hidden="true">
+    <span>{{ _("Parents") }}</span>
+    <span>{{ _("Grandparents") }}</span>
+    <span>{{ _("Great-grandparents") }}</span>
+  </div>
+  <div class="pedigree">
+    {% for row in pedigree.generations %}
+    {% set generation = loop.index %}
+    {% for slot in row %}
+    <div class="pg-slot pg-g{{ generation }}{% if not slot.known %} is-unknown{% endif %}">
+      <span class="pg-role">{% if slot.sire %}{{ _("Sire") }}{% else %}{{ _("Dam") }}{% endif %}</span>
+      {% if slot.animal %}
+      {% if slot.listed %}
+      <a class="uid" href="{{ path('animals_detail', animal_id=slot.animal.id) }}">{{ slot.animal.uid }}</a>
+      {% else %}
+      <span class="uid">{{ slot.animal.uid }}</span>
+      {% endif %}
+      {% if slot.animal.name %}<span class="pg-name">{{ slot.animal.name }}</span>{% endif %}
+      {% if slot.morph %}<span class="pg-morph">{{ slot.morph }}</span>{% endif %}
+      {% if slot.repeats > 1 %}<span class="chip small warn-high">{{ _("%(count)s× in this pedigree", count=slot.repeats) }}</span>{% endif %}
+      {% else %}
+      <span class="pg-unknown">{{ _("unknown") }}</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+  {% if pedigree.repeated %}
+  <p class="muted">{{ _("An animal in more than one place means line breeding, or a parent recorded wrongly.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}
