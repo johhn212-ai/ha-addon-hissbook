@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 02:40+0200\n"
+"POT-Creation-Date: 2026-09-28 03:29+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -514,6 +514,12 @@ msgstr "moc nízko"
 msgid "too high"
 msgstr "moc vysoko"
 
+msgid "Outgrown its place"
+msgstr "Nestačí jim místo"
+
+msgid "Move"
+msgstr "Přesunout"
+
 msgid "To feed"
 msgstr "Ke krmení"
 
@@ -676,6 +682,9 @@ msgstr "Umístění"
 msgid "Not assigned"
 msgstr "Nepřiřazeno"
 
+msgid "Too small"
+msgstr "Příliš malé"
+
 msgid "Parents"
 msgstr "Rodiče"
 
@@ -779,6 +788,103 @@ msgstr "Zkuste širší filtr, nebo filtry zrušte."
 
 msgid "Add the first animal and it will show up here."
 msgstr "Přidejte první zvíře a objeví se tady."
+
+msgid "Floor not measured"
+msgstr "Podlaha nezměřena"
+
+#, python-format
+msgid "The rule asks for %(long)s × %(short)s mm"
+msgstr "Pravidlo chce %(long)s × %(short)s mm"
+
+#, python-format
+msgid "The rule asks for %(area)s cm²"
+msgstr "Pravidlo chce %(area)s cm²"
+
+#, python-format
+msgid "now in %(place)s"
+msgstr "nyní v %(place)s"
+
+msgid "not in any place"
+msgstr "bez umístění"
+
+msgid "The animal is already there."
+msgstr "Zvíře už tam je."
+
+msgid "This place is too small for the animal, and the rule for this species is one you asked to have enforced."
+msgstr "Tohle místo je pro zvíře malé a pravidlo pro tento druh je označené jako závazné."
+
+msgid "That place no longer exists."
+msgstr "Takové místo už neexistuje."
+
+msgid "The move could not be recorded."
+msgstr "Přesun se nepodařilo zapsat."
+
+msgid "This place is smaller than the rule asks for."
+msgstr "Tohle místo je menší, než pravidlo chce."
+
+#, python-format
+msgid "it is %(long)s × %(short)s mm"
+msgstr "je %(long)s × %(short)s mm"
+
+msgid "Press Move again to record it anyway."
+msgstr "Dalším stiskem Přesunout se zapíše i tak."
+
+msgid "Where to"
+msgstr "Kam"
+
+msgid "Choose a place"
+msgstr "Vyber místo"
+
+msgid "occupied"
+msgstr "obsazeno"
+
+msgid "too small"
+msgstr "malé"
+
+msgid "Nowhere — take it out of the housing"
+msgstr "Nikam – vyřadit z ustájení"
+
+msgid "Why"
+msgstr "Proč"
+
+msgid "What the rule says"
+msgstr "Co říká pravidlo"
+
+msgid "Rule"
+msgstr "Pravidlo"
+
+msgid "Asks for"
+msgstr "Vyžaduje"
+
+msgid "from the last length measured"
+msgstr "z poslední naměřené délky"
+
+msgid "This place"
+msgstr "Tohle místo"
+
+msgid "not measured"
+msgstr "nezměřeno"
+
+msgid "Verdict"
+msgstr "Závěr"
+
+msgid "Big enough"
+msgstr "Dost velké"
+
+msgid "No weight and no length are on record, so no rule can be matched. Record a weighing and this will answer."
+msgstr "Není zapsaná váha ani délka, takže nelze vybrat pravidlo. Zapiš vážení a odpověď se objeví."
+
+msgid "No housing rule is set for this species."
+msgstr "Pro tento druh není nastavené žádné pravidlo ustájení."
+
+msgid "Where it has been"
+msgstr "Kde bylo"
+
+msgid "out of the housing"
+msgstr "mimo ustájení"
+
+msgid "No move is on record."
+msgstr "Žádný přesun není zapsaný."
 
 msgid "Clutch"
 msgstr "Snůška"

@@ -32,6 +32,15 @@
         <span class="uid">{{ animal.uid }}</span>
         <span class="muted">{{ sex_label(animal.sex) }} · {{ status_label(animal.status) }}{% if species %} · {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}{% endif %}</span>
       </a>
+      {% if fit and fit.too_small %}
+      <div class="inline-error" role="status">
+        <span>
+          {{ _("This place is smaller than the rule asks for.") }}
+          {% if fit.need.long_mm %}{{ _("The rule asks for %(long)s × %(short)s mm", long=fit.need.long_mm, short=fit.need.short_mm) }}.{% endif %}
+        </span>
+        <a class="button ghost" href="{{ path('placement_form', animal_id=animal.id) }}">{{ _("Move") }}</a>
+      </div>
+      {% endif %}
     </section>
     {% else %}
     <section class="panel">

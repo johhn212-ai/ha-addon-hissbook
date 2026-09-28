@@ -498,18 +498,26 @@ class ClimateTarget(Base):
 
 
 class HousingRule(Base):
-    """How much room a species needs, as the hobby states it.
+    """How much room a species needs at a given size.
 
-    The common form is a multiple of the animal's length by another multiple of
-    it, the eight by four rule among them. Factors are tenths, so six by three
-    is 60 and 30.
+    A rule can say it two ways, and a keeper's records decide which one can
+    actually be used. A band names the weight or the length it covers and the
+    floor that size of animal wants; a factor states the floor as a multiple of
+    the animal's own length, the eight by four rule among them, in tenths, so
+    six by three is 60 and 30.
+
+    The bands matter more than the factors, because a weight is written down at
+    every feed and a length is measured once a year if at all. A rule with
+    factors and no band is a rule that answers "not known" for most of the
+    collection.
     """
 
     __tablename__ = "housing_rule"
     __table_args__ = (
         UniqueConstraint("species_id", "code", name="uq_housing_rule_species_code"),
         CheckConstraint(
-            "length_factor_tenths > 0 AND width_factor_tenths > 0",
+            "(length_factor_tenths IS NULL OR length_factor_tenths > 0)"
+            " AND (width_factor_tenths IS NULL OR width_factor_tenths > 0)",
             name="ck_housing_rule_factors",
         ),
     )
@@ -517,9 +525,19 @@ class HousingRule(Base):
     species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
     code: Mapped[str] = mapped_column(String(32), nullable=False)
     name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
-    length_factor_tenths: Mapped[int] = mapped_column(Integer, nullable=False)
-    width_factor_tenths: Mapped[int] = mapped_column(Integer, nullable=False)
+    # Which animals this rule is about. Both ends are open: a band with no upper
+    # weight is the one the largest animals fall into.
+    weight_from_g: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    weight_to_g: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    length_from_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    length_to_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # What that size of animal wants under it.
+    min_width_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    min_depth_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    length_factor_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    width_factor_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
     min_floor_area_cm2: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # A rule the keeper wants enforced rather than pointed out.
     strict: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 

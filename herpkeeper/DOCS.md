@@ -36,6 +36,24 @@ are, not by what the browser calls them.
 When the share is not reachable the card still works: the gallery says so and the
 upload is refused with a message instead of an error page.
 
+## Where an animal lives
+
+Every move is written down: which place, when, and why — arrival, a grow out, a
+pairing, quarantine, a sale. `Animal.enclosure_id` is only the current answer,
+and the question that matters after a mite outbreak is who was in that box in
+March.
+
+The panel checks the place against the housing rule for the species and says so
+when it is too small, both on the move screen and on the first screen, because
+an animal grows out of its box without anybody moving it. The check is advice,
+not a gate: it is said once and the move goes through on a second press. A rule
+marked **strict** refuses instead, which is what marking it strict is for.
+
+The shipped rules are the minimums the hobby commonly states, keyed on weight
+because a weight is written down at every feed and a length is measured once a
+year if at all. They are defaults — edit them to your own practice. Where no
+weight and no length are on record, nothing is claimed.
+
 ## Housing
 
 A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet. Put the file where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read the housing description** on the Housing screen. Reading the same file again changes nothing, so a correction is made in the file and read in once more.

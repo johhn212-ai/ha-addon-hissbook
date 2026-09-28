@@ -81,7 +81,14 @@
       {% if animal.purchase_price is not none %}
       <div><dt>{{ _("Purchase price") }}</dt><dd>{{ format_money(animal.purchase_price) }}</dd></div>
       {% endif %}
-      <div><dt>{{ _("Enclosure") }}</dt><dd>{% if enclosure %}{{ enclosure.name }}{% else %}<span class="muted">{{ _("Not assigned") }}</span>{% endif %}</dd></div>
+      <div>
+        <dt>{{ _("Enclosure") }}</dt>
+        <dd>
+          {% if enclosure %}{{ enclosure.name }}{% else %}<span class="muted">{{ _("Not assigned") }}</span>{% endif %}
+          {% if fit and fit.too_small %}<span class="chip small warn-high">{{ _("Too small") }}</span>{% endif %}
+          <a class="link" href="{{ path('placement_form', animal_id=animal.id) }}">{{ _("Move") }}</a>
+        </dd>
+      </div>
       <div>
         <dt>{{ _("Parents") }}</dt>
         <dd>

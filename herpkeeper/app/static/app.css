@@ -749,20 +749,128 @@ a { color: var(--sand); }
 .thumb-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
 .thumb-foot .when { font-size: 0.72rem; }
 
-.files { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.45rem; }
-.files li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
-.files .when { font-size: 0.75rem; margin-left: auto; }
-.chip.missing { background: color-mix(in srgb, var(--rust) 18%, transparent); color: var(--rust); }
+/* One document, one row where there is room for one. On a phone the name keeps
+   the line and the date and the button drop below it together, rather than the
+   file name being broken up letter by letter to make everything fit. */
+.files { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.6rem; }
+.files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
 
-.media-upload {
+.files .file-name {
+  flex: 1 1 13rem;
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.6rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-.media-upload .field { flex: 1 1 10rem; }
-.media-upload .button { min-height: 44px; }
-.media-upload .hint { flex: 1 1 100%; margin: 0; font-size: 0.78rem; }
+.files .file-name a, .files .file-name > .muted { min-width: 0; overflow-wrap: break-word; }
+.files .file-side { margin-left: auto; display: flex; align-items: baseline; gap: 0.8rem; }
+.files .when { font-size: 0.75rem; white-space: nowrap; }
+.chip.missing { background: color-mix(in srgb, var(--rust) 18%, transparent); color: var(--rust); }
+
+.media-upload { padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.media-upload .button { min-height: 44px; align-self: end; justify-self: start; }
+.media-upload .hint { grid-column: 1 / -1; margin: 0; font-size: 0.78rem; }
+
+/* The file input is the one control the browser draws for us; its own button
+   is left in place and dressed to match the ones beside it. */
+.media-upload input[type="file"] { font-size: 0.85rem; padding: 0.45rem 0.7rem; }
+
+.media-upload input[type="file"]::file-selector-button {
+  margin-right: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.media-upload input[type="file"]::file-selector-button:hover {
+  background: color-mix(in srgb, var(--sand) 12%, transparent);
+}
+
+/* A reading that is where it should be needs no colour; one that is not does. */
+.reading.low { color: var(--sky); font-weight: 600; }
+.reading.high { color: var(--rust); font-weight: 600; }
+.chip.warn-low { background: color-mix(in srgb, var(--sky) 18%, transparent); color: var(--sky); }
+.chip.warn-high { background: color-mix(in srgb, var(--rust) 20%, transparent); color: var(--rust); }
+
+/* The calculator: the chance is the column the eye goes to. */
+.chance { font-weight: 700; color: var(--fg); }
+
+/* Photographs and paperwork. A picture is the fastest way to tell two young
+   animals of the same morph apart, so the thumbnail is given room on the card
+   rather than tucked into a corner. */
+.card-thumb {
+  display: block;
+  margin: 0.6rem 0 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: var(--raised);
+}
+
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.thumbs {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+
+.thumbs li { display: grid; gap: 0.3rem; }
+
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.thumb-missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-small);
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+}
+
+.thumb-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
+.thumb-foot .when { font-size: 0.72rem; }
+
+/* One document, one row where there is room for one. On a phone the name keeps
+   the line and the date and the button drop below it together, rather than the
+   file name being broken up letter by letter to make everything fit. */
+.files { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.6rem; }
+.files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
+
+.files .file-name {
+  flex: 1 1 13rem;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.files .file-name a, .files .file-name > .muted { min-width: 0; overflow-wrap: break-word; }
+.files .file-side { margin-left: auto; display: flex; align-items: baseline; gap: 0.8rem; }
+.files .when { font-size: 0.75rem; white-space: nowrap; }
+.chip.missing { background: color-mix(in srgb, var(--rust) 18%, transparent); color: var(--rust); }
+
+/* Moving an animal: three fields and the button on one line where there is
+   room, and the button beside the last field rather than under it. */
+.move-form { align-items: end; }
+.move-form .button { min-height: 44px; }

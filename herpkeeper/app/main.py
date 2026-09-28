@@ -26,6 +26,7 @@ from app.routers import events as events_router
 from app.routers import genetics as genetics_router
 from app.routers import housing as housing_router
 from app.routers import media as media_router
+from app.routers import moves as moves_router
 from app.seeding import load_seed
 from app.settings import get_settings
 from app.templating import STATIC_DIR, build_templates
@@ -90,6 +91,7 @@ def create_app() -> FastAPI:
     application.include_router(genetics_router.router)
     application.include_router(breeding_router.router)
     application.include_router(media_router.router)
+    application.include_router(moves_router.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:

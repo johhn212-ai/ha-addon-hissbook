@@ -35,6 +35,27 @@
 </section>
 {% endif %}
 
+{% if view.outgrown %}
+<section class="panel">
+  <h2>{{ _("Outgrown its place") }}</h2>
+  <ul class="timeline full">
+    {% for item in view.outgrown %}
+    <li>
+      <span class="what">
+        <a href="{{ path('animals_detail', animal_id=item.animal.id) }}">{{ item.animal.name or item.animal.uid }}</a>
+        <span class="muted">· {{ item.enclosure.name }}</span>
+      </span>
+      <span class="uid muted">
+        {% if item.verdict.floor.known %}{{ item.verdict.floor.long_mm }} × {{ item.verdict.floor.short_mm }}{% endif %}
+        {% if item.verdict.need.long_mm %}→ {{ item.verdict.need.long_mm }} × {{ item.verdict.need.short_mm }} mm{% endif %}
+      </span>
+      <a class="link" href="{{ path('placement_form', animal_id=item.animal.id) }}">{{ _("Move") }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <div class="columns">
   <section class="panel">
     <div class="panel-head">

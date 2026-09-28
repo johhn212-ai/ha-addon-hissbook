@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.17
+
+- Moving an animal from the screen. Every move is written down with the reason
+  for it - arrival, a grow out, a pairing, quarantine, a sale - because the
+  pointer on the animal only says where it is now, and the question after a
+  mite outbreak is who was in that box in March.
+- The place is checked against the housing rule for the species. It is said
+  once, plainly, and the move then goes through on a second press: the keeper
+  is looking at the animal and the table is not. A rule marked strict refuses
+  instead, which is what marking it strict is for.
+- The first screen asks about an animal that has outgrown its box, because that
+  happens on its own without anybody moving anything.
+- Housing rules can now be written as a band - this weight, this much floor -
+  and not only as a multiple of the animal's length. A weight is written down at
+  every feed; a length is measured once a year if at all, so a rule that can
+  only be applied to a length answers "not known" for most of a collection.
+  Rules for the three shipped species come with the add-on as the minimums the
+  hobby states, to be edited to your own practice.
+- Where no weight and no length are on record, nothing is claimed. An empty
+  answer is better than a reassuring one.
+- Fixed: the captions on the new animal form sat beside their fields instead of
+  above them. A rule added in 0.0.16 for the upload form redefined a class the
+  rest of the forms were already using.
+
 ## 0.0.16
 
 - Photographs and paperwork on the animal's card. A photograph is converted to

@@ -1,0 +1,108 @@
+# How much floor an animal of a given size wants, per species.
+#
+# These are the minimums the hobby commonly states, not law and not a vet's
+# opinion. They are defaults: change them to your own practice, and a rule you
+# want the panel to enforce rather than point out is marked strict.
+#
+# Bands are keyed on weight because a weight is written down at every feed. The
+# upper end of a band is exclusive, so the bands meet without overlapping, and a
+# band with no upper end is the one the largest animals fall into.
+#
+# Floors are the clear inside floor in millimetres: width by depth.
+
+python_regius:
+  - code: hatchling
+    name:
+      en: Hatchling
+      cs: Mládě
+    weight_to_g: 300
+    min_width_mm: 400
+    min_depth_mm: 300
+
+  - code: juvenile
+    name:
+      en: Juvenile
+      cs: Odrostlé mládě
+    weight_from_g: 300
+    weight_to_g: 800
+    min_width_mm: 600
+    min_depth_mm: 400
+
+  - code: subadult
+    name:
+      en: Subadult
+      cs: Subadult
+    weight_from_g: 800
+    weight_to_g: 1500
+    min_width_mm: 900
+    min_depth_mm: 450
+
+  - code: adult
+    name:
+      en: Adult
+      cs: Dospělec
+    weight_from_g: 1500
+    min_width_mm: 1200
+    min_depth_mm: 600
+    notes: >-
+      A large female is comfortable in more than this. The floor and its depth
+      together should come to at least the snake's own length.
+
+pogona_vitticeps:
+  - code: hatchling
+    name:
+      en: Hatchling
+      cs: Mládě
+    weight_to_g: 50
+    min_width_mm: 600
+    min_depth_mm: 300
+
+  - code: juvenile
+    name:
+      en: Juvenile
+      cs: Odrostlé mládě
+    weight_from_g: 50
+    weight_to_g: 250
+    min_width_mm: 900
+    min_depth_mm: 450
+
+  - code: adult
+    name:
+      en: Adult
+      cs: Dospělec
+    weight_from_g: 250
+    min_width_mm: 1200
+    min_depth_mm: 600
+    notes: >-
+      A basking species needs the length for a gradient more than it needs the
+      depth. Longer is better than deeper.
+
+stigmochelys_pardalis:
+  - code: hatchling
+    name:
+      en: Hatchling
+      cs: Mládě
+    weight_to_g: 200
+    min_width_mm: 900
+    min_depth_mm: 450
+
+  - code: juvenile
+    name:
+      en: Juvenile
+      cs: Odrostlé mládě
+    weight_from_g: 200
+    weight_to_g: 2000
+    min_width_mm: 1200
+    min_depth_mm: 600
+
+  - code: adult
+    name:
+      en: Adult
+      cs: Dospělec
+    weight_from_g: 2000
+    min_width_mm: 2400
+    min_depth_mm: 1200
+    notes: >-
+      This species outgrows any indoor enclosure. An adult belongs in a heated
+      pen outdoors for the warm half of the year; what is indoors is where it
+      overwinters.

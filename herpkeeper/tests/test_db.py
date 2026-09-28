@@ -160,3 +160,71 @@ def test_optimistic_locking_detects_a_concurrent_change(seeded_session: Session)
 
     with pytest.raises(StaleDataError):
         seeded_session.commit()
+
+
+def test_a_rule_written_before_the_bands_survives_the_upgrade(isolated_database: Path) -> None:
+    """A keeper upgrading the add-on must not lose the rules already there.
+
+    The column that held the factors became optional in 0004, which on SQLite
+    means the table is rebuilt. A rebuild that drops rows is the failure mode
+    worth having a test for.
+    """
+    import json
+
+    from alembic import command
+    from alembic.config import Config
+
+    config = Config("alembic.ini")
+    command.upgrade(config, "0003")
+    with get_engine().begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO species (id, code, name_i18n, latin, uid_prefix,"
+                " feed_interval_juvenile_days, feed_interval_adult_days, created_at, updated_at)"
+                " VALUES (1, 'x', :name, 'X', 'X', 7, 14, :now, :now)"
+            ),
+            {"name": json.dumps({"en": "X"}), "now": "2026-01-01 00:00:00"},
+        )
+        connection.execute(
+            text(
+                "INSERT INTO housing_rule (id, species_id, code, name_i18n,"
+                " length_factor_tenths, width_factor_tenths, strict, created_at, updated_at)"
+                " VALUES (1, 1, 'old', :name, 8, 4, 0, :now, :now)"
+            ),
+            {"name": json.dumps({"en": "Eight by four"}), "now": "2026-01-01 00:00:00"},
+        )
+
+    upgrade_to_head()
+
+    with get_engine().connect() as connection:
+        kept = connection.execute(
+            text("SELECT code, length_factor_tenths, min_width_mm FROM housing_rule")
+        ).all()
+    assert kept == [("old", 8, None)]
+
+
+def test_a_rule_can_be_written_with_no_factors_at_all(isolated_database: Path) -> None:
+    """Which is the whole point of 0004: a band states the floor outright."""
+    import json
+
+    upgrade_to_head()
+    with get_engine().begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO species (id, code, name_i18n, latin, uid_prefix,"
+                " feed_interval_juvenile_days, feed_interval_adult_days, created_at, updated_at)"
+                " VALUES (1, 'x', :name, 'X', 'X', 7, 14, :now, :now)"
+            ),
+            {"name": json.dumps({"en": "X"}), "now": "2026-01-01 00:00:00"},
+        )
+        connection.execute(
+            text(
+                "INSERT INTO housing_rule (species_id, code, name_i18n, weight_from_g,"
+                " min_width_mm, min_depth_mm, strict, created_at, updated_at)"
+                " VALUES (1, 'band', :name, 1500, 1200, 600, 0, :now, :now)"
+            ),
+            {"name": json.dumps({"en": "Adult"}), "now": "2026-01-01 00:00:00"},
+        )
+
+    with get_engine().connect() as connection:
+        assert connection.execute(text("SELECT COUNT(*) FROM housing_rule")).scalar() == 1
