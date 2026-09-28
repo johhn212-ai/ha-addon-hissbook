@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 22:38+0000\n"
+"POT-Creation-Date: 2026-09-28 23:00+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -811,6 +811,13 @@ msgstr "%(size)s: podle záznamů %(count)s, spočítejte box"
 #, python-format
 msgid "%(size)s is running low: %(count)s left, the threshold is %(least)s"
 msgstr "%(size)s dochází: zbývá %(count)s, hranice je %(least)s"
+
+#, python-format
+msgid "%(size)s runs out on %(day)s, %(num)s feed short in two weeks"
+msgid_plural "%(size)s runs out on %(day)s, %(num)s feeds short in two weeks"
+msgstr[0] "%(size)s dojde %(day)s, během dvou týdnů chybí na %(num)s krmení"
+msgstr[1] "%(size)s dojde %(day)s, během dvou týdnů chybí na %(num)s krmení"
+msgstr[2] "%(size)s dojde %(day)s, během dvou týdnů chybí na %(num)s krmení"
 
 #, python-format
 msgid "The oldest batch of %(name)s is %(num)s day old"
@@ -2316,12 +2323,85 @@ msgstr "Chováno od"
 msgid "Still going"
 msgstr "Stále běží"
 
+msgid "Feed plan"
+msgstr "Plán krmiva"
+
+#, python-format
+msgid "%(count)s size runs out within two weeks"
+msgid_plural "%(count)s sizes run out within two weeks"
+msgstr[0] "%(count)s velikost dojde do dvou týdnů"
+msgstr[1] "%(count)s velikosti dojdou do dvou týdnů"
+msgstr[2] "%(count)s velikostí dojde do dvou týdnů"
+
+msgid "The litters cover the next two weeks."
+msgstr "Vrhy pokryjí příští dva týdny."
+
+msgid "No animal with rodents as its staple has a size worked out yet."
+msgstr ""
+"Zatím žádné zvíře, které žere hlavně hlodavce, nemá určenou velikost "
+"kořisti."
+
+#, python-format
+msgid ""
+"Rodents only: each animal is fed on its species' interval from its last "
+"feed, one rodent a feed, of the size nearest %(percent)s %% of its last "
+"weighing. Litters are aged day by day; litters not yet born and rodents "
+"bought frozen are not counted."
+msgstr ""
+"Jen hlodavci: každé zvíře se krmí v intervalu svého druhu od posledního "
+"krmení, jeden hlodavec na krmení, ve velikosti nejbližší %(percent)s %% "
+"jeho poslední váhy. Vrhy v plánu stárnou den po dni; nenarozené vrhy a "
+"koupené mražené hlodavce plán nepočítá."
+
+msgid "Sizes"
+msgstr "Velikosti"
+
+msgid "Feeder size"
+msgstr "Velikost krmiva"
+
+msgid "Next 7 days"
+msgstr "Příštích 7 dní"
+
+msgid "Next 14 days"
+msgstr "Příštích 14 dní"
+
+msgid "In the litters today"
+msgstr "Ve vrzích dnes"
+
+msgid "Runs out"
+msgstr "Dojde"
+
+#, python-format
+msgid "%(count)s feed short"
+msgid_plural "%(count)s feeds short"
+msgstr[0] "chybí na %(count)s krmení"
+msgstr[1] "chybí na %(count)s krmení"
+msgstr[2] "chybí na %(count)s krmení"
+
+msgid "Animal"
+msgstr "Zvíře"
+
+msgid "Last weight"
+msgstr "Poslední váha"
+
+msgid "Due in the fortnight"
+msgstr "Krmení během 14 dní"
+
+msgid "Weigh it to work out a size."
+msgstr "Zvažte ho, pak se velikost určí."
+
+msgid "The sizes have no typical weight set."
+msgstr "Velikosti nemají zadanou typickou váhu."
+
 #, python-format
 msgid "%(count)s species is running low"
 msgid_plural "%(count)s species are running low"
 msgstr[0] "U %(count)s druhu je málo krmiva"
 msgstr[1] "U %(count)s druhů je málo krmiva"
 msgstr[2] "U %(count)s druhů je málo krmiva"
+
+msgid "Feed plan for two weeks"
+msgstr "Plán krmiva na dva týdny"
 
 msgid "Old batches"
 msgstr "Staré dávky"
@@ -3467,9 +3547,6 @@ msgstr "Čas"
 
 msgid "Repeat every (days)"
 msgstr "Opakovat po (dnech)"
-
-msgid "Animal"
-msgstr "Zvíře"
 
 msgid "Without a time it is due at the morning time set in the options."
 msgstr "Bez času přijde v ranní čas nastavený ve volbách."

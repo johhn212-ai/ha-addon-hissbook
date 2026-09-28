@@ -67,7 +67,7 @@ Platná verze je v repozitáři. Klíčové body:
 - `homeassistant_api: true`, `hassio_api: true`, `services: [mqtt:want]`
 - `map: [{type: share, read_only: false}]`
 - `backup_pre: python -m app.backup --checkpoint`
-- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`
+- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`, `prey_percent` (pravidlo velikosti kořisti pro plán krmiva, výchozí 10 %)
 - `image` zapnout až od první release z CI; do té doby HA sestavuje image lokálně z Dockerfile.
 
 Dockerfile: `python:3.12-slim`, balíčky `fonts-dejavu-core`, instalace přes `uv sync --frozen --no-dev`, kompilace `.mo` při buildu. Spuštění:
@@ -187,7 +187,7 @@ Geny krajty královské:
 14. Entity HA u boxů a na přehledu, jen čtení: teplota, vlhkost, stav světla, UVB a topení (cache 60 s, timeout 5 s).
 15. Připomínky přes `notify_service`: krmení podle intervalu druhu, vážení, údržba (včetně výměny UVB), blížící se líhnutí (3 dny před oknem), nízká zásoba krmiva a nesoulad, stará dávka cvrčků, vlastní připomínky chovatele. Vypočtené odcházejí jednou notifikací v `notify_time`, vlastní ve svůj čas; každá věc jednou (`sent_notice`, `notified_at`). Obrazovka Připomínky, zkušební notifikace, vlastní připomínky na přehledu.
 16. Publikace entit do HA (§8).
-17. Plán krmiva: týdenní potřeba podle zvířat (interval druhu, velikost kořisti z váhy zvířete podle nastavitelného pravidla) proti zásobě a projekci vrhů mastomysů; upozornění na výpadek dopředu.
+17. Plán krmiva (`app/plan.py`, `/feeders/plan`): potřeba na 7 a 14 dní podle zvířat, jejichž základem jsou hlodavci (interval druhu od posledního přijatého krmení, jeden hlodavec na krmení), velikost kořisti = velikost s typickou váhou nejbližší `prey_percent` % poslední váhy zvířete (shoda → menší); proti vrhům, které v plánu den po dni stárnou, krmí se z nejstaršího vrhu správné velikosti. Nenarozené vrhy a koupené mražené se nepočítají. Výpadek = první den nepokrytého krmení + počet chybějících krmení; výpadek do 14 dní je připomínka (`plan:<velikost>:<den>`).
 18. Rodokmen na kartě zvířete (3 generace).
 
 **Fáze 3**

@@ -29,3 +29,6 @@ configuration:
   cricket_max_age_days:
     name: Max. stáří dávky cvrčků (dny)
     description: Starší skladované dávky cvrčků se označí varováním.
+  prey_percent:
+    name: Velikost kořisti (% váhy zvířete)
+    description: Plán krmiva vybere velikost hlodavce, jejíž typická váha je nejblíž tomuto podílu poslední váhy zvířete. Vaše pravidlo, ne doporučení.

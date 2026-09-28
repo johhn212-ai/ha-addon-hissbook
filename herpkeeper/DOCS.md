@@ -245,12 +245,22 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `notify_time` | When worked-out reminders are sent, `HH:MM`, default `08:00` |
 | `weigh_every_days` | Days without a weighing before an animal gets a reminder, `0` = never |
 | `cricket_max_age_days` | Warning threshold for stored cricket batches |
+| `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
+
+## Feed plan
+
+*Feeders → Feed plan for two weeks* works out what the rodent eaters will need over the next fourteen days and whether your litters cover it.
+
+- Each animal whose staple is rodents is fed on its species' interval (the juvenile one while it is a juvenile), counted from its last accepted feed, one rodent a feed. Never fed, or overdue: today.
+- The size is the one whose typical weight (`unit_weight_g` of the feeder size) is nearest `prey_percent` of the animal's last weighing; on a tie the smaller. An animal never weighed, or sizes without a typical weight, get no size, and the plan says so.
+- The litters are aged day by day through the fortnight, and each feed is taken from the oldest litter that is the right size on that day. Litters not yet born and rodents bought frozen are not counted.
+- For each size: what is wanted in 7 and 14 days, what is in the litters today, and the first day a feed goes uncovered, with how many feeds go short. A shortfall is also a reminder.
 
 ## Reminders
 
 The Reminders screen lists what is due now and what you wrote down yourself.
 
-- **Worked out from the records, never stored:** animals due to be fed, animals not weighed for `weigh_every_days`, upkeep that is due, clutches within three days of their hatching window, feeder sizes running low or counting below zero, and a batch of crickets older than `cricket_max_age_days`.
+- **Worked out from the records, never stored:** animals due to be fed, animals not weighed for `weigh_every_days`, upkeep that is due, clutches within three days of their hatching window, feeder sizes running low or counting below zero, a size the feed plan says runs out within two weeks, and a batch of crickets older than `cricket_max_age_days`.
 - **Your own reminders:** the vet on Thursday, a tube to order. Once or repeating every so many days, about one animal or about nothing in particular. A repeating one moves on by whole steps from its due date when you tick it off.
 
 With `notify_service` set (the name from *Developer tools → Actions*, with or without `notify.`), the add-on sends one notification with everything new at `notify_time`, and your own reminders at their own time. Each thing goes out once: the same animal due on the same day is not sent twice, but a new due date is new. A feeder size that runs low again after it was topped up is news again. A tap on the notification opens the panel. "Send a test notification" on the Reminders screen tells you at once whether the service works.

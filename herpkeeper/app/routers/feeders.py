@@ -10,6 +10,7 @@ crickets.
 from __future__ import annotations
 
 import logging
+from datetime import UTC, datetime
 from http import HTTPStatus
 from typing import Annotated, Any, Final
 
@@ -21,9 +22,10 @@ from starlette.exceptions import HTTPException
 
 from app import feeder_forms as forms
 from app import feeders as service
+from app import plan
 from app.db import get_db_session
 from app.enums import FeederKind, StockReason
-from app.i18n import gettext
+from app.i18n import get_timezone, gettext
 from app.models import Colony, Enclosure, FeederItem, FeederSpecies, Litter
 
 router = APIRouter(prefix="/feeders", tags=["feeders"])
@@ -130,6 +132,17 @@ async def stock_screen(request: Request, session: SessionDep) -> Response:
         request=request,
         name="feeders/stock.html",
         context=_stock_context(session, errors={}),
+    )
+
+
+@router.get("/plan", response_class=HTMLResponse, name="feeders_plan")
+async def plan_screen(request: Request, session: SessionDep) -> Response:
+    """Show the fortnight: what the animals need and when the litters run short."""
+    today = datetime.now(UTC).astimezone(get_timezone()).date()
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="feeders/plan.html",
+        context={"plan": plan.build(session, today)},
     )
 
 
