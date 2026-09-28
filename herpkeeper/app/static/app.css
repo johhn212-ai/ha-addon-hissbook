@@ -919,3 +919,45 @@ a { color: var(--sand); }
 /* An add form's button belongs on its own line, the width of its own words,
    rather than filling a column of the grid the fields sit in. */
 .grid > .button.add { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
+
+/* Labels. The sheet is measured in millimetres because it is going on paper,
+   and the code carries no colour of its own so the same markup is black on a
+   label and legible on a dark screen. */
+.label-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58mm, 1fr));
+  gap: 3mm;
+}
+
+/* A label is a piece of paper, on the screen as well as off it. The colour of
+   a QR code is not a matter of taste: a scanner pointed at a pale code on a
+   dark panel reads an inverted symbol, and most of them will not. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  padding: 3mm;
+  border: 1px solid #c9c4b8;
+  border-radius: var(--radius-small);
+  background: #fff;
+  color: #14181a;
+  break-inside: avoid;
+}
+
+.label-code { width: 22mm; height: 22mm; flex: 0 0 auto; }
+.label-code svg { width: 100%; height: 100%; display: block; }
+.qr-mark { stroke: #000; stroke-width: 1; }
+.label-text { display: grid; gap: 0.5mm; min-width: 0; }
+.label-text .uid { font-size: 3.6mm; font-weight: 700; color: inherit; }
+.label-name { font-family: var(--display); font-size: 3.4mm; overflow-wrap: anywhere; }
+.label-species { color: #5a5347; font-size: 2.8mm; font-style: italic; }
+
+.scan .field { flex: 1 1 14rem; }
+
+@media print {
+  .no-print, .topbar, .footer { display: none !important; }
+  .content { width: auto; padding: 0; }
+  .label-sheet { gap: 2mm; }
+  .label { border-color: #999; }
+  @page { size: A4; margin: 8mm; }
+}

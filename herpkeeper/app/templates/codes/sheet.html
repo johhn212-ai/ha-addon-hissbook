@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Labels") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head no-print">
+  <div>
+    <p class="crumb"><a href="{{ path('animals_list') }}">{{ _("Animals") }}</a></p>
+    <h1>{{ _("Labels") }}</h1>
+    <p class="subtitle">
+      {% trans count=labels|length %}{{ count }} label{% pluralize %}{{ count }} labels{% endtrans %}
+    </p>
+  </div>
+</div>
+
+<form class="filters no-print" method="get" action="{{ path('labels_sheet') }}">
+  <select class="field" name="species_id">
+    <option value="">{{ _("All species") }}</option>
+    {% for species in species_list %}
+    <option value="{{ species.id }}" {% if species.id == species_id %}selected{% endif %}>
+      {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}
+    </option>
+    {% endfor %}
+  </select>
+  <label class="chip toggle{% if everyone %} on{% endif %}">
+    <input type="checkbox" name="all" value="1" {% if everyone %}checked{% endif %}>
+    {{ _("Include sold and deceased") }}
+  </label>
+  <button class="button ghost" type="submit">{{ _("Show") }}</button>
+</form>
+
+{% if labels %}
+<p class="muted no-print">{{ _("Print this page. Every label carries the animal's code, which the box beside the animal list reads back.") }}</p>
+
+<div class="label-sheet">
+  {% for label in labels %}
+  <div class="label">
+    <div class="label-code">{{ label.svg | safe }}</div>
+    <div class="label-text">
+      <span class="uid">{{ label.animal.uid }}</span>
+      {% if label.animal.name %}<span class="label-name">{{ label.animal.name }}</span>{% endif %}
+      {% if label.species %}<span class="label-species">{{ label.species.latin }}</span>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty no-print">
+  <p class="empty-title">{{ _("Nothing to print") }}</p>
+  <p class="muted">{{ _("Add an animal and its label will be here.") }}</p>
+</div>
+{% endif %}
+{% endblock %}

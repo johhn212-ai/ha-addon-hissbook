@@ -22,6 +22,7 @@ from app.logging_setup import configure_logging
 from app.migrate import upgrade_to_head
 from app.routers import animals as animals_router
 from app.routers import breeding as breeding_router
+from app.routers import codes as codes_router
 from app.routers import events as events_router
 from app.routers import genetics as genetics_router
 from app.routers import housing as housing_router
@@ -94,6 +95,7 @@ def create_app() -> FastAPI:
     application.include_router(breeding_router.router)
     application.include_router(media_router.router)
     application.include_router(moves_router.router)
+    application.include_router(codes_router.router)
     application.include_router(places_router.router)
     application.include_router(upkeep_router.router)
 

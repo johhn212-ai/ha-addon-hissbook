@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.21
+
+- Labels. Every animal's identifier prints as a code - HK:PR-0001 - on a sheet
+  laid out for paper, with the identifier, the name and the latin name beside
+  it. A rack of forty tubs all look the same and the identifier written on
+  masking tape wears off.
+- The box beside the animal list reads them back. A hardware scanner types what
+  it reads and presses enter; a phone camera reads the code out to be typed;
+  and HK:PR-0001, hk:pr-0001 and plain PR-0001 are the same code. A barcode off
+  a feed bag says so rather than opening a random animal.
+- The code is the identifier and not a web address on purpose. The add-on's
+  address is the Supervisor's ingress path, which differs on every installation
+  and changes when the add-on is reinstalled, so a sheet printed today would be
+  a sheet of dead links next year.
+- A label is a piece of paper on the screen as well as off it: white with a
+  black code, whatever the theme. A scanner pointed at a pale code on a dark
+  panel reads an inverted symbol and most of them will not.
+
 ## 0.0.20
 
 - Changing a place from its own card. The housing description is how a
