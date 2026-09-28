@@ -23,6 +23,15 @@
   </div>
   <div class="actions">
     <a class="button ghost" href="{{ path('feeders_colony_edit', colony_id=colony.id) }}">{{ _("Change this colony") }}</a>
+    {% if can_delete %}
+    <form method="post" action="{{ path('feeders_colony_delete', colony_id=colony.id) }}"
+          onsubmit="return confirm('{{ _("Take this colony away for good?") }}')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Take it away") }}</button>
+    </form>
+    {% else %}
+    <span class="muted">{{ _("With records kept, a colony can only be closed.") }}</span>
+    {% endif %}
   </div>
 </div>
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 08:32+0000\n"
+"POT-Creation-Date: 2026-09-28 15:12+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -89,6 +89,9 @@ msgstr "Tento vrh patří jiné kolonii."
 
 msgid "Pick whether the animals died or were culled."
 msgstr "Vyberte, jestli zvířata uhynula, nebo byla utracena."
+
+msgid "Something has already been written against this colony, so it can only be closed."
+msgstr "Proti této kolonii už je něco zapsané, takže ji jde jen ukončit."
 
 msgid "Enter a number."
 msgstr "Zadejte číslo."
@@ -1177,6 +1180,15 @@ msgstr "Ukončená"
 
 msgid "Change this colony"
 msgstr "Upravit kolonii"
+
+msgid "Take this colony away for good?"
+msgstr "Opravdu kolonii nenávratně smazat?"
+
+msgid "Take it away"
+msgstr "Smazat kolonii"
+
+msgid "With records kept, a colony can only be closed."
+msgstr "Se zápisy jde kolonii jen ukončit."
 
 msgid "In stock"
 msgstr "Na skladě"
