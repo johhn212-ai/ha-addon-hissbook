@@ -1,0 +1,117 @@
+# The size classes of each feeder species, in the order they are shown in.
+#
+# The rodent ages are the defaults from the specification; adjust them to your
+# own practice, because how quickly a litter reaches the next size depends on
+# the colony. A size with no upper age is the last one: an animal that reaches
+# it stays there.
+#
+# unit_weight_g is a rough guide used when a feed is judged against the weight
+# of the animal. min_stock is the count below which the panel calls the stock
+# low; zero means nothing is ever called low.
+mastomys_natalensis:
+  - size_code: pinky
+    sort_order: 1
+    age_from_days: 0
+    age_to_days: 6
+    unit_weight_g: 3.0
+    min_stock: 0
+    name:
+      en: Pinky
+      cs: Holátko
+
+  - size_code: fuzzy
+    sort_order: 2
+    age_from_days: 7
+    age_to_days: 13
+    unit_weight_g: 7.0
+    min_stock: 0
+    name:
+      en: Fuzzy
+      cs: Chmýřáček
+
+  - size_code: hopper
+    sort_order: 3
+    age_from_days: 14
+    age_to_days: 21
+    unit_weight_g: 15.0
+    min_stock: 0
+    name:
+      en: Hopper
+      cs: Skákavec
+
+  - size_code: weaned
+    sort_order: 4
+    age_from_days: 22
+    age_to_days: 42
+    unit_weight_g: 30.0
+    min_stock: 0
+    name:
+      en: Weaned
+      cs: Odstávče
+
+  - size_code: adult
+    sort_order: 5
+    age_from_days: 43
+    unit_weight_g: 55.0
+    min_stock: 0
+    name:
+      en: Adult mouse
+      cs: Dospělá myš
+
+blaptica_dubia:
+  - size_code: s
+    sort_order: 1
+    unit_weight_g: 0.05
+    min_stock: 0
+    name:
+      en: Small nymph
+      cs: Malá nymfa
+
+  - size_code: m
+    sort_order: 2
+    unit_weight_g: 0.2
+    min_stock: 0
+    name:
+      en: Medium nymph
+      cs: Střední nymfa
+
+  - size_code: l
+    sort_order: 3
+    unit_weight_g: 0.6
+    min_stock: 0
+    name:
+      en: Large nymph
+      cs: Velká nymfa
+
+  - size_code: adult
+    sort_order: 4
+    unit_weight_g: 1.2
+    min_stock: 0
+    name:
+      en: Adult roach
+      cs: Dospělý šváb
+
+cricket:
+  - size_code: small
+    sort_order: 1
+    unit_weight_g: 0.05
+    min_stock: 0
+    name:
+      en: Small cricket
+      cs: Malý cvrček
+
+  - size_code: medium
+    sort_order: 2
+    unit_weight_g: 0.15
+    min_stock: 0
+    name:
+      en: Medium cricket
+      cs: Střední cvrček
+
+  - size_code: adult
+    sort_order: 3
+    unit_weight_g: 0.5
+    min_stock: 0
+    name:
+      en: Adult cricket
+      cs: Dospělý cvrček

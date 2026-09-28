@@ -18,7 +18,7 @@
     <option value="">{{ _("All species") }}</option>
     {% for species in species_list %}
     <option value="{{ species.id }}" {% if species.id == species_id %}selected{% endif %}>
-      {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}
+      {{ local_text(species.name_i18n) }}
     </option>
     {% endfor %}
   </select>

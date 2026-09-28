@@ -118,8 +118,9 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 | `document` | `animal_id`, `kind` (`photo`/`origin`/`invoice`/`other`), `path`, `original_name`, `mime`, `size` |
 | `reminder` | `animal_id` nebo `enclosure_id`, `kind`, `due_at`, `repeat_days`, `done_at`, `notified_at` |
 | `expense` | `date`, `category` (`food`/`energy`/`equipment`/`vet`/`animals`/`other`), `amount`, `note` |
-| `feeder_item` | `species_id` (krmný druh), `size_code`, `name_i18n`, `age_from_days`, `age_to_days` (jen hlodavci), `unit_weight_g` (orientačně), `min_stock` (práh nízké zásoby) |
-| `colony` | `kind` (`rodent_breeding`/`rodent_growout`/`roach`/`cricket_storage`), `species_id`, `enclosure_id`, `name`, `founded_at`, `active` |
+| `feeder_species` | `code`, `kind` (`rodent`/`roach`/`cricket`), `name_i18n`, `latin` (volitelně). Samostatná tabulka, ne `species`: chovaný druh má povinný `uid_prefix`, oba intervaly krmení a inkubační okno, a mastomys nemá ani jedno. Ve společné tabulce by se čtyři hodnoty musely vymýšlet a každý výběr druhu v appce by musel krmivo filtrovat. `kind` říká, jak se zásoba počítá. |
+| `feeder_item` | `species_id` (→ `feeder_species`), `size_code`, `name_i18n`, `sort_order` (pořadí na obrazovce; pinky, fuzzy, hopper, weaned, adult není abecedně a věk mají jen hlodavci), `age_from_days`, `age_to_days` (jen hlodavci; poslední velikost bez horní hranice), `unit_weight_g` (orientačně), `min_stock` (práh nízké zásoby, 0 = nikdy nevaruj) |
+| `colony` | `kind` (`rodent_breeding`/`rodent_growout`/`roach`/`cricket_storage`), `species_id` (→ `feeder_species`, po vzniku kolonie se nemění), `enclosure_id`, `name`, `founded_at`, `active` |
 | `litter` | `colony_id`, `born_date`, `count_born`, `note` (hlodavci; velikost se dopočítá z věku vrhu) |
 | `stock_movement` | `colony_id`, `feeder_item_id`, `litter_id` (volitelně), `delta` (+/−), `reason` (`birth`/`purchase`/`harvest`/`feed`/`death`/`cull`/`census`/`transfer`), `ts`, `event_id` (vazba na krmení), `unit_price` (nákup), `supplier`, `user` |
 
@@ -129,7 +130,14 @@ Entita se přiřazuje na kterékoli patro: box, polici, sloupec, rack, přihrád
 
 Celé ustájení lze popsat jedním souborem YAML na sdíleném úložišti (volba `housing_file`, výchozí `/share/herpkeeper/housing.yaml`) a načíst; opakované načtení téhož souboru nezmění nic. Formát je popsaný v `herpkeeper/DOCS.md`.
 
-Zásoba = součet `delta`. U hlodavců se počítá po vrzích: zbývá = `count_born` + pohyby vrhu, velikostní třída podle věku vrhu k dnešku. Inventura (`census`) zapíše rozdíl proti vypočtené zásobě. Nákupní dávka cvrčků = pohyb `purchase` s datem a cenou, její stáří se počítá od nákupu.
+**Zásoba se počítá dvěma způsoby, protože jsou dva druhy zásoby**, a `feeder_species.kind` říká, který platí. Dřívější formulace („zásoba = součet `delta`“ a zároveň „u hlodavců zbývá = `count_born` + pohyby vrhu“) neplatily obě: pohyb `birth` by každé zvíře započítal dvakrát a bez něj by první věta byla nepravdivá.
+
+- **Hlodavci (`rodent`) se počítají po vrzích.** Zbývá = `count_born` + součet `delta` pohybů toho vrhu; **pohyb `birth` se nezapisuje**. Velikostní třída vrhu se určuje z jeho věku k dnešku, takže vrh přejde do další velikosti sám. Pohyb nese `feeder_item_id` velikosti, ve které zvířata v tu chvíli byla — kvůli historii a kvůli vazbě na krmení — ale do dnešní zásoby mluví vrh, ne pohyb.
+- **Šváb (`roach`) a cvrčci (`cricket`) se počítají součtem `delta`** na velikost. Nic v těch boxech podle záznamů nepřechází do jiné velikosti; u dubií je zásoba odhad, který se opravuje inventurou.
+
+Inventura (`census`) zapíše **rozdíl** proti vypočtené zásobě, a když se počet se záznamy shoduje, nezapíše nic: pohyb s nulovým `delta` je řádek historie, který neříká nic. Inventurou lze přepočítat celou velikost, nebo jeden konkrétní vrh (pohyb pak nese `litter_id`).
+
+**Nákupní dávka není vlastní tabulka.** Dávka = pohyb `purchase` s datem a cenou. Kolik z ní ještě v boxu je, se dopočítává: nejstarší se zkrmují první, takže zbytek patří nejnovějším nákupům. Nákupy se procházejí od nejnovějšího a každý dostane svůj díl zbývající zásoby; dávka, na kterou už zbytek nedosáhne, je vyčerpaná. Nejstarší dávka, ve které něco zbývá, je ta, o které mluví varování na stáří. Při zkrmení cvrčka se tak nemusí zapisovat nic, což je jediný způsob, jak počet cvrčků zůstane pravdivý.
 
 Typy událostí a validace `payload` (pydantic model pro každý typ):
 `feed` {feeder_item_id, count, accepted, prey_state: `live`/`prekilled`/`frozen_thawed`, colony_id, litter_id?}, `weight` {grams}, `length` {mm, measure: `total`/`scl`}, `shed` {complete}, `defecation` {}, `supplement` {kind: `calcium`/`d3`/`multivit`}, `health` {symptom, treatment}, `uvb_change` {} (enclosure), `note` {}.
@@ -221,7 +229,10 @@ Geny krajty královské:
 - Krmení a pohyb zásoby v jedné transakci: selže-li zápis pohybu, neuloží se ani událost.
 - Záporná zásoba po krmení: zápis proběhne, přehled ukáže nesoulad a nabídne inventuru.
 - Vrh přechází mezi velikostními třídami automaticky podle věku; úhyn a utracení se zapisují pohybem vrhu.
-- Dávka cvrčků starší než `cricket_max_age_days` → varování; vyčerpaná dávka se uzavře.
+- Vyčerpaný vrh z přehledu zmizí, vrh se zápornou zbývající hodnotou ne: to je nesoulad, který chce inventuru, a ta ho nespraví, když ho nikdo nevidí.
+- Dávka cvrčků starší než `cricket_max_age_days` → varování; vyčerpaná dávka se uzavře tím, že jí dopočet nepřidělí žádný zbytek.
+- Datum zapsané rukou (vrh, nákup, inventura) se ukládá jako okamžik v pravé poledne UTC. O půlnoci UTC by dnešní nákup vyšel v Praze na včerejšek.
+- Druh kolonie musí odpovídat druhu krmiva: chovná skupina cvrčků se odmítne. Druh se po vzniku kolonie nemění vůbec.
 - MQTT broker nedostupný: entity přejdou na `unavailable` (LWT), appka se připojuje znovu s rostoucím čekáním až do 5 min.
 
 ## 11. Vývoj, build, nasazení

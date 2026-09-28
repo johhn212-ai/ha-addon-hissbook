@@ -1,0 +1,27 @@
+# Species kept as food. Separate from species.yaml: a feeder has no UID prefix,
+# no feeding interval of its own and no incubation window.
+#
+# kind decides how the stock is counted. A rodent is counted by the litter,
+# because a litter is what ages from one size into the next. A roach bin and a
+# box of bought crickets are counted by the movements written against each size.
+- code: mastomys_natalensis
+  kind: rodent
+  latin: Mastomys natalensis
+  name:
+    en: Natal multimammate mouse
+    cs: Mastomys
+
+- code: blaptica_dubia
+  kind: roach
+  latin: Blaptica dubia
+  name:
+    en: Dubia roach
+    cs: Šváb argentinský
+
+# Which cricket is a matter of what the shop had. The records only need the
+# sizes and the age of the batch, so the species is left open.
+- code: cricket
+  kind: cricket
+  name:
+    en: Cricket
+    cs: Cvrček

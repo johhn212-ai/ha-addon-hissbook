@@ -18,7 +18,7 @@
     <option value="">{{ _("All species") }}</option>
     {% for species in species_list %}
     <option value="{{ species.id }}" {% if filters.species_id == species.id %}selected{% endif %}>
-      {{ species.name_i18n.get(lang) or species.name_i18n.get('en') }}
+      {{ local_text(species.name_i18n) }}
     </option>
     {% endfor %}
   </select>
@@ -76,7 +76,7 @@
       <h2 class="card-title">{{ row.animal.name or row.morph }}</h2>
       {% if row.animal.name %}<p class="card-morph">{{ row.morph }}</p>{% endif %}
       <dl class="card-facts">
-        <div><dt>{{ _("Species") }}</dt><dd>{{ row.species.name_i18n.get(lang) or row.species.name_i18n.get('en') }}</dd></div>
+        <div><dt>{{ _("Species") }}</dt><dd>{{ local_text(row.species.name_i18n) }}</dd></div>
         <div><dt>{{ _("Sex") }}</dt><dd>{{ sex_label(row.animal.sex) }}</dd></div>
         {% if row.enclosure %}
         <div><dt>{{ _("Enclosure") }}</dt><dd>{{ row.enclosure.name }}</dd></div>

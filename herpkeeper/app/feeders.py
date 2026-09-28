@@ -1,0 +1,545 @@
+"""Feeder colonies: what there is to feed with, and how much of it is left.
+
+There are two kinds of stock in a feeder room and they cannot be counted the
+same way.
+
+*A rodent colony is counted by the litter.* A litter is the thing that ages: the
+pinkies born three weeks ago are hoppers now, and nobody moved them from one
+box to another to make that true. So what is left of a litter is the number
+born plus every movement written against it, and which size that number belongs
+to is worked out from the litter's age today. A movement carries the size the
+animals were at the time it was written, because a record of six fuzzies taken
+out in March should still read as fuzzies in June — but it is the litter, not
+the movement, that says what is in the room now.
+
+*A roach bin and a box of bought crickets are counted by their movements.* The
+stock of one size is the sum of the deltas written against it. Nothing in
+either box grows into a different line on the list as far as the records are
+concerned; a dubia bin is an estimate corrected by counting it, which is what
+the specification asks for and what a keeper can actually do.
+
+`docs/SPEC.md` gave both formulas for all stock, which cannot both hold: adding
+a `birth` movement for a litter would count the litter twice, and leaving it out
+would make "the stock is the sum of the deltas" false. The split above is the
+resolution, and the specification now says so.
+
+*A batch of crickets is not a table of its own.* A purchase is a movement with a
+date and a price, and how many of that purchase are still in the box is worked
+out rather than tracked: the oldest crickets are eaten first, so what is left
+belongs to the newest purchases. Walking the purchases from the newest backwards
+and handing each one its share of what remains gives every batch its remainder,
+and the oldest batch with anything left in it is the age the warning is about.
+Nothing has to be written down when a cricket is fed off, which is the only way
+a count of crickets stays true.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import UTC, date, datetime, time
+from decimal import Decimal
+from typing import Final
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.enums import ColonyKind, FeederKind, StockReason
+from app.models import Colony, FeederItem, FeederSpecies, Litter, StockMovement
+from app.settings import get_settings
+
+# The colony kinds that hold each kind of feeder, so a screen can offer only
+# the kinds that make sense for the species being kept.
+KINDS_FOR: Final[dict[FeederKind, tuple[ColonyKind, ...]]] = {
+    FeederKind.RODENT: (ColonyKind.RODENT_BREEDING, ColonyKind.RODENT_GROWOUT),
+    FeederKind.ROACH: (ColonyKind.ROACH,),
+    FeederKind.CRICKET: (ColonyKind.CRICKET_STORAGE,),
+}
+
+# What a keeper writes down against a colony by hand. Feeding writes its own
+# movement, in the same transaction as the event, and is not one of these.
+BY_HAND: Final[frozenset[StockReason]] = frozenset(
+    {
+        StockReason.BIRTH,
+        StockReason.PURCHASE,
+        StockReason.HARVEST,
+        StockReason.DEATH,
+        StockReason.CULL,
+        StockReason.CENSUS,
+        StockReason.TRANSFER,
+    }
+)
+
+# Losses: the same movement with a different word for it on the screen.
+LOSSES: Final[tuple[StockReason, ...]] = (StockReason.DEATH, StockReason.CULL)
+
+
+def today_utc() -> date:
+    """Return today's date, for a caller that has no reason to pass one."""
+    return datetime.now(UTC).date()
+
+
+def at_midday(day: date) -> datetime:
+    """Return an instant on this day that is the same date in any near time zone.
+
+    A movement carries an instant but is entered as a date. Storing it at
+    midnight UTC would make it the previous day for a keeper an hour east of
+    Greenwich, and a batch bought today would read as bought yesterday.
+    """
+    return datetime.combine(day, time(hour=12), tzinfo=UTC)
+
+
+@dataclass(frozen=True)
+class LitterStock:
+    """One litter, how old it is, and how many of it are left."""
+
+    litter: Litter
+    age_days: int
+    item: FeederItem | None
+    remaining: int
+
+    @property
+    def spent(self) -> bool:
+        """Whether nothing is left of it."""
+        return self.remaining <= 0
+
+    @property
+    def negative(self) -> bool:
+        """Whether more has been taken out of it than was ever in it."""
+        return self.remaining < 0
+
+
+@dataclass(frozen=True)
+class SizeStock:
+    """One size of one feeder species, and how much of it there is."""
+
+    item: FeederItem
+    quantity: int
+
+    @property
+    def low(self) -> bool:
+        """Whether the stock has fallen to the threshold the keeper set."""
+        return self.item.min_stock > 0 and 0 <= self.quantity < self.item.min_stock
+
+    @property
+    def negative(self) -> bool:
+        """Whether the records say there is less than none, which cannot be."""
+        return self.quantity < 0
+
+
+@dataclass(frozen=True)
+class SpeciesStock:
+    """Every size of one feeder species, in the order they are shown in."""
+
+    species: FeederSpecies
+    sizes: list[SizeStock]
+
+    @property
+    def total(self) -> int:
+        """How many animals of this species are in the room, all sizes."""
+        return sum(size.quantity for size in self.sizes)
+
+    @property
+    def low(self) -> bool:
+        """Whether any size is below its threshold."""
+        return any(size.low for size in self.sizes)
+
+    @property
+    def negative(self) -> bool:
+        """Whether any size counts to less than none."""
+        return any(size.negative for size in self.sizes)
+
+
+@dataclass(frozen=True)
+class Batch:
+    """One purchase, how old it is, and how much of it is still in the box."""
+
+    movement: StockMovement
+    item: FeederItem
+    age_days: int
+    remaining: int
+
+    @property
+    def spent(self) -> bool:
+        """Whether the batch has been used up."""
+        return self.remaining <= 0
+
+    @property
+    def stale(self) -> bool:
+        """Whether what is left of it has been in the box too long."""
+        return not self.spent and self.age_days > get_settings().cricket_max_age_days
+
+
+def species(session: Session) -> list[FeederSpecies]:
+    """Return every feeder species, by the order of their codes."""
+    return list(session.scalars(select(FeederSpecies).order_by(FeederSpecies.code)))
+
+
+def items_of(session: Session, species_id: int) -> list[FeederItem]:
+    """Return the sizes of one feeder species, smallest first."""
+    return list(
+        session.scalars(
+            select(FeederItem)
+            .where(FeederItem.species_id == species_id)
+            .order_by(FeederItem.sort_order, FeederItem.id)
+        )
+    )
+
+
+def size_for_age(items: list[FeederItem], age_days: int) -> FeederItem | None:
+    """Return the size a rodent of this age belongs to, if the sizes say so.
+
+    The last size carries no upper age: an animal that reaches it stays there.
+    A species whose sizes have no ages at all — a roach, a cricket — has no
+    answer to this question, and says so.
+    """
+    for item in items:
+        if item.age_from_days is None:
+            continue
+        if age_days < item.age_from_days:
+            continue
+        if item.age_to_days is None or age_days <= item.age_to_days:
+            return item
+    return None
+
+
+def colonies(session: Session, *, active_only: bool = False) -> list[Colony]:
+    """Return the colonies, by name."""
+    statement = select(Colony).order_by(Colony.name)
+    if active_only:
+        statement = statement.where(Colony.active.is_(True))
+    return list(session.scalars(statement))
+
+
+def movements_of(session: Session, colony_id: int, limit: int | None = None) -> list[StockMovement]:
+    """Return what has been written against one colony, most recent first."""
+    statement = (
+        select(StockMovement)
+        .where(StockMovement.colony_id == colony_id)
+        .order_by(StockMovement.ts.desc(), StockMovement.id.desc())
+    )
+    if limit is not None:
+        statement = statement.limit(limit)
+    return list(session.scalars(statement))
+
+
+def _litter_movements(session: Session, litter_ids: list[int]) -> dict[int, int]:
+    """Return the sum of the deltas written against each litter."""
+    sums: dict[int, int] = dict.fromkeys(litter_ids, 0)
+    if not litter_ids:
+        return sums
+    for movement in session.scalars(
+        select(StockMovement).where(StockMovement.litter_id.in_(litter_ids))
+    ):
+        if movement.litter_id is not None:
+            sums[movement.litter_id] = sums.get(movement.litter_id, 0) + movement.delta
+    return sums
+
+
+def litters_of(
+    session: Session,
+    colony_id: int,
+    items: list[FeederItem] | None = None,
+    today: date | None = None,
+    *,
+    include_spent: bool = False,
+) -> list[LitterStock]:
+    """Return the litters of one colony, youngest first, with what is left."""
+    day = today or today_utc()
+    colony = session.get(Colony, colony_id)
+    if colony is None:
+        return []
+    sizes = items if items is not None else items_of(session, colony.species_id)
+    rows = list(
+        session.scalars(
+            select(Litter)
+            .where(Litter.colony_id == colony_id)
+            .order_by(Litter.born_date.desc(), Litter.id.desc())
+        )
+    )
+    moved = _litter_movements(session, [row.id for row in rows])
+
+    found: list[LitterStock] = []
+    for row in rows:
+        age_days = (day - row.born_date).days
+        remaining = row.count_born + moved.get(row.id, 0)
+        entry = LitterStock(
+            litter=row,
+            age_days=age_days,
+            item=size_for_age(sizes, age_days),
+            remaining=remaining,
+        )
+        if include_spent or not entry.spent or entry.negative:
+            found.append(entry)
+    return found
+
+
+def _rodent_quantities(
+    session: Session, species_id: int, items: list[FeederItem], today: date
+) -> dict[int, int]:
+    """Return how many rodents of each size the litters add up to."""
+    quantities: dict[int, int] = {item.id: 0 for item in items}
+    for colony in session.scalars(select(Colony).where(Colony.species_id == species_id)):
+        for entry in litters_of(session, colony.id, items, today):
+            if entry.item is None:
+                continue
+            quantities[entry.item.id] = quantities.get(entry.item.id, 0) + entry.remaining
+    return quantities
+
+
+def _movement_quantities(session: Session, items: list[FeederItem]) -> dict[int, int]:
+    """Return the sum of the deltas written against each size."""
+    quantities: dict[int, int] = {item.id: 0 for item in items}
+    if not quantities:
+        return quantities
+    for movement in session.scalars(
+        select(StockMovement).where(StockMovement.feeder_item_id.in_(list(quantities)))
+    ):
+        quantities[movement.feeder_item_id] += movement.delta
+    return quantities
+
+
+def stock_of(
+    session: Session,
+    feeder: FeederSpecies,
+    items: list[FeederItem] | None = None,
+    today: date | None = None,
+) -> SpeciesStock:
+    """Return every size of one feeder species and how much of it there is."""
+    sizes = items if items is not None else items_of(session, feeder.id)
+    day = today or today_utc()
+    if feeder.kind is FeederKind.RODENT:
+        quantities = _rodent_quantities(session, feeder.id, sizes, day)
+    else:
+        quantities = _movement_quantities(session, sizes)
+    return SpeciesStock(
+        species=feeder,
+        sizes=[SizeStock(item=item, quantity=quantities.get(item.id, 0)) for item in sizes],
+    )
+
+
+def stock(session: Session, today: date | None = None) -> list[SpeciesStock]:
+    """Return the whole feeder stock, one block per species."""
+    day = today or today_utc()
+    return [stock_of(session, feeder, None, day) for feeder in species(session)]
+
+
+def batches_of(
+    session: Session,
+    species_id: int,
+    items: list[FeederItem] | None = None,
+    today: date | None = None,
+    *,
+    include_spent: bool = False,
+) -> list[Batch]:
+    """Return the purchases of one feeder species, newest first, with remainders.
+
+    The oldest stock is used first, so what is left in the box belongs to the
+    newest purchases. Each purchase is handed its share of what remains, from
+    the newest backwards; the ones the remainder does not reach are spent.
+    """
+    day = today or today_utc()
+    sizes = items if items is not None else items_of(session, species_id)
+    by_id = {item.id: item for item in sizes}
+    if not by_id:
+        return []
+
+    remaining_by_item = {
+        item_id: max(quantity, 0)
+        for item_id, quantity in _movement_quantities(session, sizes).items()
+    }
+    purchases = list(
+        session.scalars(
+            select(StockMovement)
+            .where(
+                StockMovement.feeder_item_id.in_(list(by_id)),
+                StockMovement.reason == StockReason.PURCHASE,
+            )
+            .order_by(StockMovement.ts.desc(), StockMovement.id.desc())
+        )
+    )
+
+    found: list[Batch] = []
+    for movement in purchases:
+        left = remaining_by_item.get(movement.feeder_item_id, 0)
+        mine = min(left, movement.delta)
+        remaining_by_item[movement.feeder_item_id] = left - mine
+        batch = Batch(
+            movement=movement,
+            item=by_id[movement.feeder_item_id],
+            age_days=(day - movement.ts.date()).days,
+            remaining=mine,
+        )
+        if include_spent or not batch.spent:
+            found.append(batch)
+    return found
+
+
+def oldest_live_batch(
+    session: Session,
+    species_id: int,
+    items: list[FeederItem] | None = None,
+    today: date | None = None,
+) -> Batch | None:
+    """Return the oldest purchase that still has crickets in it."""
+    live = batches_of(session, species_id, items, today)
+    return live[-1] if live else None
+
+
+def record(
+    session: Session,
+    colony: Colony,
+    item: FeederItem,
+    delta: int,
+    reason: StockReason,
+    *,
+    litter: Litter | None = None,
+    ts: datetime | None = None,
+    unit_price: Decimal | None = None,
+    supplier: str | None = None,
+    user: str | None = None,
+    note: str | None = None,
+    event_id: int | None = None,
+) -> StockMovement:
+    """Write one change to the stock down."""
+    movement = StockMovement(
+        colony_id=colony.id,
+        feeder_item_id=item.id,
+        litter_id=litter.id if litter is not None else None,
+        delta=delta,
+        reason=reason,
+        ts=ts or datetime.now(UTC),
+        unit_price=unit_price,
+        supplier=(supplier or None),
+        user=(user or None),
+        note=(note or None),
+        event_id=event_id,
+    )
+    session.add(movement)
+    session.flush()
+    return movement
+
+
+def add_litter(
+    session: Session,
+    colony: Colony,
+    born_date: date,
+    count_born: int,
+    note: str | None = None,
+) -> Litter:
+    """Write down a litter.
+
+    No movement is written for the birth. What is left of a litter is the number
+    born plus the movements against it, so a `birth` movement would count every
+    animal twice.
+    """
+    litter = Litter(
+        colony_id=colony.id,
+        born_date=born_date,
+        count_born=count_born,
+        note=(note or None),
+    )
+    session.add(litter)
+    session.flush()
+    return litter
+
+
+def count_size(
+    session: Session,
+    colony: Colony,
+    item: FeederItem,
+    counted: int,
+    *,
+    today: date | None = None,
+    user: str | None = None,
+    note: str | None = None,
+) -> StockMovement | None:
+    """Write the difference between a count and what the records say.
+
+    A count that agrees with the records writes nothing: a movement of zero is a
+    line of history that says nothing happened.
+    """
+    day = today or today_utc()
+    feeder = session.get(FeederSpecies, colony.species_id)
+    if feeder is None:
+        return None
+    sizes = stock_of(session, feeder, None, day).sizes
+    current = next((size.quantity for size in sizes if size.item.id == item.id), 0)
+    difference = counted - current
+    if difference == 0:
+        return None
+    return record(
+        session,
+        colony,
+        item,
+        difference,
+        StockReason.CENSUS,
+        ts=at_midday(day),
+        user=user,
+        note=note,
+    )
+
+
+def count_litter(
+    session: Session,
+    colony: Colony,
+    litter: Litter,
+    item: FeederItem,
+    counted: int,
+    *,
+    today: date | None = None,
+    user: str | None = None,
+    note: str | None = None,
+) -> StockMovement | None:
+    """Write the difference between a count of one litter and its records."""
+    day = today or today_utc()
+    entry = next(
+        (
+            found
+            for found in litters_of(session, colony.id, None, day, include_spent=True)
+            if found.litter.id == litter.id
+        ),
+        None,
+    )
+    if entry is None:
+        return None
+    difference = counted - entry.remaining
+    if difference == 0:
+        return None
+    return record(
+        session,
+        colony,
+        item,
+        difference,
+        StockReason.CENSUS,
+        litter=litter,
+        ts=at_midday(day),
+        user=user,
+        note=note,
+    )
+
+
+__all__ = [
+    "BY_HAND",
+    "KINDS_FOR",
+    "LOSSES",
+    "Batch",
+    "LitterStock",
+    "SizeStock",
+    "SpeciesStock",
+    "add_litter",
+    "at_midday",
+    "batches_of",
+    "colonies",
+    "count_litter",
+    "count_size",
+    "items_of",
+    "litters_of",
+    "movements_of",
+    "oldest_live_batch",
+    "record",
+    "size_for_age",
+    "species",
+    "stock",
+    "stock_of",
+    "today_utc",
+]

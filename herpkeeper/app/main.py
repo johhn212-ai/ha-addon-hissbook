@@ -25,6 +25,7 @@ from app.routers import breeding as breeding_router
 from app.routers import cabinet_edit as cabinet_edit_router
 from app.routers import codes as codes_router
 from app.routers import events as events_router
+from app.routers import feeders as feeders_router
 from app.routers import genetics as genetics_router
 from app.routers import housing as housing_router
 from app.routers import media as media_router
@@ -102,6 +103,7 @@ def create_app() -> FastAPI:
     application.include_router(rack_edit_router.router)
     application.include_router(cabinet_edit_router.router)
     application.include_router(upkeep_router.router)
+    application.include_router(feeders_router.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:

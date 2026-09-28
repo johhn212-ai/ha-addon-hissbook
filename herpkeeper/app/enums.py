@@ -287,6 +287,20 @@ class ExpenseCategory(StrEnum):
     OTHER = "other"
 
 
+class FeederKind(StrEnum):
+    """How a feeder species is kept, which decides how its stock is counted.
+
+    A rodent is counted by the litter, because a litter is what ages from one
+    size into the next. A roach bin and a box of bought crickets are counted by
+    the movements written against each size, because nothing in them grows into
+    a different line on the list.
+    """
+
+    RODENT = "rodent"
+    ROACH = "roach"
+    CRICKET = "cricket"
+
+
 class ColonyKind(StrEnum):
     """What kind of feeder colony this is."""
 

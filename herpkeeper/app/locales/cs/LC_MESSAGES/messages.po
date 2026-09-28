@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:59+0200\n"
+"POT-Creation-Date: 2026-09-28 08:32+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -45,8 +45,8 @@ msgstr "Na naší straně došlo k chybě."
 msgid "This field is required."
 msgstr "Toto pole je povinné."
 
-msgid "Enter a number."
-msgstr "Zadejte číslo."
+msgid "Enter a whole number."
+msgstr "Zadejte celé číslo."
 
 msgid "Enter a date as YYYY-MM-DD."
 msgstr "Zadejte datum ve tvaru RRRR-MM-DD."
@@ -58,11 +58,43 @@ msgstr "Vyberte jednu z nabízených hodnot."
 msgid "Use at most {count} characters."
 msgstr "Použijte nejvýše {count} znaků."
 
-msgid "Enter a value of zero or more."
-msgstr "Zadejte hodnotu nula nebo vyšší."
+#, python-brace-format
+msgid "Enter a count between 1 and {count}."
+msgstr "Zadejte počet od 1 do {count}."
+
+#, python-brace-format
+msgid "Enter a count of zero or more, at most {count}."
+msgstr "Zadejte počet od nuly do {count}."
+
+msgid "Enter a price of zero or more."
+msgstr "Zadejte cenu nula nebo vyšší."
 
 msgid "The date cannot be in the future."
 msgstr "Datum nemůže být v budoucnosti."
+
+msgid "The date is too far in the past to be right."
+msgstr "Datum je příliš daleko v minulosti, než aby bylo správné."
+
+msgid "This kind of colony does not keep this species."
+msgstr "Tento typ kolonie se pro tento krmný druh nepoužívá."
+
+msgid "A colony of this name already exists."
+msgstr "Kolonie s tímto názvem už existuje."
+
+msgid "This size does not belong to the species of this colony."
+msgstr "Tato velikost nepatří k druhu, který je v této kolonii."
+
+msgid "This litter belongs to another colony."
+msgstr "Tento vrh patří jiné kolonii."
+
+msgid "Pick whether the animals died or were culled."
+msgstr "Vyberte, jestli zvířata uhynula, nebo byla utracena."
+
+msgid "Enter a number."
+msgstr "Zadejte číslo."
+
+msgid "Enter a value of zero or more."
+msgstr "Zadejte hodnotu nula nebo vyšší."
 
 msgid "This gene does not exist."
 msgstr "Takový gen neexistuje."
@@ -426,6 +458,39 @@ msgstr "Zkontrolováno"
 msgid "Taken out"
 msgstr "Odstraněno"
 
+msgid "Breeding group"
+msgstr "Chovná skupina"
+
+msgid "Grow-out box"
+msgstr "Odchovný box"
+
+msgid "Cricket store"
+msgstr "Sklad cvrčků"
+
+msgid "born"
+msgstr "narozeno"
+
+msgid "bought in"
+msgstr "nakoupeno"
+
+msgid "harvested"
+msgstr "sklizeno"
+
+msgid "fed off"
+msgstr "zkrmeno"
+
+msgid "died"
+msgstr "uhynulo"
+
+msgid "culled"
+msgstr "utraceno"
+
+msgid "counted"
+msgstr "inventura"
+
+msgid "moved"
+msgstr "přesunuto"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -496,6 +561,9 @@ msgstr "Umístění"
 
 msgid "Upkeep"
 msgstr "Údržba"
+
+msgid "Feeders"
+msgstr "Krmivo"
 
 msgid "Calculator"
 msgstr "Kalkulátor"
@@ -1100,6 +1168,208 @@ msgstr "Zatím nic zapsaného"
 msgid "Use the quick log on the animal's page."
 msgstr "Použij rychlý zápis na kartě zvířete."
 
+#, python-format
+msgid "kept since %(when)s"
+msgstr "chováno od %(when)s"
+
+msgid "Closed"
+msgstr "Ukončená"
+
+msgid "Change this colony"
+msgstr "Upravit kolonii"
+
+msgid "In stock"
+msgstr "Na skladě"
+
+msgid "Counted across every colony of this species."
+msgstr "Sečteno přes všechny kolonie tohoto druhu."
+
+msgid "Prey size"
+msgstr "Velikost"
+
+msgid "Less than nothing"
+msgstr "Méně než nic"
+
+msgid "Running low"
+msgstr "Málo"
+
+msgid "Litters"
+msgstr "Vrhy"
+
+msgid "A litter moves into the next size on its own, by its age."
+msgstr "Vrh přechází do další velikosti sám, podle svého věku."
+
+msgid "Born"
+msgstr "Narozen"
+
+msgid "Age"
+msgstr "Věk"
+
+msgid "Size today"
+msgstr "Velikost dnes"
+
+msgid "Left of it"
+msgstr "Zbývá"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s den"
+msgstr[1] "%(count)s dny"
+msgstr[2] "%(count)s dní"
+
+msgid "no size matches this age"
+msgstr "tomuto věku neodpovídá žádná velikost"
+
+#, python-format
+msgid "of %(born)s"
+msgstr "z %(born)s"
+
+msgid "Nothing has been born here yet, or every litter is used up."
+msgstr "Tady se ještě nic nenarodilo, nebo je každý vrh vyčerpaný."
+
+msgid "Write the litter down"
+msgstr "Zapsat vrh"
+
+msgid "Batches"
+msgstr "Dávky"
+
+msgid "The oldest are fed off first, so what is left belongs to the newest purchase."
+msgstr "Nejstarší se zkrmují první, takže co zbývá, patří k nejnovějšímu nákupu."
+
+msgid "Bought on"
+msgstr "Nakoupeno"
+
+#, python-format
+msgid "%(count)s day old"
+msgid_plural "%(count)s days old"
+msgstr[0] "stará %(count)s den"
+msgstr[1] "stará %(count)s dny"
+msgstr[2] "stará %(count)s dní"
+
+msgid "No batch has anything left in it."
+msgstr "V žádné dávce už nic nezbývá."
+
+msgid "Price each"
+msgstr "Cena za kus"
+
+msgid "Supplier"
+msgstr "Dodavatel"
+
+msgid "Write the purchase down"
+msgstr "Zapsat nákup"
+
+msgid "Harvest"
+msgstr "Sklizeň"
+
+msgid "What was sieved out of the bin and is ready to feed with."
+msgstr "Co bylo vybráno z boxu a je připravené ke krmení."
+
+msgid "When"
+msgstr "Kdy"
+
+msgid "Write the harvest down"
+msgstr "Zapsat sklizeň"
+
+msgid "Count what is there"
+msgstr "Přepočítat, co tam je"
+
+msgid "The difference between your count and the records is what gets written down."
+msgstr "Zapíše se rozdíl mezi vaším počtem a záznamy."
+
+msgid "Counted"
+msgstr "Napočítáno"
+
+msgid "Write the count down"
+msgstr "Zapsat inventuru"
+
+msgid "Losses"
+msgstr "Úhyn a utracení"
+
+msgid "What died and what was put down, kept apart on purpose."
+msgstr "Co uhynulo a co bylo utraceno, schválně odděleně."
+
+msgid "Write the loss down"
+msgstr "Zapsat úbytek"
+
+msgid "What has been written here"
+msgstr "Co se tu zapsalo"
+
+msgid "Nothing has been written against this colony yet."
+msgstr "K této kolonii se ještě nic nezapsalo."
+
+msgid "Add a colony"
+msgstr "Přidat kolonii"
+
+msgid "One breeding group, one grow-out box or one bin of bought food."
+msgstr "Jedna chovná skupina, jeden odchovný box nebo jeden box nakoupeného krmiva."
+
+msgid "Name of the colony"
+msgstr "Název kolonie"
+
+msgid "What it is"
+msgstr "Co to je"
+
+msgid "Where it stands"
+msgstr "Kde stojí"
+
+msgid "nowhere in particular"
+msgstr "nikde konkrétně"
+
+msgid "Kept since"
+msgstr "Chováno od"
+
+msgid "Still going"
+msgstr "Stále běží"
+
+msgid "Leave it"
+msgstr "Nechat být"
+
+msgid "Somewhere the records count to less than nothing. Count the bin and write the difference down."
+msgstr "Někde záznamy dávají méně než nic. Přepočítejte box a zapište rozdíl."
+
+#, python-format
+msgid "%(count)s species is running low"
+msgid_plural "%(count)s species are running low"
+msgstr[0] "U %(count)s druhu je málo krmiva"
+msgstr[1] "U %(count)s druhů je málo krmiva"
+msgstr[2] "U %(count)s druhů je málo krmiva"
+
+msgid "Everything is above the threshold set for it."
+msgstr "Všechno je nad nastavenou hranicí."
+
+msgid "Old batches"
+msgstr "Staré dávky"
+
+msgid "Feed this batch off before the fresher ones."
+msgstr "Zkrmte tuto dávku dřív než ty čerstvější."
+
+msgid "Warn below"
+msgstr "Upozornit pod"
+
+#, python-format
+msgid "%(low)s to %(high)s days old"
+msgstr "%(low)s až %(high)s dní"
+
+#, python-format
+msgid "%(low)s days old and older"
+msgstr "od %(low)s dní"
+
+msgid "This species has no sizes yet."
+msgstr "Tento druh ještě nemá žádné velikosti."
+
+msgid "Colonies"
+msgstr "Kolonie"
+
+msgid "Colony"
+msgstr "Kolonie"
+
+msgid "No colonies yet"
+msgstr "Žádné kolonie"
+
+msgid "A colony is one breeding group, one grow-out box or one bin of bought food. The stock above is counted from what you write down against them."
+msgstr "Kolonie je jedna chovná skupina, jeden odchovný box nebo jeden box nakoupeného krmiva. Zásoba nad tím se počítá z toho, co k nim zapíšete."
+
 msgid "Pairing calculator"
 msgstr "Kalkulátor krytí"
 
@@ -1276,9 +1546,6 @@ msgstr "Hloubka vpředu v mm"
 
 msgid "Depth at the back in mm"
 msgstr "Hloubka vzadu v mm"
-
-msgid "Where it stands"
-msgstr "Kde stojí"
 
 msgid "Back"
 msgstr "Zpět"
@@ -1754,6 +2021,12 @@ msgstr "Volný box"
 msgid "No animals"
 msgstr "Bez zvířat"
 
+msgid "Which litter"
+msgstr "Který vrh"
+
+msgid "not a particular litter"
+msgstr "nikoli konkrétní vrh"
+
 msgid "— pick a gene —"
 msgstr "— vyberte gen —"
 
@@ -1765,9 +2038,6 @@ msgstr "Odebrat tento gen"
 
 msgid "File"
 msgstr "Soubor"
-
-msgid "What it is"
-msgstr "Co to je"
 
 msgid "Upload"
 msgstr "Nahrát"
@@ -1946,9 +2216,6 @@ msgstr[2] "za %(count)s dní"
 msgid "What was done"
 msgstr "Co se udělalo"
 
-msgid "When"
-msgstr "Kdy"
-
 msgid "No weighing yet. The first one starts the chart."
 msgstr "Zatím žádné vážení. První založí graf."
 
@@ -1987,3 +2254,4 @@ msgstr "Zatím není co udržovat"
 
 msgid "Parts come from the housing description: a UVB tube, a thermostat, a filter, with how often each wants seeing to."
 msgstr "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak často je potřeba se o ně postarat."
+

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.23\n"
+"Project-Id-Version: HerpKeeper 0.0.24\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:59+0200\n"
+"POT-Creation-Date: 2026-09-28 08:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr ""
 msgid "This field is required."
 msgstr ""
 
-msgid "Enter a number."
+msgid "Enter a whole number."
 msgstr ""
 
 msgid "Enter a date as YYYY-MM-DD."
@@ -57,10 +57,42 @@ msgstr ""
 msgid "Use at most {count} characters."
 msgstr ""
 
-msgid "Enter a value of zero or more."
+#, python-brace-format
+msgid "Enter a count between 1 and {count}."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a count of zero or more, at most {count}."
+msgstr ""
+
+msgid "Enter a price of zero or more."
 msgstr ""
 
 msgid "The date cannot be in the future."
+msgstr ""
+
+msgid "The date is too far in the past to be right."
+msgstr ""
+
+msgid "This kind of colony does not keep this species."
+msgstr ""
+
+msgid "A colony of this name already exists."
+msgstr ""
+
+msgid "This size does not belong to the species of this colony."
+msgstr ""
+
+msgid "This litter belongs to another colony."
+msgstr ""
+
+msgid "Pick whether the animals died or were culled."
+msgstr ""
+
+msgid "Enter a number."
+msgstr ""
+
+msgid "Enter a value of zero or more."
 msgstr ""
 
 msgid "This gene does not exist."
@@ -427,6 +459,39 @@ msgstr ""
 msgid "Taken out"
 msgstr ""
 
+msgid "Breeding group"
+msgstr ""
+
+msgid "Grow-out box"
+msgstr ""
+
+msgid "Cricket store"
+msgstr ""
+
+msgid "born"
+msgstr ""
+
+msgid "bought in"
+msgstr ""
+
+msgid "harvested"
+msgstr ""
+
+msgid "fed off"
+msgstr ""
+
+msgid "died"
+msgstr ""
+
+msgid "culled"
+msgstr ""
+
+msgid "counted"
+msgstr ""
+
+msgid "moved"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -502,6 +567,9 @@ msgid "Housing"
 msgstr ""
 
 msgid "Upkeep"
+msgstr ""
+
+msgid "Feeders"
 msgstr ""
 
 msgid "Calculator"
@@ -1115,6 +1183,213 @@ msgstr ""
 msgid "Use the quick log on the animal's page."
 msgstr ""
 
+#, python-format
+msgid "kept since %(when)s"
+msgstr ""
+
+msgid "Closed"
+msgstr ""
+
+msgid "Change this colony"
+msgstr ""
+
+msgid "In stock"
+msgstr ""
+
+msgid "Counted across every colony of this species."
+msgstr ""
+
+msgid "Prey size"
+msgstr ""
+
+msgid "Less than nothing"
+msgstr ""
+
+msgid "Running low"
+msgstr ""
+
+msgid "Litters"
+msgstr ""
+
+msgid "A litter moves into the next size on its own, by its age."
+msgstr ""
+
+msgid "Born"
+msgstr ""
+
+msgid "Age"
+msgstr ""
+
+msgid "Size today"
+msgstr ""
+
+msgid "Left of it"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "no size matches this age"
+msgstr ""
+
+#, python-format
+msgid "of %(born)s"
+msgstr ""
+
+msgid "Nothing has been born here yet, or every litter is used up."
+msgstr ""
+
+msgid "Write the litter down"
+msgstr ""
+
+msgid "Batches"
+msgstr ""
+
+msgid ""
+"The oldest are fed off first, so what is left belongs to the newest "
+"purchase."
+msgstr ""
+
+msgid "Bought on"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day old"
+msgid_plural "%(count)s days old"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No batch has anything left in it."
+msgstr ""
+
+msgid "Price each"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Write the purchase down"
+msgstr ""
+
+msgid "Harvest"
+msgstr ""
+
+msgid "What was sieved out of the bin and is ready to feed with."
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Write the harvest down"
+msgstr ""
+
+msgid "Count what is there"
+msgstr ""
+
+msgid ""
+"The difference between your count and the records is what gets written "
+"down."
+msgstr ""
+
+msgid "Counted"
+msgstr ""
+
+msgid "Write the count down"
+msgstr ""
+
+msgid "Losses"
+msgstr ""
+
+msgid "What died and what was put down, kept apart on purpose."
+msgstr ""
+
+msgid "Write the loss down"
+msgstr ""
+
+msgid "What has been written here"
+msgstr ""
+
+msgid "Nothing has been written against this colony yet."
+msgstr ""
+
+msgid "Add a colony"
+msgstr ""
+
+msgid "One breeding group, one grow-out box or one bin of bought food."
+msgstr ""
+
+msgid "Name of the colony"
+msgstr ""
+
+msgid "What it is"
+msgstr ""
+
+msgid "Where it stands"
+msgstr ""
+
+msgid "nowhere in particular"
+msgstr ""
+
+msgid "Kept since"
+msgstr ""
+
+msgid "Still going"
+msgstr ""
+
+msgid "Leave it"
+msgstr ""
+
+msgid ""
+"Somewhere the records count to less than nothing. Count the bin and write"
+" the difference down."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species is running low"
+msgid_plural "%(count)s species are running low"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Everything is above the threshold set for it."
+msgstr ""
+
+msgid "Old batches"
+msgstr ""
+
+msgid "Feed this batch off before the fresher ones."
+msgstr ""
+
+msgid "Warn below"
+msgstr ""
+
+#, python-format
+msgid "%(low)s to %(high)s days old"
+msgstr ""
+
+#, python-format
+msgid "%(low)s days old and older"
+msgstr ""
+
+msgid "This species has no sizes yet."
+msgstr ""
+
+msgid "Colonies"
+msgstr ""
+
+msgid "Colony"
+msgstr ""
+
+msgid "No colonies yet"
+msgstr ""
+
+msgid ""
+"A colony is one breeding group, one grow-out box or one bin of bought "
+"food. The stock above is counted from what you write down against them."
+msgstr ""
+
 msgid "Pairing calculator"
 msgstr ""
 
@@ -1302,9 +1577,6 @@ msgid "Depth at the front in mm"
 msgstr ""
 
 msgid "Depth at the back in mm"
-msgstr ""
-
-msgid "Where it stands"
 msgstr ""
 
 msgid "Back"
@@ -1815,6 +2087,12 @@ msgstr ""
 msgid "No animals"
 msgstr ""
 
+msgid "Which litter"
+msgstr ""
+
+msgid "not a particular litter"
+msgstr ""
+
 msgid "— pick a gene —"
 msgstr ""
 
@@ -1825,9 +2103,6 @@ msgid "Remove this gene"
 msgstr ""
 
 msgid "File"
-msgstr ""
-
-msgid "What it is"
 msgstr ""
 
 msgid "Upload"
@@ -2007,9 +2282,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "What was done"
-msgstr ""
-
-msgid "When"
 msgstr ""
 
 msgid "No weighing yet. The first one starts the chart."

@@ -151,6 +151,20 @@ def ngettext(singular: str, plural: str, count: int) -> str:
     return _catalogue().ngettext(singular, plural, count)
 
 
+def local_text(mapping: dict[str, str] | None) -> str:
+    """Return a stored translated name in the current language.
+
+    Species, genes, housing rules and feeder sizes carry their names in the
+    database rather than in a catalogue, because a keeper can add their own.
+    English is the fallback, and a name that is missing altogether is empty
+    rather than a raised exception: a name is a label on a screen, and a screen
+    that will not render is worse than one that is missing a word.
+    """
+    if not mapping:
+        return ""
+    return mapping.get(get_language()) or mapping.get(DEFAULT_LANGUAGE) or ""
+
+
 def format_date(value: date, fmt: str = "medium") -> str:
     """Format a date for the current locale."""
     return _babel_format_date(value, format=fmt, locale=get_locale())

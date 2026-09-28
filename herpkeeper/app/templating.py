@@ -10,7 +10,14 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
 
 from app import __version__
-from app.enums import DocumentKind, LengthMeasure, PreyState, SupplementKind
+from app.enums import (
+    ColonyKind,
+    DocumentKind,
+    LengthMeasure,
+    PreyState,
+    StockReason,
+    SupplementKind,
+)
 from app.i18n import (
     DEFAULT_LANGUAGE,
     format_date,
@@ -18,10 +25,12 @@ from app.i18n import (
     format_decimal,
     format_money,
     gettext,
+    local_text,
     ngettext,
 )
 from app.labels import (
     circuit_kind_label,
+    colony_kind_label,
     compartment_kind_label,
     document_kind_label,
     enclosure_kind_label,
@@ -41,6 +50,7 @@ from app.labels import (
     season_label,
     sex_label,
     status_label,
+    stock_reason_label,
     supplement_kind_label,
     zygosity_label,
 )
@@ -106,6 +116,11 @@ def build_templates() -> Jinja2Templates:
         placement_reason_label=placement_reason_label,
         season_label=season_label,
         event_type_label=event_type_label,
+        colony_kind_label=colony_kind_label,
+        stock_reason_label=stock_reason_label,
+        colony_kinds=list(ColonyKind),
+        stock_reasons=list(StockReason),
+        local_text=local_text,
         prey_state_label=prey_state_label,
         length_measure_label=length_measure_label,
         supplement_kind_label=supplement_kind_label,

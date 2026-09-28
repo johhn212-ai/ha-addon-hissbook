@@ -1,0 +1,451 @@
+"""The feeder screens: what there is to feed with, and writing down what changed.
+
+One screen for the stock across every species, and one card per colony. The card
+shows what that kind of colony actually has: litters for a rodent colony,
+harvests and counts for a roach bin, purchases with their age for a box of
+crickets. Offering all three on every card would mean offering a litter of
+crickets.
+"""
+
+from __future__ import annotations
+
+import logging
+from http import HTTPStatus
+from typing import Annotated, Any, Final
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from starlette.exceptions import HTTPException
+
+from app import feeder_forms as forms
+from app import feeders as service
+from app.db import get_db_session
+from app.enums import FeederKind, StockReason
+from app.i18n import gettext
+from app.models import Colony, Enclosure, FeederItem, FeederSpecies, Litter
+
+router = APIRouter(prefix="/feeders", tags=["feeders"])
+
+SessionDep = Annotated[Session, Depends(get_db_session)]
+
+_LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
+
+# How much of a colony's history is worth having on its card. Enough to see the
+# last few weeks of a working colony without turning the card into a ledger.
+HISTORY: Final[int] = 40
+
+
+def _templates(request: Request) -> Any:  # noqa: ANN401
+    return request.app.state.templates
+
+
+def _user(request: Request) -> str | None:
+    state: dict[str, Any] = request.scope.get("state", {})
+    user = state.get("user")
+    return user if isinstance(user, str) and user else None
+
+
+def _stock_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
+    today = service.today_utc()
+    blocks = service.stock(session, today)
+    batch_warnings = [
+        batch
+        for block in blocks
+        if block.species.kind is FeederKind.CRICKET
+        for batch in service.batches_of(session, block.species.id, None, today)
+        if batch.stale
+    ]
+    return {
+        "blocks": blocks,
+        "colonies": service.colonies(session),
+        "species_by_id": {block.species.id: block.species for block in blocks},
+        "batch_warnings": batch_warnings,
+        "today": today,
+        **extra,
+    }
+
+
+def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
+    today = service.today_utc()
+    feeder = session.get(FeederSpecies, colony.species_id)
+    if feeder is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    items = service.items_of(session, feeder.id)
+    context: dict[str, Any] = {
+        "colony": colony,
+        "feeder": feeder,
+        "items": items,
+        "stock": service.stock_of(session, feeder, items, today),
+        "history": service.movements_of(session, colony.id, HISTORY),
+        "items_by_id": {item.id: item for item in items},
+        "litters": [],
+        "batches": [],
+        "enclosure": (
+            session.get(Enclosure, colony.enclosure_id) if colony.enclosure_id is not None else None
+        ),
+        "today": today,
+        "errors": {},
+        "failed_form": None,
+    }
+    if feeder.kind is FeederKind.RODENT:
+        context["litters"] = service.litters_of(session, colony.id, items, today)
+    if feeder.kind is FeederKind.CRICKET:
+        # Batches are the species', not the colony's: what is left of a purchase
+        # is worked out from the stock, and the stock of a size is one number for
+        # the whole room rather than one per bin.
+        context["batches"] = service.batches_of(session, feeder.id, items, today)
+    context.update(extra)
+    return context
+
+
+def _colony_or_404(session: Session, colony_id: int) -> Colony:
+    colony = session.get(Colony, colony_id)
+    if colony is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return colony
+
+
+def _size_of(session: Session, colony: Colony, item_id: int) -> FeederItem | None:
+    """Return the size, but only if it belongs to the species of this colony."""
+    item = session.get(FeederItem, item_id)
+    if item is None or item.species_id != colony.species_id:
+        return None
+    return item
+
+
+def _litter_of(session: Session, colony: Colony, litter_id: int) -> Litter | None:
+    litter = session.get(Litter, litter_id)
+    if litter is None or litter.colony_id != colony.id:
+        return None
+    return litter
+
+
+@router.get("", response_class=HTMLResponse, name="feeders_stock")
+async def stock_screen(request: Request, session: SessionDep) -> Response:
+    """Show the whole feeder stock, one block per species."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="feeders/stock.html",
+        context=_stock_context(session, errors={}),
+    )
+
+
+@router.post("/threshold", name="feeders_threshold")
+async def set_threshold(request: Request, session: SessionDep) -> Response:
+    """Set the count below which one size counts as low."""
+    data = await request.form()
+    item_id, value, errors = forms.parse_threshold_form(data)
+    item = session.get(FeederItem, item_id) if item_id else None
+    if item is None:
+        errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    if errors:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="feeders/stock.html",
+            context=_stock_context(session, errors=errors),
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+    if item is not None:
+        item.min_stock = value
+        session.commit()
+        _LOGGER.info("Low stock threshold for feeder item %s set to %s", item.id, value)
+    target = request.url_for("feeders_stock").path
+    return RedirectResponse(f"{target}?threshold=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+def _colony_form_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
+    return {
+        "species_list": service.species(session),
+        "enclosures": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
+        "today": service.today_utc(),
+        **extra,
+    }
+
+
+@router.get("/new", response_class=HTMLResponse, name="feeders_colony_new")
+async def new_colony(request: Request, session: SessionDep) -> Response:
+    """Show the empty colony form.
+
+    The two selects start on a pair that goes together. Which kinds of colony a
+    species can be kept in is not something the browser can work out without
+    scripting, so what is offered first is what saves; a species the chosen kind
+    does not fit is answered by the form rather than by silence.
+    """
+    offered = service.species(session)
+    form = forms.ColonyForm(founded_at=service.today_utc())
+    if offered:
+        form.species_id = offered[0].id
+        form.kind = service.KINDS_FOR[offered[0].kind][0]
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="feeders/colony_form.html",
+        context=_colony_form_context(session, form=form, colony=None),
+    )
+
+
+def _validated_colony(
+    session: Session, form: forms.ColonyForm, colony: Colony | None
+) -> FeederSpecies | None:
+    """Check the parts of the colony form the parser cannot check on its own."""
+    feeder = session.get(FeederSpecies, form.species_id) if form.species_id else None
+    if feeder is None:
+        form.errors.setdefault("species_id", gettext(forms.ERROR_NOT_A_CHOICE))
+        return None
+    if form.kind not in service.KINDS_FOR[feeder.kind]:
+        form.errors["kind"] = gettext(forms.ERROR_KIND_MISMATCH)
+    if form.enclosure_id is not None and session.get(Enclosure, form.enclosure_id) is None:
+        form.errors["enclosure_id"] = gettext(forms.ERROR_NOT_A_CHOICE)
+    taken = session.scalar(select(Colony).where(Colony.name == form.name))
+    if taken is not None and (colony is None or taken.id != colony.id):
+        form.errors["name"] = gettext(forms.ERROR_NAME_TAKEN)
+    return feeder
+
+
+@router.post("/new", name="feeders_colony_create")
+async def create_colony(request: Request, session: SessionDep) -> Response:
+    """Write down a new colony."""
+    data = await request.form()
+    form = forms.parse_colony_form(data, service.today_utc())
+    _validated_colony(session, form, None)
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="feeders/colony_form.html",
+            context=_colony_form_context(session, form=form, colony=None),
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    colony = Colony(
+        name=form.name,
+        kind=form.kind,
+        species_id=form.species_id,
+        enclosure_id=form.enclosure_id,
+        founded_at=form.founded_at,
+        active=form.active,
+    )
+    session.add(colony)
+    session.commit()
+    _LOGGER.info("Created colony %s", colony.id)
+    target = request.url_for("feeders_colony", colony_id=colony.id).path
+    return RedirectResponse(f"{target}?created=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/{colony_id}", response_class=HTMLResponse, name="feeders_colony")
+async def colony_card(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Show one colony: its stock, what it holds, and its history."""
+    colony = _colony_or_404(session, colony_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="feeders/colony.html",
+        context=_colony_context(session, colony),
+    )
+
+
+@router.get("/{colony_id}/edit", response_class=HTMLResponse, name="feeders_colony_edit")
+async def edit_colony(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Show the colony form filled in."""
+    colony = _colony_or_404(session, colony_id)
+    form = forms.ColonyForm(
+        name=colony.name,
+        kind=colony.kind,
+        species_id=colony.species_id,
+        enclosure_id=colony.enclosure_id,
+        founded_at=colony.founded_at,
+        active=colony.active,
+    )
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="feeders/colony_form.html",
+        context=_colony_form_context(session, form=form, colony=colony),
+    )
+
+
+@router.post("/{colony_id}/edit", name="feeders_colony_save")
+async def save_colony(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Save a change to a colony.
+
+    The species is fixed once the colony exists. Changing it would leave every
+    movement and every litter written against it pointing at sizes of another
+    animal, which is not an edit but a different colony.
+    """
+    colony = _colony_or_404(session, colony_id)
+    data = await request.form()
+    form = forms.parse_colony_form(data, service.today_utc(), require_species=False)
+    form.species_id = colony.species_id
+    _validated_colony(session, form, colony)
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="feeders/colony_form.html",
+            context=_colony_form_context(session, form=form, colony=colony),
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    colony.name = form.name
+    colony.kind = form.kind
+    colony.enclosure_id = form.enclosure_id
+    colony.founded_at = form.founded_at
+    colony.active = form.active
+    session.commit()
+    _LOGGER.info("Saved colony %s", colony.id)
+    target = request.url_for("feeders_colony", colony_id=colony.id).path
+    return RedirectResponse(f"{target}?saved=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+def _refused(
+    request: Request, session: Session, colony: Colony, which: str, errors: dict[str, str]
+) -> Response:
+    """Send the colony card back with the messages on the form that failed."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="feeders/colony.html",
+        context=_colony_context(session, colony, errors=errors, failed_form=which),
+        status_code=HTTPStatus.BAD_REQUEST,
+    )
+
+
+def _done(request: Request, colony: Colony, what: str) -> Response:
+    target = request.url_for("feeders_colony", colony_id=colony.id).path
+    return RedirectResponse(f"{target}?{what}=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/{colony_id}/litter", name="feeders_litter_add")
+async def add_litter(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write down a litter."""
+    colony = _colony_or_404(session, colony_id)
+    feeder = session.get(FeederSpecies, colony.species_id)
+    if feeder is None or feeder.kind is not FeederKind.RODENT:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+
+    data = await request.form()
+    form = forms.parse_litter_form(data, service.today_utc())
+    if not form.valid:
+        return _refused(request, session, colony, "litter", form.errors)
+
+    service.add_litter(session, colony, form.born_date, form.count_born, form.note)
+    session.commit()
+    _LOGGER.info("Recorded a litter of %s in colony %s", form.count_born, colony.id)
+    return _done(request, colony, "litter")
+
+
+@router.post("/{colony_id}/harvest", name="feeders_harvest")
+async def harvest(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write down animals taken out of the bin and into the stock."""
+    colony = _colony_or_404(session, colony_id)
+    data = await request.form()
+    form = forms.parse_harvest_form(data, service.today_utc())
+    item = _size_of(session, colony, form.item_id) if form.item_id else None
+    if item is None:
+        form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    if not form.valid or item is None:
+        return _refused(request, session, colony, "harvest", form.errors)
+
+    service.record(
+        session,
+        colony,
+        item,
+        form.count,
+        StockReason.HARVEST,
+        ts=service.at_midday(form.day or service.today_utc()),
+        user=_user(request),
+        note=form.note,
+    )
+    session.commit()
+    _LOGGER.info("Recorded a harvest of %s in colony %s", form.count, colony.id)
+    return _done(request, colony, "harvest")
+
+
+@router.post("/{colony_id}/purchase", name="feeders_purchase")
+async def purchase(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write down a batch that was bought."""
+    colony = _colony_or_404(session, colony_id)
+    data = await request.form()
+    form = forms.parse_purchase_form(data, service.today_utc())
+    item = _size_of(session, colony, form.item_id) if form.item_id else None
+    if item is None:
+        form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    if not form.valid or item is None:
+        return _refused(request, session, colony, "purchase", form.errors)
+
+    service.record(
+        session,
+        colony,
+        item,
+        form.count,
+        StockReason.PURCHASE,
+        ts=service.at_midday(form.day or service.today_utc()),
+        unit_price=form.unit_price,
+        supplier=form.supplier,
+        user=_user(request),
+        note=form.note,
+    )
+    session.commit()
+    _LOGGER.info("Recorded a purchase of %s in colony %s", form.count, colony.id)
+    return _done(request, colony, "purchase")
+
+
+@router.post("/{colony_id}/loss", name="feeders_loss")
+async def loss(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write down animals that died or were culled."""
+    colony = _colony_or_404(session, colony_id)
+    data = await request.form()
+    form = forms.parse_loss_form(data, service.today_utc())
+    item = _size_of(session, colony, form.item_id) if form.item_id else None
+    if item is None:
+        form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    litter = _litter_of(session, colony, form.litter_id) if form.litter_id is not None else None
+    if form.litter_id is not None and litter is None:
+        form.errors["litter_id"] = gettext(forms.ERROR_UNKNOWN_LITTER)
+    if not form.valid or item is None:
+        return _refused(request, session, colony, "loss", form.errors)
+
+    service.record(
+        session,
+        colony,
+        item,
+        -form.count,
+        form.reason,
+        litter=litter,
+        ts=service.at_midday(form.day or service.today_utc()),
+        user=_user(request),
+        note=form.note,
+    )
+    session.commit()
+    _LOGGER.info("Recorded a loss of %s in colony %s", form.count, colony.id)
+    return _done(request, colony, "loss")
+
+
+@router.post("/{colony_id}/count", name="feeders_count")
+async def count(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write the difference between a count and what the records say."""
+    colony = _colony_or_404(session, colony_id)
+    data = await request.form()
+    today = service.today_utc()
+    form = forms.parse_count_form(data, today)
+    item = _size_of(session, colony, form.item_id) if form.item_id else None
+    if item is None:
+        form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    litter = _litter_of(session, colony, form.litter_id) if form.litter_id is not None else None
+    if form.litter_id is not None and litter is None:
+        form.errors["litter_id"] = gettext(forms.ERROR_UNKNOWN_LITTER)
+    if not form.valid or item is None:
+        return _refused(request, session, colony, "count", form.errors)
+
+    day = form.day or today
+    user = _user(request)
+    if litter is not None:
+        movement = service.count_litter(
+            session, colony, litter, item, form.count, today=day, user=user, note=form.note
+        )
+    else:
+        movement = service.count_size(
+            session, colony, item, form.count, today=day, user=user, note=form.note
+        )
+    session.commit()
+    if movement is None:
+        _LOGGER.info("A count of colony %s agreed with the records", colony.id)
+        return _done(request, colony, "agreed")
+    _LOGGER.info("A count of colony %s wrote a difference of %s", colony.id, movement.delta)
+    return _done(request, colony, "count")

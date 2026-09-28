@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.0.24
+
+- Feeder colonies. A screen for what there is to feed with, and a card for every
+  breeding group, grow-out box and bin of bought food. Mastomys, dubia and a
+  store of crickets each get the records they actually need rather than one
+  shape stretched over all three.
+- The stock is counted two ways, because there are two kinds of stock. A rodent
+  colony is counted by the litter: what is left is the number born plus the
+  movements written against it, and which size that belongs to is worked out
+  from the litter's age today. The pinkies born three weeks ago are hoppers now
+  and nobody had to move them from one line of the list to another. A roach bin
+  and a box of crickets are counted by the sum of their movements, because
+  nothing in them grows into a different size as far as the records go.
+- No `birth` movement is written for a litter. The specification asked for both
+  formulas at once - the sum of the movements, and the number born plus the
+  movements - and those cannot both hold: a birth movement would count every
+  animal twice. The specification now says which applies where.
+- A batch of crickets is not a table. A purchase is a movement with a date and a
+  price, and how much of it is still in the box is worked out: the oldest are fed
+  off first, so what is left belongs to the newest purchases. A batch past
+  `cricket_max_age_days` with anything left in it is named on the first screen.
+  Nothing has to be written down when a cricket is fed off, which is the only
+  way a count of crickets stays true.
+- Counting a bin writes the difference and nothing else. A count that agrees
+  with the records writes no movement, because a movement of zero is a line of
+  history that says nothing happened.
+- A threshold per size, set on the stock screen. Below it the size reads as low;
+  below nothing it reads as wrong, with the count as the way to fix it. A
+  threshold of zero never calls anything low, which is what a fresh install
+  ships with - a warning about a size the keeper does not use is noise.
+- Feeder species live in a table of their own. A kept species carries a UID
+  prefix, two feeding intervals and an incubation window, all required, and a
+  mouse has none of them. Sharing the table would have meant inventing four
+  values per feeder and remembering, in every screen that offers a species, to
+  leave the food out of the list; one forgotten filter and a cockroach is on
+  offer as the species of a new snake.
+- The sizes carry the order they are shown in. Pinky, fuzzy, hopper, weaned,
+  adult is not alphabetical order, and only the rodents have ages to sort by.
+- A colony's species cannot be changed after it exists. Every movement and every
+  litter written against it points at the sizes of that species, so that is not
+  an edit but a different colony.
+- Names stored in the database - species, genes, housing rules, feeder sizes -
+  are read through one helper rather than the same fallback written out in eight
+  templates.
+
 ## 0.0.23
 
 - A cabinet has its own Change screen: its outside measurements, its panels and

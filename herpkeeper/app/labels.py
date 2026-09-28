@@ -8,6 +8,7 @@ from typing import Final
 from app.enums import (
     AnimalStatus,
     CircuitKind,
+    ColonyKind,
     CompartmentKind,
     DocumentKind,
     EnclosureKind,
@@ -25,6 +26,7 @@ from app.enums import (
     PreyState,
     Season,
     Sex,
+    StockReason,
     SupplementKind,
     Zygosity,
 )
@@ -355,3 +357,35 @@ _MAINTENANCE_ACTION: Final[dict[MaintenanceAction, str]] = {
 def maintenance_action_label(action: MaintenanceAction | str) -> str:
     """Return the translated name of what was done to a part."""
     return _from_value(_MAINTENANCE_ACTION, MaintenanceAction, action)
+
+
+_COLONY_KIND: Final[dict[ColonyKind, str]] = {
+    ColonyKind.RODENT_BREEDING: N_("Breeding group"),
+    ColonyKind.RODENT_GROWOUT: N_("Grow-out box"),
+    ColonyKind.ROACH: N_("Roach bin"),
+    ColonyKind.CRICKET_STORAGE: N_("Cricket store"),
+}
+
+# Written as what happened rather than as a noun, because every one of them is
+# read in a line of history: "12 fed off", "40 bought in". A noun would leave
+# the line reading like a column heading.
+_STOCK_REASON: Final[dict[StockReason, str]] = {
+    StockReason.BIRTH: N_("born"),
+    StockReason.PURCHASE: N_("bought in"),
+    StockReason.HARVEST: N_("harvested"),
+    StockReason.FEED: N_("fed off"),
+    StockReason.DEATH: N_("died"),
+    StockReason.CULL: N_("culled"),
+    StockReason.CENSUS: N_("counted"),
+    StockReason.TRANSFER: N_("moved"),
+}
+
+
+def colony_kind_label(kind: ColonyKind | str) -> str:
+    """Return the translated name of a kind of feeder colony."""
+    return _from_value(_COLONY_KIND, ColonyKind, kind)
+
+
+def stock_reason_label(reason: StockReason | str) -> str:
+    """Return the translated name of why the stock changed."""
+    return _from_value(_STOCK_REASON, StockReason, reason)
