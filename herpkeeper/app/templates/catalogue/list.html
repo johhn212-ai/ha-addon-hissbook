@@ -46,7 +46,7 @@
               <span class="chip small">{{ species_group_label(entry.species.group) }}</span>
               {% if entry.species.experience %}<span class="muted">{{ experience_label(entry.species.experience) }}</span>{% endif %}
               {% if entry.animals %}<span class="muted"> · {% trans count=entry.animals %}{{ count }} animal kept{% pluralize %}{{ count }} animals kept{% endtrans %}</span>{% endif %}
-              {% if entry.species.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.species.photo.author }}</div>{% endif %}
+              {% if entry.species.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.species.photo.credit_line or entry.species.photo.author }}</div>{% endif %}
             </div>
           </div>
         </td>

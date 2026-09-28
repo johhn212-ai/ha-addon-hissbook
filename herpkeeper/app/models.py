@@ -301,6 +301,8 @@ class Plant(Reference, Base):
     note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
     # A title and a link per source, as on a species.
     sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    # The picture shipped for the plant and its credit, as on a species.
+    photo: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
 class SpeciesPlant(Reference, Base):

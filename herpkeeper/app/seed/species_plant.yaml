@@ -57,21 +57,21 @@ testudo_hermanni:
 - plant: solanum_lycopersicum
   verdict: never
 - plant: malus_domestica
-  verdict: sparingly
+  verdict: never
 - plant: fragaria_x_ananassa
-  verdict: sparingly
+  verdict: never
 - plant: musa_spp
-  verdict: sparingly
+  verdict: never
 - plant: citrullus_lanatus
-  verdict: sparingly
+  verdict: never
 - plant: vitis_vinifera
-  verdict: sparingly
+  verdict: never
 - plant: prunus_persica
-  verdict: sparingly
+  verdict: never
 - plant: pyrus_communis
-  verdict: sparingly
+  verdict: never
 - plant: vaccinium_corymbosum
-  verdict: sparingly
+  verdict: never
 - plant: hibiscus_syriacus
   verdict: freely
 - plant: rosa_spp
@@ -186,21 +186,21 @@ testudo_graeca:
 - plant: solanum_lycopersicum
   verdict: never
 - plant: malus_domestica
-  verdict: sparingly
+  verdict: never
 - plant: fragaria_x_ananassa
-  verdict: sparingly
+  verdict: never
 - plant: musa_spp
-  verdict: sparingly
+  verdict: never
 - plant: citrullus_lanatus
-  verdict: sparingly
+  verdict: never
 - plant: vitis_vinifera
-  verdict: sparingly
+  verdict: never
 - plant: prunus_persica
-  verdict: sparingly
+  verdict: never
 - plant: pyrus_communis
-  verdict: sparingly
+  verdict: never
 - plant: vaccinium_corymbosum
-  verdict: sparingly
+  verdict: never
 - plant: hibiscus_syriacus
   verdict: freely
 - plant: rosa_spp

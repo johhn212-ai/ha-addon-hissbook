@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.0.34
+
+**Česky**
+
+- **Každá rostlina má fotku.** 81 fotografií z Wikimedia Commons, jen s volnými
+  licencemi, u každé ověřený autor a licence. Krmná rostlina je vyfocená tak, jak
+  se trhá nebo kupuje; jedovatá tak, jak roste, aby se podle ní dala poznat ve
+  výběhu. Seznam rostlin má u každé náhled, karta rostliny velkou fotku
+  s autorem, licencí a zdrojem.
+- **Želva zelenavá a želva žlutohnědá ovoce nedostávají.** Rešerše 20 zdrojů:
+  britské organizace specializované na želvy a Royal Veterinary College
+  doporučují ovoce nepodávat vůbec, české chovatelské weby a veterináři ho občas
+  jako pamlsek připouštějí. Obě strany mají dva a více zdrojů, a tak platí
+  přísnější - v jídelníčku, u všech jedenácti druhů ovoce i v chovatelské
+  příručce, a text uvádí, že se zdroje rozcházejí.
+- **Z příručky želvy zelenavé zmizelo, že ovoce způsobuje pyramidování krunýře
+  a poškození ledvin.** Ani jeden zdroj to netvrdí. Zůstalo, co zdroje uvádějí:
+  hodně cukru, zažívací potíže, průjem a přemnožení střevních parazitů.
+- Nezměněný dodaný řádek převezme opravu při startu; co chovatel upravil,
+  zůstane.
+
+**English**
+
+- **Every plant has a photograph.** 81 pictures from Wikimedia Commons, free
+  licences only, each checked for its author and licence. A plant to feed is
+  shown as it is picked or bought; a poisonous one as it grows, so it can be
+  told apart in a pen. The plant list has a thumbnail beside each, the plant
+  card the picture with its author, licence and source.
+- **No fruit for Hermann's and spur-thighed tortoises.** Twenty sources were
+  read: the UK tortoise organisations and the Royal Veterinary College advise
+  against fruit altogether, Czech keeper sites and vets allow it as a rare
+  treat. Both sides have two sources or more, so the stricter one holds - on the
+  menu, on all eleven fruits and in the care sheet - and the text says the
+  sources disagree.
+- **The Hermann's care sheet no longer blames fruit for pyramiding and kidney
+  damage.** No source says so. What the sources do say stays: a lot of sugar,
+  digestive upset, diarrhoea and an overgrowth of gut parasites.
+- An untouched shipped row takes the correction at the next start; one the
+  keeper has edited is left alone.
+
 ## 0.0.33
 
 **Česky**

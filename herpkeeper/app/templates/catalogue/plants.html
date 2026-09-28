@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/species_photo.html" as photo with context %}
 
 {% block title %}{{ _("Plants") }} · HerpKeeper{% endblock %}
 
@@ -36,9 +37,15 @@
       {% for entry in shelf.entries %}
       <tr>
         <td>
-          <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
-          {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
-          {% if not entry.rated %}<span class="muted"> · {{ _("no species has a verdict on it yet") }}</span>{% endif %}
+          <div class="with-thumb">
+            {{ photo.thumb(entry.plant, 'plants') }}
+            <div>
+              <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
+              {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
+              {% if not entry.rated %}<span class="muted"> · {{ _("no species has a verdict on it yet") }}</span>{% endif %}
+              {% if entry.plant.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.plant.photo.credit_line or entry.plant.photo.author }}</div>{% endif %}
+            </div>
+          </div>
         </td>
       </tr>
       {% endfor %}
@@ -58,9 +65,15 @@
       {% for entry in poisonous %}
       <tr>
         <td>
-          <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
-          {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
-          {% if entry.plant.parts_i18n %}<div class="muted">{{ local_text(entry.plant.parts_i18n) }}</div>{% endif %}
+          <div class="with-thumb">
+            {{ photo.thumb(entry.plant, 'plants') }}
+            <div>
+              <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
+              {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
+              {% if entry.plant.parts_i18n %}<div class="muted">{{ local_text(entry.plant.parts_i18n) }}</div>{% endif %}
+              {% if entry.plant.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.plant.photo.credit_line or entry.plant.photo.author }}</div>{% endif %}
+            </div>
+          </div>
         </td>
       </tr>
       {% endfor %}
