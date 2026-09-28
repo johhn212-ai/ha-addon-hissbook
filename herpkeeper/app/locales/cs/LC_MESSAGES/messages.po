@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:17+0200\n"
+"POT-Creation-Date: 2026-09-28 04:29+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -804,6 +804,12 @@ msgstr "Filtrovat"
 msgid "Clear"
 msgstr "Zrušit filtr"
 
+msgid "Scan or type a code"
+msgstr "Naskenuj nebo napiš kód"
+
+msgid "Labels"
+msgstr "Štítky"
+
 msgid "No animal matches"
 msgstr "Žádné zvíře neodpovídá"
 
@@ -1038,6 +1044,39 @@ msgstr "Vyber"
 
 msgid "Pair them"
 msgstr "Spárovat"
+
+#, python-format
+msgid "%(count)s label"
+msgid_plural "%(count)s labels"
+msgstr[0] "%(count)s štítek"
+msgstr[1] "%(count)s štítky"
+msgstr[2] "%(count)s štítků"
+
+msgid "Include sold and deceased"
+msgstr "Včetně prodaných a uhynulých"
+
+msgid "Print this page. Every label carries the animal's code, which the box beside the animal list reads back."
+msgstr "Vytiskni tuhle stránku. Každý štítek nese kód zvířete, který přečte políčko vedle seznamu zvířat."
+
+msgid "Nothing to print"
+msgstr "Není co tisknout"
+
+msgid "Add an animal and its label will be here."
+msgstr "Přidej zvíře a jeho štítek tu bude."
+
+msgid "Code not found"
+msgstr "Kód nenalezen"
+
+#, python-format
+msgid "%(code)s is a code from this collection, but no animal has that identifier. It may have been removed."
+msgstr "%(code)s je kód z téhle sbírky, ale žádné zvíře takové označení nemá. Nejspíš bylo odebráno."
+
+#, python-format
+msgid "That is not a code from this collection. They look like %(example)sPR-0001."
+msgstr "Tohle není kód z téhle sbírky. Vypadají jako %(example)sPR-0001."
+
+msgid "Code"
+msgstr "Kód"
 
 msgid "Timeline"
 msgstr "Časová osa"

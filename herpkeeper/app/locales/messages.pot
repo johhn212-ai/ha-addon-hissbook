@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.20\n"
+"Project-Id-Version: HerpKeeper 0.0.21\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:17+0200\n"
+"POT-Creation-Date: 2026-09-28 04:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -811,6 +811,12 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
+msgid "Scan or type a code"
+msgstr ""
+
+msgid "Labels"
+msgstr ""
+
 msgid "No animal matches"
 msgstr ""
 
@@ -1048,6 +1054,44 @@ msgid "Choose"
 msgstr ""
 
 msgid "Pair them"
+msgstr ""
+
+#, python-format
+msgid "%(count)s label"
+msgid_plural "%(count)s labels"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Include sold and deceased"
+msgstr ""
+
+msgid ""
+"Print this page. Every label carries the animal's code, which the box "
+"beside the animal list reads back."
+msgstr ""
+
+msgid "Nothing to print"
+msgstr ""
+
+msgid "Add an animal and its label will be here."
+msgstr ""
+
+msgid "Code not found"
+msgstr ""
+
+#, python-format
+msgid ""
+"%(code)s is a code from this collection, but no animal has that "
+"identifier. It may have been removed."
+msgstr ""
+
+#, python-format
+msgid ""
+"That is not a code from this collection. They look like "
+"%(example)sPR-0001."
+msgstr ""
+
+msgid "Code"
 msgstr ""
 
 msgid "Timeline"

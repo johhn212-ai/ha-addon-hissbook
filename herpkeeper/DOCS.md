@@ -54,6 +54,23 @@ because a weight is written down at every feed and a length is measured once a
 year if at all. They are defaults — edit them to your own practice. Where no
 weight and no length are on record, nothing is claimed.
 
+## Labels
+
+Every animal's identifier can be printed as a code: **HK:PR-0001**. The
+**Labels** button beside the animal list opens a sheet laid out for paper — a
+code, the identifier, the name and the latin name per label — which prints
+straight from the browser.
+
+The box beside the animal list reads them back. A hardware scanner types what it
+reads and presses enter; a phone camera reads the code out for you to type; and
+either way `HK:PR-0001`, `hk:pr-0001` and plain `PR-0001` are the same code. A
+barcode off a feed bag says so rather than opening a random animal.
+
+The code is the identifier and not a web address on purpose. The add-on's
+address is the Supervisor's ingress path, which differs on every installation
+and changes when the add-on is reinstalled, so a sheet printed today would be a
+sheet of dead links next year.
+
 ## Weighings
 
 A weighing more than three times, or less than a third of, the one before it is
