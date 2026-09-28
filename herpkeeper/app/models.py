@@ -33,6 +33,7 @@ from app.enums import (
     CitesAppendix,
     ColonyKind,
     CompartmentKind,
+    DietRole,
     DocumentKind,
     EnclosureKind,
     EntityRole,
@@ -42,6 +43,7 @@ from app.enums import (
     ExpenseCategory,
     Experience,
     FeederKind,
+    FoodGroup,
     HatchPrecision,
     Inheritance,
     MaintenanceAction,
@@ -211,6 +213,45 @@ class Species(Reference, Base):
     # and a keeper who disagrees with one is entitled to see where.
     sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class SpeciesDiet(Reference, Base):
+    """What one species makes of one group of food.
+
+    The verdict is on the group, never on a single item, so a feeder added next
+    year arrives with an answer: a new roach is `insect_hard`, and whatever the
+    bearded dragon thinks of those it thinks of this one. A species' rows are a
+    closed list - the feed form offers what they name and nothing else - and a
+    species with no rows at all is offered everything, because nobody has said
+    what it eats. `never` is for a group a keeper might reach for, with the
+    reason in the note.
+    """
+
+    __tablename__ = "species_diet"
+    __table_args__ = (UniqueConstraint("species_id", "food_group", name="uq_species_diet_group"),)
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    food_group: Mapped[FoodGroup] = enum_column(FoodGroup, nullable=False)
+    role: Mapped[DietRole] = enum_column(DietRole, nullable=False)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class SeedDismissal(Base):
+    """A shipped row the keeper took away, so the next start does not put it back.
+
+    The seed adds whatever the files name and the database lacks, which is how
+    a new edition of the catalogue reaches an existing install. Without this a
+    keeper who removed the shipped species they will never keep, or a line of a
+    diet they disagree with, found it back after every restart. `key` is the
+    row's natural key as the seed files spell it: a species code, or a species
+    code and a food group joined by a colon.
+    """
+
+    __tablename__ = "seed_dismissal"
+    __table_args__ = (UniqueConstraint("kind", "key", name="uq_seed_dismissal_kind_key"),)
+
+    kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    key: Mapped[str] = mapped_column(String(160), nullable=False)
 
 
 class Gene(Reference, Base):
@@ -899,6 +940,10 @@ class FeederSpecies(Reference, Base):
     kind: Mapped[FeederKind] = enum_column(FeederKind, nullable=False)
     name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
     latin: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    # What the animals it feeds see it as. `kind` says how its stock is counted,
+    # which is a different question: a mealworm is counted like a roach and
+    # eaten like a larva.
+    food_group: Mapped[FoodGroup | None] = enum_column(FoodGroup, nullable=True)
 
 
 class FeederItem(Reference, Base):
@@ -1024,6 +1069,8 @@ __all__ = [
     "Reminder",
     "Room",
     "Sale",
+    "SeedDismissal",
     "Species",
+    "SpeciesDiet",
     "StockMovement",
 ]

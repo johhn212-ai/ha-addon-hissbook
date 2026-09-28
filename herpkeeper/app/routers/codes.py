@@ -15,6 +15,7 @@ from app import codes
 from app.db import get_db_session
 from app.enums import AnimalStatus
 from app.models import Animal, Species
+from app.species import sorted_by_name
 
 router = APIRouter(tags=["codes"])
 
@@ -53,7 +54,7 @@ async def sheet(request: Request, session: SessionDep) -> Response:
     animals, species_id, everyone = _chosen(session, request)
     context = {
         "labels": codes.labels_for(session, animals),
-        "species_list": list(session.scalars(select(Species).order_by(Species.code))),
+        "species_list": sorted_by_name(list(session.scalars(select(Species)))),
         "species_id": species_id,
         "everyone": everyone,
     }

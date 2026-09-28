@@ -41,7 +41,12 @@
       </label>
       <label class="field-row">
         <span>{{ _("Code") }}</span>
+        {% if feeder and feeder.source.value == 'builtin' %}
+        <span class="static uid">{{ feeder.code }}</span>
+        <input type="hidden" name="code" value="{{ feeder.code }}">
+        {% else %}
         <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% endif %}
         {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
       </label>
       <label class="field-row">
@@ -57,7 +62,18 @@
         {% endif %}
         {% if form.errors.get('kind') %}<span class="error">{{ form.errors.get('kind') }}</span>{% endif %}
       </label>
+      <label class="field-row">
+        <span>{{ _("Eaten as") }}</span>
+        <select class="field" name="food_group">
+          <option value="">—</option>
+          {% for group in feeder_groups %}
+          <option value="{{ group.value }}" {% if form.food_group and group.value == form.food_group.value %}selected{% endif %}>{{ food_group_label(group) }}</option>
+          {% endfor %}
+        </select>
+        {% if form.errors.get('food_group') %}<span class="error">{{ form.errors.get('food_group') }}</span>{% endif %}
+      </label>
     </div>
+    <p class="muted">{{ _("What it is to the animal eating it decides which species it is offered to. Left empty, it is offered only to a species whose menu nobody has written down.") }}</p>
     {% if feeder %}
     <p class="muted">{{ _("How its stock is counted cannot change once it exists: every movement and every litter written against it was counted by the rule it had at the time.") }}</p>
     {% endif %}

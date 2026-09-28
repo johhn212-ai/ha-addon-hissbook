@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.0.28
+
+- **Each species has a menu, and the feed form is built from it.** A diet is a
+  verdict per group of food - staple, now and then, as a treat, never - with a
+  note on what it rests on. The shipped species come with theirs, 83 lines read
+  in the same sources as the rest of the catalogue. A written menu is a closed
+  list: a Hermann's tortoise is offered leafy greens and weeds, flowers, hay
+  and the rest of what it eats, and never a mouse, whether or not anyone wrote
+  "rodents: never" down. A species nobody has written a menu for is offered
+  everything, because the keeper knows what it eats and the add-on does not.
+- **A feeding says what was fed, and only what fits it.** One tap on "Fed"
+  records the staple of the menu. The longer form asks for the group, the size
+  from the feeder room, how many - up to 20 whole prey or 200 insects - whether
+  it was alive, and what the insects were dusted with. A tortoise is not asked
+  for a count, a prey state or a shed, and its length is taken along the shell.
+  A salad is no longer stored as "1 ×, frozen and thawed".
+- **A feed the menu rules out is refused**, with a sentence saying so - a mouse
+  for a tortoise, a roach size under "greens", fifty mice at once. The check
+  runs on the server, so an old tab or a hand-made post gets the same answer.
+- **The menu can be changed from the species card.** A line the keeper changes
+  becomes theirs and the seed leaves it alone; the lines they did not touch
+  keep receiving corrections. A feeder species now says what it is eaten as,
+  and one nobody has placed is offered only where no menu is written.
+- **A shipped species taken away stays away.** Until now the seed put a removed
+  species back at the next start, with its climate, housing and menu. The same
+  was true of a feeder species, and would have been of a removed menu line. The
+  add-on now remembers what the keeper took away.
+- **The code of a shipped species can no longer be changed.** The seed finds a
+  species by its code; one renamed would have been shipped again next to
+  itself, and the two would have fought over the prefix until the add-on
+  refused to start. Should a new edition of the catalogue ever want a prefix a
+  keeper's own species already has, the shipped species now waits and the
+  add-on starts.
+- **Species are listed by name** in the reader's language on the animal form and
+  the label sheet, and a new animal starts on the species kept most.
+
 ## 0.0.27
 
 - **Twenty-one species in the catalogue** instead of three. Snakes: ball python,

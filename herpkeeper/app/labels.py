@@ -13,6 +13,7 @@ from app.enums import (
     CitesAppendix,
     ColonyKind,
     CompartmentKind,
+    DietRole,
     DocumentKind,
     EnclosureKind,
     EntityRole,
@@ -21,6 +22,7 @@ from app.enums import (
     EventType,
     Experience,
     FeederKind,
+    FoodGroup,
     HatchPrecision,
     LengthMeasure,
     MaintenanceAction,
@@ -529,3 +531,40 @@ def care_section_label(name: str) -> str:
 def feeder_kind_label(kind: FeederKind | str) -> str:
     """Return the translated name of what a feeder species is."""
     return _from_value(_FEEDER_KIND, FeederKind, kind)
+
+
+# Named by what is in the bowl rather than by biology. `insect_soft` holds an
+# earthworm, which is no insect, and a keeper looking for where the worms go
+# should find them in the label.
+_FOOD_GROUP: Final[dict[FoodGroup, str]] = {
+    FoodGroup.RODENT: N_("Rodents"),
+    FoodGroup.BIRD: N_("Birds"),
+    FoodGroup.INSECT_SOFT: N_("Larvae and worms"),
+    FoodGroup.INSECT_HARD: N_("Crickets, roaches and locusts"),
+    FoodGroup.AQUATIC: N_("Fish and aquatic prey"),
+    # Not "Eggs", which is the clutch on the breeding screens.
+    FoodGroup.EGG: N_("Eggs as food"),
+    FoodGroup.GREENS: N_("Leafy greens and weeds"),
+    FoodGroup.VEGETABLE: N_("Other vegetables"),
+    FoodGroup.FRUIT: N_("Fruit"),
+    FoodGroup.FLOWER: N_("Flowers"),
+    FoodGroup.HAY: N_("Hay and dry grass"),
+    FoodGroup.PELLET: N_("Prepared diet"),
+}
+
+_DIET_ROLE: Final[dict[DietRole, str]] = {
+    DietRole.STAPLE: N_("Staple"),
+    DietRole.OCCASIONAL: N_("Now and then"),
+    DietRole.TREAT: N_("As a treat"),
+    DietRole.NEVER: N_("Never"),
+}
+
+
+def food_group_label(group: FoodGroup | str) -> str:
+    """Return the translated name of a group of food."""
+    return _from_value(_FOOD_GROUP, FoodGroup, group)
+
+
+def diet_role_label(role: DietRole | str) -> str:
+    """Return the translated name of what a group of food is to a species."""
+    return _from_value(_DIET_ROLE, DietRole, role)

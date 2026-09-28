@@ -8,12 +8,12 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import media, placement
+from app import diet, media, placement
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
@@ -21,6 +21,7 @@ from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.models import Animal, Enclosure, Event, Gene, NamedCombo, Species
 from app.morphs import combo_lookup, compose_morph_name
+from app.species import sorted_by_name
 
 router = APIRouter(prefix="/animals", tags=["animals"])
 
@@ -55,9 +56,29 @@ def _questioned(request: Request) -> dict[str, int | None]:
     return numbers
 
 
+def _species_in_order(session: Session) -> list[Species]:
+    """Return the species as the reader's language sorts their names."""
+    return sorted_by_name(list(session.scalars(select(Species))))
+
+
+def _most_kept(session: Session, species: list[Species]) -> Species:
+    """Return the species a new animal most likely is: the one kept most.
+
+    With twenty-one species shipped, the first in the alphabet is an axolotl,
+    and a keeper of ball pythons would otherwise change the choice every time.
+    """
+    rows = session.execute(
+        select(Animal.species_id, func.count())
+        .where(Animal.deleted_at.is_(None))
+        .group_by(Animal.species_id)
+    ).all()
+    counts: dict[int, int] = dict(rows)
+    return max(species, key=lambda one: counts.get(one.id, 0))
+
+
 def _reference_data(session: Session) -> dict[str, Any]:
     return {
-        "species_list": list(session.scalars(select(Species).order_by(Species.code))),
+        "species_list": _species_in_order(session),
         "enclosures": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
         "statuses": list(AnimalStatus),
         "sexes": list(Sex),
@@ -164,11 +185,15 @@ async def list_animals(request: Request, session: SessionDep) -> Response:
 @router.get("/new", response_class=HTMLResponse, name="animals_new")
 async def new_animal(request: Request, session: SessionDep) -> Response:
     """Show an empty form for a new animal."""
-    species = list(session.scalars(select(Species).order_by(Species.code)))
+    species = _species_in_order(session)
     if not species:
         raise HTTPException(status_code=HTTPStatus.SERVICE_UNAVAILABLE)
     requested = request.query_params.get("species_id")
-    species_id = int(requested) if requested and requested.isdigit() else species[0].id
+    known = {one.id for one in species}
+    if requested and requested.isdigit() and int(requested) in known:
+        species_id = int(requested)
+    else:
+        species_id = _most_kept(session, species).id
     form = AnimalForm(species_id=species_id)
     context = {
         "form": form,
@@ -226,16 +251,20 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     # file against a share that may be asleep.
     share = media.share_ready()
     where = session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None
+    species = session.get(Species, animal.species_id)
+    recent = list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS)))
     context = {
         "animal": animal,
-        "species": session.get(Species, animal.species_id),
+        "species": species,
+        "menu": diet.menu_for(session, species) if species is not None else None,
+        "feeders_named": diet.feeders_named(session, recent),
         "enclosure": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
         "carried": carried,
         "morph": compose_morph_name(carried, combos),
         "sire": session.get(Animal, animal.sire_id) if animal.sire_id else None,
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
         "chart": weight_chart(weight_series(session, animal.id)),
-        "recent": list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS))),
+        "recent": recent,
         "fit": placement.judge(session, animal, where) if where is not None else None,
         "share_ready": share,
         "photos": media.photos_for(session, animal.id) if share else [],

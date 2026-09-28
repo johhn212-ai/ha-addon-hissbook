@@ -17,11 +17,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Final
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
-from app.enums import EventType, LengthMeasure, PreyState, SupplementKind
+from app.enums import EventType, FoodGroup, LengthMeasure, PreyState, SupplementKind
 from app.models import Animal, Enclosure, Event
 
 # A hatchling ball python weighs about 60 g and the heaviest reticulated
@@ -33,6 +33,10 @@ MAX_WEIGHT_G: Final[int] = 20_000
 MIN_LENGTH_MM: Final[int] = 1
 MAX_LENGTH_MM: Final[int] = 10_000
 MAX_PREY_COUNT: Final[int] = 20
+# A tub of small crickets for a clutch of hatchling geckos is counted in dozens,
+# and a feed of them is still one feed. Two hundred is above a real tub and low
+# enough to catch a thumb resting on the zero.
+MAX_INSECT_COUNT: Final[int] = 200
 MAX_TEXT: Final[int] = 200
 
 # How long the quick log offers to take a record back. Long enough to notice
@@ -48,6 +52,11 @@ REASON_LENGTH: Final[str] = "length"
 REASON_COUNT: Final[str] = "count"
 REASON_UNDO_LATE: Final[str] = "undo_late"
 REASON_SUBJECT: Final[str] = "subject"
+REASON_DIET: Final[str] = "diet"
+REASON_FEEDER: Final[str] = "feeder"
+
+# Payload fields a form sends as several values under one name.
+LISTS: Final[frozenset[str]] = frozenset({"dusted"})
 
 # A weighing this far from the last one is a typed digit until the keeper says
 # otherwise. Three times or a third catches the two mistakes a phone keyboard
@@ -65,18 +74,34 @@ class Payload(BaseModel):
 
 
 class FeedPayload(Payload):
-    """A feeding, accepted or refused."""
+    """A feeding, accepted or refused.
 
-    count: int = Field(default=1, ge=1, le=MAX_PREY_COUNT)
+    Only whether it was taken is always there. The rest depends on what was
+    fed, and `app.diet` settles that against the species before the payload
+    gets here: a salad carries no count and no prey state, a cricket is counted
+    and may have been dusted, a mouse is counted and was offered alive or not.
+    What is checked here is only what holds for every food - that a count is a
+    count and a supplement is one a keeper gives.
+    """
+
     accepted: bool = True
-    prey_state: PreyState = PreyState.FROZEN_THAWED
+    food_group: FoodGroup | None = None
+    count: int | None = Field(default=None, ge=1, le=MAX_INSECT_COUNT)
+    prey_state: PreyState | None = None
+    dusted: list[SupplementKind] | None = Field(default=None, max_length=len(SupplementKind))
     prey: str | None = Field(default=None, max_length=MAX_TEXT)
-    # The feeder colonies are built later; until then a feeding names its prey
-    # in words and these stay empty rather than pointing at rows that do not
-    # exist yet.
+    # The size fed, and, once the stock is deducted, where it came from.
     feeder_item_id: int | None = None
     colony_id: int | None = None
     litter_id: int | None = None
+
+    @field_validator("dusted")
+    @classmethod
+    def _each_once(cls, value: list[SupplementKind] | None) -> list[SupplementKind] | None:
+        """Keep each supplement once, in the order it was ticked."""
+        if not value:
+            return None
+        return list(dict.fromkeys(value))
 
 
 class WeightPayload(Payload):
@@ -164,7 +189,7 @@ def _reason_for(kind: EventType, error: ValidationError) -> str:
 def validate_payload(kind: EventType, values: dict[str, Any]) -> dict[str, Any]:
     """Return the payload as it will be stored, or raise EventError."""
     model = PAYLOADS[kind]
-    given = {key: value for key, value in values.items() if value not in (None, "")}
+    given = {key: value for key, value in values.items() if value not in (None, "", [])}
     try:
         payload = model.model_validate(given)
     except ValidationError as error:

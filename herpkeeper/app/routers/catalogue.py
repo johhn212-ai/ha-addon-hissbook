@@ -18,6 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
+from app import diet
 from app import species as service
 from app import species_forms as forms
 from app.db import get_db_session
@@ -25,9 +26,11 @@ from app.enums import (
     Activity,
     Brumation,
     CitesAppendix,
+    DietRole,
     EuAnnex,
     Experience,
     FeederKind,
+    RecordSource,
     SpeciesGroup,
     UvbNeed,
 )
@@ -55,6 +58,8 @@ def _choices() -> dict[str, Any]:
         "cites_appendices": list(CitesAppendix),
         "eu_annexes": list(EuAnnex),
         "feeder_kinds": list(FeederKind),
+        "feeder_groups": forms.FEEDER_GROUPS,
+        "diet_roles": list(DietRole),
         "sections": service.CARE_SECTIONS,
     }
 
@@ -259,6 +264,7 @@ async def create_feeder(request: Request, session: SessionDep) -> Response:
         kind=form.kind,
         name_i18n=form.name_i18n,
         latin=form.latin or None,
+        food_group=form.food_group,
     )
     service.mark_customised(feeder)
     session.add(feeder)
@@ -279,6 +285,7 @@ async def edit_feeder(request: Request, session: SessionDep, species_id: int) ->
         name_en=names.get("en", ""),
         latin=feeder.latin or "",
         kind=feeder.kind,
+        food_group=feeder.food_group,
     )
     return _templates(request).TemplateResponse(
         request=request,
@@ -293,11 +300,16 @@ async def save_feeder(request: Request, session: SessionDep, species_id: int) ->
 
     How its stock is counted is fixed once it exists, for the reason a colony's
     species is: every movement and every litter written against it was counted
-    by the rule it had at the time.
+    by the rule it had at the time. The code of a shipped one is fixed too,
+    because the seed finds it by that code; renamed, it would be shipped again
+    next to itself.
     """
     feeder = _feeder_or_404(session, species_id)
     form = forms.parse_feeder_species_form(await request.form(), require_kind=False)
     form.kind = feeder.kind
+    if feeder.source is RecordSource.BUILTIN:
+        form.code = feeder.code
+        form.errors.pop("code", None)
     _feeder_taken(session, form, feeder)
     if not form.valid:
         return _templates(request).TemplateResponse(
@@ -310,6 +322,7 @@ async def save_feeder(request: Request, session: SessionDep, species_id: int) ->
     feeder.code = form.code
     feeder.name_i18n = form.name_i18n
     feeder.latin = form.latin or None
+    feeder.food_group = form.food_group
     service.mark_customised(feeder)
     session.commit()
     _LOGGER.info("Saved the feeder species %s", feeder.code)
@@ -340,6 +353,7 @@ async def species_card(request: Request, session: SessionDep, species_id: int) -
         context={
             "entry": service.entry_of(session, species),
             "species": species,
+            "diet": diet.diet_of(session, species),
             "care": service.care_of(species, get_language()),
             "climate": service.climate_of(session, species),
             "rules": service.rules_of(session, species),
@@ -362,10 +376,18 @@ async def edit_species(request: Request, session: SessionDep, species_id: int) -
 
 @router.post("/{species_id}/edit", name="catalogue_save")
 async def save_species(request: Request, session: SessionDep, species_id: int) -> Response:
-    """Save a change to a species."""
+    """Save a change to a species.
+
+    The code of a shipped species stays as shipped. The seed finds the species
+    by it, and one renamed would be shipped again at the next start, next to
+    itself and fighting it for its prefix.
+    """
     species = _species_or_404(session, species_id)
     language = get_language()
     form = forms.parse_species_form(await request.form(), service.CARE_SECTIONS)
+    if species.source is RecordSource.BUILTIN:
+        form.code = species.code
+        form.errors.pop("code", None)
     _taken(session, form, species)
     if not form.valid:
         return _templates(request).TemplateResponse(
@@ -393,3 +415,41 @@ async def delete_species(request: Request, session: SessionDep, species_id: int)
     _LOGGER.info("Removed the species %s", species_id)
     target = request.url_for("catalogue_list").path
     return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/{species_id}/diet", response_class=HTMLResponse, name="catalogue_diet")
+async def edit_diet(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show what the species eats, one line per group of food, to be changed."""
+    species = _species_or_404(session, species_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/diet_form.html",
+        context={
+            "species": species,
+            "form": diet.form_of(session, species, get_language()),
+            **_choices(),
+        },
+    )
+
+
+@router.post("/{species_id}/diet", name="catalogue_diet_save")
+async def save_diet(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Save what the species eats.
+
+    What the feed form offers the species' animals changes with it, at once.
+    """
+    species = _species_or_404(session, species_id)
+    form = diet.parse_diet_form(await request.form())
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/diet_form.html",
+            context={"species": species, "form": form, **_choices()},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    changed = diet.save_diet(session, species, form, get_language())
+    session.commit()
+    _LOGGER.info("Saved the diet of %s, %s lines changed", species.code, changed)
+    target = request.url_for("catalogue_species", species_id=species.id).path
+    return RedirectResponse(f"{target}?saved=1#diet", status_code=HTTPStatus.SEE_OTHER)

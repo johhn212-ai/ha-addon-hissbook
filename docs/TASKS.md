@@ -33,7 +33,12 @@ Z T06 vypadlo do vlastní práce (viz issue #1): editace ustájení v UI (dnes j
 | ID | Úkol | Závisí na | Akceptace |
 |---|---|---|---|
 | T18 | Krmné chovy: `feeder_item`, `colony`, `litter`, `stock_movement`, seed krmných druhů a velikostí; UI pro mastomys (skupiny, vrhy, zásoba po velikostech z věku), dubia (sklizeň, inventura) a sklad cvrčků (nákupní dávky, úhyn, stáří) | T03, T06 | Zásoba = součet pohybů (test); vrh přejde do další velikosti podle věku; inventura zapíše rozdíl; dávka po `cricket_max_age_days` ukazuje varování |
-| T19 | Propojení krmení se zásobou: výběr krmiva a zdroje v rychlém zápisu, odečet v jedné transakci s událostí, „vrátit do zásoby“ u odmítnuté živé kořisti, zásoby a nesoulad na přehledu | T05, T09, T18 | Selhání zápisu pohybu vrátí i událost (rollback testem); záporná zásoba se zobrazí jako nesoulad s odkazem na inventuru; nízká zásoba podle `min_stock` je na přehledu |
+| T1b-20 ✅ | Kolonii bez záznamů jde smazat, se záznamy jen ukončit | T18 | Kolonie s vrhem nebo pohybem vrátí na smazání 409 a zůstane; prázdná zmizí |
+| T1b-21 ✅ | Katalog druhů: vlastní chované i krmné druhy, karta druhu s profilem a chovatelskou příručkou, referenční data s `source` a `customised` | T03 | Seed nepřepíše nic, co chovatel uložil; druh se zvířaty nebo geny nejde smazat; rozsahy min ≤ max hlídá formulář i seed |
+| T1b-22 ✅ | Balík 21 druhů (hadi, ještěři, želvy, obojživelníci, bezobratlí) s cílovým klimatem a pásmy ustájení; každý údaj ověřený ve dvou nezávislých zdrojích | T1b-21 | Neověřený údaj zůstane prázdný; karta uvádí zdroje |
+| T1b-23 ✅ | Co který druh žere: `species_diet` po skupinách potravy (základ, občas, výjimečně, nikdy), skupina u krmného druhu, formulář krmení podle druhu, editor jídelníčku, `seed_dismissal` pro odebrané dodané řádky | T05, T1b-21 | Želvě se nenabídne myš a podvržený zápis se odmítne; salát nemá počet ani stav kořisti; hmyz jde poprášit a počítat do 200; odebraný dodaný druh nebo řádek jídelníčku se po restartu nevrátí |
+| T1b-24 | Podestýlky: katalog podkladů s výchozím hodnocením, výjimky podle druhu, napojení na údržbu | T1b-22 | Druhu se nabídnou jen vhodné podklady; nevhodný má důvod |
+| T19 | Propojení krmení se zásobou: výběr krmiva a zdroje v rychlém zápisu, odečet v jedné transakci s událostí, „vrátit do zásoby“ u odmítnuté živé kořisti, zásoby a nesoulad na přehledu | T05, T09, T18, T1b-23 | Selhání zápisu pohybu vrátí i událost (rollback testem); záporná zásoba se zobrazí jako nesoulad s odkazem na inventuru; nízká zásoba podle `min_stock` je na přehledu |
 
 ## Fáze 2
 
