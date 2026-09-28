@@ -21,9 +21,11 @@ from datetime import UTC, datetime, time, timedelta
 from typing import Final
 from zoneinfo import ZoneInfo
 
+from app import notify, reminders
 from app.backup import run_and_record
+from app.db import session_scope
 from app.ha_client import CACHE_FOR, get_client
-from app.i18n import get_timezone
+from app.i18n import get_timezone, set_language
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -95,6 +97,33 @@ async def nightly_backup(job: Callable[[], object] | None = None) -> None:
             _LOGGER.exception("The nightly backup raised; carrying on")
 
 
+# Reminders are looked at every few minutes: a reminder set for 10:30 goes
+# within five minutes of it, and nothing heavier than a few queries runs.
+REMINDERS_EVERY: Final[float] = 5 * 60
+
+
+def dispatch_reminders() -> None:
+    """Send the reminders that are due, in the language the keeper reads."""
+    if not notify.configured():
+        return
+    set_language(notify.language())
+    with session_scope() as session:
+        reminders.dispatch(session)
+
+
+async def send_reminders(job: Callable[[], object] | None = None) -> None:
+    """Look for reminders to send every few minutes, for as long as the add-on is up."""
+    work = job or dispatch_reminders
+    while True:
+        try:
+            await asyncio.to_thread(work)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            _LOGGER.exception("Sending reminders raised; carrying on")
+        await asyncio.sleep(REMINDERS_EVERY)
+
+
 def start(loop_job: Callable[[], Awaitable[None]] | None = None) -> asyncio.Task[None]:
     """Start the background schedule and return its task."""
     coroutine = loop_job() if loop_job else nightly_backup()
@@ -106,6 +135,7 @@ def start_all() -> list[asyncio.Task[None]]:
     return [
         asyncio.create_task(nightly_backup(), name="herpkeeper-backup"),
         asyncio.create_task(watch_home_assistant(), name="herpkeeper-readings"),
+        asyncio.create_task(send_reminders(), name="herpkeeper-reminders"),
     ]
 
 

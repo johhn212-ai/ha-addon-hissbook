@@ -242,7 +242,20 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `housing_file` | Where the housing description is read from |
 | `backup_keep_days` | How long backups are kept |
 | `notify_service` | Notify service for reminders, empty = in-app only |
+| `notify_time` | When worked-out reminders are sent, `HH:MM`, default `08:00` |
+| `weigh_every_days` | Days without a weighing before an animal gets a reminder, `0` = never |
 | `cricket_max_age_days` | Warning threshold for stored cricket batches |
+
+## Reminders
+
+The Reminders screen lists what is due now and what you wrote down yourself.
+
+- **Worked out from the records, never stored:** animals due to be fed, animals not weighed for `weigh_every_days`, upkeep that is due, clutches within three days of their hatching window, feeder sizes running low or counting below zero, and a batch of crickets older than `cricket_max_age_days`.
+- **Your own reminders:** the vet on Thursday, a tube to order. Once or repeating every so many days, about one animal or about nothing in particular. A repeating one moves on by whole steps from its due date when you tick it off.
+
+With `notify_service` set (the name from *Developer tools → Actions*, with or without `notify.`), the add-on sends one notification with everything new at `notify_time`, and your own reminders at their own time. Each thing goes out once: the same animal due on the same day is not sent twice, but a new due date is new. A feeder size that runs low again after it was topped up is news again. A tap on the notification opens the panel. "Send a test notification" on the Reminders screen tells you at once whether the service works.
+
+With `notify_service` empty, nothing is sent and the screen still shows everything.
 
 ## Safety
 

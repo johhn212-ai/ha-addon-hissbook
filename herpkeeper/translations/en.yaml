@@ -20,6 +20,12 @@ configuration:
   notify_service:
     name: Notify service
     description: Name of the notify service for reminders, e.g. mobile_app_my_phone. Leave empty to show reminders only in the app.
+  notify_time:
+    name: Morning notification time
+    description: When the reminders worked out from the records (feeding, weighing, upkeep, hatching, stock) are sent, as HH:MM in the add-on's time zone. Reminders you set yourself go at their own time.
+  weigh_every_days:
+    name: Weigh every (days)
+    description: An animal not weighed for this many days gets a reminder. 0 turns weighing reminders off.
   cricket_max_age_days:
     name: Max cricket batch age (days)
     description: Stored cricket batches older than this are flagged with a warning.

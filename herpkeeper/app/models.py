@@ -980,13 +980,18 @@ class Document(Base):
 
 
 class Reminder(Base):
-    """Something to be done, once or on a cycle."""
+    """Something the keeper wrote down to be done, once or on a cycle.
+
+    About one animal, one place, or nothing in particular - the vet on
+    Thursday is about the whole collection. What the records already imply,
+    such as a feed falling due, is worked out and never stored here.
+    """
 
     __tablename__ = "reminder"
     __table_args__ = (
         CheckConstraint(
-            "(animal_id IS NULL) <> (enclosure_id IS NULL)",
-            name="ck_reminder_single_subject",
+            "animal_id IS NULL OR enclosure_id IS NULL",
+            name="ck_reminder_one_subject_at_most",
         ),
     )
 
@@ -998,6 +1003,24 @@ class Reminder(Base):
     done_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
     notified_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class SentNotice(Base):
+    """A notification that has gone out, kept so it never goes out twice.
+
+    The key names what the notification was about and when it fell due - an
+    animal and the day it was due to be fed, a size that ran low - so the same
+    news is never sent again, and a new due date is new news.
+    """
+
+    __tablename__ = "sent_notice"
+    __table_args__ = (
+        UniqueConstraint("key", name="uq_sent_notice_key"),
+        Index("ix_sent_notice_sent_at", "sent_at"),
+    )
+
+    key: Mapped[str] = mapped_column(String(160), nullable=False)
+    sent_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False)
 
 
 class Expense(Base):
@@ -1159,6 +1182,7 @@ __all__ = [
     "Room",
     "Sale",
     "SeedDismissal",
+    "SentNotice",
     "Species",
     "SpeciesDiet",
     "SpeciesPlant",

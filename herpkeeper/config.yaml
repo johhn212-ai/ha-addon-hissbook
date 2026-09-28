@@ -1,5 +1,5 @@
 name: HerpKeeper
-version: "0.0.36"
+version: "0.0.37"
 slug: herpkeeper
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-herpkeeper
@@ -30,6 +30,8 @@ options:
   housing_file: /share/herpkeeper/housing.yaml
   backup_keep_days: 14
   notify_service: ""
+  notify_time: "08:00"
+  weigh_every_days: 30
   cricket_max_age_days: 14
 schema:
   language: list(auto|cs|en)
@@ -41,4 +43,6 @@ schema:
   housing_file: str
   backup_keep_days: int(1,365)
   notify_service: str?
+  notify_time: match(^([01][0-9]|2[0-3]):[0-5][0-9]$)
+  weigh_every_days: int(0,365)
   cricket_max_age_days: int(1,90)

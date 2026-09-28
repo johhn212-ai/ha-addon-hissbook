@@ -14,7 +14,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import __version__, overview, scheduler, substrates
+from app import __version__, overview, reminders, scheduler, substrates
 from app.db import session_scope
 from app.errors import register_error_handlers
 from app.i18n import load_catalogues
@@ -35,6 +35,7 @@ from app.routers import moves as moves_router
 from app.routers import places as places_router
 from app.routers import plants as plants_router
 from app.routers import rack_edit as rack_edit_router
+from app.routers import reminders as reminders_router
 from app.routers import upkeep as upkeep_router
 from app.seeding import load_seed
 from app.settings import get_settings
@@ -110,6 +111,7 @@ def create_app() -> FastAPI:
     application.include_router(rack_edit_router.router)
     application.include_router(cabinet_edit_router.router)
     application.include_router(upkeep_router.router)
+    application.include_router(reminders_router.router)
     application.include_router(feeders_router.router)
     # Before the catalogue: its /catalogue/{species_id} would otherwise answer
     # /catalogue/plants, and refuse it for not being a number.
@@ -129,6 +131,7 @@ def create_app() -> FastAPI:
                 "view": overview.build(session),
                 "today": datetime.now(UTC).date(),
                 "substrate_by_id": substrates.by_id(session),
+                "own_due": reminders.own_due(session),
             }
         return templates.TemplateResponse(request=request, name="index.html", context=context)
 

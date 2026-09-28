@@ -53,6 +53,11 @@ class Settings(BaseSettings):
     # in the small hours has no business in a test run.
     scheduled_backup: bool = True
     notify_service: str = ""
+    # When the worked-out reminders go out, in the add-on's time zone. Nobody
+    # wants to hear at midnight that a python is due to be fed today.
+    notify_time: str = Field(default="08:00", pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    # How long an animal may go unweighed before it is a reminder; 0 = never.
+    weigh_every_days: int = Field(default=30, ge=0, le=365)
     # Reading Home Assistant. Inside the add-on both are empty and the
     # Supervisor's own address and token are used; they exist for development
     # against a Home Assistant somewhere else.
