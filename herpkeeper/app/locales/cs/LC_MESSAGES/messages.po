@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 03:29+0200\n"
+"POT-Creation-Date: 2026-09-28 03:50+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -285,8 +285,8 @@ msgstr "Svítidlo"
 msgid "Substrate"
 msgstr "Substrát"
 
-msgid "Filter"
-msgstr "Filtrovat"
+msgid "Filter unit"
+msgstr "Filtr"
 
 msgid "Arrived"
 msgstr "Přišlo"
@@ -411,6 +411,21 @@ msgstr "Doklad o původu"
 msgid "Invoice"
 msgstr "Faktura"
 
+msgid "Fitted"
+msgstr "Namontováno"
+
+msgid "Replaced"
+msgstr "Vyměněno"
+
+msgid "Cleaned"
+msgstr "Vyčištěno"
+
+msgid "Checked"
+msgstr "Zkontrolováno"
+
+msgid "Taken out"
+msgstr "Odstraněno"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -479,6 +494,9 @@ msgstr "Zvířata"
 msgid "Housing"
 msgstr "Umístění"
 
+msgid "Upkeep"
+msgstr "Údržba"
+
 msgid "Calculator"
 msgstr "Kalkulátor"
 
@@ -513,6 +531,12 @@ msgstr "moc nízko"
 
 msgid "too high"
 msgstr "moc vysoko"
+
+msgid "Due to be seen to"
+msgstr "Čeká na údržbu"
+
+msgid "Everything"
+msgstr "Vše"
 
 msgid "Outgrown its place"
 msgstr "Nestačí jim místo"
@@ -704,9 +728,6 @@ msgstr "Vývoj váhy: %(name)s"
 msgid "Lately"
 msgstr "Poslední záznamy"
 
-msgid "Everything"
-msgstr "Vše"
-
 msgid "Nothing recorded yet."
 msgstr "Zatím nic zapsaného."
 
@@ -776,6 +797,9 @@ msgstr "Libovolné pohlaví"
 
 msgid "Any enclosure"
 msgstr "Libovolné umístění"
+
+msgid "Filter"
+msgstr "Filtrovat"
 
 msgid "Clear"
 msgstr "Zrušit filtr"
@@ -1200,15 +1224,9 @@ msgstr "Přihrádka"
 msgid "Floor area"
 msgstr "Plocha dna"
 
-msgid "Upkeep"
-msgstr "Údržba"
-
 #, python-format
 msgid "every %(days)s days"
 msgstr "každých %(days)s dnů"
-
-msgid "fitted"
-msgstr "nasazeno"
 
 msgid "Who was here before"
 msgstr "Kdo tu byl dřív"
@@ -1509,6 +1527,38 @@ msgstr "v celku"
 msgid "in pieces"
 msgstr "po kusech"
 
+msgid "Gone"
+msgstr "Pryč"
+
+msgid "No interval is set, so nothing is counted."
+msgstr "Není nastavený interval, takže se nic nepočítá."
+
+msgid "Age not known"
+msgstr "Neznámé stáří"
+
+msgid "Record fitting it and the countdown starts."
+msgstr "Zapiš montáž a začne se odpočítávat."
+
+#, python-format
+msgid "%(count)s day overdue"
+msgid_plural "%(count)s days overdue"
+msgstr[0] "%(count)s den po termínu"
+msgstr[1] "%(count)s dny po termínu"
+msgstr[2] "%(count)s dní po termínu"
+
+#, python-format
+msgid "in %(count)s day"
+msgid_plural "in %(count)s days"
+msgstr[0] "za %(count)s den"
+msgstr[1] "za %(count)s dny"
+msgstr[2] "za %(count)s dní"
+
+msgid "What was done"
+msgstr "Co se udělalo"
+
+msgid "When"
+msgstr "Kdy"
+
 msgid "No weighing yet. The first one starts the chart."
 msgstr "Zatím žádné vážení. První založí graf."
 
@@ -1518,3 +1568,32 @@ msgstr "Zatím jedno vážení."
 #, python-format
 msgid "%(count)s weighings, %(change)s g since the first."
 msgstr "%(count)s vážení, %(change)s g od prvního."
+
+#, python-format
+msgid "%(count)s part is overdue"
+msgid_plural "%(count)s parts are overdue"
+msgstr[0] "%(count)s díl je po termínu"
+msgstr[1] "%(count)s díly jsou po termínu"
+msgstr[2] "%(count)s dílů je po termínu"
+
+#, python-format
+msgid "%(count)s part falls due within %(days)s days"
+msgid_plural "%(count)s parts fall due within %(days)s days"
+msgstr[0] "do %(days)s dnů je na řadě %(count)s díl"
+msgstr[1] "do %(days)s dnů jsou na řadě %(count)s díly"
+msgstr[2] "do %(days)s dnů je na řadě %(count)s dílů"
+
+msgid "Nothing is due."
+msgstr "Nic nečeká."
+
+msgid "That date is not one this can be recorded on."
+msgstr "K tomuto datu to nejde zapsat."
+
+msgid "Pick what was done."
+msgstr "Vyber, co se udělalo."
+
+msgid "Nothing to look after yet"
+msgstr "Zatím není co udržovat"
+
+msgid "Parts come from the housing description: a UVB tube, a thermostat, a filter, with how often each wants seeing to."
+msgstr "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak často je potřeba se o ně postarat."

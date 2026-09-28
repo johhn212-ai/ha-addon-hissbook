@@ -16,6 +16,7 @@ from app.enums import (
     EventType,
     HatchPrecision,
     LengthMeasure,
+    MaintenanceAction,
     MaintenanceKind,
     Origin,
     PairingEventType,
@@ -158,7 +159,7 @@ _MAINTENANCE_KIND: Final[dict[MaintenanceKind, str]] = {
     MaintenanceKind.THERMOSTAT: N_("Thermostat"),
     MaintenanceKind.LAMP: N_("Lamp"),
     MaintenanceKind.SUBSTRATE: N_("Substrate"),
-    MaintenanceKind.FILTER: N_("Filter"),
+    MaintenanceKind.FILTER: N_("Filter unit"),
     MaintenanceKind.OTHER: N_("Other"),
 }
 
@@ -340,3 +341,17 @@ _DOCUMENT_KIND: Final[dict[DocumentKind, str]] = {
 def document_kind_label(kind: DocumentKind | str) -> str:
     """Return the translated name of what an uploaded file is."""
     return _from_value(_DOCUMENT_KIND, DocumentKind, kind)
+
+
+_MAINTENANCE_ACTION: Final[dict[MaintenanceAction, str]] = {
+    MaintenanceAction.INSTALLED: N_("Fitted"),
+    MaintenanceAction.REPLACED: N_("Replaced"),
+    MaintenanceAction.CLEANED: N_("Cleaned"),
+    MaintenanceAction.CHECKED: N_("Checked"),
+    MaintenanceAction.REMOVED: N_("Taken out"),
+}
+
+
+def maintenance_action_label(action: MaintenanceAction | str) -> str:
+    """Return the translated name of what was done to a part."""
+    return _from_value(_MAINTENANCE_ACTION, MaintenanceAction, action)

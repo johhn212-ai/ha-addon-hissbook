@@ -115,3 +115,74 @@ def test_a_plural_carries_every_form_the_language_has(language: str) -> None:
     }
 
     assert not short, f"{language} plurals with the wrong number of forms: {short}"
+
+
+# Words a label table and a screen both ask for where both uses genuinely mean
+# the same thing: a heading over the weights is the same word as the name of a
+# weighing, and a filter offering "Male" means the sex it is filtering on. A
+# word that is not on this list and is used twice is a mistake waiting to be
+# translated wrongly.
+SAME_MEANING: Final[frozenset[str]] = frozenset(
+    {
+        "Breeding season",
+        "Female",
+        "Incubator",
+        "Male",
+        "Not known",
+        "Note",
+        "Pairing",
+        "Rack",
+        "Shed",
+        "Supplement",
+        "Terrarium",
+        "Weight",
+    }
+)
+
+
+def _label_messages() -> set[str]:
+    """Every string a label table in app/labels.py offers for translation."""
+    extracted = extract_from_dir(
+        ADDON_DIR,
+        method_map=[("app/labels.py", "python")],
+        keywords=KEYWORDS,
+    )
+    return {message for _f, _l, message, _c, _x in extracted if isinstance(message, str)}
+
+
+def _template_messages() -> set[str]:
+    """Every string the screens ask for directly."""
+    extracted = extract_from_dir(
+        ADDON_DIR,
+        method_map=[("app/templates/**.html", "jinja2")],
+        options_map=OPTIONS_MAP,
+        keywords=KEYWORDS,
+    )
+    messages: set[str] = set()
+    for _filename, _lineno, message, _comments, _context in extracted:
+        if isinstance(message, str):
+            messages.add(message)
+        elif isinstance(message, tuple):
+            messages.update(part for part in message if isinstance(part, str))
+    return messages
+
+
+def test_no_english_word_carries_two_meanings() -> None:
+    """One msgid, one translation: a word used for two things gets one of them.
+
+    This has been wrong twice in a running Home Assistant. `Breeding` was a
+    status and a section of the menu, and the menu came out reading `Chovné`.
+    `Filter` was a part that wears out and the button on the animal list, and
+    the part came out reading `Filtrovat` — the verb.
+
+    A word a label table offers is a name for one thing. If a screen asks for
+    the same word on its own, one of the two ends up translated as the other.
+    """
+    shared = _label_messages() & _template_messages() - SAME_MEANING
+
+    assert not shared, (
+        "these words are both a label and a word on a screen, so one translation"
+        " has to serve both meanings. If both uses do mean the same thing, add the"
+        " word to SAME_MEANING; if they do not, reword one of them:"
+        f" {sorted(shared)}"
+    )

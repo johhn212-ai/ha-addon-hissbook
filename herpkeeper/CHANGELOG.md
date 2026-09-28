@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.18
+
+- Upkeep: the interval on a part was recorded from the start and nothing
+  counted from it. Now it does. A new screen lists every part soonest due
+  first, and the first screen shows what is overdue or falls due within a
+  fortnight - long enough to order a tube and have it arrive.
+- Not every action resets the clock. Replacing a part does, and so does fitting
+  one; checking it does not, because a checked tube is the same age it was.
+  Cleaning resets substrate and a filter and nothing else.
+- A part with no fitting date and nothing on record says its age is not known,
+  rather than counting as fine. That is the tube worth knowing about: a silent
+  pass looks exactly like a part in order.
+- A part that was taken out is retired, not overdue.
+- What was done to a part can be written down from the upkeep screen or from
+  the box card, and a date in the future is refused.
+- Fixed: the maintenance kind "filter" was translated into Czech as the verb
+  "filtrovat", because the English word was also the button on the animal list.
+  A test now fails when a word a label offers is also a word a screen asks for
+  on its own - the same fault that made the menu read "Chovné" in 0.0.11.
+- The menu grew a fifth entry and stopped fitting a phone; it now scrolls
+  sideways instead of pushing the brand off the bar.
+
 ## 0.0.17
 
 - Moving an animal from the screen. Every move is written down with the reason

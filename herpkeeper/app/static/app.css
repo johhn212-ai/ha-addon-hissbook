@@ -149,11 +149,26 @@ a { color: var(--sand); }
   font-family: var(--mono);
 }
 
+/* The menu grew a fifth entry and stopped fitting a phone. It scrolls sideways
+   rather than wrapping, so the bar stays one line high and the brand does not
+   jump down the screen. */
 .nav {
   display: flex;
   gap: 1rem;
   margin-right: auto;
   margin-left: 1.5rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav::-webkit-scrollbar { display: none; }
+.nav a { white-space: nowrap; }
+
+@media (max-width: 34rem) {
+  .topbar { gap: 0.75rem; padding-left: 0.875rem; padding-right: 0.875rem; }
+  .nav { margin-left: 0.875rem; gap: 0.875rem; }
 }
 
 .nav a {
@@ -874,3 +889,29 @@ a { color: var(--sand); }
    room, and the button beside the last field rather than under it. */
 .move-form { align-items: end; }
 .move-form .button { min-height: 44px; }
+
+/* Upkeep: a part, when it is due, and the one control that resets it. What is
+   overdue is the only thing given a colour, because it is the only thing that
+   wants doing today. */
+.upkeep { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+
+.upkeep li {
+  display: grid;
+  gap: 0.35rem 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.upkeep li:last-child { border-bottom: 0; padding-bottom: 0; }
+.upkeep li.is-retired { opacity: 0.55; }
+.upkeep-name { font-family: var(--display); font-weight: 700; }
+.upkeep-what { display: grid; gap: 0.15rem; min-width: 0; }
+.upkeep-when { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.upkeep-done { grid-column: 1 / -1; align-items: end; }
+.upkeep-done .button { min-height: 44px; justify-self: start; }
+
+@media (max-width: 34rem) {
+  .upkeep li { grid-template-columns: minmax(0, 1fr); }
+}

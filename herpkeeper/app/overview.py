@@ -27,6 +27,7 @@ from app.ha_client import HomeAssistant, get_client
 from app.models import Animal, BackupRun, Cabinet, Enclosure, Event, Pairing, Rack, Species
 from app.placement import Outgrown, outgrown
 from app.readings import Reading, readings_for
+from app.upkeep import Upkeep, due_now
 
 # An animal whose status says it is not being kept for feeding is not overdue.
 NOT_FED: Final[frozenset[AnimalStatus]] = frozenset({AnimalStatus.SOLD, AnimalStatus.DECEASED})
@@ -89,6 +90,7 @@ class Overview:
     pairings: list[Pairing] = field(default_factory=list)
     hatching: list[Countdown] = field(default_factory=list)
     outgrown: list[Outgrown] = field(default_factory=list)
+    upkeep: list[Upkeep] = field(default_factory=list)
 
     @property
     def free(self) -> int:
@@ -205,6 +207,7 @@ def build(
         ),
         hatching=[countdown(clutch, day) for clutch in incubating(session)],
         outgrown=outgrown(session),
+        upkeep=due_now(session, day),
     )
 
 

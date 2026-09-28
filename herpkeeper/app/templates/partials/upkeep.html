@@ -1,0 +1,41 @@
+{% macro due_line(entry) %}
+{% if entry.retired %}
+<span class="chip small">{{ maintenance_action_label(entry.last.action) if entry.last else _("Gone") }}</span>
+{% if entry.since %}<span class="muted uid">{{ format_date(entry.since, 'medium') }}</span>{% endif %}
+{% elif entry.code == 'no_interval' %}
+<span class="muted">{{ _("No interval is set, so nothing is counted.") }}</span>
+{% elif entry.code == 'no_date' %}
+<span class="chip small warn-high">{{ _("Age not known") }}</span>
+<span class="muted">{{ _("Record fitting it and the countdown starts.") }}</span>
+{% elif entry.overdue %}
+<span class="reading high">{% trans count=-entry.days_left %}{{ count }} day overdue{% pluralize %}{{ count }} days overdue{% endtrans %}</span>
+<span class="muted uid">{{ format_date(entry.due_on, 'medium') }}</span>
+{% elif entry.soon %}
+<span class="reading low">{% trans count=entry.days_left %}in {{ count }} day{% pluralize %}in {{ count }} days{% endtrans %}</span>
+<span class="muted uid">{{ format_date(entry.due_on, 'medium') }}</span>
+{% else %}
+<span class="muted">{% trans count=entry.days_left %}in {{ count }} day{% pluralize %}in {{ count }} days{% endtrans %}</span>
+<span class="muted uid">{{ format_date(entry.due_on, 'medium') }}</span>
+{% endif %}
+{% endmacro %}
+
+
+{% macro done_form(entry, actions, today, back=None) %}
+<form class="upkeep-done grid" method="post" action="{{ path('upkeep_record', item_id=entry.item.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+  <label class="field-row">
+    <span>{{ _("What was done") }}</span>
+    <select class="field" name="action">
+      {% for action in actions %}
+      <option value="{{ action.value }}" {% if action.value == 'replaced' %}selected{% endif %}>{{ maintenance_action_label(action) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-row">
+    <span>{{ _("When") }}</span>
+    <input class="field" type="date" name="done_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+  </label>
+  <button class="button ghost" type="submit">{{ _("Record") }}</button>
+</form>
+{% endmacro %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/upkeep.html" as upkeep with context %}
 
 {% block title %}{{ _("Overview") }} · HerpKeeper{% endblock %}
 
@@ -35,6 +36,30 @@
 </section>
 {% endif %}
 
+{% if view.upkeep %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Due to be seen to") }}</h2>
+    <a class="link" href="{{ path('upkeep_list') }}">{{ _("Everything") }}</a>
+  </div>
+  <ul class="timeline full">
+    {% for entry in view.upkeep %}
+    <li>
+      <span class="what">
+        {% if entry.enclosure_id %}
+        <a href="{{ path('housing_enclosure', enclosure_id=entry.enclosure_id) }}">{{ entry.item.label or maintenance_kind_label(entry.item.kind) }}</a>
+        {% else %}
+        {{ entry.item.label or maintenance_kind_label(entry.item.kind) }}
+        {% endif %}
+        <span class="muted">· {{ maintenance_kind_label(entry.item.kind) }}{% if entry.where %} · {{ entry.where }}{% endif %}</span>
+      </span>
+      <span class="uid">{{ upkeep.due_line(entry) }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if view.outgrown %}
 <section class="panel">
   <h2>{{ _("Outgrown its place") }}</h2>
@@ -47,7 +72,7 @@
       </span>
       <span class="uid muted">
         {% if item.verdict.floor.known %}{{ item.verdict.floor.long_mm }} × {{ item.verdict.floor.short_mm }}{% endif %}
-        {% if item.verdict.need.long_mm %}→ {{ item.verdict.need.long_mm }} × {{ item.verdict.need.short_mm }} mm{% endif %}
+        {% if item.verdict.need.long_mm %} → {{ item.verdict.need.long_mm }} × {{ item.verdict.need.short_mm }} mm{% endif %}
       </span>
       <a class="link" href="{{ path('placement_form', animal_id=item.animal.id) }}">{{ _("Move") }}</a>
     </li>

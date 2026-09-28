@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.17\n"
+"Project-Id-Version: HerpKeeper 0.0.18\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 03:29+0200\n"
+"POT-Creation-Date: 2026-09-28 03:50+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -286,7 +286,7 @@ msgstr ""
 msgid "Substrate"
 msgstr ""
 
-msgid "Filter"
+msgid "Filter unit"
 msgstr ""
 
 msgid "Arrived"
@@ -412,6 +412,21 @@ msgstr ""
 msgid "Invoice"
 msgstr ""
 
+msgid "Fitted"
+msgstr ""
+
+msgid "Replaced"
+msgstr ""
+
+msgid "Cleaned"
+msgstr ""
+
+msgid "Checked"
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -486,6 +501,9 @@ msgstr ""
 msgid "Housing"
 msgstr ""
 
+msgid "Upkeep"
+msgstr ""
+
 msgid "Calculator"
 msgstr ""
 
@@ -517,6 +535,12 @@ msgid "too low"
 msgstr ""
 
 msgid "too high"
+msgstr ""
+
+msgid "Due to be seen to"
+msgstr ""
+
+msgid "Everything"
 msgstr ""
 
 msgid "Outgrown its place"
@@ -709,9 +733,6 @@ msgstr ""
 msgid "Lately"
 msgstr ""
 
-msgid "Everything"
-msgstr ""
-
 msgid "Nothing recorded yet."
 msgstr ""
 
@@ -782,6 +803,9 @@ msgid "Any sex"
 msgstr ""
 
 msgid "Any enclosure"
+msgstr ""
+
+msgid "Filter"
 msgstr ""
 
 msgid "Clear"
@@ -1216,14 +1240,8 @@ msgstr ""
 msgid "Floor area"
 msgstr ""
 
-msgid "Upkeep"
-msgstr ""
-
 #, python-format
 msgid "every %(days)s days"
-msgstr ""
-
-msgid "fitted"
 msgstr ""
 
 msgid "Who was here before"
@@ -1537,6 +1555,36 @@ msgstr ""
 msgid "in pieces"
 msgstr ""
 
+msgid "Gone"
+msgstr ""
+
+msgid "No interval is set, so nothing is counted."
+msgstr ""
+
+msgid "Age not known"
+msgstr ""
+
+msgid "Record fitting it and the countdown starts."
+msgstr ""
+
+#, python-format
+msgid "%(count)s day overdue"
+msgid_plural "%(count)s days overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "in %(count)s day"
+msgid_plural "in %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "What was done"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
 msgid "No weighing yet. The first one starts the chart."
 msgstr ""
 
@@ -1545,4 +1593,33 @@ msgstr ""
 
 #, python-format
 msgid "%(count)s weighings, %(change)s g since the first."
+msgstr ""
+
+#, python-format
+msgid "%(count)s part is overdue"
+msgid_plural "%(count)s parts are overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s part falls due within %(days)s days"
+msgid_plural "%(count)s parts fall due within %(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing is due."
+msgstr ""
+
+msgid "That date is not one this can be recorded on."
+msgstr ""
+
+msgid "Pick what was done."
+msgstr ""
+
+msgid "Nothing to look after yet"
+msgstr ""
+
+msgid ""
+"Parts come from the housing description: a UVB tube, a thermostat, a "
+"filter, with how often each wants seeing to."
 msgstr ""

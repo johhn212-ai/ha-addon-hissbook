@@ -54,6 +54,24 @@ because a weight is written down at every feed and a length is measured once a
 year if at all. They are defaults — edit them to your own practice. Where no
 weight and no length are on record, nothing is claimed.
 
+## Upkeep
+
+A UVB tube still lights long after it has stopped emitting anything useful, so
+the add-on records the age of a part rather than its state. The housing
+description gives each part its interval; the **Upkeep** screen counts from it
+and says what is overdue and what falls due within a fortnight, which is long
+enough to order a tube and have it arrive. The first screen shows the same
+thing.
+
+Not every action resets the clock. Replacing a part does, and so does fitting
+one. Checking it does not — a checked tube is the same age it was. Cleaning
+resets substrate and a filter and nothing else. A part that was taken out is
+retired rather than overdue.
+
+A part with no fitting date and nothing on record says its age is not known,
+because that is the tube worth knowing about: a silent pass looks exactly like
+a part in order.
+
 ## Housing
 
 A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet. Put the file where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read the housing description** on the Housing screen. Reading the same file again changes nothing, so a correction is made in the file and read in once more.
