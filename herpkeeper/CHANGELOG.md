@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.19
+
+- A weighing more than three times, or less than a third of, the one before it
+  is questioned rather than stored. That is what a missing or an extra zero
+  looks like, and no kept reptile does either to itself inside three months;
+  past three months a growing juvenile genuinely can, so the question steps
+  aside rather than crying wolf.
+- It is asked once. The keeper is standing at the scale and can see which it
+  is, so Record it anyway stores the figure as typed. Nothing that was already
+  within what a scale shows is refused.
+
 ## 0.0.18
 
 - Upkeep: the interval on a part was recorded from the start and nothing

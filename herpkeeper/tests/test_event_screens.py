@@ -202,3 +202,71 @@ def test_the_screens_are_translated(build_client: ClientFactory) -> None:
     assert "Rychlý zápis" in card.text
     assert "Nakrmeno" in card.text
     assert "Časová osa" in timeline.text
+
+
+def test_a_weighing_far_from_the_last_one_is_questioned_before_it_is_stored(
+    build_client: ClientFactory,
+) -> None:
+    """The missing zero. Asked once, and the keeper decides."""
+    with build_client(env=ENGLISH) as client:
+        animal_id = _animal()
+        _post(client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "950"})
+
+        asked = _post(client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "9500"})
+        card = client.get(asked.headers["location"])
+
+    assert asked.status_code == HTTPStatus.SEE_OTHER
+    assert "check=9500" in asked.headers["location"]
+    assert len(_events()) == 1
+    assert "more than three times" in card.text
+    assert "Record it anyway" in card.text
+
+
+def test_the_questioned_weighing_is_stored_once_the_keeper_says_so(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        animal_id = _animal()
+        _post(client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "950"})
+        _post(client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "9500"})
+
+        confirmed = _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {"type": "weight", "grams": "9500", "confirm": "1"},
+        )
+
+    assert confirmed.status_code == HTTPStatus.SEE_OTHER
+    assert "logged=" in confirmed.headers["location"]
+    assert [event.payload["grams"] for event in _events()] == [950, 9500]
+
+
+def test_an_ordinary_weighing_is_never_questioned(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        animal_id = _animal()
+        _post(client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "950"})
+
+        response = _post(
+            client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "1080"}
+        )
+
+    assert "logged=" in response.headers["location"]
+    assert len(_events()) == 2
+
+
+def test_a_weight_outside_the_scale_is_still_refused_rather_than_questioned(
+    build_client: ClientFactory,
+) -> None:
+    """The bounds check comes first; there is nothing to confirm about 40 kg."""
+    with build_client(env=ENGLISH) as client:
+        animal_id = _animal()
+        _post(client, f"/animals/{animal_id}/events", {"type": "weight", "grams": "950"})
+
+        response = _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {"type": "weight", "grams": "40000", "confirm": "1"},
+        )
+
+    assert "failed=weight" in response.headers["location"]
+    assert len(_events()) == 1

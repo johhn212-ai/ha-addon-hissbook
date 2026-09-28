@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 03:50+0200\n"
+"POT-Creation-Date: 2026-09-28 04:02+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1456,6 +1456,27 @@ msgstr "Zápis není úplný."
 
 msgid "Quick log"
 msgstr "Rychlý zápis"
+
+#, python-format
+msgid "%(now)s g is more than three times the last weighing of %(before)s g."
+msgstr "%(now)s g je víc než trojnásobek posledního vážení %(before)s g."
+
+#, python-format
+msgid "%(now)s g is less than a third of the last weighing of %(before)s g."
+msgstr "%(now)s g je míň než třetina posledního vážení %(before)s g."
+
+#, python-format
+msgid "That was yesterday."
+msgid_plural "That was %(count)s days ago."
+msgstr[0] "To bylo včera."
+msgstr[1] "To bylo před %(count)s dny."
+msgstr[2] "To bylo před %(count)s dny."
+
+msgid "Check the scale before recording it."
+msgstr "Než to zapíšeš, zkontroluj váhu."
+
+msgid "Record it anyway"
+msgstr "Zapsat i tak"
 
 #, python-format
 msgid "Recorded: %(what)s"

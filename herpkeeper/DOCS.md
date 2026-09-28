@@ -54,6 +54,17 @@ because a weight is written down at every feed and a length is measured once a
 year if at all. They are defaults — edit them to your own practice. Where no
 weight and no length are on record, nothing is claimed.
 
+## Weighings
+
+A weighing more than three times, or less than a third of, the one before it is
+questioned rather than stored: that is what a missing or an extra zero looks
+like, and no kept reptile does either to itself inside three months. Past three
+months a growing juvenile genuinely can, so the question steps aside.
+
+It is asked once. The keeper is standing at the scale and can see which it is,
+so pressing **Record it anyway** stores the figure as typed. Nothing is
+refused that was not already outside what a scale shows.
+
 ## Upkeep
 
 A UVB tube still lights long after it has stopped emitting anything useful, so

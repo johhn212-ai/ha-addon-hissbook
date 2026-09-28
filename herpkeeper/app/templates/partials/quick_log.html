@@ -8,9 +8,32 @@
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, logged=none, failed=none, failure=none, undone=false) %}
+{% macro quick_log(animal, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
+
+  {% if check %}
+  <div class="inline-error" role="alert">
+    <span>
+      {% if was and check > was %}
+      {{ _("%(now)s g is more than three times the last weighing of %(before)s g.", now=check, before=was) }}
+      {% else %}
+      {{ _("%(now)s g is less than a third of the last weighing of %(before)s g.", now=check, before=was) }}
+      {% endif %}
+      {% if ago %}
+      {% trans count=ago %}That was yesterday.{% pluralize %}That was {{ count }} days ago.{% endtrans %}
+      {% endif %}
+      {{ _("Check the scale before recording it.") }}
+    </span>
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="weight">
+      <input type="hidden" name="grams" value="{{ check }}">
+      <input type="hidden" name="confirm" value="1">
+      <button class="button ghost" type="submit">{{ _("Record it anyway") }}</button>
+    </form>
+  </div>
+  {% endif %}
 
   {% if logged %}
   <div class="inline-error ok" role="status">

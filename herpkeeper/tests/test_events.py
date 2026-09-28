@@ -13,6 +13,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app import events as service
 from app.enums import EnclosureKind, EventType, LengthMeasure, PreyState, SupplementKind
 from app.events import (
     MAX_WEIGHT_G,
@@ -33,6 +34,8 @@ from app.events import (
     weight_series,
 )
 from app.models import Animal, Enclosure, Event, Species
+
+NOW = datetime(2026, 9, 28, 9, 0, tzinfo=UTC)
 
 
 def _animal(session: Session, uid: str = "PR-9001") -> Animal:
@@ -273,3 +276,112 @@ def test_an_event_about_a_place_needs_no_animal(seeded_session: Session) -> None
 
     assert event.enclosure_id == place.id
     assert event.animal_id is None
+
+
+def test_a_weighing_ten_times_the_last_one_is_questioned(seeded_session: Session) -> None:
+    """The missing zero is the mistake a phone keyboard actually makes."""
+    animal = _animal(seeded_session)
+    service.record(
+        seeded_session,
+        EventType.WEIGHT,
+        animal=animal,
+        payload={"grams": 950},
+        ts=NOW - timedelta(days=7),
+    )
+
+    doubt = service.doubtful_weight(seeded_session, animal.id, 9500, NOW)
+
+    assert doubt is not None
+    assert doubt.last_grams == 950
+    assert doubt.days == 7
+    assert doubt.heavier
+
+
+def test_a_weighing_a_tenth_of_the_last_one_is_questioned(seeded_session: Session) -> None:
+    animal = _animal(seeded_session)
+    service.record(
+        seeded_session,
+        EventType.WEIGHT,
+        animal=animal,
+        payload={"grams": 950},
+        ts=NOW - timedelta(days=7),
+    )
+
+    doubt = service.doubtful_weight(seeded_session, animal.id, 95, NOW)
+
+    assert doubt is not None
+    assert not doubt.heavier
+
+
+def test_an_ordinary_gain_is_not_questioned(seeded_session: Session) -> None:
+    animal = _animal(seeded_session)
+    service.record(
+        seeded_session,
+        EventType.WEIGHT,
+        animal=animal,
+        payload={"grams": 950},
+        ts=NOW - timedelta(days=14),
+    )
+
+    assert service.doubtful_weight(seeded_session, animal.id, 1080, NOW) is None
+    assert service.doubtful_weight(seeded_session, animal.id, 700, NOW) is None
+
+
+def test_a_hatchling_growing_over_a_season_is_not_questioned(
+    seeded_session: Session,
+) -> None:
+    """Three months on, a juvenile really has quadrupled. The check steps aside."""
+    animal = _animal(seeded_session)
+    service.record(
+        seeded_session,
+        EventType.WEIGHT,
+        animal=animal,
+        payload={"grams": 80},
+        ts=NOW - timedelta(days=120),
+    )
+
+    assert service.doubtful_weight(seeded_session, animal.id, 420, NOW) is None
+
+
+def test_the_first_weighing_of_an_animal_is_never_questioned(
+    seeded_session: Session,
+) -> None:
+    animal = _animal(seeded_session)
+
+    assert service.doubtful_weight(seeded_session, animal.id, 4000, NOW) is None
+
+
+def test_a_weighing_is_compared_with_the_last_one_not_the_first(
+    seeded_session: Session,
+) -> None:
+    animal = _animal(seeded_session)
+    for days, grams in ((60, 200), (30, 500), (2, 900)):
+        service.record(
+            seeded_session,
+            EventType.WEIGHT,
+            animal=animal,
+            payload={"grams": grams},
+            ts=NOW - timedelta(days=days),
+        )
+
+    assert service.doubtful_weight(seeded_session, animal.id, 950, NOW) is None
+    doubt = service.doubtful_weight(seeded_session, animal.id, 9500, NOW)
+    assert doubt is not None
+    assert doubt.last_grams == 900
+
+
+def test_a_broken_earlier_weighing_does_not_break_the_question(
+    seeded_session: Session,
+) -> None:
+    animal = _animal(seeded_session)
+    seeded_session.add(
+        Event(
+            animal_id=animal.id,
+            type=EventType.WEIGHT,
+            ts=NOW - timedelta(days=1),
+            payload={"grams": None},
+        )
+    )
+    seeded_session.flush()
+
+    assert service.doubtful_weight(seeded_session, animal.id, 9500, NOW) is None
