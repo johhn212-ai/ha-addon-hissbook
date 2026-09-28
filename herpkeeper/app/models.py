@@ -59,6 +59,7 @@ from app.enums import (
     Sex,
     SpeciesGroup,
     StockReason,
+    SubstrateRating,
     TemplateKind,
     TemplateSource,
     UvbNeed,
@@ -233,6 +234,43 @@ class SpeciesDiet(Reference, Base):
     species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
     food_group: Mapped[FoodGroup] = enum_column(FoodGroup, nullable=False)
     role: Mapped[DietRole] = enum_column(DietRole, nullable=False)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class Substrate(Reference, Base):
+    """Something the floor of a box or terrarium is covered with.
+
+    A substrate can carry a verdict of its own that holds for every species
+    nobody has said otherwise about. Cedar is the reason: its oils are harmful
+    to every animal the add-on keeps, and twenty-one identical lines saying so
+    would be twenty-one places for one of them to be forgotten.
+    """
+
+    __tablename__ = "substrate"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    default_rating: Mapped[SubstrateRating | None] = enum_column(SubstrateRating, nullable=True)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class SpeciesSubstrate(Reference, Base):
+    """What one species makes of one substrate, where it differs from nothing.
+
+    A line here overrides the substrate's own verdict for this species. A
+    substrate with neither is not known for the species.
+    """
+
+    __tablename__ = "species_substrate"
+    __table_args__ = (
+        UniqueConstraint("species_id", "substrate_id", name="uq_species_substrate_pair"),
+    )
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    substrate_id: Mapped[int] = mapped_column(
+        ForeignKey("substrate.id"), nullable=False, index=True
+    )
+    rating: Mapped[SubstrateRating] = enum_column(SubstrateRating, nullable=False)
     note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
@@ -723,6 +761,9 @@ class MaintenanceItem(Base):
     installed_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
     interval_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Which substrate a `substrate` part is, so the place can be judged against
+    # the species living on it. Empty for every other kind of part.
+    substrate_id: Mapped[int | None] = mapped_column(ForeignKey("substrate.id"), nullable=True)
 
 
 class MaintenanceLog(Base):
@@ -1072,5 +1113,7 @@ __all__ = [
     "SeedDismissal",
     "Species",
     "SpeciesDiet",
+    "SpeciesSubstrate",
     "StockMovement",
+    "Substrate",
 ]

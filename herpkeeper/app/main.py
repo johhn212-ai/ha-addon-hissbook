@@ -13,7 +13,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app import __version__, overview, scheduler
+from app import __version__, overview, scheduler, substrates
 from app.db import session_scope
 from app.errors import register_error_handlers
 from app.i18n import load_catalogues
@@ -116,7 +116,11 @@ def create_app() -> FastAPI:
     async def index(request: Request) -> HTMLResponse:
         """Serve the overview: what needs doing, what is wrong, what is safe."""
         with session_scope() as session:
-            context = {"view": overview.build(session), "today": datetime.now(UTC).date()}
+            context = {
+                "view": overview.build(session),
+                "today": datetime.now(UTC).date(),
+                "substrate_by_id": substrates.by_id(session),
+            }
         return templates.TemplateResponse(request=request, name="index.html", context=context)
 
     return application

@@ -37,6 +37,7 @@ from app.enums import (
     Sex,
     SpeciesGroup,
     StockReason,
+    SubstrateRating,
     SupplementKind,
     UvbNeed,
     Zygosity,
@@ -569,3 +570,15 @@ def food_group_label(group: FoodGroup | str) -> str:
 def diet_role_label(role: DietRole | str) -> str:
     """Return the translated name of what a group of food is to a species."""
     return _from_value(_DIET_ROLE, DietRole, role)
+
+
+_SUBSTRATE_RATING: Final[dict[SubstrateRating, str]] = {
+    SubstrateRating.RECOMMENDED: N_("Recommended"),
+    SubstrateRating.USABLE: N_("Usable"),
+    SubstrateRating.NEVER: N_("Never"),
+}
+
+
+def substrate_rating_label(rating: SubstrateRating | str) -> str:
+    """Return the translated name of what a substrate is to a species."""
+    return _from_value(_SUBSTRATE_RATING, SubstrateRating, rating)

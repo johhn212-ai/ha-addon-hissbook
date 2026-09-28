@@ -155,11 +155,17 @@
         {% for entry in maintenance %}
         <li class="{% if entry.overdue %}is-overdue{% elif entry.soon %}is-soon{% elif entry.retired %}is-retired{% endif %}">
           <div class="upkeep-what">
-            <span class="upkeep-name">{{ entry.item.label or maintenance_kind_label(entry.item.kind) }}</span>
+            {% set made_of = substrate_by_id.get(entry.item.substrate_id) if entry.item.substrate_id else none %}
+            <span class="upkeep-name">{{ entry.item.label or (local_text(made_of.name_i18n) if made_of else maintenance_kind_label(entry.item.kind)) }}</span>
             <span class="muted">
               {{ maintenance_kind_label(entry.item.kind) }}
+              {% if made_of and entry.item.label %} · {{ local_text(made_of.name_i18n) }}{% endif %}
               {% if entry.item.interval_days %} · {{ _("every %(days)s days", days=entry.item.interval_days) }}{% endif %}
             </span>
+            {% for clash in clashes.get(entry.item.id, []) %}
+            <span class="chip small warn-high">{{ _("Unsuitable for: %(species)s", species=local_text(clash.species.name_i18n)) }}</span>
+            {% if clash.note_i18n %}<span class="muted">{{ local_text(clash.note_i18n) }}</span>{% endif %}
+            {% endfor %}
           </div>
           <div class="upkeep-when">{{ upkeep.due_line(entry) }}</div>
           {% if not entry.retired %}

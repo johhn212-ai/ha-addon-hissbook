@@ -46,10 +46,12 @@
     {% for entry in view.upkeep %}
     <li>
       <span class="what">
+        {% set made_of = substrate_by_id.get(entry.item.substrate_id) if entry.item.substrate_id else none %}
+        {% set part_name = entry.item.label or (local_text(made_of.name_i18n) if made_of else maintenance_kind_label(entry.item.kind)) %}
         {% if entry.enclosure_id %}
-        <a href="{{ path('housing_enclosure', enclosure_id=entry.enclosure_id) }}">{{ entry.item.label or maintenance_kind_label(entry.item.kind) }}</a>
+        <a href="{{ path('housing_enclosure', enclosure_id=entry.enclosure_id) }}">{{ part_name }}</a>
         {% else %}
-        {{ entry.item.label or maintenance_kind_label(entry.item.kind) }}
+        {{ part_name }}
         {% endif %}
         <span class="muted">· {{ maintenance_kind_label(entry.item.kind) }}{% if entry.where %} · {{ entry.where }}{% endif %}</span>
       </span>

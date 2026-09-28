@@ -427,6 +427,18 @@ class ColonyKind(StrEnum):
     CRICKET_STORAGE = "cricket_storage"
 
 
+class SubstrateRating(StrEnum):
+    """What a substrate is to a species it lies under.
+
+    A substrate with no rating for a species is not known for it, which is not
+    the same as unsuitable, and the card says so rather than guessing.
+    """
+
+    RECOMMENDED = "recommended"
+    USABLE = "usable"
+    NEVER = "never"
+
+
 class StockReason(StrEnum):
     """Why the feeder stock changed."""
 

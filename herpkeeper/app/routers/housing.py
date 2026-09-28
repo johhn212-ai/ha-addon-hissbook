@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import placement, upkeep
+from app import placement, substrates, upkeep
 from app.db import get_db_session
 from app.drawing import cabinet_drawing, rack_drawing
 from app.entities import resolve_for_enclosure
@@ -263,6 +263,8 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "targets": targets,
         "changed": bool(request.query_params.get("changed")),
         "maintenance": upkeep.for_enclosure(session, enclosure.id),
+        "substrate_by_id": substrates.by_id(session),
+        "clashes": substrates.clashes(session, enclosure.id),
         "maintenance_actions": list(MaintenanceAction),
         "today": datetime.now(UTC).date(),
         "history": list(

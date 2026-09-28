@@ -1,0 +1,488 @@
+# What each shipped species makes of each substrate, where it is known.
+#
+# recommended: named among the preferred substrates. usable: can be used, with
+# the caveat in the note. never: not to be used, with the reason. A line here
+# overrides the substrate's own verdict in substrates.yaml; lines that would
+# only repeat it (cedar and pine: never) are left out.
+#
+# Every rating was read in at least two independent sources. Where two could not
+# be found - coconut husk chips for the kingsnake, the lizards, the tortoises
+# and the crested gecko - there is no line, and the card says the substrate is
+# not known for the species.
+#
+# A line saved from the panel belongs to the keeper, and the seed leaves it alone.
+
+python_regius:
+- substrate: aspen
+  rating: recommended
+- substrate: coco_chips
+  rating: recommended
+  note:
+    en: Holds humidity and absorbs odour well. The pieces cannot be digested, so feed the snake
+      off the substrate, in a separate container.
+    cs: Dobře drží vlhkost a pohlcuje pach. Kousky jsou nestravitelné, proto hada krmte mimo substrát,
+      v samostatné nádobě.
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: Organic reptile soil, optionally with sterilised leaves; holds humidity and allows burrowing.
+    cs: Organická substrátová zemina, případně se sterilizovaným listím; drží vlhkost a umožňuje
+      hrabání.
+- substrate: paper
+  rating: recommended
+  note:
+    en: Best during quarantine and treatment, when droppings must be checked.
+    cs: Vhodný při karanténě a léčbě, kdy je potřeba kontrolovat trus.
+- substrate: moss
+  rating: usable
+  note:
+    en: Damp sphagnum belongs in a humid hide, not across the whole floor.
+    cs: Vlhký rašeliník patří do vlhké budky, ne na celou plochu terária.
+- substrate: sand
+  rating: never
+  note:
+    en: Sand alone irritates the skin and can block the gut if swallowed.
+    cs: Samotný písek dráždí kůži a při spolknutí může ucpat trávicí trakt.
+
+pantherophis_guttatus:
+- substrate: aspen
+  rating: recommended
+- substrate: coco_chips
+  rating: recommended
+  note:
+    en: Listed among the suitable substrates. The pieces cannot be digested and can block the
+      gut, so feed the snake off the substrate, in a separate container.
+    cs: Patří mezi vhodné substráty. Kousky jsou nestravitelné a mohou ucpat trávicí trakt, proto
+      hada krmte mimo substrát, v samostatné nádobě.
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: The RSPCA mix of roughly 60 % soil, 30 % sand and 10 % sterilised leaves.
+    cs: Směs zhruba 60 % zeminy, 30 % písku a 10 % sterilizovaného listí podle doporučení RSPCA.
+- substrate: paper
+  rating: recommended
+- substrate: bark
+  rating: usable
+- substrate: moss
+  rating: usable
+  note:
+    en: Damp sphagnum in a humid hide to ease shedding.
+    cs: Vlhký rašeliník do vlhké budky; usnadňuje svlékání.
+- substrate: sand
+  rating: never
+  note:
+    en: Sand on its own is easily swallowed and can obstruct the gut.
+    cs: Samotný písek se snadno polyká a může ucpat trávicí trakt.
+
+lampropeltis_californiae:
+- substrate: aspen
+  rating: recommended
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: Roughly 60 % soil, 30 % sand and 10 % sterilised leaves.
+    cs: Směs zhruba 60 % zeminy, 30 % písku a 10 % sterilizovaného listí.
+- substrate: paper
+  rating: recommended
+- substrate: bark
+  rating: usable
+- substrate: moss
+  rating: usable
+  note:
+    en: Damp sphagnum in a humid hide to assist shedding.
+    cs: Vlhký rašeliník do vlhké budky, pomáhá při svlékání.
+- substrate: sand
+  rating: never
+  note:
+    en: Plain sand is swallowed and risks gut obstruction.
+    cs: Samotný písek se polyká a hrozí ucpání trávicího traktu.
+
+boa_constrictor_imperator:
+- substrate: coco_chips
+  rating: recommended
+  note:
+    en: The snake can burrow in it and it holds humidity well. Swallowed pieces risk a blocked
+      or injured gut, above all in young snakes, so feed off the substrate.
+    cs: Had se v ní může zahrabávat a dobře drží vlhkost. Spolknuté kousky hrozí ucpáním nebo
+      poraněním střeva, hlavně u mladých hadů, proto krmte mimo substrát.
+- substrate: paper
+  rating: recommended
+  note:
+    en: Newspaper makes droppings easy to check and suits quarantine.
+    cs: Novinový papír usnadňuje kontrolu trusu a je vhodný v karanténě.
+- substrate: bark
+  rating: recommended
+  note:
+    en: Absorbent bark mulch or a bark-soil mix, kept partly damp.
+    cs: Savý kůrový mulč nebo směs kůry se zeminou, udržované částečně vlhké.
+- substrate: aspen
+  rating: usable
+  note:
+    en: Usable, but shavings can be swallowed during feeding; feed off the substrate.
+    cs: Použitelné, ale při krmení hrozí spolknutí hoblin; krmte mimo substrát.
+- substrate: sand
+  rating: never
+  note:
+    en: Easily swallowed and can obstruct the gut.
+    cs: Snadno se polyká a může ucpat trávicí trakt.
+
+thamnophis_sirtalis:
+- substrate: aspen
+  rating: recommended
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: Roughly 60 % soil, 30 % sand and 10 % sterilised leaves.
+    cs: Směs zhruba 60 % zeminy, 30 % písku a 10 % sterilizovaného listí.
+- substrate: coco_chips
+  rating: usable
+  note:
+    en: Commonly used, but coco fibre, paper pellets, leaf litter or sphagnum are preferred. The
+      pieces cannot be digested, so feed off the substrate.
+    cs: Běžně se používá, přednost ale má kokosové vlákno, papírové pelety, listí nebo rašeliník.
+      Kousky jsou nestravitelné, proto krmte mimo substrát.
+- substrate: paper
+  rating: usable
+  note:
+    en: Paper towel only temporarily, for quarantine and health monitoring.
+    cs: Papírové utěrky jen dočasně, při karanténě a kontrole zdravotního stavu.
+- substrate: sand
+  rating: never
+  note:
+    en: Plain sand is swallowed and risks gut obstruction.
+    cs: Samotný písek se polyká a hrozí ucpání trávicího traktu.
+
+pogona_vitticeps:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A soil and fine sand mix allows digging and holds burrow shape.
+    cs: Směs hlíny a jemného písku umožňuje hrabání a drží tvar nory.
+- substrate: paper
+  rating: usable
+  note:
+    en: Suitable for quarantine and for sick or injured animals where droppings must be monitored.
+    cs: Vhodný pro karanténu a pro nemocná či poraněná zvířata, kde je třeba sledovat trus.
+- substrate: sand
+  rating: usable
+  note:
+    en: Plain fine sand is usable but will not hold burrows on its own. Never use calcium-carbonate
+      sand.
+    cs: Čistý jemný písek je použitelný, ale sám o sobě nedrží nory. Nikdy nepoužívat kalcitový
+      (vápenatý) písek.
+
+eublepharis_macularius:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A packed soil and fine sand mix allows natural digging in adults.
+    cs: Udusaná směs hlíny a jemného písku umožňuje přirozené hrabání u dospělých zvířat.
+- substrate: paper
+  rating: recommended
+  note:
+    en: Paper or paper towel is safe, hygienic and appropriate for juveniles and quarantine.
+    cs: Papír nebo papírové utěrky jsou bezpečné, hygienické a vhodné pro mláďata i karanténu.
+- substrate: bioactive
+  rating: usable
+  note:
+    en: A bioactive arid setup works well but needs a stable regime and a maintained clean-up
+      crew.
+    cs: Suché bioaktivní terárium funguje dobře, vyžaduje však stabilní režim a udržovanou populaci
+      rozkladačů.
+- substrate: sand
+  rating: never
+  note:
+    en: Loose sand, especially calcium-carbonate sand, is ingested and causes impaction; calcium
+      sand actively invites eating.
+    cs: Volný písek, zejména kalcitový, se polyká a způsobuje ucpání střev; kalcitový písek k
+      pojídání přímo láká.
+
+correlophus_ciliatus:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre holds the moisture needed to sustain 60-80% relative humidity.
+    cs: Kokosové vlákno dobře drží vlhkost potřebnou k udržení relativní vlhkosti 60–80 %.
+- substrate: bioactive
+  rating: recommended
+  note:
+    en: A bioactive tropical setup with live plants and a clean-up crew suits this species best
+      and stabilises humidity.
+    cs: Bioaktivní tropické terárium s živými rostlinami a rozkladači vyhovuje tomuto druhu nejlépe
+      a stabilizuje vlhkost.
+- substrate: paper
+  rating: usable
+  note:
+    en: Quarantine or treatment only; it will not hold the humidity needed for shedding.
+    cs: Pouze pro karanténu nebo léčbu; neudrží vlhkost potřebnou pro svlékání.
+- substrate: moss
+  rating: usable
+  note:
+    en: Sphagnum moss as a damp-corner supplement rather than the sole substrate.
+    cs: Rašeliník jako doplněk ve vlhkém rohu, ne jako jediný substrát.
+
+chamaeleo_calyptratus:
+- substrate: paper
+  rating: recommended
+  note:
+    en: In a screen enclosure without plants a bare floor or paper is most hygienic and removes
+      any risk of substrate being taken up with the tongue.
+    cs: V síťovém teráriu bez rostlin je holé dno nebo papír nejhygieničtější a vylučuje riziko
+      pozření substrátu při lovu jazykem.
+- substrate: bioactive
+  rating: usable
+  note:
+    en: A bioactive setup with live plants works but needs good ventilation and monitoring so
+      the animal does not ingest substrate.
+    cs: Bioaktivní terárium s živými rostlinami funguje, vyžaduje ale dobré větrání a kontrolu,
+      aby zvíře nepolykalo substrát.
+
+tiliqua_scincoides:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A soil and sand mix allows the digging that is a prominent natural behaviour in this species.
+    cs: Směs hlíny a písku umožňuje hrabání, které je u tohoto druhu výrazným přirozeným chováním.
+- substrate: bioactive
+  rating: recommended
+  note:
+    en: A bioactive setup with a deep enough substrate layer suits both the digging behaviour
+      and humidity stability.
+    cs: Bioaktivní terárium s dostatečně hlubokou vrstvou substrátu vyhovuje potřebě hrabat i
+      stabilitě vlhkosti.
+- substrate: paper
+  rating: usable
+  note:
+    en: Quarantine or treatment only; it does not permit digging.
+    cs: Pouze pro karanténu nebo léčbu; neumožňuje hrabání.
+- substrate: cypress_mulch
+  rating: usable
+  note:
+    en: Cypress mulch holds moisture and suits the tropical subspecies that need higher humidity.
+    cs: Cypřišový mulč drží vlhkost a je vhodný pro tropické poddruhy vyžadující vyšší vlhkost.
+
+testudo_hermanni:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A roughly 1:1 mix of sterilised topsoil and washed play sand holds a burrow shape and
+      is easy to clean.
+    cs: Směs sterilizované zahradní zeminy a praného písku v poměru přibližně 1:1 drží tvar nory
+      a dobře se čistí.
+- substrate: coco_fibre
+  rating: usable
+- substrate: bark
+  rating: usable
+- substrate: hay
+  rating: usable
+- substrate: sand
+  rating: never
+  note:
+    en: Sand alone is readily ingested and causes gastrointestinal impaction.
+    cs: Samotný písek se snadno polyká a způsobuje neprůchodnost trávicího traktu.
+
+testudo_graeca:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: Sterilised topsoil with washed sand at roughly 1:1, deep enough to bury into.
+    cs: Sterilizovaná zemina s praným pískem zhruba 1:1, vrstva dostatečně hluboká k zahrabání.
+- substrate: coco_fibre
+  rating: usable
+- substrate: bark
+  rating: usable
+- substrate: hay
+  rating: usable
+- substrate: sand
+  rating: never
+  note:
+    en: Sand alone is ingested and causes gastrointestinal impaction.
+    cs: Samotný písek se polyká a způsobuje neprůchodnost trávicího traktu.
+
+stigmochelys_pardalis:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A soil and peat mix, or a grass surface in an outdoor pen.
+    cs: Směs zeminy a rašeliny, případně travnatý povrch ve venkovním výběhu.
+- substrate: cypress_mulch
+  rating: recommended
+- substrate: hay
+  rating: usable
+- substrate: sand
+  rating: never
+  note:
+    en: Sand is swallowed while grazing and causes gastrointestinal impaction.
+    cs: Písek se při pastvě polyká a způsobuje neprůchodnost trávicího traktu.
+
+centrochelys_sulcata:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A soil and peat mix; the species digs intensively, so the layer must be deep.
+    cs: Směs zeminy a rašeliny; druh intenzivně hrabe, vrstva musí být hluboká.
+- substrate: cypress_mulch
+  rating: usable
+  note:
+    en: Usable for adults; in juveniles larger pieces may be swallowed.
+    cs: Použitelný pro dospělá zvířata; u mláďat hrozí spolknutí větších kusů.
+- substrate: hay
+  rating: usable
+- substrate: sand
+  rating: never
+  note:
+    en: Sand alone is swallowed while grazing and causes gastrointestinal impaction.
+    cs: Samotný písek se při pastvě polyká a způsobuje neprůchodnost trávicího traktu.
+
+trachemys_scripta_elegans:
+- substrate: sand
+  rating: never
+  note:
+    en: Sand and fine gravel are easily ingested and cause gastrointestinal impaction; a bare
+      bottom or large smooth stones is safer.
+    cs: Písek i drobný štěrk se snadno polykají a způsobují neprůchodnost trávicího traktu; bezpečnější
+      je dno bez substrátu nebo velké hladké kameny.
+
+ambystoma_mexicanum:
+- substrate: bare
+  rating: recommended
+  note:
+    en: A bare bottom is easiest to clean and removes the risk of substrate ingestion entirely.
+    cs: Holé dno se nejsnáze čistí a zcela vylučuje riziko požití substrátu.
+- substrate: sand
+  rating: usable
+  note:
+    en: Only fine 1–2 mm sand is acceptable; coarser gravel small enough to be swallowed causes
+      gut obstruction.
+    cs: Použitelný je pouze jemný písek o zrnitosti 1–2 mm; hrubší štěrk, který se axolotlovi
+      vejde do tlamy, způsobuje neprůchodnost střev.
+
+ceratophrys_ornata:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre holds moisture and allows burrowing; keep it damp, not waterlogged.
+    cs: Kokosový substrát drží vlhkost a umožňuje zahrabání; udržuje se vlhký, nikoli rozbahněný.
+- substrate: moss
+  rating: recommended
+  note:
+    en: Sphagnum moss as a top layer raises humidity and is easy to replace.
+    cs: Rašeliník jako horní vrstva zvyšuje vlhkost a snadno se vyměňuje.
+- substrate: cypress_mulch
+  rating: usable
+  note:
+    en: Cypress mulch is acceptable, though coarse pieces are harder for the frog to burrow into.
+    cs: Cypřišový mulč je přijatelný, do hrubších kusů se ale rohatka hůře zahrabává.
+- substrate: bioactive
+  rating: usable
+  note:
+    en: A bioactive setup works but needs a deep drainage layer because the substrate stays wet.
+    cs: Bioaktivní podklad funguje, vyžaduje ale hlubokou drenážní vrstvu, protože substrát zůstává
+      trvale vlhký.
+- substrate: bark
+  rating: never
+  note:
+    en: Bark chips are readily swallowed with prey and are sharp-edged, risking injury and obstruction.
+    cs: Kousky kůry žába snadno spolkne s kořistí a mají ostré hrany – hrozí poranění a ucpání
+      střev.
+- substrate: sand
+  rating: never
+  note:
+    en: The frog swallows substrate along with prey; sand accumulates in the gut and causes impaction.
+    cs: Rohatka polyká substrát spolu s kořistí; písek se v trávicím traktu hromadí a způsobuje
+      neprůchodnost.
+
+ranoidea_caerulea:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre holds humidity well and is easy to replace.
+    cs: Kokosový substrát dobře drží vlhkost a snadno se vyměňuje.
+- substrate: cypress_mulch
+  rating: recommended
+  note:
+    en: Cypress mulch resists mould and holds moisture.
+    cs: Cypřišový mulč odolává plísním a drží vlhkost.
+- substrate: moss
+  rating: recommended
+  note:
+    en: Sphagnum moss as a top layer raises local humidity and provides cover.
+    cs: Rašeliník jako horní vrstva zvyšuje lokální vlhkost a slouží jako úkryt.
+- substrate: bark
+  rating: usable
+  note:
+    en: Only large bark pieces the frog cannot swallow are acceptable.
+    cs: Použitelné jsou pouze velké kusy kůry, které žába nemůže spolknout.
+- substrate: bioactive
+  rating: usable
+  note:
+    en: A bioactive setup with drainage and a clean-up crew copes well with the heavy droppings.
+    cs: Bioaktivní terárium s drenáží a čisticí faunou dobře zvládá vysokou produkci trusu.
+- substrate: sand
+  rating: never
+  note:
+    en: Sand and fine gravel are swallowed with prey, risking gut obstruction.
+    cs: Písek i drobný štěrk žába spolkne s kořistí – hrozí neprůchodnost trávicího traktu.
+
+tliltocatl_albopilosus:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre holds a burrow and lets the lower layer stay damp while the surface dries.
+    cs: Kokosový substrát drží tvar nory a umožňuje, aby spodní vrstva zůstala vlhká, zatímco
+      povrch vysychá.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: Unfertilised, pesticide-free topsoil, optionally mixed with coco fibre, holds a burrow
+      even better.
+    cs: Nehnojená zemina bez pesticidů, případně smíchaná s kokosovým substrátem, drží tvar nory
+      ještě lépe.
+- substrate: bioactive
+  rating: usable
+  note:
+    en: A bioactive setup with a clean-up crew works, but keep the surface from staying soaked.
+    cs: Bioaktivní podklad s čisticí faunou funguje, ale hlídejte, aby povrch nebyl trvale rozmáčený.
+
+archispirostreptus_gigas:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre mixed with soil holds moisture and allows burrowing and moulting.
+    cs: Kokosový substrát smíchaný se zeminou drží vlhkost a umožňuje zahrabání i svlékání.
+- substrate: moss
+  rating: recommended
+  note:
+    en: Sphagnum and peat components raise moisture in the lower layer.
+    cs: Rašeliník a rašelinová složka zvyšují vlhkost spodní vrstvy.
+- substrate: bioactive
+  rating: recommended
+  note:
+    en: A bioactive setup with leaf litter and rotted wood matches the species' natural food.
+    cs: Bioaktivní podklad s listovým opadem a trouchem odpovídá přirozené potravě druhu.
+- substrate: bark
+  rating: usable
+  note:
+    en: Rotting hardwood serves as food and as cover at once.
+    cs: Trouchnivějící tvrdé dřevo slouží zároveň jako potrava i jako úkryt.
+
+scolopendra_dehaani:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre holds tunnel shape and moisture; fill deep enough for the animal to bury itself
+      completely.
+    cs: Kokosový substrát drží tvar chodeb a vlhkost; nasypává se dostatečně hluboko, aby se stonožka
+      mohla zcela zahrabat.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: Unfertilised, pesticide-free soil, optionally mixed with coco fibre, holds tunnels even
+      better.
+    cs: Nehnojená zemina bez pesticidů, případně smíchaná s kokosovým substrátem, drží chodby
+      ještě lépe.
+- substrate: bark
+  rating: usable
+  note:
+    en: Cork bark or hardwood pieces serve as surface cover.
+    cs: Kusy korkové kůry nebo tvrdého dřeva slouží jako úkryt na povrchu.

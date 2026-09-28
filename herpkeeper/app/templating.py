@@ -16,6 +16,7 @@ from app.enums import (
     LengthMeasure,
     PreyState,
     StockReason,
+    SubstrateRating,
     SupplementKind,
 )
 from app.i18n import (
@@ -62,6 +63,7 @@ from app.labels import (
     species_group_label,
     status_label,
     stock_reason_label,
+    substrate_rating_label,
     supplement_kind_label,
     uvb_label,
     zygosity_label,
@@ -160,5 +162,7 @@ def build_templates() -> Jinja2Templates:
         feeder_kind_label=feeder_kind_label,
         food_group_label=food_group_label,
         diet_role_label=diet_role_label,
+        substrate_rating_label=substrate_rating_label,
+        substrate_ratings=list(SubstrateRating),
     )
     return Jinja2Templates(env=environment, context_processors=[_request_context])
