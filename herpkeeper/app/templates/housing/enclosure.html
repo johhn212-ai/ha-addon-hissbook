@@ -21,7 +21,14 @@
       {% endif %}
     </p>
   </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('place_edit', enclosure_id=enclosure.id) }}">{{ _("Change") }}</a>
+  </div>
 </div>
+
+{% if changed %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
 
 <div class="columns">
   <div class="stack">

@@ -915,3 +915,7 @@ a { color: var(--sand); }
 @media (max-width: 34rem) {
   .upkeep li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* An add form's button belongs on its own line, the width of its own words,
+   rather than filling a column of the grid the fields sit in. */
+.grid > .button.add { grid-column: 1 / -1; justify-self: start; min-height: 44px; }

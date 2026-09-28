@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.20
+
+- Changing a place from its own card. The housing description is how a
+  collection is built - twenty boxes are twenty lines of YAML and one upload -
+  and it is not how a collection is corrected. A keeper who has noticed that
+  the middle terrarium is 460 mm deep and not 560 should not have to find a
+  file, edit it and read it back in.
+- On the Change screen: the name, the kind, the floor, the notes; target ranges
+  added and removed; Home Assistant entities attached and detached; parts that
+  wear out added and removed.
+- A box in a rack cannot claim a floor of its own. It is the tub the column
+  holds, and letting one box differ would make the rack's own figures a lie for
+  that position.
+- Typing a target range or an entity for a role that already has one replaces
+  it rather than adding a second: typing it again means the first was wrong.
+- Removing a part takes its history with it, in that order - the other way
+  round the foreign key refuses it.
+- Cabinets and racks are still described in the file. Their measurements are
+  what the drawings are made of.
+- Fixed in passing, all three found by photographing the screens rather than by
+  a test: "Name" on a place read as a person's name in Czech, and "Kind" was
+  serving both the kind of place and the kind of part.
+
 ## 0.0.19
 
 - A weighing more than three times, or less than a third of, the one before it
