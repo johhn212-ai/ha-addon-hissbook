@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/upkeep.html" as upkeep with context %}
 
 {% block title %}{{ enclosure.name }} · HerpKeeper{% endblock %}
 
@@ -139,19 +140,27 @@
 
     {% if maintenance %}
     <section class="panel">
-      <h2>{{ _("Upkeep") }}</h2>
-      <dl class="facts">
-        {% for item in maintenance %}
-        <div>
-          <dt>{{ item.label or maintenance_kind_label(item.kind) }}</dt>
-          <dd>
-            {{ maintenance_kind_label(item.kind) }}
-            {% if item.interval_days %}· {{ _("every %(days)s days", days=item.interval_days) }}{% endif %}
-            {% if item.installed_on %}· {{ _("fitted") }} {{ format_date(item.installed_on, 'medium') }}{% endif %}
-          </dd>
-        </div>
+      <div class="panel-head">
+        <h2>{{ _("Upkeep") }}</h2>
+        <a class="link" href="{{ path('upkeep_list') }}">{{ _("Everything") }}</a>
+      </div>
+      <ul class="upkeep">
+        {% for entry in maintenance %}
+        <li class="{% if entry.overdue %}is-overdue{% elif entry.soon %}is-soon{% elif entry.retired %}is-retired{% endif %}">
+          <div class="upkeep-what">
+            <span class="upkeep-name">{{ entry.item.label or maintenance_kind_label(entry.item.kind) }}</span>
+            <span class="muted">
+              {{ maintenance_kind_label(entry.item.kind) }}
+              {% if entry.item.interval_days %} · {{ _("every %(days)s days", days=entry.item.interval_days) }}{% endif %}
+            </span>
+          </div>
+          <div class="upkeep-when">{{ upkeep.due_line(entry) }}</div>
+          {% if not entry.retired %}
+          {{ upkeep.done_form(entry, maintenance_actions, today, back=enclosure.id) }}
+          {% endif %}
+        </li>
         {% endfor %}
-      </dl>
+      </ul>
     </section>
     {% endif %}
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from http import HTTPStatus
 from pathlib import Path
 from typing import Annotated, Any
@@ -12,10 +13,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import placement
+from app import placement, upkeep
 from app.db import get_db_session
 from app.drawing import cabinet_drawing, rack_drawing
 from app.entities import resolve_for_enclosure
+from app.enums import MaintenanceAction
 from app.housing import elevation
 from app.importing import HousingDocumentError, apply_housing_file, apply_housing_text
 from app.models import (
@@ -25,7 +27,6 @@ from app.models import (
     ClimateTarget,
     Compartment,
     Enclosure,
-    MaintenanceItem,
     Placement,
     Rack,
     Room,
@@ -258,11 +259,9 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "entities": entities,
         "readings": readings_for(session, enclosure, entities),
         "targets": targets,
-        "maintenance": list(
-            session.scalars(
-                select(MaintenanceItem).where(MaintenanceItem.enclosure_id == enclosure.id)
-            )
-        ),
+        "maintenance": upkeep.for_enclosure(session, enclosure.id),
+        "maintenance_actions": list(MaintenanceAction),
+        "today": datetime.now(UTC).date(),
         "history": list(
             session.scalars(
                 select(Placement)
