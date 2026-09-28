@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:29+0200\n"
+"POT-Creation-Date: 2026-09-28 04:46+0200\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1510,6 +1510,108 @@ msgstr "V měřítku"
 #, python-format
 msgid "Grid of %(name)s to scale"
 msgstr "Mřížka %(name)s v měřítku"
+
+#, python-format
+msgid "box height %(mm)s mm"
+msgstr "výška boxu %(mm)s mm"
+
+msgid "A rack needs a name."
+msgstr "Rack musí mít název."
+
+#, python-format
+msgid "That name is already used: %(names)s"
+msgstr "Tenhle název už je obsazený: %(names)s"
+
+#, python-format
+msgid "A rack has between 1 and %(high)s shelves."
+msgstr "Rack má 1 až %(high)s polic."
+
+msgid "A shelf pitch is between 10 and 1000 mm."
+msgstr "Rozteč polic je 10 až 1000 mm."
+
+msgid "A shelf is thinner than the pitch, and at most 100 mm."
+msgstr "Police je tenčí než rozteč a nejvýše 100 mm."
+
+msgid "A divider is at most 100 mm."
+msgstr "Přepážka je nejvýše 100 mm."
+
+#, python-format
+msgid "A column is between 20 and 2000 mm wide, and a rack holds at most %(high)s of them."
+msgstr "Sloupec je široký 20 až 2000 mm a rack jich pojme nejvýše %(high)s."
+
+msgid "A tub is either one from the catalogue or all three of its own measurements."
+msgstr "Vana je buď z katalogu, nebo se zadají všechny tři její rozměry."
+
+#, python-brace-format
+msgid "A position pattern uses {rack}, {shelf} and {column}, and nothing else."
+msgstr "Vzor označení používá {rack}, {shelf} a {column}, nic jiného."
+
+msgid "A rack keeps at least one column. Remove the whole rack instead."
+msgstr "Rack si nechá aspoň jeden sloupec. Smaž rovnou celý rack."
+
+#, python-format
+msgid "These boxes still hold an animal, so they cannot go: %(names)s. Move the animals first."
+msgstr "V těchhle boxech ještě je zvíře, takže nemůžou zmizet: %(names)s. Nejdřív zvířata přesuň."
+
+msgid "The rack itself"
+msgstr "Samotný rack"
+
+msgid "Every box is named from the pattern, so renaming the rack renames its boxes. Printed labels stop matching."
+msgstr "Každý box se pojmenovává podle vzoru, takže přejmenování racku přejmenuje i jeho boxy. Vytištěné štítky přestanou sedět."
+
+msgid "Name of the rack"
+msgstr "Název racku"
+
+msgid "Shelves"
+msgstr "Počet polic"
+
+msgid "Shelf pitch in mm"
+msgstr "Rozteč polic v mm"
+
+msgid "Shelf thickness in mm"
+msgstr "Tloušťka police v mm"
+
+msgid "Divider in mm"
+msgstr "Přepážka v mm"
+
+msgid "Position pattern"
+msgstr "Vzor označení"
+
+msgid "Where it stands"
+msgstr "Kde stojí"
+
+msgid "A column is one width of tub. Adding one adds a box on every shelf; removing one takes its boxes with it, unless an animal is in one of them."
+msgstr "Sloupec je jedna šířka vany. Přidáním vznikne box na každé polici; odebráním zmizí i jeho boxy, ledaže je v některém zvíře."
+
+msgid "Tub"
+msgstr "Vana"
+
+msgid "Remove this column and its boxes?"
+msgstr "Odebrat tento sloupec i s jeho boxy?"
+
+msgid "Width in mm"
+msgstr "Šířka v mm"
+
+msgid "Tub from the catalogue"
+msgstr "Vana z katalogu"
+
+msgid "Typed in below"
+msgstr "Zadám rozměry níž"
+
+msgid "Tub width in mm"
+msgstr "Šířka vany v mm"
+
+msgid "Tub depth in mm"
+msgstr "Hloubka vany v mm"
+
+msgid "Tub height in mm"
+msgstr "Výška vany v mm"
+
+msgid "Column label"
+msgstr "Popisek sloupce"
+
+msgid "Add column"
+msgstr "Přidat sloupec"
 
 msgid "An animal cannot be paired with itself."
 msgstr "Zvíře nejde spárovat samo se sebou."

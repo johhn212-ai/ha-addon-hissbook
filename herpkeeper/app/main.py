@@ -29,6 +29,7 @@ from app.routers import housing as housing_router
 from app.routers import media as media_router
 from app.routers import moves as moves_router
 from app.routers import places as places_router
+from app.routers import rack_edit as rack_edit_router
 from app.routers import upkeep as upkeep_router
 from app.seeding import load_seed
 from app.settings import get_settings
@@ -97,6 +98,7 @@ def create_app() -> FastAPI:
     application.include_router(moves_router.router)
     application.include_router(codes_router.router)
     application.include_router(places_router.router)
+    application.include_router(rack_edit_router.router)
     application.include_router(upkeep_router.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])

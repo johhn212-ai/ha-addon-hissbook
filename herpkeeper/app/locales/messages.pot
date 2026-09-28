@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.21\n"
+"Project-Id-Version: HerpKeeper 0.0.22\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 04:29+0200\n"
+"POT-Creation-Date: 2026-09-28 04:46+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1547,6 +1547,118 @@ msgstr ""
 
 #, python-format
 msgid "Grid of %(name)s to scale"
+msgstr ""
+
+#, python-format
+msgid "box height %(mm)s mm"
+msgstr ""
+
+msgid "A rack needs a name."
+msgstr ""
+
+#, python-format
+msgid "That name is already used: %(names)s"
+msgstr ""
+
+#, python-format
+msgid "A rack has between 1 and %(high)s shelves."
+msgstr ""
+
+msgid "A shelf pitch is between 10 and 1000 mm."
+msgstr ""
+
+msgid "A shelf is thinner than the pitch, and at most 100 mm."
+msgstr ""
+
+msgid "A divider is at most 100 mm."
+msgstr ""
+
+#, python-format
+msgid ""
+"A column is between 20 and 2000 mm wide, and a rack holds at most "
+"%(high)s of them."
+msgstr ""
+
+msgid ""
+"A tub is either one from the catalogue or all three of its own "
+"measurements."
+msgstr ""
+
+#, python-brace-format
+msgid "A position pattern uses {rack}, {shelf} and {column}, and nothing else."
+msgstr ""
+
+msgid "A rack keeps at least one column. Remove the whole rack instead."
+msgstr ""
+
+#, python-format
+msgid ""
+"These boxes still hold an animal, so they cannot go: %(names)s. Move the "
+"animals first."
+msgstr ""
+
+msgid "The rack itself"
+msgstr ""
+
+msgid ""
+"Every box is named from the pattern, so renaming the rack renames its "
+"boxes. Printed labels stop matching."
+msgstr ""
+
+msgid "Name of the rack"
+msgstr ""
+
+msgid "Shelves"
+msgstr ""
+
+msgid "Shelf pitch in mm"
+msgstr ""
+
+msgid "Shelf thickness in mm"
+msgstr ""
+
+msgid "Divider in mm"
+msgstr ""
+
+msgid "Position pattern"
+msgstr ""
+
+msgid "Where it stands"
+msgstr ""
+
+msgid ""
+"A column is one width of tub. Adding one adds a box on every shelf; "
+"removing one takes its boxes with it, unless an animal is in one of them."
+msgstr ""
+
+msgid "Tub"
+msgstr ""
+
+msgid "Remove this column and its boxes?"
+msgstr ""
+
+msgid "Width in mm"
+msgstr ""
+
+msgid "Tub from the catalogue"
+msgstr ""
+
+msgid "Typed in below"
+msgstr ""
+
+msgid "Tub width in mm"
+msgstr ""
+
+msgid "Tub depth in mm"
+msgstr ""
+
+msgid "Tub height in mm"
+msgstr ""
+
+msgid "Column label"
+msgstr ""
+
+msgid "Add column"
 msgstr ""
 
 msgid "An animal cannot be paired with itself."

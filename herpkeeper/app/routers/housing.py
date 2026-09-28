@@ -183,6 +183,7 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
     shelves = list(reversed(view.shelves))
     context = {
         "rack": rack,
+        "changed": bool(request.query_params.get("changed")),
         "view": view,
         "shelves": shelves,
         "columns": load_columns(session, rack),
