@@ -19,22 +19,28 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from app.columns import Money, UtcDateTime
 from app.enums import (
+    Activity,
     AnimalStatus,
     AxisLabelling,
+    Brumation,
     CircuitKind,
+    CitesAppendix,
     ColonyKind,
     CompartmentKind,
     DocumentKind,
     EnclosureKind,
     EntityRole,
     EntityScope,
+    EuAnnex,
     EventType,
     ExpenseCategory,
+    Experience,
     FeederKind,
     HatchPrecision,
     Inheritance,
@@ -44,13 +50,16 @@ from app.enums import (
     PairingEventType,
     PairingStatus,
     PlacementReason,
+    RecordSource,
     ReminderKind,
     SaleChannel,
     Season,
     Sex,
+    SpeciesGroup,
     StockReason,
     TemplateKind,
     TemplateSource,
+    UvbNeed,
     Zygosity,
 )
 
@@ -109,23 +118,102 @@ class Base(DeclarativeBase):
     )
 
 
-class Species(Base):
-    """A kept species and the defaults derived from it."""
+class Reference:
+    """What every table of shipped reference data carries.
 
+    The add-on ships species, genes, housing rules and feeder sizes, and the
+    files that carry them say, in as many words, to adjust the numbers to your
+    own practice. Until now the seed read those files on every start and put
+    each row back the way it shipped, so any such adjustment survived until the
+    next restart.
+
+    `source` says who the row belongs to and `customised` says whether the
+    keeper has touched a shipped one. The seed writes rows that are missing,
+    updates shipped rows nobody has touched, and leaves everything else alone.
+    """
+
+    source: Mapped[RecordSource] = enum_column(
+        RecordSource,
+        nullable=False,
+        default=RecordSource.OWN,
+        server_default=RecordSource.OWN.value,
+    )
+    customised: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
+
+
+class Species(Reference, Base):
+    """A kept species: the defaults derived from it, and the care sheet.
+
+    Everything below `incubation_days_max` is the profile, and all of it is
+    optional. A keeper adding the species they actually keep should not have to
+    know its maximum recorded lifespan to write it down, and a figure nobody
+    could corroborate is better left empty than guessed: the card says "not
+    known", which is true, rather than a number, which might not be.
+
+    The two feeding intervals are the exception, because they are not a claim
+    about the animal but the spacing of a reminder, and a reminder with no
+    spacing is not a reminder.
+    """
+
+    # No check constraints on this table, for the reason `enclosure` has none:
+    # adding one to an existing SQLite table means rebuilding it, and `animal`,
+    # `gene`, `housing_rule`, `climate_target` and `named_combo` all point here.
+    # That a minimum is not above its maximum is checked where the values are
+    # written - the form and the seed loader - and covered by tests.
     __tablename__ = "species"
 
     code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
     name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
     latin: Mapped[str] = mapped_column(String(128), nullable=False)
     uid_prefix: Mapped[str] = mapped_column(String(8), unique=True, nullable=False)
+    group: Mapped[SpeciesGroup] = enum_column(
+        SpeciesGroup, nullable=False, default=SpeciesGroup.OTHER
+    )
     feed_interval_juvenile_days: Mapped[int] = mapped_column(Integer, nullable=False)
     feed_interval_adult_days: Mapped[int] = mapped_column(Integer, nullable=False)
     incubation_temp_c: Mapped[float | None] = mapped_column(nullable=True)
     incubation_days_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
     incubation_days_max: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # How big it gets and how long it lives, so a card can say whether the
+    # animal in the box is grown and what the keeper is signing up for.
+    adult_length_mm_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    adult_length_mm_max: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    adult_weight_g_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    adult_weight_g_max: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    lifespan_years_typical: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    lifespan_years_max: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    activity: Mapped[Activity | None] = enum_column(Activity, nullable=True)
+    # Ultraviolet in tenths of an index, the unit the Ferguson zones are given
+    # in, so 2.9 to 7.4 survives being written down.
+    uvb: Mapped[UvbNeed | None] = enum_column(UvbNeed, nullable=True)
+    uvi_min_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    uvi_max_tenths: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # A tortoise does not shed its skin and a snake has no carapace to measure,
+    # so the quick log asks each species only what it can answer.
+    sheds: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    brumation: Mapped[Brumation | None] = enum_column(Brumation, nullable=True)
+    experience: Mapped[Experience | None] = enum_column(Experience, nullable=True)
+    # Recorded as fact, never as advice. What the listing means for a keeper
+    # depends on where they live and on the animal's papers, and the card says
+    # so rather than pretending to know.
+    cites: Mapped[CitesAppendix] = enum_column(
+        CitesAppendix, nullable=False, default=CitesAppendix.NONE
+    )
+    eu_annex: Mapped[EuAnnex] = enum_column(EuAnnex, nullable=False, default=EuAnnex.NONE)
+    legal_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # {"cs": {"overview": ..., "housing": ...}, "en": {...}}. Prose belongs in
+    # one document rather than sixteen columns, because which sections a species
+    # needs is not the same for a tortoise and a centipede.
+    care_i18n: Mapped[dict[str, dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    # [{"title": ..., "url": ...}]. Every figure on the card came from somewhere,
+    # and a keeper who disagrees with one is entitled to see where.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Gene(Base):
+class Gene(Reference, Base):
     """One gene of one species."""
 
     __tablename__ = "gene"
@@ -141,7 +229,7 @@ class Gene(Base):
     warning_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
-class NamedCombo(Base):
+class NamedCombo(Reference, Base):
     """A pair of genes that the hobby knows under its own name."""
 
     __tablename__ = "named_combo"
@@ -498,7 +586,7 @@ class ClimateTarget(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class HousingRule(Base):
+class HousingRule(Reference, Base):
     """How much room a species needs at a given size.
 
     A rule can say it two ways, and a keeper's records decide which one can
@@ -794,7 +882,7 @@ class Expense(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class FeederSpecies(Base):
+class FeederSpecies(Reference, Base):
     """A species kept as food rather than as a pet.
 
     Separate from `species` on purpose. A kept species carries a UID prefix,
@@ -813,7 +901,7 @@ class FeederSpecies(Base):
     latin: Mapped[str | None] = mapped_column(String(128), nullable=True)
 
 
-class FeederItem(Base):
+class FeederItem(Reference, Base):
     """One size class of one feeder species."""
 
     __tablename__ = "feeder_item"
@@ -919,6 +1007,7 @@ __all__ = [
     "Event",
     "Expense",
     "FeederItem",
+    "FeederSpecies",
     "Gene",
     "HousingRule",
     "HousingTemplate",
@@ -931,6 +1020,7 @@ __all__ = [
     "Placement",
     "Rack",
     "RackColumn",
+    "Reference",
     "Reminder",
     "Room",
     "Sale",

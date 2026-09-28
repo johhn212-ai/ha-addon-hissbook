@@ -11,8 +11,27 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.enums import FeederKind, Inheritance
-from app.models import FeederItem, FeederSpecies, Gene, HousingRule, NamedCombo, Species
+from app.enums import (
+    Activity,
+    Brumation,
+    CitesAppendix,
+    EuAnnex,
+    Experience,
+    FeederKind,
+    Inheritance,
+    RecordSource,
+    SpeciesGroup,
+    UvbNeed,
+)
+from app.models import (
+    FeederItem,
+    FeederSpecies,
+    Gene,
+    HousingRule,
+    NamedCombo,
+    Reference,
+    Species,
+)
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -73,28 +92,116 @@ def _read(name: str, directory: Path) -> Any:  # noqa: ANN401
         raise SeedError(message) from error
 
 
+def theirs(row: Reference) -> bool:
+    """Whether a row belongs to the keeper rather than to the seed.
+
+    A row the keeper wrote, or a shipped row they have edited, is theirs. The
+    seed reads it and moves on, because a default that undoes what somebody
+    typed is worse than no default at all. The seed files say in as many words
+    to adjust the numbers to your own practice, and until this existed the next
+    restart put them all back.
+    """
+    return row.source is not RecordSource.BUILTIN or row.customised
+
+
+def _shipped(values: dict[str, Any]) -> dict[str, Any]:
+    return {**values, "source": RecordSource.BUILTIN, "customised": False}
+
+
+def _apply(row: Reference, values: dict[str, Any]) -> bool:
+    """Bring a shipped row back in line with the file, if it is still the seed's."""
+    if theirs(row):
+        return False
+    if all(getattr(row, key) == value for key, value in values.items()):
+        return False
+    for key, value in values.items():
+        setattr(row, key, value)
+    return True
+
+
+def _tenths(value: Any) -> int | None:  # noqa: ANN401
+    """Turn an index written as 2.9 into the 29 the column holds."""
+    return None if value is None else round(float(value) * 10)
+
+
+def _enum[EnumType](kind: type[EnumType], value: Any, code: str, field: str) -> EnumType | None:  # noqa: ANN401
+    if value is None:
+        return None
+    try:
+        return kind(value)
+    except ValueError as error:
+        message = f"The species seed gives {code} a {field} of {value!r}, which is not one it knows"
+        raise SeedError(message) from error
+
+
+# Every profile field the file may name, written out rather than taken from the
+# row, so a value an earlier edition of the seed set is cleared when a later one
+# stops naming it.
+SPECIES_PLAIN: Final[tuple[str, ...]] = (
+    "incubation_temp_c",
+    "incubation_days_min",
+    "incubation_days_max",
+    "adult_length_mm_min",
+    "adult_length_mm_max",
+    "adult_weight_g_min",
+    "adult_weight_g_max",
+    "lifespan_years_typical",
+    "lifespan_years_max",
+    "notes",
+)
+
+RANGES: Final[tuple[tuple[str, str], ...]] = (
+    ("adult_length_mm_min", "adult_length_mm_max"),
+    ("adult_weight_g_min", "adult_weight_g_max"),
+    ("uvi_min_tenths", "uvi_max_tenths"),
+)
+
+
+def _species_values(row: dict[str, Any]) -> dict[str, Any]:
+    code = row["code"]
+    values: dict[str, Any] = {field: row.get(field) for field in SPECIES_PLAIN}
+    values.update(
+        {
+            "latin": row["latin"],
+            "uid_prefix": row["uid_prefix"],
+            "name_i18n": row["name"],
+            "group": _enum(SpeciesGroup, row.get("group"), code, "group") or SpeciesGroup.OTHER,
+            "feed_interval_juvenile_days": row["feed_interval_juvenile_days"],
+            "feed_interval_adult_days": row["feed_interval_adult_days"],
+            "activity": _enum(Activity, row.get("activity"), code, "activity"),
+            "uvb": _enum(UvbNeed, row.get("uvb"), code, "uvb"),
+            "uvi_min_tenths": _tenths(row.get("uvi_min")),
+            "uvi_max_tenths": _tenths(row.get("uvi_max")),
+            "sheds": bool(row.get("sheds", True)),
+            "brumation": _enum(Brumation, row.get("brumation"), code, "brumation"),
+            "experience": _enum(Experience, row.get("experience"), code, "experience"),
+            "cites": _enum(CitesAppendix, row.get("cites"), code, "cites") or CitesAppendix.NONE,
+            "eu_annex": _enum(EuAnnex, row.get("eu_annex"), code, "eu_annex") or EuAnnex.NONE,
+            "legal_i18n": row.get("legal"),
+            "care_i18n": row.get("care"),
+            "sources": row.get("sources"),
+        }
+    )
+    # The table carries no check for this, because adding one would mean
+    # rebuilding a table five others point at. It is checked here instead: a
+    # range stored the wrong way round reads as a range nothing can satisfy.
+    for low, high in RANGES:
+        if values[low] is not None and values[high] is not None and values[low] > values[high]:
+            message = f"The species seed gives {code} a {low} above its {high}"
+            raise SeedError(message)
+    return values
+
+
 def _apply_species(session: Session, rows: list[dict[str, Any]]) -> tuple[int, int]:
     added = updated = 0
     for row in rows:
         species = session.scalar(select(Species).where(Species.code == row["code"]))
-        values = {
-            "latin": row["latin"],
-            "uid_prefix": row["uid_prefix"],
-            "name_i18n": row["name"],
-            "feed_interval_juvenile_days": row["feed_interval_juvenile_days"],
-            "feed_interval_adult_days": row["feed_interval_adult_days"],
-            "incubation_temp_c": row.get("incubation_temp_c"),
-            "incubation_days_min": row.get("incubation_days_min"),
-            "incubation_days_max": row.get("incubation_days_max"),
-        }
+        values = _species_values(row)
         if species is None:
-            session.add(Species(code=row["code"], **values))
+            session.add(Species(code=row["code"], **_shipped(values)))
             added += 1
             continue
-        if any(getattr(species, key) != value for key, value in values.items()):
-            for key, value in values.items():
-                setattr(species, key, value)
-            updated += 1
+        updated += int(_apply(species, values))
     session.flush()
     return added, updated
 
@@ -119,13 +226,10 @@ def _apply_genes(session: Session, data: dict[str, list[dict[str, Any]]]) -> tup
                 "warning_i18n": row.get("warning"),
             }
             if gene is None:
-                session.add(Gene(species_id=species.id, name=row["name"], **values))
+                session.add(Gene(species_id=species.id, name=row["name"], **_shipped(values)))
                 added += 1
                 continue
-            if any(getattr(gene, key) != value for key, value in values.items()):
-                for key, value in values.items():
-                    setattr(gene, key, value)
-                updated += 1
+            updated += int(_apply(gene, values))
     session.flush()
     return added, updated
 
@@ -153,10 +257,14 @@ def _apply_named_combos(session: Session, data: dict[str, list[dict[str, Any]]])
                 )
             )
             if existing is None:
-                session.add(NamedCombo(gene_a_id=gene_a, gene_b_id=gene_b, name=row["name"]))
+                session.add(
+                    NamedCombo(
+                        gene_a_id=gene_a, gene_b_id=gene_b, **_shipped({"name": row["name"]})
+                    )
+                )
                 added += 1
-            elif existing.name != row["name"]:
-                existing.name = row["name"]
+            else:
+                _apply(existing, {"name": row["name"]})
     session.flush()
     return added
 
@@ -196,13 +304,12 @@ def _apply_housing_rules(
             values["name_i18n"] = row["name"]
             values["strict"] = bool(row.get("strict", False))
             if rule is None:
-                session.add(HousingRule(species_id=species.id, code=row["code"], **values))
+                session.add(
+                    HousingRule(species_id=species.id, code=row["code"], **_shipped(values))
+                )
                 added += 1
                 continue
-            if any(getattr(rule, key) != value for key, value in values.items()):
-                for key, value in values.items():
-                    setattr(rule, key, value)
-                updated += 1
+            updated += int(_apply(rule, values))
     session.flush()
     return added, updated
 
@@ -217,13 +324,10 @@ def _apply_feeder_species(session: Session, rows: list[dict[str, Any]]) -> tuple
             "latin": row.get("latin"),
         }
         if species is None:
-            session.add(FeederSpecies(code=row["code"], **values))
+            session.add(FeederSpecies(code=row["code"], **_shipped(values)))
             added += 1
             continue
-        if any(getattr(species, key) != value for key, value in values.items()):
-            for key, value in values.items():
-                setattr(species, key, value)
-            updated += 1
+        updated += int(_apply(species, values))
     session.flush()
     return added, updated
 
@@ -257,21 +361,19 @@ def _apply_feeder_items(session: Session, data: dict[str, list[dict[str, Any]]])
             if item is None:
                 # min_stock is the keeper's threshold, not ours: the seed sets it
                 # once and never touches it again, or every restart would undo
-                # the number they typed in.
+                # the number they typed in. Since 0.0.26 that is true of every
+                # column here, and `theirs` is where it is decided.
                 session.add(
                     FeederItem(
                         species_id=species.id,
                         size_code=row["size_code"],
                         min_stock=int(row.get("min_stock", 0)),
-                        **values,
+                        **_shipped(values),
                     )
                 )
                 added += 1
                 continue
-            if any(getattr(item, key) != value for key, value in values.items()):
-                for key, value in values.items():
-                    setattr(item, key, value)
-                updated += 1
+            updated += int(_apply(item, values))
     session.flush()
     return added, updated
 

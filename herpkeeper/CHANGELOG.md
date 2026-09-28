@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.0.26
+
+- **A species can be written down.** Until now the add-on knew exactly three,
+  and they arrived in a file: anyone keeping a corn snake, a leopard gecko or a
+  Hermann's tortoise - which is most keepers - could not use it at all. There is
+  now a catalogue, and a form behind it, for the kept species and for the ones
+  kept as food.
+- **The seed stops undoing what you type.** `species`, `gene`, `named_combo`,
+  `housing_rule`, `feeder_species` and `feeder_item` each carry who they belong
+  to and whether they have been edited. The seed writes what is missing, brings
+  a shipped row nobody has touched back in line with the file, and leaves
+  everything else alone. The files say in as many words to adjust the numbers to
+  your own practice; until now the next restart put every one of them back, and
+  only `feeder_item.min_stock` was spared - the same problem, noticed once.
+- **The species carries a profile.** How big it gets, how long it lives, when it
+  is awake, how much ultraviolet it needs and at what index, whether it sheds,
+  whether it is cooled over winter, what it asks of the keeper, which CITES
+  appendix and which EU annex it falls under, a care sheet in eight sections in
+  both languages, and the sources every figure was read in. All of it optional:
+  a figure nobody could corroborate is left empty, and the card says "not
+  written down", which is true, rather than a number, which might not be.
+- **The listing is recorded as fact and never as advice.** The card names the
+  appendix and the annex, adds whatever is precisely true of that species, and
+  then says to check it with the authority that issues the papers where you live.
+- The three shipped species were researched again from scratch. Every figure now
+  on their cards was read in at least two independent sources, and where two
+  could not be found the field is empty. The ball python's incubation window
+  moves from 52-60 days to **58-62 days at 31 °C**: the old figure was in the
+  specification with no source behind it, the new one is in two. The feeding
+  intervals are deliberately left as they shipped, because they are the spacing
+  of a reminder rather than a claim about the animal, and moving one under a
+  keeper who is already using it buys nothing.
+- No check constraints were added to `species`. Adding one to an existing SQLite
+  table means rebuilding it, and `animal`, `gene`, `housing_rule`,
+  `climate_target` and `named_combo` all point at it - which is the same reason
+  `enclosure` has none. That a minimum is not above its maximum is checked in the
+  form and in the seed loader instead, and both are covered by tests.
+- The care sheet is edited in the language the panel is being read in, and the
+  other language is left exactly as it was. A Czech keeper correcting a Czech
+  paragraph has not said anything about the English one.
+- A species goes only when nothing points at it: no animals, archived ones
+  included, and no genes. A feeder species goes only when no colony keeps it,
+  and its sizes go with it.
+- **A sixth word carrying two meanings, caught by the test rather than by a
+  screenshot.** `Warmth and humidity` was the heading of a care sheet section
+  and of the table of targets; the table now reads `Target warmth and humidity`.
+  `Name` is already a person's name and `Size` is already a box's dimension, so
+  the catalogue asks for a `Species name` and a `Life stage`.
+
 ## 0.0.25
 
 - A colony nothing has ever been written against can be taken away. The moment a

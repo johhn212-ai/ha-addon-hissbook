@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.25\n"
+"Project-Id-Version: HerpKeeper 0.0.26\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 15:12+0000\n"
+"POT-Creation-Date: 2026-09-28 15:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -497,6 +497,126 @@ msgstr ""
 msgid "moved"
 msgstr ""
 
+msgid "Snake"
+msgstr ""
+
+msgid "Lizard"
+msgstr ""
+
+msgid "Tortoise"
+msgstr ""
+
+msgid "Water turtle"
+msgstr ""
+
+msgid "Amphibian"
+msgstr ""
+
+msgid "Invertebrate"
+msgstr ""
+
+msgid "Active by day"
+msgstr ""
+
+msgid "Active at dusk"
+msgstr ""
+
+msgid "Active by night"
+msgstr ""
+
+msgid "UV not needed"
+msgstr ""
+
+msgid "UV helps"
+msgstr ""
+
+msgid "UV needed"
+msgstr ""
+
+msgid "Not cooled"
+msgstr ""
+
+msgid "Cooling optional"
+msgstr ""
+
+msgid "Cooling advised"
+msgstr ""
+
+msgid "Beginner"
+msgstr ""
+
+msgid "Some experience"
+msgstr ""
+
+msgid "Experienced keepers"
+msgstr ""
+
+msgid "Not on CITES"
+msgstr ""
+
+msgid "CITES Appendix I"
+msgstr ""
+
+msgid "CITES Appendix II"
+msgstr ""
+
+msgid "CITES Appendix III"
+msgstr ""
+
+msgid "In no annex"
+msgstr ""
+
+msgid "EU Annex A"
+msgstr ""
+
+msgid "EU Annex B"
+msgstr ""
+
+msgid "EU Annex C"
+msgstr ""
+
+msgid "EU Annex D"
+msgstr ""
+
+msgid "Shipped with the add-on"
+msgstr ""
+
+msgid "Written here"
+msgstr ""
+
+msgid "About the species"
+msgstr ""
+
+msgid "What it lives in"
+msgstr ""
+
+msgid "Warmth and humidity"
+msgstr ""
+
+msgid "What it eats"
+msgstr ""
+
+msgid "Ground and bedding"
+msgstr ""
+
+msgid "Handling"
+msgstr ""
+
+msgid "Health and what goes wrong"
+msgstr ""
+
+msgid "Breeding this species"
+msgstr ""
+
+msgid "Rodent"
+msgstr ""
+
+msgid "Roach"
+msgstr ""
+
+msgid "Cricket"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -561,6 +681,31 @@ msgid ""
 " {available} mm."
 msgstr ""
 
+msgid "Enter a number, a decimal point is allowed."
+msgstr ""
+
+msgid "Use lowercase letters, digits and underscores, starting with a letter."
+msgstr ""
+
+msgid "Use one to eight capital letters or digits."
+msgstr ""
+
+msgid "A species with this code already exists."
+msgstr ""
+
+msgid "Another species already marks its animals with this."
+msgstr ""
+
+msgid "Give the name in at least one language."
+msgstr ""
+
+msgid "The smallest value cannot be above the largest."
+msgstr ""
+
+#, python-brace-format
+msgid "List at most {count} sources."
+msgstr ""
+
 #, python-brace-format
 msgid "{low} to {high}"
 msgstr ""
@@ -578,6 +723,9 @@ msgid "Feeders"
 msgstr ""
 
 msgid "Calculator"
+msgstr ""
+
+msgid "Catalogue"
 msgstr ""
 
 msgid "Signed in as"
@@ -1129,6 +1277,318 @@ msgstr ""
 msgid "Pair them"
 msgstr ""
 
+msgid "Add a feeder species"
+msgstr ""
+
+msgid ""
+"A feeder carries no mark, no feeding interval and no incubation window, "
+"which is why it has a table of its own."
+msgstr ""
+
+msgid "Czech name"
+msgstr ""
+
+msgid "English name"
+msgstr ""
+
+msgid "Latin name"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "What it is"
+msgstr ""
+
+msgid ""
+"How its stock is counted cannot change once it exists: every movement and"
+" every litter written against it was counted by the rule it had at the "
+"time."
+msgstr ""
+
+msgid "Leave it"
+msgstr ""
+
+msgid "Add a species"
+msgstr ""
+
+msgid "Change this species"
+msgstr ""
+
+msgid ""
+"Only the name, the latin name, the mark and the two feeding intervals are"
+" asked for. Everything else is filled in if you know it and left empty if"
+" you do not."
+msgstr ""
+
+msgid "Which species"
+msgstr ""
+
+msgid "The mark goes in front of every animal's number, as in PR-0001."
+msgstr ""
+
+msgid "Mark on the animals"
+msgstr ""
+
+msgid "Defaults for a new animal"
+msgstr ""
+
+msgid ""
+"These set when the panel asks for the next feed. They are the spacing of "
+"a reminder, not a rule about the animal."
+msgstr ""
+
+msgid "Feed a youngster every, in days"
+msgstr ""
+
+msgid "Feed a grown one every, in days"
+msgstr ""
+
+msgid "Incubation warmth in °C"
+msgstr ""
+
+msgid "Hatches after, at the earliest"
+msgstr ""
+
+msgid "Hatches after, at the latest"
+msgstr ""
+
+msgid "The animal"
+msgstr ""
+
+msgid ""
+"Leave empty whatever you do not know. The card says so rather than "
+"guessing."
+msgstr ""
+
+msgid "Grown-up length from, in mm"
+msgstr ""
+
+msgid "Grown-up length to, in mm"
+msgstr ""
+
+msgid "Grown-up weight from, in g"
+msgstr ""
+
+msgid "Grown-up weight to, in g"
+msgstr ""
+
+msgid "Lives for, in years"
+msgstr ""
+
+msgid "Oldest one recorded, in years"
+msgstr ""
+
+msgid "Awake"
+msgstr ""
+
+msgid "not written down"
+msgstr ""
+
+msgid "Ultraviolet"
+msgstr ""
+
+msgid "Ultraviolet index from"
+msgstr ""
+
+msgid "Ultraviolet index to"
+msgstr ""
+
+msgid "Over winter"
+msgstr ""
+
+msgid "Asks of the keeper"
+msgstr ""
+
+msgid "Sheds its skin"
+msgstr ""
+
+msgid "How it is listed"
+msgstr ""
+
+msgid ""
+"Recorded as fact. The panel never tells you what a listing obliges you to"
+" do."
+msgstr ""
+
+msgid "On CITES"
+msgstr ""
+
+msgid "In an EU annex"
+msgstr ""
+
+msgid "The care sheet"
+msgstr ""
+
+msgid ""
+"Written in the language the panel is in. The other language is left "
+"exactly as it was."
+msgstr ""
+
+msgid "Where this came from"
+msgstr ""
+
+msgid "One source per line, written as a title, a vertical bar and a link."
+msgstr ""
+
+msgid "Sources"
+msgstr ""
+
+msgid "Your own note"
+msgstr ""
+
+msgid ""
+"What the add-on knows about the animals you keep, and about what you feed"
+" them."
+msgstr ""
+
+msgid "Kept animals"
+msgstr ""
+
+#, python-format
+msgid "%(count)s species in the catalogue"
+msgid_plural "%(count)s species in the catalogue"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Species name"
+msgstr ""
+
+msgid "Protected"
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal kept"
+msgid_plural "%(count)s animals kept"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "no"
+msgstr ""
+
+msgid "No species yet. Write the first one down and the animals can follow."
+msgstr ""
+
+msgid "Kept as food"
+msgstr ""
+
+msgid "Colonies"
+msgstr ""
+
+msgid "Change it"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Take this feeder species away for good?"
+msgstr ""
+
+msgid "Take this feeder species away"
+msgstr ""
+
+msgid "Nothing is kept as food yet."
+msgstr ""
+
+msgid "Take this species away for good?"
+msgstr ""
+
+msgid "Take this species away"
+msgstr ""
+
+msgid "Records point at it, so it stays."
+msgstr ""
+
+msgid ""
+"What a listing means for one animal depends on where you are and on the "
+"papers it came with. Check it with the authority that issues them where "
+"you live."
+msgstr ""
+
+msgid "Anything left empty is something nobody could corroborate."
+msgstr ""
+
+msgid "Grown-up length"
+msgstr ""
+
+msgid "Grown-up weight"
+msgstr ""
+
+msgid "Lives for"
+msgstr ""
+
+#, python-format
+msgid "%(count)s year"
+msgid_plural "%(count)s years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Oldest one recorded"
+msgstr ""
+
+msgid "Ultraviolet index"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "Feed a youngster every"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Feed a grown one every"
+msgstr ""
+
+msgid "Incubation warmth"
+msgstr ""
+
+msgid "Hatches after"
+msgstr ""
+
+msgid "Target warmth and humidity"
+msgstr ""
+
+msgid "A box of this species is judged against these unless it carries its own."
+msgstr ""
+
+msgid "Measured"
+msgstr ""
+
+msgid "Part of the year"
+msgstr ""
+
+msgid "By day"
+msgstr ""
+
+msgid "By night"
+msgstr ""
+
+msgid "How much floor it wants"
+msgstr ""
+
+msgid "The clear inside floor, by how heavy the animal is."
+msgstr ""
+
+msgid "Life stage"
+msgstr ""
+
+msgid "Weighing"
+msgstr ""
+
+msgid "At least"
+msgstr ""
+
+msgid "refused below this"
+msgstr ""
+
+msgid "Every figure above was read in at least two of these."
+msgstr ""
+
 #, python-format
 msgid "%(count)s label"
 msgid_plural "%(count)s labels"
@@ -1162,9 +1622,6 @@ msgstr ""
 msgid ""
 "That is not a code from this collection. They look like "
 "%(example)sPR-0001."
-msgstr ""
-
-msgid "Code"
 msgstr ""
 
 msgid "Timeline"
@@ -1239,12 +1696,6 @@ msgstr ""
 
 msgid "Left of it"
 msgstr ""
-
-#, python-format
-msgid "%(count)s day"
-msgid_plural "%(count)s days"
-msgstr[0] ""
-msgstr[1] ""
 
 msgid "no size matches this age"
 msgstr ""
@@ -1338,9 +1789,6 @@ msgstr ""
 msgid "Name of the colony"
 msgstr ""
 
-msgid "What it is"
-msgstr ""
-
 msgid "Where it stands"
 msgstr ""
 
@@ -1351,9 +1799,6 @@ msgid "Kept since"
 msgstr ""
 
 msgid "Still going"
-msgstr ""
-
-msgid "Leave it"
 msgstr ""
 
 msgid ""
@@ -1388,9 +1833,6 @@ msgid "%(low)s days old and older"
 msgstr ""
 
 msgid "This species has no sizes yet."
-msgstr ""
-
-msgid "Colonies"
 msgstr ""
 
 msgid "Colony"
@@ -1459,9 +1901,6 @@ msgstr ""
 
 #, python-format
 msgid "%(occupied)s of %(places)s"
-msgstr ""
-
-msgid "Change"
 msgstr ""
 
 msgid "Saved."
@@ -1807,9 +2246,6 @@ msgid ""
 msgstr ""
 
 msgid "Target range"
-msgstr ""
-
-msgid "By day"
 msgstr ""
 
 msgid "At night"
@@ -2248,12 +2684,6 @@ msgid "Offered"
 msgstr ""
 
 msgid "Taken"
-msgstr ""
-
-msgid "yes"
-msgstr ""
-
-msgid "no"
 msgstr ""
 
 msgid "took"

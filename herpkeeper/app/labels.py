@@ -6,15 +6,21 @@ from enum import StrEnum
 from typing import Final
 
 from app.enums import (
+    Activity,
     AnimalStatus,
+    Brumation,
     CircuitKind,
+    CitesAppendix,
     ColonyKind,
     CompartmentKind,
     DocumentKind,
     EnclosureKind,
     EntityRole,
     EntityScope,
+    EuAnnex,
     EventType,
+    Experience,
+    FeederKind,
     HatchPrecision,
     LengthMeasure,
     MaintenanceAction,
@@ -24,10 +30,13 @@ from app.enums import (
     PairingStatus,
     PlacementReason,
     PreyState,
+    RecordSource,
     Season,
     Sex,
+    SpeciesGroup,
     StockReason,
     SupplementKind,
+    UvbNeed,
     Zygosity,
 )
 from app.i18n import DEFAULT_LANGUAGE, N_, get_language, gettext
@@ -389,3 +398,134 @@ def colony_kind_label(kind: ColonyKind | str) -> str:
 def stock_reason_label(reason: StockReason | str) -> str:
     """Return the translated name of why the stock changed."""
     return _from_value(_STOCK_REASON, StockReason, reason)
+
+
+_SPECIES_GROUP: Final[dict[SpeciesGroup, str]] = {
+    SpeciesGroup.SNAKE: N_("Snake"),
+    SpeciesGroup.LIZARD: N_("Lizard"),
+    SpeciesGroup.TORTOISE: N_("Tortoise"),
+    SpeciesGroup.TURTLE: N_("Water turtle"),
+    SpeciesGroup.AMPHIBIAN: N_("Amphibian"),
+    SpeciesGroup.INVERTEBRATE: N_("Invertebrate"),
+    SpeciesGroup.OTHER: N_("Other"),
+}
+
+_ACTIVITY: Final[dict[Activity, str]] = {
+    Activity.DIURNAL: N_("Active by day"),
+    Activity.CREPUSCULAR: N_("Active at dusk"),
+    Activity.NOCTURNAL: N_("Active by night"),
+}
+
+# Read under a heading that already says "ultraviolet", so the Czech is only
+# the verdict. The English keeps the letters so each message is one of a kind.
+_UVB_NEED: Final[dict[UvbNeed, str]] = {
+    UvbNeed.NONE: N_("UV not needed"),
+    UvbNeed.BENEFICIAL: N_("UV helps"),
+    UvbNeed.REQUIRED: N_("UV needed"),
+}
+
+_BRUMATION: Final[dict[Brumation, str]] = {
+    Brumation.NONE: N_("Not cooled"),
+    Brumation.OPTIONAL: N_("Cooling optional"),
+    Brumation.RECOMMENDED: N_("Cooling advised"),
+}
+
+_EXPERIENCE: Final[dict[Experience, str]] = {
+    Experience.BEGINNER: N_("Beginner"),
+    Experience.INTERMEDIATE: N_("Some experience"),
+    Experience.ADVANCED: N_("Experienced keepers"),
+}
+
+# The appendix and the annex are recorded as fact and shown as fact. What either
+# means for one keeper and one animal depends on where they live and on the
+# papers the animal came with, which the add-on has no way of knowing.
+_CITES: Final[dict[CitesAppendix, str]] = {
+    CitesAppendix.NONE: N_("Not on CITES"),
+    CitesAppendix.ONE: N_("CITES Appendix I"),
+    CitesAppendix.TWO: N_("CITES Appendix II"),
+    CitesAppendix.THREE: N_("CITES Appendix III"),
+}
+
+_EU_ANNEX: Final[dict[EuAnnex, str]] = {
+    EuAnnex.NONE: N_("In no annex"),
+    EuAnnex.A: N_("EU Annex A"),
+    EuAnnex.B: N_("EU Annex B"),
+    EuAnnex.C: N_("EU Annex C"),
+    EuAnnex.D: N_("EU Annex D"),
+}
+
+_RECORD_SOURCE: Final[dict[RecordSource, str]] = {
+    RecordSource.BUILTIN: N_("Shipped with the add-on"),
+    RecordSource.OWN: N_("Written here"),
+}
+
+# Headings for the care sheet. None of them is a bare noun the rest of the panel
+# already uses: `Housing` is the menu, `Breeding` is a status and a menu, and a
+# heading that reuses either reads as a link to somewhere else.
+_CARE_SECTION: Final[dict[str, str]] = {
+    "overview": N_("About the species"),
+    "housing": N_("What it lives in"),
+    "climate": N_("Warmth and humidity"),
+    "diet": N_("What it eats"),
+    "substrate": N_("Ground and bedding"),
+    "handling": N_("Handling"),
+    "health": N_("Health and what goes wrong"),
+    "breeding": N_("Breeding this species"),
+}
+
+
+def species_group_label(group: SpeciesGroup | str) -> str:
+    """Return the translated name of a kind of kept animal."""
+    return _from_value(_SPECIES_GROUP, SpeciesGroup, group)
+
+
+def activity_label(activity: Activity | str) -> str:
+    """Return the translated name of when a species is awake."""
+    return _from_value(_ACTIVITY, Activity, activity)
+
+
+def uvb_label(need: UvbNeed | str) -> str:
+    """Return the translated name of how much ultraviolet a species needs."""
+    return _from_value(_UVB_NEED, UvbNeed, need)
+
+
+def brumation_label(brumation: Brumation | str) -> str:
+    """Return the translated name of whether a species is cooled."""
+    return _from_value(_BRUMATION, Brumation, brumation)
+
+
+def experience_label(experience: Experience | str) -> str:
+    """Return the translated name of how much a species asks of the keeper."""
+    return _from_value(_EXPERIENCE, Experience, experience)
+
+
+def cites_label(appendix: CitesAppendix | str) -> str:
+    """Return the translated name of a CITES appendix."""
+    return _from_value(_CITES, CitesAppendix, appendix)
+
+
+def eu_annex_label(annex: EuAnnex | str) -> str:
+    """Return the translated name of an annex of Regulation 338/97."""
+    return _from_value(_EU_ANNEX, EuAnnex, annex)
+
+
+def record_source_label(source: RecordSource | str) -> str:
+    """Return the translated name of where a row of reference data came from."""
+    return _from_value(_RECORD_SOURCE, RecordSource, source)
+
+
+_FEEDER_KIND: Final[dict[FeederKind, str]] = {
+    FeederKind.RODENT: N_("Rodent"),
+    FeederKind.ROACH: N_("Roach"),
+    FeederKind.CRICKET: N_("Cricket"),
+}
+
+
+def care_section_label(name: str) -> str:
+    """Return the translated heading of one section of the care sheet."""
+    return gettext(_CARE_SECTION.get(name, name))
+
+
+def feeder_kind_label(kind: FeederKind | str) -> str:
+    """Return the translated name of what a feeder species is."""
+    return _from_value(_FEEDER_KIND, FeederKind, kind)
