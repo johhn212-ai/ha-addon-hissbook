@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+from copy import deepcopy
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Final
 
@@ -15,15 +17,18 @@ from app.enums import (
     Activity,
     Brumation,
     CitesAppendix,
+    EntityRole,
     EuAnnex,
     Experience,
     FeederKind,
     Inheritance,
     RecordSource,
+    Season,
     SpeciesGroup,
     UvbNeed,
 )
 from app.models import (
+    ClimateTarget,
     FeederItem,
     FeederSpecies,
     Gene,
@@ -42,6 +47,7 @@ NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
 HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
 FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
 FEEDER_ITEMS_FILE: Final[str] = "feeder_items.yaml"
+CLIMATE_FILE: Final[str] = "climate_targets.yaml"
 
 
 class SeedError(RuntimeError):
@@ -63,12 +69,14 @@ class SeedReport:
     feeder_species_updated: int = 0
     feeder_items_added: int = 0
     feeder_items_updated: int = 0
+    climate_targets_added: int = 0
 
     @property
     def changed(self) -> bool:
         """Whether anything at all was written."""
         return bool(
-            self.species_added
+            self.climate_targets_added
+            or self.species_added
             or self.species_updated
             or self.genes_added
             or self.genes_updated
@@ -82,11 +90,35 @@ class SeedReport:
         )
 
 
+# The C loader is a drop-in for the safe one and several times faster, which
+# matters since the species file carries a care sheet for every species in two
+# languages. Where libyaml is missing the pure one is used, and nothing changes
+# but the time it takes.
+_LOADER: Final[type[yaml.SafeLoader]] = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+@lru_cache(maxsize=32)
+def _parsed(path: str, modified_ns: int) -> Any:  # noqa: ANN401
+    """Parse a seed file once per version of it, however often the seed runs.
+
+    The modification time is part of the key, so an edited file is read again.
+    `yaml.load` is given a safe loader, the C one or the pure one, never the
+    full one - which is what the rule it silences is about.
+    """
+    with Path(path).open(encoding="utf-8") as handle:
+        return yaml.load(handle, Loader=_LOADER)  # noqa: S506
+
+
 def _read(name: str, directory: Path) -> Any:  # noqa: ANN401
+    """Return a fresh copy of a seed file's content.
+
+    A copy, because the parsed document is shared between runs and a care sheet
+    taken from it ends up on a row: a caller that changed one in place would
+    otherwise change it for every later seed in the process.
+    """
     path = directory / name
     try:
-        with path.open(encoding="utf-8") as handle:
-            return yaml.safe_load(handle)
+        return deepcopy(_parsed(str(path), path.stat().st_mtime_ns))
     except (OSError, yaml.YAMLError) as error:
         message = f"Could not read the seed file {name}: {error}"
         raise SeedError(message) from error
@@ -378,6 +410,61 @@ def _apply_feeder_items(session: Session, data: dict[str, list[dict[str, Any]]])
     return added, updated
 
 
+def _climate_values(code: str, row: dict[str, Any]) -> dict[str, int | None]:
+    values = {
+        "day_min_tenths": _tenths(row.get("day_min")),
+        "day_max_tenths": _tenths(row.get("day_max")),
+        "night_min_tenths": _tenths(row.get("night_min")),
+        "night_max_tenths": _tenths(row.get("night_max")),
+    }
+    for part in ("day", "night"):
+        low, high = values[f"{part}_min_tenths"], values[f"{part}_max_tenths"]
+        if low is not None and high is not None and low > high:
+            message = f"The climate seed gives {code} a {part} range the wrong way round"
+            raise SeedError(message)
+    return values
+
+
+def _apply_climate_targets(session: Session, data: dict[str, list[dict[str, Any]]] | None) -> int:
+    """Add the targets a species is missing, and never touch one that is there.
+
+    A species-wide target is what every box of the species is judged against,
+    and a keeper who has written their own knows their room better than any care
+    sheet. So the seed only fills gaps: a target for a role and a part of the
+    year the species does not have yet. Correcting a shipped range therefore
+    reaches a fresh install and not an existing one, which is the right way
+    round for a number a keeper may be relying on at three in the morning.
+    """
+    added = 0
+    for species_code, rows in (data or {}).items():
+        species = session.scalar(select(Species).where(Species.code == species_code))
+        if species is None:
+            message = f"The climate seed names an unknown species: {species_code}"
+            raise SeedError(message)
+        for row in rows:
+            try:
+                role = EntityRole(row["role"])
+                season = Season(row.get("season", Season.YEAR_ROUND.value))
+            except (KeyError, ValueError) as error:
+                message = f"The climate seed gives {species_code} a target it cannot read: {row}"
+                raise SeedError(message) from error
+            values = _climate_values(species_code, row)
+            present = session.scalar(
+                select(ClimateTarget).where(
+                    ClimateTarget.species_id == species.id,
+                    ClimateTarget.enclosure_id.is_(None),
+                    ClimateTarget.role == role,
+                    ClimateTarget.season == season,
+                )
+            )
+            if present is not None:
+                continue
+            session.add(ClimateTarget(species_id=species.id, role=role, season=season, **values))
+            added += 1
+    session.flush()
+    return added
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -389,8 +476,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         session, _read(FEEDER_SPECIES_FILE, source)
     )
     items_added, items_updated = _apply_feeder_items(session, _read(FEEDER_ITEMS_FILE, source))
+    climate_added = _apply_climate_targets(session, _read(CLIMATE_FILE, source))
 
     report = SeedReport(
+        climate_targets_added=climate_added,
         species_added=species_added,
         species_updated=species_updated,
         genes_added=genes_added,
@@ -418,6 +507,7 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "feeder_species_updated": feeders_updated,
                 "feeder_items_added": items_added,
                 "feeder_items_updated": items_updated,
+                "climate_targets_added": climate_added,
             },
         )
     return report

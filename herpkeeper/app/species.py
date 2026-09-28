@@ -27,8 +27,8 @@ from typing import Final
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.enums import CitesAppendix, EuAnnex, RecordSource, SpeciesGroup
-from app.i18n import local_text
+from app.enums import CitesAppendix, EntityRole, EuAnnex, RecordSource, Season, SpeciesGroup
+from app.i18n import collation_key, local_text
 from app.models import (
     Animal,
     ClimateTarget,
@@ -96,10 +96,10 @@ def sorted_by_name(rows: list[Species] | list[FeederSpecies]) -> list:  # type: 
     """Return the rows in the order the reader's own language puts them in.
 
     Sorting in the database would sort by code, which is latin, and a Czech
-    keeper looking for the corn snake looks under U for uzovka rather than
-    under P for Pantherophis.
+    keeper looking for the corn snake looks under U for užovka rather than
+    under P for Pantherophis - and for the chameleon under Ch, after the boa.
     """
-    return sorted(rows, key=lambda row: local_text(row.name_i18n).casefold())
+    return sorted(rows, key=lambda row: collation_key(local_text(row.name_i18n)))
 
 
 def listing(session: Session, group: SpeciesGroup | None = None) -> list[Entry]:
@@ -206,14 +206,20 @@ def delete_feeder(session: Session, species: FeederSpecies) -> bool:
 
 
 def climate_of(session: Session, species: Species) -> list[ClimateTarget]:
-    """Return what this species is supposed to read, by role and season."""
-    return list(
-        session.scalars(
-            select(ClimateTarget)
-            .where(ClimateTarget.species_id == species.id)
-            .order_by(ClimateTarget.season, ClimateTarget.role)
+    """Return what this species is supposed to read, the whole year first.
+
+    Sorted in the order the enumerations are written in rather than by their
+    stored values, which are words: alphabetically, `cooling` comes before
+    `year_round` and a tortoise's card opened on its winter.
+    """
+    seasons = list(Season)
+    roles = list(EntityRole)
+    targets = session.scalars(
+        select(ClimateTarget).where(
+            ClimateTarget.species_id == species.id, ClimateTarget.enclosure_id.is_(None)
         )
     )
+    return sorted(targets, key=lambda one: (seasons.index(one.season), roles.index(one.role)))
 
 
 def rules_of(session: Session, species: Species) -> list[HousingRule]:

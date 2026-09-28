@@ -16,7 +16,7 @@ from app.seeding import SeedError, load_seed
 
 
 def test_seed_populates_the_reference_data(seeded_session: Session) -> None:
-    assert seeded_session.scalar(select(func.count()).select_from(Species)) == 3
+    assert seeded_session.scalar(select(func.count()).select_from(Species)) == 21
     assert seeded_session.scalar(select(func.count()).select_from(Gene)) > 30
     assert seeded_session.scalar(select(func.count()).select_from(NamedCombo)) > 5
 
