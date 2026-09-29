@@ -20,7 +20,7 @@ python_regius:
   note:
     en: Holds humidity and absorbs odour well. The pieces cannot be digested, so feed the snake
       off the substrate, in a separate container.
-    cs: Dobře drží vlhkost a pohlcuje pach. Kousky jsou nestravitelné, proto hada krmte mimo substrát,
+    cs: Dobře drží vlhkost a pohlcuje pach. Kousky jsou nestravitelné, proto hada krm mimo substrát,
       v samostatné nádobě.
 - substrate: soil_sand
   rating: recommended
@@ -53,7 +53,7 @@ pantherophis_guttatus:
     en: Listed among the suitable substrates. The pieces cannot be digested and can block the
       gut, so feed the snake off the substrate, in a separate container.
     cs: Patří mezi vhodné substráty. Kousky jsou nestravitelné a mohou ucpat trávicí trakt, proto
-      hada krmte mimo substrát, v samostatné nádobě.
+      hada krm mimo substrát, v samostatné nádobě.
 - substrate: soil_sand
   rating: recommended
   note:
@@ -104,7 +104,7 @@ boa_constrictor_imperator:
     en: The snake can burrow in it and it holds humidity well. Swallowed pieces risk a blocked
       or injured gut, above all in young snakes, so feed off the substrate.
     cs: Had se v ní může zahrabávat a dobře drží vlhkost. Spolknuté kousky hrozí ucpáním nebo
-      poraněním střeva, hlavně u mladých hadů, proto krmte mimo substrát.
+      poraněním střeva, hlavně u mladých hadů, proto krm mimo substrát.
 - substrate: paper
   rating: recommended
   note:
@@ -119,7 +119,7 @@ boa_constrictor_imperator:
   rating: usable
   note:
     en: Usable, but shavings can be swallowed during feeding; feed off the substrate.
-    cs: Použitelné, ale při krmení hrozí spolknutí hoblin; krmte mimo substrát.
+    cs: Použitelné, ale při krmení hrozí spolknutí hoblin; krm mimo substrát.
 - substrate: sand
   rating: never
   note:
@@ -140,7 +140,7 @@ thamnophis_sirtalis:
     en: Commonly used, but coco fibre, paper pellets, leaf litter or sphagnum are preferred. The
       pieces cannot be digested, so feed off the substrate.
     cs: Běžně se používá, přednost ale má kokosové vlákno, papírové pelety, listí nebo rašeliník.
-      Kousky jsou nestravitelné, proto krmte mimo substrát.
+      Kousky jsou nestravitelné, proto krm mimo substrát.
 - substrate: paper
   rating: usable
   note:
@@ -442,7 +442,7 @@ tliltocatl_albopilosus:
   rating: usable
   note:
     en: A bioactive setup with a clean-up crew works, but keep the surface from staying soaked.
-    cs: Bioaktivní podklad s čisticí faunou funguje, ale hlídejte, aby povrch nebyl trvale rozmáčený.
+    cs: Bioaktivní podklad s čisticí faunou funguje, ale hlídej, aby povrch nebyl trvale rozmáčený.
 
 archispirostreptus_gigas:
 - substrate: coco_fibre

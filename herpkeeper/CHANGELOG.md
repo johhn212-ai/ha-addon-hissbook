@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.0.58
+
+**Česky**
+
+- **Čeština jedním hlasem: tykání všude.** Obrazovky, chybové hlášky, popisy
+  voleb doplňku i chovatelské listy v katalogu teď tykají. Dřív se tykání
+  a vykání střídalo podle toho, kdo text kdy psal. Obsah textů se nezměnil,
+  jen oslovení. Test hlídá, že se vykání nevrátí.
+
+**English**
+
+- **Czech speaks with one voice, informally.** The screens, error messages,
+  option descriptions and the catalogue's care sheets now all address the
+  keeper as "ty"; before, formal and informal address alternated depending on
+  who wrote a text and when. Only the address changed, not what the texts
+  say. A test keeps the formal form from creeping back.
+
 ## 0.0.57
 
 **Česky**

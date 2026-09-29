@@ -71,7 +71,7 @@ thamnophis_sirtalis:
 - group: insect_soft
   role: occasional
   note:
-    cs: Žížaly z chovu (skupina zahrnuje i další bezobratlé s měkkým tělem); nikdy nepoužívejte
+    cs: Žížaly z chovu (skupina zahrnuje i další bezobratlé s měkkým tělem); nikdy nepoužívej
       žížaly ze zahrady – kvůli parazitům a pesticidům.
     en: Captive-bred earthworms (this group also covers soft-bodied invertebrates); never
       garden worms, because of parasites and pesticides.
@@ -146,7 +146,7 @@ correlophus_ciliatus:
 - group: insect_hard
   role: occasional
   note:
-    cs: Cvrčci nebo švábi jednou až dvakrát týdně jako doplněk k práškové směsi; posypávejte
+    cs: Cvrčci nebo švábi jednou až dvakrát týdně jako doplněk k práškové směsi; posypávej
       je vápníkem.
     en: Crickets or roaches once or twice weekly alongside the powdered diet; dust with calcium.
 - group: fruit
@@ -195,7 +195,7 @@ tiliqua_scincoides:
 - group: greens
   role: staple
   note:
-    cs: Listová zelenina tvoří zhruba 45–60 % dávky dospělého zvířete. Vybírejte druhy s příznivým
+    cs: Listová zelenina tvoří zhruba 45–60 % dávky dospělého zvířete. Vybírej druhy s příznivým
       poměrem Ca:P.
     en: Leafy greens make up roughly 45-60% of the adult ration. Choose species with a favourable
       Ca:P ratio.
@@ -213,7 +213,7 @@ tiliqua_scincoides:
 - group: fruit
   role: occasional
   note:
-    cs: Bobule a měkké ovoce jsou součástí potravy ve volné přírodě; v zajetí je omezte zhruba
+    cs: Bobule a měkké ovoce jsou součástí potravy ve volné přírodě; v zajetí je omez zhruba
       na 10 % dávky.
     en: Berries and soft fruit are part of the wild diet; in captivity keep them to about
       10% of the ration.
@@ -235,7 +235,7 @@ testudo_hermanni:
 - group: vegetable
   role: occasional
   note:
-    cs: Listová zelenina jen doplňkově. Špenát a mangold omezte kvůli šťavelanům, brukvovitou
+    cs: Listová zelenina jen doplňkově. Špenát a mangold omez kvůli šťavelanům, brukvovitou
       zeleninu kvůli goitrogenům.
     en: Leafy vegetables only as a supplement. Limit spinach and chard for their oxalates
       and brassicas for their goitrogens.
@@ -283,7 +283,7 @@ testudo_graeca:
 - group: vegetable
   role: occasional
   note:
-    cs: Listová zelenina pouze doplňkově; špenát, mangold a brukvovitou zeleninu omezte.
+    cs: Listová zelenina pouze doplňkově; špenát, mangold a brukvovitou zeleninu omez.
     en: Leafy vegetables only as a supplement; limit spinach, chard and brassicas.
 - group: hay
   role: occasional
@@ -328,7 +328,7 @@ stigmochelys_pardalis:
 - group: vegetable
   role: occasional
   note:
-    cs: Jen doplňkově; omezte špenát (šťavelany) a brukvovitou zeleninu (goitrogeny) a nepodávejte
+    cs: Jen doplňkově; omez špenát (šťavelany) a brukvovitou zeleninu (goitrogeny) a nepodávej
       ledový salát.
     en: Supplement only; limit spinach (oxalates) and brassicas (goitrogens) and avoid iceberg
       lettuce.
