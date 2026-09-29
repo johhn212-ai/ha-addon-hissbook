@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.0.47
+
+**Česky**
+
+- **Štítky míst.** Tlačítko „Štítky míst“ v přehledu ustájení, u skříně a
+  u racku vytiskne štítek pro každý box, terárium a inkubátor v pořadí, jak stojí:
+  od spodního patra, po policích zleva doprava. Kód na štítku je název místa
+  (`HK:T1`), takže ho políčko vedle seznamu zvířat přečte a otevře kartu
+  místa s tím, kdo v něm bydlí. Políčko pro kód nově přijme i delší název.
+
+**English**
+
+- **Labels of places.** "Labels of places" on the housing list, on a cabinet
+  and on a rack prints a label for every box, terrarium and incubator in the
+  order they stand: bottom level first, shelf by shelf, left to right. The
+  code on the label is the place's name (`HK:T1`), so the box beside the
+  animal list reads it back and opens the place's card with whoever lives
+  there. The code box now takes a longer name too.
+
 ## 0.0.46
 
 **Česky**

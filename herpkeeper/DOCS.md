@@ -76,6 +76,13 @@ reads and presses enter; a phone camera reads the code out for you to type; and
 either way `HK:PR-0001`, `hk:pr-0001` and plain `PR-0001` are the same code. A
 barcode off a feed bag says so rather than opening a random animal.
 
+Places get labels too. **Labels of places** on the housing list, on a cabinet or
+on a rack prints one label per box, terrarium or incubator, in the order they
+stand: bottom level first, then shelf by shelf, left to right. Their code is the
+place's name — `HK:T1`, `HK:A-1B` — so the same box reads it back and opens the
+place's card with what lives there. An animal's identifier wins when a place is
+named like one. Rename a place and print its label again.
+
 The code is the identifier and not a web address on purpose. The add-on's
 address is the Supervisor's ingress path, which differs on every installation
 and changes when the add-on is reinstalled, so a sheet printed today would be a

@@ -2268,12 +2268,34 @@ msgstr ""
 "nebo dobré bez ohledu na to, co na nich žije, třeba cedr. Vlastní "
 "hodnocení druhu na jeho kartě má přednost."
 
+msgid "Labels of places"
+msgstr "Štítky míst"
+
 #, python-format
 msgid "%(count)s label"
 msgid_plural "%(count)s labels"
 msgstr[0] "%(count)s štítek"
 msgstr[1] "%(count)s štítky"
 msgstr[2] "%(count)s štítků"
+
+msgid ""
+"Print this page and stick each label on its box or terrarium. The code is"
+" the place's name; the box beside the animal list reads it back and opens"
+" the place's card."
+msgstr ""
+"Vytiskni tuhle stránku a každý štítek nalep na jeho box nebo terárium. "
+"Kód je název místa; políčko vedle seznamu zvířat ho přečte a otevře kartu"
+" místa."
+
+msgid "Nothing to print"
+msgstr "Není co tisknout"
+
+msgid ""
+"There is no place here yet. Build one with the guide and its labels will "
+"be here."
+msgstr ""
+"Zatím tu není žádné místo. Postav ho pomocí průvodce a jeho štítky tu "
+"budou."
 
 msgid "Include sold and deceased"
 msgstr "Včetně prodaných a uhynulých"
@@ -2284,9 +2306,6 @@ msgid ""
 msgstr ""
 "Vytiskni tuhle stránku. Každý štítek nese kód zvířete, který přečte "
 "políčko vedle seznamu zvířat."
-
-msgid "Nothing to print"
-msgstr "Není co tisknout"
 
 msgid "Add an animal and its label will be here."
 msgstr "Přidej zvíře a jeho štítek tu bude."
@@ -2307,6 +2326,12 @@ msgid ""
 "That is not a code from this collection. They look like "
 "%(example)sPR-0001."
 msgstr "Tohle není kód z téhle sbírky. Vypadají jako %(example)sPR-0001."
+
+#, python-format
+msgid ""
+"The label on a box or a terrarium carries the place's name, like "
+"%(example)sT1."
+msgstr "Štítek na boxu nebo teráriu nese název místa, třeba %(example)sT1."
 
 msgid ""
 "A breeding season runs from July to June. Sales count on the day they "

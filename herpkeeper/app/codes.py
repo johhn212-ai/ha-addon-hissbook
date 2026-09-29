@@ -28,7 +28,7 @@ import segno
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Animal, Species
+from app.models import Animal, Cabinet, Compartment, Enclosure, Rack, Species
 
 PREFIX: Final[str] = "HK:"
 # The identifier this application generates: a species prefix and a number.
@@ -126,4 +126,115 @@ def labels_for(session: Session, animals: list[Animal]) -> list[Label]:
     ]
 
 
-__all__ = ["PREFIX", "Label", "code_for", "find", "labels_for", "parse_code", "qr_svg"]
+@dataclass(frozen=True)
+class PlaceLabel:
+    """One place as its label shows it: a box, a terrarium, an incubator."""
+
+    place: Enclosure
+    where: str | None
+    code: str
+    svg: str
+
+
+def place_code_for(place: Enclosure) -> str:
+    """Return the code printed on a place's label: the prefix and its name.
+
+    The name, not the row number: it is what is written on the box already,
+    it survives an export and a new install, and a person can type it.
+    """
+    return f"{PREFIX}{place.name}"
+
+
+def parse_place_code(raw: str | None) -> str | None:
+    """Return the place name a scanned or typed code names, or None."""
+    text = (raw or "").strip()
+    if text.upper().startswith(PREFIX):
+        text = text[len(PREFIX) :].strip()
+    return text[:64] or None
+
+
+def find_place(session: Session, raw: str | None) -> Enclosure | None:
+    """Return the place a code names, matching its name exactly or without case."""
+    name = parse_place_code(raw)
+    if name is None:
+        return None
+    exact = session.scalar(select(Enclosure).where(Enclosure.name == name))
+    if exact is not None:
+        return exact
+    wanted = name.casefold()
+    return next(
+        (
+            place
+            for place in session.scalars(select(Enclosure).order_by(Enclosure.id))
+            if place.name.casefold() == wanted
+        ),
+        None,
+    )
+
+
+def places_for(
+    session: Session, cabinet: Cabinet | None = None, rack: Rack | None = None
+) -> list[PlaceLabel]:
+    """Return the labels of every place in a cabinet, in a rack, or everywhere.
+
+    A cabinet's places are its terrariums and incubators and every box of the
+    racks standing in it, bottom level first; a rack's boxes go shelf by
+    shelf, left to right, the way they are stuck on.
+    """
+    racks = {item.id: item for item in session.scalars(select(Rack))}
+    cabinets = {item.id: item for item in session.scalars(select(Cabinet))}
+    compartments = list(session.scalars(select(Compartment)))
+    in_cabinet = {item.enclosure_id: item for item in compartments if item.enclosure_id}
+    rack_home = {item.rack_id: item for item in compartments if item.rack_id}
+
+    def where(place: Enclosure) -> str | None:
+        if place.rack_id is not None and place.rack_id in racks:
+            holder = racks[place.rack_id]
+            return holder.label or holder.name
+        compartment = in_cabinet.get(place.id)
+        if compartment is not None and compartment.cabinet_id in cabinets:
+            holder_cabinet = cabinets[compartment.cabinet_id]
+            return holder_cabinet.label or holder_cabinet.name
+        return None
+
+    statement = select(Enclosure)
+    if rack is not None:
+        statement = statement.where(Enclosure.rack_id == rack.id)
+    elif cabinet is not None:
+        mine = [item for item in compartments if item.cabinet_id == cabinet.id]
+        rack_ids = [item.rack_id for item in mine if item.rack_id]
+        place_ids = [item.enclosure_id for item in mine if item.enclosure_id]
+        statement = statement.where(Enclosure.id.in_(place_ids) | Enclosure.rack_id.in_(rack_ids))
+    places = list(session.scalars(statement))
+
+    def order(place: Enclosure) -> tuple[int, int, int, str]:
+        compartment = in_cabinet.get(place.id) or rack_home.get(place.rack_id or -1)
+        level = compartment.level if compartment is not None else 0
+        return (level, place.shelf or 0, place.column or 0, place.name)
+
+    places.sort(key=order)
+    return [
+        PlaceLabel(
+            place=place,
+            where=where(place),
+            code=place_code_for(place),
+            svg=qr_svg(place_code_for(place)),
+        )
+        for place in places
+    ]
+
+
+__all__ = [
+    "PREFIX",
+    "Label",
+    "PlaceLabel",
+    "code_for",
+    "find",
+    "find_place",
+    "labels_for",
+    "parse_code",
+    "parse_place_code",
+    "place_code_for",
+    "places_for",
+    "qr_svg",
+]

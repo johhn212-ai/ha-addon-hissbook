@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 
 from app import codes
 from app.db import session_scope
-from app.enums import AnimalStatus
-from app.models import Animal, Species
+from app.enums import AnimalStatus, EnclosureKind, Sex
+from app.models import Animal, Enclosure, Species
 from tests.conftest import ClientFactory
 
 ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
@@ -210,6 +210,7 @@ def test_a_barcode_off_a_feed_bag_is_told_apart_from_one_of_ours(
 
     assert response.status_code == HTTPStatus.NOT_FOUND
     assert "not a code from this collection" in response.text
+    assert "carries the place's name, like HK:T1" in response.text
 
 
 def test_the_animal_list_offers_the_box_and_the_sheet(build_client: ClientFactory) -> None:
@@ -234,3 +235,110 @@ def test_the_sheet_is_laid_out_for_paper_and_not_for_the_screen(
     assert "no-print" in page.text
     assert "@media print" in stylesheet.text
     assert "@page" in stylesheet.text
+
+
+def _place(name: str, kind: EnclosureKind = EnclosureKind.TERRARIUM) -> int:
+    with session_scope() as session:
+        place = Enclosure(name=name, kind=kind)
+        session.add(place)
+        session.flush()
+        return place.id
+
+
+def test_a_place_code_opens_the_place(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        place_id = _place("Terárium obývák")
+        response = client.get(
+            "/scan", params={"code": "HK:Terárium obývák\n"}, follow_redirects=False
+        )
+        loose = client.get("/scan", params={"code": "terárium OBÝVÁK"}, follow_redirects=False)
+
+    assert response.status_code == HTTPStatus.SEE_OTHER
+    assert response.headers["location"] == f"/housing/enclosures/{place_id}"
+    assert loose.headers["location"] == f"/housing/enclosures/{place_id}"
+
+
+def test_an_animal_code_still_wins_over_a_place_of_the_same_name(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            species = session.scalar(select(Species).where(Species.code == "python_regius"))
+            assert species is not None
+            animal = Animal(uid="PR-0777", species_id=species.id, sex=Sex.MALE)
+            session.add(animal)
+            session.flush()
+            animal_id = animal.id
+        _place("PR-0777")
+        response = client.get("/scan", params={"code": "HK:PR-0777"}, follow_redirects=False)
+
+    assert response.headers["location"] == f"/animals/{animal_id}"
+
+
+def test_the_places_of_a_rack_print_shelf_by_shelf(build_client: ClientFactory) -> None:
+    from app import housing_wizard
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            outcome = housing_wizard.build_rack(
+                session,
+                {
+                    "name": "RL",
+                    "shelf_count": "2",
+                    "column_count": "2",
+                    "width_mm": "420",
+                    "shelf_pitch_mm": "150",
+                    "shelf_thickness_mm": "18",
+                    "divider_mm": "18",
+                },
+            )
+            rack_id = outcome.rack.id
+        _place("Elsewhere")
+        page = client.get("/labels/places", params={"rack_id": rack_id})
+        everything = client.get("/labels/places")
+
+    names = ["RL-1A", "RL-1B", "RL-2A", "RL-2B"]
+    positions = [page.text.index(f">{name}<") for name in names]
+    assert positions == sorted(positions)
+    assert "Elsewhere" not in page.text
+    assert page.text.count('class="label"') == 4
+    assert "Elsewhere" in everything.text
+    assert "<svg" in page.text
+
+
+def test_the_places_of_a_cabinet_include_its_racks(build_client: ClientFactory) -> None:
+    from app import housing_wizard
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            outcome = housing_wizard.build_cabinet(
+                session,
+                {
+                    "name": "SL",
+                    "width_mm": "1200",
+                    "height_mm": "2000",
+                    "panel_mm": "18",
+                    "plinth_mm": "60",
+                    "level_kind": ["rack", "terrarium"],
+                    "level_height_mm": ["600", "600"],
+                    "level_label": ["", ""],
+                    "level_shelves": ["2", ""],
+                    "level_columns": ["2", ""],
+                },
+            )
+            cabinet_id = outcome.cabinet.id
+        page = client.get("/labels/places", params={"cabinet_id": cabinet_id})
+
+    assert page.text.count('class="label"') == 5
+    assert page.text.index(">SL-1-1A<") < page.text.index(">SL-2<")
+
+
+@pytest.mark.parametrize("query", ["cabinet_id=999", "rack_id=999", "cabinet_id=abc", "rack_id=²"])
+def test_a_sheet_for_a_holder_that_is_not_there_is_missing(
+    build_client: ClientFactory, query: str
+) -> None:
+    """Printing every place instead of the one cabinet asked for would waste the paper."""
+    with build_client(ENGLISH) as client:
+        response = client.get(f"/labels/places?{query}")
+
+    assert response.status_code == HTTPStatus.NOT_FOUND

@@ -53,7 +53,7 @@
 <form class="filters scan" method="get" action="{{ path('scan_code') }}">
   {# A scanner types what it reads and presses enter, so the box is a plain
      text field and the form needs nothing else. #}
-  <input class="field grow" type="text" name="code" maxlength="32"
+  <input class="field grow" type="text" name="code" maxlength="80"
          placeholder="{{ _("Scan or type a code") }}">
   <button class="button ghost" type="submit">{{ _("Open") }}</button>
   <a class="button ghost" href="{{ path('labels_sheet') }}">{{ _("Labels") }}</a>

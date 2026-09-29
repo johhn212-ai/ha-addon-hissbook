@@ -13,6 +13,7 @@
   </div>
   <div class="actions">
     <a class="button" href="{{ path('housing_new') }}">{{ _("New housing") }}</a>
+    <a class="button ghost" href="{{ path('place_labels_sheet') }}">{{ _("Labels of places") }}</a>
     <form class="upload" method="post" action="{{ path('housing_upload') }}" enctype="multipart/form-data">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <label class="button ghost" for="document">{{ _("Choose a description…") }}</label>
