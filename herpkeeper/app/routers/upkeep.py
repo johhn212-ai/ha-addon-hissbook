@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 from app import substrates
 from app import upkeep as service
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import MaintenanceAction
 from app.models import MaintenanceItem
 
@@ -112,7 +113,7 @@ async def record(request: Request, session: SessionDep, item_id: int) -> Respons
     _LOGGER.info("Recorded %s on maintenance item %s", action.value, item.id)
 
     back = data.get("back")
-    if isinstance(back, str) and back.isdigit():
+    if isinstance(back, str) and is_whole(back):
         target = request.url_for("housing_enclosure", enclosure_id=int(back)).path
     else:
         target = request.url_for("upkeep_list").path

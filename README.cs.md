@@ -4,16 +4,21 @@
 
 Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských projektů a krmných chovů.
 
-> **Stav:** v rané fázi vývoje, zatím nejde nainstalovat. První použitelná verze (MVP) je plánovaná na konec listopadu 2026.
+> **Stav:** ve vývoji a v každodenním provozu v soukromé instalaci. Pro všechny bude k instalaci po auditu ve fázi zveřejnění (viz [úkoly](docs/TASKS.md), fáze P).
 
 ## Co umí
 
-- **Zvířata:** krajty královské, agamy vousaté, želvy a další; genetika vizuál / het / possible het, fotky a doklady.
-- **Rychlé záznamy z mobilu:** krmení, odmítnutí, svlékání, váhy, poznámky; QR štítky na boxech.
+- **Zvířata:** druh, pohlaví, datum líhnutí, původ, genetika vizuál / het / possible het a čitelný název morfu, rodokmen na tři generace, fotky a doklady.
+- **Rychlé záznamy z mobilu:** krmení (předvyplněné podle posledního podání), odmítnutí, svlékání, váhy, délky, poznámky; vrácení během pár vteřin; QR štítky na boxech.
+- **Umístění v měřítku:** skříně s přihrádkami, racky jako mřížka van, průvodce, který skříň, rack nebo terárium založí z pár rozměrů, kontrola velikosti místa podle potřeb druhu.
 - **Chov:** páry, ovulace, pre-lay svlek, snůšky, odpočet inkubace, založení mláďat i s rodiči.
-- **Krmné chovy:** mastomys po vrzích podle věku, šváb dubia, sklad cvrčků; krmení automaticky odečítá zásobu.
-- **Genetický kalkulátor** (plánováno): očekávaní potomci z vlastních zvířat s varováním na wobble a komplexy.
-- **Propojení s Home Assistantem:** zobrazí senzory boxů, posílá připomínky přes notify, publikuje zásoby a krmení zpět jako entity.
+- **Genetický kalkulátor:** očekávaní potomci z vlastních zvířat s varováním na wobble a komplexy.
+- **Krmné chovy:** mastomys po vrzích podle věku, šváb dubia, sklad cvrčků; krmení odečítá zásobu; plán krmiva na dva týdny s výpadky.
+- **Katalog:** 21 druhů s chovatelskou příručkou, cílovým klimatem a jídelníčkem, 81 rostlin s hodnocením podle druhu, podestýlky; každý údaj ověřený ze dvou zdrojů, fotky s licencemi.
+- **Připomínky:** krmení, vážení, údržba, líhnutí, nízká zásoba i vlastní, jako notifikace Home Assistantu.
+- **Prodej a hospodaření:** nabídky, rezervace se zálohou, inzerát ze záznamů, certifikát původu v PDF, příjmy proti výdajům za chovnou sezónu.
+- **Vaše data:** noční zálohy na NAS a export všech tabulek do CSV a JSON.
+- **Propojení s Home Assistantem:** zobrazí senzory boxů na kartách i na přehledu, publikuje vlastní entity zpět do Home Assistantu.
 
 ## Principy
 
@@ -29,7 +34,7 @@ Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských pr
 
 ## Instalace
 
-Zatím není k dispozici. Po první release: **Nastavení → Doplňky → Obchod s doplňky → ⋮ → Repozitáře** a přidat
+Zatím ne pro všechny. Až bude repozitář veřejný: **Nastavení → Doplňky → Obchod s doplňky → ⋮ → Repozitáře** a přidat
 `https://github.com/johhn212-ai/ha-addon-herpkeeper`.
 
 ## Bezpečnost

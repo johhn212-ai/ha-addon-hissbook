@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app import animals as animal_service
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import Sex
 from app.genetics import Outcome, TooManyOutcomesError, cross_animals
 from app.models import Animal, Species
@@ -27,7 +28,7 @@ def _templates(request: Request) -> Any:  # noqa: ANN401
 
 def _chosen(request: Request, key: str) -> int | None:
     raw = request.query_params.get(key)
-    return int(raw) if raw and raw.isdigit() else None
+    return int(raw) if raw and is_whole(raw) else None
 
 
 def _living(session: Session, sex: Sex, species_id: int | None = None) -> list[Animal]:

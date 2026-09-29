@@ -4,16 +4,21 @@
 
 Home Assistant add-on for keeping records of a reptile collection, breeding projects and feeder colonies.
 
-> **Status:** early development, not installable yet. The first usable version (MVP) is planned for the end of November 2026.
+> **Status:** in active development and in daily use in a private installation. It becomes installable for everyone after the audit in the publication phase (see [task list](docs/TASKS.md), phase P).
 
 ## What it does
 
-- **Animals:** ball pythons, bearded dragons, tortoises and more; genetics with visual / het / possible het, photos and documents.
-- **Quick logging from a phone:** feeding, refusals, sheds, weights, notes; QR labels on enclosures.
-- **Breeding:** pairings, ovulation, pre-lay shed, clutches, incubation countdown, hatchlings created with parents.
-- **Feeder colonies:** multimammate mice (Mastomys) by litter age, dubia roaches, stored crickets; feeding reduces stock automatically.
-- **Genetics calculator** (planned): expected offspring from your own animals, with wobble and complex warnings.
-- **Home Assistant integration:** shows enclosure sensors, sends reminders via notify, publishes stock and feeding entities back to Home Assistant.
+- **Animals:** species, sex, hatch date, origin, genetics with visual / het / possible het and a readable morph name, a three-generation pedigree, photos and documents.
+- **Quick logging from a phone:** feeding (offered the way it was offered last time), refusals, sheds, weights, lengths, notes; undo within seconds; QR labels on enclosures.
+- **Housing drawn to scale:** cabinets with their compartments, racks as grids of tubs, a guide that builds a cabinet, a rack or a terrarium from a few measurements, placement checks against the size the species needs.
+- **Breeding:** pairings, ovulation, pre-lay shed, clutches, incubation countdown, hatchlings created with their parents.
+- **Genetics calculator:** expected offspring from your own animals, with wobble and complex warnings.
+- **Feeder colonies:** multimammate mice by litter age, dubia roaches, stored crickets; feeding takes from the stock; a two-week feed plan with shortfalls.
+- **Catalogue:** 21 species with care sheets, climate targets and diets, 81 plants rated per species, substrates; every fact checked against two sources, photos with their licences.
+- **Reminders:** feeding, weighing, upkeep, hatching, low stock and your own, as Home Assistant notifications.
+- **Sales and money:** offers, reservations with deposits, adverts written from the records, a certificate of origin as PDF, income against costs per breeding season.
+- **Your data:** nightly backups to a NAS and an export of every table as CSV and JSON.
+- **Home Assistant integration:** shows enclosure sensors on the boxes and the overview; publishes its own entities back to Home Assistant.
 
 ## Design principles
 
@@ -29,7 +34,7 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 
 ## Installation
 
-Not available yet. Once the first release is out: **Settings → Add-ons → Add-on Store → ⋮ → Repositories** and add
+Not open to everyone yet. Once the repository is public: **Settings → Add-ons → Add-on Store → ⋮ → Repositories** and add
 `https://github.com/johhn212-ai/ha-addon-herpkeeper`.
 
 ## Safety

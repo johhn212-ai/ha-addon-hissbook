@@ -33,6 +33,7 @@ from typing import Any, Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.digits import is_whole
 from app.enums import CompartmentKind
 from app.housing import add_compartment, interior_of, validate_compartment
 from app.models import Animal, Cabinet, Compartment, Enclosure, EntityBinding, Rack
@@ -208,7 +209,7 @@ def parse_compartment(session: Session, cabinet: Cabinet, form: Any) -> Compartm
 
     if kind is CompartmentKind.RACK:
         raw = str(form.get("rack_id") or "").strip()
-        if not raw.isdigit():
+        if not is_whole(raw):
             raise CabinetFormError(REASON_TARGET)
         rack = session.get(Rack, int(raw))
         if rack is None:

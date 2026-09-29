@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from app import codes
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import AnimalStatus
 from app.models import Animal, Species
 from app.species import sorted_by_name
@@ -34,7 +35,7 @@ def _templates(request: Request) -> Any:  # noqa: ANN401
 def _chosen(session: Session, request: Request) -> tuple[list[Animal], int | None, bool]:
     """Return the animals to print, the species asked for, and whether the gone are in."""
     raw = request.query_params.get("species_id")
-    species_id = int(raw) if raw and raw.isdigit() else None
+    species_id = int(raw) if raw and is_whole(raw) else None
     everyone = request.query_params.get("all") == "1"
 
     statement = select(Animal).where(Animal.deleted_at.is_(None)).order_by(Animal.uid)

@@ -31,6 +31,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import cabinet_forms, places, rack_forms, racks
+from app.digits import is_whole
 from app.drawing import Drawing, Rect, cabinet_drawing, largest_text_mm, rack_drawing
 from app.enums import AxisLabelling, CompartmentKind, EnclosureKind
 from app.housing import (
@@ -338,8 +339,7 @@ def pick_room(session: Session, form: Any) -> Room | None:  # noqa: ANN401
     raw = _text(form.get("room_id"), 12)
     if not raw:
         return None
-    # isdigit alone lets "²" through, which int() then refuses.
-    if not (raw.isascii() and raw.isdigit()):
+    if not is_whole(raw):
         raise WizardError(SOURCE_WIZARD, REASON_ROOM)
     room = session.get(Room, int(raw))
     if room is None:

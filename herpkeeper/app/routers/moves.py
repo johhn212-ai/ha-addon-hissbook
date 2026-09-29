@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException
 
 from app import placement
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import PlacementReason
 from app.models import Animal, Cabinet, Compartment, Enclosure, Rack, Species
 
@@ -92,7 +93,7 @@ async def form(request: Request, session: SessionDep, animal_id: int) -> Respons
 
 
 def _selected(session: Session, raw: Any) -> Enclosure | None:  # noqa: ANN401
-    if not isinstance(raw, str) or not raw.isdigit():
+    if not isinstance(raw, str) or not is_whole(raw):
         return None
     return session.get(Enclosure, int(raw))
 

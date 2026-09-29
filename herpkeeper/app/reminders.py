@@ -38,6 +38,7 @@ from sqlalchemy.orm import Session
 
 from app import feeders, notify, overview, plan, upkeep
 from app.breeding import countdown, incubating
+from app.digits import is_whole
 from app.enums import EventType, FeederKind, ReminderKind
 from app.i18n import (
     N_,
@@ -551,7 +552,7 @@ def form_of(raw: dict[str, str] | None = None) -> ReminderForm:
 
 def _clock(raw: str) -> time | None:
     hours, colon, minutes = raw.partition(":")
-    if not colon or not hours.isdigit() or not minutes.isdigit() or len(minutes) != 2:
+    if not colon or not is_whole(hours) or not is_whole(minutes) or len(minutes) != 2:
         return None
     if not 0 <= int(hours) <= 23 or not 0 <= int(minutes) <= 59:
         return None
@@ -583,14 +584,14 @@ def parse_form(
 
     repeat: int | None = None
     if form.repeat_days:
-        if not form.repeat_days.isdigit() or not 1 <= int(form.repeat_days) <= MAX_REPEAT_DAYS:
+        if not is_whole(form.repeat_days) or not 1 <= int(form.repeat_days) <= MAX_REPEAT_DAYS:
             errors["repeat_days"] = ERROR_REPEAT
         else:
             repeat = int(form.repeat_days)
 
     animal: Animal | None = None
     if form.animal_id:
-        animal = session.get(Animal, int(form.animal_id)) if form.animal_id.isdigit() else None
+        animal = session.get(Animal, int(form.animal_id)) if is_whole(form.animal_id) else None
         if animal is None or animal.deleted_at is not None:
             errors["animal_id"] = ERROR_ANIMAL
 

@@ -24,6 +24,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import racks
+from app.digits import is_whole
 from app.enums import AxisLabelling
 from app.models import BoxModel, Rack, RackColumn
 
@@ -171,7 +172,7 @@ def parse_column(session: Session, form: Any) -> RackColumn:  # noqa: ANN401
     column = RackColumn(width_mm=width, label=_text(form.get("label"), 32) or None)
 
     raw_model = str(form.get("box_model_id") or "").strip()
-    if raw_model.isdigit():
+    if is_whole(raw_model):
         model = session.get(BoxModel, int(raw_model))
         if model is None:
             raise RackFormError(REASON_BOX)
