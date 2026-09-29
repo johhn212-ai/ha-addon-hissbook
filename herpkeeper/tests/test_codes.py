@@ -347,3 +347,26 @@ def test_a_sheet_for_a_holder_that_is_not_there_is_missing(
         response = client.get(f"/labels/places?{query}")
 
     assert response.status_code == HTTPStatus.NOT_FOUND
+
+
+def test_the_boxes_of_two_racks_are_not_shuffled_together(build_client: ClientFactory) -> None:
+    """Every box of the first rack, then every box of the second, as they are stuck on."""
+    from app import housing_wizard
+
+    shape = {
+        "shelf_count": "2",
+        "column_count": "2",
+        "width_mm": "420",
+        "shelf_pitch_mm": "150",
+        "shelf_thickness_mm": "18",
+        "divider_mm": "18",
+    }
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            housing_wizard.build_rack(session, {**shape, "name": "RA"})
+            housing_wizard.build_rack(session, {**shape, "name": "RB"})
+        page = client.get("/labels/places")
+
+    names = ["RA-1A", "RA-1B", "RA-2A", "RA-2B", "RB-1A", "RB-1B", "RB-2A", "RB-2B"]
+    positions = [page.text.index(f">{name}<") for name in names]
+    assert positions == sorted(positions)

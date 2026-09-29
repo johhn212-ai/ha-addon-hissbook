@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime, timedelta
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -12,6 +13,7 @@ from app.db import session_scope
 from app.enums import AnimalStatus, EventType
 from app.events import record
 from app.models import Animal, Species
+from app.settings import get_settings
 from tests.conftest import ClientFactory
 
 ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
@@ -142,3 +144,55 @@ def test_a_late_feed_is_marked_and_counted_in_czech(build_client: ClientFactory)
     assert "3 dny po termínu" in tiles
     assert "před 17 dny" in tiles
     assert "Naposledy krmeno" in tiles
+
+
+def test_a_long_fast_does_not_hide_the_last_meal(seeded_session: Session) -> None:
+    """A python refusing all winter still has a last meal, however many refusals since."""
+    animal = _animal(seeded_session, "PR-9206")
+    _event(seeded_session, animal, EventType.FEED, NOON - timedelta(days=200), accepted=True)
+    for day in range(25):
+        _event(
+            seeded_session, animal, EventType.FEED, NOON - timedelta(days=150 - day), accepted=False
+        )
+
+    seen = glance.of(seeded_session, animal, _python(seeded_session))
+
+    assert seen.last_fed == NOON - timedelta(days=200)
+    assert seen.due_in(TODAY) == -186
+
+
+def test_days_are_counted_where_the_keeper_lives(
+    seeded_session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Half past midnight in Prague is the next day's feeding, whatever UTC says."""
+    monkeypatch.setenv("HERPKEEPER_TIMEZONE", "Europe/Prague")
+    get_settings.cache_clear()
+    animal = _animal(seeded_session, "PR-9207")
+    # 22:30 UTC on the 28th is 00:30 on the 29th in Prague, in summer time.
+    _event(seeded_session, animal, EventType.FEED, datetime(2026, 9, 28, 22, 30, tzinfo=UTC))
+
+    seen = glance.of(seeded_session, animal, _python(seeded_session))
+
+    assert seen.days_since(seen.last_fed, date(2026, 9, 29)) == 0
+    assert seen.feeding is not None
+    assert seen.feeding.due_on == date(2026, 10, 13)
+    get_settings.cache_clear()
+
+
+def test_the_head_says_how_well_the_hatch_date_is_known_and_credits_the_picture(
+    build_client: ClientFactory,
+) -> None:
+    from app.enums import HatchPrecision
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            animal = _animal(session, "PR-9303", name="Pip")
+            animal.hatch_date = date(2024, 1, 1)
+            animal.hatch_precision = HatchPrecision.YEAR
+            animal_id = animal.id
+        page = client.get(f"/animals/{animal_id}").text
+
+    head = page[page.index('class="animal-hero"') : page.index('class="fact-grid glance"')]
+    assert "January 1, 2024 (" in head
+    assert "Picture of the species." in head
+    assert "https://creativecommons.org/" in head

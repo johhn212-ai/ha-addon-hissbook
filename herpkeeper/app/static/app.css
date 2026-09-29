@@ -382,14 +382,14 @@ body {
 
 .sidenav-link:hover { background: var(--raised); color: var(--fg); }
 
-.sidenav-link[aria-current="page"],
-.tab[aria-current="page"],
-.new-entry[aria-current="page"] {
+.sidenav-link[aria-current],
+.tab[aria-current],
+.new-entry[aria-current] {
   color: var(--jade);
   font-weight: 600;
 }
 
-.sidenav-link[aria-current="page"] {
+.sidenav-link[aria-current] {
   background: var(--raised);
   background: color-mix(in srgb, var(--jade) 13%, transparent);
 }
@@ -481,7 +481,7 @@ body {
 }
 
 .new-entry { gap: 0.45rem; margin-left: auto; white-space: nowrap; }
-.new-entry[aria-current="page"] { color: var(--sand-ink); }
+.new-entry[aria-current] { color: var(--sand-ink); }
 
 .content {
   flex: 1;
@@ -619,6 +619,8 @@ body {
   }
 
   .tab > span:not(.tab-new-mark) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The raised button stands above the bar; clipping it would cut its top off. */
+  .tab.tab-new { overflow: visible; }
 
   .tab-new-mark {
     width: 3.25rem;
@@ -1354,25 +1356,23 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 }
 .animal-portrait {
   grid-area: portrait;
-  position: relative;
   width: clamp(5.5rem, 22vw, 8.5rem);
+  margin: 0;
+}
+.animal-portrait-frame {
   aspect-ratio: 1;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--raised);
   border: 1px solid var(--line);
 }
-.animal-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.portrait-note {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.2rem 0.35rem;
-  font-size: 0.6rem;
-  line-height: 1.25;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.55);
+.animal-portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait-credit {
+  margin-top: 0.3rem;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
 }
 .portrait-empty { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--fg-muted); }
 .animal-hero-body { grid-area: body; min-width: 0; }

@@ -362,7 +362,6 @@ def last_fed(session: Session, animal_id: int) -> Event | None:
         select(Event)
         .where(Event.animal_id == animal_id, Event.type == EventType.FEED)
         .order_by(Event.ts.desc(), Event.id.desc())
-        .limit(20)
     )
     for event in events:
         if event.payload.get("accepted", True):

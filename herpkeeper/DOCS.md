@@ -12,7 +12,7 @@ Home Assistant measures and controls the enclosures (temperature, humidity, ligh
 
 On a wide screen the menu is down the left side; when Home Assistant's own sidebar leaves less room it folds to a column of icons, each named when you point at it. On a phone it is a bar along the bottom: **Overview**, **Animals**, **+**, **Feeders** and **More**, which lists every other part as a tile.
 
-The box at the top opens what you type or scan into it. An animal's code or identifier opens that animal and a place's name opens the place, the same way a scanned label does. Any other word searches the animals by identifier and name: one match opens it, several open the list narrowed to them. On a phone the magnifier at the top opens the same box.
+The box at the top opens what you type or scan into it. An animal's code or identifier opens that animal, and a place's label (`HK:` and its name) opens the place. A name opens the animal called that, and a place only when no animal is — a terrarium named after the animal in it opens the animal, its label the terrarium. Any other word searches the animals by identifier and name: one match opens it, several open the list narrowed to them. On a phone the magnifier at the top opens the same box.
 
 **New entry** — the **+** — gathers every form that adds something: a new animal, a pair, feeder stock, a colony, an expense, a reminder, housing, a species. A feeding, a weight or a shed is written on the animal's own page, so the same page starts with the box to find the animal and a link to the overview's feeding round.
 
@@ -52,7 +52,7 @@ upload is refused with a message instead of an error page.
 
 ## An animal's page
 
-The page opens on the animal: its newest photograph (or the species' picture, marked as such), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
+The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
 
 ## Feeding a round
 
@@ -89,7 +89,8 @@ either way `HK:PR-0001`, `hk:pr-0001` and plain `PR-0001` are the same code. A b
 
 Places get labels too. **Labels of places** on the housing list, on a cabinet or
 on a rack prints one label per box, terrarium or incubator, in the order they
-stand: bottom level first, then shelf by shelf, left to right. Their code is the
+stand: cabinet by cabinet and rack by rack, bottom level first, then shelf by
+shelf, left to right. Their code is the
 place's name — `HK:T1`, `HK:A-1B` — so the box at the top reads it back and opens the place's card with what lives there. An animal's identifier wins when a place is
 named like one. Rename a place and print its label again.
 

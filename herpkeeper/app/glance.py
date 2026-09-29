@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.enums import EventType
 from app.events import Weighing, last_fed, latest, weight_series
+from app.i18n import local_day
 from app.models import Animal, Species
 from app.overview import NOT_FED, Due, interval_for
 
@@ -35,10 +36,10 @@ class Glance:
 
     @staticmethod
     def days_since(when: datetime | None, today: date) -> int | None:
-        """Whole days from an instant to today, counted as the overview counts them."""
+        """Whole local days from an instant to today, as the overview counts them."""
         if when is None:
             return None
-        return max(0, (today - when.date()).days)
+        return max(0, (today - local_day(when)).days)
 
     def due_in(self, today: date) -> int | None:
         """Days until the next feed is due: negative when late, None when unknown."""

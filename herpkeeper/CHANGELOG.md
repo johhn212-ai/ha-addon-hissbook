@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.0.53
+
+**Česky**
+
+Opravy z revize nočních změn:
+
+- Zvíře, které odmítlo víc než dvacetkrát za sebou (had v zimním půstu),
+  mělo na kartě „Naposledy krmeno: Neuvedeno“. Teď se najde poslední
+  skutečné krmení, ať je odmítnutí kolik chce.
+- Dny krmení se na přehledu, v připomínkách i na kartě zvířete počítají
+  v časovém pásmu z nastavení, ne v UTC. Krmení v půl první v noci patří
+  k novému dni.
+- Když se zvíře a místo jmenují stejně, pole nahoře otevře zvíře. Štítek
+  místa (s `HK:`) dál otevře místo.
+- Na archu štítků míst se boxy dvou racků už nemíchají: skříň po skříni,
+  rack po racku.
+- Tlačítko + ve spodní liště na mobilu už není nahoře oříznuté.
+- Záhlaví karty zvířete u data líhnutí ukazuje, jak přesně je známé.
+  Ilustrační foto druhu má autora, licenci i zdroj.
+- Menu rozlišuje „tahle stránka“ a „tahle část aplikace“ i pro čtečky
+  obrazovky.
+- Plynulejší čeština v několika popiscích.
+
+**English**
+
+Fixes from the review of the night's changes:
+
+- An animal that refused more than twenty times in a row (a snake fasting
+  through winter) showed "Last fed: Not recorded". The last meal it
+  actually took is now found, however many refusals came after.
+- Feeding days on the overview, in reminders and on an animal's page are
+  counted in the time zone from the options, not in UTC. A feed at half
+  past midnight belongs to the new day.
+- When an animal and a place share a name, the box at the top opens the
+  animal. The place's label (with `HK:`) still opens the place.
+- The boxes of two racks no longer mix on the sheet of place labels:
+  cabinet by cabinet, rack by rack.
+- The + button in the phone's bottom bar is no longer clipped at the top.
+- The head of an animal's page says how well the hatch date is known, and
+  the species' picture carries its author, licence and source.
+- The menu tells "this page" from "this part of the panel" for screen
+  readers too.
+- Smoother Czech in a few captions.
+
 ## 0.0.52
 
 **Česky**

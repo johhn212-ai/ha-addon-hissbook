@@ -1275,9 +1275,8 @@ msgstr "Exportovat všechna data, nebo vrátit export zpět"
 msgid "Photo of %(name)s"
 msgstr "Fotka – %(name)s"
 
-#, python-format
-msgid "Picture of the species · %(author)s"
-msgstr "Ilustrační foto druhu · %(author)s"
+msgid "Picture of the species."
+msgstr "Ilustrační foto druhu."
 
 msgid "Edit"
 msgstr "Upravit"
@@ -1434,6 +1433,10 @@ msgstr "Filtrovat"
 
 msgid "Clear"
 msgstr "Zrušit filtr"
+
+#, python-format
+msgid "Picture of the species · %(author)s"
+msgstr "Ilustrační foto druhu · %(author)s"
 
 msgid "No animal matches"
 msgstr "Žádné zvíře neodpovídá"

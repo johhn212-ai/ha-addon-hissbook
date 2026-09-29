@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.52\n"
+"Project-Id-Version: HerpKeeper 0.0.53\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1256,8 +1256,7 @@ msgstr ""
 msgid "Photo of %(name)s"
 msgstr ""
 
-#, python-format
-msgid "Picture of the species · %(author)s"
+msgid "Picture of the species."
 msgstr ""
 
 msgid "Edit"
@@ -1409,6 +1408,10 @@ msgid "Filter"
 msgstr ""
 
 msgid "Clear"
+msgstr ""
+
+#, python-format
+msgid "Picture of the species · %(author)s"
 msgstr ""
 
 msgid "No animal matches"

@@ -41,9 +41,9 @@ def _place(session: Session, name: str) -> int:
     return place.id
 
 
-def _marked(page: str, css_class: str) -> list[str]:
+def _marked(page: str, css_class: str, how: str = "(?:page|true)") -> list[str]:
     """Return the addresses of the links of one menu that say they are current."""
-    return re.findall(rf'class="{css_class}" href="([^"]+)"[^>]*aria-current="page"', page)
+    return re.findall(rf'class="{css_class}" href="([^"]+)"[^>]*aria-current="{how}"', page)
 
 
 @pytest.mark.parametrize(
@@ -103,6 +103,10 @@ def test_the_menus_mark_where_the_keeper_is(build_client: ClientFactory) -> None
 
     assert _marked(animal.text, "sidenav-link") == ["/animals"]
     assert _marked(animal.text, "tab") == ["/animals"]
+    # The animal's page is in the animals' part, but it is not the list itself.
+    assert _marked(animal.text, "sidenav-link", "page") == []
+    assert _marked(animal.text, "sidenav-link", "true") == ["/animals"]
+    assert _marked(overview.text, "sidenav-link", "page") == ["/"]
     # Housing has no button at the bottom of a phone; it is reached through More.
     assert _marked(housing.text, "sidenav-link") == ["/housing"]
     assert _marked(housing.text, "tab") == ["/menu"]
@@ -115,7 +119,7 @@ def test_an_address_no_page_answers_marks_nothing(build_client: ClientFactory) -
         missing_animal = client.get("/animals/999999", headers={"Accept": "text/html"})
 
     assert nowhere.status_code == HTTPStatus.NOT_FOUND
-    assert 'aria-current="page"' not in nowhere.text
+    assert "aria-current" not in nowhere.text
     # An animal that is not there is still looked for among the animals.
     assert _marked(missing_animal.text, "sidenav-link") == ["/animals"]
 
@@ -196,17 +200,20 @@ def test_a_name_several_animals_share_opens_the_list_narrowed_to_them(
 ) -> None:
     with build_client(ENGLISH) as client:
         with session_scope() as session:
-            _animal(session, "PR-0021", name="Rose")
+            rose = _animal(session, "PR-0021", name="Rose")
             _animal(session, "PR-0022", name="Rosemary")
             _animal(session, "PR-0023", name="Basil")
-        response = client.get("/find?q=Rose", follow_redirects=False)
+        response = client.get("/find?q=Ros", follow_redirects=False)
         listed = client.get(response.headers["location"])
+        exact = client.get("/find?q=rose", follow_redirects=False)
 
     assert response.status_code == HTTPStatus.SEE_OTHER
-    assert response.headers["location"] == "/animals?search=Rose"
+    assert response.headers["location"] == "/animals?search=Ros"
     assert "PR-0021" in listed.text
     assert "PR-0022" in listed.text
     assert "PR-0023" not in listed.text
+    # The whole name of one of them is that animal, not the list.
+    assert exact.headers["location"] == f"/animals/{rose}"
 
 
 def test_something_nothing_matches_still_lands_on_the_list(build_client: ClientFactory) -> None:
@@ -261,3 +268,24 @@ def test_the_frame_sets_no_name_a_page_could_be_using() -> None:
 
     assert names
     assert all(name.startswith("shell_") for name in names), names
+
+
+def test_a_name_an_animal_and_a_place_share_opens_the_animal(build_client: ClientFactory) -> None:
+    """A terrarium is often named after who lives in it; the label still opens the place."""
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            animal_id = _animal(session, "PR-0031", name="Kiwi")
+            place_id = _place(session, "Kiwi")
+        typed = client.get("/find?q=kiwi", follow_redirects=False)
+        scanned = client.get("/find?q=HK:Kiwi", follow_redirects=False)
+
+    assert typed.headers["location"] == f"/animals/{animal_id}"
+    assert scanned.headers["location"] == f"/housing/enclosures/{place_id}"
+
+
+def test_the_empty_box_marks_no_part_of_the_panel(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        page = client.get("/find")
+
+    assert _marked(page.text, "sidenav-link") == []
+    assert _marked(page.text, "tab") == []

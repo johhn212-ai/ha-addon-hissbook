@@ -113,6 +113,20 @@ def get_timezone() -> tzinfo:
         return ZoneInfo("UTC")
 
 
+def local_day(moment: datetime) -> date:
+    """Return the day an instant falls on in the configured time zone.
+
+    A feeding at half past midnight in Prague is the next day's feeding, not
+    the evening before, whatever UTC says.
+    """
+    return moment.astimezone(get_timezone()).date()
+
+
+def local_today() -> date:
+    """Return today in the configured time zone."""
+    return datetime.now(get_timezone()).date()
+
+
 def _catalogue() -> NullTranslations:
     return _catalogues.get(get_language(), NullTranslations())
 

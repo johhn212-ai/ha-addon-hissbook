@@ -59,8 +59,11 @@ async def new_entry(request: Request) -> Response:
 async def find(request: Request, session: SessionDep) -> Response:
     """Open what was typed or scanned: an animal, a place, or the animals that match.
 
-    A code or an identifier opens its animal and a place's name its card, the
-    way a scanned label does. Anything else is a search of the animals by
+    A code or an identifier opens its animal. A place's label carries the
+    prefix, so a scanned place opens the place. A bare word is an animal's
+    name before it is a place's — a terrarium is often named after who lives
+    in it, and the animal is what a keeper types a name to find — and a place
+    only when no animal is called that. Anything else searches the animals by
     identifier and name: one match opens it, more open the list narrowed to
     them, so a keeper who typed a name never lands on a page that says no.
     """
@@ -71,11 +74,17 @@ async def find(request: Request, session: SessionDep) -> Response:
     animal = codes.find(session, typed)
     if animal is not None:
         return _to(request, "animals_detail", animal_id=animal.id)
+    labelled = typed.upper().startswith(codes.PREFIX)
     place = codes.find_place(session, typed)
-    if place is not None:
+    if place is not None and labelled:
         return _to(request, "housing_enclosure", enclosure_id=place.id)
 
     matches = service.list_animals(session, service.AnimalFilters(search=typed))
+    named = [row for row in matches if (row.animal.name or "").casefold() == typed.casefold()]
+    if len(named) == 1:
+        return _to(request, "animals_detail", animal_id=named[0].animal.id)
+    if place is not None and not named:
+        return _to(request, "housing_enclosure", enclosure_id=place.id)
     if len(matches) == 1:
         return _to(request, "animals_detail", animal_id=matches[0].animal.id)
     _LOGGER.debug("A search from the top box matched %d animals", len(matches))

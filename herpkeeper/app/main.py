@@ -6,7 +6,6 @@ import logging
 import mimetypes
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime
 from typing import Final
 
 from fastapi import FastAPI, Request
@@ -17,7 +16,7 @@ from pydantic import BaseModel
 from app import __version__, overview, reminders, scheduler, substrates
 from app.db import session_scope
 from app.errors import register_error_handlers
-from app.i18n import load_catalogues
+from app.i18n import load_catalogues, local_today
 from app.ingress import CsrfMiddleware, IngressMiddleware
 from app.logging_setup import configure_logging
 from app.migrate import upgrade_to_head
@@ -146,7 +145,7 @@ def create_app() -> FastAPI:
                 "fed_failure": request.query_params.get("reason")
                 if request.query_params.get("failed")
                 else None,
-                "today": datetime.now(UTC).date(),
+                "today": local_today(),
                 "substrate_by_id": substrates.by_id(session),
                 "own_due": reminders.own_due(session),
             }

@@ -20,6 +20,7 @@ from app.digits import is_whole
 from app.enums import AnimalStatus, HatchPrecision, Origin, SaleChannel, Sex, Zygosity
 from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
+from app.i18n import local_today
 from app.models import Animal, Enclosure, Event, Gene, NamedCombo, Species
 from app.morphs import combo_lookup, compose_morph_name
 from app.species import sorted_by_name
@@ -292,8 +293,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "certify": certificate.fonts_available(),
         "chart": weight_chart(weight_series(session, animal.id)),
         "glance": glance.of(session, animal, species),
-        # The overview counts feeding days in UTC; the page counts them the same way.
-        "feed_today": datetime.now(UTC).date(),
+        # Days are counted in the configured time zone, as the overview counts them.
+        "feed_today": local_today(),
         "cover": media.cover_ids(session, [animal.id]).get(animal.id) if share else None,
         "recent": recent,
         "fit": placement.judge(session, animal, where) if where is not None else None,
