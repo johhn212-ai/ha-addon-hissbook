@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.50
+
+**Česky**
+
+- **Karta druhu jako chovatelský list.** Fotka je vedle dlaždic s údaji
+  o zvířeti (délka, hmotnost, dožití, aktivita, UV, zimování, svlékání)
+  a ochrana druhu (CITES, příloha EU) je vidět rovnou v záhlaví. Pod nimi je
+  řada odkazů na jednotlivé části stránky. Chovatelský list je na širokém
+  displeji ve dvou sloupcích; následují tabulky, krátké po dvou vedle sebe.
+  Na mobilu se řada odkazů posouvá do strany.
+- Oprava: potvrzovací dotaz při odebrání druhu se předává skriptu jako
+  řetězec, takže ho nerozbije žádný znak v překladu.
+
+**English**
+
+- **A species' page as a care sheet.** The photograph sits beside tiles
+  with the animal's figures (length, weight, lifespan, when it is awake,
+  ultraviolet, winter rest, shedding), and its protection (CITES, EU annex)
+  shows in the heading. A row of links below leads to every part of the
+  page. The care sheet runs in two columns on a wide screen; the tables
+  follow, the short ones two to a row. On a phone the links scroll sideways.
+- Fix: the question asked before a species is taken away reaches the script
+  as a string, so no character in a translation can break it.
+
 ## 0.0.49
 
 **Česky**

@@ -13,6 +13,16 @@
 {% endif %}
 {% endmacro %}
 
+{# One figure of the animal as a tile at the top of the page. #}
+{% macro fact(name, value) %}
+{% if value %}
+<div class="fact">
+  <dt>{{ name }}</dt>
+  <dd>{{ value }}</dd>
+</div>
+{% endif %}
+{% endmacro %}
+
 {% macro span(low, high, unit) %}
 {%- if low and high -%}{{ millimetres(low) }}–{{ millimetres(high) }} {{ unit }}
 {%- elif low -%}≥ {{ millimetres(low) }} {{ unit }}
@@ -29,35 +39,75 @@
   {{ local_text(species.name_i18n) }}
 </p>
 
-<div class="page-head">
-  <div>
-    <h1>{{ local_text(species.name_i18n) }}</h1>
-    <p class="subtitle">
-      <span class="latin">{{ species.latin }}</span>
-      <span class="chip small">{{ species_group_label(species.group) }}</span>
-      {% if species.experience %}<span class="chip small">{{ experience_label(species.experience) }}</span>{% endif %}
-      <span class="chip small">{{ record_source_label(species.source) if shipped else record_source_label('own') }}</span>
-      <span class="uid">{{ species.uid_prefix }}</span>
-    </p>
-  </div>
-  <div class="actions">
-    <a class="button ghost" href="{{ path('catalogue_edit', species_id=species.id) }}">{{ _("Change this species") }}</a>
-    {% if entry.removable %}
-    <form method="post" action="{{ path('catalogue_delete', species_id=species.id) }}"
-          onsubmit="return confirm('{{ _("Take this species away for good?") }}')">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <button class="button ghost danger" type="submit">{{ _("Take this species away") }}</button>
-    </form>
-    {% else %}
-    <span class="muted">{{ _("Records point at it, so it stays.") }}</span>
-    {% endif %}
+<div class="species-hero{% if not species.photo %} no-photo{% endif %}">
+  {% if species.photo %}
+  <div class="species-hero-photo">{{ photo.figure(species) }}</div>
+  {% endif %}
+  <div class="species-hero-body">
+    <div class="page-head">
+      <div>
+        <h1>{{ local_text(species.name_i18n) }}</h1>
+        <p class="subtitle">
+          <span class="latin">{{ species.latin }}</span>
+          <span class="chip small">{{ species_group_label(species.group) }}</span>
+          {% if species.experience %}<span class="chip small">{{ experience_label(species.experience) }}</span>{% endif %}
+          {% if species.cites.value != 'none' %}<span class="chip small warn-low">{{ cites_label(species.cites) }}</span>{% endif %}
+          {% if species.eu_annex.value != 'none' %}<span class="chip small warn-low">{{ eu_annex_label(species.eu_annex) }}</span>{% endif %}
+          <span class="chip small">{{ record_source_label(species.source) if shipped else record_source_label('own') }}</span>
+          <span class="uid">{{ species.uid_prefix }}</span>
+        </p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="{{ path('catalogue_edit', species_id=species.id) }}">{{ _("Change this species") }}</a>
+        {% if entry.removable %}
+        <form method="post" action="{{ path('catalogue_delete', species_id=species.id) }}"
+              onsubmit='return confirm({{ _("Take this species away for good?") | tojson }})'>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button ghost danger" type="submit">{{ _("Take this species away") }}</button>
+        </form>
+        {% else %}
+        <span class="muted">{{ _("Records point at it, so it stays.") }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <section class="species-facts" aria-labelledby="the-animal">
+      <h2 id="the-animal" class="sr-only">{{ _("The animal") }}</h2>
+      <dl class="fact-grid">
+        {{ fact(_("Grown-up length"), span(species.adult_length_mm_min, species.adult_length_mm_max, 'mm')) }}
+        {{ fact(_("Grown-up weight"), span(species.adult_weight_g_min, species.adult_weight_g_max, 'g')) }}
+        {% if species.lifespan_years_typical %}
+        {% set typical %}{% trans count=species.lifespan_years_typical %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}{% endset %}
+        {{ fact(_("Lives for"), typical) }}
+        {% endif %}
+        {% if species.lifespan_years_max %}
+        {% set oldest %}{% trans count=species.lifespan_years_max %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}{% endset %}
+        {{ fact(_("Oldest one recorded"), oldest) }}
+        {% endif %}
+        {{ fact(_("Awake"), activity_label(species.activity) if species.activity else '') }}
+        {{ fact(_("Ultraviolet"), uvb_label(species.uvb) if species.uvb else '') }}
+        {{ fact(_("Ultraviolet index"), range_label(species.uvi_min_tenths, species.uvi_max_tenths) if species.uvi_min_tenths or species.uvi_max_tenths else '') }}
+        {{ fact(_("Over winter"), brumation_label(species.brumation) if species.brumation else '') }}
+        {{ fact(_("Sheds its skin"), _("yes") if species.sheds else _("no")) }}
+      </dl>
+      <p class="muted">{{ _("Anything left empty is something nobody could corroborate.") }}</p>
+    </section>
   </div>
 </div>
 
-{{ photo.figure(species) }}
+{# Where to go on a long page: the care sheet first, then the figures. #}
+<nav class="jump" aria-label="{{ _('On this page') }}">
+  {% for name, body in care %}<a href="#care-{{ name }}">{{ care_section_label(name) }}</a>{% endfor %}
+  {% if climate %}<a href="#climate">{{ _("Target warmth and humidity") }}</a>{% endif %}
+  {% if rules %}<a href="#floor">{{ _("How much floor it wants") }}</a>{% endif %}
+  <a href="#diet">{{ _("On the menu") }}</a>
+  <a href="#substrates">{{ _("What it can be kept on") }}</a>
+  {% if eats_plants %}<a href="#plants">{{ _("Which plants it can be fed") }}</a>{% endif %}
+  {% if species.sources %}<a href="#sources">{{ _("Where this came from") }}</a>{% endif %}
+</nav>
 
 {% if listed %}
-<section class="panel">
+<section class="panel" id="listing">
   <div class="panel-head">
     <h2>{{ _("How it is listed") }}</h2>
     <span>
@@ -72,40 +122,80 @@
 </section>
 {% endif %}
 
-<section class="panel">
+{% if care %}
+<div class="care-sheet">
+  {% for name, body in care %}
+  <section class="panel" id="care-{{ name }}">
+    <h2>{{ care_section_label(name) }}</h2>
+    <p class="notes">{{ body }}</p>
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="species-data">
+{% if climate %}
+<section class="panel" id="climate">
   <div class="panel-head">
-    <h2>{{ _("The animal") }}</h2>
-    <span class="muted">{{ _("Anything left empty is something nobody could corroborate.") }}</span>
+    <h2>{{ _("Target warmth and humidity") }}</h2>
+    <span class="muted">{{ _("A box of this species is judged against these unless it carries its own.") }}</span>
   </div>
   <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Measured") }}</th>
+        <th scope="col">{{ _("Part of the year") }}</th>
+        <th scope="col">{{ _("By day") }}</th>
+        <th scope="col">{{ _("By night") }}</th>
+      </tr>
+    </thead>
     <tbody>
-      {{ row(_("Grown-up length"), span(species.adult_length_mm_min, species.adult_length_mm_max, 'mm')) }}
-      {{ row(_("Grown-up weight"), span(species.adult_weight_g_min, species.adult_weight_g_max, 'g')) }}
-      {% if species.lifespan_years_typical %}
+      {% for target in climate %}
       <tr>
-        <th scope="row">{{ _("Lives for") }}</th>
-        <td>{% trans count=species.lifespan_years_typical %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}</td>
+        <td>{{ entity_role_label(target.role) }}</td>
+        <td>{{ season_label(target.season) }}</td>
+        <td>{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
+        <td>{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
       </tr>
-      {% endif %}
-      {% if species.lifespan_years_max %}
-      <tr>
-        <th scope="row">{{ _("Oldest one recorded") }}</th>
-        <td>{% trans count=species.lifespan_years_max %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}</td>
-      </tr>
-      {% endif %}
-      {{ row(_("Awake"), activity_label(species.activity) if species.activity else '') }}
-      {{ row(_("Ultraviolet"), uvb_label(species.uvb) if species.uvb else '') }}
-      {{ row(_("Ultraviolet index"), range_label(species.uvi_min_tenths, species.uvi_max_tenths) if species.uvi_min_tenths or species.uvi_max_tenths else '') }}
-      {{ row(_("Over winter"), brumation_label(species.brumation) if species.brumation else '') }}
-      <tr>
-        <th scope="row">{{ _("Sheds its skin") }}</th>
-        <td>{% if species.sheds %}{{ _("yes") }}{% else %}{{ _("no") }}{% endif %}</td>
-      </tr>
+      {% endfor %}
     </tbody>
   </table>
 </section>
+{% endif %}
 
-<section class="panel">
+{% if rules %}
+<section class="panel" id="floor">
+  <div class="panel-head">
+    <h2>{{ _("How much floor it wants") }}</h2>
+    <span class="muted">{{ _("The clear inside floor, by how heavy the animal is.") }}</span>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Life stage") }}</th>
+        <th scope="col">{{ _("Weighing") }}</th>
+        <th scope="col">{{ _("At least") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rule in rules %}
+      <tr>
+        <td>{{ local_text(rule.name_i18n) }}</td>
+        <td>{{ span(rule.weight_from_g, rule.weight_to_g, 'g') }}</td>
+        <td>
+          {% if rule.min_width_mm and rule.min_depth_mm %}
+          <span class="uid">{{ millimetres(rule.min_width_mm) }} × {{ millimetres(rule.min_depth_mm) }} mm</span>
+          {% else %}<span class="muted">{{ _("not written down") }}</span>{% endif %}
+          {% if rule.strict %}<span class="chip small">{{ _("refused below this") }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="panel" id="defaults">
   <div class="panel-head">
     <h2>{{ _("Defaults for a new animal") }}</h2>
     <span class="muted">{{ _("These set when the panel asks for the next feed. They are the spacing of a reminder, not a rule about the animal.") }}</span>
@@ -139,7 +229,14 @@
   </table>
 </section>
 
-<section class="panel" id="diet">
+{% if species.notes %}
+<section class="panel" id="note">
+  <h2>{{ _("Your own note") }}</h2>
+  <p class="notes">{{ species.notes }}</p>
+</section>
+{% endif %}
+
+<section class="panel wide" id="diet">
   <div class="panel-head">
     <h2>{{ _("On the menu") }}</h2>
     <a class="link" href="{{ path('catalogue_diet', species_id=species.id) }}">{{ _("Change the menu") }}</a>
@@ -164,7 +261,7 @@
   {% endif %}
 </section>
 
-<section class="panel" id="substrates">
+<section class="panel wide" id="substrates">
   <div class="panel-head">
     <h2>{{ _("What it can be kept on") }}</h2>
     <a class="link" href="{{ path('catalogue_ratings', species_id=species.id) }}">{{ _("Change the ratings") }}</a>
@@ -191,7 +288,7 @@
 </section>
 
 {% if eats_plants %}
-<section class="panel" id="plants">
+<section class="panel wide" id="plants">
   <div class="panel-head">
     <h2>{{ _("Which plants it can be fed") }}</h2>
     <a class="link" href="{{ path('catalogue_plant_verdicts', species_id=species.id) }}">{{ _("Change the verdicts") }}</a>
@@ -219,83 +316,8 @@
 </section>
 {% endif %}
 
-{% if climate %}
-<section class="panel">
-  <div class="panel-head">
-    <h2>{{ _("Target warmth and humidity") }}</h2>
-    <span class="muted">{{ _("A box of this species is judged against these unless it carries its own.") }}</span>
-  </div>
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Measured") }}</th>
-        <th scope="col">{{ _("Part of the year") }}</th>
-        <th scope="col">{{ _("By day") }}</th>
-        <th scope="col">{{ _("By night") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for target in climate %}
-      <tr>
-        <td>{{ entity_role_label(target.role) }}</td>
-        <td>{{ season_label(target.season) }}</td>
-        <td>{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
-        <td>{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</section>
-{% endif %}
-
-{% if rules %}
-<section class="panel">
-  <div class="panel-head">
-    <h2>{{ _("How much floor it wants") }}</h2>
-    <span class="muted">{{ _("The clear inside floor, by how heavy the animal is.") }}</span>
-  </div>
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Life stage") }}</th>
-        <th scope="col">{{ _("Weighing") }}</th>
-        <th scope="col">{{ _("At least") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for rule in rules %}
-      <tr>
-        <td>{{ local_text(rule.name_i18n) }}</td>
-        <td>{{ span(rule.weight_from_g, rule.weight_to_g, 'g') }}</td>
-        <td>
-          {% if rule.min_width_mm and rule.min_depth_mm %}
-          <span class="uid">{{ millimetres(rule.min_width_mm) }} × {{ millimetres(rule.min_depth_mm) }} mm</span>
-          {% else %}<span class="muted">{{ _("not written down") }}</span>{% endif %}
-          {% if rule.strict %}<span class="chip small">{{ _("refused below this") }}</span>{% endif %}
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</section>
-{% endif %}
-
-{% for name, body in care %}
-<section class="panel">
-  <h2>{{ care_section_label(name) }}</h2>
-  <p class="notes">{{ body }}</p>
-</section>
-{% endfor %}
-
-{% if species.notes %}
-<section class="panel">
-  <h2>{{ _("Your own note") }}</h2>
-  <p class="notes">{{ species.notes }}</p>
-</section>
-{% endif %}
-
 {% if species.sources %}
-<section class="panel">
+<section class="panel wide" id="sources">
   <div class="panel-head">
     <h2>{{ _("Where this came from") }}</h2>
     <span class="muted">{{ _("Every figure above was read in at least two of these.") }}</span>
@@ -312,4 +334,5 @@
   </ul>
 </section>
 {% endif %}
+</div>
 {% endblock %}
