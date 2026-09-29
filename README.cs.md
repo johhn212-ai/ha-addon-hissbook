@@ -14,7 +14,7 @@ Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských pr
 - **Chov:** páry, ovulace, pre-lay svlek, snůšky, odpočet inkubace, založení mláďat i s rodiči.
 - **Genetický kalkulátor:** očekávaní potomci z vlastních zvířat s varováním na wobble a komplexy.
 - **Krmné chovy:** mastomys po vrzích podle věku, šváb dubia, sklad cvrčků; krmení odečítá zásobu; plán krmiva na dva týdny s výpadky.
-- **Katalog:** 21 druhů s chovatelskou příručkou, cílovým klimatem a jídelníčkem, 81 rostlin s hodnocením podle druhu, podestýlky; každý údaj ověřený ze dvou zdrojů, fotky s licencemi. Katalog je samostatný verzovaný celek v [`herpkeeper/catalogue`](herpkeeper/catalogue/README.md), takže ho mohou použít i jiné aplikace.
+- **Katalog:** 45 druhů včetně drobných savců chovaných v kleci s chovatelskou příručkou, cílovým klimatem a jídelníčkem, 81 rostlin s hodnocením podle druhu, podestýlky; každý údaj ověřený ze dvou zdrojů, fotky s licencemi. Katalog je samostatný verzovaný celek v [`herpkeeper/catalogue`](herpkeeper/catalogue/README.md), takže ho mohou použít i jiné aplikace.
 - **Připomínky:** krmení, vážení, údržba, líhnutí, nízká zásoba i vlastní, jako notifikace Home Assistantu.
 - **Prodej a hospodaření:** nabídky, rezervace se zálohou, inzerát ze záznamů, certifikát původu v PDF, příjmy proti výdajům za chovnou sezónu.
 - **Tvoje data:** noční zálohy na NAS a export všech tabulek do CSV a JSON.

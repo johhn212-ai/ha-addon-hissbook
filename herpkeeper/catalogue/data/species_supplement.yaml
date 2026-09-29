@@ -1301,3 +1301,414 @@ archispirostreptus_gigas:
     url: https://thehsi.org/2015/04/20/giant-african-train-millipede-care/
   - title: AZA Ambassador Animal SAG — African Giant Millipedes
     url: https://ambassadoranimalsag.wordpress.com/2018/08/17/african-giant-millipedes/
+
+# Added in catalogue 1.1.0: 24 more species, small mammals kept in a cage among them.
+hemitheconyx_caudicinctus:
+- topic: calcium
+  advice: give
+  how:
+    cs: Při každém krmení obal krmný hmyz vápníkem v prášku.
+    en: Dust feeder insects with calcium powder at every feeding.
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center (vet) — African Fat-Tailed Gecko Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/african-fat-tailed-gecko-care
+  - title: Reptiles Magazine — African Fat-Tailed Gecko Care Sheet (C. Stewart)
+    url: https://reptilesmagazine.com/african-fat-tailed-gecko-care-sheet/
+- topic: multivit
+  advice: give
+  how:
+    cs: Zhruba jednou týdně obal hmyz multivitaminem.
+    en: Dust insects with a multivitamin about once a week.
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center (vet) — African Fat-Tailed Gecko Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/african-fat-tailed-gecko-care
+  - title: Reptiles Magazine — African Fat-Tailed Gecko Care Sheet (C. Stewart)
+    url: https://reptilesmagazine.com/african-fat-tailed-gecko-care-sheet/
+phelsuma_grandis:
+- topic: calcium
+  advice: give
+  how:
+    cs: Při každém krmení obal hmyz vápníkem.
+    en: Dust feeder insects with calcium at every feeding.
+  sources:
+  - title: ReptiFiles — Giant Day Gecko Care Sheet
+    url: https://reptifiles.com/giant-day-gecko-care/
+  - title: Reptiles Magazine — Giant Day Gecko Care Sheet (J. D. Klarsfeld, DVM)
+    url: https://reptilesmagazine.com/giant-day-gecko-care-sheet/
+  - title: iFauna.cz — Felsuma madagaskarská (atlas)
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/felsuma-madagaskarska
+  - title: Reptile.cz FAQárna — Gekoni rodu Phelsuma
+    url: https://www.tp-faq.reptile.cz/gekoni-rodu-phelsuma/
+- topic: multivit
+  advice: give
+  note:
+    cs: Zdroje doporučují pravidelné vitaminy, frekvenci se ale nepodařilo ověřit. Hotové ovocné kaše
+      už vitaminy obsahují.
+    en: Sources advise regular vitamins, but the frequency could not be verified. Commercial fruit diets
+      are already fortified.
+  sources:
+  - title: ReptiFiles — Giant Day Gecko Care Sheet
+    url: https://reptifiles.com/giant-day-gecko-care/
+  - title: Reptiles Magazine — Giant Day Gecko Care Sheet (J. D. Klarsfeld, DVM)
+    url: https://reptilesmagazine.com/giant-day-gecko-care-sheet/
+  - title: iFauna.cz — Felsuma madagaskarská (atlas)
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/felsuma-madagaskarska
+  - title: Reptile.cz FAQárna — Gekoni rodu Phelsuma
+    url: https://www.tp-faq.reptile.cz/gekoni-rodu-phelsuma/
+furcifer_pardalis:
+- topic: calcium
+  advice: give
+  how:
+    cs: Hmyz lehce obaluj vápníkem při většině nebo všech krmeních.
+    en: Lightly dust insects with calcium at most or all feedings.
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center (vet) — Panther Chameleon Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/panther-chameleon-care
+  - title: ReptiFiles — Panther Chameleon Care Sheet (credits Chameleon Academy)
+    url: https://reptifiles.com/panther-chameleon-care/
+- topic: d3
+  advice: give
+  how:
+    cs: Vápník s D3 každé 1–2 týdny.
+    en: Calcium with D3 every 1–2 weeks.
+  note:
+    cs: 'Zdroje se liší: jednou týdně, nebo dvakrát měsíčně.'
+    en: 'Sources differ: once a week vs twice a month.'
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center (vet) — Panther Chameleon Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/panther-chameleon-care
+  - title: ReptiFiles — Panther Chameleon Care Sheet (credits Chameleon Academy)
+    url: https://reptifiles.com/panther-chameleon-care/
+- topic: multivit
+  advice: give
+  how:
+    cs: Multivitamin zhruba každé 2 týdny.
+    en: Multivitamin about every 2 weeks.
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center (vet) — Panther Chameleon Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/panther-chameleon-care
+  - title: ReptiFiles — Panther Chameleon Care Sheet (credits Chameleon Academy)
+    url: https://reptifiles.com/panther-chameleon-care/
+varanus_acanthurus:
+- topic: calcium
+  advice: give
+  how:
+    cs: Každou dávku hmyzu lehce poprаš vápníkem bez D3.
+    en: Dust every insect meal lightly with calcium without D3.
+  sources:
+  - title: 'ReptiFiles — The Ultimate Ackie Monitor Care Guide (incl. subpages: enclosure size, UVB, temperatures,
+      humidity, substrate, food, handling)'
+    url: https://reptifiles.com/ackie-monitor-care/
+  - title: Winter Park Veterinary Hospital — Ackie Monitor Husbandry (Dr. Eric Los Kamp)
+    url: https://wpvet.com/reptile-rounds/ackie-monitor-husbandry-article/
+- topic: d3
+  advice: not_needed
+  note:
+    cs: Při UVB osvětlení samostatné D3 nedávej. Oba zdroje používají vápník bez D3.
+    en: No separate D3 alongside UVB. Both sources use calcium without D3.
+  sources:
+  - title: 'ReptiFiles — The Ultimate Ackie Monitor Care Guide (incl. subpages: enclosure size, UVB, temperatures,
+      humidity, substrate, food, handling)'
+    url: https://reptifiles.com/ackie-monitor-care/
+  - title: Winter Park Veterinary Hospital — Ackie Monitor Husbandry (Dr. Eric Los Kamp)
+    url: https://wpvet.com/reptile-rounds/ackie-monitor-husbandry-article/
+- topic: multivit
+  advice: give
+  how:
+    cs: Zhruba jednou týdně.
+    en: About once a week.
+  sources:
+  - title: 'ReptiFiles — The Ultimate Ackie Monitor Care Guide (incl. subpages: enclosure size, UVB, temperatures,
+      humidity, substrate, food, handling)'
+    url: https://reptifiles.com/ackie-monitor-care/
+  - title: Winter Park Veterinary Hospital — Ackie Monitor Husbandry (Dr. Eric Los Kamp)
+    url: https://wpvet.com/reptile-rounds/ackie-monitor-husbandry-article/
+uromastyx_geyri:
+- topic: calcium
+  advice: give
+  how:
+    cs: Vápníkem posyp zeleninu jednou až dvakrát týdně.
+    en: Sprinkle calcium on the greens once or twice a week.
+  sources:
+  - title: ReptiFiles — Uromastyx Care Sheet (genus; lists U. geyri)
+    url: https://reptifiles.com/uromastyx-care-sheet/
+  - title: Reptiles Magazine — Uromastyx Care Sheet (Lindsay Pike; genus; names U. geyri)
+    url: https://reptilesmagazine.com/uromastyx-care-sheet/
+  - title: 'LafeberVet — Basic Information Sheet: Uromastyx (Christal Pollock DVM; genus; does not name
+      U. geyri)'
+    url: https://lafeber.com/vet/basic-information-for-uromastyx/
+- topic: multivit
+  advice: give
+  how:
+    cs: Zhruba jednou týdně, v malém množství.
+    en: About once a week, in a small amount.
+  sources:
+  - title: ReptiFiles — Uromastyx Care Sheet (genus; lists U. geyri)
+    url: https://reptifiles.com/uromastyx-care-sheet/
+  - title: Reptiles Magazine — Uromastyx Care Sheet (Lindsay Pike; genus; names U. geyri)
+    url: https://reptilesmagazine.com/uromastyx-care-sheet/
+  - title: 'LafeberVet — Basic Information Sheet: Uromastyx (Christal Pollock DVM; genus; does not name
+      U. geyri)'
+    url: https://lafeber.com/vet/basic-information-for-uromastyx/
+sternotherus_odoratus:
+- topic: calcium
+  advice: give
+  how:
+    en: Dust food with calcium; a cuttlebone in the tank is a good extra source.
+    cs: Potravu poprašuj vápníkem; sépiová kost v nádrži je dobrý doplňkový zdroj.
+  young:
+    en: Daily.
+    cs: Denně.
+  adult:
+    en: Two to three times a week.
+    cs: Dvakrát až třikrát týdně.
+  sources:
+  - title: Chicago Exotics Animal Hospital — Musk Turtle Care
+    url: https://www.exoticpetvet.com/musk-turtle-care.html
+  - title: LafeberVet — Care of Aquatic & Semi-Aquatic Turtles (client handout PDF)
+    url: https://lafeber.com/vet/wp-content/uploads/2019/09/Aquatic-turtle-handout-color-0919.pdf
+  - title: Reptile Direct — Common Musk Turtle Care
+    url: https://reptiledirect.com/common-musk-turtle/
+  - title: The Bio Dude — Care and Maintenance of the Common Musk Turtle
+    url: https://www.thebiodude.com/blogs/turtle-and-tortoise-caresheets/care-and-maintenance-of-the-common-musk-turtle-sternotherus-odoratus
+  - title: 'Tortoise Trust — Sternotherus odoratus: The Common Musk Turtle'
+    url: https://www.tortoisetrust.org/articles/oderatus.html
+- topic: d3
+  advice: depends
+  how:
+    en: Under proper UVB it makes its own vitamin D3, so use calcium without D3. Add D3 only if UVB is
+      missing or weak.
+    cs: Pod správným UVB si vitamin D3 vytvoří sama, proto používej vápník bez D3. D3 přidej jen tehdy,
+      když UVB chybí nebo je slabé.
+  sources:
+  - title: LafeberVet — Care of Aquatic & Semi-Aquatic Turtles (client handout PDF)
+    url: https://lafeber.com/vet/wp-content/uploads/2019/09/Aquatic-turtle-handout-color-0919.pdf
+  - title: Reptiles Magazine — Common Musk Turtle Care Sheet (Kurt A. Buhlmann, PhD)
+    url: https://reptilesmagazine.com/common-musk-turtle-care-sheet/
+  - title: All Turtles — Musk Turtle Care Guide
+    url: https://www.allturtles.com/musk-turtle/
+- topic: multivit
+  advice: depends
+  how:
+    en: If you feed mostly fresh or live food, sprinkle a multivitamin on it about once a week. A complete
+      turtle pellet diet does not need it.
+    cs: Když krmíš hlavně čerstvou nebo živou potravou, posyp ji zhruba jednou týdně multivitaminem. Při
+      krmení kompletními granulemi pro želvy ho nepotřebuje.
+  sources:
+  - title: Chicago Exotics Animal Hospital — Musk Turtle Care
+    url: https://www.exoticpetvet.com/musk-turtle-care.html
+  - title: 'Tortoise Trust — Sternotherus odoratus: The Common Musk Turtle'
+    url: https://www.tortoisetrust.org/articles/oderatus.html
+  - title: All Turtles — Musk Turtle Care Guide
+    url: https://www.allturtles.com/musk-turtle/
+  - title: Big Apple Herp — Common Musk Turtle Care Guide
+    url: https://www.bigappleherp.com/pages/common-musk-turtle-care-guide
+  - title: Reptile Centre (UK) — Musk Turtle Care Sheet
+    url: https://www.reptilecentre.com/pages/info-musk-turtle-care-sheet
+bombina_orientalis:
+- topic: calcium
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz vápníkem.
+    en: Dust feeder insects with calcium powder.
+  young:
+    cs: Při každém krmení.
+    en: At every feeding.
+  adult:
+    cs: Asi jednou týdně.
+    en: About once a week.
+  note:
+    cs: PetMD/Chewy doporučují vápník i dospělcům při každém krmení.
+    en: PetMD/Chewy advise calcium at every feeding for adults as well.
+  sources:
+  - title: Chicago Exotics Animal Hospital — Fire Bellied Toad Care
+    url: https://www.exoticpetvet.com/fire-bellied-toad-care.html
+  - title: PetMD (Maria Zayas, DVM) — Fire Bellied Toad Care Sheet
+    url: https://www.petmd.com/exotic/fire-bellied-toad-care-sheet
+  - title: AmphibianCare.com — Fire-bellied Toad (Bombina orientalis)
+    url: https://amphibiancare.com/frogs/caresheets/firebelliedtoad.html
+  - title: Reptiles Magazine — Oriental Fire-bellied Toad
+    url: https://reptilesmagazine.com/listings/frog-amphibians-information-news/oriental-fire-bellied-toad/
+- topic: d3
+  advice: give
+  how:
+    cs: Používej vápník s vitaminem D3.
+    en: Use a calcium powder that contains vitamin D3.
+  sources:
+  - title: PetMD (Maria Zayas, DVM) — Fire Bellied Toad Care Sheet
+    url: https://www.petmd.com/exotic/fire-bellied-toad-care-sheet
+  - title: Exo Terra (manufacturer, weak voice) — Fire-Bellied Toad care guide
+    url: https://exo-terra.com/explore/care-guides/frogs-toads/bombina-orientalis/
+- topic: multivit
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz multivitaminem.
+    en: Dust feeder insects with a multivitamin.
+  adult:
+    cs: Asi jednou týdně.
+    en: About once a week.
+  note:
+    cs: Chicago Exotics doporučuje jednou za dva týdny.
+    en: Chicago Exotics advises once every two weeks.
+  sources:
+  - title: PetMD (Maria Zayas, DVM) — Fire Bellied Toad Care Sheet
+    url: https://www.petmd.com/exotic/fire-bellied-toad-care-sheet
+  - title: Reptiles Magazine — Oriental Fire-bellied Toad
+    url: https://reptilesmagazine.com/listings/frog-amphibians-information-news/oriental-fire-bellied-toad/
+- topic: gut_load
+  advice: give
+  how:
+    cs: Hmyz před zkrmením dobře nakrm.
+    en: Feed the insects a nutritious diet before offering them.
+  sources:
+  - title: Chewy (vet-reviewed; same group as PetMD, 6+7 count once) — Fire-Bellied Toad Care Sheet
+    url: https://www.chewy.com/education/reptile-and-amphibian/general/fire-bellied-toad-care-sheet
+  - title: Reptiles Magazine — Oriental Fire-bellied Toad
+    url: https://reptilesmagazine.com/listings/frog-amphibians-information-news/oriental-fire-bellied-toad/
+dendrobates_tinctorius:
+- topic: calcium
+  advice: give
+  how:
+    cs: Krmný hmyz poprašuj vápníkem s vitamíny.
+    en: Dust feeder insects with a calcium and vitamin supplement.
+  young:
+    cs: 'Zdroje se liší: při každém krmení, nebo dvakrát týdně.'
+    en: 'Sources differ: at every feeding, or twice a week.'
+  adult:
+    cs: 'Zdroje se liší: při každém krmení, nebo jednou týdně.'
+    en: 'Sources differ: at every feeding, or once a week.'
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Poison Dart Frog (Christal Pollock DVM; family-level,
+      species notes incl. D. azureus = D. tinctorius form)'
+    url: https://lafeber.com/vet/basic-information-poison-dart-frogs/
+  - title: Reptiles Magazine — Poison Dart Frog Care Sheet (Patrick Nabors; dart frogs in general)
+    url: https://reptilesmagazine.com/poison-dart-frog-care-sheet/
+  - title: 'iFauna.cz — Atlas: Pralesnička azurová (Dendrobates tinctorius f. azureus)'
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/dendrobates-tinctorius-f-azureus
+- topic: multivit
+  advice: give
+  how:
+    cs: Dávej ho spolu s vápníkem jako jeden kombinovaný posyp.
+    en: Give it together with the calcium as one combined dusting.
+  young:
+    cs: 'Zdroje se liší: při každém krmení, nebo dvakrát týdně.'
+    en: 'Sources differ: at every feeding, or twice a week.'
+  adult:
+    cs: 'Zdroje se liší: při každém krmení, nebo jednou týdně.'
+    en: 'Sources differ: at every feeding, or once a week.'
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Poison Dart Frog (Christal Pollock DVM; family-level,
+      species notes incl. D. azureus = D. tinctorius form)'
+    url: https://lafeber.com/vet/basic-information-poison-dart-frogs/
+  - title: Reptiles Magazine — Poison Dart Frog Care Sheet (Patrick Nabors; dart frogs in general)
+    url: https://reptilesmagazine.com/poison-dart-frog-care-sheet/
+  - title: 'iFauna.cz — Atlas: Pralesnička azurová (Dendrobates tinctorius f. azureus)'
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/dendrobates-tinctorius-f-azureus
+brachypelma_hamorii:
+- topic: gut_load
+  advice: give
+  how:
+    cs: Cvrčky před zkrmením dobře nakrm.
+    en: Feed crickets a good diet before offering them.
+  sources:
+  - title: Giant Spiders — Food & water; Heating & humidity (same site as 7)
+    url: https://www.giantspiders.com/captive-care/food-water/
+  - title: Tarantula Guide — Mexican Red Knee Tarantula
+    url: https://www.tarantulaguide.com/tarantulas/mexican-red-knee-tarantula/
+pandinus_imperator:
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz před zkrmením vykrm.
+    en: Gut-load feeder insects before feeding them.
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center — Emperor Scorpion Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/invertebrates/emperor-scorpion-care
+  - title: Grimoire Exotics (shop) — Pandinus imperator care guide
+    url: https://www.grimoireexotics.com/post/pandinus-imperator-emperor-scorpion-care-guide
+  - title: Reptile Centre (shop) — Emperor Scorpion care sheet
+    url: https://www.reptilecentre.com/pages/info-emperor-scorpion-care-sheet
+lissachatina_fulica:
+- topic: calcium
+  advice: give
+  how:
+    cs: Měj v teráriu pořád kousek sépiové kosti. Poslouží i drcené, tepelně ošetřené vaječné skořápky.
+    en: Keep a piece of cuttlebone in the enclosure at all times. Crushed, heat-treated eggshell also
+      works.
+  note:
+    cs: Vápník je nezbytný pro růst ulity i tvorbu vajec.
+    en: Calcium is essential for shell growth and for egg production.
+  sources:
+  - title: RVC Exotics Service (Beaumont Sainsbury Animal Hospital) — Giant African land snail factsheet
+      2023
+    url: https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Giant%20african%20land%20snail%202023%20vb.pdf
+  - title: Wikipedia — Lissachatina fulica
+    url: https://en.wikipedia.org/wiki/Lissachatina_fulica
+  - title: 'TeraSvět.cz (shop blog) — Oblovka žravá: vše o chovu afrického šneka'
+    url: https://www.terasvet.cz/blog/oblovka-zrava--vse-o-chovu-africkeho-sneka/
+  - title: iFauna.cz — Achatina fulica
+    url: https://www.ifauna.cz/clanky/3613-achatina-fulica.html
+  - title: Terarka.net — Chováme achatiny
+    url: https://terarka.net/clanky/27-chovame-achatiny
+  - title: 'Shrimp and Snail Breeder — Giant African Land Snails: care, diet and breeding'
+    url: https://aquariumbreeder.com/giant-african-land-snails-detailed-guide-care-diet-and-breeding/
+  - title: Invertebrate Supplies (shop) — Giant African Land Snail Care
+    url: https://www.invertebratesupplies.co.uk/post/giant-african-land-snail-care
+cavia_porcellus:
+- topic: vitamin_c
+  advice: give
+  how:
+    en: Every day, mainly through fresh vitamin C-rich vegetables such as bell pepper, kale, parsley and
+      broccoli, plus a guinea pig pellet with stabilised vitamin C. Give a fresh portion of pellets daily,
+      store them cool, dry and dark, and use them within about 90 days of manufacture. If you are unsure
+      how much it gets, add a measured vitamin C tablet by hand or on food.
+    cs: Každý den, hlavně v čerstvé zelenině bohaté na vitamin C, jako je paprika, kapusta, petržel a
+      brokolice, a v granulích pro morčata se stabilizovaným vitaminem C. Granule dávej každý den čerstvé,
+      skladuj je v chladu, suchu a temnu a spotřebuj je zhruba do 90 dnů od výroby. Když si nejsi jistý,
+      kolik ho morče dostane, přidej odměřenou tabletu vitaminu C z ruky nebo na potravu.
+  young:
+    en: 'Growing young need more: about 30–50 mg per kg a day.'
+    cs: 'Rostoucí mláďata potřebují víc: asi 30–50 mg na kg denně.'
+  adult:
+    en: About 10–30 mg per kg a day, roughly 10–30 mg for a 1 kg guinea pig.
+    cs: Asi 10–30 mg na kg denně, pro morče vážící 1 kg tedy zhruba 10–30 mg.
+  breeding:
+    en: 'Pregnant and nursing sows, and sick or stressed animals: at least 30 mg per kg a day, up to about
+      50 mg. Add a measured supplement.'
+    cs: 'Březí a kojící samice a nemocná nebo stresovaná zvířata: aspoň 30 mg na kg denně, až asi 50 mg.
+      Přidej odměřený doplněk.'
+  note:
+    en: 'Guinea pigs cannot make their own vitamin C and get scurvy quickly without it: lost appetite,
+      a rough coat, reluctance to move, swollen joints, bleeding gums, slow wound healing. Do not add
+      it to the drinking water: it breaks down quickly, the dose cannot be controlled and the taste can
+      make the animal drink less.'
+    cs: 'Morče si vitamin C neumí vytvořit a bez něj rychle onemocní kurdějemi: ztráta chuti k jídlu,
+      zježená srst, neochota se hýbat, oteklé klouby, krvácení z dásní, pomalé hojení ran. Do vody na
+      pití ho nedávej: rychle se rozkládá, dávku nejde uhlídat a kvůli chuti může morče pít méně.'
+  sources:
+  - title: Merck Veterinary Manual — Housing and Nutrition of Guinea Pigs
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/guinea-pigs/housing-and-nutrition-of-guinea-pigs
+  - title: Vet Times — Vitamin C supplementation in guinea pigs
+    url: https://www.vettimes.com/clinical/equine/vitamin-c-supplementation-in-guinea-pigs-cpdguineapigs
+  - title: 'LafeberVet — Basic Information Sheet: Guinea Pig'
+    url: https://lafeber.com/vet/basic-information-for-guinea-pigs/
+  - title: 'Unusual Pet Vets — Vitamin C in Guinea Pigs: Deficiencies, Signs & Treatment'
+    url: https://www.unusualpetvets.com.au/vitamin-c-guinea-pigs-deficiency/
+  - title: NRC Nutrient Requirements of Laboratory Animals (NCBI Bookshelf) — Nutrient Requirements of
+      the Guinea Pig
+    url: https://www.ncbi.nlm.nih.gov/books/NBK231932/
+  - title: PDSA — Your guinea pig's diet
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-guinea-pig-s-diet
+  - title: RSPCA — What to feed a guinea pig
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet
+atelerix_albiventris:
+- topic: gut_load
+  advice: give
+  how:
+    cs: Hmyz před zkrmením dobře nakrm.
+    en: Feed the insects a nutritious diet before offering them.
+  sources:
+  - title: VCA Animal Hospitals — Feeding Hedgehogs (same publisher as 3)
+    url: https://vcahospitals.com/know-your-pet/hedgehogs---feeding
+  - title: Merck Veterinary Manual — Management of Hedgehogs
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/hedgehogs/management-of-hedgehogs

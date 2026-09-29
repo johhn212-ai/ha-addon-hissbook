@@ -486,3 +486,397 @@ scolopendra_dehaani:
   note:
     en: Cork bark or hardwood pieces serve as surface cover.
     cs: Kusy korkové kůry nebo tvrdého dřeva slouží jako úkryt na povrchu.
+
+# Added in catalogue 1.1.0: 24 more species, small mammals kept in a cage among them.
+heterodon_nasicus:
+- substrate: aspen
+  rating: recommended
+  note:
+    en: Holds burrows and stays dry.
+    cs: Drží nory a zůstává suchá.
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A soil–sand mix lets the snake dig its own burrows.
+    cs: Ve směsi zeminy a písku si had vyhrabe vlastní nory.
+- substrate: bioactive
+  rating: usable
+- substrate: paper
+  rating: usable
+  note:
+    en: Fine for hatchlings or quarantine, but it stops the snake burrowing.
+    cs: Hodí se pro mláďata nebo karanténu, hrabat ale had nemůže.
+- substrate: cedar
+  rating: never
+  note:
+    en: Its oils harm the airways and nervous system.
+    cs: Silice poškozují dýchací cesty i nervovou soustavu.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: Its oils harm the airways and nervous system.
+    cs: Silice poškozují dýchací cesty i nervovou soustavu.
+lampropeltis_triangulum_campbelli:
+- substrate: paper
+  rating: usable
+  note:
+    en: Easy to clean.
+    cs: Snadno se čistí.
+- substrate: aspen
+  rating: usable
+  note:
+    en: Only if kept dry; it moulds when damp.
+    cs: Jen pokud zůstane suchá, ve vlhku plesniví.
+- substrate: cedar
+  rating: never
+  note:
+    en: Its oils harm the airways and nervous system.
+    cs: Silice poškozují dýchací cesty i nervovou soustavu.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: Its oils harm the airways and nervous system.
+    cs: Silice poškozují dýchací cesty i nervovou soustavu.
+epicrates_cenchria:
+- substrate: cypress_mulch
+  rating: recommended
+  note:
+    en: Holds moisture and resists mould.
+    cs: Drží vlhkost a odolává plísni.
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Holds moisture well.
+    cs: Dobře drží vlhkost.
+- substrate: bark
+  rating: usable
+- substrate: cedar
+  rating: never
+  note:
+    en: Its oils harm the airways and nervous system.
+    cs: Silice poškozují dýchací cesty i nervovou soustavu.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: Its oils harm the airways and nervous system.
+    cs: Silice poškozují dýchací cesty i nervovou soustavu.
+morelia_spilota:
+- substrate: coco_fibre
+  rating: usable
+- substrate: bark
+  rating: usable
+antaresia_childreni:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Newspaper or paper towels are hygienic and easy to replace completely.
+    cs: Novinový papír nebo papírové utěrky jsou hygienické a snadno se celé vymění.
+- substrate: aspen
+  rating: recommended
+  note:
+    en: Aspen shavings are a good loose bedding that lets the snake burrow.
+    cs: Osikové hobliny jsou dobrá sypká podestýlka, ve které se had může zahrabat.
+- substrate: coco_fibre
+  rating: usable
+  note:
+    en: Coconut fibre works and helps keep humidity up.
+    cs: Kokosové vlákno funguje a pomáhá udržet vlhkost.
+- substrate: coco_chips
+  rating: usable
+  note:
+    en: Coconut husk chips can be used.
+    cs: Použít jde i kokosové chipsy.
+- substrate: cypress_mulch
+  rating: usable
+  note:
+    en: Cypress mulch can be used.
+    cs: Použít jde i cypřišový mulč.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: A reptile-safe soil or soil and sand mix works. Use soil with no fertiliser or pesticide.
+    cs: Funguje zemina nebo směs zeminy s pískem vhodná pro plazy. Použij zeminu bez hnojiv a pesticidů.
+- substrate: sand
+  rating: never
+  note:
+    en: 'Not plain sand: it encourages germs and can be swallowed with food.'
+    cs: 'Samotný písek ne: množí se v něm choroboplodné zárodky a had ho může spolknout s potravou.'
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: 'Not pine shavings: their aromatic oils can harm snakes.'
+    cs: 'Borové hobliny ne: jejich silice mohou hadům škodit.'
+- substrate: cedar
+  rating: never
+  note:
+    en: 'Never cedar: its oils are toxic to snakes.'
+    cs: 'Cedrové hobliny nikdy: jejich silice jsou pro hady jedovaté.'
+hemitheconyx_caudicinctus:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: A soil–sand mix it can dig in.
+    cs: Směs hlíny a písku, ve které může hrabat.
+- substrate: paper
+  rating: usable
+  note:
+    en: Paper towels or plain paper.
+    cs: Papírové utěrky nebo obyčejný papír.
+- substrate: sand
+  rating: never
+  note:
+    en: 'Loose sand, especially calcium sand: risk of impaction.'
+    cs: 'Sypký písek, hlavně vápenatý: riziko zácpy (impakce).'
+phelsuma_grandis:
+- substrate: coco_fibre
+  rating: usable
+  note:
+    en: Holds moisture; soil mixes are also used.
+    cs: Drží vlhkost; používají se i směsi s hlínou.
+varanus_acanthurus:
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: Topsoil and sand, optionally with some clay. At least 30 cm deep and damp enough to hold burrows.
+    cs: Zemina s pískem, případně s trochou jílu. Aspoň 30 cm hluboko a tak vlhká, aby držela nory.
+- substrate: sand
+  rating: usable
+- substrate: bioactive
+  rating: usable
+  note:
+    en: On a deep soil and sand base.
+    cs: Na hlubokém základu ze zeminy a písku.
+uromastyx_geyri:
+- substrate: sand
+  rating: usable
+  note:
+    en: Deep enough to dig in.
+    cs: Dost hluboko, aby se mohl hrabat.
+sternotherus_odoratus:
+- substrate: bare
+  rating: recommended
+  note:
+    en: A bare bottom is easiest to keep clean and removes any risk of swallowed substrate.
+    cs: Holé dno se nejsnáz udržuje v čistotě a nehrozí, že želva substrát spolkne.
+- substrate: sand
+  rating: usable
+  note:
+    en: Fine sand can be used instead of a bare bottom. Keep it clean.
+    cs: Místo holého dna jde použít jemný písek. Udržuj ho čistý.
+bombina_orientalis:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Keep damp, not soaking.
+    cs: Drž vlhký, ne rozbahněný.
+- substrate: moss
+  rating: recommended
+  note:
+    en: Sphagnum or sheet moss on the land part.
+    cs: Rašeliník nebo plochý mech na souši.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: Topsoil or a sand–peat–moss mix.
+    cs: Zemina nebo směs písku, rašeliny a mechu.
+dendrobates_tinctorius:
+- substrate: moss
+  rating: usable
+  note:
+    en: As a damp top layer.
+    cs: Jako vlhká horní vrstva.
+brachypelma_hamorii:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: About 5 cm, kept dry.
+    cs: Asi 5 cm, drž ho suchý.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: Fertiliser-free peat or potting soil.
+    cs: Rašelina nebo zemina bez hnojiv.
+caribena_versicolor:
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: Peat or topsoil.
+    cs: Rašelina nebo zemina.
+pandinus_imperator:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Holds moisture and a burrow. Fill at least 10 cm deep.
+    cs: Drží vlhkost i tvar nory. Nasyp ho aspoň 10 cm.
+- substrate: soil_sand
+  rating: recommended
+  note:
+    en: Pesticide-free topsoil, alone or mixed with coco fibre or peat.
+    cs: Zemina bez pesticidů, samotná nebo smíchaná s kokosovým substrátem či rašelinou.
+- substrate: moss
+  rating: usable
+  note:
+    en: Peat moss works as part of a mix.
+    cs: Rašelina se hodí jako součást směsi.
+lissachatina_fulica:
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Keep it moist but not soggy, and deep enough for the snail to bury itself.
+    cs: Udržuj ho vlhký, ne rozbředlý, a tak hluboký, aby se do něj šnek celý zahrabal.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: Only topsoil with no fertiliser or pesticides. No garden soil and no sand.
+    cs: Jen zemina bez hnojiv a pesticidů. Ne zahradní hlína a ne písek.
+- substrate: sand
+  rating: never
+  note:
+    en: Not suitable as the main substrate.
+    cs: Jako hlavní podklad se nehodí.
+- substrate: bark
+  rating: never
+  note:
+    en: Wood chips and sharp bark chips should be avoided.
+    cs: Dřevěné štěpce a ostrá kůra se nehodí.
+extatosoma_tiaratum:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Kitchen paper catches droppings and makes the eggs easy to see and collect. Change it often and
+      don't let it stay wet.
+    cs: Papírové utěrky zachytí trus a vajíčka jsou na nich dobře vidět. Často je měň a nenechávej je
+      mokré.
+- substrate: coco_fibre
+  rating: recommended
+  note:
+    en: Coco fibre helps with humidity. The eggs are harder to spot in it, so sieve it when you collect
+      eggs.
+    cs: Kokosové vlákno pomáhá s vlhkostí. Vajíčka v něm hůř najdeš, proto ho při sběru prosej.
+- substrate: sand
+  rating: usable
+  note:
+    en: Clean light-coloured sand makes dropped eggs easy to find.
+    cs: Na čistém světlém písku se odhozená vajíčka snadno najdou.
+- substrate: soil_sand
+  rating: usable
+  note:
+    en: A soil mix can be used, but it hides the eggs. Replace it regularly.
+    cs: Použít jde i zeminu, ale vajíčka v ní zapadnou. Pravidelně ji vyměňuj.
+meriones_unguiculatus:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Plain, ink-free paper or paper-based bedding. Also good for the nest.
+    cs: Obyčejný nepotištěný papír nebo papírová podestýlka. Hodí se i na hnízdo.
+- substrate: hay
+  rating: recommended
+  note:
+    en: Mixed into the digging bedding and used for the nest.
+    cs: Přimíchané do podestýlky na hrabání a jako materiál na hnízdo.
+- substrate: sand
+  rating: usable
+  note:
+    en: As a sand bath in a bowl (chinchilla sand).
+    cs: Jako písková lázeň v misce (písek pro činčily).
+- substrate: bare
+  rating: never
+  note:
+    en: Gerbils need deep bedding to dig in. Swiss law requires 25 cm.
+    cs: Pískomilové potřebují hlubokou podestýlku k hrabání. Švýcarský zákon žádá 25 cm.
+mesocricetus_auratus:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Paper-based bedding, deep enough to dig burrows in.
+    cs: Papírová podestýlka, dost hluboká na hrabání nor.
+- substrate: aspen
+  rating: usable
+  note:
+    en: Dust-extracted aspen shavings.
+    cs: Odprášené osikové hobliny.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: Pine, and most other wood shavings and sawdust, are advised against.
+    cs: Borové hobliny, stejně jako většinu jiných hoblin a piliny, zdroje nedoporučují.
+- substrate: cedar
+  rating: never
+octodon_degus:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Shredded paper or paper-based bedding.
+    cs: Natrhaný papír nebo papírová podestýlka.
+- substrate: hay
+  rating: recommended
+  note:
+    en: As bedding and to burrow in, besides being food.
+    cs: Jako podestýlka a na hrabání, nejen jako krmivo.
+- substrate: cedar
+  rating: never
+  note:
+    en: Cedar shavings are harmful.
+    cs: Cedrové hobliny jsou škodlivé.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: Named as harmful. Some sources avoid all wood shavings; others accept non-toxic ones.
+    cs: Uvádějí se jako škodlivé. Některé zdroje odmítají všechny hobliny, jiné připouštějí netoxické.
+- substrate: sand
+  rating: usable
+  note:
+    en: Chinchilla sand in a heavy bowl as a dust bath, 2–3 times a week.
+    cs: Písek pro činčily v těžké misce jako písková lázeň, 2–3× týdně.
+- substrate: bare
+  rating: never
+  note:
+    en: Degus need a deep layer to dig in. Austrian law requires at least 10 cm.
+    cs: Osmáci potřebují silnou vrstvu k hrabání. Rakouský zákon žádá aspoň 10 cm.
+chinchilla_lanigera:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Recycled or shredded paper bedding.
+    cs: Recyklovaná nebo nastříhaná papírová podestýlka.
+cavia_porcellus:
+- substrate: hay
+  rating: recommended
+  note:
+    en: Dust-free hay; not straw.
+    cs: Neprašné seno, ne sláma.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: Pine and other wood shavings are linked to illness and airway irritation.
+    cs: Borové a jiné hobliny zdroje spojují s onemocněním a podrážděním dýchacích cest.
+- substrate: cedar
+  rating: never
+atelerix_albiventris:
+- substrate: paper
+  rating: recommended
+  note:
+    en: Recycled paper bedding or shredded paper.
+    cs: Recyklovaná papírová podestýlka nebo natrhaný papír.
+- substrate: aspen
+  rating: recommended
+  note:
+    en: Aspen shavings.
+    cs: Osikové hobliny.
+- substrate: hay
+  rating: usable
+  note:
+    en: Listed as a usable bedding.
+    cs: Uvádí se jako použitelná podestýlka.
+- substrate: cedar
+  rating: never
+  note:
+    en: Its aromatic oils irritate the eyes and airways.
+    cs: Jeho silice dráždí oči a dýchací cesty.
+- substrate: pine_shavings
+  rating: never
+  note:
+    en: 'The sources disagree: one allows untreated pine, another warns that its oils irritate. The cautious
+      reading is kept.'
+    cs: 'Zdroje se rozcházejí: jeden připouští neošetřenou borovici, druhý varuje, že její silice dráždí.
+      Ponecháno opatrnější čtení.'

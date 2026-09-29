@@ -30,6 +30,8 @@ class SpeciesGroup(StrEnum):
     The group is not decoration. It decides which questions a screen asks: a
     tortoise is never offered a shed to record, a snake is never measured by its
     carapace, and an invertebrate has no incubation window worth a field.
+    Mammals are the small ones kept in a cage or a tank - gerbils, hamsters,
+    degus, chinchillas, guinea pigs, hedgehogs - never dogs, cats or birds.
     """
 
     SNAKE = "snake"
@@ -38,6 +40,7 @@ class SpeciesGroup(StrEnum):
     TURTLE = "turtle"
     AMPHIBIAN = "amphibian"
     INVERTEBRATE = "invertebrate"
+    MAMMAL = "mammal"
     OTHER = "other"
 
 
@@ -129,6 +132,7 @@ class FoodGroup(StrEnum):
     FRUIT = "fruit"
     FLOWER = "flower"
     HAY = "hay"
+    SEED = "seed"
     PELLET = "pellet"
 
 
@@ -362,7 +366,8 @@ class SupplementTopic(StrEnum):
     The first three are what is dusted or sprinkled, and share their values
     with SupplementKind, which records one given. Thiamine is for fish-eaters
     and gut-loading is what is done to feeder insects before they go in: both
-    are advice on supplements a keeper looks for in the same place.
+    are advice on supplements a keeper looks for in the same place. Vitamin C
+    is for the guinea pig, which cannot make its own.
     """
 
     CALCIUM = "calcium"
@@ -370,6 +375,7 @@ class SupplementTopic(StrEnum):
     MULTIVITAMIN = "multivit"
     THIAMINE = "thiamine"
     GUT_LOAD = "gut_load"
+    VITAMIN_C = "vitamin_c"
 
 
 class SupplementAdvice(StrEnum):

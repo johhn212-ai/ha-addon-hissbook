@@ -289,3 +289,275 @@ archispirostreptus_gigas:
   season: year_round
   day_min: 70
   day_max: 85
+
+# Added in catalogue 1.1.0: 24 more species, small mammals kept in a cage among them.
+heterodon_nasicus:
+- role: temp_warm
+  season: year_round
+  day_min: 30
+  day_max: 32
+  night_min: 21
+  night_max: 24
+- role: temp_cool
+  season: year_round
+  day_min: 21
+  day_max: 24
+  night_min: 21
+  night_max: 24
+- role: humidity
+  season: year_round
+  day_min: 30
+  day_max: 50
+- role: temp_ambient
+  season: cooling
+  day_min: 10
+  day_max: 15
+  night_min: 10
+  night_max: 15
+lampropeltis_triangulum_campbelli:
+- role: temp_warm
+  season: year_round
+  day_min: 29
+  day_max: 32
+  night_min: 21
+  night_max: 23
+- role: temp_cool
+  season: year_round
+  day_min: 23
+  day_max: 24
+  night_min: 21
+  night_max: 23
+epicrates_cenchria:
+- role: temp_warm
+  season: year_round
+  day_min: 30
+  day_max: 32
+  night_min: 22
+  night_max: 24
+- role: temp_ambient
+  season: year_round
+  day_min: 26
+  day_max: 29
+  night_min: 22
+  night_max: 24
+- role: humidity
+  season: year_round
+  day_min: 75
+  day_max: 90
+morelia_spilota:
+- role: temp_warm
+  season: year_round
+  day_min: 33
+  day_max: 35
+- role: temp_cool
+  season: year_round
+  day_min: 22
+  day_max: 26
+  night_min: 22
+  night_max: 25
+- role: humidity
+  season: year_round
+  day_min: 50
+  day_max: 60
+antaresia_childreni:
+- role: temp_warm
+  season: year_round
+  day_min: 32
+  day_max: 35
+- role: temp_cool
+  season: year_round
+  day_min: 24
+  day_max: 27
+- role: temp_ambient
+  season: year_round
+  night_min: 20
+  night_max: 24
+- role: humidity
+  season: year_round
+  day_min: 40
+  day_max: 60
+hemitheconyx_caudicinctus:
+- role: temp_warm
+  season: year_round
+  day_min: 31
+  day_max: 33
+- role: temp_cool
+  season: year_round
+  day_min: 24
+  day_max: 27
+  night_min: 21
+  night_max: 24
+- role: humidity
+  season: year_round
+  day_min: 50
+  day_max: 70
+- role: temp_ambient
+  season: cooling
+  day_min: 22
+  day_max: 24
+phelsuma_grandis:
+- role: temp_warm
+  season: year_round
+  day_min: 32
+  day_max: 35
+- role: temp_ambient
+  season: year_round
+  day_min: 25
+  day_max: 28
+  night_min: 22
+  night_max: 25
+- role: humidity
+  season: year_round
+  day_min: 60
+  day_max: 80
+furcifer_pardalis:
+- role: temp_warm
+  season: year_round
+  day_min: 29
+  day_max: 33
+- role: temp_ambient
+  season: year_round
+  day_min: 24
+  day_max: 28
+  night_min: 18
+  night_max: 21
+- role: humidity
+  season: year_round
+  day_min: 50
+  day_max: 70
+varanus_acanthurus:
+- role: temp_warm
+  season: year_round
+  day_min: 29
+  day_max: 38
+- role: temp_cool
+  season: year_round
+  day_min: 24
+  day_max: 28
+uromastyx_geyri:
+- role: temp_ambient
+  season: year_round
+  day_min: 27
+  day_max: 38
+- role: humidity
+  season: year_round
+  day_min: 20
+  day_max: 30
+  night_min: 20
+  night_max: 30
+sternotherus_odoratus:
+- role: temp_warm
+  season: year_round
+  day_min: 31
+  day_max: 33
+- role: temp_ambient
+  season: year_round
+  day_min: 22
+  day_max: 26
+bombina_orientalis:
+- role: temp_ambient
+  season: year_round
+  day_min: 22
+  day_max: 26
+  night_min: 18
+  night_max: 22
+- role: humidity
+  season: year_round
+  day_min: 50
+  day_max: 70
+- role: temp_ambient
+  season: cooling
+  day_min: 4
+  day_max: 8
+dendrobates_tinctorius:
+- role: temp_ambient
+  season: year_round
+  day_min: 22
+  day_max: 27
+  night_min: 18
+  night_max: 21
+- role: humidity
+  season: year_round
+  day_min: 80
+  day_max: 100
+  night_min: 80
+  night_max: 100
+brachypelma_hamorii:
+- role: temp_ambient
+  season: year_round
+  day_min: 22
+  day_max: 27
+caribena_versicolor:
+- role: temp_ambient
+  season: year_round
+  day_min: 22
+  day_max: 27
+pandinus_imperator:
+- role: temp_ambient
+  season: year_round
+  day_min: 24
+  day_max: 28
+  night_min: 20
+  night_max: 22
+- role: humidity
+  season: year_round
+  day_min: 75
+  day_max: 80
+lissachatina_fulica:
+- role: temp_ambient
+  season: year_round
+  day_min: 21
+  day_max: 24
+- role: humidity
+  season: year_round
+  day_min: 75
+  day_max: 90
+extatosoma_tiaratum:
+- role: temp_ambient
+  season: year_round
+  day_min: 23
+  day_max: 26
+- role: humidity
+  season: year_round
+  day_min: 60
+  day_max: 70
+meriones_unguiculatus:
+- role: temp_ambient
+  season: year_round
+  day_min: 20
+  day_max: 22
+- role: humidity
+  season: year_round
+  day_min: 45
+  day_max: 50
+mesocricetus_auratus:
+- role: temp_ambient
+  season: year_round
+  day_min: 18
+  day_max: 21
+  night_min: 18
+  night_max: 21
+octodon_degus:
+- role: temp_ambient
+  season: year_round
+  day_min: 18
+  day_max: 20
+chinchilla_lanigera:
+- role: temp_ambient
+  season: year_round
+  day_min: 10
+  day_max: 18
+  night_min: 10
+  night_max: 18
+cavia_porcellus:
+- role: temp_ambient
+  season: year_round
+  day_min: 18
+  day_max: 20
+  night_min: 18
+  night_max: 20
+atelerix_albiventris:
+- role: temp_ambient
+  season: year_round
+  day_min: 24
+  day_max: 29

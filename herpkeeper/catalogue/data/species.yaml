@@ -3098,3 +3098,2723 @@
   - title: Wikipedia — Scolopendra dehaani (size, distribution, taxonomic history)
     url: https://en.wikipedia.org/wiki/Scolopendra_dehaani
 
+# Added in catalogue 1.1.0: 24 more species, small mammals kept in a cage among them.
+- code: heterodon_nasicus
+  latin: Heterodon nasicus
+  uid_prefix: HN
+  group: snake
+  name:
+    en: Western hognose snake
+    cs: Heterodon nosatý
+  feed_interval_juvenile_days: 7
+  feed_interval_adult_days: 10
+  adult_length_mm_min: 360
+  adult_length_mm_max: 900
+  adult_weight_g_min: 60
+  adult_weight_g_max: 350
+  lifespan_years_typical: 15
+  lifespan_years_max: 20
+  activity: diurnal
+  uvb: beneficial
+  brumation: optional
+  uvi_min: 1.1
+  uvi_max: 3.0
+  sheds: true
+  incubation_temp_c: 28
+  incubation_days_min: 50
+  incubation_days_max: 60
+  cites: none
+  eu_annex: none
+  care:
+    cs:
+      overview: Heterodon nosatý je malý, zavalitý severoamerický had. Dospělci měří obvykle 36–90 cm
+        a samice jsou výrazně větší a těžší než samci. Má zadní jedové zuby a slabý jed, který pro člověka
+        nepředstavuje vážné nebezpečí. V přírodě loví hlavně ropuchy.
+      housing: Mláďata a mladé hady do 60 g chovej na ploše aspoň 50 × 25 cm, dospělce aspoň na 90 × 45
+        cm. Větší terárium je vždy lepší. Heterodon se rád zahrabává, dej mu proto sypký substrát aspoň
+        8 cm vysoko. Přidej úkryty a terárium zavírej na pevné víko.
+      climate: Teplý konec drž na 30–32 °C a chladný na 21–24 °C. V noci stačí 21–24 °C. Vlhkost udržuj
+        nízkou, kolem 30–50 %. Slabé UVB je přínosné, ale ne nutné. Druh patří do Fergusonovy zóny 2 s
+        UV indexem na výhřevném místě zhruba 1,1–3,0. Před odchovem chovatelé hady zazimují při 10–15
+        °C.
+      diet: V přírodě žere hlavně ropuchy, v zajetí přijímá rozmražené myši. Ptáci a vejce patří k jeho
+        přirozené potravě a můžeš je občas nabídnout. Mláďata krm zhruba jednou týdně, dospělce asi každých
+        10 dní.
+      substrate: Dobře se osvědčuje osika a směs zeminy s pískem, ve kterých si had vyhrabe nory. Papír
+        je použitelný, třeba pro mláďata, hrabat v něm ale had nemůže. Cedrové a borové hobliny nikdy
+        nepoužívej, jejich silice poškozují dýchací cesty.
+      handling: Většina heterodonů je klidná, snadno se s nimi manipuluje a koušou jen výjimečně. Při
+        krmení používej pinzetu. Hned po krmení s hadem nemanipuluj.
+      health: Cedrová a borová podestýlka může způsobit dýchací i nervové potíže. Jed je slabý, ale když
+        se had zakousne a drží, může způsobit místní bolest a otok. Ty obvykle během několika dní odezní.
+      breeding: Samice klade 4–23 vajec, v průměru asi 13. Inkubuj při zhruba 28 °C, mláďata se líhnou
+        za 50–60 dní. Samci se mohou pářit zhruba od jednoho roku. Samice zhruba od dvou let, a to při
+        hmotnosti aspoň 250 g. Před pářením chovatelé hady zazimují při 10–15 °C.
+    en:
+      overview: The western hognose snake is a small, stout North American colubrid. Adults are usually
+        36–90 cm long, and females are clearly larger and heavier than males. It has rear fangs and a
+        mild venom that is not considered a serious danger to people. In the wild it feeds mainly on toads.
+      housing: Keep hatchlings and juveniles under 60 g on at least 50 × 25 cm of floor, and adults on
+        at least 90 × 45 cm. Bigger is always better. This is a burrowing snake, so give it loose substrate
+        at least 8 cm deep. Add hides and use a secure lid.
+      climate: Keep the warm end at 30–32 °C and the cool end at 21–24 °C. At night 21–24 °C is enough.
+        Keep humidity low, around 30–50 %. Low-level UVB is beneficial but not essential. The species
+        is in Ferguson zone 2, with a basking UVI of about 1.1–3.0. For breeding, keepers give a winter
+        rest at 10–15 °C.
+      diet: Wild hognoses eat mostly toads, but captive animals take thawed mice. Birds and eggs are part
+        of the natural diet and can be offered now and then. Feed juveniles about once a week and adults
+        about every 10 days.
+      substrate: Aspen and a soil–sand mix work well and let the snake burrow. Paper is usable, for example
+        for hatchlings, but the snake cannot dig in it. Never use cedar or pine shavings, because their
+        oils harm the airways.
+      handling: Most western hognoses are calm, easy to handle and rarely bite. Use tongs at feeding time.
+        Do not handle the snake right after a meal.
+      health: Cedar and pine bedding can cause breathing and nervous-system problems. The venom rarely
+        matters, but a bite the snake holds on to can cause local pain and swelling. This usually fades
+        within a few days.
+      breeding: Females lay 4–23 eggs, about 13 on average. Incubate at about 28 °C; the young hatch after
+        50–60 days. Males can breed from about one year old. Females can breed from about two years old
+        and at least 250 g. Breeders give a winter rest at 10–15 °C before pairing.
+  sources:
+  - title: The Reptile Database — Heterodon nasicus
+    url: https://reptile-database.reptarium.cz/species?genus=Heterodon&species=nasicus
+  - title: Animal Diversity Web (University of Michigan) — Heterodon nasicus
+    url: https://animaldiversity.org/accounts/Heterodon_nasicus/
+  - title: AnAge database — Heterodon nasicus
+    url: https://genomics.senescence.info/species/entry.php?species=Heterodon_nasicus
+  - title: ReptiFiles — Hognose Snake Care Guide (introduction)
+    url: https://reptifiles.com/heterodon-hognose-snake-care/
+  - title: ReptiFiles — Hognose Snake Enclosure Size
+    url: https://reptifiles.com/heterodon-hognose-snake-care/hognose-snake-enclosure-size/
+  - title: ReptiFiles — Hognose Temperatures, Humidity & Lighting
+    url: https://reptifiles.com/heterodon-hognose-snake-care/hognose-temperatures-humidity-lighting/
+  - title: ReptiFiles — Hognose Substrate
+    url: https://reptifiles.com/heterodon-hognose-snake-care/hognose-substrate/
+  - title: ReptiFiles — What Do Hognose Snakes Eat
+    url: https://reptifiles.com/heterodon-hognose-snake-care/what-do-hognose-snakes-eat/
+  - title: Reptiles Magazine (Jeff Clayton) — Western Hognose Snake Care Sheet
+    url: https://reptilesmagazine.com/western-hognose-snake-care-sheet/
+  - title: Reptiles Magazine (Jeff Clayton) — Care and Breeding the Western Hog-nosed Snake
+    url: https://reptilesmagazine.com/care-and-breeding-the-western-hog-nosed-snake/
+  - title: Petco (retailer) — Western Hognose Snake Care Sheet
+    url: https://www.petco.com/pet-education/caresheets/western-hognose-snake-care-sheet
+  - title: The Bio Dude (retailer blog, Josh Halter) — Western Hognose care sheet
+    url: https://www.thebiodude.com/blogs/snake-caresheets/western-hognose-care-sheet-and-maintenance
+  - title: The Reptile Centre (retailer) — Western Hognose Snake Care Sheet
+    url: https://www.reptilecentre.com/pages/info-western-hognose-snake-care-sheet
+  - title: SnakeTracks — Western Hognose Snake Care
+    url: https://www.snaketracks.com/western-hognose-snake/
+  - title: Reptifit (breeder) — Western Hognose Breeding
+    url: https://www.reptifit.nl/en/western-hognose-breeding
+  - title: Potawatomi Zoo — Western Hognose Snake
+    url: https://potawatomizoo.org/animal/western-hognose-snake/
+  - title: Elmwood Park Zoo — Western Hognose Snake
+    url: https://elmwoodparkzoo.org/animal/western-hognose-snake/
+  - title: iFauna.cz — Heterodon nosatý (atlas)
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/heterodon-nasicus
+  - title: terarka.net — Heterodon nosatý
+    url: https://terarka.net/atlasy/hadi/heterodon_nosaty
+  - title: Živa (AV ČR) 3/2016 — Otazníky kolem jedovatosti heterodona nosatého
+    url: https://ziva.avcr.cz/files/ziva/pdf/otazniky-kolem-jedovatosti-heterodona-nosateho.pdf
+  - title: Baines et al. 2016, JZAR 4(1) — How much UV-B does my reptile need? The UV-Tool
+    url: https://www.jzar.org/jzar/article/download/150/89
+  - title: Merck Veterinary Manual — Providing a Home for a Reptile
+    url: https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile
+  - title: DGHT-Landesgruppe Schweiz — Mindestanforderungen für die Haltung von Reptilien (row 183)
+    url: https://reptifiles.com/wp-content/uploads/2023/08/Mindestanforderungen_Repilien-Swiss-Reptile-Housing-Standards-German.pdf
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966 (annexes to Reg. 338/97)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+- code: lampropeltis_triangulum_campbelli
+  latin: Lampropeltis triangulum campbelli
+  uid_prefix: LTC
+  group: snake
+  name:
+    en: Pueblan milk snake
+    cs: Lampropeltis triangulum campbelli
+  feed_interval_juvenile_days: 7
+  feed_interval_adult_days: 14
+  adult_length_mm_min: 710
+  adult_length_mm_max: 910
+  lifespan_years_typical: 15
+  lifespan_years_max: 22
+  activity: crepuscular
+  uvb: beneficial
+  brumation: optional
+  experience: beginner
+  uvi_min: 0.6
+  uvi_max: 1.4
+  sheds: true
+  incubation_days_min: 55
+  incubation_days_max: 60
+  cites: none
+  eu_annex: none
+  care:
+    cs:
+      overview: 'Tato korálovka pochází z jižní Puebly, východního Morelosu a severní Oaxaky v Mexiku.
+        Dospělci měří obvykle 71–91 cm. Reptile Database ji od revize Ruane a kol. (2014) nevede samostatně:
+        L. triangulum campbelli je tam synonymem druhu L. polyzona, chovatelé ale dál používají staré
+        jméno. Korálovky mléčného typu jsou vhodné pro začátečníky.'
+      housing: Dospělci dej aspoň 80 × 40 cm plochy, mláděti aspoň 50 × 25 cm. Větší terárium je vždy
+        lepší. Korálovky v přírodě loví i jiné hady, proto je chovej jednotlivě.
+      climate: Výhřevné místo drž na 29–32 °C a chladný konec na 23–24 °C. V noci stačí 21–23 °C. Slabé
+        UVB je přínosné, i když ne nutné. Druh L. triangulum patří do Fergusonovy zóny 1 s UV indexem
+        na výhřevném místě asi 0,6–1,4. Zdroje se neshodnou na vlhkosti, proto cíl nenastavujeme.
+      diet: Základem jsou rozmražené myši. Divoké korálovky žerou i ptáky, ještěry a jiné hady, takže
+        občasné kuře nebo křepelka jídelníček zpestří. Mláďata krm zhruba jednou týdně, dospělce asi jednou
+        za dva týdny. Když dospělce krmíš každý týden, snadno ztloustnou.
+      substrate: Papír je použitelná podestýlka a snadno se čistí. Osika jde, pokud zůstane suchá, protože
+        ve vlhku plesniví. Cedrové a borové hobliny nikdy nepoužívej, jejich silice škodí dýchacím cestám
+        i nervové soustavě.
+      handling: 'Bývá plachý a rychle utíká. Hlavně mláďata při zvednutí třepou ocasem, koušou nebo vypustí
+        páchnoucí pižmo. Při jemném a pravidelném zacházení se většina s věkem zklidní a dospělci se obvykle
+        berou do ruky snadno. Nemanipuluj s ním, když se chystá ke svlékání (zakalené, modrošedé oči):
+        špatně vidí a snáz kousne. Stejně jako u jiných hadů počkej po krmení aspoň dva dny, aby potravu
+        nevyvrhl.'
+      health: Nejčastější chybou je překrmování, dávky proto přizpůsob kondici hada. Cedrová a borová
+        podestýlka může vyvolat dýchací a nervové potíže.
+      breeding: Samice dospívají zhruba ve třech letech. Před pářením chovatelé hady přes zimu ochlazují.
+        Snůška má obvykle 5–15 vajec a mláďata se líhnou asi za 55–60 dní.
+    en:
+      overview: The Pueblan milk snake comes from southern Puebla, eastern Morelos and northern Oaxaca
+        in Mexico. Adults are usually 71–91 cm long. The Reptile Database no longer lists it as a separate
+        taxon. Since Ruane et al. (2014), L. triangulum campbelli has been a synonym of L. polyzona there,
+        but keepers still use the old name. Milk snakes suit beginners.
+      housing: Give an adult at least 80 × 40 cm of floor and a juvenile at least 50 × 25 cm. Bigger is
+        always better. Milk snakes eat other snakes in the wild, so keep them singly.
+      climate: Keep the basking area at 29–32 °C and the cool end at 23–24 °C. At night 21–23 °C is enough.
+        Low-level UVB is beneficial but not essential. L. triangulum is in Ferguson zone 1, with a basking
+        UVI of about 0.6–1.4. The sources disagree on humidity, so no target is set.
+      diet: Thawed mice are the staple. Wild milk snakes also eat birds, lizards and other snakes, so
+        a chick or quail now and then adds variety. Feed juveniles about once a week and adults about
+        every two weeks. Adults fed every week tend to become overweight.
+      substrate: 'Paper is a usable bedding that is easy to clean. Aspen works if it stays dry, because
+        it moulds when damp. Never use cedar or pine shavings: their oils harm the airways and nervous
+        system.'
+      handling: 'Pueblan milk snakes are often shy and quick to flee, and young snakes in particular may
+        shake their tail, bite or release a smelly musk when picked up. With gentle, regular handling
+        most calm down as they grow, and adults are usually easy to handle. Do not handle it while it
+        is getting ready to shed (cloudy, blue-grey eyes): it cannot see well then and is more likely
+        to bite. As with other snakes, wait at least two days after a meal before handling, so it does
+        not bring the food back up.'
+      health: Overfeeding is the most common mistake, so match meals to the snake's body condition. Cedar
+        and pine bedding can cause breathing and nervous-system problems.
+      breeding: Females mature at about three years. Breeders cool the snakes over winter before pairing.
+        Clutches are usually 5–15 eggs, which hatch after about 55–60 days.
+  sources:
+  - title: The Reptile Database — Lampropeltis polyzona (synonymy incl. L. triangulum campbelli)
+    url: https://reptile-database.reptarium.cz/species?genus=Lampropeltis&species=polyzona
+  - title: The Reptile Database — Lampropeltis triangulum (taxonomy comment)
+    url: https://reptile-database.reptarium.cz/species?genus=Lampropeltis&species=triangulum
+  - title: ReptiFiles — Milksnake Care Sheet
+    url: https://reptifiles.com/milksnake-care-sheet/
+  - title: Wikipedia — Pueblan milk snake
+    url: https://en.wikipedia.org/wiki/Lampropeltis_triangulum_campbelli
+  - title: Animal Diversity Web (University of Michigan) — Lampropeltis triangulum
+    url: https://animaldiversity.org/accounts/Lampropeltis_triangulum/
+  - title: AnAge database — Lampropeltis triangulum
+    url: https://genomics.senescence.info/species/entry.php?species=Lampropeltis_triangulum
+  - title: iFauna.cz — Korálovka sedlatá (Lampropeltis triangulum)
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/koralovka-sedlata
+  - title: Petco (retailer) — Milk Snake Care Sheet
+    url: https://www.petco.com/pet-education/caresheets/milk-snake
+  - title: The Reptile Centre (retailer) — Milk Snake Care Sheet
+    url: https://www.reptilecentre.com/pages/info-milk-snake-care-sheet
+  - title: Baines et al. 2016, JZAR 4(1) — How much UV-B does my reptile need? The UV-Tool
+    url: https://www.jzar.org/jzar/article/download/150/89
+  - title: Merck Veterinary Manual — Providing a Home for a Reptile
+    url: https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile
+  - title: DGHT-Landesgruppe Schweiz — Mindestanforderungen für die Haltung von Reptilien (row 184)
+    url: https://reptifiles.com/wp-content/uploads/2023/08/Mindestanforderungen_Repilien-Swiss-Reptile-Housing-Standards-German.pdf
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966 (annexes to Reg. 338/97)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: Reptile Direct — Pueblan Milk Snake 101
+    url: https://reptiledirect.com/pueblan-milk-snake/
+  - title: The Bio Dude — Pueblan Milksnake Caresheet and Bioactive Maintenance
+    url: https://www.thebiodude.com/blogs/snake-caresheets/pueblan-milksnake-lampropeltis-triangulum-campbelli-caresheet-and-bioactive-maintenance
+  - title: PetMD — Milk Snake Care Sheet
+    url: https://www.petmd.com/reptile/milk-snake-care-sheet
+  - title: SnakeTracks — Pueblan Milk Snake Care Guide
+    url: https://www.snaketracks.com/pueblan-milk-snake/
+  - title: Reptile Centre — Pueblan Milk Snake Care & Housing Guide
+    url: https://www.reptilecentre.com/pages/info-pueblan-milk-snake-care-sheet
+  - title: Zilla with Madison Area Herpetological Society — Milk Snakes Husbandry Handbook (PDF)
+    url: https://www.zillarules.com/-/media/project/oneweb/zilla/files/care-sheets/zl_milksnakes_handbook-pdf.pdf
+- code: epicrates_cenchria
+  latin: Epicrates cenchria
+  uid_prefix: EC
+  group: snake
+  name:
+    en: Brazilian rainbow boa
+    cs: Hroznýšovec duhový
+  feed_interval_juvenile_days: 7
+  feed_interval_adult_days: 14
+  adult_length_mm_min: 1500
+  adult_length_mm_max: 2000
+  lifespan_years_typical: 20
+  lifespan_years_max: 30
+  activity: nocturnal
+  uvb: beneficial
+  sheds: true
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: Hroznýšovití (Boidae spp.) jsou zařazeni v příloze II CITES a v příloze B nařízení Rady (ES) č.
+      338/97 (příloha ve znění nařízení Komise (EU) 2023/966).
+    en: Boas (Boidae spp.) are listed in CITES Appendix II and in Annex B of Council Regulation (EC) No
+      338/97 (annex as replaced by Commission Regulation (EU) 2023/966).
+  care:
+    cs:
+      overview: Hroznýšovec duhový žije v povodí Amazonky a v přilehlých oblastech severní Jižní Ameriky.
+        Dospělci měří obvykle 1,5–2 m. Je aktivní v noci a částečně stromový, odpočívá i loví na zemi
+        i v nízkých větvích. Rodí živá mláďata.
+      housing: Dospělec potřebuje aspoň 180 × 90 cm plochy a 90 cm výšky. Větší terárium je vždy lepší.
+        Běžné pravidlo, které používá i švýcarské nařízení na ochranu zvířat, je plocha dlouhá jako had
+        a hluboká jako polovina jeho délky. Dvoumetrový had tak potřebuje 200 × 100 cm. Přidej pevnou
+        větev na šplhání a úkryty.
+      climate: Vzduch přes den drž na 26–29 °C s výhřevným místem 30–32 °C, v noci na 22–24 °C. Vlhkost
+        musí být vysoká, asi 75–90 %. Novorozená mláďata potřebují ještě víc, 95–100 %. UVB je přínosné,
+        ale ne nutné.
+      diet: Krm rozmraženými hlodavci a občas nabídni kuře nebo křepelku. Mláďata krm zhruba jednou týdně,
+        dospělce asi jednou za dva týdny.
+      substrate: Použij podestýlku, která drží vlhkost, třeba cypřišový mulč nebo kokosové vlákno; jde
+        i kůra. Cedrové a borové hobliny nikdy nepoužívej.
+      handling: Dospělci jsou většinou klidní a pravidelnou manipulaci snášejí.
+      health: Cedrová a borová podestýlka může způsobit dýchací a nervové potíže.
+      breeding: Hroznýšovci rodí živá mláďata po březosti zhruba pět až šest měsíců. Vrh mívá obvykle
+        12–25 mláďat. Dospívají přibližně ve třech až čtyřech letech.
+    en:
+      overview: The Brazilian rainbow boa lives in the Amazon basin and nearby parts of northern South
+        America. Adults are usually 1.5–2 m long. It is nocturnal and semi-arboreal, resting and hunting
+        on the ground and in low branches. It gives birth to live young.
+      housing: An adult needs at least 180 × 90 cm of floor and 90 cm of height. Bigger is always better.
+        A common rule, also used in Swiss law, is a floor as long as the snake and half as deep. A 2 m
+        boa therefore needs 200 × 100 cm. Add a sturdy climbing branch and hides.
+      climate: Keep the daytime air at 26–29 °C with a basking spot of 30–32 °C, and 22–24 °C at night.
+        Humidity must stay high, about 75–90 %. Neonates need it even higher, at 95–100 %. UVB lighting
+        is beneficial but not essential.
+      diet: Feed thawed rodents, and offer a chick or quail now and then. Feed juveniles about once a
+        week and adults about every two weeks.
+      substrate: Use a bedding that holds moisture, such as cypress mulch or coconut fibre; bark also
+        works. Never use cedar or pine shavings.
+      handling: Adults are generally docile and tolerate regular handling.
+      health: Cedar and pine bedding can cause breathing and nervous-system problems.
+      breeding: Rainbow boas bear live young after a pregnancy of about five to six months. A litter usually
+        has 12–25 young. They mature at about three to four years.
+  sources:
+  - title: The Reptile Database — Epicrates cenchria
+    url: https://reptile-database.reptarium.cz/species?genus=Epicrates&species=cenchria
+  - title: Animal Diversity Web (University of Michigan) — Epicrates cenchria
+    url: https://animaldiversity.org/accounts/Epicrates_cenchria/
+  - title: AnAge database — Epicrates cenchria
+    url: https://genomics.senescence.info/species/entry.php?species=Epicrates_cenchria
+  - title: ReptiFiles (Mariah Healey) — Brazilian Rainbow Boa Care Sheet
+    url: https://reptifiles.com/brazilian-rainbow-boa-care-sheet/
+  - title: Reptiles Magazine (Matthew Thomas) — Rainbow Boa Care Sheet
+    url: https://reptilesmagazine.com/rainbow-boa-care-sheet/
+  - title: Smithsonian's National Zoo — Brazilian rainbow boa
+    url: https://nationalzoo.si.edu/animals/brazilian-rainbow-boa
+  - title: Wikipedia — Epicrates cenchria
+    url: https://en.wikipedia.org/wiki/Epicrates_cenchria
+  - title: iFauna.cz — Hroznýšovec duhový (atlas)
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/hroznysovec-duhovy
+  - title: terarka.net — Hroznýšovec duhový
+    url: https://terarka.net/atlasy/hadi/hroznysovec_duhovy
+  - title: Zoo Na Hrádečku — Hroznýšovec duhový (cenchria)
+    url: https://zoonahradecku.cz/zvirata/terarium/plazi-reptilia/hadi-serpentes/hroznysovec-duhovy-cenchria/
+  - title: The Reptile Centre (retailer) — Brazilian Rainbow Boa Care Sheet
+    url: https://www.reptilecentre.com/pages/info-brazilian-rainbow-boa-care-sheet
+  - title: Merck Veterinary Manual — Providing a Home for a Reptile
+    url: https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile
+  - title: Schweizerische Tierschutzverordnung, Anhang 2 Reptilien (row 43a, via DGHT Schweiz)
+    url: https://www.dght-schweiz.ch/download/tschv2020-reptilien.pdf
+  - title: DGHT-Landesgruppe Schweiz — Mindestanforderungen für die Haltung von Reptilien (row 173)
+    url: https://reptifiles.com/wp-content/uploads/2023/08/Mindestanforderungen_Repilien-Swiss-Reptile-Housing-Standards-German.pdf
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966 (annexes to Reg. 338/97)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: Petco (retailer) — Milk Snake Care Sheet (general statement on pine/cedar oils)
+    url: https://www.petco.com/pet-education/caresheets/milk-snake
+- code: morelia_spilota
+  latin: Morelia spilota
+  uid_prefix: MS
+  group: snake
+  name:
+    en: Carpet python
+    cs: Krajta kobercová
+  feed_interval_juvenile_days: 7
+  feed_interval_adult_days: 14
+  adult_length_mm_min: 1500
+  adult_length_mm_max: 3000
+  lifespan_years_typical: 20
+  lifespan_years_max: 30
+  activity: nocturnal
+  uvb: beneficial
+  brumation: optional
+  experience: intermediate
+  sheds: true
+  incubation_temp_c: 31
+  incubation_days_min: 60
+  incubation_days_max: 63
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: Je v příloze II CITES a v příloze B nařízení EU (v rámci Pythonidae spp.). Registrace podle §
+      23 zákona č. 100/2004 Sb. se týká exemplářů z přílohy A a jen těch druhů z přílohy B, které jmenuje
+      prováděcí vyhláška. Jestli mezi ně patří i tenhle druh, se ověřit nepodařilo, tak se zeptej na krajském
+      úřadě.
+    en: CITES Appendix II and EU Annex B (listed under Pythonidae spp.). In Czechia, registration under
+      § 23 of Act No. 100/2004 Coll. covers Annex A specimens and only those Annex B species named in
+      the implementing decree. Whether this species is on that list could not be verified, so check with
+      your regional authority (krajský úřad).
+  care:
+    cs:
+      overview: Krajta z Austrálie a Nové Guineje se šesti poddruhy (M. s. cheynei, harrisoni, mcdowelli,
+        metcalfei, spilota, variegata). Dospělci mají obvykle 1,5–3 m celkové délky. M. s. mcdowelli patří
+        k největším, M. s. cheynei je menší. Je převážně noční a částečně stromová. V zajetí se běžně
+        dožívá 20 a více let.
+      housing: Dej jí vysoké, dobře větrané terárium s větvemi, protože šplhá. Zdroje se v minimální velikosti
+        hodně rozcházejí. Pro dospělce počítej aspoň zhruba se 150 × 90 cm podlahy a 80 cm výšky. Mláďata
+        se ze začátku často chovají v malých boxech.
+      climate: 'Udržuj teplotní spád: výhřevné místo asi 33–35 °C, chladnější strana asi 22–26 °C, v noci
+        asi 22–25 °C. Vlhkost drž kolem 50–60 %. V zimě zkrať světelný den asi na 10 hodin a teploty mírně
+        sniž. Zimní ochlazení se používá hlavně jako příprava k odchovu.'
+      diet: 'Krm celé usmrcené hlodavce: nejdřív myši, s růstem potkany. Občas můžeš dát kuře nebo křepelku.
+        Mláďatům nabízej potravu asi každých 7 dní, dospělcům jednou za 2–4 týdny. Mraženou potravu vždy
+        úplně rozmraz.'
+      substrate: Používá se kokosové vlákno nebo kůra.
+      handling: Mláďata bývají kousavá a nervózní. Většina se během prvního roku až dvou pravidelné manipulace
+        uklidní. Pár dní po krmení s ní nemanipuluj, aby potravu nevyvrhla.
+      health: Hlídej hlavně respirační infekce a potíže se svlékáním, které souvisejí s nízkou vlhkostí.
+        Nové hady drž v karanténě a nech je prohlédnout veterinářem pro plazy.
+      breeding: Páření následuje po několikatýdenním zimním ochlazení. Samice klade vejce, obvykle 10–35,
+        a v přírodě se kolem nich stočí a zahřívá je třesem svalů. V inkubátoru drž vejce kolem 31 °C,
+        mláďata se líhnou asi po 60 dnech.
+    en:
+      overview: Australian and New Guinean python with six subspecies (M. s. cheynei, harrisoni, mcdowelli,
+        metcalfei, spilota, variegata). Adults usually reach 1.5–3 m total length. M. s. mcdowelli is
+        among the largest and M. s. cheynei is smaller. Mainly nocturnal and semi-arboreal. A captive
+        lifespan of 20 years or more is common.
+      housing: Give it a tall, well-ventilated enclosure with branches, because it climbs. Sources disagree
+        a lot on minimum size. For an adult, plan on at least about 150 × 90 cm of floor and 80 cm of
+        height. Hatchlings are often kept in small tubs at first.
+      climate: 'Provide a gradient: a basking spot of about 33–35 °C, a cool side of about 22–26 °C and
+        nights of about 22–25 °C. Keep humidity around 50–60 %. In winter, shorten the light period to
+        about 10 hours and lower temperatures slightly. Winter cooling is mainly used to prepare snakes
+        for breeding.'
+      diet: 'Feed whole, pre-killed rodents: mice first, then rats as the snake grows. Chicks or quail
+        can be offered occasionally. Offer food about every 7 days to young snakes and every 2–4 weeks
+        to adults. Always thaw frozen prey completely.'
+      substrate: Coconut fibre (coir) and bark chips are both used.
+      handling: Young carpet pythons are often nippy and defensive. Most calm down after the first one
+        or two years of regular handling. Do not handle for a couple of days after feeding, to avoid regurgitation.
+      health: Respiratory infections and shedding problems are the main issues to watch. Shedding problems
+        are linked to low humidity. Quarantine new snakes and have them checked by a reptile vet.
+      breeding: Mating follows a winter cooling period of several weeks. Females lay eggs, usually 10–35,
+        and in the wild coil around them and shiver to keep them warm. In an incubator, eggs are kept
+        at about 31 °C and hatch after about 60 days.
+  sources:
+  - title: ReptiFiles — Carpet Python Care Sheet (web + PDF)
+    url: https://reptifiles.com/carpet-python-care-sheet/
+  - title: Unusual Pet Vets (vet hospital) — Carpet Pythons Care Sheet (web + PDF)
+    url: https://www.unusualpetvets.com.au/carpet-pythons-care/
+  - title: Reptiles Magazine — Carpet Python Care Sheet (J. Battaglia) + species listing /listings/snake-species/carpet-python/
+    url: https://reptilesmagazine.com/carpet-python-care-sheet/
+  - title: StarPythons (breeder, weak) — Carpet Python Care Guide + Jungle Carpet Python page
+    url: https://www.carpetpythons.com/en/carpet-python-care
+  - title: Reptco (shop, weak) — Carpet Python Care Sheet
+    url: https://www.reptco.co.uk/images/files/Carpet%20Python%20Care%20Sheet.pdf
+  - title: Pet Circle (shop, weak) — Carpet and Diamond Python Care Guide
+    url: https://www.petcircle.com.au/discover/carpet-and-diamond-pythons
+  - title: iFauna.cz — Chov krajty Morelia spilota variegata (J. Hunka) + Krajta kobercová (V. Cerha,
+      /clanky/4662-...)
+    url: https://www.ifauna.cz/clanky/4026-chov-krajty-morelia-spilota-variegata.html
+  - title: Zoo Na Hrádečku — Krajta kobercová (Morelia spilota spilota)
+    url: https://zoonahradecku.cz/zvirata/terarium/plazi-reptilia/hadi-serpentes/krajta-kobercova/
+  - title: The Reptile Database — Morelia spilota
+    url: https://reptile-database.reptarium.cz/species?genus=Morelia&species=spilota
+  - title: Australian Museum — Diamond Python
+    url: https://australian.museum/learn/animals/reptiles/diamond-python/
+  - title: Sydney Zoo — Diamond Carpet Python
+    url: https://sydneyzoo.com/animals/diamond-carpet-python
+  - title: Backyard Buddies (FNPW) — Carpet Python
+    url: https://backyardbuddies.org.au/backyard-buddies/carpet-python/
+  - title: Museums Victoria — Inland Carpet Python
+    url: https://museumsvictoria.com.au/melbournemuseum/resources/wild/mallee/inland-carpet-python/
+  - title: AnAge — Carpet python (Morelia spilota)
+    url: https://genomics.senescence.info/species/entry.php?species=Morelia_spilota
+  - title: Baines et al. 2016, JZAR 4(1):42–63 — The UV-Tool (Ferguson zones)
+    url: https://jzar.org/jzar/article/view/150
+  - title: NSW OEH — Code of Practice for the Private Keeping of Reptiles (2013)
+    url: https://www.environment.nsw.gov.au/sites/default/files/keeping-private-reptiles-code-of-practice.pdf
+  - title: 'Agriculture Victoria — Code of Practice: Private Keeping of Reptiles (2020)'
+    url: https://agriculture.vic.gov.au/livestock-and-animals/animal-welfare-victoria/pocta-act-1986/victorian-codes-of-practice-for-animal-welfare/code-of-practice-for-the-welfare-of-animals-private-keeping-of-reptiles
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966, annexes to Reg. 338/97
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: UNEP-WCMC Species+ — Morelia spilota (id 7469; CITES II since 1977, EU B per Reg. 2026/1383)
+    url: https://speciesplus.net/species#/taxon_concepts/7469/legal
+  - title: Wikipedia (weak) — Morelia spilota
+    url: https://en.wikipedia.org/wiki/Morelia_spilota
+  - title: 'NSW Department of Education — Children''s python: health checks and handling (general snake
+      handling)'
+    url: https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/childrens-python/childrens-python-more-videos-and-information
+  - title: Portál veřejné správy — Registrace exemplářů CITES
+    url: https://portal.gov.cz/en/sluzby-vs/registration-of-cites-specimens-of-selected-endangered-species-S2212
+  - title: 'Sagit — vyhláška č. 227/2004 Sb. (§ 5: Annex B species subject to registration, příloha č.
+      4)'
+    url: https://www.sagit.cz/info/sb04227
+- code: antaresia_childreni
+  latin: Antaresia childreni
+  uid_prefix: AC
+  group: snake
+  name:
+    en: Children's python
+    cs: Krajta Childrenova
+  feed_interval_juvenile_days: 7
+  feed_interval_adult_days: 14
+  adult_length_mm_max: 1000
+  lifespan_years_max: 25
+  activity: nocturnal
+  uvb: beneficial
+  brumation: optional
+  experience: beginner
+  sheds: true
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: Je v příloze II CITES a v příloze B nařízení EU (v rámci Pythonidae spp.). Registrace podle §
+      23 zákona č. 100/2004 Sb. se týká exemplářů z přílohy A a jen těch druhů z přílohy B, které jmenuje
+      prováděcí vyhláška. Jestli mezi ně patří i tenhle druh, se ověřit nepodařilo, tak se zeptej na krajském
+      úřadě.
+    en: CITES Appendix II and EU Annex B (listed under Pythonidae spp.). In Czechia, registration under
+      § 23 of Act No. 100/2004 Coll. covers Annex A specimens and only those Annex B species named in
+      the implementing decree. Whether this species is on that list could not be verified, so check with
+      your regional authority (krajský úřad).
+  adult_weight_g_min: 250
+  adult_weight_g_max: 300
+  care:
+    cs:
+      overview: Malá krajta ze severní Austrálie. Dospělci obvykle nepřesáhnou zhruba 1 m celkové délky.
+        Je převážně noční. Platí za klidnou a odolnou a často se doporučuje začátečníkům. V zajetí se
+        dožila i víc než 25 let.
+      housing: Jednomu dospělci dej dno aspoň zhruba 90 × 45 cm a výšku kolem 45 cm. Úřední minimum v
+        Novém Jižním Walesu je menší, asi 50 × 30 cm pro hada dlouhého 1 m, ale chovatelé dnes dávají
+        víc místa. Úkryt dej na teplou i studenou stranu.
+      climate: 'Zajisti teplotní spád: asi 32–35 °C na teplé straně a 24–27 °C na studené. V noci může
+        teplota klesnout zhruba na 20–24 °C. Vlhkost drž kolem 40–60 %; vlhký a dusný vzduch vede k zánětům
+        dýchacích cest. Doporučuje se slabé UVB osvětlení.'
+      diet: Krm celé myši. Mláďata začínají na holatech a jedí zhruba jednou týdně; dospělci berou dospělé
+        myši a větší kusy i malé potkany, zhruba jednou za dva týdny.
+      substrate: 'Nejhygieničtější je novinový papír nebo papírové utěrky; v osikových hoblinách se může
+        zahrabat. Použít jde i kokosové vlákno nebo chipsy, cypřišový mulč nebo zeminu vhodnou pro plazy.
+        Borové hobliny nepoužívej a cedrové nikdy: jejich silice hadům škodí. Samotnému písku se raději
+        vyhni.'
+      handling: Bývá klidná. Pár dní po krmení s ní nemanipuluj, aby potravu nevyvrhla.
+      health: 'Většina potíží pramení ze špatné péče: hlídej záněty dýchacích cest (pískání, bublinky
+        nebo výtok z nosu, dýchání s otevřenou tlamou), hnilobu tlamy (zarudnutí, otok nebo výtok kolem
+        tlamy) a roztoče, drobné tmavé pohybující se tečky na hadovi. Zánět dýchacích cest i hniloba tlamy
+        patří k veterináři. Nesvlečená kůže obvykle znamená, že je příliš nízká vlhkost. Aspoň dva dny
+        po krmení s ním nemanipuluj a drž ho v teple, jinak může potravu vyvrhnout.'
+      breeding: Klade vejce. Inkubace trvá asi 7–8 týdnů (zdroje uvádějí 49 a 55 dní).
+    en:
+      overview: Small python from northern Australia. Adults usually stay under about 1 m total length.
+        Mostly nocturnal. It is regarded as docile and hardy and is often recommended for beginners. Captive
+        animals have lived for more than 25 years.
+      housing: For one adult give a floor of at least about 90 × 45 cm and a height of about 45 cm. The
+        legal minimum in New South Wales is smaller, about 50 × 30 cm for a 1 m snake, but keepers now
+        use more room. Give it hides at both the warm and the cool end.
+      climate: 'Give a gradient: about 32–35 °C at the warm end and 24–27 °C at the cool end. At night
+        it can drop to about 20–24 °C. Keep humidity at about 40–60 %; damp, stuffy air leads to respiratory
+        infections. Low-level UVB lighting is recommended.'
+      diet: Feed whole mice. Young snakes start on pinkies and eat about once a week; adults take adult
+        mice or, if large, small rats, about every two weeks.
+      substrate: 'Newspaper or paper towels are the most hygienic floor; aspen shavings let it burrow.
+        Coconut fibre or chips, cypress mulch or a reptile-safe soil also work. Do not use pine shavings,
+        and never cedar: their oils harm snakes. Plain sand is best avoided.'
+      handling: Usually docile. Do not handle for a few days after feeding, to avoid regurgitation.
+      health: 'Most problems come from poor care: watch for respiratory infection (wheezing, bubbles or
+        discharge from the nose, open-mouth breathing), mouth rot (redness, swelling or discharge around
+        the mouth) and mites, tiny dark moving dots on the snake. Respiratory infection and mouth rot
+        need a vet. Stuck shed usually means the humidity is too low. Do not handle it for at least two
+        days after a meal and keep it properly warm, or it may bring the meal back up.'
+      breeding: Egg-laying. Incubation takes about 7–8 weeks (sources give 49 and 55 days).
+  sources:
+  - title: NSW Department of Education — Children's python (overview, environment, enclosure, nutrition,
+      health/handling pages)
+    url: https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/childrens-python
+  - title: NSW OEH — Code of Practice for the Private Keeping of Reptiles (2013), Appendix B, Category
+      A
+    url: https://www.environment.nsw.gov.au/sites/default/files/keeping-private-reptiles-code-of-practice.pdf
+  - title: The Reptile Database — Antaresia childreni
+    url: https://reptile-database.reptarium.cz/species?genus=Antaresia&species=childreni
+  - title: AnAge — Children's python
+    url: https://genomics.senescence.info/species/entry.php?species=Antaresia_childreni
+  - title: Wikipedia (weak) — Antaresia childreni
+    url: https://en.wikipedia.org/wiki/Antaresia_childreni
+  - title: Baines et al. 2016, JZAR — The UV-Tool (Zones 1–2)
+    url: https://jzar.org/jzar/article/view/150
+  - title: herptiles.info (personal database, weak) — Antaresia childreni
+    url: https://www.herptiles.info/species/antaresia_childreni
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: UNEP-WCMC Species+ — Antaresia childreni (id 10948)
+    url: https://speciesplus.net/species#/taxon_concepts/10948/legal
+  - title: Zoo Na Hrádečku — Krajta skvrnitá (childreni)
+    url: https://zoonahradecku.cz/zvirata/terarium/plazi-reptilia/hadi-serpentes/krajta-skvrnita-childreni/
+  - title: 'Agriculture Victoria — Code of Practice: Private Keeping of Reptiles (2020)'
+    url: https://agriculture.vic.gov.au/livestock-and-animals/animal-welfare-victoria/pocta-act-1986/victorian-codes-of-practice-for-animal-welfare/code-of-practice-for-the-welfare-of-animals-private-keeping-of-reptiles
+  - title: Portál veřejné správy — Registrace exemplářů CITES
+    url: https://portal.gov.cz/en/sluzby-vs/registration-of-cites-specimens-of-selected-endangered-species-S2212
+  - title: Sagit — vyhláška č. 227/2004 Sb.
+    url: https://www.sagit.cz/info/sb04227
+  - title: 'Small Animal Specialist Hospital (SASH Vets) — Python Care: Antaresia Species (PDF)'
+    url: https://sashvets.com/wp-content/uploads/2025/09/Python-Care-Antaresia-Species.pdf
+  - title: West Australian Herpetological Society — Children's Python care sheet (2015, PDF hosted by
+      Big Sky Reptiles)
+    url: https://bigskyreptiles.com.au/wp-content/uploads/2022/02/2-childrens-python-care-sheet.pdf
+  - title: Unusual Pet Vets — Antaresia Python Care Sheet (PDF)
+    url: https://www.unusualpetvets.com.au/wp-content/uploads/2018/05/Antaresia-Stimsons-Childrens-Spotted-and-Pygmy-Python-Care-Sheet.pdf
+  - title: The Bio Dude — Children's Python Care Sheet
+    url: https://www.thebiodude.com/blogs/snake-caresheets/bioactive-childrens-python-care-sheet
+  - title: Reptiles Magazine — Antaresia Pythons (R.D. Bartlett)
+    url: https://reptilesmagazine.com/antaresia-pythons/
+  - title: Reptile Direct — Children's Python Care
+    url: https://reptiledirect.com/childrens-python/
+  - title: Reptifauna — Children's Python Care Sheet
+    url: https://reptifauna.com.au/blogs/news/childrens-python-care-sheet
+  - title: Big Apple Herp — Children's Python Care Guide
+    url: https://www.bigappleherp.com/pages/childrens-python-care-guide
+  - title: Nicklin Way Veterinary Surgery — Antaresia Python
+    url: https://www.nicklinwayvet.com.au/antaresia-python/
+  - title: RSPCA South Australia — Antaresia Species Care Sheet (PDF)
+    url: https://www.rspcasa.org.au/wp-content/uploads/2020/11/Antaresia-Species-Care-Sheet.docx.pdf
+- code: hemitheconyx_caudicinctus
+  latin: Hemitheconyx caudicinctus
+  uid_prefix: AFT
+  group: lizard
+  name:
+    en: African fat-tailed gecko
+    cs: Gekončík africký
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 3
+  adult_length_mm_min: 180
+  adult_length_mm_max: 240
+  lifespan_years_typical: 15
+  lifespan_years_max: 20
+  activity: nocturnal
+  uvb: beneficial
+  brumation: optional
+  sheds: true
+  incubation_temp_c: 29
+  incubation_days_min: 40
+  incubation_days_max: 80
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Druh není v přílohách CITES ani v přílohách nařízení EU 338/97. V Česku proto nepotřebuješ doklady
+      CITES ani registraci podle § 23 zákona 100/2004 Sb.
+    en: Not listed in the CITES appendices or in the annexes of EU Regulation 338/97. In Czechia you need
+      no CITES papers and no registration under § 23 of Act 100/2004 Sb.
+  care:
+    cs:
+      overview: Zemní noční gekon ze západní Afriky (od Senegalu po Kamerun). Dospělci měří celkem asi
+        18–24 cm. V tlustém ocasu si ukládá tuk. V zajetí se obvykle dožívá 15–20 let, některé zdroje
+        uvádějí 10–20 let.
+      housing: Důležitější je plocha dna než výška. Jednomu dospělci dej aspoň zhruba 90 × 45 cm dna.
+        Připrav teplý úkryt, chladnější úkryt a vlhký úkryt, který je stále vlhký. Dva samce nikdy nechovej
+        spolu.
+      climate: Na teplé straně drž 31–33 °C, na chladné 24–27 °C, v noci 21–24 °C. Vlhkost vzduchu drž
+        kolem 50–70 % a vlhký úkryt nenech vyschnout. Slabé UVB se doporučuje, ale není nezbytně nutné.
+        Pro odchov chovatelé zařazují několikatýdenní klidové období při zhruba 22–24 °C.
+      diet: 'Krm jen hmyzem: cvrčky, šváby, sarančaty a moučnými červy. Mláďata krm denně, dospělce zhruba
+        každé 2–3 dny. Hmyz pokaždé obal vápníkem a asi jednou týdně přidej multivitamin. Mělkou misku
+        s čistou vodou měj v teráriu pořád.'
+      substrate: Použij směs hlíny a písku, ve které může hrabat, nebo obyčejné papírové utěrky. Sypkému
+        písku, hlavně vápenatému, se vyhni kvůli riziku zácpy (impakce).
+      handling: Bývá klidný a jemnou manipulaci snese, když mu podepřeš tělo. Nikdy ho nedrž za ocas.
+        Může ho odhodit a jeho ztráta je pro něj stres.
+      health: Známým problémem jsou parazité. Neúplné svlékání obvykle znamená nízkou vlhkost, proto drž
+        vlhký úkryt stále vlhký.
+      breeding: 'Samice snáší obvykle 2 vejce v jedné snůšce. Při asi 28–30 °C se mláďata líhnou zhruba
+        za 40–80 dní. Pohlaví určuje teplota: kolem 29–30 °C se líhnou obě pohlaví, při vyšší teplotě
+        hlavně samci. Chladnější klidové období před sezónou odchovu pomáhá.'
+    en:
+      overview: A ground-dwelling, nocturnal gecko from West Africa (Senegal to Cameroon). Adults are
+        about 18–24 cm long in total. The thick tail stores fat. In captivity it usually lives 15–20 years;
+        some sources give 10–20.
+      housing: Floor space matters more than height. Give one adult at least about 90 × 45 cm of floor.
+        Provide a warm hide, a cool hide and a humid hide that stays moist. Never keep two males together.
+      climate: Warm side 31–33 °C, cool side 24–27 °C, nights 21–24 °C. Keep air humidity around 50–70
+        % and the humid hide always moist. Low-level UVB is recommended but not strictly required. For
+        breeding, keepers use a rest period of several weeks at about 22–24 °C.
+      diet: 'Insects only: crickets, roaches, locusts and mealworms. Feed juveniles daily and adults about
+        every 2–3 days. Dust insects with calcium at every feeding and add a multivitamin about once a
+        week. Keep a shallow dish of fresh water in the enclosure at all times.'
+      substrate: Use a soil–sand mix it can dig in, or plain paper towels. Avoid loose sand, especially
+        calcium sand, because of the risk of impaction.
+      handling: Usually calm, and tolerates gentle handling if you support its body. Never hold it by
+        the tail. It can drop the tail, and losing it is stressful for the gecko.
+      health: Parasites are a known problem. Incomplete sheds usually mean humidity is too low, so keep
+        the humid hide moist.
+      breeding: 'Females usually lay 2 eggs per clutch. At about 28–30 °C the eggs hatch after roughly
+        40–80 days. Temperature decides the sex: around 29–30 °C gives both sexes, warmer gives mostly
+        males. A cooler rest period before the season helps breeding.'
+  sources:
+  - title: ReptiFiles — African Fat-Tailed Gecko Care Sheet
+    url: https://reptifiles.com/african-fat-tailed-gecko-care-sheet/
+  - title: Tree of Life Exotic Pet Medical Center (vet) — African Fat-Tailed Gecko Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/african-fat-tailed-gecko-care
+  - title: Reptiles Magazine — African Fat-Tailed Gecko Care Sheet (C. Stewart)
+    url: https://reptilesmagazine.com/african-fat-tailed-gecko-care-sheet/
+  - title: Reptiles Magazine — African Fat-Tailed Geckos (J. G. Walls); same publisher as 3, counted as
+      one voice
+    url: https://reptilesmagazine.com/african-fat-tailed-geckos/
+  - title: Animal Diversity Web — Hemitheconyx caudicinctus
+    url: https://animaldiversity.org/accounts/Hemitheconyx_caudicinctus/
+  - title: Reptile Database — Hemitheconyx caudicinctus
+    url: https://reptile-database.reptarium.cz/species?genus=Hemitheconyx&species=caudicinctus
+  - title: iFauna.cz — Hemitheconyx caudicinctus (J. Forejt)
+    url: https://ifauna.cz/clanky/3755-hemitheconyx-caudicinctus-eublepharinae.html
+  - title: ChovZvířat.cz — Gekončík africký
+    url: https://www.chovzvirat.cz/zvire/637-gekoncik-africky/
+  - title: BioLib.cz — Hemitheconyx caudicinctus (gekončík africký); read from the search-result title
+      only, the page itself refused
+    url: https://www.biolib.cz/cz/taxon/id59152/
+  - title: Geckos by Herzenssache (CH) — Zucht Afrikanische Dickschwanzgeckos
+    url: https://www.geckos-by-herzenssache.ch/informationszentrum/zuchtgrundlagen/zucht-afrikanische-dickschwanzgeckos
+  - title: Reptilica.de — Afrikanischer Krallengecko
+    url: https://reptilica.de/afrikanischer-krallengecko/
+  - title: Einrichtungsbeispiele.de — Hemitheconyx caudicinctus
+    url: https://www.einrichtungsbeispiele.de/terrarium-tiere/afrika/hemitheconyx-caudicinctus-slnk.html
+  - title: UNEP-WCMC Species+ — taxon search 'Hemitheconyx' (no CITES/EU-listed taxon)
+    url: https://speciesplus.net/api/v1/auto_complete_taxon_concepts?taxonomy=CITES&taxon_concept_query=Hemitheconyx
+  - title: 'EUR-Lex — Commission Regulation (EU) 2023/966, annex to Reg. 338/97 (Eublepharidae: only Goniurosaurus)'
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: Středočeský kraj — Postup při registraci exemplářů CITES
+    url: https://stredoceskykraj.cz/web/zivotni-prostredi/cites-registrace
+  - title: Swell Reptiles (shop, weak) — African fat tail gecko care sheet
+    url: https://www.reptiles.swelluk.com/help-guides/how-to-care-for-an-african-fat-tailed-gecko/
+- code: phelsuma_grandis
+  latin: Phelsuma grandis
+  uid_prefix: GDG
+  group: lizard
+  name:
+    en: Giant day gecko
+    cs: Phelsuma grandis
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 250
+  adult_length_mm_max: 300
+  lifespan_years_typical: 10
+  lifespan_years_max: 20
+  activity: diurnal
+  uvb: required
+  sheds: true
+  incubation_days_min: 60
+  incubation_days_max: 82
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: CITES příloha II a příloha B nařízení EU (celý rod Phelsuma). V Česku se chované felsumy nemusí
+      registrovat podle § 23 zákona 100/2004 Sb. Na výzvu kontrolních orgánů ale musíš doložit legální
+      původ, proto si schovej potvrzení o původu od prodejce.
+    en: CITES Appendix II and EU Annex B (all Phelsuma spp.). In Czechia day geckos kept by breeders need
+      no registration under § 23 of Act 100/2004 Sb. You must still be able to prove legal origin on request,
+      so keep the seller's proof of origin.
+  care:
+    cs:
+      overview: Velká denní felsuma z Madagaskaru, žije na stromech. Dospělci měří celkem asi 25–30 cm
+        a samice jsou menší než samci. Obvykle se dožívá kolem 10 let, zaznamenáno je až 20 let.
+      housing: 'Dej jí vysoké terárium, pro dospělce aspoň zhruba 60 × 50 cm dna a 120 cm na výšku. Dva
+        samce nikdy nedávej k sobě: perou se, někdy až do vážného zranění nebo smrti. Chovat můžeš pár
+        nebo samce s několika samicemi.'
+      climate: Na výhřevném místě drž 32–35 °C. Ve zbytku terária drž přes den 25–28 °C a v noci 22–25
+        °C. Vlhkost udržuj kolem 60–80 % a terárium každý den ros. UVB osvětlení je nutné.
+      diet: Základem je živý hmyz, třeba cvrčci, švábi a sarančata. Zhruba jednou týdně přidej ovoce nebo
+        hotovou ovocnou (nektarovou) kaši pro gekony. Mláďata krm hmyzem denně, dospělce 2–3× týdně. Hmyz
+        pokaždé obal vápníkem. Pije kapky vody po rosení.
+      substrate: Chovatelé používají substrát, který drží vlhkost, třeba kokosové vlákno nebo směsi s
+        hlínou.
+      handling: Nikdy ji nechytej do ruky. Kůži má velmi jemnou a může se strhnout.
+      health: Má velmi jemnou kůži, která se při chycení nebo držení může roztrhnout nebo sloupnout, a
+        ve stresu může odhodit ocas. Nová kůže i dorostlý ocas vypadají jinak, proto s ní manipuluj co
+        nejméně a nikdy ji nechytej. Bez UVB osvětlení a vápníku na hmyzu se u ní může rozvinout metabolické
+        onemocnění kostí, které se projeví malátností a nechutí k jídlu. Z misky většinou nepije, proto
+        terárium pravidelně orosuj, aby mohla slízávat kapky. Udržíš tím i vlhkost; při nízké vlhkosti
+        se špatně svléká.
+      breeding: Samice snáší 2 vejce v jedné snůšce a za rok jich může mít několik. Mláďata se líhnou
+        asi za 60–82 dní. Pohlaví určuje inkubační teplota.
+    en:
+      overview: A large, diurnal, tree-dwelling day gecko from Madagascar. Adults are about 25–30 cm in
+        total length, and females are smaller than males. It usually lives around 10 years, with records
+        of up to 20.
+      housing: 'Use a tall terrarium, at least about 60 × 50 cm of floor and 120 cm high for an adult.
+        Never keep two males together: they fight, sometimes until one is badly hurt or killed. A pair,
+        or one male with females, is possible.'
+      climate: Basking spot 32–35 °C. The rest of the terrarium should be 25–28 °C by day and 22–25 °C
+        at night. Keep humidity about 60–80 % and mist daily. UVB lighting is needed.
+      diet: The base of the diet is live insects such as crickets, roaches and locusts. About once a week,
+        add fruit or a commercial fruit/nectar gecko diet. Feed juveniles insects daily and adults 2–3
+        times a week. Dust insects with calcium at every feeding. It drinks water droplets after misting.
+      substrate: Keepers use substrates that hold moisture, such as coconut fibre or soil mixes.
+      handling: Never grab it. Its skin is very delicate and can tear.
+      health: Its skin is very delicate and can tear or come off if it is grabbed or held, and it may
+        drop its tail when stressed; new skin and a regrown tail look different, so keep handling to a
+        minimum and never grab it. Without UVB lighting and calcium dusted on its insects it can develop
+        metabolic bone disease, which shows as lethargy and poor appetite. Most do not drink from a bowl,
+        so mist the enclosure regularly for drops to lick; this also keeps humidity up, because low humidity
+        causes stuck shed.
+      breeding: Females lay 2 eggs per clutch and can lay several clutches a year. Eggs hatch after about
+        60–82 days. Incubation temperature decides the sex.
+  sources:
+  - title: ReptiFiles — Giant Day Gecko Care Sheet
+    url: https://reptifiles.com/giant-day-gecko-care/
+  - title: Reptiles Magazine — Giant Day Gecko Care Sheet (J. D. Klarsfeld, DVM)
+    url: https://reptilesmagazine.com/giant-day-gecko-care-sheet/
+  - title: Reptile Database — Phelsuma grandis
+    url: https://reptile-database.reptarium.cz/species?genus=Phelsuma&species=grandis
+  - title: Animal Diversity Web — Phelsuma madagascariensis (sensu lato, includes grandis)
+    url: https://animaldiversity.org/accounts/Phelsuma_madagascariensis/
+  - title: iFauna.cz — Felsuma madagaskarská (atlas)
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/felsuma-madagaskarska
+  - title: Reptile.cz FAQárna — Gekoni rodu Phelsuma
+    url: https://www.tp-faq.reptile.cz/gekoni-rodu-phelsuma/
+  - title: MojeTerarko.cz — Felsuma madagaskarská a její chov
+    url: https://mojeterarko.cz/felsuma-madagaskarska-a-jeji-chov/
+  - title: Exotics Keeper Magazine — Giant Madagascar Day Gecko Care Guide
+    url: https://exoticskeeper.com/blog/giant-madagascar-day-gecko-care-guide/
+  - title: Geckonia.eu (shop, weak) — Phelsuma grandis
+    url: https://www.geckonia.eu/p/phelsuma-grandis/73
+  - title: UNEP-WCMC Species+ — Phelsuma grandis (CITES II since 2017-01-02; EU Annex B per Reg. (EU)
+      2026/1383)
+    url: https://speciesplus.net/api/v1/taxon_concepts/9590?taxonomy=cites_eu
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966, annex to Reg. 338/97 (Phelsuma spp. Annex B)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: 'Jihočeský kraj — CITES (all CITES specimens: legal origin must be proved on request)'
+    url: https://zp.kraj-jihocesky.cz/oddeleni/priroda-krajina-druhova-ochrana/cites
+  - title: BioLib.cz — Phelsuma grandis (search listing shows no Czech name; the page itself refused)
+    url: https://www.biolib.cz/cz/taxon/id512405/
+  - title: ReptiFiles — Giant Day Gecko Care Sheet
+    url: https://reptifiles.com/giant-day-gecko-care-sheet/
+  - title: Reptiles Magazine — Giant Day Gecko Care Sheet
+    url: https://reptilesmagazine.com/caring-for-giant-day-geckos/
+  - title: Reptile Direct — Giant Day Gecko 101
+    url: https://reptiledirect.com/giant-day-gecko/
+  - title: Reptile.Guide — Giant Day Gecko Care Sheet
+    url: https://reptile.guide/giant-day-gecko/
+- code: furcifer_pardalis
+  latin: Furcifer pardalis
+  uid_prefix: PCH
+  group: lizard
+  name:
+    en: Panther chameleon
+    cs: Chameleon pardálí
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 300
+  adult_length_mm_max: 510
+  lifespan_years_typical: 5
+  lifespan_years_max: 7
+  activity: diurnal
+  uvb: required
+  incubation_days_min: 160
+  incubation_days_max: 360
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: CITES příloha II a příloha B nařízení EU (celý rod Furcifer). V Česku musíš u každého exempláře
+      CITES na výzvu doložit legální původ. Druhy z přílohy B se registrují podle § 23 zákona 100/2004
+      Sb., jen když je uvádí vyhláška 227/2004 Sb. Jestli na tom seznamu chameleon pardálí je, se nepodařilo
+      ověřit, proto se zeptej na krajském úřadě.
+    en: CITES Appendix II and EU Annex B (all Furcifer spp.). In Czechia you must be able to prove the
+      legal origin of every CITES specimen on request. Annex B species need registration under § 23 of
+      Act 100/2004 Sb. only if Decree 227/2004 Sb. lists them. Whether F. pardalis is on that list could
+      not be verified, so ask your regional authority (krajský úřad).
+  care:
+    cs:
+      overview: Denní stromový chameleon z Madagaskaru. Samci měří celkem asi 36–51 cm, samice asi 25–35
+        cm. Samci se dožívají zhruba 5–7 let, samice jen 3–4 roky.
+      housing: Dospělému samci dej aspoň 60 × 60 × 120 cm. V jednom teráriu chovej vždy jen jednoho chameleona,
+        protože jsou to samotáři.
+      climate: Na výhřevném místě drž 29–33 °C. Uprostřed terária drž přes den 24–28 °C a v noci 18–21
+        °C. Vlhkost drž přes den 50–70 %, v noci výš, až 100 %. Sviť lineární T5 UVB zářivkou (5–6 %)
+        12 hodin denně.
+      diet: Krm živým hmyzem, třeba cvrčky, šváby a sarančaty. Mláďata krm denně, kolik snědí; dospělce
+        obden, zhruba 5–8 kusů hmyzu. Pije jen pohyblivou vodu, proto terárium ros aspoň ráno a večer
+        a přidej kapátko (dripper).
+      substrate: Teráriem protéká hodně vody. Chovatelé proto dávají buď jednoduché, snadno čistitelné
+        dno, nebo žádný sypký substrát a odtok ve dně.
+      handling: Manipuluj s ním co nejméně. Většina chameleonů pardálích se raději nechá pozorovat než
+        držet a braní do ruky je stresuje.
+      health: Jako časté problémy se uvádějí dehydratace a metabolické onemocnění kostí (MBD).
+      breeding: 'Samice snáší asi 15–35 vajec v jedné snůšce, někdy přes 40. Klade je zhruba 30–45 dní
+        po páření. Inkubace je dlouhá: asi 160 dní až rok.'
+    en:
+      overview: A diurnal, tree-dwelling chameleon from Madagascar. Males reach about 36–51 cm in total
+        length, females about 25–35 cm. Males live about 5–7 years, females only 3–4.
+      housing: An adult male needs at least 60 × 60 × 120 cm. Keep one chameleon per enclosure, because
+        they are solitary.
+      climate: Basking spot 29–33 °C. The middle of the enclosure should be 24–28 °C by day and 18–21
+        °C at night. Humidity 50–70 % by day and higher at night, up to 100 %. Give UVB from a linear
+        T5 tube (5–6 %) for 12 hours a day.
+      diet: Feed live insects such as crickets, roaches and locusts. Juveniles eat daily, as much as they
+        take; adults eat every other day, about 5–8 insects. It drinks moving water, so mist at least
+        morning and evening and add a dripper.
+      substrate: A lot of water runs through the enclosure. Keepers use either a simple, easy-to-clean
+        floor or no loose substrate with a drain at the bottom.
+      handling: Handle it as little as possible. Most panther chameleons prefer being watched to being
+        held, and handling stresses them.
+      health: Dehydration and metabolic bone disease are named as common problems.
+      breeding: 'Females lay about 15–35 eggs per clutch, sometimes more than 40. They lay about 30–45
+        days after mating. Incubation is long: about 160 days to a year.'
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center (vet) — Panther Chameleon Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/panther-chameleon-care
+  - title: ReptiFiles — Panther Chameleon Care Sheet (credits Chameleon Academy)
+    url: https://reptifiles.com/panther-chameleon-care/
+  - title: Chameleon Academy — Panther Chameleon Care Summary (PDF); same figures as 2, counted as one
+      voice with 2
+    url: https://chameleonacademy.com/wp-content/uploads/2021/05/care-sheet-Panther-Chameleon-2021B.pdf
+  - title: Animal Diversity Web — Furcifer pardalis
+    url: https://animaldiversity.org/accounts/Furcifer_pardalis/
+  - title: iFauna.cz — Chameleon pardálí (M. Balcar)
+    url: https://www.ifauna.cz/clanky/1486-chameleon-pardali.html
+  - title: ChovZvířat.cz — Chameleon pardálí
+    url: https://www.chovzvirat.cz/zvire/672-chameleon-pardali/
+  - title: MojeTerarko.cz — Chameleon pardálí a jeho chov (incubation figures identical to 5, counted
+      with 5 there)
+    url: https://mojeterarko.cz/chameleon-pardali-a-jeho-chov/
+  - title: Terraleon.cz (breeder) — Chameleon pardálí
+    url: https://www.terraleon.cz/chameleon-pardali-furcifer-pardalis/
+  - title: Terraristik.cz — Furcifer pardalis
+    url: https://www.terraristik.cz/furcifer-pardalis-panther-chamaeleon-chameleon-pardali/
+  - title: BioLib.cz — image page 'Furcifer pardalis (chameleon pardálí)'; search-result title only
+    url: https://www.biolib.cz/cz/image/id348722/
+  - title: Botany.cz — Furcifer pardalis; chameleon pardálí (search-result title)
+    url: https://botany.cz/cs/furcifer-pardalis/
+  - title: UNEP-WCMC Species+ — Furcifer pardalis (CITES II since 1977-02-04; EU Annex B per Reg. (EU)
+      2026/1383)
+    url: https://speciesplus.net/api/v1/taxon_concepts/3293?taxonomy=cites_eu
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966, annex to Reg. 338/97 (Furcifer spp. Annex B)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: Jihočeský kraj — CITES (legal origin must be proved on request)
+    url: https://zp.kraj-jihocesky.cz/oddeleni/priroda-krajina-druhova-ochrana/cites
+  - title: Středočeský kraj — Postup při registraci exemplářů CITES (Annex B registration only if listed
+      in vyhl. 227/2004 Sb.)
+    url: https://stredoceskykraj.cz/web/zivotni-prostredi/cites-registrace
+- code: varanus_acanthurus
+  latin: Varanus acanthurus
+  uid_prefix: VA
+  group: lizard
+  name:
+    en: Ackie monitor
+    cs: Varan ostnoocasý
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 600
+  adult_length_mm_max: 760
+  lifespan_years_typical: 15
+  activity: diurnal
+  uvb: required
+  brumation: recommended
+  experience: intermediate
+  uvi_min: 4.0
+  uvi_max: 6.0
+  sheds: true
+  incubation_temp_c: 29
+  incubation_days_min: 90
+  incubation_days_max: 120
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: CITES příloha II a příloha B nařízení EU (zapsán jako Varanus spp.). V Česku ho neregistruješ
+      podle § 23 zákona č. 100/2004 Sb. Registrace se týká přílohy A a jen několika taxonů přílohy B z
+      přílohy č. 2 zákona. Podle MŽP mezi nimi plazi nejsou.
+    en: CITES Appendix II and EU Annex B (listed as Varanus spp.). In Czechia it does not need registration
+      under § 23 of Act 100/2004 Sb. Registration covers Annex A and only the few Annex B taxa listed
+      in Annex 2 of the Act. According to MŽP guidance, that list has no reptiles.
+  care:
+    cs:
+      overview: Varan ostnoocasý je malý denní varan, který žije na zemi a hrabe si nory. Pochází ze suchých,
+        skalnatých oblastí severní a západní Austrálie. Dospělci měří asi 60–76 cm včetně ocasu. Při dobré
+        péči se dožívá kolem 15 let.
+      housing: Jednomu dospělci dej dno aspoň zhruba 152 × 76 cm. Varan hrabe, proto musí terárium pojmout
+        vrstvu substrátu hlubokou aspoň 30 cm.
+      climate: Dej mu velmi horké vyhřívací místo. Zdroje uvádějí povrch zhruba 60–78 °C. Teplou stranu
+        drž na 29–38 °C, chladnou na 24–28 °C a na noc topení vypni. UVB je nutné. Na vyhřívacím místě
+        miř na UV index asi 4–6. Substrát a nory musí zůstat vlhké, i když vzduch může být sušší.
+      diet: 'Varan ostnoocasý žere hmyz: cvrčky, šváby, sarančata, larvy bráněnky a housenky bource a
+        lišaje. Myšata dávej jen občas. Mláďata krm denně, dospělce zhruba obden. Při překrmování tloustne.'
+      substrate: Použij směs zeminy a písku, ve které drží nora. Drž ji tak vlhkou, aby se hrudkovala.
+        Můžeš přidat trochu jílu, aby nory lépe držely.
+      handling: Nového varana nech před manipulací zabydlet. Zdroje uvádějí několik dní až pár týdnů.
+        Umí kousnout.
+      health: Překrmování vede k obezitě a dně. Nevynechávej vápník ani UVB, jak je popsáno výše.
+      breeding: Samice snáší kolem 10 vajec, nejvýš 18, a za rok může snést několik snůšek. Na kladení
+        jí dej hluboký, vlhký substrát. Vejce inkubuj asi při 29–30 °C. Líhnou se zhruba za 90–120 dní.
+    en:
+      overview: The ackie is a small, diurnal monitor that lives on the ground and digs burrows. It comes
+        from arid, rocky parts of northern and western Australia. Adults reach about 60–76 cm total length.
+        With good care it lives around 15 years.
+      housing: Give one adult a floor of at least about 152 × 76 cm. Ackies dig, so the enclosure must
+        hold a substrate layer at least 30 cm deep.
+      climate: Give it a very hot basking surface. Sources give about 60–78 °C at the surface. Keep the
+        warm side at 29–38 °C and the cool side at 24–28 °C, and switch the heat off at night. UVB is
+        required. Aim for a UV index of about 4–6 at the basking spot. The substrate and burrows must
+        stay moist, even though the air can be drier.
+      diet: 'Ackies eat insects: crickets, roaches, locusts, black soldier fly larvae, silkworms and hornworms.
+        Offer young mice only now and then. Feed young ackies daily and adults about every other day.
+        Overfeeding makes them fat.'
+      substrate: Use a mix of topsoil and sand that holds a burrow. Keep it damp enough to clump. You
+        can add some clay to help burrows hold.
+      handling: Let a new ackie settle in before you handle it. Sources give anything from several days
+        to a few weeks. Ackies can bite.
+      health: Overfeeding leads to obesity and gout. Keep up the calcium dusting and UVB described above.
+      breeding: Females lay about 10 eggs per clutch, up to 18, and can lay several clutches a year. Give
+        them deep, moist substrate to nest in. Incubate the eggs at about 29–30 °C. They hatch after roughly
+        90–120 days.
+  sources:
+  - title: 'ReptiFiles — The Ultimate Ackie Monitor Care Guide (incl. subpages: enclosure size, UVB, temperatures,
+      humidity, substrate, food, handling)'
+    url: https://reptifiles.com/ackie-monitor-care/
+  - title: Reptiles Magazine — Spiny-Tailed Monitor Lizard Care Tips (Jeff Lemm)
+    url: https://reptilesmagazine.com/spiny-tailed-monitor-lizard-care-tips/
+  - title: Reptiles Magazine — Breeding the Spiny-Tailed (Ackie) Monitor (Mike Donkersgoed)
+    url: https://reptilesmagazine.com/breeding-the-spiny-tailed-ackie-monitor/
+  - title: Winter Park Veterinary Hospital — Ackie Monitor Husbandry (Dr. Eric Los Kamp)
+    url: https://wpvet.com/reptile-rounds/ackie-monitor-husbandry-article/
+  - title: Reptiles Magazine — Ackie Monitor Information and Care (Eric Los Kamp)
+    url: https://reptilesmagazine.com/ackie-monitor-information-and-care/
+  - title: ChovZvířat.cz — Varan ostnoocasý
+    url: https://www.chovzvirat.cz/zvire/598-varan-ostnoocasy/
+  - title: 'iFauna.cz — Atlas: Varan ostnoocasý'
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/varaus-acanthurus
+  - title: iFauna.cz — Varanus acanthurus (Vladimír Cerha)
+    url: https://www.ifauna.cz/clanky/3125-varanus-acanthurus-varanidae.html
+  - title: Potawatomi Zoo — Spiny-Tailed Monitor
+    url: https://potawatomizoo.org/animal/spiny-tailed-monitor/
+  - title: ReptileTalk — Ridgetail Monitor (credited to Jeff Easter, G.I.S Herps)
+    url: https://www.reptiletalk.net/ridgetail-monitor/
+  - title: Reptile Centre (shop) — Spiny Tail Monitor Care
+    url: https://www.reptilecentre.com/pages/info-spiny-tail-monitor-care-sheet
+  - title: Reptile Centre (shop) — Which Ferguson Zone is My Reptile In?
+    url: https://www.reptilecentre.com/blogs/reptile-blog/which-ferguson-zone-is-my-reptile-in
+  - title: Wikipedia — Spiny-tailed monitor (cites Wilson & Swan 2010; Dryden 2004)
+    url: https://en.wikipedia.org/wiki/Spiny-tailed_monitor
+  - title: Wikipedia — Monitor lizard
+    url: https://en.wikipedia.org/wiki/Monitor_lizard
+  - title: Reptile Database — Varanus acanthurus
+    url: https://reptile-database.reptarium.cz/species?genus=Varanus&species=acanthurus
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966 (Annexes to Reg. 338/97)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: MŽP — Informace pro veřejnost k provádění Úmluvy CITES
+    url: https://mzp.gov.cz/system/files/2025-03/ODOIMZ-171212_INFO_CITES_pro_verejnost_verze%2012-20180122.pdf
+  - title: MŽP — Záznamy o obchodu a chovu (2025)
+    url: https://mzp.gov.cz/system/files/2025-03/ODOIMZ-Zaznamy_o_obchodu_a_chovu-20250302.pdf
+- code: uromastyx_geyri
+  latin: Uromastyx geyri
+  uid_prefix: UG
+  group: lizard
+  name:
+    en: Geyr's spiny-tailed lizard
+    cs: Uromastyx geyri
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 280
+  adult_length_mm_max: 380
+  lifespan_years_typical: 15
+  lifespan_years_max: 25
+  activity: diurnal
+  uvb: required
+  brumation: recommended
+  uvi_min: 4.5
+  uvi_max: 6.0
+  sheds: true
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: CITES příloha II a příloha B nařízení EU (zapsán jako Uromastyx spp.). V Česku ho neregistruješ
+      podle § 23 zákona č. 100/2004 Sb. Registrace se týká přílohy A a jen několika taxonů přílohy B z
+      přílohy č. 2 zákona. Podle MŽP mezi nimi plazi nejsou.
+    en: CITES Appendix II and EU Annex B (listed as Uromastyx spp.). In Czechia it does not need registration
+      under § 23 of Act 100/2004 Sb. Registration covers Annex A and only the few Annex B taxa listed
+      in Annex 2 of the Act. According to MŽP guidance, that list has no reptiles.
+  incubation_days_min: 60
+  incubation_days_max: 90
+  care:
+    cs:
+      overview: Uromastyx geyri je malý trnorep ze skalnatých pouští jižního Alžírska, Mali a Nigeru.
+        Dospělci měří asi 28–38 cm. Je aktivní přes den a živí se hlavně rostlinami. Velikost, rozšíření
+        a aktivita platí pro tento druh. Ostatní údaje o chovu pocházejí ze zdrojů pro celý rod Uromastyx.
+      housing: Jednomu dospělci dej dno aspoň zhruba 122 × 61 cm. Dej mu úkryty a vrstvu substrátu tak
+        hlubokou, aby se v ní mohl hrabat.
+      climate: Trnorep potřebuje velmi horké vyhřívací místo s povrchem kolem 49–55 °C a teplotní spád
+        vzduchu 27–38 °C. Vzduch drž suchý, asi 20–30 % relativní vlhkosti. UVB je nutné. Na vyhřívacím
+        místě miř na UV index asi 4,5–6. V zimě počítej s chladnějším obdobím a nižší teplotou vyhřívacího
+        místa.
+      diet: Krm hlavně listovou zeleninou. Tvrdší zelenina a semena nebo suchá čočka tvoří jen malou část
+        jídelníčku. Ovoce je vzácná pochoutka a hmyz dávej jen výjimečně, nebo vůbec. Mláďata krm denně,
+        dospělce zhruba obden. Nech mu malou misku s vodou, i když pije málo.
+      substrate: Obvyklým substrátem je písek. Vrstvu udělej tak hlubokou, aby se v ní mohl hrabat.
+      handling: Trnorepové bývají klidní a koušou jen zřídka.
+      health: Při nedostatku tepla a světla špatně žerou, špatně tráví a hubnou.
+      breeding: Chovatelé U. geyri i ostatních trnorepů obvykle před odchovem zařazují zhruba tříměsíční
+        zimní ochlazení (přibližně od listopadu do ledna) s kratším dnem a nocemi kolem 14–16 °C; páření
+        pak přichází na jaře. U trnorepů obecně klade samice zhruba 10–20 vajec. Vejce inkubuj při asi
+        30–33 °C; u trnorepů obecně se líhnou zhruba po 60–90 dnech.
+    en:
+      overview: Uromastyx geyri is a small spiny-tailed lizard from rocky desert in southern Algeria,
+        Mali and Niger. Adults are about 28–38 cm long. It is active by day and mainly eats plants. Size,
+        range and activity are for this species. The other care figures come from sources that cover the
+        whole genus Uromastyx.
+      housing: One adult needs a floor of at least about 122 × 61 cm. Give it hiding places and a layer
+        of substrate deep enough to dig in.
+      climate: Uromastyx need a very hot basking surface of about 49–55 °C and an air gradient of 27–38
+        °C. Keep the air dry, at about 20–30 % relative humidity. UVB is required. Aim for a UV index
+        of about 4.5–6 at the basking spot. Plan a cooler winter period with a lower basking temperature.
+      diet: Feed mostly leafy greens. Harder vegetables and seeds or dry lentils make up a small part
+        of the diet. Fruit is a rare treat, and insects are given rarely, if at all. Feed juveniles daily
+        and adults about every other day. Keep a small water bowl in the enclosure, even though they drink
+        little.
+      substrate: Sand is the usual substrate. Make the layer deep enough to dig in.
+      handling: Uromastyx are usually calm and seldom bite.
+      health: With too little heat and light they eat poorly, digest poorly and lose weight.
+      breeding: Keepers of U. geyri, and of Uromastyx generally, usually give a winter cooling period
+        of about three months before breeding (roughly November to January), with shorter days and nights
+        cooled to about 14–16 °C; mating follows in spring. In Uromastyx generally a female lays roughly
+        10–20 eggs. Incubate the eggs at about 30–33 °C; in Uromastyx generally they hatch after roughly
+        60–90 days.
+  sources:
+  - title: ReptiFiles — Uromastyx Care Sheet (genus; lists U. geyri)
+    url: https://reptifiles.com/uromastyx-care-sheet/
+  - title: Reptiles Magazine — Uromastyx Care Sheet (Lindsay Pike; genus; names U. geyri)
+    url: https://reptilesmagazine.com/uromastyx-care-sheet/
+  - title: 'LafeberVet — Basic Information Sheet: Uromastyx (Christal Pollock DVM; genus; does not name
+      U. geyri)'
+    url: https://lafeber.com/vet/basic-information-for-uromastyx/
+  - title: DGHT Schweiz — Tierschutzverordnung (TSchV) Anhang 2, Tabelle 6 Reptilien (Uromastyx spp.)
+    url: https://www.dght-schweiz.ch/download/tschv2020-reptilien.pdf
+  - title: Wikipedia — Uromastyx geyri
+    url: https://en.wikipedia.org/wiki/Uromastyx_geyri
+  - title: Reptile Database — Uromastyx geyri
+    url: https://reptile-database.reptarium.cz/species?genus=Uromastyx&species=geyri
+  - title: MoreReptiles — Types of Uromastyx Species (Nigel Robert)
+    url: https://www.morereptiles.com/types-of-uromastyx-species/
+  - title: 'Reptile Centre (shop) — Which Ferguson Zone is My Reptile In? (Uromastyx: zone 4)'
+    url: https://www.reptilecentre.com/blogs/reptile-blog/which-ferguson-zone-is-my-reptile-in
+  - title: 'iFauna.cz — Atlas: Trnorep africký (U. acanthinura; used only for the genus-wide CITES listing)'
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/trnorep-africky
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: MŽP — Informace pro veřejnost k provádění Úmluvy CITES
+    url: https://mzp.gov.cz/system/files/2025-03/ODOIMZ-171212_INFO_CITES_pro_verejnost_verze%2012-20180122.pdf
+  - title: MŽP — Záznamy o obchodu a chovu (2025)
+    url: https://mzp.gov.cz/system/files/2025-03/ODOIMZ-Zaznamy_o_obchodu_a_chovu-20250302.pdf
+  - title: British Herpetological Society, Herpetological Bulletin 152 (2020) — Husbandry and reproduction
+      of the Saharan spiny-tailed lizard, Uromastyx geyri
+    url: https://www.thebhs.org/publications/the-herpetological-bulletin/issue-number-152-summer-2020-1/3095-hb152-3/file
+  - title: Aqua-Terra-Vita — Caring for your Saharan Uromastyx (Uromastyx geyri)
+    url: http://aqua-terra-vita.com/SaharanUromastyxWP/Care.html
+  - title: Kingsnake.com — Care Sheet for the Genus Uromastyx
+    url: http://www.kingsnake.com/uromastyx/urocaresheet.html
+  - title: 'Exotics Keeper Magazine — Uromastyx in Captivity: Breeding, Husbandry and Diets'
+    url: https://exoticskeeper.com/blog/mastering-uromastyx-husbandry-and-breeding/
+- code: sternotherus_odoratus
+  latin: Sternotherus odoratus
+  uid_prefix: SO
+  group: turtle
+  name:
+    en: Common musk turtle
+    cs: Klapavka obecná
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 100
+  adult_length_mm_max: 127
+  lifespan_years_max: 54
+  brumation: optional
+  experience: beginner
+  incubation_days_min: 65
+  incubation_days_max: 86
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: Od roku 2023 je v příloze II CITES (celý rod Sternotherus) a v příloze B nařízení EU. Registrace
+      podle § 23 zákona č. 100/2004 Sb. se týká exemplářů z přílohy A a jen těch druhů z přílohy B, které
+      jmenuje prováděcí vyhláška. Jestli mezi ně patří i tenhle druh, se ověřit nepodařilo, tak se zeptej
+      na krajském úřadě.
+    en: CITES Appendix II since 2023 (genus listing Sternotherus spp.) and EU Annex B. In Czechia, registration
+      under § 23 of Act No. 100/2004 Coll. covers Annex A specimens and only those Annex B species named
+      in the implementing decree. Whether this species is on that list could not be verified, so check
+      with your regional authority (krajský úřad).
+  uvb: required
+  sheds: false
+  care:
+    cs:
+      overview: Malá, silně vodní želva z východu Severní Ameriky. Krunýř dospělců měří asi 10–13 cm.
+        Jméno má podle pižmového pachu ze žláz na okraji krunýře. Chov není obtížný. V zajetí se dožila
+        i víc než 50 let.
+      housing: V přírodě žije v mělkých, pomalu tekoucích nebo stojatých vodách s bahnitým dnem a rostlinami
+        a víc leze po dně, než plave. Jednomu dospělci dej nádrž se dnem aspoň zhruba 90 × 45 cm. Ve vodě
+        musí dosáhnout ze dna k hladině; pro dospělce drž hloubku asi 15–25 cm a přidej kameny, kořeny
+        nebo rostliny na odpočinek. Dej jí místo, kde může celá vylézt z vody a vyhřívat se.
+      climate: Vodu drž na asi 22–26 °C, pro mláďata o něco tepleji (26–27 °C). Místo na vyhřívání má
+        mít asi 31–33 °C. Vzduch přes den kolem 26–30 °C, v noci asi 18–22 °C. Nad místo na vyhřívání
+        dej UVB lampu.
+      diet: 'Je převážně masožravá: vodní plži a jiní měkkýši, vodní hmyz, červi, raci, malé ryby i mršiny,
+        k tomu trochu řas a rostlin. V zajetí krm pestře granulemi pro želvy a živou nebo čerstvou potravou:
+        mláďata denně, dospělce obden.'
+      substrate: 'Holé dno se nejsnáz udržuje v čistotě a želva ho nemůže spolknout. Použít jde i jemný
+        písek, pokud ho udržuješ čistý. Drobnému štěrku se vyhni: klapavky ho polykají. Když chceš na
+        dně vrstvu, dej jen hladké kameny tak velké, aby je nespolkla.'
+      handling: Manipuluj s ní jen výjimečně. Dlouhým krkem dosáhne skoro k zadním nohám a kouše. Když
+        ji vyrušíš, vypustí pižmový pach.
+      health: Dej jí místo, kde může celá vylézt z vody a oschnout; bez něj může dostat hnilobu krunýře,
+        která se projeví zbarvenými nebo poškozenými místy na krunýři. Příliš studená voda může vést k
+        zánětu dýchacích cest (bublinky z nosu, pískání, dýchání s otevřenou tlamou, plavání nakřivo)
+        a oteklá víčka často ukazují na nedostatek vitaminu A nebo špatnou vodu. Bez UVB a vápníku se
+        rozvine metabolické onemocnění kostí s měkkým nebo zdeformovaným krunýřem. Měj ve vodě místa k
+        odpočinku v několika hloubkách, aby vždy snadno dosáhla k hladině; v hluboké volné vodě bez opory
+        se může vyčerpat nebo utopit.
+      breeding: Snůšky jsou malé, obvykle asi 2–5 vajec. V přírodě se mláďata líhnou asi po 65–86 dnech.
+        Pohlaví určuje teplota inkubace.
+    en:
+      overview: Small, highly aquatic turtle from eastern North America. The adult carapace is about 10–13
+        cm. It is named for the musky odour from glands along the shell edge. It is considered easy to
+        keep. Captive individuals have lived for more than 50 years.
+      housing: It lives in shallow, slow or still water with muddy bottoms and plants, and walks along
+        the bottom more than it swims. For one adult give a tank with a floor of at least about 90 × 45
+        cm. The water must let it stand on the bottom and still reach the surface; keep it about 15–25
+        cm deep for adults and add rocks, wood or plants as resting points. Give a spot where it can climb
+        fully out of the water to bask.
+      climate: Keep the water at about 22–26 °C, a little warmer (26–27 °C) for hatchlings. The basking
+        spot should reach about 31–33 °C. Air by day about 26–30 °C, at night about 18–22 °C. Give it
+        a UVB lamp over the basking spot.
+      diet: 'Mostly carnivorous: snails and other molluscs, aquatic insects, worms, crayfish, small fish
+        and carrion, plus some algae and plant matter. In captivity feed a varied diet of turtle pellets
+        and live or fresh foods: hatchlings daily, adults every other day.'
+      substrate: 'A bare bottom is easiest to keep clean and cannot be swallowed. Fine sand can be used
+        if you keep it clean. Avoid small gravel: musk turtles swallow it. If you want a bottom layer,
+        use only smooth stones too big to swallow.'
+      handling: Handle rarely. Its long neck reaches back almost to the hind legs, and it bites. When
+        disturbed it releases a musky smell.
+      health: Give it a basking spot where it can climb completely out of the water and dry off; without
+        one it can get shell rot, which shows as discoloured or damaged patches on the shell. Water that
+        is too cold can lead to respiratory infection (bubbles from the nose, wheezing, open-mouth breathing,
+        floating lopsided), and swollen eyelids often point to vitamin A deficiency or poor water quality.
+        Without UVB and calcium it develops metabolic bone disease with a soft or misshapen shell. Keep
+        resting points at several depths so it can always reach the surface easily; deep open water with
+        nowhere to rest can exhaust or drown it.
+      breeding: Clutches are small, usually about 2–5 eggs. In nature, eggs hatch after about 65–86 days.
+        Sex is set by incubation temperature.
+  sources:
+  - title: Animal Diversity Web — Sternotherus odoratus
+    url: https://animaldiversity.org/accounts/Sternotherus_odoratus/
+  - title: Missouri Department of Conservation — Eastern Musk Turtle (field guide)
+    url: https://mdc.mo.gov/discover-nature/field-guide/eastern-musk-turtle
+  - title: Government of Ontario — Eastern musk turtle
+    url: https://www.ontario.ca/page/eastern-musk-turtle
+  - title: AnAge — Stinkpot (Sternotherus odoratus)
+    url: https://genomics.senescence.info/species/entry.php?species=Sternotherus_odoratus
+  - title: The Reptile Database — Sternotherus odoratus
+    url: https://reptile-database.reptarium.cz/species?genus=Sternotherus&species=odoratus
+  - title: Reptiles Magazine — Common Musk Turtle (species listing)
+    url: https://reptilesmagazine.com/listings/turtle-tortoise-species/common-musk-turtle/
+  - title: ChovZvířat.cz — Klapavka obecná (Sternotherus odoratus), 2024
+    url: https://www.chovzvirat.cz/zvire/4118-klapavka-obecna/
+  - title: Wikipedia (weak) — Common musk turtle
+    url: https://en.wikipedia.org/wiki/Common_musk_turtle
+  - title: Baines et al. 2016, JZAR — The UV-Tool (Zones 2–3)
+    url: https://jzar.org/jzar/article/view/150
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966 ('Sternotherus spp. (II)', Annex B)
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: UNEP-WCMC Species+ — Sternotherus odoratus (id 100647; CITES II from 23 Feb 2023, EU B per
+      Reg. 2026/1383)
+    url: https://speciesplus.net/species#/taxon_concepts/100647/legal
+  - title: Portál veřejné správy — Registrace exemplářů CITES
+    url: https://portal.gov.cz/en/sluzby-vs/registration-of-cites-specimens-of-selected-endangered-species-S2212
+  - title: Sagit — vyhláška č. 227/2004 Sb.
+    url: https://www.sagit.cz/info/sb04227
+  - title: Reptiles Magazine — Common Musk Turtle Care Sheet (Kurt A. Buhlmann, PhD)
+    url: https://reptilesmagazine.com/common-musk-turtle-care-sheet/
+  - title: Chicago Exotics Animal Hospital — Musk Turtle Care
+    url: https://www.exoticpetvet.com/musk-turtle-care.html
+  - title: 'Tortoise Trust — Sternotherus odoratus: The Common Musk Turtle'
+    url: https://www.tortoisetrust.org/articles/oderatus.html
+  - title: The Bio Dude — Care and Maintenance of the Common Musk Turtle
+    url: https://www.thebiodude.com/blogs/turtle-and-tortoise-caresheets/care-and-maintenance-of-the-common-musk-turtle-sternotherus-odoratus
+  - title: Reptile Direct — Common Musk Turtle Care
+    url: https://reptiledirect.com/common-musk-turtle/
+  - title: Big Apple Herp — Common Musk Turtle Care Guide
+    url: https://www.bigappleherp.com/pages/common-musk-turtle-care-guide
+  - title: LafeberVet — Care of Aquatic & Semi-Aquatic Turtles (client handout PDF)
+    url: https://lafeber.com/vet/wp-content/uploads/2019/09/Aquatic-turtle-handout-color-0919.pdf
+  - title: Tree of Life Exotics — Common Musk Turtle Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/turtles/common-musk-turtle-care
+  - title: All Turtles — Common Musk Turtle Care Guide
+    url: https://www.allturtles.com/common-musk-turtle/
+  - title: The Aquarium Adviser — Musk Turtle (Stinkpot) Care Guide
+    url: https://www.theaquariumadviser.com/musk-turtle-care/
+- code: bombina_orientalis
+  latin: Bombina orientalis
+  uid_prefix: BO
+  group: amphibian
+  name:
+    en: Oriental fire-bellied toad
+    cs: Kuňka východní
+  feed_interval_juvenile_days: 2
+  feed_interval_adult_days: 3
+  adult_length_mm_min: 40
+  adult_length_mm_max: 60
+  lifespan_years_typical: 10
+  lifespan_years_max: 20
+  activity: diurnal
+  uvb: beneficial
+  brumation: optional
+  experience: beginner
+  sheds: true
+  incubation_days_min: 3
+  incubation_days_max: 5
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Není zapsána v přílohách CITES.
+    en: Not listed in the CITES appendices.
+  care:
+    cs:
+      overview: Kuňka východní je malá polovodní žabka ze severovýchodní Číny, Koreje a ruského Dálného
+        východu. Dospělci měří asi 4–6 cm. Je aktivní přes den a dobře se jí daří v malých skupinkách.
+        Je odolná a vhodná pro začátečníky. Při dobré péči se dožívá asi 10–15 let, v zoo až 20 let.
+      housing: 'Chovej ji v akvateráriu: třetinu až polovinu dna tvoří voda, zbytek souš. Pro 2–3 dospělce
+        počítej aspoň s plochou dna asi 60 × 30 cm. Vodu drž mělkou (kolem 5 cm) a břeh udělej pozvolný,
+        aby kuňky snadno vylezly. Používej jen odchlorovanou vodu a udržuj ji čistou.'
+      climate: Přes den drž teplotu vzduchu 22–26 °C, v noci může klesnout asi na 18–22 °C. Nikdy ji nenech
+        vystoupat nad 28 °C. Vlhkost drž na 50–70 %. Sviť 10–12 hodin denně; veterináři doporučují slabou
+        UVB zářivku, i když není nezbytná. Zimování při 4–8 °C asi dva měsíce je volitelné, ale podporuje
+        rozmnožování; zimuj jen zdravé, dobře živené dospělce a 2–3 týdny předem přestaň krmit.
+      diet: 'Krm živou potravou: základ tvoří cvrčci a šváby, k tomu žížaly a larvy bource. Mláďata krm
+        obden, dospělce každé 2–3 dny. Hmyz před zkrmením dobře nakrm a poprašuj vápníkem (mláďatům při
+        každém krmení, dospělcům asi jednou týdně) a multivitaminem asi jednou týdně.'
+      substrate: Souš pokryj vlhkým kokosovým substrátem nebo mechem; použít můžeš i směs se zeminou.
+        Drž ho vlhký, ale ne rozbahněný. Nepoužívej volný štěrk – kuňka ho může spolknout s potravou.
+      handling: Kuňka není zvíře do ruky. Kůže vylučuje mléčný sekret, který dráždí oči a ústa. Když ji
+        musíš vzít do ruky, použij nepudrované rukavice navlhčené odchlorovanou vodou.
+      health: Vždy používej odchlorovanou vodu a udržuj ji čistou. Teploty nad 28 °C jsou nebezpečné.
+        Svlékání kůže jednou za pár dní až týdnů je normální a kuňka starou kůži obvykle sní.
+      breeding: K rozmnožování obvykle dochází po zimování. Samice klade vajíčka v malých shlucích do
+        vody. Pulci se líhnou asi za 3–5 dní. Živí se řasami a rostlinnou potravou; v zajetí se přeměňují
+        asi za 4–6 týdnů (v přírodě to může trvat až 14 týdnů).
+    en:
+      overview: A small semi-aquatic frog from north-east China, Korea and the Russian Far East. Adults
+        are about 4–6 cm long. It is active by day and does well in small groups. It is hardy and suitable
+        for beginners. It lives about 10–15 years with good care, and up to 20 years in zoos.
+      housing: 'Use an aquaterrarium: a third to a half of the floor is water, the rest is land. Give
+        2–3 adults at least about 60 × 30 cm of floor. Keep the water shallow (about 5 cm) with a gently
+        sloping bank so the toads can climb out easily. Use only dechlorinated water and keep it clean.'
+      climate: Keep the air at 22–26 °C by day; at night it can drop to about 18–22 °C. Never let it go
+        above 28 °C. Keep humidity at 50–70 %. Give 10–12 hours of light a day; vets recommend a low-output
+        UVB lamp, though it is not strictly required. A winter rest at 4–8 °C for about two months is
+        optional but helps breeding; cool only healthy, well-fed adults and stop feeding 2–3 weeks before.
+      diet: 'Feed live insects: crickets and roaches as the base, plus earthworms and silkworms. Feed
+        juveniles every other day and adults every 2–3 days. Gut-load the insects and dust them with calcium
+        (juveniles every feeding, adults about weekly) and a multivitamin about once a week.'
+      substrate: Cover the land part with damp coconut fibre or moss; soil mixes also work. Keep it moist
+        but not soaking. Avoid loose gravel, which toads can swallow with their food.
+      handling: This is not a pet to handle. The skin releases a milky secretion that irritates the eyes
+        and mouth. If you must handle it, wear powder-free gloves moistened with dechlorinated water.
+      health: Always use dechlorinated water and keep it clean. Temperatures above 28 °C are dangerous.
+        Shedding the skin every few days to weeks, and eating it, is normal.
+      breeding: Breeding usually follows a winter rest. The female lays her eggs in small clumps in the
+        water. The eggs hatch in about 3–5 days. Tadpoles eat algae and plant matter; in captivity they
+        metamorphose after about 4–6 weeks (in the wild it can take up to 14 weeks).
+  sources:
+  - title: Animal Diversity Web — Bombina orientalis
+    url: https://animaldiversity.org/accounts/Bombina_orientalis/
+  - title: AmphibiaWeb — Bombina orientalis (ADW copies this text; 1+2 count once)
+    url: https://amphibiaweb.org/species/2045
+  - title: Smithsonian's National Zoo — Oriental fire-bellied toad
+    url: https://nationalzoo.si.edu/animals/oriental-fire-bellied-toad
+  - title: SeaWorld / United Parks — Oriental fire-bellied toad facts
+    url: https://seaworld.org/animals/facts/amphibians/oriental-fire-bellied-toad/
+  - title: Chicago Exotics Animal Hospital — Fire Bellied Toad Care
+    url: https://www.exoticpetvet.com/fire-bellied-toad-care.html
+  - title: PetMD (Maria Zayas, DVM) — Fire Bellied Toad Care Sheet
+    url: https://www.petmd.com/exotic/fire-bellied-toad-care-sheet
+  - title: Chewy (vet-reviewed; same group as PetMD, 6+7 count once) — Fire-Bellied Toad Care Sheet
+    url: https://www.chewy.com/education/reptile-and-amphibian/general/fire-bellied-toad-care-sheet
+  - title: AmphibianCare.com — Fire-bellied Toad (Bombina orientalis)
+    url: https://amphibiancare.com/frogs/caresheets/firebelliedtoad.html
+  - title: Reptiles Magazine — Oriental Fire-bellied Toad
+    url: https://reptilesmagazine.com/listings/frog-amphibians-information-news/oriental-fire-bellied-toad/
+  - title: Merck Veterinary Manual — Introduction to Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/introduction-to-amphibians
+  - title: OUPblog (R. Cramp, Univ. of Queensland) — Why do frogs slough their skin?
+    url: https://blog.oup.com/2014/04/why-do-frogs-slough-their-skin/
+  - title: British Herpetological Society, Herpetological Bulletin 26 (1988) — Notes on the genus Bombina
+    url: https://www.thebhs.org/publications/the-herpetological-bulletin/issue-number-26-winter-1988/2320-hb026-02/file
+  - title: unke.essling.at — Haltung und Überwinterung von Bombina orientalis (one site, two pages)
+    url: http://unke.essling.at/unke/ueberwinterung.php
+  - title: ChovZvířat.cz — Kuňka východní
+    url: https://www.chovzvirat.cz/zvire/705-kunka-vychodni/
+  - title: iFauna.cz — Odchov kuňky (Bombina orientalis)
+    url: https://www.ifauna.cz/clanky/2976-odchov-kunky-bombina-orientalis.html
+  - title: Terarka.net / Rybičky.net atlas — Kuňka východní (sister atlases, count once)
+    url: https://terarka.net/atlasy/obojzivelnici/kunka_vychodni
+  - title: Exo Terra (manufacturer, weak voice) — Fire-Bellied Toad care guide
+    url: https://exo-terra.com/explore/care-guides/frogs-toads/bombina-orientalis/
+  - title: 'Species+ (UNEP-WCMC / CITES Secretariat) — Bombina: not listed'
+    url: https://speciesplus.net/api/v1/taxon_concepts/2134
+- code: dendrobates_tinctorius
+  latin: Dendrobates tinctorius
+  uid_prefix: DT
+  group: amphibian
+  name:
+    en: Dyeing poison frog
+    cs: Dendrobates tinctorius
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 30
+  adult_length_mm_max: 45
+  adult_weight_g_min: 2
+  adult_weight_g_max: 6
+  lifespan_years_typical: 10
+  lifespan_years_max: 12
+  activity: diurnal
+  uvb: beneficial
+  incubation_days_min: 14
+  incubation_days_max: 18
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: CITES příloha II a příloha B nařízení EU (zapsána jako Dendrobates spp.). V Česku ji neregistruješ
+      podle § 23 zákona č. 100/2004 Sb. Registrace se týká přílohy A a jen několika taxonů přílohy B z
+      přílohy č. 2 zákona.
+    en: CITES Appendix II and EU Annex B (listed as Dendrobates spp.). In Czechia it does not need registration
+      under § 23 of Act 100/2004 Sb. Registration covers Annex A and only the few Annex B taxa listed
+      in Annex 2 of the Act.
+  care:
+    cs:
+      overview: Dendrobates tinctorius je malá denní žába vlhkého tropického pralesa. Dospělci měří od
+        čenichu ke kloace asi 3–4,5 cm. Většinu času tráví na zemi. V zajetí se dožívá kolem 10 let.
+      housing: Páru dej dno aspoň zhruba 50 × 50 cm a výšku kolem 50 cm. Terárium hustě osázej a přidej
+        mělkou misku s vodou.
+      climate: Ve dne drž 22–27 °C, v noci 18–21 °C. Vlhkost drž na 80–100 % a pravidelně roš. Zdroje
+        doporučují UV osvětlení.
+      diet: Krm drobným živým hmyzem, hlavně octomilkami a chvostoskoky, a přidej mikrocvrčky. Mladé žabky
+        krm denně, dospělce zhruba obden.
+      substrate: Substrát drž vlhký. Navrch se hodí mech.
+      handling: Ber je jako zvířata na koukání a manipuluj s nimi co nejméně. Odchované žáby ztrácejí
+        kožní jedy, které divoké žáby získávají z potravy.
+      health: 'Žáby odchované v zajetí nejsou jedovaté: divoké si jed tvoří z hmyzu, který v pralese jedí.
+        Za dvěma častými potížemi stojí strava: bez doplňku s hotovým vitaminem A se u dospělců může objevit
+        syndrom krátkého jazyka, kdy žába jazykem nechytí potravu, a u žabek syndrom tenkých nohou. Vyskytuje
+        se i chytridiomykóza a bakteriální nebo plísňové infekce kůže, takže nemocnou žábu vezmi k veterináři.
+        Teplotu drž pod zhruba 27 °C, protože tyto žáby velmi špatně snášejí horko, a často rosi, protože
+        žába v suchu rychle vysychá.'
+      breeding: Snůšky jsou malé, obvykle 2–6 vajec. Pulci se líhnou za 14–18 dní a rodič je na zádech
+        odnese do vody. Pulci se promění v žabky asi za 10–12 týdnů.
+    en:
+      overview: The dyeing poison frog is a small, diurnal frog of humid tropical forest. Adults measure
+        about 3–4.5 cm from snout to vent. It spends most of its time on the ground. In captivity it lives
+        around 10 years.
+      housing: A pair needs a floor of at least about 50 × 50 cm and about 50 cm of height. Plant the
+        tank densely and add a shallow water dish.
+      climate: Keep the tank at 22–27 °C by day and 18–21 °C at night. Keep humidity at 80–100 % and mist
+        regularly. Sources recommend UV lighting.
+      diet: Feed small live insects, mainly fruit flies and springtails, plus pinhead crickets. Feed froglets
+        daily and adults about every other day.
+      substrate: Keep the substrate damp. Moss works as a top layer.
+      handling: Treat them as animals to watch, not handle, and handle them as little as possible. Captive-bred
+        frogs lose the skin toxins that wild frogs get from their prey.
+      health: 'Captive-bred frogs are not toxic: wild frogs build their poison from the rainforest insects
+        they eat. Diet is behind two common problems: without a supplement that contains preformed vitamin
+        A, adults can get short tongue syndrome, where the tongue can no longer catch food, and froglets
+        can develop spindly leg syndrome. Chytrid fungus and bacterial or fungal skin infections also
+        occur, so take a sick frog to a vet. Keep the tank below about 27 °C, because these frogs are
+        very sensitive to heat, and mist often, because a frog kept too dry quickly dries out.'
+      breeding: Clutches are small, usually 2–6 eggs. The eggs hatch in 14–18 days, and a parent carries
+        the tadpoles on its back to water. Tadpoles turn into froglets in about 10–12 weeks.
+  sources:
+  - title: Animal Diversity Web — Dendrobates tinctorius (James Brown)
+    url: https://animaldiversity.org/accounts/Dendrobates_tinctorius/
+  - title: AmphibiaWeb — Dendrobates tinctorius
+    url: https://amphibiaweb.org/cgi/amphib_query?where-genus=Dendrobates&where-species=tinctorius
+  - title: 'LafeberVet — Basic Information Sheet: Poison Dart Frog (Christal Pollock DVM; family-level,
+      species notes incl. D. azureus = D. tinctorius form)'
+    url: https://lafeber.com/vet/basic-information-poison-dart-frogs/
+  - title: Reptiles Magazine — Poison Dart Frog Care Sheet (Patrick Nabors; dart frogs in general)
+    url: https://reptilesmagazine.com/poison-dart-frog-care-sheet/
+  - title: San Diego Zoo Wildlife Alliance — Poison Frog (family-level)
+    url: https://animals.sandiegozoo.org/animals/poison-frog
+  - title: 'iFauna.cz — Atlas: Pralesnička azurová (Dendrobates tinctorius f. azureus)'
+    url: https://www.ifauna.cz/terarijni-zvirata/atlas/dendrobates-tinctorius-f-azureus
+  - title: ChovZvířat.cz — Pralesnička barvířská
+    url: https://www.chovzvirat.cz/zvire/730-pralesnicka-barvirska/
+  - title: Wikipedia — Dyeing dart frog
+    url: https://en.wikipedia.org/wiki/Dendrobates_tinctorius
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: MŽP — Informace pro veřejnost k provádění Úmluvy CITES
+    url: https://mzp.gov.cz/system/files/2025-03/ODOIMZ-171212_INFO_CITES_pro_verejnost_verze%2012-20180122.pdf
+  - title: MŽP — Záznamy o obchodu a chovu (2025)
+    url: https://mzp.gov.cz/system/files/2025-03/ODOIMZ-Zaznamy_o_obchodu_a_chovu-20250302.pdf
+  - title: Chicago Exotics Animal Hospital — Dart Frog Care
+    url: https://www.exoticpetvet.com/dart-frog-care.html
+  - title: Understory Enterprises — Toxicity of Dart Frogs
+    url: https://www.understoryenterprises.com/pages/toxicity-of-dart-frogs
+  - title: NEHERP — Dendrobates tinctorius Care & Breeding
+    url: https://www.neherpetoculture.com/tinctoriuscaresheet
+  - title: Josh's Frogs — Dendrobates tinctorius 'Azureus' care sheet
+    url: https://joshsfrogs.com/care-sheet/dendrobates-tinctorius-azureus
+  - title: Black Jungle Terrarium Supply — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+  - title: MSD Veterinary Manual — Noninfectious Disorders of Amphibians
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/amphibians/noninfectious-disorders-of-amphibians
+- code: brachypelma_hamorii
+  latin: Brachypelma hamorii
+  uid_prefix: BH
+  group: invertebrate
+  name:
+    en: Mexican red-knee tarantula
+    cs: Brachypelma hamorii
+  feed_interval_juvenile_days: 4
+  feed_interval_adult_days: 7
+  adult_length_mm_min: 127
+  adult_length_mm_max: 150
+  lifespan_years_typical: 20
+  lifespan_years_max: 30
+  uvb: none
+  experience: beginner
+  sheds: true
+  cites: ii
+  eu_annex: none
+  legal:
+    cs: 'CITES příloha II: všechny druhy rodu Brachypelma jsou v ní zapsány (od let 1994/95).'
+    en: 'CITES Appendix II: all Brachypelma species are listed (since 1994/95).'
+  care:
+    cs:
+      overview: Zemní sklípkan ze západního Mexika (státy Colima, Jalisco a Michoacán). Desítky let se
+        v chovech prodával jako Brachypelma smithi; v roce 2017 Mendoza a Francke ukázali, že zvířata
+        prodávaná pod tímto jménem jsou většinou B. hamorii. Rozpětí nohou je asi 13–15 cm. Roste pomalu;
+        samice se dožívají 20–30 let, samci mnohem méně. Je klidný a patří ke klasickým druhům pro začátečníky.
+      housing: Dospělému jedinci dej aspoň asi 30 × 30 cm plochy dna. Sklípkani jsou křehcí a pád je může
+        vážně zranit nebo zabít. Dej mu úkryt (kus korku nebo půlkmen) a mělkou misku s vodou, která je
+        vždy plná.
+      climate: Drž teplotu 22–27 °C. Když potřebuješ přitápět, dej topnou podložku na bok nebo zadní stěnu
+        terária, nikdy pod dno. Substrát nech převážně suchý a misku s vodou plnou. Speciální osvětlení
+        ani UVB nepotřebuje.
+      diet: Krm hmyzem – cvrčky, šváby nebo sarančaty – menším, než je tělo pavouka. Dospělce krm zhruba
+        jednou týdně, mláďata asi dvakrát týdně. Nesežranou kořist do druhého dne odstraň. Dospělci dokážou
+        týdny i měsíce hladovět, hlavně před svlékáním; to je normální.
+      substrate: Použij asi 5 cm suchého kokosového substrátu nebo rašeliny či zeminy bez hnojiv. Je to
+        hrabavý druh, ale v zajetí často sedí venku.
+      handling: 'Když ho vyrušíš, vykopává ze zadečku žahavé chloupky, které dráždí kůži. Kousnutí bolí,
+        ale jed je slabý. Do ruky ho neber: sklípkani jsou křehcí a pád může být smrtelný.'
+      health: Před svlékáním přestává žrát; odstraň z terária živou kořist a neruš ho. Po svlékání ho
+        aspoň 7 dní nekrm, dokud mu neztvrdnou klepítka. Potíže při svlékání (uvíznutí ve staré kůži)
+        se stávají.
+      breeding: V zajetí se odchovává. Po páření samice upřede kokon s několika stovkami vajec a mláďata
+        se líhnou zhruba po 2–3 měsících. Samice dospívají až za několik let.
+    en:
+      overview: A terrestrial tarantula from western Mexico (Colima, Jalisco, Michoacán). For decades
+        the hobby sold it as Brachypelma smithi; in 2017 Mendoza & Francke showed that the animals sold
+        under that name were largely B. hamorii. Leg span is about 13–15 cm. It grows slowly; females
+        live 20–30 years, males much less. It is calm and a classic beginner species.
+      housing: Give an adult at least about 30 × 30 cm of floor. Tarantulas are fragile and a fall can
+        seriously injure or kill them. Provide a hide (cork bark or a half-log) and a shallow water dish
+        that is always full.
+      climate: Keep it at 22–27 °C. If you need extra heat, put a heat mat on the side or back of the
+        enclosure, never underneath. Keep the substrate mostly dry and the water dish full. It needs no
+        special lighting and no UVB.
+      diet: Feed insects such as crickets, roaches or locusts, smaller than the spider's body. Offer food
+        about once a week to adults and about twice a week to spiderlings. Remove uneaten prey within
+        a day. Adults can fast for weeks or months, especially before a moult; this is normal.
+      substrate: Use about 5 cm of dry coconut fibre, or fertiliser-free peat or soil. It is a burrowing
+        species, but in captivity it often sits in the open.
+      handling: 'When disturbed it kicks urticating hairs from its abdomen, which irritate the skin. The
+        bite is painful but the venom is mild. Avoid handling: tarantulas are fragile and a fall can be
+        fatal.'
+      health: Before a moult it stops eating; remove any live prey and do not disturb it. Do not feed
+        for at least 7 days after the moult, until the fangs have hardened. Moulting problems (a stuck
+        moult) do occur.
+      breeding: It is bred in captivity. After mating the female spins an egg sac with several hundred
+        eggs, and the spiderlings hatch after roughly 2–3 months. Females take several years to mature.
+  sources:
+  - title: 'Wikipedia — Brachypelma hamorii (cites Mendoza & Francke 2017, Invertebrate Systematics 31:
+      157–179)'
+    url: https://en.wikipedia.org/wiki/Brachypelma_hamorii
+  - title: Animal Diversity Web — Brachypelma smithi (pre-2017 account; covers the hobby 'smithi')
+    url: https://animaldiversity.org/accounts/Brachypelma_smithi/
+  - title: Species+ (UNEP-WCMC / CITES Secretariat) — Brachypelma hamorii
+    url: https://speciesplus.net/api/v1/taxon_concepts/3875
+  - title: British Tarantula Society — Basic guide to keeping
+    url: https://www.thebts.co.uk/basic-guide-to-keeping/
+  - title: British Tarantula Society — Feeding (same org as 4)
+    url: https://www.thebts.co.uk/feeding/
+  - title: Chicago Exotics Animal Hospital — Tarantula care (basic)
+    url: https://www.exoticpetvet.com/tarantula-care---basic.html
+  - title: Giant Spiders (Guy Tansley) — Brachypelma spp.
+    url: https://www.giantspiders.com/species/brachypelma-spp/
+  - title: Giant Spiders — Food & water; Heating & humidity (same site as 7)
+    url: https://www.giantspiders.com/captive-care/food-water/
+  - title: Tom's Big Spiders (Tom Moran) — B. smithi/hamorii husbandry notes
+    url: https://tomsbigspiders.com/2014/05/25/b-smithi-mexican-redknee-a-tarantula-icon/
+  - title: Tom's Big Spiders — Best tarantula species for beginners (same author as 9)
+    url: https://tomsbigspiders.com/2014/11/09/the-best-tarantula-species-for-beginners/
+  - title: Tarantula Guide — Mexican Red Knee Tarantula
+    url: https://www.tarantulaguide.com/tarantulas/mexican-red-knee-tarantula/
+  - title: ChovZvířat.cz — Sklípkan Smithův (Brachypelma smithi)
+    url: https://www.chovzvirat.cz/zvire/585-sklipkan-smithuv/
+  - title: Tarantupedia — Brachypelma hamorii
+    url: https://www.tarantupedia.com/theraphosinae/brachypelma/brachypelma-hamorii
+  - title: British Tarantula Society — Egg sac FAQ (same org as 4)
+    url: https://www.thebts.co.uk/tarantula-faq/egg-sac/
+- code: caribena_versicolor
+  latin: Caribena versicolor
+  uid_prefix: CV
+  group: invertebrate
+  name:
+    en: Antilles pinktoe tarantula
+    cs: Sklípkan barvoměnný
+  feed_interval_juvenile_days: 4
+  feed_interval_adult_days: 7
+  uvb: none
+  experience: intermediate
+  sheds: true
+  cites: iii
+  eu_annex: c
+  legal:
+    cs: Druh je od 11. ledna 2023 zapsaný v příloze III CITES na žádost Evropské unie a v příloze C nařízení
+      Rady (ES) č. 338/97. Dovoz do EU vyžaduje oznámení o dovozu a doklady ze země původu; chov a prodej
+      zvířat odchovaných v EU povolení CITES nepotřebuje, ale měj doklad o legálním původu.
+    en: Listed in CITES Appendix III at the request of the European Union (since 11 January 2023) and
+      in Annex C of Council Regulation (EC) No 338/97. Bringing animals into the EU needs an import notification
+      and papers from the country of origin; keeping or selling captive-bred animals inside the EU needs
+      no CITES permit, but keep proof of legal origin.
+  care:
+    cs:
+      overview: Stromový sklípkan z ostrova Martinik v Malých Antilách. Dlouho byl znám jako Avicularia
+        versicolor, v roce 2017 byl přeřazen do nového rodu Caribena. Mláďata jsou zářivě modrá; dospělci
+        mají zelenou hlavohruď, červený zadeček a růžové konce nohou. Obvykle je klidný. Pro úplné začátečníky
+        není ideální, hlavně proto, že potřebuje velmi dobré větrání.
+      housing: 'Použij vysoké terárium: výška je důležitější než plocha dna. Dospělci dej aspoň zhruba
+        20 × 20 cm dna a 30 cm výšky, malému mláděti asi 10 × 10 × 18 cm. Nahoru dej korkovou kůru a rostliny,
+        kde si spřede pavučinový úkryt. Nezbytné je příčné větrání: větrací otvory dole na přední nebo
+        boční stěně i nahoře. Terárium s dvířky vepředu umožní údržbu bez trhání pavučiny.'
+      climate: Drž teplotu 22–27 °C. Vyhni se dusnému, stojatému vzduchu. Misku s vodou měj vždy plnou
+        a jednou až dvakrát týdně lehce postříkej část pavučiny nebo stěny.
+      diet: Krm cvrčky nebo šváby menšími, než je tělo pavouka. Dospělce krm zhruba jednou týdně, mláďata
+        asi dvakrát týdně. Nesežranou kořist do druhého dne odstraň.
+      substrate: Na dno dej vrstvu rašeliny nebo zeminy.
+      handling: 'Do ruky ho neber: sklípkani jsou křehcí a pád může být smrtelný. Jako ostatní američtí
+        sklípkani má žahavé chloupky, které dráždí kůži.'
+      health: Před svlékáním přestává žrát; odstraň z terária živou kořist a neruš ho. Po svlékání ho
+        aspoň 7 dní nekrm. Hlavním rizikem v chovu tohoto druhu je špatné větrání.
+      breeding: V zajetí se snadno rozmnožuje a mláďata z odchovu jsou běžně k dostání. Dospělá samice
+        vytváří kokon s vajíčky.
+    en:
+      overview: An arboreal tarantula from Martinique in the Lesser Antilles. Long known as Avicularia
+        versicolor, it was moved to the new genus Caribena in 2017. Spiderlings are bright blue; adults
+        have a green carapace, a red abdomen and pink toes. It is usually calm. It is not ideal for complete
+        beginners, mainly because it needs very good ventilation.
+      housing: 'Use a tall enclosure: height matters more than floor. For an adult give at least about
+        20 × 20 cm of floor and 30 cm of height, for a small juvenile about 10 × 10 × 18 cm. Put cork
+        bark and plants high up for it to web a retreat. Strong cross-ventilation is essential: vents
+        low on the front or sides as well as in the top. A front-opening enclosure lets you work without
+        tearing the web.'
+      climate: Keep it at 22–27 °C. Avoid stuffy, stagnant air. Keep the water dish full and lightly mist
+        part of the web or wall once or twice a week.
+      diet: Feed crickets or roaches smaller than the spider's body. Offer adults food about once a week
+        and spiderlings about twice a week. Remove uneaten prey within a day.
+      substrate: Put a layer of peat or topsoil on the floor.
+      handling: 'Avoid handling: tarantulas are fragile and a fall can be fatal. Like other New World
+        tarantulas it has urticating hairs that irritate the skin.'
+      health: Before a moult it stops eating; remove any live prey and do not disturb it. Do not feed
+        for at least 7 days after the moult. Poor ventilation is the main husbandry risk for this species.
+      breeding: It breeds readily in captivity, and captive-bred spiderlings are widely available. The
+        mature female produces an egg sac.
+  sources:
+  - title: Wikipedia — Caribena versicolor (Antilles pinktoe tarantula)
+    url: https://en.wikipedia.org/wiki/Caribena_versicolor
+  - title: 'Fukushima & Bertani 2017, ZooKeys 659: 1–185 — Taxonomic revision of Avicularia, new genus
+      Caribena (abstract only)'
+    url: https://doi.org/10.3897/zookeys.659.10717
+  - title: Tarantupedia — Caribena versicolor
+    url: https://www.tarantupedia.com/aviculariinae/caribena/caribena-versicolor
+  - title: Species+ (UNEP-WCMC / CITES Secretariat) — Caribena versicolor
+    url: https://speciesplus.net/api/v1/taxon_concepts/100331
+  - title: Chicago Exotics Animal Hospital — Tarantula care (basic), incl. Caribena versicolor notes
+    url: https://www.exoticpetvet.com/tarantula-care---basic.html
+  - title: Tom's Big Spiders (Tom Moran) — Caribena versicolor, the Martinique pinktoe
+    url: https://tomsbigspiders.com/2019/08/02/caribena-versicolor-the-martinique-pinktoe/
+  - title: Tom's Big Spiders — Best tarantula species for beginners (same author as 6)
+    url: https://tomsbigspiders.com/2014/11/09/the-best-tarantula-species-for-beginners/
+  - title: Giant Spiders (Guy Tansley) — Caribena spp.
+    url: https://www.giantspiders.com/species/caribena-spp/
+  - title: Giant Spiders — Heating & humidity (same site as 8)
+    url: https://www.giantspiders.com/captive-care/heating-humidity/
+  - title: Giant Spiders — Food & water (same site as 8)
+    url: https://www.giantspiders.com/captive-care/food-water/
+  - title: British Tarantula Society — Basic guide to keeping
+    url: https://www.thebts.co.uk/basic-guide-to-keeping/
+  - title: British Tarantula Society — Feeding (same org as 11)
+    url: https://www.thebts.co.uk/feeding/
+  - title: British Tarantula Society — Egg sac FAQ (same org as 11)
+    url: https://www.thebts.co.uk/tarantula-faq/egg-sac/
+  - title: Wikipédia (fr) — Caribena versicolor
+    url: https://fr.wikipedia.org/wiki/Caribena_versicolor
+  - title: Spoodoire — Caribena versicolor Care Guide
+    url: https://spoodoire.uk/species/caribena-versicolor/
+  - title: Marshall Arachnids — Caribena versicolor care guide
+    url: https://marshallarachnids.com/pages/caribena-versicolor-care-guide
+  - title: CITES Notification to the Parties 2023/052 — Caribena versicolor in Appendix III
+    url: https://cites.org/sites/default/files/notifications/E-Notif-2023-052.pdf
+  - title: Species+ (UNEP-WCMC) — Caribena versicolor
+    url: https://speciesplus.net/species#/taxon_concepts/100331/legal
+  - title: Commission Regulation (EU) 2026/1383 amending Council Regulation (EC) No 338/97
+    url: https://eur-lex.europa.eu/eli/reg/2026/1383/oj/eng
+- code: pandinus_imperator
+  latin: Pandinus imperator
+  uid_prefix: PI
+  group: invertebrate
+  name:
+    en: Emperor scorpion
+    cs: Veleštír obrovský
+  feed_interval_juvenile_days: 3
+  feed_interval_adult_days: 7
+  adult_length_mm_min: 150
+  adult_length_mm_max: 200
+  adult_weight_g_max: 30
+  lifespan_years_typical: 6
+  lifespan_years_max: 8
+  activity: nocturnal
+  uvb: none
+  brumation: none
+  experience: beginner
+  sheds: true
+  cites: ii
+  eu_annex: b
+  legal:
+    cs: 'Druh je od 16. 2. 1995 v příloze II CITES a v příloze B nařízení Rady (ES) č. 338/97. Bezobratlí
+      jsou v ČR z registrační povinnosti podle § 23 zákona č. 100/2004 Sb. vyjmutí. Ta se týká živých
+      savců, ptáků a plazů z přílohy A a několika vyjmenovaných obratlovců z přílohy B. Schovej si doklady
+      o koupi: na výzvu ČIŽP nebo celní správy musíš prokázat legální původ zvířete.'
+    en: 'Listed in CITES Appendix II since 16 February 1995 and in Annex B of Council Regulation (EC)
+      No 338/97. In Czechia invertebrates are exempt from registration under § 23 of Act No. 100/2004
+      Coll. That duty covers live Annex A mammals, birds and reptiles and a few named Annex B vertebrates.
+      Keep your purchase documents: if the Czech Environmental Inspectorate or customs asks, you must
+      prove the animal''s legal origin.'
+  care:
+    cs:
+      overview: Pandinus imperator je velký černý štír z vlhkých pralesů západní Afriky. Patří k největším
+        štírům vůbec, obvykle měří 15–20 cm. Je aktivní hlavně v noci. Je zapsaný v příloze II CITES a
+        v příloze B nařízení EU 338/97. Díky klidné povaze a slabému jedu bývá prvním štírem začínajících
+        chovatelů.
+      housing: Jednomu dospělci stačí nádrž o objemu aspoň 10 galonů, tedy dno zhruba 50 × 25 cm, s dobře
+        zavíratelným víkem. Nasyp aspoň 10 cm substrátu, aby si mohl vyhrabat noru. Dej mu aspoň jeden
+        těsný úkryt, třeba z korkové kůry, a mělkou misku s vodou, která musí být pořád plná. Bezpečnější
+        je chovat štíry jednotlivě. Skupina potřebuje velké terárium, víc úkrytů a dost potravy, jinak
+        hrozí kanibalismus.
+      climate: Přes den drž v teráriu 24–28 °C, v noci 20–22 °C a relativní vlhkost 75–80 %. Část terária
+        vyhřívej topnou podložkou nebo keramickým zářičem s termostatem, aby si štír mohl vybrat teplejší
+        nebo chladnější místo. Substrát udržuj vlhký, ale ne rozbahněný ani plesnivý. UVB nepotřebuje.
+      diet: Krm cvrčky, šváby nebo sarančata. Mouční červy a larvy potemníka brazilského dávej jen občas.
+        Mláďata krm každé 2–3 dny, dospělce zhruba jednou týdně a interval uprav podle kondice. Kořist
+        má být menší než štír. Krmný hmyz předem vykrm a kolem svlékání vyndej živou kořist z terária.
+      substrate: Hodí se kokosový substrát, zemina bez pesticidů, rašelina nebo jejich směs. Nasyp aspoň
+        10 cm, aby si štír mohl vyhrabat noru, a spodní vrstvu udržuj vlhkou.
+      handling: Manipulaci se raději vyhni. Když ho musíš přemístit, použij dlouhou pinzetu s měkkými
+        hroty nebo nádobku. Spíš štípne klepety, než aby bodl, a bodnutí dospělce se obvykle přirovnává
+        k včelímu žihadlu. Lidé alergičtí na bodnutí hmyzem mohou reagovat silněji. Pád ho může zranit.
+      health: Nejčastější problémy jsou pády a nepovedené svlékání u mláďat. Mláďata se do dospělosti
+        několikrát svlékají. Před svlékáním odmítají potravu a během něj je nech úplně v klidu. Po svlékání
+        je nový pancíř několik dní měkký, takže dokud neztvrdne, nedávej mu živou kořist. Miska s vodou
+        musí být pořád plná.
+      breeding: Veleštír je živorodý. Po březosti dlouhé zhruba 7–9 měsíců samice porodí asi 10–30 mláďat.
+        Mláďata se pak zhruba dva týdny i déle nechávají nosit na hřbetě matky. Samice a mláďata můžou
+        v té době zůstat pohromadě.
+    en:
+      overview: Pandinus imperator is a large black scorpion from the humid forests of West Africa. It
+        is one of the largest scorpions, usually 15–20 cm long. It is active mainly at night. It is listed
+        in CITES Appendix II and EU Annex B. Its calm temperament and mild venom make it a common first
+        scorpion.
+      housing: One adult needs a tank of at least 10 gallons (a floor of about 50 × 25 cm) with a secure
+        lid. Give it at least 10 cm of substrate so it can burrow, at least one tight hide such as cork
+        bark, and a shallow water dish that is always full. Keeping scorpions singly is safer. A group
+        needs a large enclosure, several hides and plenty of food, or cannibalism can happen.
+      climate: Keep the enclosure at 24–28 °C by day and 20–22 °C at night, with 75–80 % relative humidity.
+        Heat part of the enclosure with a heat mat or ceramic heat emitter on a thermostat so the scorpion
+        can move between warmer and cooler spots. Keep the substrate damp but not soaked or mouldy. It
+        needs no UVB.
+      diet: Feed crickets, roaches or locusts. Give mealworms and superworms only now and then. Feed juveniles
+        every 2–3 days and adults about once a week, and adjust to body condition. Prey should be smaller
+        than the scorpion. Gut-load feeder insects beforehand, and take live prey out of the enclosure
+        around a moult.
+      substrate: Coco fibre, pesticide-free topsoil, peat or a mix of these all work. Fill it at least
+        10 cm deep so the scorpion can dig a burrow, and keep the lower layer damp.
+      handling: Avoid handling where you can. To move it, use long soft-tipped forceps or a container.
+        It is more likely to pinch than to sting, and an adult's sting is usually compared to a bee sting.
+        People who are allergic to stings can react more strongly. A fall can injure it.
+      health: The most common problems are falls and failed moults in juveniles. Juveniles moult several
+        times before adulthood. Before a moult they refuse food, and during it they must be left completely
+        alone. For several days after a moult the new exoskeleton is soft, so do not offer live prey until
+        it hardens. Keep the water dish full at all times.
+      breeding: The species gives birth to live young. After about 7–9 months of gestation the female
+        gives birth to roughly 10–30 young. The young ride on the mother's back for about two weeks or
+        longer. Mother and young can stay together during this period.
+  sources:
+  - title: Animal Diversity Web — Pandinus imperator
+    url: https://animaldiversity.org/accounts/Pandinus_imperator/
+  - title: Tree of Life Exotic Pet Medical Center — Emperor Scorpion Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/invertebrates/emperor-scorpion-care
+  - title: The Tarantula Collective — Pandinus imperator care sheet
+    url: https://www.thetarantulacollective.com/caresheets/emperor-scorpion
+  - title: The Bio Dude — Emperor Scorpion Care Sheet (same author as 3, counted once)
+    url: https://www.thebiodude.com/blogs/arachnid-caresheets/emperor-scorpion-care-sheet-and-bioactive-maintenance
+  - title: Amateur Entomologists' Society — Scorpion caresheet
+    url: https://www.amentsoc.org/insects/caresheets/scorpions.html
+  - title: University of Kentucky Entomology — Emperor Scorpion
+    url: https://entomology.mgcafe.uky.edu/content/emperor-scorpion
+  - title: Wikipedia — Emperor scorpion
+    url: https://en.wikipedia.org/wiki/Emperor_scorpion
+  - title: CITES — Emperor Scorpion (species gallery; Appendix II since 16/02/1995)
+    url: https://cites.org/eng/gallery/species/invertibrate/emperor_scorpion.html
+  - title: JNCC Report 626 — UK wildlife trade report (P. imperator as Appendix II / Annex B)
+    url: https://data.jncc.gov.uk/data/3181e8bd-3f5c-4073-84d2-9e7ecfd94350/JNCC-Report-626-Rev1-WEB.pdf
+  - title: Commission Implementing Regulation (EU) 2019/1587 — Annex B species import suspensions (WTO
+      copy)
+    url: https://www.importlicensing.wto.org/sites/default/files/members/165/CI%20Regulation%20No.1587_2019%20-%20Species%20of%20wild%20fauna%20and%20flora_24.09.2019.pdf
+  - title: BioLib.cz — Pandinus imperator (veleštír obrovský) [page title only, site served a traffic
+      block]
+    url: https://www.biolib.cz/cz/taxontree/id132427/
+  - title: ChovZvířat.cz — Veleštír obrovský (Pandinus imperator)
+    url: https://www.chovzvirat.cz/zvire/567-velestir-obrovsky/
+  - title: iFauna.cz — Veleštír obrovský – Pandinus imperator
+    url: https://www.ifauna.cz/clanky/624-velestir-obrovsky-pandinus-imperator.html
+  - title: iFauna.cz — Pandinus imperator – veleštír císařský (same publisher as 13)
+    url: https://www.ifauna.cz/clanky/2026-pandinus-imperator-velestir-cisarsky.html
+  - title: Dubia.com (shop) — Emperor Scorpion Care Sheet
+    url: https://dubiaroaches.com/blogs/invert-care/emperor-scorpion-care-sheet
+  - title: Grimoire Exotics (shop) — Pandinus imperator care guide
+    url: https://www.grimoireexotics.com/post/pandinus-imperator-emperor-scorpion-care-guide
+  - title: Reptile Centre (shop) — Emperor Scorpion care sheet
+    url: https://www.reptilecentre.com/pages/info-emperor-scorpion-care-sheet
+  - title: Celní správa ČR — Informace pro veřejnost k provádění CITES
+    url: https://celnisprava.gov.cz/cz/dalsi-kompetence/ochrana-spolecnosti-a-zivotniho-prostredi/Documents/CITES/INFO_CITES_ver.pdf
+  - title: EnviWeb — Registrace exemplářů CITES
+    url: https://www.enviweb.cz/95879
+  - title: ČIŽP — V jakých situacích se na nás můžete obrátit (CITES)
+    url: https://www.cizp.gov.cz/obratte-se-na-nas/v-jakych-situacich-se-na-nas-muzete-obratit/v-jakych-situacich-se-na-nas-muzete-3
+- code: lissachatina_fulica
+  latin: Lissachatina fulica
+  uid_prefix: LF
+  group: invertebrate
+  name:
+    en: Giant African land snail
+    cs: Achatina žravá
+  feed_interval_juvenile_days: 2
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 150
+  adult_length_mm_max: 200
+  lifespan_years_typical: 5
+  lifespan_years_max: 10
+  activity: nocturnal
+  uvb: none
+  brumation: none
+  experience: beginner
+  sheds: false
+  incubation_days_min: 10
+  incubation_days_max: 21
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Druh není na unijním seznamu invazních nepůvodních druhů (nařízení EU č. 1143/2014, seznam po
+      aktualizaci z roku 2025). Omezení chovu, množení, prodeje a vypouštění podle tohoto nařízení platí
+      jen pro druhy na seznamu, takže chov tohoto šneka v ČR neomezuje. Je ale na seznamu „100 nejhorších
+      invazních druhů světa“ a v několika státech je karanténním škůdcem, mimo jiné v USA, kde je jeho
+      držení zakázané. Šneky ani vajíčka nikdy nevypouštěj ven.
+    en: Not on the EU list of invasive alien species of Union concern (Regulation (EU) No 1143/2014, list
+      as updated in 2025). That regulation's restrictions on keeping, breeding, selling and releasing
+      apply only to listed species, so it does not restrict keeping this snail in Czechia. It is on the
+      '100 of the World's Worst Invasive Alien Species' list and is a quarantine pest in several countries,
+      including the USA, where possession is prohibited. Never release snails or eggs outdoors.
+  care:
+    cs:
+      overview: Lissachatina fulica, v obchodech dlouho prodávaná jako Achatina fulica, je obří africký
+        suchozemský plž, jehož ulita dorůstá 15–20 cm. Je aktivní v noci, žere rostlinnou potravu a je
+        hermafrodit, takže dva společně chovaní šneci se začnou množit. Je na seznamu „100 nejhorších
+        invazních druhů světa“ a v některých zemích, třeba v USA, je zakázaná. Na unijním seznamu invazních
+        druhů EU není. Chov je nenáročný.
+      housing: Jednomu až dvěma dospělým šnekům stačí terárium zhruba 50 × 30 × 30 cm. Veterinární škola
+        RVC doporučuje pro dva šneky 60 × 45 × 40 cm. Použij skleněnou nebo plastovou nádrž s dobře doléhajícím
+        větraným víkem. Vynech tvrdé kameny a keramiku, o které si šnek může rozbít ulitu, a dej mu lehké
+        dekorace, třeba korkovou kůru. Vodu podávej jen ve velmi mělké misce, hluboké pár milimetrů, aby
+        se v ní malí šneci neutopili.
+      climate: Drž teplotu kolem 21–24 °C a relativní vlhkost 75–90 %. Vlhkost udržuj rosením a vlhkým
+        substrátem. Když je moc sucho, chladno nebo horko, šnek se zapečetí v ulitě a upadne do strnulosti.
+        Pokud do místnosti svítí denní světlo, žádné další osvětlení nepotřebuje.
+      diet: 'Základ tvoří listová zelenina a zelenina: salát, kapusta, pampeliška, okurka, mrkev, dýně
+        nebo cuketa. Ovoce dávej jen občas. Sépiovou kost měj v teráriu pořád jako zdroj vápníku pro ulitu;
+        poslouží i drcené, tepelně ošetřené vaječné skořápky. Nikdy nedávej nic slaného, citrusy, cibuli
+        ani česnek. Čerstvou potravu dávej obden a zbytky odstraň do 24 hodin.'
+      substrate: Použij kokosový substrát, vlhký, ale ne rozbředlý, a tak hluboký, aby se do něj šnek
+        celý zahrabal. Jde použít i zemina bez hnojiv a pesticidů, ne ale zahradní hlína. Písku, dřevěným
+        štěpkám a ostré kůře se vyhni.
+      handling: Namoč si ruce a podeber šneka prstem pod nohou. Netahej ho za ulitu. Po každém kontaktu
+        si umyj ruce mýdlem. Divocí jedinci tohoto druhu můžou přenášet parazita Angiostrongylus cantonensis,
+        který u lidí způsobuje zánět mozkových blan.
+      health: Nejčastěji jde o poškozenou ulitu po pádu nebo nárazu do něčeho tvrdého a o vysychání. Když
+        se šnek zapečetí v ulitě, protože je mu moc sucho nebo zima, uprav vlhkost a teplotu. Zbytky potravy
+        odstraňuj denně a substrát pravidelně měň.
+      breeding: Šneci jsou hermafrodité, ale k páření potřebují partnera. Zhruba od šesti měsíců věku
+        kladou do substrátu snůšky asi 100–400 vajec a mláďata se líhnou po 10–21 dnech. Nechtěná vajíčka
+        zmraz a šneky ani vajíčka nikdy nevypouštěj ven.
+    en:
+      overview: Lissachatina fulica, long sold as Achatina fulica, is a giant African land snail whose
+        shell grows to 15–20 cm. It is a nocturnal plant-eater and a hermaphrodite, so two snails kept
+        together will breed. It is on the '100 of the World's Worst Invasive Alien Species' list and is
+        banned in some countries, including the USA. It is not on the EU list of invasive species of Union
+        concern. It is easy to keep.
+      housing: One or two adults need at least about 50 × 30 × 30 cm. The RVC recommends 60 × 45 × 40
+        cm for two snails. Use a glass or plastic tank with a secure, ventilated lid. Leave out hard stones
+        and ceramics that can crack a shell, and use light decor such as cork bark. Give water only in
+        a very shallow dish, a few millimetres deep, so small snails cannot drown.
+      climate: Keep it at about 21–24 °C with 75–90 % relative humidity, kept up by misting and a damp
+        substrate. If it gets too dry, too cold or too hot, the snail seals itself into its shell and
+        goes dormant. It needs no extra lighting in a room that gets daylight.
+      diet: Feed mainly leafy greens and vegetables such as lettuce, kale, dandelion, cucumber, carrot,
+        squash or courgette. Give fruit only occasionally. Keep cuttlebone in the tank at all times as
+        a calcium source for the shell; crushed, heat-treated eggshell also works. Never give anything
+        salty, citrus, onion or garlic. Offer fresh food every other day and remove leftovers within 24
+        hours.
+      substrate: Use coco fibre that is moist but not soggy, deep enough for the snail to bury itself.
+        Topsoil with no fertiliser or pesticides is also usable, but garden soil is not. Avoid sand, wood
+        chips and sharp bark.
+      handling: Wet your hands and slide a finger under the foot. Do not pull on the shell. Wash your
+        hands with soap after every contact. Wild snails of this species can carry rat lungworm (Angiostrongylus
+        cantonensis), which can cause meningitis in people.
+      health: The usual problems are a damaged shell after a fall or a knock against something hard, and
+        drying out. If the snail seals itself in its shell because it is too dry or cold, correct the
+        humidity and temperature. Remove leftovers every day and change the substrate regularly.
+      breeding: Snails are hermaphrodites but need a partner to mate. From about six months of age they
+        lay clutches of roughly 100–400 eggs in the substrate, which hatch after 10–21 days. Freeze unwanted
+        eggs, and never release snails or eggs outdoors.
+  sources:
+  - title: RVC Exotics Service (Beaumont Sainsbury Animal Hospital) — Giant African land snail factsheet
+      2023
+    url: https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Giant%20african%20land%20snail%202023%20vb.pdf
+  - title: Animal Diversity Web — Achatina fulica
+    url: https://animaldiversity.org/accounts/Achatina_fulica/
+  - title: Wikipedia — Lissachatina fulica
+    url: https://en.wikipedia.org/wiki/Lissachatina_fulica
+  - title: BioLib.cz — Lissachatina fulica (achatina žravá) [page title only, site served a traffic block]
+    url: https://www.biolib.cz/cz/taxon/id1347749/
+  - title: Poradna.net (tera) — Achatina žravá [title only]
+    url: https://tera.poradna.net/questions/2114948-achatina-zrava
+  - title: 'TeraSvět.cz (shop blog) — Oblovka žravá: vše o chovu afrického šneka'
+    url: https://www.terasvet.cz/blog/oblovka-zrava--vse-o-chovu-africkeho-sneka/
+  - title: iFauna.cz — Achatina fulica
+    url: https://www.ifauna.cz/clanky/3613-achatina-fulica.html
+  - title: Terarka.net — Chováme achatiny
+    url: https://terarka.net/clanky/27-chovame-achatiny
+  - title: Reptile Centre (shop) — African Land Snail care sheet
+    url: https://www.reptilecentre.com/pages/info-african-land-snail-care-sheet
+  - title: 'Shrimp and Snail Breeder — Giant African Land Snails: care, diet and breeding'
+    url: https://aquariumbreeder.com/giant-african-land-snails-detailed-guide-care-diet-and-breeding/
+  - title: Invertebrate Supplies (shop) — Giant African Land Snail Care
+    url: https://www.invertebratesupplies.co.uk/post/giant-african-land-snail-care
+  - title: ISSG Global Invasive Species Database — Achatina fulica (100 of the World's Worst)
+    url: http://www.iucngisd.org/gisd/species.php?sc=64
+  - title: EPPO Global Database — Lissachatina fulica (ACHAFU) categorization
+    url: https://gd.eppo.int/taxon/ACHAFU/categorization
+  - title: Wikipedia — List of invasive alien species of Union concern
+    url: https://en.wikipedia.org/wiki/List_of_invasive_alien_species_of_Union_concern
+  - title: DAERA Northern Ireland — EU invasive alien species (list of 7 Aug 2025)
+    url: https://www.daera-ni.gov.uk/articles/eu-invasive-alien-species
+  - title: Species+ (UNEP-WCMC) — no CITES or EU listing for Lissachatina or Achatina
+    url: https://speciesplus.net/species#/taxon_concepts?taxonomy=cites_eu&taxon_concepts_ids=&geo_entities_ids=&geo_entity_scope=cites&page=1&taxon_concept_query=Achatina
+  - title: Implementing Regulation (EU) 2016/1141, consolidated 07.08.2025 — Union list of invasive alien
+      species
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R1141-20250807
+- code: extatosoma_tiaratum
+  latin: Extatosoma tiaratum
+  uid_prefix: ET
+  group: invertebrate
+  name:
+    en: Giant prickly stick insect
+    cs: Strašilka australská
+  feed_interval_juvenile_days: 2
+  feed_interval_adult_days: 2
+  adult_length_mm_min: 120
+  adult_length_mm_max: 150
+  lifespan_years_typical: 1
+  activity: nocturnal
+  brumation: none
+  experience: beginner
+  sheds: true
+  incubation_days_min: 120
+  incubation_days_max: 270
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Není zapsaná v přílohách CITES ani v přílohách nařízení Rady (ES) č. 338/97.
+    en: Not listed in the CITES appendices or in the annexes of Council Regulation (EC) No 338/97.
+  care:
+    cs:
+      overview: Extatosoma tiaratum, anglicky giant prickly stick insect nebo Macleay's spectre, je velká
+        strašilka z východní Austrálie (Queensland a Nový Jižní Wales). Samice jsou mohutné, ostnité a
+        nelétají. Samci jsou štíhlí, mají plně vyvinutá křídla a létají. Je aktivní hlavně v noci a platí
+        za snadno chovatelný druh. Samice se dožívají asi 18 měsíců, samci jen 6–8 měsíců.
+      housing: Terárium musí být vysoké, protože se strašilka při svlékání věší z krmné rostliny dolů.
+        Výška má být aspoň trojnásobek délky dospělce, tedy zhruba 45 cm, a dno aspoň 30 × 30 cm. Můžeš
+        jich chovat víc pohromadě.
+      climate: Vyhovuje jí teplota kolem 23–26 °C a vlhkost asi 60–70 %. Terárium i listy každý den orosi,
+        nejlépe večer, aby strašilky mohly pít kapky vody.
+      diet: Krm čerstvými listy ostružiníku, maliníku, růže, dubu, hlohu nebo eukalyptu; základem bývá
+        ostružiník. Listy vyměňuj každé 2–3 dny.
+      substrate: Strašilky žijí na krmných rostlinách, takže dno je důležité hlavně kvůli vajíčkům, která
+        samice odhazuje na zem. Na papírových utěrkách jsou vajíčka dobře vidět a snadno se sbírají; utěrky
+        často měň a nenechávej je mokré. Kokosové vlákno pomáhá s vlhkostí, ale vajíčka v něm zapadnou,
+        proto ho při sběru prosej. Dobře poslouží i čistý světlý písek. Na inkubaci dej vajíčka zvlášť
+        na savou vrstvu a občas je lehce orosi.
+      handling: Šetrnou manipulaci snáší dobře. Když ji vyrušíš, zvedne zadeček nad tělo jako štír a může
+        štípnout ostnitýma nohama. Buď opatrný, nohy snadno ztrácí.
+      health: Kritickou dobou je svlékání. Strašilka visí z větvičky a pod sebou potřebuje volný prostor
+        zhruba dvojnásobku své délky. Nymfy se do dospělosti několikrát svlékají.
+      breeding: 'Samice klade vajíčka s pářením i bez něj. Z oplozených vajíček se líhnou obě pohlaví,
+        z neoplozených (partenogeneze) jen samice. Samice za život naklade tisíce vajíček a odhazuje je
+        na zem. Inkubace je dlouhá: zdroje uvádějí zhruba 4 až 9 měsíců, někdy i víc.'
+    en:
+      overview: Extatosoma tiaratum, also called the spiny leaf insect or Macleay's spectre, is a large
+        stick insect from eastern Australia (Queensland and New South Wales). Females are heavy-bodied,
+        spiny and cannot fly. Males are slim, have full wings and fly. It is active mainly at night and
+        is regarded as easy to keep. Females live about 18 months, males only 6–8 months.
+      housing: The enclosure must be tall, because the insect hangs from its food plant to moult. Make
+        it at least three times the adult body length high (about 45 cm) with a floor of at least 30 ×
+        30 cm. Several can be kept together.
+      climate: It does well at about 23–26 °C with humidity of about 60–70 %. Mist the enclosure and the
+        leaves every day, best in the evening, so the insects can drink the droplets.
+      diet: Feed fresh leaves of bramble (blackberry), raspberry, rose, oak, hawthorn or eucalyptus; bramble
+        is the usual staple. Replace the leaves every 2–3 days.
+      substrate: Stick insects live on their food plants, so the floor matters mostly for the eggs the
+        female drops. Kitchen paper makes the eggs easy to see and collect; change it often and do not
+        let it stay wet. Coco fibre helps with humidity but hides the eggs, so sieve it when you collect
+        them. Clean light sand also works. Incubate the eggs separately on an absorbent layer and mist
+        them lightly now and then.
+      handling: It tolerates gentle handling well. When disturbed it raises its abdomen over its back
+        like a scorpion and can pinch with its spiny legs. Be gentle, because it loses legs easily.
+      health: Moulting is the critical time. The insect hangs from a twig and needs free space below it
+        of about twice its body length. Nymphs moult several times before they are adult.
+      breeding: 'Females lay eggs with or without mating. Fertilised eggs produce both sexes, while unfertilised
+        (parthenogenetic) eggs produce only females. A female lays thousands of eggs over her life and
+        flicks them to the ground. Incubation is long: sources give roughly 4 to 9 months, sometimes longer.'
+  sources:
+  - title: Wikipedia — Extatosoma tiaratum
+    url: https://en.wikipedia.org/wiki/Extatosoma_tiaratum
+  - title: Phasmid Study Group — Culture list, PSG 9 Extatosoma tiaratum
+    url: http://phasmidstudygroup.org/phasmid-info/psg-culture-list/species-info?psg_no=9
+  - title: 'Paul Miller — Stick insects of Australia: Extatosoma tiaratum'
+    url: http://home.swiftdsl.com.au/~pmiller/stick_insects/phasmatodea/phasmatidae/tropidoderinae/extatosoma/tiaratum/index.html
+  - title: Phasmids in Cyberspace — Extatosoma tiaratum
+    url: http://www.phasmidsincyberspace.com/ExtatosomaTiaratum.html
+  - title: ABC Creature Features — Spiny leaf insect
+    url: http://www.abc.net.au/creaturefeatures/facts/spinyleafinsect.htm
+  - title: Amateur Entomologists' Society — Stick insect caresheet
+    url: https://www.amentsoc.org/insects/caresheets/stick-insects.html
+  - title: 'PK Pets (shop, AU) — Info Sheet 11: Stick and leaf insects (partly word-for-word from AES)'
+    url: http://www.pkpets.com.au/files/Info%20Sheet%2011%20-%20Stick%20Leaf%20Insects.pdf
+  - title: Reptile Supply (shop) — How to care for your giant prickly stick insect
+    url: https://reptilesupply.com/blogs/misc-invertebrate-care-sheets/how-to-care-for-your-giant-prickly-stick-insect
+  - title: Dubia.com (shop) — Giant Prickly Stick Insect Care Sheet (same template as 8, counted once)
+    url: https://dubiaroaches.com/blogs/invert-care/giant-prickly-stick-insect-care-sheet
+  - title: Wikipedia (de) — Australische Gespenstschrecke
+    url: https://de.wikipedia.org/wiki/Australische_Gespenstschrecke
+  - title: ChovZvířat.cz — inzerát „Strašilka Australská“ (name usage only)
+    url: https://www.chovzvirat.cz/inzerat/225032-strasilka-australska/
+  - title: Keeping Insects — Giant Prickly Stick Insect (Extatosoma tiaratum)
+    url: https://www.keepinginsects.com/stick-insect/species/giant-prickly-stick-insect/
+  - title: Keeping Bugs — Giant Prickly Stick Insect Care
+    url: https://keepingbugs.com/giant-prickly-stick-insect-practical-care-guide/
+  - title: 'Minibeast Wildlife — Care Guide: Spiny Leaf Insect, Extatosoma tiaratum (PDF)'
+    url: https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf
+  - title: Xotic Bugs — Giant Prickly Stick Insect Care
+    url: https://xoticbugs.com/pages/giant-prickly-stick-insect-care-guide
+  - title: Keeping Exotic Pets — Giant Prickly Stick Insect / Macleay's Spectre
+    url: https://www.keepingexoticpets.com/giant-prickly-stick-insect-macleays-spectre-extatosoma-tiaratum/
+  - title: Species+ (UNEP-WCMC) — no CITES or EU listing for Extatosoma
+    url: https://speciesplus.net/species#/taxon_concepts?taxonomy=cites_eu&taxon_concept_query=Extatosoma
+- code: meriones_unguiculatus
+  latin: Meriones unguiculatus
+  uid_prefix: MU
+  group: mammal
+  name:
+    en: Mongolian gerbil
+    cs: Pískomil mongolský
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  adult_length_mm_min: 100
+  adult_length_mm_max: 125
+  adult_weight_g_min: 70
+  adult_weight_g_max: 130
+  lifespan_years_typical: 3
+  lifespan_years_max: 6
+  uvb: none
+  sheds: false
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Není zapsaný v přílohách CITES.
+    en: Not listed in the CITES appendices.
+  care:
+    cs:
+      overview: Pískomil mongolský je malý hrabavý hlodavec suchých stepí. Dospělci váží asi 70–130 g
+        a obvykle se dožívají kolem 3 let, nejstarší zaznamenaný jedinec žil přes 6 let. Je to společenské
+        zvíře, které nesmí žít samo. Chovej páry stejného pohlaví nebo rodinné skupiny.
+      housing: Použij skleněné terárium nebo gerbilárium (nádrž s mřížkovou nástavbou) s pevným víkem.
+        Pro dva až pět pískomilů počítej aspoň se 100 × 50 cm plochy dna a výškou kolem 50 cm (švýcarský
+        zákon a TVT). Nasyp aspoň 20 cm podestýlky, ve které mohou hrabat; švýcarský předpis žádá 25 cm.
+        Švýcarský i rakouský předpis vyžaduje pískovou lázeň. Dej jim i úkryt, materiál na hnízdo a něco
+        na hryzání.
+      climate: Drž je při teplotě asi 20–22 °C. Vzduch má být suchý, kolem 45–50 % relativní vlhkosti.
+        Vlhko pískomilům škodí.
+      diet: Základem krmení jsou granule pro pískomily. Veterináři varují, že semenné směsi a tučná semena
+        jako slunečnice vedou k obezitě. Přidávej denně trochu zeleniny, ovoce jen občas a moučné červy
+        jako pamlsek. Krmení rozhazuj do podestýlky, ať ho musí hledat, a čerstvou vodu měj k dispozici
+        pořád.
+      substrate: 'Použij bezprašnou podestýlku, ve které se dá hrabat, smíchanou se senem. Na hnízdo dej
+        obyčejný papír nebo seno. Vyhni se vatě a chlupatým materiálům: omotají se kolem nožiček a po
+        spolknutí mohou ucpat trávicí trakt. Jako pískovou lázeň použij misku s pískem pro činčily.'
+      handling: Nikdy pískomila nezvedej za ocas. Kůže z ocasu se stáhne a obnažená část se obvykle musí
+        amputovat. Pískomilové výborně skáčou.
+      health: Typickým zraněním je stažení kůže z ocasu po zvednutí za ocas. Řezáky jim rostou celý život,
+        proto jim dávej dřevo a další věci na hryzání. Starší pískomilové často mají nádory, hlavně pachové
+        žlázy na břiše. Stres vyvolává nosní dermatitidu, která se projevuje červenohnědými strupy kolem
+        nosu.
+      breeding: Březost trvá asi 25 dní. Ve vrhu bývá obvykle 3–7 mláďat, která se odstavují ve 3–4 týdnech.
+        Samice se může znovu spářit už do jednoho dne po porodu.
+    en:
+      overview: The Mongolian gerbil is a small burrowing rodent of dry steppes. Adults weigh about 70–130
+        g and usually live about 3 years; the oldest on record lived just over 6. Gerbils are social and
+        must not live alone. Keep same-sex pairs or family groups.
+      housing: Use a glass tank or a gerbilarium (a tank with a wire top) with a secure lid. For two to
+        five gerbils, give at least 100 × 50 cm of floor and about 50 cm of height (Swiss law and the
+        TVT). Fill it with at least 20 cm of bedding they can dig in; Swiss law asks for 25 cm. Swiss
+        and Austrian law require a sand bath. Also give a hide, nest material and things to gnaw.
+      climate: Keep them at about 20–22 °C. The air should be dry, around 45–50 % relative humidity. Damp
+        air harms gerbils.
+      diet: Feed gerbil pellets as the base. Vets warn that seed-based mixes and fatty seeds such as sunflower
+        lead to obesity. Add a little vegetable every day, fruit only now and then, and mealworms as a
+        treat. Scatter the food in the bedding so they forage, and keep fresh water available at all times.
+      substrate: 'Use dust-free bedding they can dig in, mixed with hay. For the nest, give plain paper
+        or hay. Avoid cotton wool and fluffy bedding: it can wrap around the legs and block the gut if
+        eaten. A bowl of chinchilla sand serves as the sand bath.'
+      handling: Never pick a gerbil up by the tail. The skin slips off the tail, and the bare part usually
+        has to be amputated. Gerbils are good jumpers.
+      health: Tail slip after being lifted by the tail is the classic injury. The incisors grow all the
+        time, so give wood and other things to gnaw. Older gerbils often get tumours, especially of the
+        scent gland on the belly. Stress causes nasal dermatitis, which shows as red-brown crusts around
+        the nose.
+      breeding: Gestation lasts about 25 days. A litter usually has 3–7 pups, which are weaned at 3–4
+        weeks. A female can mate again within a day of giving birth.
+  sources:
+  - title: Merck Veterinary Manual — Gerbils (Exotic and Laboratory Animals)
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/rodents/gerbils
+  - title: Merck Veterinary Manual — Disorders and Diseases of Gerbils (same publisher as 1)
+    url: https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils
+  - title: Animal Diversity Web — Meriones unguiculatus
+    url: https://animaldiversity.org/accounts/Meriones_unguiculatus/
+  - title: AnAge (HAGR) — Meriones unguiculatus
+    url: https://genomics.senescence.info/species/entry.php?species=Meriones_unguiculatus
+  - title: 'LafeberVet — Basic Information Sheet: Gerbil'
+    url: https://lafeber.com/vet/basic-information-for-gerbils/
+  - title: VCA Animal Hospitals — Owning a Pet Gerbil
+    url: https://vcahospitals.com/know-your-pet/owning-a-pet-gerbil
+  - title: VCA Animal Hospitals — Feeding Rodents (same publisher as 6)
+    url: https://vcahospitals.com/know-your-pet/feeding-rodents
+  - title: Chicago Exotics Animal Hospital — Gerbil Care
+    url: https://www.exoticpetvet.com/gerbil-care.html
+  - title: RSPCA — Creating a good home for gerbils
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/environment
+  - title: RSPCA — Gerbil diet (same publisher as 9)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/diet
+  - title: RSPCA — Gerbil behaviour (same publisher as 9)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/behaviour
+  - title: PDSA — Your gerbil's diet
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-gerbil-s-diet
+  - title: PDSA — The ideal home for your gerbils (same publisher as 12)
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-gerbils
+  - title: Blue Cross — Caring for your gerbil
+    url: https://www.bluecross.org.uk/advice/gerbil/caring-for-your-gerbil
+  - title: BLV (Swiss FSVO) — Rennmäuse
+    url: https://www.blv.admin.ch/blv/de/home/tiere/tierschutz/heim-und-wildtierhaltung/rennmaeuse.html
+  - title: BLV — Merkblatt Rennmäuse im Recht (same source as 15)
+    url: https://www.blv.admin.ch/dam/de/sd-web/vm9YI231e8R7/merkblatt-rennmaeuse-recht-de.pdf
+  - title: Schweizer Tierschutz STS — Wegweiser Tierschutzgesetz, 2018 (TSchV Anhang 2 figures; same law
+      as 15)
+    url: https://www.tierschutzlinth.ch/files/userdata/filemanager/data/Infos%20PDF/Wegweiser-Tierschutzgesetz.pdf
+  - title: Austria — 2. Tierhaltungsverordnung, Anlage 1, 3.3 (Vetmeduni copy, Stand 01.10.2024)
+    url: https://www.vetmeduni.ac.at/fileadmin/v/vetrecht/2._Tierhaltungsverordnung.pdf
+  - title: oesterreich.gv.at — Mindestanforderungen für die Haltung von Gerbils (same law as 18)
+    url: https://www.oesterreich.gv.at/de/themen/reisen_und_freizeit/haustiere/3/Seite.742332
+  - title: rennmaus.de — Rechtliches und Empfehlungen (relays TVT Merkblatt 161 figures)
+    url: https://www.rennmaus.de/rennmaus/haltung/unterbringung/rechtliches-und-empfehlungen/
+  - title: ChovZvířat.cz — Pískomil mongolský
+    url: https://www.chovzvirat.cz/zvire/3096-piskomil-mongolsky/
+  - title: iFauna.cz — Pískomil mongolský (Redakce Fauny)
+    url: https://www.ifauna.cz/clanky/1217-piskomil-mongolsky-meriones-unguiculatus.html
+  - title: iFauna.cz — Chov pískomila mongolského, P. Šemorová (same site as 22)
+    url: https://www.ifauna.cz/clanky/1071-chov-piskomila-mongolskeho.html
+  - title: Terarka.net — Pískomil mongolský
+    url: https://terarka.net/atlasy/hlodavci/piskomil_mongolsky
+  - title: BioLib.cz — Meriones unguiculatus f. domestica (pískomil mongolský); search-result title only,
+      page blocked
+    url: https://www.biolib.cz/cz/taxon/id1275275/
+  - title: Super zoo (shop) — Jak chovat pískomila
+    url: https://www.superzoo.cz/skola/jak-chovat-piskomila/
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966, Annex
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: RSPCA — Gerbil health (same publisher as 9)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/health
+- code: mesocricetus_auratus
+  latin: Mesocricetus auratus
+  uid_prefix: MA
+  group: mammal
+  name:
+    en: Syrian hamster
+    cs: Křeček zlatý
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  adult_length_mm_min: 170
+  adult_length_mm_max: 180
+  adult_weight_g_min: 100
+  adult_weight_g_max: 140
+  lifespan_years_typical: 2
+  lifespan_years_max: 3.9
+  activity: nocturnal
+  uvb: none
+  brumation: none
+  sheds: false
+  cites: none
+  eu_annex: none
+  care:
+    cs:
+      overview: Křeček zlatý neboli syrský je samotářský hlodavec, který si hrabe nory. Dospělci měří
+        asi 17–18 cm a váží zhruba 100–140 g. Aktivní je hlavně večer a v noci. Obvykle se dožívá 2–3
+        let.
+      housing: V jedné kleci chovej vždy jen jednoho křečka – křečci zlatí jsou samotáři a ve společné
+        kleci se perou. Dno musí mít alespoň 100 × 50 cm a výška klece má být kolem 50 cm. Podestýlku
+        nasyp aspoň 20 cm vysoko, aby si mohl hrabat nory; hlubší je lepší. Dej mu kolo o průměru nejméně
+        30 cm s plnou běžeckou plochou.
+      climate: 'V místnosti drž 18–21 °C. V zimě hlídej, aby křeček neprochladl: chlad ho může uvést do
+        strnulosti (torporu), a ta je nebezpečná, protože domácí křečci nemají dost tukových zásob, aby
+        vydrželi dlouho bez potravy.'
+      diet: Hlavním krmivem jsou kompletní granule pro křečky. Semenné směsi omez a nikdy je nedávej jako
+        jediné krmivo. Denně můžeš přidat trochu čerstvé zeleniny, ovoce jen jako malý pamlsek. Živočišné
+        bílkoviny mu dodáš moučnými červy nebo kouskem vařeného vejce. Čerstvou vodu musí mít pořád, nejlépe
+        v napáječce.
+      substrate: Na prvním místě je papírová podestýlka, použít můžeš i odprášené osikové hobliny. Cedrové
+        a borové hobliny ani většinu jiných hoblin a pilin nepoužívej. Vynech vatu a chlupatou „křeččí
+        vlnu“.
+      handling: Do ruky ber křečka jen tehdy, když je vzhůru – buzení ho stresuje. Nech ho nejdřív v klidu
+        očichat a prozkoumat tvou ruku. Zvedej ho do obou dlaní tak, aby měl podepřené celé tělo.
+      health: Přední zuby mu rostou celý život, proto mu dávej bezpečné dřevěné předměty na okusování.
+        Průjem zvaný „mokrý ocas“ (wet tail) je známé onemocnění křečků. Strnulost z chladu je nebezpečná,
+        proto v zimě drž v místnosti teplo.
+      breeding: Březost trvá asi 16 dní. Vrhy jsou početné, často kolem devíti mláďat. Mláďata se odstavují
+        zhruba ve třech týdnech. Samce a samice chovej v oddělených klecích.
+    en:
+      overview: The Syrian or golden hamster is a solitary, burrowing rodent. Adults measure about 17-18
+        cm and weigh roughly 100-140 g. It is active mainly in the evening and at night. It usually lives
+        2-3 years.
+      housing: 'Keep one hamster per cage: Syrian hamsters are solitary and fight if kept together. Give
+        at least 100 × 50 cm of floor and about 50 cm of height. Bedding should be at least 20 cm deep
+        so it can dig burrows; deeper is better. Add a wheel at least 30 cm across with a solid running
+        surface.'
+      climate: 'Keep the room at 18-21 °C. Keep the hamster warm in winter: cold can send it into torpor,
+        which is dangerous because pet hamsters lack the fat reserves to go long without food.'
+      diet: A complete hamster pellet is the main food. Limit seed mixes and never feed them as the only
+        food. Add a small amount of fresh vegetables daily, and fruit only as a small treat. Mealworms
+        or a little boiled egg provide animal protein. Fresh water must always be available, ideally from
+        a bottle.
+      substrate: Paper-based bedding is the first choice, and dust-extracted aspen can also be used. Avoid
+        cedar and pine shavings, and most other wood shavings and sawdust. Do not use cotton wool or fluffy
+        'hamster wool' bedding.
+      handling: Handle a hamster only when it is awake; being woken is stressful. Let it sniff and explore
+        your hand in its own time first. Pick it up by cupping it in both hands so the whole body is supported.
+      health: The front teeth grow throughout life, so provide safe wooden items to gnaw. Diarrhoea known
+        as wet tail is a recognised hamster disease. Torpor caused by cold is dangerous, so keep the room
+        warm in winter.
+      breeding: Pregnancy lasts about 16 days. Litters are large, often around nine pups. The young are
+        weaned at about three weeks. Keep males and females in separate cages.
+  sources:
+  - title: MSD Veterinary Manual — Hamsters
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/rodents/hamsters
+  - title: MSD Veterinary Manual — Providing a Home for a Hamster
+    url: https://www.msdvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster
+  - title: Merck Veterinary Manual — Description and Physical Characteristics of Hamsters
+    url: https://www.merckvetmanual.com/all-other-pets/hamsters/description-and-physical-characteristics-of-hamsters
+  - title: MSD Veterinary Manual — Routine Health Care of Hamsters
+    url: https://www.msdvetmanual.com/all-other-pets/hamsters/routine-health-care-of-hamsters
+  - title: RSPCA — Hamsters
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters
+  - title: 'RSPCA — Hamsters: environment'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/environment
+  - title: 'RSPCA — Hamsters: diet'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet
+  - title: 'RSPCA — Hamsters: behaviour'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/behaviour
+  - title: PDSA — Hamsters as pets
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/hamsters-as-pets
+  - title: Blue Cross — Hamster care
+    url: https://www.bluecross.org.uk/advice/hamster/hamster-care
+  - title: Blue Cross — Choosing the right small pet
+    url: https://www.bluecross.org.uk/advice/pets/wellbeing-and-care/choosing-the-right-small-pet
+  - title: BLV (Swiss Federal Food Safety and Veterinary Office) — Goldhamster
+    url: https://www.blv.admin.ch/blv/de/home/tiere/tierschutz/heim-und-wildtierhaltung/goldhamster.html
+  - title: Animal Diversity Web — Mesocricetus auratus
+    url: https://animaldiversity.org/accounts/Mesocricetus_auratus/
+  - title: AnAge — Mesocricetus auratus
+    url: https://genomics.senescence.info/species/entry.php?species=Mesocricetus_auratus
+  - title: VCA Animal Hospitals — Feeding Rodents
+    url: https://vcahospitals.com/know-your-pet/feeding-rodents
+  - title: iFauna — Křeček zlatý (syrský) – Mesocricetus auratus
+    url: https://www.ifauna.cz/clanky/3938-krecek-zlaty-syrsky-mesocricetus-auratus.html
+  - title: ChovZvířat.cz — Křeček zlatý a jeho chov
+    url: https://www.chovzvirat.cz/clanek/884-krecek-zlaty-a-jeho-chov/
+  - title: ChovZvířat.cz — Křeček zlatý – syrský (atlas)
+    url: https://www.chovzvirat.cz/zvire/1000-krecek-zlaty-syrsky/
+  - title: BioLib — Mesocricetus auratus (křeček zlatý), page title seen in search results only
+    url: https://www.biolib.cz/cz/image/id61696/
+  - title: EUR-Lex — Commission Regulation (EU) 2026/1383 amending Regulation (EC) No 338/97
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601383
+- code: octodon_degus
+  latin: Octodon degus
+  uid_prefix: OD
+  group: mammal
+  name:
+    en: Degu
+    cs: Osmák degu
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  adult_weight_g_min: 170
+  adult_weight_g_max: 300
+  lifespan_years_typical: 6
+  activity: diurnal
+  uvb: none
+  sheds: false
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Není zapsaný v přílohách CITES.
+    en: Not listed in the CITES appendices.
+  care:
+    cs:
+      overview: 'Osmák degu je velmi společenský hlodavec aktivní přes den. Dospělci váží asi 170–300
+        g a obvykle se dožívají 5–8 let, často i víc. Nikdy nechovej osmáka samotného: chovej páry nebo
+        skupiny.'
+      housing: Osmáci potřebují vysokou prostornou drátěnou klec s několika patry, rampami a větvemi,
+        protože plast prokoušou. Pro pár počítej aspoň s 90 × 60 cm plochy dna a výškou 120 cm (Blue Cross).
+        Rakouský zákon stanoví 100 × 50 × 100 cm na pár a za každé další dospělé zvíře přidává 20 % plochy.
+        Dno musí být plné a pokryté silnou vrstvou podestýlky k hrabání, podle rakouského zákona aspoň
+        10 cm.
+      climate: Osmáci špatně snášejí horko. Drž je při teplotě asi 18–20 °C; RSPCA uvádí nejvýš 20 °C.
+        Od zhruba 29–30 °C jim hrozí úpal.
+      diet: 'Seno musí být k dispozici pořád a tvořit většinu potravy. Přidej malou odměřenou denní dávku
+        granulí pro osmáky, případně granulí pro morčata nebo činčily bez melasy, a trochu listové zeleniny.
+        Osmáci mají sklon k cukrovce: nedávej ovoce, sladké pamlsky ani směsi semen a obilovin. Sladká
+        zelenina jako mrkev je jen malý a vzácný pamlsek.'
+      substrate: Použij papírovou podestýlku a seno v takové vrstvě, aby mohli hrabat. Vyhni se cedrovým
+        a borovicovým hoblinám. Dvakrát až třikrát týdně jim dej asi na 20–30 minut pískovou lázeň s pískem
+        pro činčily.
+      handling: Nikdy osmáka nezvedej za ocas. Kůže se může stáhnout nebo se ocas ulomí a obnaženou část
+        je pak nutné amputovat. Zvedej ho oběma rukama a podepři mu tělo.
+      health: Osmáci mají sklon k cukrovce 2. typu, když dostávají sladké krmení a když jsou obézní, a
+        cukrovka může vést k šedému zákalu. Zuby jim rostou celý život a nemoci zubů jsou časté. Zdravé
+        zuby jsou žlutooranžové, bílé zuby jsou známkou nemoci. Časté jsou také úpal a onemocnění jater.
+      breeding: Březost trvá asi 90 dní. Ve vrhu bývá obvykle 4–6 mláďat, která se odstavují ve 4–6 týdnech.
+        Samici je nejlepší poprvé připustit ve věku 4–9 měsíců.
+    en:
+      overview: 'The degu is a very social rodent that is active by day. Adults weigh about 170–300 g
+        and typically live 5–8 years, often longer. Never keep a degu alone: keep pairs or groups.'
+      housing: Degus need a tall, roomy wire cage with several levels, ramps and branches, because they
+        chew through plastic. For a pair, give at least 90 × 60 cm of floor and 120 cm of height (Blue
+        Cross). Austrian law sets 100 × 50 × 100 cm per pair and adds 20 % of floor for each further adult.
+        The floor must be solid and covered with a deep layer of bedding to dig in, at least 10 cm under
+        Austrian law.
+      climate: Degus cope badly with heat. Keep them at about 18–20 °C; the RSPCA says no higher than
+        20 °C. From about 29–30 °C they are at risk of heatstroke.
+      diet: 'Hay must be available at all times and make up most of the diet. Add a small measured daily
+        portion of degu pellets, or guinea pig or chinchilla pellets without molasses, and some leafy
+        greens. Degus are prone to diabetes: give no fruit, no sugary treats and no seed or cereal mixes.
+        Sweet vegetables such as carrot are only a small, rare treat.'
+      substrate: Use paper-based bedding and hay, deep enough to burrow in. Avoid cedar and pine shavings.
+        Offer a dust bath of chinchilla sand two or three times a week for about 20–30 minutes.
+      handling: Never pick a degu up by the tail. The skin can slip off or the tail can break, and the
+        bare part must then be amputated. Lift a degu with both hands and support its body.
+      health: Degus are prone to type 2 diabetes on sugary food and when overweight, and diabetes can
+        lead to cataracts. Their teeth grow all the time and dental disease is common. Healthy teeth are
+        yellow-orange; white teeth are a sign of illness. Heatstroke and liver disease are also common.
+      breeding: Gestation lasts about 90 days. A litter usually has 4–6 pups, which are weaned at 4–6
+        weeks. Females are best first bred at 4–9 months of age.
+  sources:
+  - title: RSPCA — Degus
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus
+  - title: RSPCA — Degu environment (same publisher as 1)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment
+  - title: RSPCA — Degu diet (same publisher as 1)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet
+  - title: RSPCA — Degu health (same publisher as 1)
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/health
+  - title: Blue Cross — Degu care
+    url: https://www.bluecross.org.uk/advice/degu/degu-care
+  - title: 'LafeberVet — Basic Information Sheet: Degu'
+    url: https://lafeber.com/vet/basic-information-for-degus/
+  - title: Chicago Exotics Animal Hospital — Degu Care
+    url: https://www.exoticpetvet.com/degu-care.html
+  - title: Ness Exotic Wellness Center — Care of Degus
+    url: https://nessexotic.com/wp-content/uploads/2022/04/Degu-Care.pdf
+  - title: Animal Humane Society — Degu care
+    url: https://www.animalhumanesociety.org/resource/degu-care
+  - title: PetMD — Caring for a Degu (M. Witherell, DVM)
+    url: https://www.petmd.com/exotic/care/everything-you-need-know-about-caring-degu
+  - title: Animal Diversity Web — Octodon degus
+    url: https://animaldiversity.org/accounts/Octodon_degus/
+  - title: AnAge (HAGR) — Octodon degus
+    url: https://genomics.senescence.info/species/entry.php?species=Octodon_degus
+  - title: 'Vet Times — A VN''s guide to degus, part two: common health issues'
+    url: https://www.vettimes.com/clinical/exotics/a-vns-guide-to-degus-part-two-common-health-issues
+  - title: Austria — 2. Tierhaltungsverordnung, Anlage 1, 3.9 Degus (Vetmeduni copy, Stand 01.10.2024)
+    url: https://www.vetmeduni.ac.at/fileadmin/v/vetrecht/2._Tierhaltungsverordnung.pdf
+  - title: oesterreich.gv.at — Mindestanforderungen für die Haltung von Degus (same law as 14)
+    url: https://www.oesterreich.gv.at/de/themen/reisen_und_freizeit/haustiere/3/Seite.742331
+  - title: ChovZvířat.cz — Osmák degu
+    url: https://www.chovzvirat.cz/zvire/3130-osmak-degu/
+  - title: iFauna.cz — Osmák degu (breed category page)
+    url: https://www.ifauna.cz/drobni-savci/clanky/plemeno/osmak-degu
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966, Annex
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+- code: chinchilla_lanigera
+  latin: Chinchilla lanigera
+  uid_prefix: CL
+  group: mammal
+  name:
+    en: Chinchilla
+    cs: Činčila vlnatá
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  adult_length_mm_min: 225
+  adult_length_mm_max: 350
+  adult_weight_g_min: 450
+  adult_weight_g_max: 680
+  lifespan_years_typical: 10
+  lifespan_years_max: 20
+  activity: nocturnal
+  uvb: none
+  sheds: false
+  cites: i
+  eu_annex: a
+  legal:
+    cs: Rod Chinchilla je zapsaný v příloze I CITES a v příloze A nařízení Rady (ES) č. 338/97, na exempláře
+      domestikované formy se ale nařízení nevztahuje. Běžné domácí činčily jsou domestikovaná forma, takže
+      jejich chov a prodej nepotřebuje žádné doklady CITES.
+    en: Chinchilla spp. are listed in CITES Appendix I and in Annex A of Council Regulation (EC) No 338/97,
+      but specimens of the domesticated form are not subject to the Regulation. Ordinary pet chinchillas
+      are the domesticated form, so keeping and selling them needs no CITES paperwork.
+  care:
+    cs:
+      overview: Činčila je jihoamerický hlodavec; činčily chované doma jsou domestikovaná forma. Dospělci
+        váží asi 450–680 g. Aktivní jsou hlavně v noci a navečer. Domácí činčily se často dožívají 10
+        let i víc, některé až 20.
+      housing: Pro pár nebo trojici potřebuješ klec se dnem alespoň 90 × 60 cm a výškou 120 cm. Činčily
+        jsou velmi čilé a rády šplhají, proto jim dej několik pater, polic a lávek. Stálé stání na pletivu
+        jim poškozuje chodidla, takže jim vždy nech pevné plochy k odpočinku. Chovej je ve dvojici nebo
+        v malé skupině, ne samotné.
+      climate: Činčily špatně snášejí teplo a snadno dostanou úpal. V místnosti drž 10–18 °C a sucho.
+        Zvlášť nebezpečné je horko spojené s vysokou vlhkostí.
+      diet: Kvalitní seno musí mít k dispozici pořád a tvoří většinu potravy. Přidej malou denní dávku
+        granulí pro činčily, zhruba polévkovou lžíci na zvíře. Oříšky ani semena nedávej, jsou příliš
+        tučné. Sušené ovoce, rozinky a kořenová zelenina jsou jen občasný pamlsek.
+      substrate: 'Dobře poslouží papírová podestýlka, recyklovaná nebo nastříhaná. Činčily navíc potřebují
+        prachovou koupel: mělkou nádobu se speciálním prachem nebo jemným pískem pro činčily, kterou jim
+        dej každý den na krátkou dobu. Obyčejný písek z pískoviště ani stavební písek se nehodí.'
+      handling: Většina činčil nemá ráda zvedání a v ruce se často vzpírá. Ze stresu nebo při hrubém zacházení
+        jim mohou vypadávat celé chomáče srsti. Proto s nimi manipuluj málo a jemně.
+      health: Časté jsou nemoci zubů a poruchy trávení. V teplé místnosti hrozí úpal. Prachová koupel
+        je nutná, aby srst zůstala v dobrém stavu.
+      breeding: Březost trvá přibližně 111 dní. Ve vrhu bývají obvykle dvě mláďata a samice může mít zhruba
+        dva vrhy ročně. Mláďata se odstavují kolem osmi týdnů věku.
+    en:
+      overview: The chinchilla is a South American rodent; pet chinchillas are a domesticated form. Adults
+        weigh about 450-680 g. It is active mainly at night and in the evening. Pet chinchillas often
+        live 10 years or more, some up to 20.
+      housing: A pair or trio needs a cage of at least 90 × 60 cm floor and 120 cm height. Chinchillas
+        are very active climbers, so give several levels, shelves and ramps. Standing on wire all the
+        time hurts their feet, so always provide solid areas to rest on. Keep them in pairs or small groups,
+        not alone.
+      climate: Chinchillas tolerate heat poorly and are prone to heatstroke. Keep the room at 10-18 °C
+        and dry. Heat combined with high humidity is especially dangerous.
+      diet: Good-quality hay must be available at all times and makes up most of the diet. Add a small
+        daily portion of chinchilla pellets, about a tablespoon per animal. Do not feed nuts or seeds;
+        they are too fatty. Dried fruit, raisins and root vegetables are occasional treats only.
+      substrate: 'Paper bedding, recycled or shredded, works well. Chinchillas also need a dust bath:
+        a shallow container of special chinchilla dust or fine sand, offered every day for a short session.
+        Ordinary sandpit or builders'' sand is not suitable.'
+      handling: Most chinchillas do not enjoy being picked up and often struggle. Stress or rough handling
+        can make patches of fur come away (fur slip). Handle them rarely and gently.
+      health: Dental disease and digestive disorders are common. Heatstroke is a real risk in a warm room.
+        The dust bath is needed to keep the fur in good condition.
+      breeding: Pregnancy lasts about 111 days. A litter usually has two young, and a female can have
+        about two litters a year. The young are weaned at around eight weeks.
+  sources:
+  - title: MSD Veterinary Manual — Chinchillas
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/rodents/chinchillas
+  - title: MSD Veterinary Manual — Providing a Home for a Chinchilla
+    url: https://www.msdvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla
+  - title: MSD Veterinary Manual — Description and Physical Characteristics of Chinchillas
+    url: https://www.msdvetmanual.com/all-other-pets/chinchillas/description-and-physical-characteristics-of-chinchillas
+  - title: RSPCA — Chinchillas
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas
+  - title: 'RSPCA — Chinchillas: environment'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/environment
+  - title: 'RSPCA — Chinchillas: diet'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/diet
+  - title: 'RSPCA — Chinchillas: behaviour'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/behaviour
+  - title: 'RSPCA — Chinchillas: health'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/health
+  - title: Blue Cross — Chinchilla care
+    url: https://www.bluecross.org.uk/advice/chinchilla/chinchilla-care
+  - title: Blue Cross — Choosing the right small pet
+    url: https://www.bluecross.org.uk/advice/pets/wellbeing-and-care/choosing-the-right-small-pet
+  - title: 'VCA Animal Hospitals — Chinchillas: Housing'
+    url: https://vcahospitals.com/know-your-pet/chinchillas---housing
+  - title: Animal Diversity Web — Chinchilla lanigera
+    url: https://animaldiversity.org/accounts/Chinchilla_lanigera/
+  - title: AnAge — Chinchilla lanigera
+    url: https://genomics.senescence.info/species/entry.php?species=Chinchilla_lanigera
+  - title: iFauna — Činčila pravá – jihoamerická Chinchilla lanigera
+    url: https://www.ifauna.cz/clanky/5296-cincila-prava-jihoamericka-chinchilla-lanigera.html
+  - title: ChovZvířat.cz — Činčila vlnatá (Chinchilla lanigera)
+    url: https://www.chovzvirat.cz/clanek/1441-cincila-vlnata-chinchilla-lanigera/
+  - title: ChovZvířat.cz — Činčila vlnatá (atlas)
+    url: https://www.chovzvirat.cz/zvire/997-cincila-vlnata/
+  - title: Wikipedie — Činčila vlnatá, page title seen in search results only
+    url: https://cs.wikipedia.org/wiki/%C4%8Cin%C4%8Dila_vlnat%C3%A1
+  - title: EUR-Lex — Commission Regulation (EU) 2026/1383 amending Regulation (EC) No 338/97
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601383
+  - title: 'Commission Regulation (EU) 2026/1383 amending Council Regulation (EC) No 338/97 — Annex A:
+      Chinchilla spp. (I) (specimens of the domesticated form are not subject to this Regulation)'
+    url: https://eur-lex.europa.eu/eli/reg/2026/1383/oj/eng
+  - title: Species+ (UNEP-WCMC) — Chinchilla lanigera
+    url: https://speciesplus.net/species#/taxon_concepts/8775/legal
+- code: cavia_porcellus
+  latin: Cavia porcellus
+  uid_prefix: CP
+  group: mammal
+  name:
+    en: Guinea pig
+    cs: Morče
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  adult_length_mm_min: 200
+  adult_length_mm_max: 360
+  adult_weight_g_min: 700
+  adult_weight_g_max: 1000
+  lifespan_years_typical: 5
+  lifespan_years_max: 14
+  activity: crepuscular
+  uvb: none
+  sheds: false
+  cites: none
+  eu_annex: none
+  care:
+    cs:
+      overview: Morče je společenský býložravý domácí hlodavec. Dospělci váží asi 700–1000 g. Nejaktivnější
+        je za svítání a za soumraku a spí jen v krátkých úsecích. Obvykle se dožívá 5–8 let.
+      housing: Morčata chovej ve dvojici nebo ve skupině, nikdy samotné. Pár chovaný doma bez samostatného
+        výběhu potřebuje zhruba 2 m² plochy, například 180 × 120 cm. Podlaha musí být plná, ne z pletiva
+        ani mřížky. Počítej s výškou kolem 30 cm, aby se morčata mohla postavit a poskakovat, a dej jim
+        víc úkrytů, než kolik je zvířat.
+      climate: V místnosti drž zhruba 18–20 °C. Morčata se snadno přehřejí a teplota nad 26 °C u nich
+        může vyvolat úpal.
+      diet: Seno tvoří většinu potravy a musí být k dispozici pořád. Každý den přidej malou dávku granulí
+        pro morčata z travin a zhruba hrnek čerstvé zeleniny a listové zeleniny na zvíře. Morče si neumí
+        vytvořit vitamin C, a proto ho musí každý den dostávat v potravě; dobrým zdrojem je paprika, listová
+        zelenina a bylinky, třeba petržel. Ovoce dávej jen výjimečně jako malý pamlsek. Ledový salát nedávej.
+      substrate: Dobrou podestýlkou je neprašné seno. Borové ani jiné hobliny nepoužívej, zdroje je spojují
+        s onemocněním a podrážděním dýchacích cest. Vynech i slámu a chlupatou podestýlku typu vaty.
+      handling: Morče zvedej oběma rukama tak, aby mělo podepřené celé tělo. Drž ho u těla, aby nemohlo
+        vyskočit.
+      health: Nedostatek vitaminu C v potravě vede k onemocnění (kurdějím) a špatná strava způsobuje i
+        potíže se zuby. Zuby morčatům rostou celý život. Časté jsou bolestivé záněty chodidel (pododermatitida).
+        V horku hrozí úpal.
+      breeding: Březost trvá asi 59–72 dní. Ve vrhu bývají obvykle asi tři dobře vyvinutá mláďata. Odstavují
+        se kolem tří týdnů a pohlavně dospívají zhruba ve dvou měsících. Organizace na ochranu zvířat
+        od množení odrazují, protože březost a porod jsou pro samici rizikové.
+    en:
+      overview: The guinea pig is a sociable, plant-eating domestic rodent. Adults weigh about 700-1000
+        g. It is most active at dawn and dusk and sleeps only in short naps. It usually lives 5-8 years.
+      housing: Keep guinea pigs in pairs or groups; they must not live alone. A pair kept indoors without
+        a separate run needs about 2 m² of floor, for example 180 × 120 cm. The floor must be solid, not
+        wire or grid. Allow about 30 cm of height so they can stand up and hop, and provide more hiding
+        places than there are animals.
+      climate: Keep the room at about 18-20 °C. Guinea pigs overheat easily, and temperatures above about
+        26 °C can cause heatstroke.
+      diet: Hay makes up most of the diet and must be available at all times. Give a small daily portion
+        of grass-based guinea pig pellets and about a cup of fresh vegetables and leafy greens per animal
+        per day. Guinea pigs cannot make their own vitamin C, so they need it from food every day; bell
+        pepper, leafy greens and herbs such as parsley supply it. Fruit is only a small occasional treat.
+        Do not feed iceberg lettuce.
+      substrate: Dust-free hay makes good bedding. Avoid pine and other wood shavings, which are linked
+        to illness and airway irritation. Do not use straw or fluffy, cotton-wool-type bedding.
+      handling: Pick a guinea pig up with both hands so its whole body is supported. Hold it close to
+        your body so it cannot jump.
+      health: Lack of vitamin C in the diet causes disease (scurvy), and a poor diet also leads to dental
+        problems. The teeth grow throughout life. Sore, inflamed feet (pododermatitis, bumblefoot) are
+        common. Heatstroke is a risk in hot weather.
+      breeding: Pregnancy lasts about 59-72 days. A litter usually has about three pups, born well developed.
+        The young are weaned at about three weeks and are sexually mature at about two months. Welfare
+        bodies advise against breeding because pregnancy and birth carry risks for the sow.
+  sources:
+  - title: MSD Veterinary Manual — Housing and Nutrition of Guinea Pigs
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/guinea-pigs/housing-and-nutrition-of-guinea-pigs
+  - title: MSD Veterinary Manual — Anatomy, Physiology, and Behavior of Guinea Pigs
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/guinea-pigs/anatomy-physiology-and-behavior-of-guinea-pigs
+  - title: MSD Veterinary Manual — Noninfectious Diseases of Guinea Pigs
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/guinea-pigs/noninfectious-diseases-of-guinea-pigs
+  - title: MSD Veterinary Manual — Description and Physical Characteristics of Guinea Pigs
+    url: https://www.msdvetmanual.com/all-other-pets/guinea-pigs/description-and-physical-characteristics-of-guinea-pigs
+  - title: RSPCA — Guinea pigs
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs
+  - title: 'RSPCA — Guinea pigs: environment'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/environment
+  - title: 'RSPCA — Guinea pigs: diet'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet
+  - title: 'RSPCA — Guinea pigs: health and welfare'
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/health
+  - title: PDSA — Guinea pigs as pets
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/guinea-pigs-as-pets
+  - title: Blue Cross — Guinea pig care
+    url: https://www.bluecross.org.uk/advice/guinea-pig/guinea-pig-care
+  - title: Blue Cross — Choosing the right small pet
+    url: https://www.bluecross.org.uk/advice/pets/wellbeing-and-care/choosing-the-right-small-pet
+  - title: BLV (Swiss Federal Food Safety and Veterinary Office) — Meerschweinchen
+    url: https://www.blv.admin.ch/blv/de/home/tiere/tierschutz/heim-und-wildtierhaltung/meerschweinchen.html
+  - title: Animal Diversity Web — Cavia porcellus
+    url: https://animaldiversity.org/accounts/Cavia_porcellus/
+  - title: AnAge — Cavia porcellus
+    url: https://genomics.senescence.info/species/entry.php?species=Cavia_porcellus
+  - title: ChovZvířat.cz — Morče domácí (atlas)
+    url: https://www.chovzvirat.cz/zvire/3702-morce-domaci/
+  - title: RadaVeterináře.cz — 6 druhů ovoce a zeleniny, které prospějí vašemu morčeti
+    url: https://www.radaveterinare.cz/drobni-savci/clanky/6-druhu-ovoce-a-zeleniny-ktere-prospeji-vasemu-morceti-349
+  - title: EUR-Lex — Commission Regulation (EU) 2026/1383 amending Regulation (EC) No 338/97
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601383
+- code: atelerix_albiventris
+  latin: Atelerix albiventris
+  uid_prefix: AA
+  group: mammal
+  name:
+    en: African pygmy hedgehog
+    cs: Ježek bělobřichý
+  feed_interval_juvenile_days: 1
+  feed_interval_adult_days: 1
+  adult_length_mm_min: 180
+  adult_length_mm_max: 230
+  adult_weight_g_min: 300
+  adult_weight_g_max: 600
+  lifespan_years_typical: 5
+  lifespan_years_max: 10
+  activity: nocturnal
+  uvb: none
+  brumation: none
+  experience: intermediate
+  sheds: false
+  cites: none
+  eu_annex: none
+  legal:
+    cs: Není zapsaný v přílohách CITES ani v přílohách nařízení Rady (ES) č. 338/97.
+    en: Not listed in the CITES appendices or in the annexes of Council Regulation (EC) No 338/97.
+  care:
+    cs:
+      overview: Ježek bělobřichý je malý noční hmyzožravec. Dospělci váží asi 300–600 g a obvykle se dožívají
+        4–6 let, někteří až 10. Je to samotář, proto chovej v jednom výběhu jen jednoho ježka.
+      housing: Rakouský zákon i švýcarské úřady požadují pro jednoho ježka aspoň 2 m². Americké veterinární
+        zdroje uvádějí jako naprosté minimum 2 × 3 stopy (asi 60 × 90 cm). Stěny mají být hladké a dno
+        plné, nikdy ne z pletiva, a ježek potřebuje úkryt. Dej mu běhací kolo s plnou běžnou plochou,
+        ne z drátu nebo příček.
+      climate: Drž ve výběhu teplotu asi 24–29 °C. Pod zhruba 18–20 °C může ježek upadnout do strnulosti
+        (pokus o hibernaci). To je nebezpečné a oslabuje to imunitu. Vzduch má být suchý, pod 40 % relativní
+        vlhkosti.
+      diet: Základem jsou odměřené dávky komerčního krmiva pro ježky nebo hmyzožravce, případně kvalitního
+        nízkotučného krmiva pro kočky. Několikrát týdně přidej dokrmený hmyz, třeba moučné červy a cvrčky,
+        a trochu zeleniny a ovoce. Nedávej mléko, syrové maso ani syrová vejce. Ježka pravidelně važ,
+        protože obezita je častá.
+      substrate: Použij recyklovanou papírovou podestýlku nebo osikové hobliny, místy asi 8–10 cm vysoko,
+        aby mohl hrabat. Vyhni se cedru, jehož silice dráždí oči a dýchací cesty.
+      handling: Když se ho dotkneš nebo se lekne, ježek se svine do klubíčka. Pravidelná šetrná manipulace
+        od mládí ho naučí víc snášet.
+      health: Časté jsou obezita a ztučnělá játra. Syndrom vratkého ježka (wobbly hedgehog syndrome) je
+        postupující ochrnutí, které obvykle začíná před třetím rokem věku. Časté jsou také nádory, nemoci
+        zubů a roztoči.
+      breeding: Březost trvá asi 35 dní a ve vrhu bývají obvykle 3–4 mláďata. Odstavují se ve 4–6 týdnech.
+        Samice má být před prvním připuštěním stará aspoň 6 měsíců.
+    en:
+      overview: The African pygmy hedgehog (four-toed hedgehog) is a small, nocturnal insectivore. Adults
+        weigh about 300–600 g and typically live 4–6 years, some up to 10. Hedgehogs are solitary, so
+        keep one per enclosure.
+      housing: Austrian law and the Swiss authorities require at least 2 m² for one hedgehog. US veterinary
+        sources give 2 × 3 ft (about 60 × 90 cm) as a bare minimum. Use smooth walls and a solid floor,
+        never a wire floor, and provide a hide. Give a wheel with a solid running surface, not wire or
+        rungs.
+      climate: Keep the enclosure warm, at about 24–29 °C. Below about 18–20 °C a hedgehog can fall into
+        torpor (a hibernation attempt). This is dangerous and weakens the immune system. Keep the air
+        dry, below 40 % relative humidity.
+      diet: Feed measured portions of a commercial hedgehog or insectivore food, or a good low-fat cat
+        food, as the base. Add gut-loaded insects such as mealworms and crickets a few times a week, and
+        a little vegetable and fruit. Do not give milk, raw meat or raw eggs. Weigh your hedgehog regularly,
+        because obesity is common.
+      substrate: Use recycled paper bedding or aspen shavings, about 8–10 cm deep in places so the hedgehog
+        can dig. Avoid cedar, whose oils irritate the eyes and airways.
+      handling: A hedgehog rolls into a ball when it is touched or frightened. Regular, gentle handling
+        from a young age makes it more tolerant.
+      health: Obesity and fatty liver are common. Wobbly hedgehog syndrome is a progressive paralysis
+        that usually begins before the age of three. Tumours are common, and so are dental disease and
+        mites.
+      breeding: Gestation lasts about 35 days, and litters usually have 3–4 young. The young are weaned
+        at 4–6 weeks. Females should be at least 6 months old before their first breeding.
+  sources:
+  - title: Merck Veterinary Manual — Management of Hedgehogs
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/hedgehogs/management-of-hedgehogs
+  - title: Merck Veterinary Manual — Nutrition in Insectivores, Edentates, and Aardvarks (same publisher
+      as 1)
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-insectivores-edentates-and-aardvarks
+  - title: 'VCA Animal Hospitals — Hedgehogs: Housing'
+    url: https://vcacanada.com/know-your-pet/hedgehogs-housing
+  - title: VCA Animal Hospitals — Feeding Hedgehogs (same publisher as 3)
+    url: https://vcahospitals.com/know-your-pet/hedgehogs---feeding
+  - title: 'VCA Animal Hospitals — Hedgehogs: Owning (same publisher as 3)'
+    url: https://vcahospitals.com/know-your-pet/hedgehogs---owning
+  - title: 'LafeberVet — Basic Information Sheet: African Hedgehog'
+    url: https://lafeber.com/vet/basic-information-for-hedgehogs/
+  - title: dvm360 — Diseases and treatment of pet hedgehogs (Proceedings, J. W. Carpenter)
+    url: https://www.dvm360.com/view/diseases-and-treatment-pet-hedgehogs-proceedings
+  - title: Chicago Exotics Animal Hospital — Hedgehog Care
+    url: https://www.exoticpetvet.com/hedgehog-care.html
+  - title: Priest Lake Veterinary Hospital — Obesity in Hedgehogs
+    url: https://www.priestlakevet.com/obesity-in-hedgehogs.pml
+  - title: Animal Diversity Web — Atelerix albiventris
+    url: https://animaldiversity.org/accounts/Atelerix_albiventris/
+  - title: AnAge (HAGR) — Atelerix albiventris
+    url: https://genomics.senescence.info/species/entry.php?species=Atelerix_albiventris
+  - title: Austria — 2. Tierhaltungsverordnung, Anlage 1, 7.3.1 Igel (Vetmeduni copy, Stand 01.10.2024)
+    url: https://www.vetmeduni.ac.at/fileadmin/v/vetrecht/2._Tierhaltungsverordnung.pdf
+  - title: 'Kanton Zürich Veterinäramt — Merkblatt Wildtierhaltung: Haltung von Igeln (2020)'
+    url: https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/umwelt-tiere/tiere/veterinaeramt/wildtiere/merkblaetter-wildtierhaltung/whgh_merkblatt_igel_def1.pdf
+  - title: ChovZvířat.cz — Ježek bělobřichý
+    url: https://www.chovzvirat.cz/zvire/4089-jezek-belobrichy/
+  - title: iFauna.cz — Ježek bělobřichý (breed category page)
+    url: https://www.ifauna.cz/drobni-savci/clanky/plemeno/jezek-belobrichy
+  - title: EUR-Lex — Commission Regulation (EU) 2023/966, Annex
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0966
+  - title: 'Species+ (UNEP-WCMC) — Atelerix: A. albiventris not listed'
+    url: https://speciesplus.net/species#/taxon_concepts?taxonomy=cites_eu&taxon_concept_query=Atelerix
+  - title: Commission Regulation (EU) 2026/1383 amending Council Regulation (EC) No 338/97
+    url: https://eur-lex.europa.eu/eli/reg/2026/1383/oj/eng

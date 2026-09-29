@@ -1,5 +1,69 @@
 # Changelog
 
+## 0.0.69
+
+**Česky**
+
+- **24 nových druhů v katalogu, celkem 45.** Hadi: heterodon nosatý,
+  Lampropeltis triangulum campbelli, hroznýšovec duhový, krajta
+  kobercová a krajta Childrenova. Ještěři: gekončík africký, Phelsuma
+  grandis, chameleon pardálí, varan ostnoocasý a Uromastyx geyri. Želva
+  klapavka obecná, žáby kuňka východní a Dendrobates tinctorius.
+  Bezobratlí: Brachypelma hamorii, sklípkan barvoměnný, veleštír
+  obrovský, achatina žravá a strašilka australská. Každý druh má
+  chovatelský list v obou jazycích, cílové teplo a vlhkost, podlahu,
+  jídelníček, podklady a zdroje.
+- **Drobní savci chovaní v kleci.** Nová skupina **Drobný savec**:
+  pískomil mongolský, křeček zlatý, osmák degu, činčila vlnatá, morče
+  a ježek bělobřichý. Psi, kočky ani ptáci v katalogu nejsou. Savec se
+  na kartě neptá, jestli se svléká. Jídelníček má novou skupinu potravy
+  **Semena a zrní**.
+- **Vitamin C pro morče.** Doplňky mají nové téma **Vitamin C**. Morče
+  ho dostává každý den, s dávkou pro mláďata, dospělce a březí samice.
+  Karta doplňku Vitamin C pro morčata k němu teď patří a ukazuje ho jen
+  morčeti, protože ostatní savci si ho vytvoří sami.
+- **Právní status podle úředních zdrojů.** Sklípkan barvoměnný je
+  v příloze III CITES a v příloze C EU. U činčily katalog vysvětluje, že
+  domestikovaná forma pod nařízení nespadá. Ježek, strašilka a achatina
+  nejsou zapsaní nikde.
+- Katalog má verzi 1.1.0.
+- **Fotky nových druhů.** 23 druhů má fotku z pozorování na
+  iNaturalistu, volnou pod CC0 nebo CC BY 4.0; licenci jsme ověřili
+  u každé fotky v GBIF. Lampropeltis triangulum campbelli fotku mít
+  nebude: žádná volná z jeho areálu neexistuje.
+
+**English**
+
+- **24 more species in the catalogue, 45 in all.** Snakes: western
+  hognose, Pueblan milk snake, Brazilian rainbow boa, carpet python and
+  Children's python. Lizards: African fat-tailed gecko, giant day gecko,
+  panther chameleon, ackie monitor and Geyr's spiny-tailed lizard. The
+  common musk turtle, the oriental fire-bellied toad and the dyeing
+  poison frog. Invertebrates: Mexican red-knee tarantula, Antilles
+  pinktoe tarantula, emperor scorpion, giant African land snail and
+  giant prickly stick insect. Each has a care sheet in both languages,
+  target warmth and humidity, a floor size, a menu, rated substrates and
+  its sources.
+- **Small mammals kept in a cage.** A new group, **Small mammal**:
+  Mongolian gerbil, Syrian hamster, degu, chinchilla, guinea pig and
+  African pygmy hedgehog. No dogs, cats or birds. A mammal's card does
+  not ask whether it sheds. Menus have a new food group, **Seeds and
+  grain**.
+- **Vitamin C for the guinea pig.** Supplements have a new topic,
+  **Vitamin C**. The guinea pig is given it every day, with doses for
+  the young, adults and pregnant sows. The Vitamin C for guinea pigs
+  card now belongs to it and is shown to the guinea pig alone, since the
+  other mammals make their own.
+- **Legal status from official sources.** The Antilles pinktoe is in
+  CITES Appendix III and EU Annex C. For the chinchilla, the catalogue
+  explains that the domesticated form is not subject to the Regulation.
+  The hedgehog, the stick insect and the snail are not listed anywhere.
+- The catalogue is at version 1.1.0.
+- **Photographs of the new species.** 23 of them have a photograph from
+  an iNaturalist observation, free under CC0 or CC BY 4.0; the licence
+  was checked on each picture in GBIF. The Pueblan milk snake will have
+  none: no free picture from its range exists.
+
 ## 0.0.68
 
 **Česky**

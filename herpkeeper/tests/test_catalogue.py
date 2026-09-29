@@ -59,10 +59,10 @@ def test_a_row_the_keeper_edited_is_left_alone(seeded_session: Session) -> None:
 
 def test_a_species_the_keeper_wrote_is_left_alone(seeded_session: Session) -> None:
     written = Species(
-        code="heterodon_nasicus",
-        name_i18n={"en": "Western hognose snake"},
-        latin="Heterodon nasicus",
-        uid_prefix="HN",
+        code="pituophis_catenifer",
+        name_i18n={"en": "Gopher snake"},
+        latin="Pituophis catenifer",
+        uid_prefix="PCA",
         feed_interval_juvenile_days=5,
         feed_interval_adult_days=10,
     )
@@ -71,7 +71,7 @@ def test_a_species_the_keeper_wrote_is_left_alone(seeded_session: Session) -> No
 
     load_seed(seeded_session)
 
-    kept = _species(seeded_session, "heterodon_nasicus")
+    kept = _species(seeded_session, "pituophis_catenifer")
     assert kept.source is RecordSource.OWN
     assert kept.feed_interval_adult_days == 10
 
@@ -135,10 +135,10 @@ def test_a_species_with_animals_is_not_removable(seeded_session: Session) -> Non
 
 def test_a_species_with_no_animals_and_no_genes_goes(seeded_session: Session) -> None:
     written = Species(
-        code="morelia_spilota",
-        name_i18n={"cs": "Krajta kobercová"},
-        latin="Morelia spilota",
-        uid_prefix="MS",
+        code="liasis_mackloti",
+        name_i18n={"cs": "Krajta Macklotova"},
+        latin="Liasis mackloti",
+        uid_prefix="LMA",
         feed_interval_juvenile_days=5,
         feed_interval_adult_days=10,
     )

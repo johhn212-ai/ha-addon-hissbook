@@ -498,7 +498,7 @@
     en: Gut-load diet for feeder insects
     cs: Krmivo na dokrmení (gut-load) krmného hmyzu
   topic: gut_load
-  groups: [snake, lizard, tortoise, turtle, amphibian, invertebrate, other]
+  groups: [snake, lizard, tortoise, turtle, amphibian, invertebrate, mammal, other]
   about:
     en: A concentrated feed – usually a powder rich in calcium and vitamins – that feeder insects eat
       for a day or two before they are fed off, so they carry it in their gut. It improves what the insect
@@ -693,7 +693,8 @@
   name:
     en: Vitamin C for guinea pigs
     cs: Vitamin C pro morčata
-  groups: []
+  topic: vitamin_c
+  groups: [mammal]
   about:
     en: Guinea pigs cannot make vitamin C and must get it every day from food. The main sources are fresh
       vegetables rich in vitamin C and pellets fortified with it; tablets or drops are an addition when

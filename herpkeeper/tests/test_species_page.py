@@ -67,7 +67,7 @@ def test_a_species_the_keeper_wrote_has_no_photograph_to_leave_room_for(
             "/catalogue/new",
             data={**FILLED, "csrf_token": _token(client, "/catalogue/new")},
         )
-        page = client.get(f"/catalogue/{_id('heterodon_nasicus')}")
+        page = client.get(f"/catalogue/{_id('pituophis_catenifer')}")
 
     assert page.status_code == HTTPStatus.OK
     assert 'class="species-hero no-photo"' in page.text

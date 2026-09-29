@@ -416,6 +416,7 @@ _SPECIES_GROUP: Final[dict[SpeciesGroup, str]] = {
     SpeciesGroup.TURTLE: N_("Water turtle"),
     SpeciesGroup.AMPHIBIAN: N_("Amphibian"),
     SpeciesGroup.INVERTEBRATE: N_("Invertebrate"),
+    SpeciesGroup.MAMMAL: N_("Small mammal"),
     SpeciesGroup.OTHER: N_("Other"),
 }
 
@@ -572,6 +573,7 @@ _FOOD_GROUP: Final[dict[FoodGroup, str]] = {
     FoodGroup.FRUIT: N_("Fruit"),
     FoodGroup.FLOWER: N_("Flowers"),
     FoodGroup.HAY: N_("Hay and dry grass"),
+    FoodGroup.SEED: N_("Seeds and grain"),
     FoodGroup.PELLET: N_("Prepared diet"),
 }
 
@@ -624,6 +626,7 @@ _SUPPLEMENT_TOPIC: Final[dict[SupplementTopic, str]] = {
     SupplementTopic.MULTIVITAMIN: N_("Multivitamin"),
     SupplementTopic.THIAMINE: N_("Vitamin B1 (thiamine)"),
     SupplementTopic.GUT_LOAD: N_("Gut-loading feeders"),
+    SupplementTopic.VITAMIN_C: N_("Vitamin C"),
 }
 
 _SUPPLEMENT_ADVICE: Final[dict[SupplementAdvice, str]] = {
