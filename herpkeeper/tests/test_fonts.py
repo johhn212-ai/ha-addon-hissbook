@@ -11,7 +11,7 @@ from tests.conftest import ClientFactory
 
 FONTS_DIR = STATIC_DIR / "fonts"
 STYLESHEET = STATIC_DIR / "app.css"
-FAMILIES = ("ibm-plex-sans", "ibm-plex-mono", "space-grotesk")
+FAMILIES = ("ibm-plex-sans", "ibm-plex-mono", "space-grotesk", "sora")
 
 
 def _named_in_stylesheet() -> set[str]:

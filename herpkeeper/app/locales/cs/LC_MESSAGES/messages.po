@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 06:28+0000\n"
+"POT-Creation-Date: 2026-09-29 06:40+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1051,6 +1051,9 @@ msgstr "Hospodaření"
 
 msgid "Your data"
 msgstr "Tvoje data"
+
+msgid "Look"
+msgstr "Vzhled"
 
 msgid "Main menu"
 msgstr "Hlavní nabídka"
@@ -4372,6 +4375,66 @@ msgstr ""
 "Identifikátor nebo název místa ho rovnou otevře; cokoli jiného hledá mezi"
 " zvířaty podle identifikátoru a jména."
 
+msgid "How HerpKeeper looks in this browser. Everyone else keeps their own."
+msgstr "Jak HerpKeeper vypadá v tomhle prohlížeči. Ostatní si nechávají svůj."
+
+msgid "Back to the look set in the add-on's options."
+msgstr "Zpět ke vzhledu z voleb doplňku."
+
+msgid "Warm, with sandy accents and Space Grotesk headings"
+msgstr "Teplá, s pískovými akcenty a nadpisy v písmu Space Grotesk"
+
+msgid "Cooler and darker, with green accents and Sora headings"
+msgstr "Chladnější a tmavší, se zelenými akcenty a nadpisy v písmu Sora"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Follows the phone or the computer"
+msgstr "Řídí se telefonem nebo počítačem"
+
+msgid "Always light"
+msgstr "Vždy světlý"
+
+msgid "Even at night"
+msgstr "I v noci"
+
+msgid "Always dark"
+msgstr "Vždy tmavý"
+
+msgid "Even by day"
+msgstr "I ve dne"
+
+msgid "Comfortable"
+msgstr "Běžná"
+
+msgid "Room to tap on a phone"
+msgstr "Dost místa pro prsty na telefonu"
+
+msgid "Compact"
+msgstr "Kompaktní"
+
+msgid "More on a screen, a little smaller type"
+msgstr "Víc na obrazovce, trochu menší písmo"
+
+msgid "Palette"
+msgstr "Paleta"
+
+msgid "Theme"
+msgstr "Motiv"
+
+msgid "Density"
+msgstr "Hustota"
+
+msgid "This browser keeps its own look."
+msgstr "Tenhle prohlížeč má vlastní vzhled."
+
+msgid "Use the add-on's options"
+msgstr "Použít volby doplňku"
+
+msgid "This browser follows the look set in the add-on's options."
+msgstr "Tenhle prohlížeč se řídí vzhledem z voleb doplňku."
+
 msgid "Every part of HerpKeeper in one place."
 msgstr "Každá část HerpKeeperu na jednom místě."
 
@@ -4419,6 +4482,9 @@ msgstr "Kódy k vytištění pro boxy a terária"
 
 msgid "Every table to download, and back"
 msgstr "Všechny tabulky ke stažení i k nahrání zpět"
+
+msgid "Palette, light or dark, and how much fits a screen"
+msgstr "Paleta, světlý nebo tmavý motiv a kolik se vejde na obrazovku"
 
 msgid "Every part of HerpKeeper"
 msgstr "Všechny části HerpKeeperu"

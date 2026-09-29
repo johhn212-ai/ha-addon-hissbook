@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.db import get_session_factory, reset_engine, session_scope
-from app.i18n import LOCALES_DIR
+from app.i18n import DEFAULT_LANGUAGE, LOCALES_DIR, set_language
 from app.main import create_app
 from app.migrate import upgrade_to_head
 from app.seeding import load_seed
@@ -46,6 +46,18 @@ def _add_test_routes(application: FastAPI) -> None:
     async def boom() -> JSONResponse:
         message = "intentional failure"
         raise RuntimeError(message)
+
+
+@pytest.fixture(autouse=True)
+def _default_language_after_each_test() -> Iterator[None]:
+    """A test that switches the language for itself leaves English to the next.
+
+    The language is a context variable, and every test runs in the same
+    context: without this, a test after one that chose Czech would read Czech
+    and pass or fail by the order the files were given in.
+    """
+    yield
+    set_language(DEFAULT_LANGUAGE)
 
 
 @pytest.fixture(autouse=True)

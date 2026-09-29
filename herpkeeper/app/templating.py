@@ -75,9 +75,9 @@ from app.labels import (
     uvb_label,
     zygosity_label,
 )
+from app.look import for_request as look_for
 from app.media import FULL_EDGE_PX, MAX_BYTES
 from app.navigation import section_for, tab_for
-from app.settings import get_settings
 from app.units import millimetres, range_label, tenths
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
@@ -111,7 +111,8 @@ def _request_context(request: Request) -> dict[str, Any]:
         "tab": tab_for(section),
         "here": here,
         "lang": state.get("language", DEFAULT_LANGUAGE),
-        "theme": get_settings().theme,
+        # Palette, theme and density: the options', or this browser's own.
+        "look": look_for(request),
         "user": state.get("user") or "",
         "csrf_token": state.get("csrf_token", ""),
         "version": __version__,

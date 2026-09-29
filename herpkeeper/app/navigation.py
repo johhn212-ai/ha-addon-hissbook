@@ -23,6 +23,7 @@ GENETICS: Final[str] = "genetics"
 CATALOGUE: Final[str] = "catalogue"
 MONEY: Final[str] = "money"
 DATA: Final[str] = "data"
+LOOK: Final[str] = "look"
 NEW: Final[str] = "new"
 MORE: Final[str] = "more"
 
@@ -40,6 +41,7 @@ _BY_FIRST_PART: Final[dict[str, str]] = {
     "catalogue": CATALOGUE,
     "costs": MONEY,
     "data": DATA,
+    "look": LOOK,
     "new": NEW,
     "menu": MORE,
 }
@@ -89,6 +91,7 @@ __all__ = [
     "FEEDERS",
     "GENETICS",
     "HOUSING",
+    "LOOK",
     "MONEY",
     "MORE",
     "NEW",

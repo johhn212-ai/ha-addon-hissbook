@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.58\n"
+"Project-Id-Version: HerpKeeper 0.0.59\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 06:28+0000\n"
+"POT-Creation-Date: 2026-09-29 06:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1039,6 +1039,9 @@ msgid "Money"
 msgstr ""
 
 msgid "Your data"
+msgstr ""
+
+msgid "Look"
 msgstr ""
 
 msgid "Main menu"
@@ -4129,6 +4132,66 @@ msgid ""
 "searches the animals by identifier and name."
 msgstr ""
 
+msgid "How HerpKeeper looks in this browser. Everyone else keeps their own."
+msgstr ""
+
+msgid "Back to the look set in the add-on's options."
+msgstr ""
+
+msgid "Warm, with sandy accents and Space Grotesk headings"
+msgstr ""
+
+msgid "Cooler and darker, with green accents and Sora headings"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Follows the phone or the computer"
+msgstr ""
+
+msgid "Always light"
+msgstr ""
+
+msgid "Even at night"
+msgstr ""
+
+msgid "Always dark"
+msgstr ""
+
+msgid "Even by day"
+msgstr ""
+
+msgid "Comfortable"
+msgstr ""
+
+msgid "Room to tap on a phone"
+msgstr ""
+
+msgid "Compact"
+msgstr ""
+
+msgid "More on a screen, a little smaller type"
+msgstr ""
+
+msgid "Palette"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Density"
+msgstr ""
+
+msgid "This browser keeps its own look."
+msgstr ""
+
+msgid "Use the add-on's options"
+msgstr ""
+
+msgid "This browser follows the look set in the add-on's options."
+msgstr ""
+
 msgid "Every part of HerpKeeper in one place."
 msgstr ""
 
@@ -4175,6 +4238,9 @@ msgid "Codes to print for the boxes and terrariums"
 msgstr ""
 
 msgid "Every table to download, and back"
+msgstr ""
+
+msgid "Palette, light or dark, and how much fits a screen"
 msgstr ""
 
 msgid "Every part of HerpKeeper"

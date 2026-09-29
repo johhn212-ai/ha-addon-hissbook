@@ -192,6 +192,42 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/sora-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/sora-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/sora-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/sora-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -210,9 +246,13 @@
   --fg: #1b2224;
   /* 5.2:1 on the raised ground a chip or a label sits on, not 4.47:1. */
   --fg-muted: #5b6563;
-  --sand: #96620f;
+  /* 4.7:1 as a link on the raised ground, not 4.47:1. */
+  --sand: #915f0e;
   --sand-solid: #2e3a33;
   --sand-ink: #f6f4ef;
+  /* What needs attention soon: stock running low, a box in use, a shed.
+     In Terárium it is the accent itself; Velín's accent is green. */
+  --amber: #915f0e;
   --jade: #1f5e4b;
   --sky: #1f4e77;
   --rust: #8a3f13;
@@ -234,12 +274,17 @@
     --sand: #d9a24b;
     --sand-solid: #d9a24b;
     --sand-ink: #14191b;
+    --amber: #d9a24b;
     --jade: #7fd3b6;
     --sky: #92c2ec;
     --rust: #efa079;
     --rose: #ee9aa9;
     --figure-ink: rgba(237, 239, 234, 0.55);
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
@@ -253,11 +298,91 @@
   --sand: #d9a24b;
   --sand-solid: #d9a24b;
   --sand-ink: #14191b;
+  --amber: #d9a24b;
   --jade: #7fd3b6;
   --sky: #92c2ec;
   --rust: #efa079;
   --rose: #ee9aa9;
   --figure-ink: rgba(237, 239, 234, 0.55);
+}
+
+/* Velín: the second palette, cooler and darker, with Sora for headings.
+   Chosen by the palette option or by each keeper on the Look page; it only
+   changes tokens, so every screen follows. The dark blocks repeat the same
+   values for the system setting and for the explicit choice, as above. */
+:root[data-palette="velin"] {
+  --display: "Sora", "Segoe UI Variable Display", system-ui, sans-serif;
+  --bg: #edf1f0;
+  --surface: #ffffff;
+  --raised: #e2e9e7;
+  --line: #c9d4d1;
+  --fg: #111b1d;
+  --fg-muted: #4b5a57;
+  --sand: #0f6b53;
+  --sand-solid: #13302f;
+  --sand-ink: #e9f5f1;
+  --amber: #a86f14;
+  --jade: #0f6b53;
+  --sky: #1d5381;
+  --rust: #93400f;
+  --rose: #9a2236;
+  --figure-ink: rgba(17, 27, 29, 0.58);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="velin"]:not([data-theme="light"]) {
+    --bg: #0e1315;
+    --surface: #151c1f;
+    --raised: #1c2528;
+    --line: #263236;
+    --fg: #e7ece9;
+    --fg-muted: #97a4a0;
+    --sand: #6fd1ae;
+    --sand-solid: #6fd1ae;
+    --sand-ink: #08251b;
+    --amber: #e3b155;
+    --jade: #6fd1ae;
+    --sky: #8cbdeb;
+    --rust: #ef9f78;
+    --rose: #ec8b9a;
+    --figure-ink: rgba(231, 236, 233, 0.55);
+  }
+}
+
+:root[data-palette="velin"][data-theme="dark"] {
+  --bg: #0e1315;
+  --surface: #151c1f;
+  --raised: #1c2528;
+  --line: #263236;
+  --fg: #e7ece9;
+  --fg-muted: #97a4a0;
+  --sand: #6fd1ae;
+  --sand-solid: #6fd1ae;
+  --sand-ink: #08251b;
+  --amber: #e3b155;
+  --jade: #6fd1ae;
+  --sky: #8cbdeb;
+  --rust: #ef9f78;
+  --rose: #ec8b9a;
+  --figure-ink: rgba(231, 236, 233, 0.55);
+}
+
+/* Compact: a little smaller type and tighter spacing, for a big collection
+   on a small screen. Everything sized in rem follows the root size. */
+:root[data-density="compact"] {
+  font-size: 93.75%;
+  --gap: 0.75rem;
+  --radius: 11px;
+}
+
+/* A phone zooms into a field whose text is under 16 px, so compact keeps
+   what is typed into at that size. */
+:root[data-density="compact"] :is(
+  input:not([type="radio"], [type="checkbox"], [type="file"]),
+  select,
+  textarea
+) {
+  font-size: max(16px, 1rem);
 }
 
 * {
@@ -460,7 +585,8 @@ body {
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 0.95rem;
+  /* Not under 16 px, or a phone zooms the page in when the box is tapped. */
+  font-size: max(16px, 0.95rem);
 }
 
 .find-box-large { min-height: 52px; font-size: 1.05rem; }
@@ -969,7 +1095,7 @@ body {
 .s-technical { fill: color-mix(in srgb, var(--fg-muted) 10%, transparent); stroke: var(--line); stroke-width: 4; }
 .s-storage { fill: color-mix(in srgb, var(--fg-muted) 7%, transparent); stroke: var(--line); stroke-width: 4; }
 .s-empty { fill: none; stroke: var(--line); stroke-width: 3; stroke-dasharray: 30 24; }
-.s-box { fill: var(--sand); opacity: 0.85; }
+.s-box { fill: var(--amber); opacity: 0.85; }
 .s-box-warn { fill: var(--rust); opacity: 0.85; }
 .s-box-free { fill: none; stroke: var(--line); stroke-width: 3; stroke-dasharray: 24 18; }
 
@@ -1000,7 +1126,7 @@ body {
 .swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; }
 .swatch.s-terrarium { background: color-mix(in srgb, var(--sky) 30%, transparent); border: 1px solid var(--sky); }
 .swatch.s-incubator { background: color-mix(in srgb, var(--jade) 30%, transparent); border: 1px solid var(--jade); }
-.swatch.s-box { background: var(--sand); }
+.swatch.s-box { background: var(--amber); }
 .swatch.s-box-free { border: 1px dashed var(--line); }
 .swatch.s-technical { background: color-mix(in srgb, var(--fg-muted) 18%, transparent); border: 1px solid var(--line); }
 
@@ -1173,7 +1299,7 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 
 .chip.e-feed { background: color-mix(in srgb, var(--jade) 16%, transparent); }
 .chip.e-weight { background: color-mix(in srgb, var(--sky) 16%, transparent); }
-.chip.e-shed { background: color-mix(in srgb, var(--sand) 18%, transparent); }
+.chip.e-shed { background: color-mix(in srgb, var(--amber) 18%, transparent); }
 .chip.e-health { background: color-mix(in srgb, var(--rose) 16%, transparent); }
 
 .chip.toggle { cursor: pointer; }
@@ -1429,9 +1555,9 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   border-radius: inherit;
   background: var(--jade);
 }
-.is-low .level-fill { background: var(--sand); }
+.is-low .level-fill { background: var(--amber); }
 /* With nothing left the fill is gone, so the track carries the warning. */
-.is-low .level { background: var(--raised); background: color-mix(in srgb, var(--sand) 30%, var(--raised)); }
+.is-low .level { background: var(--raised); background: color-mix(in srgb, var(--amber) 30%, var(--raised)); }
 .is-negative .level { background: var(--raised); background: color-mix(in srgb, var(--rose) 40%, var(--raised)); }
 .level-mark {
   position: absolute;
@@ -2010,3 +2136,37 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .tap-small.refused { color: var(--rust); }
 .inline-error.round { justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; }
 .inline-error.round form { margin: 0; }
+
+/* Look: the three switches, each option a card that shows what it does. */
+.look-form { display: grid; gap: 1.25rem; }
+.look-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.look-group legend { font-family: var(--display); font-weight: 700; font-size: 1rem; padding: 0; margin-bottom: 0.6rem; }
+.look-options { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.look-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  cursor: pointer;
+}
+.look-option:has(input:checked) { border-color: var(--sand-solid); box-shadow: inset 0 0 0 1px var(--sand-solid); background: var(--raised); }
+.look-option:has(input:focus-visible) { outline: 2px solid var(--jade); outline-offset: 2px; }
+.look-option input { margin: 0; accent-color: var(--sand-solid); flex: none; width: 1.1rem; height: 1.1rem; }
+.look-text { display: grid; gap: 0.1rem; min-width: 0; }
+.look-name { font-weight: 600; }
+.look-blurb { color: var(--fg-muted); font-size: 0.85rem; line-height: 1.35; }
+.look-sample { display: flex; flex: none; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); font-weight: 700; font-size: 0.95rem; line-height: 1; }
+.look-sample > span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; }
+/* Fixed colours: a sample shows its palette whichever one the page is in. */
+.look-sample-terarium { font-family: "Space Grotesk", system-ui, sans-serif; }
+.look-sample-terarium .look-sample-light { background: #f6f4ef; color: #915f0e; }
+.look-sample-terarium .look-sample-dark { background: #14191b; color: #d9a24b; }
+.look-sample-velin { font-family: "Sora", system-ui, sans-serif; }
+.look-sample-velin .look-sample-light { background: #edf1f0; color: #0f6b53; }
+.look-sample-velin .look-sample-dark { background: #0e1315; color: #6fd1ae; }
+.look-source { margin-top: var(--gap); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.look-source .lead { margin: 0; }

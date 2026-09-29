@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.0.59
+
+**Česky**
+
+- **Vzhled podle sebe.** Tři nezávislé přepínače, které jde libovolně
+  kombinovat:
+  - **Paleta:** Terárium (teplá, pískové akcenty, nadpisy Space Grotesk)
+    nebo nová Velín (chladnější a tmavší, zelené akcenty, nadpisy Sora).
+  - **Motiv:** automaticky podle telefonu nebo počítače, vždy světlý, nebo
+    vždy tmavý.
+  - **Hustota:** běžná, nebo kompaktní s trochu menším písmem a menšími
+    mezerami.
+- Výchozí vzhled pro všechny nastavíš ve volbách doplňku (`palette`,
+  `theme`, `density`). Každý si pak může v **Další → Vzhled** vybrat
+  vlastní. Volba se uloží jen v jeho prohlížeči a jedním tlačítkem se vrátí
+  k volbám doplňku.
+- Obě palety ve světlém i tmavém motivu splňují kontrast 4,5 : 1 pro
+  tlumený text, odkazy a barvy stavů na každém podkladu. Hlídá to test.
+  Odkazy v paletě Terárium jsou proto o odstín tmavší.
+- Ve Velínu má to, co brzy potřebuje pozornost (docházející krmivo,
+  obsazený box ve výkresu, svlékání), vlastní jantarovou barvu, aby
+  nesplynulo se zelenou.
+- Motiv „Vždy světlý“ kreslí světle i ovládací prvky prohlížeče
+  (přepínače, rozbalovací seznamy, posuvníky), i když je telefon v tmavém
+  režimu.
+- Pole pro psaní mají vždy aspoň 16 px, takže telefon při klepnutí do
+  nich nepřibližuje stránku. Platí to i pro pole hledání nahoře.
+- Volby `theme` a `housing_file` mají konečně popis v češtině i angličtině.
+
+**English**
+
+- **A look of your own.** Three independent switches, combined any way:
+  - **Palette:** Terárium (warm, sandy accents, Space Grotesk headings) or
+    the new Velín (cooler and darker, green accents, Sora headings).
+  - **Theme:** automatic by the phone or the computer, always light, or
+    always dark.
+  - **Density:** comfortable, or compact with a little smaller type and
+    tighter spacing.
+- The add-on options set the look for everyone (`palette`, `theme`,
+  `density`). Each keeper can then pick their own under **More → Look**. It
+  is kept in their browser only, and one button goes back to the options.
+- Both palettes, light and dark, give muted text, links and state colours
+  4.5:1 contrast on every ground, and a test keeps it so. Links in the
+  Terárium palette are a shade darker for it.
+- In Velín, what needs attention soon (stock running low, a box in use in
+  the drawing, a shed) keeps an amber of its own instead of blending into
+  the green.
+- "Always light" draws the browser's own controls light too (radios,
+  select lists, scroll bars), even on a phone in dark mode.
+- Fields you type into are never under 16 px, so a phone does not zoom the
+  page in when one is tapped, the search box at the top included.
+- The `theme` and `housing_file` options finally have a description in
+  Czech and English.
+
 ## 0.0.58
 
 **Česky**

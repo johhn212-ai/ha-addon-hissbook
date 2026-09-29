@@ -1,6 +1,6 @@
 {% from "partials/icons.html" import icon %}
 <!DOCTYPE html>
-<html lang="{{ lang }}" data-theme="{{ theme }}">
+<html lang="{{ lang }}" data-theme="{{ look.theme }}" data-palette="{{ look.palette }}" data-density="{{ look.density }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -30,6 +30,7 @@
     ("catalogue", path('catalogue_list'), _("Catalogue"), "catalogue"),
     ("money", path('costs_page'), _("Money"), "money"),
     ("data", path('data_page'), _("Your data"), "data"),
+    ("look", path('look_page'), _("Look"), "look"),
   ],
 ] %}
 <nav class="sidenav" aria-label="{{ _('Main menu') }}">

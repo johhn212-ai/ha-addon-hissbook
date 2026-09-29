@@ -67,7 +67,7 @@ Platná verze je v repozitáři. Klíčové body:
 - `homeassistant_api: true`, `hassio_api: true`, `services: [mqtt:want]`
 - `map: [{type: share, read_only: false}]`
 - `backup_pre: python -m app.backup --checkpoint`
-- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `breeder_name` (chovatel na certifikátu původu, prázdné = žádný), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`, `prey_percent` (pravidlo velikosti kořisti pro plán krmiva, výchozí 10 %), `ha_entities` (publikace entit do HA, výchozí zapnuto)
+- Volby: `language` (`auto`/`cs`/`en`), `theme` (`auto`/`light`/`dark`), `palette` (`terarium`/`velin`), `density` (`comfortable`/`compact`) – výchozí vzhled, každý prohlížeč si může nastavit vlastní na stránce Vzhled (cookie `herpkeeper_look`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `breeder_name` (chovatel na certifikátu původu, prázdné = žádný), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`, `prey_percent` (pravidlo velikosti kořisti pro plán krmiva, výchozí 10 %), `ha_entities` (publikace entit do HA, výchozí zapnuto)
 - `image` zapnout až od první release z CI; do té doby HA sestavuje image lokálně z Dockerfile.
 
 Dockerfile: `python:3.12-slim`, balíčky `fonts-dejavu-core`, instalace přes `uv sync --frozen --no-dev`, kompilace `.mo` při buildu. Spuštění:

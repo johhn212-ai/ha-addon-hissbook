@@ -16,6 +16,12 @@ from pydantic_settings import (
 
 OPTIONS_FILE = Path("/data/options.json")
 
+# How the panel looks. The options set these for everyone; a keeper can pick
+# their own on the Look page, see app/look.py.
+Theme = Literal["auto", "light", "dark"]
+Palette = Literal["terarium", "velin"]
+Density = Literal["comfortable", "compact"]
+
 
 class Settings(BaseSettings):
     """Runtime configuration.
@@ -35,7 +41,11 @@ class Settings(BaseSettings):
     language: Literal["auto", "cs", "en"] = "auto"
     # auto follows whatever the phone or the desktop is set to, which is what
     # Home Assistant's own theme follows too.
-    theme: Literal["auto", "light", "dark"] = "auto"
+    theme: Theme = "auto"
+    # Terárium is the warm palette with Space Grotesk headings, Velín the
+    # cooler, darker one with Sora; compact sets a little smaller type.
+    palette: Palette = "terarium"
+    density: Density = "comfortable"
     timezone: str = ""
     currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
     # The name printed as the breeder on a certificate of origin. Empty prints
