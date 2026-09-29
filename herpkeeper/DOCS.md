@@ -133,6 +133,20 @@ a part in order.
 
 ## Housing
 
+### Building with the guide
+
+**Housing → New housing** builds a cabinet, a rack or a single terrarium from the few figures you can take with a tape measure. The drawing beside the form follows every figure, and nothing is saved until you press **Create**.
+
+- **Cabinet with compartments**: the outside width and height, the panel and the plinth, then the levels from the bottom up — what each holds and how tall it is. Every level spans the whole inside, with a board as thick as the panels between two levels. A rack level is filled with a rack made of the same boards: its columns share the width and its shelves share the height equally, rounded down to whole millimetres. Give the inner depth of a terrarium and it becomes the floor of every terrarium and incubator in the cabinet; leave it empty and the floor stays unmeasured rather than guessed.
+- **Rack of tubs**: shelves, columns, the column width, the shelf pitch, shelf and divider thickness, and the tub — from the catalogue, by its own three measurements, or later.
+- **Terrarium on its own**: a terrarium, incubator or quarantine box with its floor.
+
+Pick how the boxes are coded — `1A`, `A1` or `1-1` — and a room from the list or a new one by name. A level without a name is named after the cabinet and its number, `S2-1`, and the boxes of a rack in it after that: `S2-1-3B`.
+
+A plan that does not fit is drawn with the problem named — the levels taller than the inside and by how much, a tub wider than its column or taller than its shelf — and is not created. A name another cabinet or rack already has, or a box code another place already carries, refuses the whole plan: nothing is left half built. Without JavaScript the drawing is updated with **Redraw**. Compartments side by side on one level — a terrarium beside an incubator — are added afterwards on the cabinet's **Change** screen.
+
+### Building from a description
+
 A collection can be described once in a file and read in, instead of being typed into the panel cabinet by cabinet. Put the file where `housing_file` points — `/share/herpkeeper/housing.yaml` by default — and press **Read the housing description** on the Housing screen. Reading the same file again changes nothing, so a correction is made in the file and read in once more.
 
 Everything is in whole millimetres, the figures from the joinery drawing or the tub's data sheet. Names are yours; the rest is measured.

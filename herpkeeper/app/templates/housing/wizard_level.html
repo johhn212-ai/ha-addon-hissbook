@@ -1,0 +1,33 @@
+{# One level of a new cabinet. Every row sends the same five names, so the
+   rows are read back as lists in the order they stand on the page. #}
+<li class="level-row{% if row.kind == 'rack' %} is-rack{% endif %}" data-level-row>
+  <span class="level-no" data-level-number>{{ loop.index if loop is defined else '' }}</span>
+  <label class="field-row lv-kind">
+    <span class="sr-only">{{ _("What it holds") }}</span>
+    <select class="field" name="level_kind">
+      {% for item in level_kinds %}
+      <option value="{{ item.value }}"{% if row.kind == item.value %} selected{% endif %}>{{ compartment_kind_label(item) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-row lv-height">
+    <span class="sr-only">{{ _("Height in mm") }}</span>
+    <input class="field" type="number" name="level_height_mm" inputmode="numeric" min="50" max="10000"
+           value="{{ row.height_mm }}" placeholder="{{ _('mm') }}">
+  </label>
+  <label class="field-row lv-label">
+    <span class="sr-only">{{ _("Name") }}</span>
+    <input class="field" type="text" name="level_label" maxlength="64" value="{{ row.label }}" placeholder="{{ _('automatic') }}">
+  </label>
+  <label class="field-row rack-only lv-shelves">
+    <span class="sr-only">{{ _("Shelves") }}</span>
+    <input class="field" type="number" name="level_shelves" inputmode="numeric" min="1" max="{{ max_shelves }}"
+           value="{{ row.shelves }}" placeholder="{{ _('shelves') }}">
+  </label>
+  <label class="field-row rack-only lv-columns">
+    <span class="sr-only">{{ _("Columns") }}</span>
+    <input class="field" type="number" name="level_columns" inputmode="numeric" min="1" max="{{ max_columns }}"
+           value="{{ row.columns }}" placeholder="{{ _('columns') }}">
+  </label>
+  <button class="button ghost icon lv-remove" type="button" data-remove-level hidden aria-label="{{ _('Remove this level') }}">×</button>
+</li>

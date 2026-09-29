@@ -1001,3 +1001,171 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 /* A table wider than a phone scrolls inside its panel rather than widening
    the page; the plan's five columns do not fit 390 px. */
 .table-wrap { overflow-x: auto; }
+
+/* The housing guide. Steps across the top, the form on the left and the
+   drawing beside it, kept in view while the figures change. On a phone the
+   drawing follows the form. */
+.wizard-steps ol {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.wizard-steps li {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+  min-width: 0;
+}
+
+.wizard-steps .step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wizard-steps .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wizard-steps .here { background: var(--surface); color: var(--fg); border-color: var(--jade); }
+.wizard-steps .done { color: var(--fg); }
+
+.wizard-steps .dot,
+.step-no {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--fg-muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.wizard-steps .here .dot,
+.wizard-steps .done .dot,
+.step-no { background: var(--jade); color: var(--surface); }
+
+.step-no { margin-right: 0.6rem; vertical-align: 0.1em; }
+
+.kind-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.kind-card {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.kind-card:hover,
+.kind-card:focus-visible { border-color: var(--jade); }
+.kind-card strong { font-family: var(--display); font-size: 1.05rem; }
+.kind-card span { color: var(--fg-muted); font-size: 0.9rem; }
+
+.kind-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: none;
+  stroke: var(--jade);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.wizard {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: start;
+}
+
+.wizard-form { display: grid; gap: var(--gap); min-width: 0; }
+.wizard .grid { align-items: start; }
+.wizard-side { position: sticky; top: 1rem; display: grid; gap: 0.5rem; min-width: 0; }
+.wizard-side .form-actions { margin-top: 0; justify-content: flex-end; }
+
+.hint { color: var(--fg-muted); font-size: 0.75rem; }
+.muted.small { font-size: 0.8rem; }
+
+.level-head,
+.level-row {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 0.7fr) 2.75rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.level-head { font-size: 0.72rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 0.75rem; }
+.level-rows { list-style: none; margin: 0.4rem 0 0.5rem; padding: 0; display: grid; gap: 0.5rem; }
+.level-no { font-family: var(--mono); color: var(--fg-muted); text-align: center; }
+
+/* With the script, the shelves and columns show only on a rack level. */
+.wizard.js .level-row:not(.is-rack) .rack-only { visibility: hidden; }
+
+.choice { border: 0; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.choice legend { font-size: 0.78rem; color: var(--fg-muted); padding: 0; margin-bottom: 0.4rem; }
+.choice .chip.toggle { font-family: var(--mono); padding: 0.4rem 0.8rem; position: relative; }
+.choice .chip.toggle:has(input:checked) { background: var(--sand-solid); color: var(--sand-ink); border-color: var(--sand-solid); }
+.choice .chip.toggle:has(input:focus-visible) { outline: 2px solid var(--jade); outline-offset: 2px; }
+
+.elevation.preview { max-height: 46vh; }
+
+.wizard-facts { margin: 0; display: grid; gap: 0.5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.wizard-facts dt { color: var(--fg-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; }
+.wizard-facts dd { margin: 0.1rem 0 0; }
+.wizard-sub { font-family: var(--display); font-size: 0.95rem; margin: 0.25rem 0 0; }
+.wizard-levels { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.4rem; font-size: 0.88rem; }
+.wizard-levels li > * + * { margin-left: 0.35rem; }
+
+@media (max-width: 60rem) {
+  .wizard { grid-template-columns: minmax(0, 1fr); }
+  .wizard-side { position: static; }
+}
+
+@media (max-width: 40rem) {
+  .wizard-steps ol { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(2.6rem, 1fr)); }
+  .wizard-steps .name { display: none; }
+  .wizard-steps .step { justify-content: center; }
+  .level-head { display: none; }
+  .level-row {
+    grid-template-columns: 1.6rem minmax(0, 1fr) minmax(0, 1fr) 2.75rem;
+    grid-template-areas:
+      "no kind height remove"
+      "no label label ."
+      "no shelves columns .";
+    align-items: end;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .level-row .level-no { grid-area: no; align-self: start; padding-top: 1.6rem; }
+  .level-row .lv-kind { grid-area: kind; }
+  .level-row .lv-height { grid-area: height; }
+  .level-row .lv-label { grid-area: label; }
+  .level-row .lv-shelves { grid-area: shelves; }
+  .level-row .lv-columns { grid-area: columns; }
+  .level-row .lv-remove { grid-area: remove; }
+  .wizard.js .level-row:not(.is-rack) .rack-only { display: none; }
+  .level-row .sr-only { position: static; width: auto; height: auto; margin: 0; clip-path: none; white-space: normal; font-size: 0.72rem; color: var(--fg-muted); }
+}

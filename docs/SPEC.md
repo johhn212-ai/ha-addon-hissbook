@@ -189,11 +189,12 @@ Geny krajty královské:
 16. Publikace entit do HA (§8).
 17. Plán krmiva (`app/plan.py`, `/feeders/plan`): potřeba na 7 a 14 dní podle zvířat, jejichž základem jsou hlodavci (interval druhu od posledního přijatého krmení, jeden hlodavec na krmení), velikost kořisti = velikost s typickou váhou nejbližší `prey_percent` % poslední váhy zvířete (shoda → menší); proti vrhům, které v plánu den po dni stárnou, krmí se z nejstaršího vrhu správné velikosti. Nenarozené vrhy a koupené mražené se nepočítají. Výpadek = první den nepokrytého krmení + počet chybějících krmení; výpadek do 14 dní je připomínka (`plan:<velikost>:<den>`).
 18. Rodokmen na kartě zvířete (3 generace).
+19. Průvodce stavbou umístění (`app/housing_wizard.py`, `/housing/new`): skříň, samostatný rack nebo samostatné místo (terárium, inkubátor, karanténa). Skříň se zadává vnějšími rozměry, bočnicí, soklem a patry odspodu (co obsahuje, výška, název); patra zabírají celou vnitřní šířku a dělí je deska tloušťky bočnice. Patro s rackem dostane rack ze stejných desek: sloupce si rovným dílem dělí šířku, police výšku (zaokrouhleno dolů), rack se tak do patra vždy vejde. Kódování boxů 1A / A1 / 1-1 (`position_template`). Náhled = skutečné sestavení funkcemi importu a editačních obrazovek, poté rollback; kontroly názvů a kódů proběhnou před prvním zápisem. Co nejde přečíst, se odmítne s důvodem; co nesedí rozměrem, se nakreslí s pojmenovaným problémem a nezaloží.
 
 **Fáze 3**
-19. Prodej: stav na prodej/rezervace/prodáno, záloha, kanál, certifikát původu a genetiky v PDF (fpdf2 + DejaVuSans, v jazyce UI), text inzerátu podle jazyka.
-20. Náklady a sezónní přehled výnos vs. náklady, včetně ceny krmiva z nákupních dávek.
-21. Export CSV/JSON všech tabulek.
+20. Prodej: stav na prodej/rezervace/prodáno, záloha, kanál, certifikát původu a genetiky v PDF (fpdf2 + DejaVuSans, v jazyce UI), text inzerátu podle jazyka.
+21. Náklady a sezónní přehled výnos vs. náklady, včetně ceny krmiva z nákupních dávek.
+22. Export CSV/JSON všech tabulek.
 
 ## 7. Genetické jádro (fáze 2)
 

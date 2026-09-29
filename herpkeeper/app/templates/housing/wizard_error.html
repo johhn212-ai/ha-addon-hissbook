@@ -1,0 +1,40 @@
+{# Why the guide refused a plan. The cabinet, rack and place forms keep the
+   wording of their own screens, so a keeper reads the same sentence here. #}
+{% if error.source == 'cabinet' %}
+  {% if error.reason == 'name' %}{{ _("A cabinet needs a name.") }}
+  {% elif error.reason == 'taken' %}{{ _("Another cabinet already has that name.") }}
+  {% elif error.reason == 'size' %}{{ _("A cabinet is between 100 and 10000 mm wide and between 100 and 5000 mm tall.") }}
+  {% elif error.reason == 'panel' %}{{ _("The panels and the plinth have to leave an inside: at most 100 mm of panel, and less than the cabinet itself.") }}
+  {% elif error.reason == 'plinth' %}{{ _("A plinth is at most 500 mm.") }}
+  {% elif error.reason == 'depth' %}{{ _("A depth is between 50 and 2000 mm.") }}
+  {% else %}{{ _("The change could not be saved.") }}{% endif %}
+{% elif error.source == 'rack' %}
+  {% if error.reason == 'name' %}{{ _("A rack needs a name.") }}
+  {% elif error.reason == 'taken' %}{{ _("That name is already used: %(names)s", names=error.names | join(", ")) }}
+  {% elif error.reason == 'shelves' %}{{ _("A rack has between 1 and %(high)s shelves.", high=max_shelves) }}
+  {% elif error.reason == 'pitch' %}{{ _("A shelf pitch is between 10 and 1000 mm.") }}
+  {% elif error.reason == 'thickness' %}{{ _("A shelf is thinner than the pitch, and at most 100 mm.") }}
+  {% elif error.reason == 'divider' %}{{ _("A divider is at most 100 mm.") }}
+  {% elif error.reason == 'width' %}{{ _("A column is between 20 and 2000 mm wide, and a rack holds at most %(high)s of them.", high=max_columns) }}
+  {% elif error.reason == 'box' %}{{ _("A tub is either one from the catalogue or all three of its own measurements.") }}
+  {% else %}{{ _("The change could not be saved.") }}{% endif %}
+{% elif error.source == 'place' %}
+  {% if error.reason == 'name' %}{{ _("A name is needed, without slashes, up to 64 characters.") }}
+  {% elif error.reason == 'taken' %}{{ _("Another place already has that name.") }}
+  {% elif error.reason == 'kind' %}{{ _("Pick what kind of place this is.") }}
+  {% elif error.reason == 'floor' %}{{ _("A floor is both sides in whole millimetres, between 20 and 5000, or neither.") }}
+  {% else %}{{ _("The change could not be saved.") }}{% endif %}
+{% else %}
+  {% if error.reason == 'levels' %}{{ _("A cabinet needs at least one level and at most %(high)s. Give each level its height.", high=max_levels) }}
+  {% elif error.reason == 'level' %}{{ _("Every level needs what it holds and a height of at least 50 mm.") }}
+  {% elif error.reason == 'grid' %}{{ _("A rack level has 1 to %(shelves)s shelves and 1 to %(columns)s columns. Its shelves come out more than a board and at most 1000 mm apart, and every column at least 20 mm wide.", shelves=max_shelves, columns=max_columns) }}{% if error.names %} ({{ error.names | join(", ") }}){% endif %}
+  {% elif error.reason == 'label' %}{{ _("A level name has no slashes; a rack name is at most 32 characters: %(names)s", names=error.names | join(", ")) }}
+  {% elif error.reason == 'duplicate' %}{{ _("Two parts of the plan would share a name: %(names)s", names=error.names | join(", ")) }}
+  {% elif error.reason == 'taken' %}{{ _("These names are already used elsewhere in the housing: %(names)s", names=error.names | join(", ")) }}
+  {% elif error.reason == 'room' %}{{ _("Pick a room from the list, or name a new one.") }}
+  {% elif error.reason == 'pattern' %}{{ _("Pick how the boxes are coded.") }}
+  {% elif error.reason == 'columns' %}{{ _("A rack has between 1 and %(high)s columns.", high=max_columns) }}
+  {% elif error.reason == 'floor' %}{{ _("Give the floor: both sides in whole millimetres, between 20 and 5000.") }}
+  {% elif error.reason == 'inner_depth' %}{{ _("The inner depth is between 20 and 5000 mm and no deeper than the cabinet.") }}
+  {% else %}{{ _("The change could not be saved.") }}{% endif %}
+{% endif %}

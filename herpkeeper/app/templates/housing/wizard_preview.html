@@ -1,0 +1,73 @@
+{# What the plan would build, drawn to scale and counted. This is the part
+   the page swaps in as the figures change. #}
+{% import "partials/elevation.html" as draw with context %}
+<section class="panel figure-panel wizard-check">
+  <h2><span class="step-no">{{ 4 if kind.value == 'place' else 5 }}</span>{{ _("Check and create") }}</h2>
+  {% if error %}
+  <div class="inline-error" role="alert"><span>{% include "housing/wizard_error.html" %}</span></div>
+  {% endif %}
+  {% for problem in problems %}
+  <div class="inline-error" role="alert"><span>{{ problem }}</span></div>
+  {% endfor %}
+
+  {% if drawing %}
+  <div class="figure">
+    {{ draw.elevation(drawing, _("Preview of %(name)s", name=summary.name), 'preview') }}
+  </div>
+  {% endif %}
+
+  {% if summary and kind.value == 'cabinet' %}
+  <dl class="wizard-facts">
+    <div><dt>{{ _("Outside") }}</dt><dd class="uid">{{ summary.width_mm }} × {{ summary.height_mm }}{% if summary.depth_mm %} × {{ summary.depth_mm }}{% endif %} mm</dd></div>
+    <div><dt>{{ _("Inside") }}</dt><dd class="uid">{{ summary.inside_width_mm }} × {{ summary.inside_height_mm }} mm</dd></div>
+    <div><dt>{{ _("Places for animals") }}</dt><dd>{{ summary.places }}</dd></div>
+    {% if summary.reserve_mm >= 0 %}
+    <div><dt>{{ _("Left at the top") }}</dt><dd class="uid">{{ summary.reserve_mm }} mm</dd></div>
+    {% endif %}
+    {% if summary.room %}<div><dt>{{ _("Room") }}</dt><dd>{{ summary.room }}</dd></div>{% endif %}
+  </dl>
+  <h3 class="wizard-sub">{{ _("Will be created, top to bottom") }}</h3>
+  <ol class="wizard-levels" reversed>
+    {% for level in summary.levels %}
+    <li>
+      <span class="chip small">{{ compartment_kind_label(level.kind) }}</span>
+      {% if level.label %}<strong>{{ level.label }}</strong>{% endif %}
+      <span class="uid">{{ level.height_mm }} mm</span>
+      {% if level.boxes %}
+      <span class="muted">
+        {% trans count=level.shelves %}{{ count }} shelf{% pluralize %}{{ count }} shelves{% endtrans %} ×
+        {% trans count=level.columns %}{{ count }} column{% pluralize %}{{ count }} columns{% endtrans %} =
+        {% trans count=level.boxes %}{{ count }} box{% pluralize %}{{ count }} boxes{% endtrans %},
+        <span class="uid">{{ level.first_code }} … {{ level.last_code }}</span>,
+        {{ _("each %(width)s × %(height)s mm", width=level.box_width_mm, height=level.box_height_mm) }}
+      </span>
+      {% elif level.floor_width_mm %}
+      <span class="muted">{{ _("floor %(width)s × %(depth)s mm", width=level.floor_width_mm, depth=level.floor_depth_mm) }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% elif summary and kind.value == 'rack' %}
+  <dl class="wizard-facts">
+    <div><dt>{{ _("Grid") }}</dt><dd>
+      {% trans count=summary.shelves %}{{ count }} shelf{% pluralize %}{{ count }} shelves{% endtrans %} ×
+      {% trans count=summary.columns %}{{ count }} column{% pluralize %}{{ count }} columns{% endtrans %}
+    </dd></div>
+    <div><dt>{{ _("Boxes") }}</dt><dd>{% trans count=summary.boxes %}{{ count }} box{% pluralize %}{{ count }} boxes{% endtrans %}</dd></div>
+    <div><dt>{{ _("Codes") }}</dt><dd class="uid">{{ summary.first_code }} … {{ summary.last_code }}</dd></div>
+    <div><dt>{{ _("Outside") }}</dt><dd class="uid">{{ summary.width_mm }} × {{ summary.height_mm }} mm</dd></div>
+    <div><dt>{{ _("Clear height of a box") }}</dt><dd class="uid">{{ summary.box_height_mm }} mm</dd></div>
+    {% if summary.room %}<div><dt>{{ _("Room") }}</dt><dd>{{ summary.room }}</dd></div>{% endif %}
+  </dl>
+  {% elif summary %}
+  <dl class="wizard-facts">
+    <div><dt>{{ _("Kind of place") }}</dt><dd>{{ enclosure_kind_label(summary.kind) }}</dd></div>
+    <div><dt>{{ _("Floor") }}</dt><dd class="uid">{{ summary.floor_width_mm }} × {{ summary.floor_depth_mm }} mm</dd></div>
+    {% if summary.floor_area_cm2 %}<div><dt>{{ _("Floor area") }}</dt><dd class="uid">{{ summary.floor_area_cm2 }} cm²</dd></div>{% endif %}
+    {% if summary.room %}<div><dt>{{ _("Room") }}</dt><dd>{{ summary.room }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  {% if summary and not problems %}
+  <p class="muted small">{{ _("After creating, its card opens: attach sensors there and print the labels.") }}</p>
+  {% endif %}
+</section>

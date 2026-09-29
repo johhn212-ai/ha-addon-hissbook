@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.0.40
+
+**Česky**
+
+- **Průvodce stavbou umístění** (Umístění → Nové umístění). Skříň, rack nebo
+  samostatné terárium se založí z pár čísel, která změříte metrem, a výkres
+  v měřítku vedle formuláře sleduje každé číslo. Nic se neuloží, dokud
+  nestisknete Založit.
+- **Skříň po patrech odspodu**: vnější rozměry, bočnice, sokl a pak patra – co
+  obsahují a jak jsou vysoká. Patro s rackem se samo rozdělí deskami skříně na
+  police a sloupce a všechny boxy dostanou kód (`S2-1-3B`). Zadaná vnitřní
+  hloubka se stane podlahou terárií a inkubátorů; bez ní zůstane podlaha
+  nezměřená, nic se nedomýšlí.
+- **Samostatný rack** s vanou z katalogu nebo vlastními rozměry a
+  **samostatné terárium, inkubátor nebo karanténa** s podlahou. Kódování boxů
+  1A, A1 nebo 1-1, místnost ze seznamu nebo rovnou nová.
+- **Co se nevejde, se ukáže a nezaloží**: patra vyšší než vnitřek i o kolik,
+  vana širší než sloupec nebo vyšší než police. Název nebo kód boxu, který už
+  existuje, odmítne celý plán, takže nikdy nezůstane nic napůl.
+- Náhled je skutečné sestavení stejnými funkcemi jako import popisu, jen se
+  neuloží – co vidíte, přesně to se založí.
+
+**English**
+
+- **A guide for new housing** (Housing → New housing). A cabinet, a rack or a
+  single terrarium is built from the few figures you take with a tape measure,
+  and a drawing to scale beside the form follows every figure. Nothing is
+  saved until you press Create.
+- **A cabinet level by level from the bottom**: outer size, panel, plinth, then
+  the levels – what each holds and how tall it is. A rack level divides itself
+  into shelves and columns with the cabinet's boards, and every box gets its
+  code (`S2-1-3B`). An inner depth, when given, becomes the floor of the
+  terrariums and incubators; without it the floor stays unmeasured, nothing is
+  guessed.
+- **A rack on its own** with a tub from the catalogue or of its own size, and
+  **a terrarium, incubator or quarantine box on its own** with its floor. Box
+  codes 1A, A1 or 1-1, a room from the list or a new one.
+- **What does not fit is shown and not created**: levels taller than the inside
+  and by how much, a tub wider than its column or taller than its shelf. A name
+  or box code that already exists refuses the whole plan, so nothing is ever
+  left half built.
+- The preview is the real build, made with the same functions as the housing
+  import and then not kept: what you see is exactly what is created.
 ## 0.0.39
 
 **Česky**
