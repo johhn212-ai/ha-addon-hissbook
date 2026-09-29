@@ -137,6 +137,11 @@ def create_app() -> FastAPI:
         with session_scope() as session:
             context = {
                 "view": overview.build(session),
+                "fed": overview.just_fed(session, request.query_params.get("logged")),
+                "fed_undone": bool(request.query_params.get("undone")),
+                "fed_failure": request.query_params.get("reason")
+                if request.query_params.get("failed")
+                else None,
                 "today": datetime.now(UTC).date(),
                 "substrate_by_id": substrates.by_id(session),
                 "own_due": reminders.own_due(session),

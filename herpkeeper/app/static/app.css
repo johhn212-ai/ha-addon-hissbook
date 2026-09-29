@@ -1302,3 +1302,32 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   .species-card { transition: none; }
   .species-card:has(.species-card-link:hover) { transform: none; }
 }
+
+/* A feeding round on the overview: two buttons a thumb can hit on every row,
+   and the last entry with its way back right above the list. */
+.round-taps { display: inline-flex; gap: 0.4rem; flex: none; }
+.timeline li:has(.round-taps) { flex-wrap: wrap; align-items: center; }
+.timeline li:has(.round-taps) .what { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 40rem) {
+  /* The name and how late on one line, the two buttons under them full width. */
+  .round-taps { flex: 1 1 100%; }
+  .round-taps form { flex: 1 1 0; }
+  .round-taps .tap-small { width: 100%; min-height: 44px; }
+}
+.tap-small {
+  min-height: 36px;
+  padding: 0 0.8rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tap-small.fed { background: color-mix(in srgb, var(--jade) 16%, var(--surface)); border-color: color-mix(in srgb, var(--jade) 45%, var(--line)); }
+.tap-small.refused { color: var(--rust); }
+.inline-error.round { justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.inline-error.round form { margin: 0; }

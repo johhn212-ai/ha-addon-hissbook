@@ -9,7 +9,7 @@ the record it just made and a way to take it back.
 from __future__ import annotations
 
 from http import HTTPStatus
-from typing import Annotated, Any
+from typing import Annotated, Any, Final
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
@@ -62,6 +62,19 @@ def _back_to(request: Request, animal_id: int, **params: str | int) -> RedirectR
     )
 
 
+BACK_OVERVIEW: Final[str] = "overview"
+
+
+def _to_overview(request: Request, **params: str | int) -> RedirectResponse:
+    """Go back to the overview's feeding list, for a keeper feeding a round."""
+    target = request.url_for("index").path
+    query = "&".join(f"{key}={value}" for key, value in params.items() if value != "")
+    return RedirectResponse(
+        f"{target}?{query}#feed" if query else f"{target}#feed",
+        status_code=HTTPStatus.SEE_OTHER,
+    )
+
+
 def _doubt_about(session: Session, animal_id: int, grams: Any) -> service.Doubt | None:  # noqa: ANN401
     """Return the doubt about a weight typed into the quick log, if there is one."""
     try:
@@ -93,6 +106,9 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
                 request, animal_id, check=doubt.grams, was=doubt.last_grams, ago=doubt.days
             )
 
+    # A round of feeding is done from the overview's list, one tap per animal;
+    # sending the keeper to each animal's page would end the round at the first.
+    round_trip = kind is EventType.FEED and form.get("back") == BACK_OVERVIEW
     note = str(form.get("note") or "") or None
     user = request.scope.get("state", {}).get("user") or None
     species = session.get(Species, animal.species_id)
@@ -113,9 +129,13 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
             )
     except service.EventError as error:
         session.rollback()
+        if round_trip:
+            return _to_overview(request, failed=animal_id, reason=error.reason)
         return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
 
     session.commit()
+    if round_trip:
+        return _to_overview(request, logged=event.id)
     return _back_to(request, animal_id, logged=event.id)
 
 
@@ -126,14 +146,20 @@ async def undo_event(request: Request, session: SessionDep, event_id: int) -> Re
     if event is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     animal_id = event.animal_id
+    form = await request.form()
+    round_trip = form.get("back") == BACK_OVERVIEW and animal_id is not None
     try:
         service.undo(session, event)
     except service.EventError as error:
         session.rollback()
         if animal_id is None:
             raise HTTPException(status_code=HTTPStatus.CONFLICT) from error
+        if round_trip:
+            return _to_overview(request, failed=animal_id, reason=error.reason)
         return _back_to(request, animal_id, reason=error.reason)
     session.commit()
+    if round_trip:
+        return _to_overview(request, undone=1)
     if animal_id is None:
         return RedirectResponse(
             request.url_for("housing_list").path, status_code=HTTPStatus.SEE_OTHER

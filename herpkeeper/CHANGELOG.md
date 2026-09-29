@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.46
+
+**Česky**
+
+- **Krmení po kolečku z přehledu.** V seznamu „Ke krmení“ má každé zvíře
+  tlačítka Nakrmeno a Odmítl. Po klepnutí zůstanete na přehledu, nahoře je
+  poslední záznam s „Vrátit zpět“ a nakrmené zvíře ze seznamu zmizí – celé
+  kolečko bez přecházení na karty zvířat. Z karty zvířete se po zápisu dál
+  vracíte na kartu.
+
+**English**
+
+- **Feeding a round from the overview.** Every animal on the "To feed" list
+  has Fed and Refused buttons. A tap keeps you on the overview with the entry
+  you just made and "Take it back" above the list, and the fed animal drops
+  off it – the whole round without opening each animal's page. Recording from
+  the animal's page still returns you there.
+
 ## 0.0.45
 
 **Česky**
