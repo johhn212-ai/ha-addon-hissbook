@@ -1,18 +1,66 @@
 {% extends "base.html" %}
 {% import "partials/catalogue_tabs.html" as tabs with context %}
 
-{% block title %}{{ _("Food") }} · HerpKeeper{% endblock %}
+{% block title %}{{ _("Food and supplements") }} · HerpKeeper{% endblock %}
 
 {% block content %}
 {{ tabs.catalogue_tabs("food") }}
 <div class="page-head">
   <div>
-    <h1>{{ _("Food") }}</h1>
+    <h1>{{ _("Food and supplements") }}</h1>
     <p class="subtitle">
-      <span class="muted">{{ _("Every group of food a menu is written in, which species eat it and how much of their food it should be. A menu is changed on the species' card.") }}</span>
+      <span class="muted">{{ _("What each species is given of calcium and vitamins, then every group of food a menu is written in, which species eat it and how much of their food it should be. Both are changed on the species' card.") }}</span>
     </p>
   </div>
 </div>
+
+<nav class="jump" aria-label="{{ _('On this page') }}">
+  <a href="#supplements">{{ _("Supplements") }}</a>
+  {% for shelf in overview.shelves %}<a href="#food-{{ shelf.group.value }}">{{ food_group_label(shelf.group) }}</a>{% endfor %}
+</nav>
+
+<section class="panel wide" id="supplements">
+  <div class="panel-head">
+    <h2>{{ _("Supplements") }}</h2>
+  </div>
+  {% if matrix.rows %}
+  <p class="muted">{{ _("How often an adult gets it, where the sources say so. The species' card has the young, the breeding females, what to watch out for and the sources.") }}</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Supplements') }}">
+  <table class="table supplement-matrix">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Species") }}</th>
+        {% for topic in matrix.topics %}<th scope="col">{{ supplement_topic_label(topic) }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in matrix.rows %}
+      <tr>
+        <th scope="row"><a href="{{ path('catalogue_species', species_id=row.species.id) }}#supplements">{{ local_text(row.species.name_i18n) }}</a></th>
+        {% for topic in matrix.topics %}
+        {% set cell = row.cells.get(topic) %}
+        <td class="advice-{{ cell.advice.value if cell else 'none' }}">
+          {% if cell %}
+          <span class="chip small advice-chip">{{ supplement_advice_label(cell.advice) }}</span>
+          {% set often = cell.adult_i18n or cell.young_i18n %}
+          {% if often %}<span class="muted small supplement-often">{{ local_text(often) }}</span>{% endif %}
+          {% else %}
+          <span class="muted" aria-hidden="true">–</span><span class="sr-only">{{ _("Not written down") }}</span>
+          {% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if matrix.unwritten %}
+  <p class="muted small">{{ _("Nothing written down for:") }} {% for species in matrix.unwritten %}<a href="{{ path('catalogue_supplements', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+  {% endif %}
+  {% else %}
+  <p class="muted">{{ _("Nobody has written down what any species is given of calcium and vitamins yet.") }}</p>
+  {% endif %}
+</section>
 
 {% if overview.unwritten %}
 <p class="lead">

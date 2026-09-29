@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.60\n"
+"Project-Id-Version: HerpKeeper 0.0.61\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 09:35+0000\n"
+"POT-Creation-Date: 2026-09-29 10:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -774,6 +774,30 @@ msgstr ""
 msgid "Sparingly"
 msgstr ""
 
+msgid "Calcium"
+msgstr ""
+
+msgid "Vitamin D3"
+msgstr ""
+
+msgid "Multivitamin"
+msgstr ""
+
+msgid "Vitamin B1 (thiamine)"
+msgstr ""
+
+msgid "Gut-loading feeders"
+msgstr ""
+
+msgid "Give"
+msgstr ""
+
+msgid "Not needed"
+msgstr ""
+
+msgid "Depends"
+msgstr ""
+
 msgid "Marketplace"
 msgstr ""
 
@@ -994,6 +1018,15 @@ msgid "List at most {count} sources."
 msgstr ""
 
 msgid "Choose one of the offered ratings."
+msgstr ""
+
+msgid "Choose one of the offered answers."
+msgstr ""
+
+msgid "A text is at most 400 characters."
+msgstr ""
+
+msgid "The texts need an answer to belong to. Choose one, or clear the texts."
 msgstr ""
 
 #, python-brace-format
@@ -1822,12 +1855,36 @@ msgstr[1] ""
 msgid "Nothing is kept as food yet."
 msgstr ""
 
-msgid "Food"
+msgid "Food and supplements"
 msgstr ""
 
 msgid ""
-"Every group of food a menu is written in, which species eat it and how "
-"much of their food it should be. A menu is changed on the species' card."
+"What each species is given of calcium and vitamins, then every group of "
+"food a menu is written in, which species eat it and how much of their "
+"food it should be. Both are changed on the species' card."
+msgstr ""
+
+msgid "On this page"
+msgstr ""
+
+msgid "Supplements"
+msgstr ""
+
+msgid ""
+"How often an adult gets it, where the sources say so. The species' card "
+"has the young, the breeding females, what to watch out for and the "
+"sources."
+msgstr ""
+
+msgid "Not written down"
+msgstr ""
+
+msgid "Nothing written down for:"
+msgstr ""
+
+msgid ""
+"Nobody has written down what any species is given of calcium and vitamins"
+" yet."
 msgstr ""
 
 #, python-format
@@ -2177,9 +2234,6 @@ msgstr ""
 msgid "Anything left empty is something nobody could corroborate."
 msgstr ""
 
-msgid "On this page"
-msgstr ""
-
 msgid "Target warmth and humidity"
 msgstr ""
 
@@ -2251,6 +2305,35 @@ msgstr ""
 msgid ""
 "Nobody has written down what it eats yet, so the feed form offers "
 "everything."
+msgstr ""
+
+msgid "Change the supplements"
+msgstr ""
+
+msgid "changed by you"
+msgstr ""
+
+msgid "Young animals"
+msgstr ""
+
+msgid "Adults"
+msgstr ""
+
+msgid "Breeding females"
+msgstr ""
+
+#, python-format
+msgid "%(count)s source"
+msgid_plural "%(count)s sources"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"A supplement that is not listed has not been written down for this "
+"species, which is not the same as not needed."
+msgstr ""
+
+msgid "Nobody has written down what it is given of calcium and vitamins yet."
 msgstr ""
 
 msgid "Change the ratings"
@@ -2352,6 +2435,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "No substrate is written down yet."
+msgstr ""
+
+msgid ""
+"A topic with no answer is one nobody has written down. Not needed is an "
+"answer of its own."
+msgstr ""
+
+msgid ""
+"The texts are written in the language the panel is in. The other language"
+" is kept as it was."
+msgstr ""
+
+msgid "Answer"
+msgstr ""
+
+msgid "How it is given"
+msgstr ""
+
+msgid "Watch out for"
 msgstr ""
 
 msgid "Labels of places"
@@ -3913,6 +4015,9 @@ msgstr ""
 msgid "Something else"
 msgstr ""
 
+msgid "Food"
+msgstr ""
+
 msgid "Food item"
 msgstr ""
 
@@ -4319,7 +4424,7 @@ msgstr ""
 msgid "What each species can be kept on"
 msgstr ""
 
-msgid "Which species eat which food, and how much"
+msgid "Which species eat which food, and what they get on top"
 msgstr ""
 
 msgid "Income against costs, season by season"

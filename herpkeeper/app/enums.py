@@ -356,6 +356,32 @@ class SupplementKind(StrEnum):
     MULTIVITAMIN = "multivit"
 
 
+class SupplementTopic(StrEnum):
+    """What a species' supplement advice is about.
+
+    The first three are what is dusted or sprinkled, and share their values
+    with SupplementKind, which records one given. Thiamine is for fish-eaters
+    and gut-loading is what is done to feeder insects before they go in: both
+    are advice on supplements a keeper looks for in the same place.
+    """
+
+    CALCIUM = "calcium"
+    D3 = "d3"
+    MULTIVITAMIN = "multivit"
+    THIAMINE = "thiamine"
+    GUT_LOAD = "gut_load"
+
+
+class SupplementAdvice(StrEnum):
+    """What the sources say to do about one topic for one species."""
+
+    GIVE = "give"
+    NOT_NEEDED = "not_needed"
+    # Only under some conditions: D3 where there is too little UVB, a
+    # multivitamin where insects rather than a complete diet are the food.
+    DEPENDS = "depends"
+
+
 class PairingStatus(StrEnum):
     """Where a pairing stands in the season."""
 

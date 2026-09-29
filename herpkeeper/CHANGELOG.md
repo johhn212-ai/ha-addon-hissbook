@@ -1,5 +1,88 @@
 # Changelog
 
+## 0.0.61
+
+**Česky**
+
+- **Doplňky stravy u každého druhu.** Na kartě druhu je nový panel
+  **Doplňky** s bloky Vápník, Vitamin D3, Multivitamin, Vitamin B1
+  (thiamin) a Vykrmení krmného hmyzu. U každého je:
+  - odpověď: **dávat**, **není potřeba**, nebo **podle podmínek**
+    (většinou podle UVB),
+  - jak se podává a jak často u mláďat, dospělců a chovných samic,
+  - na co si dát pozor, například předávkování D3 nebo vitamin A
+    v injekci,
+  - zdroje, ze kterých řádek vychází, ve sbaleném seznamu.
+- V katalogu je 64 řádků pro 20 druhů. Každý stojí nejméně na dvou
+  zdrojích, které od sebe neopisují, a kde se zdroje neshodly, zůstala
+  opatrnější varianta. U stonožky zdroje chyběly, proto nemá nic.
+  Chybějící téma znamená „nezapsáno“, ne „není potřeba“.
+- **Změnit doplňky** upraví řádky v jazyce, ve kterém právě jsi.
+  Upravený řádek je tvůj, nová verze katalogu ho nepřepíše, zdroje mu
+  zůstanou a karta ukazuje, že jde o tvoji úpravu. Odebraný řádek se
+  po aktualizaci nevrátí.
+- Záložka **Potrava** je teď **Potrava a doplňky**. Nahoře je tabulka
+  všech druhů proti vápníku, D3, multivitaminu, thiaminu a vykrmení
+  s tím, jak často je dostává dospělec, pod ní skupiny potravy jako
+  dosud.
+- Chovatelské listy jsou opravené podle rešerše doplňků:
+  - **gekon levhartí:** pryč je neopřená rada omezit misku s vápníkem
+    při UVB. Miska s vápníkem bez D3 smí stát v teráriu a samice, které
+    kladou vejce, ji mají mít vždy. Multivitamin s retinolem dostávají
+    mláďata jednou týdně a dospělci jednou za dva týdny.
+  - **pagekon řasnatý:** pryč je „trvalý přístup k vápníku“ pro chovné
+    samice, který tvrdil jen výrobce krmiva.
+  - **scink:** multivitamin dvakrát měsíčně.
+  - **želva zelenavá:** posypává se uhličitan vápenatý, sépiová kost je
+    k okusování.
+  - **želva ostruhatá:** D3 v potravě jen tam, kde chybí slunce nebo
+    UVB.
+  - **rosnice siná:** jeden posyp s vápníkem, multivitaminem a D3,
+    mláďatům zhruba dvakrát týdně a dospělcům jednou týdně.
+- Opravený odkaz na návod RSPCA pro agamu vousatou.
+
+**English**
+
+- **Supplements for every species.** The species card has a new
+  **Supplements** panel with blocks for Calcium, Vitamin D3,
+  Multivitamin, Vitamin B1 (thiamine) and Gut-loading feeders. Each
+  block holds:
+  - the answer: **give**, **not needed**, or **depends** (on UVB,
+    mostly),
+  - how it is given and how often for young animals, adults and
+    breeding females,
+  - what to watch out for, such as a D3 overdose or injected
+    vitamin A,
+  - the sources the line was read in, folded away.
+- The catalogue ships 64 lines for 20 species. Each rests on at least
+  two sources that did not copy each other, and where the sources
+  disagreed the cautious reading is kept. The centipede has nothing,
+  because no such sources were found. A missing topic means "not
+  written down", not "not needed".
+- **Change the supplements** edits the lines in the language you are
+  in. A changed line is yours: a new edition of the catalogue leaves it
+  alone, it keeps its sources, and the card shows it as your change. A
+  line taken off stays off after an update.
+- The **Food** tab is now **Food and supplements**. It opens with a
+  table of every species against calcium, D3, a multivitamin, thiamine
+  and gut-loading, with how often an adult gets each. The food groups
+  follow as before.
+- Care sheets corrected from the supplement research:
+  - **Leopard gecko:** the unsourced advice to restrict the calcium
+    dish under UVB is gone. A dish of calcium without D3 may stay in,
+    and egg-laying females should always have one. A retinol
+    multivitamin goes weekly to juveniles and every other week to
+    adults.
+  - **Crested gecko:** "continuous access to calcium" for breeding
+    females is gone, because only a food maker claimed it.
+  - **Blue-tongued skink:** a multivitamin twice a month.
+  - **Hermann's tortoise:** calcium carbonate is sprinkled, and the
+    cuttlebone is for gnawing.
+  - **Sulcata:** D3 in the food only where sun or UVB is lacking.
+  - **White's tree frog:** one calcium, multivitamin and D3 dust,
+    about twice a week for juveniles and weekly for adults.
+- Fixed the link to the RSPCA bearded dragon care sheet.
+
 ## 0.0.60
 
 **Česky**

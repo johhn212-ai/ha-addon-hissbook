@@ -30,6 +30,8 @@ from app.enums import (
     Season,
     SpeciesGroup,
     SubstrateRating,
+    SupplementAdvice,
+    SupplementTopic,
     UvbNeed,
 )
 from app.models import (
@@ -46,6 +48,7 @@ from app.models import (
     SpeciesDiet,
     SpeciesPlant,
     SpeciesSubstrate,
+    SpeciesSupplement,
     Substrate,
 )
 
@@ -64,6 +67,7 @@ SUBSTRATES_FILE: Final[str] = "substrates.yaml"
 SPECIES_SUBSTRATE_FILE: Final[str] = "species_substrate.yaml"
 PLANTS_FILE: Final[str] = "plants.yaml"
 SPECIES_PLANT_FILE: Final[str] = "species_plant.yaml"
+SUPPLEMENT_FILE: Final[str] = "species_supplement.yaml"
 SPECIES_PHOTOS_FILE: Final[str] = "species_photos.yaml"
 PLANT_PHOTOS_FILE: Final[str] = "plant_photos.yaml"
 # The pictures the photo seeds name, served as static files.
@@ -80,6 +84,7 @@ DISMISSED_SUBSTRATE: Final[str] = "substrate"
 DISMISSED_SPECIES_SUBSTRATE: Final[str] = "species_substrate"
 DISMISSED_PLANT: Final[str] = "plant"
 DISMISSED_SPECIES_PLANT: Final[str] = "species_plant"
+DISMISSED_SUPPLEMENT: Final[str] = "species_supplement"
 
 type Dismissed = set[tuple[str, str]]
 
@@ -101,6 +106,11 @@ def substrate_key(species_code: str, substrate_code: str) -> str:
 def plant_key(species_code: str, plant_code: str) -> str:
     """Spell a species' verdict on a plant the way a dismissal of it is stored."""
     return f"{species_code}:{plant_code}"
+
+
+def supplement_key(species_code: str, topic: SupplementTopic) -> str:
+    """Spell a species' advice on a supplement the way a dismissal of it is stored."""
+    return f"{species_code}:{topic.value}"
 
 
 def dismiss(session: Session, kind: str, key: str) -> None:
@@ -159,6 +169,8 @@ class SeedReport:
     plants_updated: int = 0
     plant_verdicts_added: int = 0
     plant_verdicts_updated: int = 0
+    supplements_added: int = 0
+    supplements_updated: int = 0
     photos_updated: int = 0
 
     @property
@@ -166,6 +178,8 @@ class SeedReport:
         """Whether anything at all was written."""
         return bool(
             self.photos_updated
+            or self.supplements_added
+            or self.supplements_updated
             or self.plants_added
             or self.plants_updated
             or self.plant_verdicts_added
@@ -822,6 +836,70 @@ def _apply_species_plants(
     return added, updated
 
 
+SUPPLEMENT_TEXTS: Final[tuple[str, ...]] = ("how", "young", "adult", "breeding", "note")
+
+
+def _supplement_values(species_code: str, row: dict[str, Any]) -> dict[str, Any]:
+    where = f"{species_code}/{row.get('topic')}"
+    try:
+        advice = SupplementAdvice(row["advice"])
+    except (KeyError, ValueError) as error:
+        message = f"The supplement seed gives {where} an advice it does not know"
+        raise SeedError(message) from error
+    sources = row.get("sources") or []
+    if len(sources) < 2 or not all(
+        isinstance(source, dict) and source.get("title") and source.get("url") for source in sources
+    ):
+        # The whole point of the file is that nothing in it rests on one voice.
+        message = f"The supplement seed gives {where} fewer than two sources with a title and url"
+        raise SeedError(message)
+    values: dict[str, Any] = {f"{field}_i18n": row.get(field) for field in SUPPLEMENT_TEXTS}
+    values["advice"] = advice
+    values["sources"] = [{"title": str(s["title"]), "url": str(s["url"])} for s in sources]
+    return values
+
+
+def _apply_species_supplements(
+    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write each species' advice on each supplement, like its diet."""
+    added = updated = 0
+    for species_code, rows in (data or {}).items():
+        species = _species_for(session, species_code, dismissed, "supplement")
+        if species is None:
+            continue
+        seen: set[SupplementTopic] = set()
+        for row in rows:
+            try:
+                topic = SupplementTopic(row["topic"])
+            except (KeyError, ValueError) as error:
+                message = (
+                    f"The supplement seed gives {species_code} a topic it does not know: {row}"
+                )
+                raise SeedError(message) from error
+            if topic in seen:
+                message = f"The supplement seed advises {species_code} twice on {topic.value}"
+                raise SeedError(message)
+            seen.add(topic)
+            if (DISMISSED_SUPPLEMENT, supplement_key(species_code, topic)) in dismissed:
+                continue
+            values = _supplement_values(species_code, row)
+            line = session.scalar(
+                select(SpeciesSupplement).where(
+                    SpeciesSupplement.species_id == species.id, SpeciesSupplement.topic == topic
+                )
+            )
+            if line is None:
+                session.add(
+                    SpeciesSupplement(species_id=species.id, topic=topic, **_shipped(values))
+                )
+                added += 1
+                continue
+            updated += int(_apply(line, values))
+    session.flush()
+    return added, updated
+
+
 PHOTO_FIELDS: Final[tuple[str, ...]] = (
     "file",
     "title",
@@ -918,12 +996,17 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     verdicts_added, verdicts_updated = _apply_species_plants(
         session, _read(SPECIES_PLANT_FILE, source), gone
     )
+    supplements_added, supplements_updated = _apply_species_supplements(
+        session, _read(SUPPLEMENT_FILE, source), gone
+    )
     photos_updated = _apply_species_photos(
         session, _read(SPECIES_PHOTOS_FILE, source), gone, PHOTOS_DIR
     ) + _apply_plant_photos(session, _read(PLANT_PHOTOS_FILE, source), gone, PLANT_PHOTOS_DIR)
 
     report = SeedReport(
         photos_updated=photos_updated,
+        supplements_added=supplements_added,
+        supplements_updated=supplements_updated,
         plants_added=plants_added,
         plants_updated=plants_updated,
         plant_verdicts_added=verdicts_added,
@@ -973,6 +1056,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "plants_updated": plants_updated,
                 "plant_verdicts_added": verdicts_added,
                 "plant_verdicts_updated": verdicts_updated,
+                "supplements_added": supplements_added,
+                "supplements_updated": supplements_updated,
                 "photos_updated": photos_updated,
             },
         )

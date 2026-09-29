@@ -137,7 +137,7 @@ def test_the_tabs_speak_czech(build_client: ClientFactory) -> None:
     with build_client(CZECH) as client:
         page = client.get("/catalogue")
 
-    for words in ("Chované druhy", "Krmná zvířata", "Rostliny", "Substráty", "Potrava"):
+    for words in ("Chované druhy", "Krmná zvířata", "Rostliny", "Substráty", "Potrava a doplňky"):
         assert words in page.text
 
 

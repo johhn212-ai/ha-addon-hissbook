@@ -61,6 +61,8 @@ from app.enums import (
     SpeciesGroup,
     StockReason,
     SubstrateRating,
+    SupplementAdvice,
+    SupplementTopic,
     TemplateKind,
     TemplateSource,
     UvbNeed,
@@ -319,6 +321,32 @@ class SpeciesPlant(Reference, Base):
     plant_id: Mapped[int] = mapped_column(ForeignKey("plant.id"), nullable=False, index=True)
     verdict: Mapped[PlantVerdict] = enum_column(PlantVerdict, nullable=False)
     note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class SpeciesSupplement(Reference, Base):
+    """What one species is given of one supplement, as the sources say.
+
+    One row per topic: calcium, vitamin D3, a multivitamin, thiamine, and
+    gut-loading of feeder insects. How often is written per stage of life,
+    because that is how every source puts it - daily for a hatchling, twice a
+    week for an adult - and the advice for a gravid female is often the whole
+    reason the row exists. A topic with no row is one nobody has written down,
+    which is not the same as "not needed"; that is an advice of its own.
+    """
+
+    __tablename__ = "species_supplement"
+    __table_args__ = (UniqueConstraint("species_id", "topic", name="uq_species_supplement_topic"),)
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    topic: Mapped[SupplementTopic] = enum_column(SupplementTopic, nullable=False)
+    advice: Mapped[SupplementAdvice] = enum_column(SupplementAdvice, nullable=False)
+    how_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    young_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    adult_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    breeding_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # The sources the advice was read in, each {"title", "url"}.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
 class SeedDismissal(Base):
