@@ -48,6 +48,11 @@
 </section>
 {% endif %}
 
+{% if not blocks %}
+<p class="lead">{{ _("No colony is kept yet. Add one, and its species shows here with a bar for every size.") }}</p>
+{% endif %}
+<p class="muted">{% trans link=path('catalogue_feeders') %}Only the feeders a colony keeps are shown. All of them, with how they are kept and bred, are in the <a href="{{ link }}">catalogue of feeder animals</a>.{% endtrans %}</p>
+
 {# One card per species: a bar per size on the species' own scale, the mark
    on each bar where the keeper wants to be warned, and the thresholds
    themselves folded away until they need changing. #}

@@ -38,6 +38,7 @@ from app.enums import (
 )
 from app.i18n import get_language, gettext
 from app.models import FeederSpecies, Species, Substrate
+from app.seeding import FEEDER_CARE_SECTIONS
 
 router = APIRouter(prefix="/catalogue", tags=["catalogue"])
 
@@ -63,6 +64,7 @@ def _choices() -> dict[str, Any]:
         "feeder_groups": forms.FEEDER_GROUPS,
         "diet_roles": list(DietRole),
         "sections": service.CARE_SECTIONS,
+        "feeder_sections": FEEDER_CARE_SECTIONS,
     }
 
 
@@ -131,6 +133,32 @@ def _taken(session: Session, form: forms.SpeciesForm, species: Species | None) -
     by_prefix = session.scalar(select(Species).where(Species.uid_prefix == form.uid_prefix))
     if by_prefix is not None and (species is None or by_prefix.id != species.id):
         form.errors["uid_prefix"] = gettext(forms.ERROR_PREFIX_TAKEN)
+
+
+def _sources_text(sources: list[dict[str, str]] | None) -> str:
+    """Write sources out as the form edits them: a title, a bar and a link per line."""
+    return "\n".join(
+        f"{entry.get('title', '')} | {entry['url']}" if entry.get("url") else entry.get("title", "")
+        for entry in (sources or [])
+    )
+
+
+def _in_language(stored: dict[str, Any] | None, value: Any, language: str) -> Any:  # noqa: ANN401
+    """Put what the form wrote in one language, leaving the other language as it was."""
+    document = dict(stored or {})
+    if value:
+        document[language] = value
+    else:
+        document.pop(language, None)
+    return document or None
+
+
+def _write_feeder_card(feeder: FeederSpecies, form: forms.FeederSpeciesForm, language: str) -> None:
+    """Put the card texts of the form on a feeder, in the language the form was read in."""
+    feeder.care_i18n = _in_language(feeder.care_i18n, form.care, language)
+    feeder.tips_i18n = _in_language(feeder.tips_i18n, form.tips, language)
+    feeder.cautions_i18n = _in_language(feeder.cautions_i18n, form.cautions, language)
+    feeder.sources = form.sources or None
 
 
 def _write(species: Species, form: forms.SpeciesForm, language: str) -> None:
@@ -309,6 +337,7 @@ async def create_feeder(request: Request, session: SessionDep) -> Response:
         latin=form.latin or None,
         food_group=form.food_group,
     )
+    _write_feeder_card(feeder, form, get_language())
     service.mark_customised(feeder)
     session.add(feeder)
     session.commit()
@@ -321,6 +350,7 @@ async def create_feeder(request: Request, session: SessionDep) -> Response:
 async def edit_feeder(request: Request, session: SessionDep, species_id: int) -> Response:
     """Show the feeder species form filled in."""
     feeder = _feeder_or_404(session, species_id)
+    language = get_language()
     names = feeder.name_i18n or {}
     form = forms.FeederSpeciesForm(
         code=feeder.code,
@@ -329,6 +359,10 @@ async def edit_feeder(request: Request, session: SessionDep, species_id: int) ->
         latin=feeder.latin or "",
         kind=feeder.kind,
         food_group=feeder.food_group,
+        care=dict((feeder.care_i18n or {}).get(language) or {}),
+        tips_text="\n".join((feeder.tips_i18n or {}).get(language) or []),
+        cautions_text="\n".join((feeder.cautions_i18n or {}).get(language) or []),
+        sources_text=_sources_text(feeder.sources),
     )
     return _templates(request).TemplateResponse(
         request=request,
@@ -366,6 +400,7 @@ async def save_feeder(request: Request, session: SessionDep, species_id: int) ->
     feeder.name_i18n = form.name_i18n
     feeder.latin = form.latin or None
     feeder.food_group = form.food_group
+    _write_feeder_card(feeder, form, get_language())
     service.mark_customised(feeder)
     session.commit()
     _LOGGER.info("Saved the feeder species %s", feeder.code)
@@ -390,9 +425,11 @@ async def delete_feeder(request: Request, session: SessionDep, species_id: int) 
 async def feeder_card(request: Request, session: SessionDep, species_id: int) -> Response:
     """Show everything the add-on knows about one feeder species.
 
-    Its sizes with their ages and weights, what is in stock of each now, the
-    colonies that keep it and which kept species eat its food group, by how
-    much of their food it should be.
+    What it is, how it is kept and bred and fed before it is fed on, what it
+    suits, the tips and the cautions, what 100 g of it holds, its sizes with
+    their ages, lengths and weights and what is in stock of each now, the
+    colonies that keep it, which kept species eat its food group, and the
+    sources.
     """
     feeder = _feeder_or_404(session, species_id)
     return _templates(request).TemplateResponse(
@@ -400,6 +437,7 @@ async def feeder_card(request: Request, session: SessionDep, species_id: int) ->
         name="catalogue/feeder.html",
         context={
             "card": views.feeder_card(session, feeder),
+            "nutrition_units": dict(views.NUTRITION_UNITS),
             "roles": views.ROLES,
             "created": request.query_params.get("created") == "1",
             "saved": request.query_params.get("saved") == "1",
@@ -409,12 +447,14 @@ async def feeder_card(request: Request, session: SessionDep, species_id: int) ->
 
 @router.get("/feeders", response_class=HTMLResponse, name="catalogue_feeders")
 async def feeder_list(request: Request, session: SessionDep) -> Response:
-    """Show every species kept as food, with its stock."""
+    """Show every species kept as food, with its stock, by food group."""
+    summaries = views.feeder_summaries(session)
     return _templates(request).TemplateResponse(
         request=request,
         name="catalogue/feeders.html",
         context={
-            "summaries": views.feeder_summaries(session),
+            "summaries": summaries,
+            "shelves": views.feeder_shelves(summaries),
             "removed": request.query_params.get("removed") == "1",
         },
     )

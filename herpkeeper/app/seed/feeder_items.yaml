@@ -5,113 +5,714 @@
 # the colony. A size with no upper age is the last one: an animal that reaches
 # it stays there.
 #
+# length_mm and weight_g are the span one of the size covers, as the sources
+# give it; ages and spans of the rodents are chosen inside what the sources
+# say, so that consecutive sizes follow each other without a gap.
+#
 # unit_weight_g is a rough guide used when a feed is judged against the weight
 # of the animal. min_stock is the count below which the panel calls the stock
 # low; zero means nothing is ever called low.
+
+mus_musculus:
+- size_code: pinky
+  sort_order: 1
+  age_from_days: 0
+  age_to_days: 4
+  unit_weight_g: 2.0
+  min_stock: 0
+  weight_g:
+  - 0.5
+  - 3.0
+  name:
+    en: Pinky
+    cs: Holátko
+- size_code: fuzzy
+  sort_order: 2
+  age_from_days: 5
+  age_to_days: 13
+  unit_weight_g: 5.0
+  min_stock: 0
+  weight_g:
+  - 3.0
+  - 7.0
+  name:
+    en: Fuzzy
+    cs: Chmýřáček
+- size_code: hopper
+  sort_order: 3
+  age_from_days: 14
+  age_to_days: 19
+  unit_weight_g: 10.0
+  min_stock: 0
+  weight_g:
+  - 7.0
+  - 13.0
+  name:
+    en: Hopper
+    cs: Skákavec
+- size_code: weaned
+  sort_order: 4
+  age_from_days: 20
+  age_to_days: 27
+  unit_weight_g: 14.0
+  min_stock: 0
+  weight_g:
+  - 10.0
+  - 18.0
+  name:
+    en: Weaned
+    cs: Odstávče
+- size_code: adult
+  sort_order: 5
+  age_from_days: 28
+  age_to_days: 89
+  unit_weight_g: 23.0
+  min_stock: 0
+  weight_g:
+  - 17.0
+  - 30.0
+  name:
+    en: Adult mouse
+    cs: Dospělá myš
+- size_code: jumbo
+  sort_order: 6
+  age_from_days: 90
+  unit_weight_g: 40.0
+  min_stock: 0
+  weight_g:
+  - 29.0
+  - 50.0
+  name:
+    en: Jumbo (ex-breeder)
+    cs: Jumbo (vyřazený chovný)
+
+rattus_norvegicus:
+- size_code: pinky
+  sort_order: 1
+  age_from_days: 0
+  age_to_days: 6
+  unit_weight_g: 8.0
+  min_stock: 0
+  weight_g:
+  - 3.0
+  - 13.0
+  name:
+    en: Pinky
+    cs: Holátko
+- size_code: fuzzy
+  sort_order: 2
+  age_from_days: 7
+  age_to_days: 13
+  unit_weight_g: 15.0
+  min_stock: 0
+  weight_g:
+  - 10.0
+  - 20.0
+  name:
+    en: Fuzzy
+    cs: Chmýřáček
+- size_code: pup
+  sort_order: 3
+  age_from_days: 14
+  age_to_days: 20
+  unit_weight_g: 25.0
+  min_stock: 0
+  weight_g:
+  - 20.0
+  - 30.0
+  name:
+    en: Pup
+    cs: Mládě
+- size_code: weaned
+  sort_order: 4
+  age_from_days: 21
+  age_to_days: 28
+  unit_weight_g: 38.0
+  min_stock: 0
+  weight_g:
+  - 30.0
+  - 45.0
+  name:
+    en: Weaned
+    cs: Odstávče
+- size_code: small
+  sort_order: 5
+  age_from_days: 29
+  age_to_days: 42
+  unit_weight_g: 60.0
+  min_stock: 0
+  weight_g:
+  - 40.0
+  - 85.0
+  name:
+    en: Small
+    cs: Malý
+- size_code: medium
+  sort_order: 6
+  age_from_days: 43
+  age_to_days: 63
+  unit_weight_g: 120.0
+  min_stock: 0
+  weight_g:
+  - 70.0
+  - 175.0
+  name:
+    en: Medium
+    cs: Střední
+- size_code: large
+  sort_order: 7
+  age_from_days: 64
+  age_to_days: 99
+  unit_weight_g: 200.0
+  min_stock: 0
+  weight_g:
+  - 130.0
+  - 275.0
+  name:
+    en: Large
+    cs: Velký
+- size_code: jumbo
+  sort_order: 8
+  age_from_days: 100
+  unit_weight_g: 400.0
+  min_stock: 0
+  weight_g:
+  - 250.0
+  - 900.0
+  name:
+    en: Jumbo
+    cs: Jumbo
+
 mastomys_natalensis:
-  - size_code: pinky
-    sort_order: 1
-    age_from_days: 0
-    age_to_days: 6
-    unit_weight_g: 3.0
-    min_stock: 0
-    name:
-      en: Pinky
-      cs: Holátko
+- size_code: pinky
+  sort_order: 1
+  age_from_days: 0
+  age_to_days: 6
+  min_stock: 0
+  weight_g:
+  - 1.0
+  - 4.0
+  name:
+    en: Pinky
+    cs: Holátko
+  unit_weight_g: 3.0
+- size_code: fuzzy
+  sort_order: 2
+  age_from_days: 7
+  age_to_days: 13
+  min_stock: 0
+  name:
+    en: Fuzzy
+    cs: Chmýřáček
+  unit_weight_g: 7.0
+- size_code: hopper
+  sort_order: 3
+  age_from_days: 14
+  age_to_days: 21
+  min_stock: 0
+  name:
+    en: Hopper
+    cs: Skákavec
+  unit_weight_g: 15.0
+- size_code: weaned
+  sort_order: 4
+  age_from_days: 22
+  age_to_days: 54
+  min_stock: 0
+  name:
+    en: Weaned
+    cs: Odstávče
+  unit_weight_g: 30.0
+- size_code: adult
+  sort_order: 5
+  age_from_days: 55
+  min_stock: 0
+  length_mm:
+  - 60.0
+  - 170.0
+  weight_g:
+  - 20.0
+  - 120.0
+  name:
+    en: Adult mouse
+    cs: Dospělá myš
+  unit_weight_g: 55.0
 
-  - size_code: fuzzy
-    sort_order: 2
-    age_from_days: 7
-    age_to_days: 13
-    unit_weight_g: 7.0
-    min_stock: 0
-    name:
-      en: Fuzzy
-      cs: Chmýřáček
+oryctolagus_cuniculus:
+- size_code: kit
+  sort_order: 1
+  age_from_days: 0
+  age_to_days: 27
+  min_stock: 0
+  name:
+    en: Kit (in the nest)
+    cs: Mládě v hnízdě
+- size_code: weaned
+  sort_order: 2
+  age_from_days: 28
+  age_to_days: 55
+  min_stock: 0
+  name:
+    en: Weaned
+    cs: Odstávče
+- size_code: grower
+  sort_order: 3
+  age_from_days: 56
+  age_to_days: 104
+  unit_weight_g: 2000.0
+  min_stock: 0
+  weight_g:
+  - 1800.0
+  - 2300.0
+  name:
+    en: Grower
+    cs: Rostoucí
+- size_code: adult
+  sort_order: 4
+  age_from_days: 105
+  unit_weight_g: 5000.0
+  min_stock: 0
+  weight_g:
+  - 4100.0
+  - 5900.0
+  name:
+    en: Adult
+    cs: Dospělý
 
-  - size_code: hopper
-    sort_order: 3
-    age_from_days: 14
-    age_to_days: 21
-    unit_weight_g: 15.0
-    min_stock: 0
-    name:
-      en: Hopper
-      cs: Skákavec
+acheta_domesticus:
+- size_code: micro
+  sort_order: 1
+  age_from_days: 0
+  min_stock: 0
+  name:
+    en: Micro (hatchling)
+    cs: Mikro (čerstvě vylíhlý)
+- size_code: small
+  sort_order: 2
+  min_stock: 0
+  length_mm:
+  - 5.0
+  - 10.0
+  name:
+    en: Small
+    cs: Malý
+- size_code: medium
+  sort_order: 3
+  min_stock: 0
+  length_mm:
+  - 10.0
+  - 20.0
+  name:
+    en: Medium
+    cs: Střední
+- size_code: large
+  sort_order: 4
+  age_from_days: 42
+  min_stock: 0
+  length_mm:
+  - 16.0
+  - 25.0
+  name:
+    en: Large (adult)
+    cs: Velký (dospělý)
 
-  - size_code: weaned
-    sort_order: 4
-    age_from_days: 22
-    age_to_days: 42
-    unit_weight_g: 30.0
-    min_stock: 0
-    name:
-      en: Weaned
-      cs: Odstávče
+gryllus_assimilis:
+- size_code: medium
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 10.0
+  - 25.0
+  name:
+    en: Medium
+    cs: Střední
+- size_code: large
+  sort_order: 2
+  age_from_days: 42
+  min_stock: 0
+  length_mm:
+  - 20.0
+  - 35.0
+  name:
+    en: Large (adult)
+    cs: Velký (dospělý)
 
-  - size_code: adult
-    sort_order: 5
-    age_from_days: 43
-    unit_weight_g: 55.0
-    min_stock: 0
-    name:
-      en: Adult mouse
-      cs: Dospělá myš
+gryllus_bimaculatus:
+- size_code: adult
+  sort_order: 1
+  age_from_days: 40
+  min_stock: 0
+  length_mm:
+  - 20.0
+  - 35.0
+  name:
+    en: Adult
+    cs: Dospělý
 
-blaptica_dubia:
-  - size_code: s
-    sort_order: 1
-    unit_weight_g: 0.05
-    min_stock: 0
-    name:
-      en: Small nymph
-      cs: Malá nymfa
-
-  - size_code: m
-    sort_order: 2
-    unit_weight_g: 0.2
-    min_stock: 0
-    name:
-      en: Medium nymph
-      cs: Střední nymfa
-
-  - size_code: l
-    sort_order: 3
-    unit_weight_g: 0.6
-    min_stock: 0
-    name:
-      en: Large nymph
-      cs: Velká nymfa
-
-  - size_code: adult
-    sort_order: 4
-    unit_weight_g: 1.2
-    min_stock: 0
-    name:
-      en: Adult roach
-      cs: Dospělý šváb
+gryllodes_sigillatus:
+- size_code: adult
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 13.0
+  - 18.0
+  name:
+    en: Adult
+    cs: Dospělý
 
 cricket:
-  - size_code: small
-    sort_order: 1
-    unit_weight_g: 0.05
-    min_stock: 0
-    name:
-      en: Small cricket
-      cs: Malý cvrček
+- size_code: small
+  sort_order: 1
+  unit_weight_g: 0.05
+  min_stock: 0
+  name:
+    en: Small cricket
+    cs: Malý cvrček
+- size_code: medium
+  sort_order: 2
+  unit_weight_g: 0.15
+  min_stock: 0
+  name:
+    en: Medium cricket
+    cs: Střední cvrček
+- size_code: adult
+  sort_order: 3
+  unit_weight_g: 0.5
+  min_stock: 0
+  name:
+    en: Adult cricket
+    cs: Dospělý cvrček
 
-  - size_code: medium
-    sort_order: 2
-    unit_weight_g: 0.15
-    min_stock: 0
-    name:
-      en: Medium cricket
-      cs: Střední cvrček
+locusta_migratoria:
+- size_code: l1
+  sort_order: 1
+  age_from_days: 0
+  min_stock: 0
+  name:
+    en: 1st instar
+    cs: 1. instar
+- size_code: l2
+  sort_order: 2
+  min_stock: 0
+  name:
+    en: 2nd instar
+    cs: 2. instar
+- size_code: l3
+  sort_order: 3
+  min_stock: 0
+  name:
+    en: 3rd instar
+    cs: 3. instar
+- size_code: l4
+  sort_order: 4
+  min_stock: 0
+  name:
+    en: 4th instar
+    cs: 4. instar
+- size_code: l5
+  sort_order: 5
+  min_stock: 0
+  name:
+    en: 5th instar
+    cs: 5. instar
+- size_code: adult
+  sort_order: 6
+  age_from_days: 24
+  min_stock: 0
+  length_mm:
+  - 30.0
+  - 60.0
+  name:
+    en: Adult
+    cs: Dospělec
 
-  - size_code: adult
-    sort_order: 3
-    unit_weight_g: 0.5
-    min_stock: 0
-    name:
-      en: Adult cricket
-      cs: Dospělý cvrček
+schistocerca_gregaria:
+- size_code: l1
+  sort_order: 1
+  age_from_days: 0
+  min_stock: 0
+  length_mm:
+  - 7.0
+  - 10.0
+  name:
+    en: 1st instar
+    cs: 1. instar
+- size_code: l2
+  sort_order: 2
+  min_stock: 0
+  name:
+    en: 2nd instar
+    cs: 2. instar
+- size_code: l3
+  sort_order: 3
+  min_stock: 0
+  name:
+    en: 3rd instar
+    cs: 3. instar
+- size_code: l4
+  sort_order: 4
+  min_stock: 0
+  name:
+    en: 4th instar
+    cs: 4. instar
+- size_code: l5
+  sort_order: 5
+  min_stock: 0
+  name:
+    en: 5th instar
+    cs: 5. instar
+- size_code: adult
+  sort_order: 6
+  age_from_days: 30
+  min_stock: 0
+  length_mm:
+  - 45.0
+  - 90.0
+  name:
+    en: Adult
+    cs: Dospělec
+
+blaptica_dubia:
+- size_code: s
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 5.0
+  - 10.0
+  name:
+    en: Small nymph
+    cs: Malá nymfa
+  unit_weight_g: 0.05
+- size_code: m
+  sort_order: 2
+  min_stock: 0
+  length_mm:
+  - 10.0
+  - 20.0
+  name:
+    en: Medium nymph
+    cs: Střední nymfa
+  unit_weight_g: 0.2
+- size_code: l
+  sort_order: 3
+  min_stock: 0
+  length_mm:
+  - 20.0
+  - 30.0
+  name:
+    en: Large nymph
+    cs: Velká nymfa
+  unit_weight_g: 0.6
+- size_code: adult
+  sort_order: 4
+  min_stock: 0
+  length_mm:
+  - 34.0
+  - 45.0
+  name:
+    en: Adult roach
+    cs: Dospělý šváb
+  unit_weight_g: 1.2
+
+shelfordella_lateralis:
+- size_code: nymph
+  sort_order: 1
+  age_from_days: 0
+  min_stock: 0
+  name:
+    en: Nymph
+    cs: Nymfa
+- size_code: adult
+  sort_order: 2
+  min_stock: 0
+  length_mm:
+  - 15.0
+  - 30.0
+  weight_g:
+  - 0.28
+  - 0.45
+  name:
+    en: Adult
+    cs: Dospělec
+
+nauphoeta_cinerea:
+- size_code: nymph
+  sort_order: 1
+  age_from_days: 0
+  min_stock: 0
+  name:
+    en: Nymph
+    cs: Nymfa
+- size_code: adult
+  sort_order: 2
+  min_stock: 0
+  length_mm:
+  - 20.0
+  - 38.0
+  name:
+    en: Adult
+    cs: Dospělec
+
+gromphadorhina_portentosa:
+- size_code: nymph
+  sort_order: 1
+  age_from_days: 0
+  min_stock: 0
+  name:
+    en: Nymph
+    cs: Nymfa
+- size_code: adult
+  sort_order: 2
+  min_stock: 0
+  length_mm:
+  - 50.0
+  - 102.0
+  name:
+    en: Adult
+    cs: Dospělec
+
+tenebrio_molitor:
+- size_code: larva
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 20.0
+  - 30.0
+  name:
+    en: Full-grown larva
+    cs: Dorostlá larva
+
+zophobas_morio:
+- size_code: larva
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 45.0
+  - 60.0
+  name:
+    en: Full-grown larva
+    cs: Dorostlá larva
+
+alphitobius_diaperinus:
+- size_code: larva
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 7.0
+  - 15.0
+  name:
+    en: Full-grown larva
+    cs: Dorostlá larva
+
+galleria_mellonella:
+- size_code: larva
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 20.0
+  - 30.0
+  name:
+    en: Full-grown larva
+    cs: Dorostlá larva
+
+hermetia_illucens:
+- size_code: larva
+  sort_order: 1
+  age_from_days: 14
+  age_to_days: 36
+  min_stock: 0
+  length_mm:
+  - 25.0
+  - 27.0
+  name:
+    en: Full-grown larva
+    cs: Dorostlá larva
+
+manduca_sexta:
+- size_code: larva
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 70.0
+  - 100.0
+  name:
+    en: Full-grown larva
+    cs: Dorostlá housenka
+
+drosophila_melanogaster:
+- size_code: adult
+  sort_order: 1
+  age_from_days: 10
+  min_stock: 0
+  length_mm:
+  - 2.5
+  - 3.5
+  name:
+    en: Adult fly
+    cs: Dospělá muška
+
+drosophila_hydei:
+- size_code: adult
+  sort_order: 1
+  age_from_days: 17
+  min_stock: 0
+  length_mm:
+  - 2.5
+  - 4.0
+  name:
+    en: Adult fly
+    cs: Dospělá muška
+
+folsomia_candida:
+- size_code: adult
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 0.9
+  - 3.0
+  name:
+    en: Adult
+    cs: Dospělec
+
+isopods:
+- size_code: adult
+  sort_order: 1
+  age_from_days: 90
+  min_stock: 0
+  length_mm:
+  - 15.0
+  - 20.0
+  name:
+    en: Adult (P. scaber)
+    cs: Dospělec (P. scaber)
+
+compost_worms:
+- size_code: fetida
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 100.0
+  - 130.0
+  name:
+    en: Adult E. fetida
+    cs: Dospělá žížala hnojní
+- size_code: veneta
+  sort_order: 2
+  min_stock: 0
+  weight_g:
+  - 1.5
+  - 2.5
+  name:
+    en: Adult D. veneta
+    cs: Dospělá dendrobena
+
+lumbricus_terrestris:
+- size_code: adult
+  sort_order: 1
+  min_stock: 0
+  length_mm:
+  - 110.0
+  - 300.0
+  name:
+    en: Adult
+    cs: Dospělá

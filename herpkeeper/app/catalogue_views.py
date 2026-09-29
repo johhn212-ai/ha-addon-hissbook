@@ -13,14 +13,14 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Final
+from typing import Any, Final
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app import feeders, plants
 from app.enums import DietRole, FoodGroup, SubstrateRating
-from app.i18n import collation_key, local_text
+from app.i18n import collation_key, get_language, local_text
 from app.models import (
     Cabinet,
     Colony,
@@ -35,7 +35,7 @@ from app.models import (
     SpeciesSubstrate,
     Substrate,
 )
-from app.species import kept_counts, sorted_by_name
+from app.species import feeder_care_of, feeder_lines_of, kept_counts, sorted_by_name
 
 ROLES: Final[tuple[DietRole, ...]] = tuple(DietRole)
 RATINGS: Final[tuple[SubstrateRating, ...]] = tuple(SubstrateRating)
@@ -121,6 +121,64 @@ def feeder_summaries(session: Session, today: date | None = None) -> list[Feeder
 
 
 @dataclass(frozen=True)
+class FeederShelf:
+    """The feeder species of one food group, as the list shows them together."""
+
+    group: FoodGroup | None
+    summaries: list[FeederSummary]
+
+
+def feeder_shelves(summaries: list[FeederSummary]) -> list[FeederShelf]:
+    """Group the feeder list by what the feeders are to the animals eating them.
+
+    Rodents first, then the hard-bodied insects, then the larvae and worms, in
+    the order the food groups are written; a feeder nobody has placed in a
+    group comes last, on a shelf of its own.
+    """
+    shelves = [
+        FeederShelf(
+            group=group, summaries=[row for row in summaries if row.species.food_group is group]
+        )
+        for group in FoodGroup
+    ]
+    shelves.append(
+        FeederShelf(
+            group=None, summaries=[row for row in summaries if row.species.food_group is None]
+        )
+    )
+    return [shelf for shelf in shelves if shelf.summaries]
+
+
+@dataclass(frozen=True)
+class NutritionRow:
+    """One line of what 100 g of a feeder holds: a key and its range."""
+
+    key: str
+    low: float
+    high: float
+
+
+# The order the nutrition table reads in, and the unit of each line.
+NUTRITION_UNITS: Final[tuple[tuple[str, str], ...]] = (
+    ("moisture_pct", "%"),
+    ("protein_pct", "%"),
+    ("fat_pct", "%"),
+    ("ca_mg", "mg"),
+    ("p_mg", "mg"),
+)
+
+
+def nutrition_rows(nutrition: dict[str, Any] | None) -> list[NutritionRow]:
+    """Return the ranges of a feeder's nutrition that are written down, in order."""
+    rows: list[NutritionRow] = []
+    for key, _unit in NUTRITION_UNITS:
+        span = (nutrition or {}).get(key)
+        if isinstance(span, list) and len(span) == 2:
+            rows.append(NutritionRow(key=key, low=float(span[0]), high=float(span[1])))
+    return rows
+
+
+@dataclass(frozen=True)
 class FeederCard:
     """Everything the add-on knows about one feeder species."""
 
@@ -129,6 +187,10 @@ class FeederCard:
     colonies: list[Colony]
     eaters: Eaters
     kept: dict[int, int]
+    care: list[tuple[str, str]] = field(default_factory=list)
+    tips: list[str] = field(default_factory=list)
+    cautions: list[str] = field(default_factory=list)
+    nutrition: list[NutritionRow] = field(default_factory=list)
 
     @property
     def removable(self) -> bool:
@@ -151,6 +213,10 @@ def feeder_card(session: Session, species: FeederSpecies, today: date | None = N
         colonies=colonies,
         eaters=eaters_of(session, species.food_group),
         kept=kept_counts(session),
+        care=feeder_care_of(species, get_language()),
+        tips=feeder_lines_of(species.tips_i18n, get_language()),
+        cautions=feeder_lines_of(species.cautions_i18n, get_language()),
+        nutrition=nutrition_rows(species.nutrition),
     )
 
 
@@ -376,19 +442,23 @@ def plant_groups() -> frozenset[FoodGroup]:
 
 
 __all__ = [
+    "NUTRITION_UNITS",
     "RATINGS",
     "ROLES",
     "Eaters",
     "FeederCard",
+    "FeederShelf",
     "FeederSummary",
     "FoodOverview",
     "FoodShelf",
+    "NutritionRow",
     "PlaceUse",
     "RatedSpecies",
     "SubstrateCard",
     "SubstrateSummary",
     "eaters_of",
     "feeder_card",
+    "feeder_shelves",
     "feeder_summaries",
     "food_overview",
     "plant_groups",

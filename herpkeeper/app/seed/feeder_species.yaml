@@ -5,24 +5,605 @@
 # because a litter is what ages from one size into the next. A roach bin and a
 # box of bought crickets are counted by the movements written against each size.
 #
+# Every card text rests on at least two sources that did not copy each other,
+# as on a species; the sources are listed with the species. What only one
+# source said is left out, and a card with nothing verified says nothing.
+#
 # food_group is what the feeder is to the animal eating it, which is how a diet
 # is written (species_diet.yaml). It is not the same question as kind: a
 # mealworm is counted like a roach and eaten like a larva.
+
+- code: mus_musculus
+  kind: rodent
+  food_group: rodent
+  latin: Mus musculus
+  name:
+    en: Mouse
+    cs: Myš
+  care:
+    cs:
+      about: Domestikovaná myš domácí – laboratorní nebo barevné linie – a základní celá kořist
+        pro malé a střední hady. Mláďata se rodí holá se zavřenýma očima, srst jim začíná růst
+        zhruba 3.–5. den a oči otvírají kolem 12. dne.
+      keeping: Boxy nebo klece s neprašnými hoblinami nebo papírovou podestýlkou, kterou často
+        měň, aby zápach nebyl cítit, v místnosti s 18–26 °C a vlhkostí 30–70 %. Kompletní granule
+        pro hlodavce, k tomu zrní a zelenina a voda vždy k dispozici.
+      breeding: Březost 18–21 dní, ve vrhu 4–14 mláďat, obvykle 8–12. Samice je do dne po porodu
+        znovu v říji, takže může být březí a zároveň kojit. Odstav ve 21–28 dnech, plodnost od
+        4–8 týdnů; na jednoho samce 3–6 samic. Chlad, přeplnění, hluk a špatné hnízdo vedou k
+        opuštěným nebo sežraným vrhům.
+      gut_load: 'Myši se nevykrmují jako hmyz: jakou mají hodnotu jako kořist, záleží na tom,
+        co jedí chovná zvířata – kompletní granule a voda vždy k dispozici.'
+      suits: Hadi obecně, krajta královská také; velikost se řídí hadem.
+    en:
+      about: The domesticated house mouse - laboratory or fancy strains - and the standard whole
+        prey for small and medium snakes. Pups are born naked with their eyes shut; fur starts
+        at about day 3-5 and the eyes open at about day 12.
+      keeping: Tubs or cages on dust-free wood shavings or paper bedding, changed often to keep
+        the smell down, in a room at 18-26 °C and 30-70 % humidity. A complete rodent pellet with
+        grain and vegetables, and water always there.
+      breeding: Gestation 18-21 days, litters of 4-14, usually 8-12. A doe is back in season within
+        a day of giving birth, so she can be pregnant and nursing at once. Weaning at 21-28 days,
+        fertile from 4-8 weeks; one male to 3-6 females. Cold, crowding, noise and poor nesting
+        lead to litters abandoned or eaten.
+      gut_load: 'Mice are not gut-loaded like insects: what they are worth as prey follows what
+        the breeders eat - a complete rodent pellet, with water always there.'
+      suits: Snakes in general, the ball python included; the size follows the snake.
+  tips:
+    cs:
+    - Mláďata od matky a pohlaví od sebe odděl zhruba ve 4 týdnech, jinak přijdou neplánované
+      vrhy.
+    - Dej dost materiálu na hnízdo a první týden do hnízda nesahej.
+    - V haremu nebo trojici přesuň březí samici před porodem do vlastního boxu.
+    en:
+    - Take the young from the mother, and the sexes apart, at about 4 weeks, or there will be
+      litters nobody planned.
+    - Give plenty of nesting material and leave the nest alone for the first week.
+    - In a harem or trio, move a pregnant doe to a tub of her own before she gives birth.
+  cautions:
+    cs:
+    - Živý hlodavec může hada pokousat a vážně zranit a kousnutí se může zanítit. Krm usmrcenými
+      nebo rozmraženými a živého hlodavce s hadem nikdy nenechávej bez dozoru.
+    - Usmrcení patří k metodě, kterou schválí veterinář.
+    - Samec ponechaný se samicí po porodu znamená vrh za vrhem.
+    en:
+    - A live rodent can bite and badly injure a snake, and a bite can turn septic. Feed pre-killed
+      or frozen and thawed, and never leave a live rodent with a snake unwatched.
+    - Killing is for a method a vet approves.
+    - A male left with a doe that has just given birth means litters back to back.
+  sources:
+  - title: RodentPro (shop) — Guide to different sizes of frozen feeder mice
+    url: https://rodentpro.com/informationcenter/resources/the-guide-to-different-sizes-of-frozen-feeder-mice
+  - title: Perfect Prey (shop) — Frozen mice
+    url: https://perfectprey.com/frozen-mice/
+  - title: MorphMarket community (keeper) — Rodent age > weight chart
+    url: https://community.morphmarket.com/t/rodent-age-weight-chart-for-feeders-breeders-more/54175
+  - title: Merck Vet Manual — Breeding and Reproduction of Mice
+    url: https://www.merckvetmanual.com/all-other-pets/mice/breeding-and-reproduction-of-mice
+  - title: Merck Vet Manual — Mice and Rats as Pets
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/rodents/mice-and-rats-as-pets
+  - title: Wikipedia — Laboratory mouse
+    url: https://en.wikipedia.org/wiki/Laboratory_mouse
+  - title: AFRMA — Baby mouse development
+    url: https://www.afrma.org/babymsedevdaily.htm
+  - title: Jambas.cz (CZ keeper site) — Myš laboratorní – krmení
+    url: https://www.jambas.cz/krmeni/mys
+  - title: Kingsnake.com, PHLdyPayne — Breeding mice and rats as feeders
+    url: http://www.kingsnake.com/thewyvernslair/articles/phldypayne_01.html
+  - title: West Virginia University — Breeding and weaning of rats and mice
+    url: https://animal.research.wvu.edu/files/d/2ecc259d-85e1-42c9-bb18-c0176e6b9078/breeding-and-weaning-of-rats-and-mice.pdf
+  - title: VCA Animal Hospitals — Feeding pet snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: iFauna, P. Totek — Krmení plazů – zaměřeno na hady
+    url: https://www.ifauna.cz/terarijni-zvirata/clanky/r/detail/2585/3031-krmeni-plazu-zamereno-na-hady
+  - title: ReptiFiles — Ball python feeding
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-feeding/
+
+- code: rattus_norvegicus
+  kind: rodent
+  food_group: rodent
+  latin: Rattus norvegicus
+  name:
+    en: Rat
+    cs: Potkan
+  care:
+    cs:
+      about: Domestikovaný potkan, krmivo pro hady, kterým už myši nestačí. Mláďata váží při narození
+        5–8 g a laboratorní linie rostou rychle – ve třech týdnech kolem 38–49 g.
+      breeding: Březost 20–24 dní, ve vrhu 8–20 mláďat. Odstav obvykle ve 21 dnech (16–28), chovatelé
+        ale mláďata často nechávají u matky do 4–6 týdnů. Samice může znovu zabřeznout hned po
+        porodu. Samci dospívají v 6–10 týdnech, samice v 8–12.
+      suits: Střední až velcí hadi, krajta královská také; velikosti jumbo se hodí pro velké škrtiče.
+    en:
+      about: The domesticated Norway rat, the feeder for snakes that have outgrown mice. Pups
+        weigh 5-8 g at birth, and laboratory strains grow fast - about 38-49 g at three weeks.
+      breeding: Gestation 20-24 days, litters of 8-20. Weaning is usually at 21 days (16-28),
+        though hobby breeders often leave pups with the mother to 4-6 weeks. A doe can conceive
+        again right after giving birth. Males mature at 6-10 weeks, females at 8-12.
+      suits: Medium to large snakes, the ball python included; the jumbo sizes suit large constrictors.
+  tips:
+    cs:
+    - Pohlaví odděl do 5–6 týdnů, nejpozději 42. den.
+    - 'Kupuj a značkuj podle váhy: názvy velikostí znamenají u každého dodavatele jiné gramy –
+      holátko je jinde 3–5 g, jinde 9–13 g.'
+    en:
+    - Separate the sexes by 5-6 weeks, day 42 at the latest.
+    - 'Buy and label by weight: a supplier''s size names cover different grams - one shop''s pinky
+      is 3-5 g, another''s 9-13 g.'
+  cautions:
+    cs:
+    - Živý hlodavec může hada pokousat a vážně zranit a kousnutí se může zanítit. Krm usmrcenými
+      nebo rozmraženými a živého hlodavce s hadem nikdy nenechávej bez dozoru.
+    - Usmrcení patří k metodě, kterou schválí veterinář.
+    - 'Samice zabřezne hned po porodu: samce vyndej před porodem, jinak jde vrh za vrhem.'
+    en:
+    - A live rodent can bite and badly injure a snake, and a bite can turn septic. Feed pre-killed
+      or frozen and thawed, and never leave a live rodent with a snake unwatched.
+    - Killing is for a method a vet approves.
+    - 'A doe conceives right after giving birth: take the male out before the litter arrives,
+      or litters follow back to back.'
+  sources:
+  - title: Perfect Prey (shop) — Frozen rats
+    url: https://perfectprey.com/frozen-rats/
+  - title: Reptile Factory SoCal (shop) — Live feeder rats
+    url: https://www.reptilefactorysocal.com/product/live-feeder-rats/1078
+  - title: Layne Labs (shop) — Frozen rats
+    url: https://www.laynelabs.com/product/frozen-rats/
+  - title: MorphMarket community — Rodent age > weight chart
+    url: https://community.morphmarket.com/t/rodent-age-weight-chart-for-feeders-breeders-more/54175
+  - title: 'EXCLI J / PMC — The laboratory rat: age and body weight matter (Ghasemi et al. 2021)'
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8564917/
+  - title: NIEHS CEBS — Pup mean body weight summary, SD rats
+    url: https://cebs.niehs.nih.gov/cebs/get_file/accno/14909_21265/file/MOG08002B_PupMeanBodyWeightSummary.pdf
+  - title: Envigo — Hsd:Sprague Dawley growth curve
+    url: https://insights.envigo.com/hubfs/resources/growth-curves/sprague-dawley-gc-sept2015.pdf
+  - title: AFRMA — Baby rat development
+    url: https://www.afrma.org/babyratdevdaily.htm
+  - title: AFRMA — Rat weight
+    url: https://www.afrma.org/bc_markweight.htm
+  - title: Merck Vet Manual — Breeding and Reproduction of Rats
+    url: https://www.merckvetmanual.com/all-other-pets/rats/breeding-and-reproduction-of-rats
+  - title: Merck Vet Manual — Mice and Rats as Pets
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/rodents/mice-and-rats-as-pets
+  - title: Kingsnake.com — Breeding mice and rats as feeders
+    url: http://www.kingsnake.com/thewyvernslair/articles/phldypayne_01.html
+  - title: WVU — Breeding and weaning of rats and mice
+    url: https://animal.research.wvu.edu/files/d/2ecc259d-85e1-42c9-bb18-c0176e6b9078/breeding-and-weaning-of-rats-and-mice.pdf
+  - title: VCA — Feeding pet snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: ReptiFiles — Ball python feeding
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-feeding/
+  - title: iFauna — Krmení plazů – zaměřeno na hady
+    url: https://www.ifauna.cz/terarijni-zvirata/clanky/r/detail/2585/3031-krmeni-plazu-zamereno-na-hady
+
 - code: mastomys_natalensis
   kind: rodent
   food_group: rodent
   latin: Mastomys natalensis
   name:
     en: Natal multimammate mouse
-    cs: Mastomys
+    cs: Mastomyš
+  care:
+    cs:
+      about: Malý africký hlodavec, tělo 6–17 cm, ve volné přírodě 20–80 g, v chovu těžší. Množí
+        se velmi ochotně, jako krmivo pro hady se chová běžně a kouše ochotněji než barevná myš.
+      keeping: Boxy s plným dnem na štěpce nebo směsi hoblin a pilin, ve skupině; hlubší vrstvu
+        ocení. Komerční krmivo pro hlodavce nebo směs semen a voda.
+      breeding: Březost 21–23 dní; ve vrhu obvykle 6–12 mláďat, občas přes 20. Odstav v 19–25
+        dnech, pohlavní dospělost v 54–77 dnech. V rodinné skupině jednoho samce a 2–5 samic se
+        množí celý rok.
+      gut_load: Komerční krmivo pro hlodavce a voda vždy k dispozici.
+      suits: Hadi, zejména krajta královská.
+    en:
+      about: A small African rodent, 6-17 cm head and body, 20-80 g in the wild and heavier when
+        domesticated. It breeds prolifically and is widely bred as a snake feeder, and it nips
+        more readily than a fancy mouse.
+      keeping: Solid-bottomed tubs on wood chips or a shavings and sawdust mix, kept as a group;
+        a deep layer is welcome. Commercial rodent food or a seed mix, and water.
+      breeding: Gestation 21-23 days; litters usually of 6-12, now and then over 20. Weaning at
+        19-25 days and puberty at 54-77 days. Kept as a family group of one male to 2-5 females,
+        it breeds the year round.
+      gut_load: Commercial rodent food with water always there.
+      suits: Snakes, the ball python in particular.
+  tips:
+    cs:
+    - Chovné skupiny sestav z jednoho samce a 2–5 samic a nech je pohromadě jako rodinu.
+    en:
+    - Set up breeding groups of one male and 2-5 females and keep them together as a family.
+  cautions:
+    cs:
+    - Chovatele kouše ochotněji než barevná myš; zacházej s ní opatrně.
+    - Živý hlodavec může hada pokousat a vážně zranit a kousnutí se může zanítit. Krm usmrcenými
+      nebo rozmraženými a živého hlodavce s hadem nikdy nenechávej bez dozoru.
+    - Usmrcení patří k metodě, kterou schválí veterinář.
+    - Zvířata prodávaná u nás jako mastomyš jsou často sesterský druh M. coucha; oba vypadají
+      stejně.
+    en:
+    - Nips and bites the keeper more readily than a fancy mouse; handle with care.
+    - A live rodent can bite and badly injure a snake, and a bite can turn septic. Feed pre-killed
+      or frozen and thawed, and never leave a live rodent with a snake unwatched.
+    - Killing is for a method a vet approves.
+    - Stock sold in Czechia as mastomys is often the sister species M. coucha; the two look alike.
+  sources:
+  - title: Elsevier — Laboratory Animal Medicine 3rd ed. (2015), Biology and Diseases of Other
+      Rodents
+    url: https://www.sciencedirect.com/topics/immunology-and-microbiology/mastomys
+  - title: University of Pretoria — Maternal protein intake and development in Mastomys natalensis
+      (C. Lamb, MSc)
+    url: https://repository.up.ac.za/bitstreams/d55ff420-5e40-48ae-aa35-f6acbf1141d6/download
+  - title: IRD — Reproductive characteristics of three sympatric Mastomys in Senegal (Duplantier
+      & Bouganaly 1996)
+    url: https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_59-60/010026072.pdf
+  - title: Crittery (UK pet-care site) — Multimammate mice
+    url: https://crittery.co.uk/species-list/multimammate-mice
+  - title: Wikipedia — Mastomys
+    url: https://en.wikipedia.org/wiki/Mastomys
+  - title: iFauna — Krysa malá (Mastomys coucha)
+    url: https://ifauna.cz/clanky/5425-krysa-mala-mastomys-coucha.html
+  - title: iFauna (Slovak text) — Krysa malá
+    url: https://www.ifauna.cz/clanky/1625-krysa-mala.html
+  - title: Royal Python's Cove (shop) — Frozen Natal multimammate mouse (ASF)
+    url: https://www.royalpythonscove.com/products/frozen-african-soft-furred-rat-asf-local
+  - title: SANBI — Mastomys natalensis
+    url: https://speciesstatus.sanbi.org/taxa/detail/2123/
+  - title: ReptiFiles — Ball python feeding
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-feeding/
+  - title: VCA — Feeding pet snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: iFauna — Krmení plazů – zaměřeno na hady
+    url: https://www.ifauna.cz/terarijni-zvirata/clanky/r/detail/2585/3031-krmeni-plazu-zamereno-na-hady
 
-- code: blaptica_dubia
-  kind: roach
-  food_group: insect_hard
-  latin: Blaptica dubia
+- code: oryctolagus_cuniculus
+  kind: rodent
+  food_group: rodent
+  latin: Oryctolagus cuniculus
   name:
-    en: Dubia roach
-    cs: Šváb argentinský
+    en: Rabbit
+    cs: Králík
+  care:
+    cs:
+      about: Domácí králík, obvykle masné plemeno jako novozélandský bílý nebo kalifornský, zkrmovaný
+        vcelku velkým hadům. Mláďata se rodí holá, slepá a hluchá, oči otvírají zhruba v 7.–12.
+        dni a odstavují se ve 4–6 týdnech.
+      keeping: 'Jeden dospělý na drátěnou nebo kovovou klec aspoň 76 × 76 cm a 46–51 cm vysokou.
+        Horko snáší špatně: samci nad 29 °C klesá plodnost. Rostoucí zvířata mají granule k volnému
+        přístupu.'
+      breeding: Březost 30–33 dní, ve vrhu 4–10 mláďat, někdy 12–14. Hnízdní budku dej zhruba
+        28 dní po páření. Odstav ve 4–6 týdnech; do chovu podle velikosti plemene od 3,5–9 měsíců,
+        pět až osm vrhů ročně.
+      suits: Jen velcí hadi – velké krajty a hroznýši.
+    en:
+      about: The domestic rabbit, usually a meat breed such as the New Zealand White or the Californian,
+        fed whole to large snakes. Kits are born naked, blind and deaf, open their eyes at about
+        7-12 days and are weaned at 4-6 weeks.
+      keeping: 'One adult to a wire or metal cage at least 76 × 76 cm and 46-51 cm high. Rabbits
+        take heat badly: a buck''s fertility drops above 29 °C. Growing stock gets pellets free
+        choice.'
+      breeding: Gestation 30-33 days, litters of 4-10, sometimes 12-14. The nest box goes in about
+        28 days after mating. Weaning at 4-6 weeks; breeding from 3.5-9 months by the size of
+        the breed, five to eight litters a year.
+      suits: Only large snakes - big pythons and boas.
+  tips:
+    cs:
+    - Hnízdní budku dej zhruba 28. den po páření, ne dřív, ať zůstane čistá.
+    - Mražení králíci se prodávají podle váhy, od méně než 0,5 kg po víc než 2 kg.
+    en:
+    - Put the nest box in on about day 28 after mating, not earlier, so it stays clean.
+    - Frozen rabbits are sold by weight class, from under 0.5 kg to over 2 kg.
+  cautions:
+    cs:
+    - Králíci špatně snášejí horko; chovná zvířata drž v chladu.
+    - Usmrcení patří k metodě, kterou schválí veterinář.
+    en:
+    - Rabbits take heat badly; keep the breeding stock cool.
+    - Killing is for a method a vet approves.
+  sources:
+  - title: Merck Vet Manual — Breeding and Reproduction of Rabbits
+    url: https://www.merckvetmanual.com/all-other-pets/rabbits/breeding-and-reproduction-of-rabbits
+  - title: Elsevier / PMC — Rabbits, in Manual of Exotic Pet Practice (Vennen & Mitchell 2009)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7152457/
+  - title: 'UMaine Extension — Backyard production of meat rabbits in Maine, Bulletin #1044'
+    url: https://extension.umaine.edu/publications/1044e/
+  - title: Penn State Extension — Rabbit production
+    url: https://extension.psu.edu/rabbit-production
+  - title: Wikipedia — New Zealand rabbit
+    url: https://en.wikipedia.org/wiki/New_Zealand_rabbit
+  - title: Everbreed (rabbitry software) — Baby rabbit growth chart
+    url: https://everbreed.com/blog/a-guide-to-the-baby-rabbit-growth-chart/
+  - title: Buzzard Reptile (UK shop) — Frozen rabbits
+    url: https://buzzardreptile.co.uk/product/frozen-rabbits/
+  - title: Feeder Factory (US shop) — Frozen feeder rabbits
+    url: https://www.feederfactory.net/frozen-feeder-rabbits.html
+  - title: VCA — Feeding pet snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: iFauna — Krmení plazů – zaměřeno na hady
+    url: https://www.ifauna.cz/terarijni-zvirata/clanky/r/detail/2585/3031-krmeni-plazu-zamereno-na-hady
+
+- code: acheta_domesticus
+  kind: cricket
+  food_group: insect_hard
+  latin: Acheta domesticus
+  name:
+    en: House cricket
+    cs: Cvrček domácí
+  care:
+    cs:
+      about: Štíhlý světle hnědý cvrček, nejspíš z jihozápadní Asie, a už desítky let základní
+        krmný hmyz. Je rychlý, dobře skáče a schovává se; samci cvrkají.
+      keeping: Plastový box nebo nádrž s větraným víkem, ze kterého neutečou, a na sebe naskládané
+        proložky od vajec, v teple a suchu kolem 25–30 °C; v chladu rostou pomaleji a žijí déle.
+        Voda z vlhké houbičky, vodního gelu nebo šťavnaté zeleniny; ovesné vločky nebo krmivo
+        pro cvrčky se zeleninou. Uhynulé a nečistoty vybírej každých pár dní. Koupená várka vydrží
+        zhruba 2–4 týdny.
+      breeding: Při 27–33 °C. Vajíčka klade do vlhkého písku nebo hlíny a líhnou se zhruba za
+        10–14 dní; od vajíčka po dospělce to trvá asi 2–3 měsíce při 26–32 °C – 66 dní při 30
+        °C, kolem 200 dní při 18 °C.
+      gut_load: Zelenina a listy, třeba mrkev nebo pampeliška, a ovesné vločky, k tomu 24–48 hodin
+        před zkrmením krmivo pro cvrčky bohaté na vápník. Bez vykrmení má cvrček Ca:P zhruba 1:7;
+        dva dny na krmivu s 12 % vápníku ho dostaly nad 1:1.
+      suits: 'Hmyzožraví ještěři jako gekon levhartí nebo agama vousatá, žáby a měkkozobí ptáci:
+        nejmenší pro mláďata, největší pro dospělce, kus ne delší, než je vzdálenost mezi očima.'
+    en:
+      about: A slender, light brown cricket, probably from south-west Asia, and the standard feeder
+        insect for decades. It is fast, jumps well and hides under cover; males chirp.
+      keeping: A plastic box or tank with a vented, escape-proof lid and stacked egg cartons,
+        warm and dry at about 25-30 °C; cooler, they grow slower and live longer. Water from a
+        damp sponge, water gel or juicy vegetables; oats or cricket food with vegetables. Take
+        out the dead and the waste every few days. A bought batch is good for about 2-4 weeks.
+      breeding: At 27-33 °C. Eggs go into damp sand or soil and hatch in about 10-14 days; egg
+        to adult takes about 2-3 months at 26-32 °C - 66 days at 30 °C, about 200 days at 18 °C.
+      gut_load: Greens, vegetables such as carrot or dandelion, and oats, plus a high-calcium
+        cricket diet for 24-48 hours before feeding off. Fed nothing special a cricket's Ca:P
+        is about 1:7; two days on a diet with 12 % calcium took it above 1:1.
+      suits: 'Insectivorous lizards such as leopard geckos and bearded dragons, frogs and soft-billed
+        birds: the smallest for hatchlings, the largest for adults, no longer than the gap between
+        the eyes.'
+  tips:
+    cs:
+    - Proložky od vajec naskládej na sebe – přibude plochy i úkrytů.
+    - Vodu dávej houbičkou, gelem nebo šťavnatou zeleninou, ne v otevřené misce, ať se cvrčci
+      neutopí.
+    - Uhynulé a nečistoty vybírej každých pár dní, ať box nezapáchá a nečpí čpavkem.
+    - 'Před krmením poprašuj vápníkem: cvrček má mnohem víc fosforu než vápníku.'
+    en:
+    - Stand egg cartons on top of one another for surface and hiding places.
+    - Give water by sponge, gel or juicy vegetables rather than an open dish, so the crickets
+      do not drown.
+    - Clean out the dead and the waste every few days against smell and ammonia.
+    - 'Dust with calcium before feeding: a cricket carries far more phosphorus than calcium.'
+  cautions:
+    cs:
+    - 'Co se nesní, vyndej: hmyz ponechaný v teráriu okusuje odpočívajícího plaza – prsty, víčka,
+      kořen ocasu.'
+    - Samci hlasitě cvrkají, hlavně večer a v noci – nepatří do ložnice.
+    - Dobře skáčou a projdou malou škvírou; uprchlíci přežijí ve vytápěných budovách a sklepech,
+      zimu venku ale ne.
+    en:
+    - 'Take out what is not eaten: insects left in the enclosure chew on a resting reptile - toes,
+      eyelids, the base of the tail.'
+    - Males chirp loudly, mostly in the evening and at night - not for a bedroom.
+    - Strong jumpers that slip through small gaps; escapees survive in heated buildings and cellars,
+      though not a winter outdoors.
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 68
+    - 73
+    protein_pct:
+    - 18
+    - 20.5
+    fat_pct:
+    - 4.9
+    - 7
+    ca_mg:
+    - 38
+    - 41
+    p_mg:
+    - 279
+    - 295
+    ca_p: '1:7'
+  sources:
+  - title: Gecko Time — Nutritional Value of Commercially Raised Insects (Finke 2002 table)
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: J Zoo Wildl Med / Smithsonian — Dietary manipulation of the calcium content of feed
+      crickets (Allen & Oftedal 1989)
+    url: https://repository.si.edu/server/api/core/bitstreams/2afcb80f-b686-4f78-a9eb-adf61e95ca1b/content
+  - title: Feedipedia (INRAE/CIRAD/AFZ/FAO) — Locust meal, locusts, grasshoppers and crickets
+    url: https://www.feedipedia.org/node/198
+  - title: ReptiFiles — Feeder insect nutrition facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: Wikipedia — House cricket
+    url: https://en.wikipedia.org/wiki/House_cricket
+  - title: ChovZvířat.cz — Cvrček domácí
+    url: https://www.chovzvirat.cz/zvire/1390-cvrcek-domaci/
+  - title: Malý přírodovědec — Cvrček domácí
+    url: https://www.maly-prirodovedec.cz/rovnokridli/cvrcek-domaci/
+  - title: iFauna — Cvrček domácí
+    url: https://www.ifauna.cz/clanky/2772-vhodne-krmeni-pro-nase-mekkozobe-ptaky-cvrcek-domaci-acheta-domesticus.html
+  - title: Fluker Farms (producer) — Fluker's Cricket Biology Guide
+    url: https://flukerfarms.com/content/Cricket.pdf
+  - title: East Afr J Agric Biotech 2022 — Effects of temperature on development of A. domesticus
+      and G. bimaculatus
+    url: https://journals.eanso.org/index.php/eajab/article/view/834
+  - title: akvarijni.cz — Chov krmného hmyzu
+    url: https://www.akvarijni.cz/texty/chov_krmiva.htm
+  - title: zooplus magazine — Cvrčci
+    url: https://www.zoohit.cz/magazin/teraristika/druhy-terarijnich-zvirat/cvrcci
+  - title: Fera24 — Cvrček domácí – nejdůležitější informace
+    url: https://fera24.cz/cvrcek-domaci-acheta-domesticus-nejdulezitejsi-informace-o-chovu.html
+  - title: Animalservis (shop) — Cvrčci
+    url: https://www.animalservis.cz/cvrcci/
+  - title: Farma Bušanovice (shop) — Cvrček domácí
+    url: https://www.farmabusanovice.cz/cvrcek-domaci-acheta-domestica/
+  - title: Reptile Direct — Cricket care sheet
+    url: https://reptiledirect.com/cricket-care-sheet/
+  - title: Warren Woods Veterinary Hospital — Leopard gecko care
+    url: https://www.wwvhcares.com/leopard-gecko-care-and-husbandry
+  - title: VCA — Bearded dragons – feeding
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: Peqaboo — Lizard bitten by its feeder insects
+    url: https://peqaboo.com/knowledge/en/guides/lizard-feeder-insect-bites-stings-and-dangerous-invertebrates
+  - title: Farma Bušanovice — Jak chovat krmný hmyz
+    url: https://www.farmabusanovice.cz/jak-chovat-krmny-hmyz/
+
+- code: gryllus_assimilis
+  kind: cricket
+  food_group: insect_hard
+  latin: Gryllus assimilis
+  name:
+    en: Jamaican field cricket
+    cs: Cvrček banánový
+  care:
+    cs:
+      about: Velký, zavalitý cvrček s měkkým tělem ze Západní Indie, jihu USA a Jižní Ameriky.
+        Standardním krmivem v Evropě se stal poté, co kolem roku 2010 zasáhl chovy cvrčka domácího
+        virus.
+      keeping: Jako cvrček domácí, při 25–30 °C.
+      breeding: Při 25–30 °C se vajíčka líhnou zhruba za 11–12 dní a nymfy dospějí asi za 6–9
+        týdnů.
+      gut_load: 'Jako u cvrčka domácího: vykrmuj 24–48 hodin, poslední krmení nejpozději 12 hodin
+        předem.'
+      suits: Hmyzožraví plazi a obojživelníci, kus ne delší, než je vzdálenost mezi očima zvířete.
+    en:
+      about: A large, stocky, soft-bodied field cricket from the West Indies, the southern US
+        and South America. It became a standard European feeder after a virus hit the house-cricket
+        farms around 2010.
+      keeping: As for the house cricket, at 25-30 °C.
+      breeding: At 25-30 °C eggs hatch in about 11-12 days and nymphs take about 6-9 weeks to
+        adult.
+      gut_load: 'As for the house cricket: gut-load for 24-48 hours, with the last meal within
+        12 hours of feeding.'
+      suits: Insectivorous reptiles and amphibians, no longer than the gap between the animal's
+        eyes.
+  tips:
+    cs:
+    - 'Kde vadí hluk: samci cvrkají tišeji než většina cvrčků.'
+    en:
+    - 'Where noise matters: males call more quietly than most crickets.'
+  cautions:
+    cs:
+    - Prodává se jako tichý cvrček, samci ale přesto cvrkají.
+    - Pod tímto jménem se může prodávat i jiný Gryllus, třeba G. locorojo.
+    - 'Co se nesní, vyndej: hmyz ponechaný v teráriu okusuje odpočívajícího plaza – prsty, víčka,
+      kořen ocasu.'
+    en:
+    - Sold as the silent cricket, but the males still chirp.
+    - Stock sold under this name can be another Gryllus, such as G. locorojo.
+    - 'Take out what is not eaten: insects left in the enclosure chew on a resting reptile - toes,
+      eyelids, the base of the tail.'
+  sources:
+  - title: Wikipedia — Gryllus assimilis
+    url: https://en.wikipedia.org/wiki/Gryllus_assimilis
+  - title: J Orthoptera Res (Pensoft) — Bioecological aspects of Gryllus assimilis
+    url: https://jor.pensoft.net/article/48966/
+  - title: Gecko Time — Attack of the Feeder Crickets
+    url: https://geckotime.com/jamaican-field-cricket-gryllus-assimili/
+  - title: Jak na hmyz — Chov různých druhů cvrčků
+    url: https://www.jaknahmyz.cz/cvrcek
+  - title: Animalservis (shop) — Cvrček banánový
+    url: https://www.animalservis.cz/cvrcek-bananovy/
+  - title: Farma Bušanovice (shop) — Cvrček banánový (stepní)
+    url: https://www.farmabusanovice.cz/cvrcek-bananovy-gryllus-assimilis/
+  - title: Reptile Direct — Cricket care sheet
+    url: https://reptiledirect.com/cricket-care-sheet/
+  - title: Warren Woods Vet — Leopard gecko care
+    url: https://www.wwvhcares.com/leopard-gecko-care-and-husbandry
+  - title: VCA — Bearded dragons – feeding
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+
+- code: gryllus_bimaculatus
+  kind: cricket
+  food_group: insect_hard
+  latin: Gryllus bimaculatus
+  name:
+    en: Two-spotted cricket
+    cs: Cvrček dvouskvrnný
+  care:
+    cs:
+      about: Velký tmavý cvrček se dvěma žlutými skvrnami u kořene křídel z Afriky, Středomoří
+        a Asie. Jako živé krmivo se používá běžně, protože se snadno odchovává a nepotřebuje období
+        chladu.
+      keeping: Jako cvrček domácí; nejrychleji se vyvíjí při 30–32 °C.
+      breeding: 'Nejlépe při 30–32 °C: vajíčka se líhnou zhruba za 6–7 dní (při 25 °C asi za 15)
+        a od vajíčka po dospělce to trvá asi 5–9 týdnů při 30–34 °C, ale kolem 230 dní při 18
+        °C. Samice naklade zhruba 1 700–2 300 vajíček.'
+      gut_load: 'Jako u cvrčka domácího: vykrmuj 24–48 hodin, poslední krmení nejpozději 12 hodin
+        předem.'
+      suits: Větší hmyzožraví ještěři a obojživelníci, kus ne delší, než je vzdálenost mezi očima.
+    en:
+      about: A large, dark field cricket with two yellow spots at the base of the wings, from
+        Africa, the Mediterranean and Asia. Widely used as live food because it is easy to rear
+        and needs no cold spell.
+      keeping: As for the house cricket; it develops fastest at 30-32 °C.
+      breeding: 'Best at 30-32 °C: eggs hatch in about 6-7 days (about 15 at 25 °C), and egg to
+        adult takes about 5-9 weeks at 30-34 °C but about 230 days at 18 °C. A female lays some
+        1,700-2,300 eggs.'
+      gut_load: 'As for the house cricket: gut-load for 24-48 hours, with the last meal within
+        12 hours of feeding.'
+      suits: Larger insectivorous lizards and amphibians, no longer than the gap between the eyes.
+  tips:
+    cs:
+    - 'Chovnou skupinu drž nad 25 °C: při 18 °C trvá vývoj přes sedm měsíců.'
+    en:
+    - 'Keep breeding stock above 25 °C: at 18 °C development takes more than seven months.'
+  cautions:
+    cs:
+    - Pod zhruba 16 °C se vůbec nevyvíjí, potřebuje proto topení celý rok.
+    en:
+    - Below about 16 °C it does not develop at all, so it needs heating the year round.
+  sources:
+  - title: Wikipedia — Gryllus bimaculatus
+    url: https://en.wikipedia.org/wiki/Gryllus_bimaculatus
+  - title: PLOS ONE 2024 — Impact of temperature on G. bimaculatus
+    url: https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0300438
+  - title: Jak na hmyz — Chov různých druhů cvrčků
+    url: https://www.jaknahmyz.cz/cvrcek
+  - title: Savci, ryby, plazi — Cvrček dvouskvrnný
+    url: https://savciarybyplazu.webnode.cz/cvrcek-dvouskvrnny-gryllus-bimaculatus-/
+  - title: akvarijni.cz — Chov krmného hmyzu
+    url: https://www.akvarijni.cz/texty/chov_krmiva.htm
+  - title: Farma Bušanovice (shop) — Cvrček dvouskvrnný (černý)
+    url: https://www.farmabusanovice.cz/cvrcek-dvouskvrnny-cerny-gryllus-bimaculatus/
+  - title: East Afr J Agric Biotech 2022 — Effects of temperature on A. domesticus and G. bimaculatus
+    url: https://journals.eanso.org/index.php/eajab/article/view/834
+
+- code: gryllodes_sigillatus
+  kind: cricket
+  food_group: insect_hard
+  latin: Gryllodes sigillatus
+  name:
+    en: Banded cricket
+    cs: Cvrček krátkokřídlý
+  care:
+    cs:
+      about: Malý, trochu zploštělý, světle žlutohnědý cvrček s tmavými pruhy, nejspíš z jihozápadní
+        Asie, dnes v teplých oblastech všude kolem budov. Komerčně se chová jako krmivo.
+      suits: Malí až střední hmyzožraví plazi a obojživelníci, ptáci a pavouci.
+    en:
+      about: A small, somewhat flattened, pale yellow-brown cricket with dark bands, probably
+        from south-west Asia and now found around buildings in warm regions everywhere. Raised
+        commercially as pet food.
+      suits: Small to medium insectivorous reptiles and amphibians, and birds and spiders.
+  cautions:
+    cs:
+    - Samci zpívají a v bytě umějí obtěžovat.
+    - 'Co se nesní, vyndej: hmyz ponechaný v teráriu okusuje odpočívajícího plaza – prsty, víčka,
+      kořen ocasu.'
+    en:
+    - Males sing and can be a nuisance indoors.
+    - 'Take out what is not eaten: insects left in the enclosure chew on a resting reptile - toes,
+      eyelids, the base of the tail.'
+  sources:
+  - title: UF/IFAS — Tropical house cricket EENY-064
+    url: https://ask.ifas.ufl.edu/publication/IN221
+  - title: Wikipedia — Tropical house cricket
+    url: https://en.wikipedia.org/wiki/Tropical_house_cricket
+  - title: BugGuide — Gryllodes sigillatus
+    url: https://www.bugguide.net/node/view/87103
+  - title: Reptile Direct — Cricket care sheet
+    url: https://reptiledirect.com/cricket-care-sheet/
+  - title: Warren Woods Vet — Leopard gecko care
+    url: https://www.wwvhcares.com/leopard-gecko-care-and-husbandry
 
 # Which cricket is a matter of what the shop had. The records only need the
 # sizes and the age of the batch, so the species is left open.
@@ -32,3 +613,1334 @@
   name:
     en: Cricket
     cs: Cvrček
+
+- code: locusta_migratoria
+  kind: cricket
+  food_group: insect_hard
+  latin: Locusta migratoria
+  name:
+    en: Migratory locust
+    cs: Saranče stěhovavá
+  care:
+    cs:
+      about: Velká saranče z Afriky, Asie i Evropy a největší běžné živé krmivo. Nymfy chodí a
+        skáčou, dospělci létají.
+      keeping: Dobře větraná klec z jemné síťky, v horku a suchu – přes den pod lampou kolem 30–35
+        °C. Čerstvá tráva nebo listy rákosu, pekingské zelí nebo salát a seno; zelenina jim je
+        i vodou.
+      breeding: Samice kladou vaječné kokony do vlhkého substrátu – rašeliny nebo kokosového vlákna,
+        aspoň 5–8 cm hluboko. Vajíčka se líhnou zhruba za 11–15 dní a nymfy projdou pěti, občas
+        šesti svlékáními za asi 24–40 dní.
+      gut_load: Čerstvá tráva a zelenina a k tomu něco suchého – ovesné vločky nebo komerční krmivo
+        na vykrmení.
+      suits: Větší hmyzožraví ještěři; menší nymfy pro menší zvířata, kus ne delší, než je vzdálenost
+        mezi očima.
+    en:
+      about: A large grasshopper found across Africa, Asia and Europe, and the largest common
+        live feeder. Hoppers walk and hop; adults fly.
+      keeping: A well-ventilated cage of fine mesh, hot and dry - around 30-35 °C under a lamp
+        by day. Fresh grass or reed leaves, Chinese cabbage or lettuce, and hay; the greens are
+        their water.
+      breeding: Females lay egg pods in damp substrate - peat or coir, at least 5-8 cm deep. Eggs
+        hatch in about 11-15 days, and the hoppers pass five moults, now and then six, in about
+        24-40 days.
+      gut_load: Fresh grass and greens plus something dry - oat flakes or a commercial gut-load.
+      suits: Larger insectivorous lizards; the smaller hoppers for smaller ones, no longer than
+        the gap between the eyes.
+  cautions:
+    cs:
+    - 'Dospělci dobře létají a utíkají: jemná síťka a zavírací víko.'
+    - 'Co se nesní, vyndej: hmyz ponechaný v teráriu okusuje odpočívajícího plaza – prsty, víčka,
+      kořen ocasu.'
+    en:
+    - 'Adults fly well and escape: fine mesh and a closing lid.'
+    - 'Take out what is not eaten: insects left in the enclosure chew on a resting reptile - toes,
+      eyelids, the base of the tail.'
+  sources:
+  - title: Jak na hmyz — Sarančata
+    url: https://www.jaknahmyz.cz/sarance
+  - title: HopperWiki — Migratory locust
+    url: https://hopperwiki.org/index.php/Migratory_locust_(Locusta_migratoria)
+  - title: Wikipedia — Migratory locust
+    url: https://en.wikipedia.org/wiki/Migratory_locust
+  - title: ZOOSnippets — How to breed feeder locusts
+    url: https://zoosnippets.com/post/how-to-breed-feeder-locusts-successfully-ultimate-practical-guide
+  - title: Warren Woods Vet — Leopard gecko care
+    url: https://www.wwvhcares.com/leopard-gecko-care-and-husbandry
+  - title: Peqaboo — Lizard bitten by its feeder insects
+    url: https://peqaboo.com/knowledge/en/guides/lizard-feeder-insect-bites-stings-and-dangerous-invertebrates
+
+- code: schistocerca_gregaria
+  kind: cricket
+  food_group: insect_hard
+  latin: Schistocerca gregaria
+  name:
+    en: Desert locust
+    cs: Saranče všežravá
+  care:
+    cs:
+      about: Velká saranče z pouští severní a východní Afriky, Arábie a jihozápadní Asie, větší
+        než saranče stěhovavá. Nymfy se pětkrát svlékají a cestou mění barvu; dospělci létají.
+      keeping: 'Jako saranče stěhovavá, ale sušeji: v horku, větraná a s nízkou vlhkostí.'
+      breeding: Vaječné kokony jdou 4–15 cm hluboko do vlhkého substrátu, 60–80 vajíček v jednom.
+        Vajíčka se líhnou zhruba za 10–12 dní při 32–35 °C a pod 15 °C vůbec; nymfy se vyvíjejí
+        asi 30–40 dní.
+      gut_load: 'Jako u saranče stěhovavé: zelenina a tráva a k tomu něco suchého.'
+      suits: Větší hmyzožraví ještěři; nymfy pro menší zvířata.
+    en:
+      about: A large locust of the deserts of north and east Africa, Arabia and south-west Asia,
+        bigger than the migratory locust. The hoppers moult five times and change colour as they
+        go; adults fly.
+      keeping: 'As for the migratory locust, but drier: hot and ventilated, with low humidity.'
+      breeding: Egg pods go 4-15 cm deep into damp substrate, 60-80 eggs to a pod. Eggs hatch
+        in about 10-12 days at 32-35 °C and not at all below 15 °C; the hoppers take about 30-40
+        days.
+      gut_load: 'As for the migratory locust: greens and grass plus something dry.'
+      suits: Larger insectivorous lizards; the hoppers for smaller ones.
+  cautions:
+    cs:
+    - 'Dospělci létají a utíkají: jemná síťka.'
+    - 'Ve střední Evropě se neuchytí: pod 15 °C se vajíčka nevyvíjejí.'
+    - 'Co se nesní, vyndej: hmyz ponechaný v teráriu okusuje odpočívajícího plaza – prsty, víčka,
+      kořen ocasu.'
+    en:
+    - 'Adults fly and escape: fine mesh.'
+    - 'It cannot settle in Central Europe: no eggs develop below 15 °C.'
+    - 'Take out what is not eaten: insects left in the enclosure chew on a resting reptile - toes,
+      eyelids, the base of the tail.'
+  sources:
+  - title: Jak na hmyz — Sarančata
+    url: https://www.jaknahmyz.cz/sarance
+  - title: HopperWiki — Desert locust
+    url: https://hopperwiki.org/index.php/Desert_locust_(Schistocerca_gregaria)
+  - title: 'FAO (Symmons & Cressman) — Desert Locust Guidelines 1: Biology and behaviour'
+    url: https://hopperwiki.org/images/5/56/FAO_Desert_Locust_Guidelines_Biology_and_Behaviour_English.pdf
+  - title: NIBSM India — Desert locust and its management
+    url: https://nibsm.org/images/Locust-write-up-New.pdf
+  - title: PlantVillage, Penn State — Locusts
+    url: https://plantvillage.psu.edu/topics/locusts-116169ae-507a-4b1a-9428-fcb81b4f689d/infos
+  - title: Wikipedia — Desert locust
+    url: https://en.wikipedia.org/wiki/Desert_locust
+  - title: ZOOSnippets — How to breed feeder locusts
+    url: https://zoosnippets.com/post/how-to-breed-feeder-locusts-successfully-ultimate-practical-guide
+  - title: Warren Woods Vet — Leopard gecko care
+    url: https://www.wwvhcares.com/leopard-gecko-care-and-husbandry
+  - title: Peqaboo — Lizard bitten by its feeder insects
+    url: https://peqaboo.com/knowledge/en/guides/lizard-feeder-insect-bites-stings-and-dangerous-invertebrates
+
+- code: blaptica_dubia
+  kind: roach
+  food_group: insect_hard
+  latin: Blaptica dubia
+  name:
+    en: Dubia roach
+    cs: Šváb argentinský
+  care:
+    cs:
+      about: Středně velký šváb z tropické Jižní Ameriky a u nás nejoblíbenější krmný šváb. Po
+        hladkém povrchu nevyleze ani jedno pohlaví a dospělci nelétají – samci mají křídla, samice
+        ne. Kolonie je tichá a skoro nepáchne.
+      keeping: Při 25–30 °C a vlhkosti kolem 60–70 %. Pokojovou teplotu přežijí, v chladu se ale
+        množení zpomalí nebo zastaví a ve vlhké kolonii se objeví plíseň a roztoči. Plastový box
+        s hladkými stěnami, víkem se síťkou a proložkami od vajec postavenými na výšku; substrát
+        není potřeba. Suché krmivo – granule, vločky – s čerstvou zeleninou a ovocem a voda v
+        gelu nebo krystalech.
+      breeding: 'Rodí živá mláďata: samice nosí vaječné pouzdro v těle a zhruba každý měsíc až
+        dva porodí 20–40 nymf. K množení potřebuje teplo. Od nymfy po dospělce to podle teploty
+        a krmení trvá 3–10 měsíců.'
+      gut_load: Zelenina a listy a k tomu suché krmivo bohaté na vápník 12–48 hodin před zkrmením.
+        Den na krmivu s vysokým obsahem vápníku zvedl Ca:P zhruba z 1:5 na 1,5–1,7:1.
+      suits: Hmyzožraví plazi, obojživelníci a sklípkani.
+    en:
+      about: A medium-large roach from tropical South America and the most popular feeder roach
+        in Czech shops. Neither sex climbs smooth surfaces and adults do not fly - the males have
+        wings, the females do not. A colony is quiet and smells little.
+      keeping: At 25-30 °C and about 60-70 % humidity. They survive room temperature, but breeding
+        slows or stops in the cold, and a damp colony grows mould and mites. A smooth-sided plastic
+        tub with a mesh lid and egg cartons stood on edge; no substrate. Dry food - pet kibble,
+        oats - with fresh vegetables and fruit, and water as gel or crystals.
+      breeding: 'Live-bearing: the female carries the egg case inside her and gives birth to 20-40
+        nymphs roughly every one to two months. It needs warmth to breed. Nymph to adult takes
+        3-10 months with temperature and food.'
+      gut_load: Greens and vegetables plus a high-calcium dry diet for 12-48 hours before feeding
+        off. A day on a high-calcium diet took Ca:P from about 1:5 to 1.5-1.7:1.
+      suits: Insectivorous reptiles, amphibians and tarantulas.
+  tips:
+    cs:
+    - 'Proložky postav na výšku: trus propadne na dno a úklid je snadný.'
+    - Vodu dávej v gelu nebo krystalech, ne v misce, ať se nymfy neutopí.
+    - 'Vyhřívej jeden konec boxu nebo celý box: studená kolonie se přestane množit.'
+    en:
+    - 'Stand the egg cartons on edge: the droppings fall to the floor and cleaning is easy.'
+    - Water as gel or crystals, not in a dish, so nymphs do not drown.
+    - 'Heat one end of the tub or the whole of it: a cool colony stops breeding.'
+  cautions:
+    cs:
+    - Chovatel si může časem vypěstovat alergii na šváby a jejich trus – od svědění kůže po potíže
+      s dýcháním.
+    - 'Nevykrmení švábi mají mnohem víc fosforu než vápníku: vykrm je nebo poprašuj.'
+    - 'Malé riziko útěku: po hladkých stěnách nevylezou ani nelétají a v chladném, suchém bytě
+      se nemnoží.'
+    en:
+    - Keepers can grow allergic to the roaches and their droppings with time - from itchy skin
+      to trouble breathing.
+    - 'Unfed roaches have far more phosphorus than calcium: gut-load or dust them.'
+    - 'Little escape risk: they neither climb smooth walls nor fly, and a cool, dry flat keeps
+      them from breeding.'
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 63
+    - 75
+    protein_pct:
+    - 18
+    - 23
+    fat_pct:
+    - 4
+    - 11
+    ca_mg:
+    - 33
+    - 80
+    p_mg:
+    - 200
+    - 260
+    ca_p: 1:3 – 1:6
+  sources:
+  - title: Wikipedia — Blaptica dubia
+    url: https://en.wikipedia.org/wiki/Blaptica_dubia
+  - title: Polish Journal of Natural Sciences 38(4) — Intersexual differences in body traits in
+      selected cockroach species (Kaźmierczak et al. 2023)
+    url: https://czasopisma.uwm.edu.pl/index.php/pjns/article/download/9269/7492/37357
+  - title: PLOS ONE — Feed conversion, survival and development… on diets composed of food by-products
+      (Oonincx et al. 2015)
+    url: https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0144601
+  - title: Chameleon Forums (keeper) — Blaptica dubia roach keeping, breeding and feeding
+    url: https://www.chameleonforums.com/blogs/blaptica-dubia-roach-keeping-breeding-and-feeding.577/
+  - title: Terasvět (Czech shop blog) — Chov švábů – Blaptica dubia
+    url: https://www.terasvet.cz/blog/chov-svabu/
+  - title: mojeterarko.cz — Šváb argentinský – chov od A do Z
+    url: https://mojeterarko.cz/svab-argentinsky-a-jeho-chov/
+  - title: blaptica.cz (Czech breeder) — Blaptica dubia návod na chov
+    url: http://blaptica.cz/blaptica-dubia-chov.html
+  - title: Švábi.cz (Czech shop) — Šváb argentinský
+    url: https://www.svabi.cz/svab-argentinsky-blaptica-dubia/
+  - title: Animalservis (Czech shop) — Šváb argentinský
+    url: https://www.animalservis.cz/svab-argentinsky--blaptica-dubia/
+  - title: J Herp Med Surg 35(3) via ABVP — Barras et al. 2025, dubia gut-loading (summary)
+    url: https://abvp.com/wp-content/uploads/2025/08/2025-09-Sept-RA-feeder-roaches.pdf
+  - title: J Zoo Aquarium Research — Effect of post-gut loading time on macro-nutrient content
+      (Gorst et al. 2015)
+    url: https://jzar.org/jzar/article/download/85/65/654
+  - title: DubiaRoaches.com (US shop, lab tested) — Dubia care sheet / nutrition facts
+    url: https://dubiaroaches.com/blogs/feeder-insects/dubia-roach-nutrition-facts
+  - title: ReptiFiles — Feeder insect nutrition facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: Sustainability (MDPI) — Potential impacts by the invasion of insects reared to feed
+      livestock and pet animals in Europe (Lourenço et al. 2022)
+    url: https://www.mdpi.com/2071-1050/14/10/6361
+  - title: jaknahmyz.cz — Chov různých druhů švábů
+    url: http://www.jaknahmyz.cz/svab
+
+- code: shelfordella_lateralis
+  kind: roach
+  food_group: insect_hard
+  latin: Shelfordella lateralis
+  name:
+    en: Red runner roach
+    cs: Šváb turkistánský
+  care:
+    cs:
+      about: Malý šváb kladoucí vajíčka, od severovýchodní Afriky po Střední Asii, prodávaný jako
+        krmivo. Běhá velmi rychle, po čistém hladkém povrchu ale nevyleze; samci mají dlouhá křídla
+        a kousek poletí nebo doplachtí, samice mají jen zbytky křídel.
+      keeping: Kolem 26–28 °C v boxu s hladkými stěnami a víkem – dospělí samci vyletí. Ovoce,
+        zelenina a zrní.
+      breeding: Samice odkládají vaječná pouzdra do substrátu, v každém 14–30 vajíček, líhnou
+        se za 3–6 týdnů; samice jich naklade až 25. Od nymfy po dospělce to podle teploty trvá
+        zhruba 3–7,5 měsíce.
+      suits: Hmyzožraví plazi a další hmyzožravci.
+    en:
+      about: A small egg-laying roach from north-east Africa to Central Asia, sold as a feeder.
+        It runs very fast but cannot climb clean smooth surfaces; males have long wings and flutter
+        or glide short distances, females only stubs.
+      keeping: About 26-28 °C in a smooth-walled box with a lid - adult males flutter out. Fruit,
+        vegetables and grain.
+      breeding: Females drop egg cases into the substrate, 14-30 eggs each, hatching after 3-6
+        weeks; a female lays up to 25 of them. Nymph to adult takes about 3-7.5 months with temperature.
+      suits: Insectivorous reptiles and other insect-eaters.
+  tips:
+    cs:
+    - Nymfy po čistém plastu ani skle nevylezou, hladký box je tedy udrží – dospělci ale potřebují
+      víko.
+    en:
+    - Nymphs cannot climb clean plastic or glass, so a smooth tub holds them - but adults need
+      a lid.
+  cautions:
+    cs:
+    - 'Rychlí běžci: uprchlíka v teráriu nebo v pokoji chytíš jen těžko.'
+    - Na jihozápadě USA invazní škůdce, rozšířený zčásti i obchodem s krmivem.
+    en:
+    - 'Fast runners: escapees in the enclosure or the room are hard to catch.'
+    - An invasive pest in the south-west of the USA, spread partly by the feeder trade.
+  sources:
+  - title: Wikipedia — Turkestan cockroach
+    url: https://en.wikipedia.org/wiki/Turkestan_cockroach
+  - title: J Econ Entomol — Life history and biology of the invasive Turkestan cockroach (Kim
+      & Rust 2013)
+    url: https://academic.oup.com/jee/article/106/6/2428/813184
+  - title: Univ. of Tennessee Extension — Turkestan cockroaches (Vail 2022)
+    url: https://epp.tennessee.edu/wp-content/uploads/sites/267/2023/11/2022-04TurkroachV3I4.pdf
+  - title: Zoo Praha — Šváb turkistánský
+    url: https://www.zoopraha.cz/zvirata-a-expozice/lexikon-zvirat/183-aktualne-ze-zoo-praha?d=743-svab-turkistansky&start=743
+  - title: svabi.estranky.cz (Czech keeper; same text on teraristika.websnadno.cz) — Shelfordella
+      tartara
+    url: https://svabi.estranky.cz/clanky/shelfordella-tartara.html
+  - title: Pol J Nat Sci — Kaźmierczak et al. 2023
+    url: https://czasopisma.uwm.edu.pl/index.php/pjns/article/download/9269/7492/37357
+  - title: Sustainability — Lourenço et al. 2022
+    url: https://www.mdpi.com/2071-1050/14/10/6361
+  - title: HappyLittleGuys (US shop) — Red runner roaches – care
+    url: https://happylittleguys.com/blogs/care-guides/how-to-house-and-care-for-your-red-runner-roaches
+
+- code: nauphoeta_cinerea
+  kind: roach
+  food_group: insect_hard
+  latin: Nauphoeta cinerea
+  name:
+    en: Lobster roach
+    cs: Šváb šedý
+  care:
+    cs:
+      about: Malý až středně velký šváb rodící živá mláďata, dnes rozšířený po celých tropech.
+        Je velmi rychlý a hbitý, leze i po čistém skle a plastu a ochotně se množí; krmivo pro
+        sklípkany, kudlanky, malé ještěry a ptáky.
+      keeping: 25–30 °C v uzavřeném boxu s proložkami od vajec; suché granule a pro vlhkost zelenina
+        a ovoce.
+      breeding: Rodí živá mláďata, 26–40 po zhruba 36 dnech a asi šest vrhů na samici; dospělí
+        jsou za 72–120 dní, samci dřív. Samice se umějí množit i bez samce, s mnohem menším počtem
+        mláďat.
+      suits: Sklípkani, kudlanky, menší ještěři a ptáci.
+    en:
+      about: A small to medium live-bearing roach, now found through the tropics. Very fast and
+        agile, it climbs clean glass and plastic and breeds readily; food for tarantulas, mantids,
+        small lizards and birds.
+      keeping: 25-30 °C in a sealed box with egg cartons; dry pellets or kibble, with vegetables
+        and fruit for moisture.
+      breeding: Live-bearing, 26-40 young to a brood after about 36 days and about six broods
+        per female; adult in 72-120 days, males sooner. Females can breed without a male, with
+        far fewer young.
+      suits: Tarantulas, mantids, smaller lizards and birds.
+  tips:
+    cs:
+    - Podél horního okraje boxu natři pruh vazelíny nebo Fluonu, jinak po stěnách vylezou.
+    en:
+    - Run a band of petroleum jelly or Fluon along the top of the box, or it will be climbed.
+  cautions:
+    cs:
+    - 'Leze po hladkém skle i plastu: těsné víko a zábrana.'
+    - 'Uprchlíci: čeští chovatelé varují, že se v bytě mohou usadit; australský prodejce tvrdí,
+      že ne.'
+    en:
+    - 'Climbs smooth glass and plastic: a tight lid and a barrier.'
+    - 'Escapees: Czech keepers warn they can settle in a flat; an Australian seller says they
+      will not.'
+  sources:
+  - title: Wikipedia — Nauphoeta
+    url: https://en.wikipedia.org/wiki/Nauphoeta
+  - title: iFauna.cz — Šváb šedý – výborný krmný hmyz
+    url: https://www.ifauna.cz/clanky/5589-svab-sedy-vyborny-krmny-hmyz-nauphoeta-cinerea.html
+  - title: teraristika.websnadno.cz — Nauphoeta cinerea (šváb šedý)
+    url: https://teraristika.websnadno.cz/Nauphoeta-cinerea-svab-sedy.html
+  - title: jaknahmyz.cz — Chov různých druhů švábů
+    url: http://www.jaknahmyz.cz/svab
+  - title: HerpShop (Australian shop) — Speckled feeder roaches
+    url: http://www.herpshop.com.au/CareSheets/FeaderRoach.html
+  - title: Aaron Pauling (US shop) — Lobster roach care sheet
+    url: https://www.aaronpauling.com/pages/lobster-roach-care-sheet
+  - title: Pol J Nat Sci — Kaźmierczak et al. 2023
+    url: https://czasopisma.uwm.edu.pl/index.php/pjns/article/download/9269/7492/37357
+  - title: ACHETA farm (Czech shop) — Šváb šedý
+    url: https://www.acheta.cz/svab-sedy-nauphoeta-cinerea-100ks-dcp-id960.html
+
+- code: gromphadorhina_portentosa
+  kind: roach
+  food_group: insect_hard
+  latin: Gromphadorhina portentosa
+  name:
+    en: Madagascar hissing cockroach
+    cs: Šváb madagaskarský (syčící)
+  care:
+    cs:
+      about: Velký bezkřídlý šváb z Madagaskaru. Díky přilnavým polštářkům a háčkům na nohou vyleze
+        i po hladkém skle. Roste pomalu a žije 2–5 let; chová se jako mazlíček i jako krmivo pro
+        plazy a ryby.
+      keeping: 22–27 °C, lépe se množí při stálých 25 °C a víc; nádrž nebo box s těsným víkem.
+        Suché granule pro psy nebo hlodavce s ovocem a zeleninou a voda ze zkumavky ucpané vatou,
+        knotu nebo gelu.
+      breeding: Rodí živá mláďata zhruba po 60 dnech, 15–60 nymf ve vrhu; šest svlékání a 5–12
+        měsíců do dospělosti.
+      suits: Plazi a ryby.
+    en:
+      about: A large wingless roach from Madagascar. Pads and hooks on its feet let it climb smooth
+        glass. It grows slowly and lives 2-5 years; kept as a pet and raised as food for reptiles
+        and fish.
+      keeping: 22-27 °C, breeding better at a steady 25 °C or more; a tank or tub with a tight
+        lid. Dry dog food or rodent chow with fruit and vegetables, and water from a cotton-plugged
+        tube, a wick or gel.
+      breeding: Live-bearing after about 60 days, 15-60 nymphs a litter; six moults and 5-12 months
+        to adult.
+      suits: Reptiles and fish.
+  tips:
+    cs:
+    - Podél horního okraje boxu natři pruh vazelíny nebo Fluonu, jinak po stěnách vylezou.
+    en:
+    - Run a band of petroleum jelly or Fluon along the top of the box, or it will be climbed.
+  cautions:
+    cs:
+    - 'Vyleze po každém hladkém povrchu: bez těsného víka uteče.'
+    - Na tomto druhu žijí roztoči; velké množství je známkou špatné hygieny.
+    en:
+    - 'Climbs any smooth surface: without a sealed lid it gets out.'
+    - Mites live on this species; many is a sign of poor hygiene.
+  sources:
+  - title: 'Oklahoma State Univ. Extension — Madagascar hissing cockroaches: information and care'
+    url: https://extension.okstate.edu/fact-sheets/madagascar-hissing-cockroaches-information-and-care
+  - title: Univ. of Kentucky Entomology — Madagascar hissing cockroaches (EF014)
+    url: https://entomology.mgcafe.uky.edu/ef014
+  - title: Animal Diversity Web (U. Michigan) — Gromphadorhina portentosa
+    url: https://animaldiversity.org/accounts/Gromphadorhina_portentosa/
+  - title: Connecticut Agricultural Experiment Station — Madagascar hissing cockroach
+    url: https://portal.ct.gov/-/media/caes/documents/publications/fact_sheets/entomology/madagascar_hissing_cockroach_gromphadorhina.pdf
+  - title: Wikipedia — Madagascar hissing cockroach
+    url: https://en.wikipedia.org/wiki/Madagascar_hissing_cockroach
+  - title: jaknahmyz.cz — Gromphadorhina sp.
+    url: https://www.jaknahmyz.cz/svab_Gromphadorhina_sp
+  - title: HerpShop — Speckled feeder roaches
+    url: http://www.herpshop.com.au/CareSheets/FeaderRoach.html
+
+- code: tenebrio_molitor
+  kind: roach
+  food_group: insect_soft
+  latin: Tenebrio molitor
+  name:
+    en: Mealworm
+    cs: Moučný červ
+  care:
+    cs:
+      about: Larva potemníka moučného, prodávaná v krabičkách s otrubami a snadno odchovatelná
+        doma. V chladu zůstane larvou a nezakuklí se.
+      keeping: 'Při 4–10 °C vydrží larvy 1–3 měsíce, aniž by se zakuklily: větraná krabička s
+        pšeničnými otrubami nebo vločkami a plátky brambory, mrkve nebo jablka jako zdroj vody.'
+      breeding: 'Při pokojové teplotě až 30 °C: vajíčka se líhnou zhruba za 10–14 dní a v teple
+        a vlhku larvy dorostou asi za 2–3 měsíce. Otruby, vločky nebo zrní a plátky zeleniny.'
+      gut_load: Krmivo bohaté na vápník aspoň den, ideálně 2–5 dní a nejvýš 7–8, než je zkrmíš.
+      suits: Hmyzožraví plazi, obojživelníci a ptáci.
+    en:
+      about: The larva of the darkling beetle Tenebrio molitor, sold in tubs of bran and easy
+        to breed at home. Kept cold, it stays a larva and does not pupate.
+      keeping: 'At 4-10 °C larvae keep for 1-3 months without pupating: a vented tub of wheat
+        bran or oats, with slices of potato, carrot or apple for water.'
+      breeding: 'At room temperature up to 30 °C: eggs hatch in about 10-14 days and larvae are
+        full-grown in about 2-3 months when warm and moist. Bran, oats or grain plus vegetable
+        slices.'
+      gut_load: A calcium-rich diet for at least a day, ideally 2-5 days and no more than 7-8,
+        before feeding off.
+      suits: Insectivorous reptiles, amphibians and birds.
+  tips:
+    cs:
+    - Drž je při 4–10 °C, ať se nezakuklí.
+    - Plátky zeleniny jsou jejich vodou.
+    en:
+    - Keep them at 4-10 °C to stop them pupating.
+    - Slices of vegetable are their water.
+  cautions:
+    cs:
+    - 'Mnohem víc fosforu než vápníku (zhruba 1:7 až 1:17): poprašuj nebo vykrm.'
+    - Pamlsek, nebo základ? Zdroje se neshodnou. Jeden je považuje za použitelný základ, druhý
+      varuje, že tučné larvy jako velký podíl stravy dodají příliš energie.
+    - 'Ucpání trávicího traktu: výživové studie uvádějí, že chitin tvoří jen malou část těla,
+      chovatelé tvrdí, že tvrdá kutikula dělá potíže mladým nebo slabým zvířatům, a žádný zdroj
+      necituje studii, podle které by ucpání způsobovaly.'
+    en:
+    - 'Far more phosphorus than calcium (about 1:7 to 1:17): dust or gut-load.'
+    - 'Treat or staple: the sources disagree. One calls them a usable staple, another warns that
+      fatty larvae as a large share of the diet bring too much energy.'
+    - 'Impaction: the nutrition studies find chitin a small share of the body, keepers say the
+      hard skin is hard on young or weak animals, and no source cites a study showing mealworms
+      cause impaction.'
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 62
+    - 66
+    protein_pct:
+    - 18
+    - 20
+    fat_pct:
+    - 9
+    - 13
+    ca_mg:
+    - 17
+    - 41
+    p_mg:
+    - 290
+    - 295
+    ca_p: 1:7 – 1:17
+  sources:
+  - title: Gecko Time — Nutritional Value of Commercially Raised Insects (reproduces Finke 2002,
+      Zoo Biol 21:269)
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: AZA Nutrition Advisory Group — Bernard & Allen 1997, NAG Fact Sheet 003
+    url: https://www.caudata.org/cc/pdfs/Nutritional_Aspects_insects.pdf
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: LLLReptile — Feeding Insectivorous Reptiles (Rheins)
+    url: https://www.lllreptile.com/articles/134-feeding-insectivorous-reptiles
+  - title: All Angles Creatures (shop) — Storing Feeders
+    url: https://www.allanglescreatures.com/blogs/news/how-to-store-feeder-insects-keep-mealworms-hornworms-and-roaches-alive-longer
+  - title: Reptilian Arts (shop) — Feeder Insect Storage
+    url: https://reptilianarts.com/pages/feeder-insect-storage
+  - title: iFauna.cz — Poklady z přírody 74 – Potemník moučný (Prombergerová)
+    url: https://www.ifauna.cz/clanky/8753-poklady-z-prirody-74-potemnik-moucny.html
+  - title: jaknahmyz.cz — Chov moučných červů
+    url: http://www.jaknahmyz.cz/moucni_cervi
+  - title: FWRA / Penn Vet — Reptile Nutrition 101 (Latney, UPenn)
+    url: https://fwra.org/wp-content/uploads/2023/11/FWRA-Reptile-Nutrition-2017.pdf
+  - title: J Insects Food Feed / WUR — Oonincx & Finke 2021, Nutritional value of insects
+    url: https://edepot.wur.nl/540132
+  - title: Animalservis.cz (shop) — Červi-potemníci
+    url: https://www.animalservis.cz/cervi-potemnici/
+
+- code: zophobas_morio
+  kind: roach
+  food_group: insect_soft
+  latin: Zophobas morio
+  name:
+    en: Superworm
+    cs: Zofobas
+  care:
+    cs:
+      about: Larva velkého potemníka – Z. morio a Z. atratus jsou jeden druh – mnohem větší a
+        čilejší než moučný červ a s kusadly, která umějí kousnout.
+      keeping: Při pokojové teplotě, zhruba 21–26 °C, a nikdy v lednici – chlad je zabije. Větraná
+        krabička s otrubami nebo vločkami a bramborou nebo mrkví jako zdrojem vody.
+      breeding: Pohromadě se larvy dál svlékají a nezakuklí se; každá zvlášť v malé nádobce se
+        zakuklí zhruba za 1–2 týdny a kukla trvá asi 2–3 týdny. Odchov při 25–28 °C nebo tepleji.
+      gut_load: 'Jako u moučného červa: 1–5 dní krmivo bohaté na vápník, než je zkrmíš.'
+      suits: Větší hmyzožraví plazi, obojživelníci, ryby a ptáci.
+    en:
+      about: The larva of a large darkling beetle - Z. morio and Z. atratus are one species -
+        much bigger and livelier than a mealworm, with jaws that can bite.
+      keeping: At room temperature, about 21-26 °C, and never in the fridge - cold kills them.
+        A vented tub of bran or oats with potato or carrot for water.
+      breeding: Kept crowded, larvae keep moulting and do not pupate; one to a small container,
+        they pupate in about 1-2 weeks, and the pupa lasts about 2-3 weeks. Breed at 25-28 °C
+        or warmer.
+      gut_load: 'As for the mealworm: a calcium-rich diet for 1-5 days before feeding off.'
+      suits: Larger insectivorous reptiles, amphibians, fish and birds.
+  tips:
+    cs:
+    - Chceš-li kukly, dej dorostlé larvy každou zvlášť do malé nádobky.
+    - 'Krmení malých nebo mladých zvířat hlídej: zofobas kouše.'
+    en:
+    - For pupae, put full-grown larvae one to a small container.
+    - 'Watch the feeding of small or young animals: superworms bite.'
+  cautions:
+    cs:
+    - Umí kousnout i predátora; popisují se modřiny nebo krvácení na tenké kůži.
+    - 'Tučný (16–23 %): pamlsek, ne základ.'
+    - Mnohem víc fosforu než vápníku (zhruba 1:4 až 1:13).
+    en:
+    - It can bite the predator; bruising or bleeding on thin skin is reported.
+    - 'Fat (16-23 %): a treat, not a staple.'
+    - Far more phosphorus than calcium (about 1:4 to 1:13).
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 58
+    - 60
+    protein_pct:
+    - 18
+    - 20
+    fat_pct:
+    - 16
+    - 23
+    ca_mg:
+    - 18
+    - 65
+    p_mg:
+    - 237
+    - 241
+    ca_p: 1:4 – 1:13
+  sources:
+  - title: Gecko Time — Gecko Time (Finke 2002)
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: AZA NAG — NAG Fact Sheet 003 ('king mealworm')
+    url: https://www.caudata.org/cc/pdfs/Nutritional_Aspects_insects.pdf
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: Insects (MDPI) — Rumbos & Athanassiou 2021, The Superworm – a sleeping giant
+    url: https://pdfs.semanticscholar.org/7213/1ff687e35b1ac512136863ef7f7b5485e902.pdf
+  - title: Wikipedia — Zophobas atratus
+    url: https://en.wikipedia.org/wiki/Zophobas_atratus
+  - title: Fluker Farms — Superworm Care Sheet
+    url: https://flukerfarms.com/reptile-u/care-sheets/superworm-care-sheet
+  - title: LLLReptile — Feeding Insectivorous Reptiles
+    url: https://www.lllreptile.com/articles/134-feeding-insectivorous-reptiles
+  - title: Dubia.com (shop) — Do Superworms Bite?
+    url: https://dubiaroaches.com/blogs/feeder-insects/do-superworms-bite
+  - title: hobbys.cz — Jak na chov – potemník brazilský (zophobas)
+    url: https://www.hobbys.cz/jak-na-chov-vlastniho-krmeni-potemnik-brazilsky-zophobas-rady-tipy.html
+  - title: MojeTerárko.cz — Potemník brazilský – chov od A-Z
+    url: https://mojeterarko.cz/potemnik-brazilsky-a-jeho-chov/
+  - title: Habeo.cz (shop) — Hmyz jako krmivo
+    url: https://www.habeo.cz/blog/hmyz-jako-krmivo/
+  - title: All Angles Creatures (shop) — Storing Feeders
+    url: https://www.allanglescreatures.com/blogs/news/how-to-store-feeder-insects-keep-mealworms-hornworms-and-roaches-alive-longer
+  - title: jaknahmyz.cz — Chov moučných červů
+    url: http://www.jaknahmyz.cz/moucni_cervi
+  - title: Penn Vet (Latney) — Reptile Nutrition 101
+    url: https://fwra.org/wp-content/uploads/2023/11/FWRA-Reptile-Nutrition-2017.pdf
+
+- code: alphitobius_diaperinus
+  kind: roach
+  food_group: insect_soft
+  latin: Alphitobius diaperinus
+  name:
+    en: Buffalo worm
+    cs: Buffalo (potemník)
+  care:
+    cs:
+      about: Larva malého potemníka prodávaná jako buffalo – menší než moučný červ.
+    en:
+      about: The larva of a small darkling beetle, sold as buffalo worms - smaller than a mealworm.
+  cautions:
+    cs:
+    - 'Vážný škůdce drůbežáren, přenáší salmonely, E. coli a viry drůbeže a provrtává izolace:
+      drž ho od drůbeže dál.'
+    - Brouci vylučují benzochinony, spojované u lidí s astmatem, rýmou a záněty kůže.
+    - To, co se u nás prodává jako buffalo, je podle jednoho zdroje A. diaperinus, podle jiného
+      A. laevigatus.
+    en:
+    - 'A serious pest of poultry houses that carries Salmonella, E. coli and poultry viruses and
+      bores into insulation: keep it away from poultry.'
+    - The beetles give off benzoquinones, linked to asthma, rhinitis and dermatitis in people.
+    - What Czech shops sell as buffalo is A. diaperinus to one source and A. laevigatus to another.
+  sources:
+  - title: UF/IFAS (hosted by Maine DACF) — EENY-367 Lesser Mealworm (Dunford & Kaufman 2006)
+    url: https://www11.maine.gov/dacf/php/gotpests/bugs/factsheets/lesser-mealworm-fla.pdf
+  - title: Wikipedia — Alphitobius diaperinus
+    url: https://en.wikipedia.org/wiki/Alphitobius_diaperinus
+  - title: Animalservis.cz (shop) — Červi-potemníci
+    url: https://www.animalservis.cz/cervi-potemnici/
+  - title: jaknahmyz.cz — Chov moučných červů
+    url: http://www.jaknahmyz.cz/moucni_cervi
+
+- code: galleria_mellonella
+  kind: cricket
+  food_group: insect_soft
+  latin: Galleria mellonella
+  name:
+    en: Waxworm
+    cs: Zavíječ voskový
+  care:
+    cs:
+      about: 'Housenka zavíječe voskového, škůdce včelích plástů: měkká, velmi tučná larva prodávaná
+        v malých kelímcích jako pamlsek.'
+      keeping: Drž je v chladu, ať se nezakuklí – 13–16 °C nebo ve dveřích lednice, ne pod zhruba
+        7 °C; v chladu nepotřebují krmení. Při pokojové teplotě se zakuklí zhruba do 2–3 týdnů.
+      breeding: Při zhruba 29–33 °C na včelích plástech nebo umělém médiu.
+      suits: Většina hmyzožravých plazů, občas jako pamlsek.
+    en:
+      about: 'The caterpillar of the greater wax moth, a pest of bee comb: a soft, very fatty
+        larva sold in small cups as a treat.'
+      keeping: Keep them cool so they do not pupate - 13-16 °C, or the fridge door no colder than
+        about 7 °C; cool, they need no food. At room temperature they pupate within about 2-3
+        weeks.
+      breeding: At about 29-33 °C on bee comb or an artificial medium.
+      suits: Most insectivorous reptiles, as a treat now and then.
+  tips:
+    cs:
+    - Drž je v chladu – ve dveřích lednice nebo při 13–16 °C – ať se nezakuklí.
+    en:
+    - Keep them cool - the fridge door or 13-16 °C - to hold off pupation.
+  cautions:
+    cs:
+    - 'Velmi tučný (16–25 %): jen jako pamlsek.'
+    - 'Škůdce slabých včelstev a uskladněných plástů: nenech můry uletět.'
+    en:
+    - 'Very fat (16-25 %): a treat only.'
+    - 'A pest of weak hives and stored comb: do not let the moths out.'
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 58
+    - 66
+    protein_pct:
+    - 14
+    - 15
+    fat_pct:
+    - 16
+    - 25
+    ca_mg:
+    - 24
+    - 38
+    p_mg:
+    - 195
+    - 211
+    ca_p: 1:6 – 1:8
+  sources:
+  - title: Gecko Time — Gecko Time (Finke 2002)
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: AZA NAG — NAG Fact Sheet 003
+    url: https://www.caudata.org/cc/pdfs/Nutritional_Aspects_insects.pdf
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: LLLReptile — Feeding Insectivorous Reptiles
+    url: https://www.lllreptile.com/articles/134-feeding-insectivorous-reptiles
+  - title: Dubia.com (shop) — How to Care for Waxworms
+    url: https://dubiaroaches.com/blogs/feeder-insect-care/how-to-care-for-waxworms
+  - title: Reptilian Arts (shop) — Feeder Insect Storage
+    url: https://reptilianarts.com/pages/feeder-insect-storage
+  - title: UF/IFAS Extension — Wax Moth Control (Jack & Ellis)
+    url: https://ask.ifas.ufl.edu/publication/AA141
+  - title: Wikipedia — Galleria mellonella
+    url: https://en.wikipedia.org/wiki/Galleria_mellonella
+  - title: Akvárium terárium — Chov krmného hmyzu (Akvárium terárium 11/1993)
+    url: http://web.quick.cz/mkorinek/clanky/at/hmyz/hmyz4.html
+
+- code: hermetia_illucens
+  kind: cricket
+  food_group: insect_soft
+  latin: Hermetia illucens
+  name:
+    en: Black soldier fly larva
+    cs: Hermetia (larvy BSFL)
+  care:
+    cs:
+      about: Larva neškodné mouchy, prodávaná jako Phoenix worms nebo calci-worms. Na rozdíl od
+        většiny krmiv má víc vápníku než fosforu – je zabudovaný v kutikule.
+      keeping: V chladu se vyvíjejí pomaleji a vydrží týdny.
+      breeding: Larvy se zhruba 2–5 týdnů živí vlhkou organickou hmotou, pak přestanou žrát a
+        odlezou na suché tmavé místo – samy se sklidí. Kukla trvá asi 2 týdny; dospělci nežerou.
+      suits: Hmyzožraví plazi a obojživelníci.
+    en:
+      about: The larva of a harmless fly, sold as Phoenix worms or calci-worms. Unlike most feeders
+        it carries more calcium than phosphorus, built into its skin.
+      keeping: Kept cool, they develop slower and keep for weeks.
+      breeding: Larvae feed for about 2-5 weeks on moist organic matter, then stop eating and
+        crawl off somewhere dry and dark - they harvest themselves. The pupa lasts about 2 weeks;
+        adults do not feed.
+      suits: Insectivorous reptiles and amphibians.
+  tips:
+    cs:
+    - 'Larvy před zakuklením samy vylézají ze substrátu: sbírej je tam.'
+    en:
+    - 'The larvae ready to pupate crawl out of the substrate by themselves: collect them there.'
+  cautions:
+    cs:
+    - Vápník je v tvrdé kutikule a gekoni levhartí i žáby z celých larev strávili jen asi 43–44
+      % z něj; celé kůže odcházejí trusem.
+    - Dospělci nekoušou ani nepřenášejí nemoci a druh už je v jižní Evropě usazený.
+    en:
+    - The calcium sits in the hard skin, and only about 43-44 % of it was digested from whole
+      larvae by leopard geckos and frogs; whole skins pass out in the droppings.
+    - The adults neither bite nor spread disease, and the species is already settled in southern
+      Europe.
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 61
+    - 73
+    protein_pct:
+    - 15
+    - 18
+    fat_pct:
+    - 6
+    - 14
+    ca_mg:
+    - 586
+    - 934
+    p_mg:
+    - 315
+    - 356
+    ca_p: 1.9:1 – 2.6:1
+  sources:
+  - title: Zoo Biology — Finke 2013, Complete nutrient content of four species of feeder insects
+      (values as tabulated in [3])
+    url: https://pubmed.ncbi.nlm.nih.gov/22689347/
+  - title: PLOS ONE — Boykin et al. 2020, Digestibility of BSFL fed to leopard geckos
+    url: https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0232496
+  - title: Louisiana State University — Assessing the Nutritional Value of BSFL (LSU thesis)
+    url: https://repository.lsu.edu/cgi/viewcontent.cgi?article=5934&context=gradschool_theses
+  - title: J Insects Food Feed — Oonincx & Finke 2021
+    url: https://edepot.wur.nl/540132
+  - title: UF/IFAS — EENY-461 Black Soldier Fly (Diclaro & Kaufman)
+    url: https://ask.ifas.ufl.edu/publication/IN830/pdf
+  - title: Wikipedia — Hermetia illucens
+    url: https://en.wikipedia.org/wiki/Hermetia_illucens
+  - title: Reptilian Arts (shop) — Feeder Insect Storage
+    url: https://reptilianarts.com/pages/feeder-insect-storage
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+
+- code: bombyx_mori
+  kind: cricket
+  food_group: insect_soft
+  latin: Bombyx mori
+  name:
+    en: Silkworm
+    cs: Bourec morušový
+  care:
+    cs:
+      about: 'Housenka bource morušového: měkká, velmi šťavnatá a chudá na tuk; žere jen listy
+        morušovníku nebo krmivo z nich.'
+      keeping: 22–28 °C a nikdy v lednici, na morušovém krmivu nebo čerstvých listech; staré krmivo
+        a trus odstraňuj každé 2–3 dny, protože plíseň je zabije. Do zapředení žijí zhruba 4–6
+        týdnů.
+      breeding: Vajíčka se líhnou zhruba za 1–2 týdny; po pěti larválních stadiích dorostlá housenka
+        přestane žrát a zapřede se. Můry neumějí létat ani přijímat potravu.
+    en:
+      about: 'The caterpillar of the domestic silk moth: soft, very moist and low in fat, and
+        it eats only mulberry leaves or a mulberry-based chow.'
+      keeping: 22-28 °C and never in the fridge, on mulberry chow or fresh leaves; clear old food
+        and droppings every 2-3 days, because mould kills them. They live about 4-6 weeks before
+        spinning.
+      breeding: Eggs hatch in about 1-2 weeks; after five larval stages the grown larva stops
+        eating and spins a cocoon. The moths can neither fly nor feed.
+  tips:
+    cs:
+    - Před manipulací si umyj ruce a staré krmivo nech zaschnout nebo ho odstraň, než zplesniví.
+    en:
+    - Wash your hands before handling, and let old chow dry out or take it away before it moulds.
+  cautions:
+    cs:
+    - 'Nikdy je nechlaď: chlad je hlavní příčinou hromadných úhynů.'
+    - V nečistých nádobách se plíseň a nemoci šíří rychle.
+    - 'Vápník: obchody je vydávají za bohaté na vápník, jediný nalezený rozbor ale uvádí Ca:P
+      kolem 1:13.'
+    en:
+    - 'Never chill them: cold is the main cause of mass die-offs.'
+    - Mould and disease spread quickly in dirty containers.
+    - 'Calcium: shops call silkworms rich in it, but the one analysis found puts their Ca:P near
+      1:13.'
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 79
+    - 83
+    protein_pct:
+    - 9
+    - 15
+    fat_pct:
+    - 1
+    - 1
+  sources:
+  - title: Gecko Time — Gecko Time (Finke 2002)
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: All Angles Creatures (shop) — Silkworms 101
+    url: https://www.allanglescreatures.com/blogs/news/silkworms-101-care-and-feeding
+  - title: 'Oregon Silkworms (breeder) — Feeder Insect Guides: Raising & Breeding'
+    url: https://oregonsilkworms.com/pages/feeder-insects-for-reptiles-raising-breeding
+  - title: Wikipedia — Bombyx mori
+    url: https://en.wikipedia.org/wiki/Bombyx_mori
+  - title: Reptilian Arts (shop) — Feeder Insect Storage
+    url: https://reptilianarts.com/pages/feeder-insect-storage
+  - title: LLLReptile — Feeding Insectivorous Reptiles
+    url: https://www.lllreptile.com/articles/134-feeding-insectivorous-reptiles
+  - title: Dubia.com (shop) — Are Silkworms Really the Best Feeder?
+    url: https://dubiaroaches.com/blogs/feeder-insects/are-silkworms-really-the-best-feeder-insect
+
+- code: manduca_sexta
+  kind: cricket
+  food_group: insect_soft
+  latin: Manduca sexta
+  name:
+    en: Hornworm
+    cs: Manduca (hornworm)
+  care:
+    cs:
+      about: 'Housenka můry Manduca sexta, prodávaná v kelímcích s krmivem: velmi šťavnatá, měkká
+        a rychle rostoucí.'
+      keeping: Při 13–18 °C se růst zhruba na 1–3 týdny zpomalí – nikdy chladněji; normálně rostou
+        při 21–27 °C. Krmivo v kelímku jim stačí.
+      breeding: Při 27–30 °C na krmivu nebo listech lilkovitých rostlin; kdo je jednou krmí listy,
+        zpátky na krmivo je dostane jen zřídka. Dorostlé housenky se zahrabou do sypkého suchého
+        substrátu a zakuklí se, dlouhý den brání tomu, aby kukly přešly do klidu. Celý cyklus
+        trvá 30–50 dní.
+    en:
+      about: 'The caterpillar of the tobacco hornworm moth, sold in cups with chow: very moist,
+        soft and fast-growing.'
+      keeping: 13-18 °C slows their growth for about 1-3 weeks - never colder; for normal growth
+        about 21-27 °C. The chow in the cup feeds them.
+      breeding: At 27-30 °C on chow or nightshade leaves; raised on leaves, they rarely go back
+        to chow. Grown larvae burrow into loose dry substrate to pupate, and long days keep the
+        pupae from resting. The whole cycle takes 30-50 days.
+  tips:
+    cs:
+    - Při 13–18 °C zůstanou v použitelné velikosti.
+    - 'Kupuj malá množství: rostou velmi rychle.'
+    en:
+    - At 13-18 °C they stay at a usable size.
+    - 'Buy small batches: they grow very fast.'
+  cautions:
+    cs:
+    - 'Nikdy nekrm odchycenými housenkami: z tabáku nebo rajčat jsou jedovaté a druh snáší nikotin.'
+    - 'Můry nevypouštěj: druh pochází z Ameriky.'
+    - Nechlaď je pod zhruba 13 °C.
+    en:
+    - 'Never feed wild-caught hornworms: on tobacco or tomato they become toxic, and the species
+      handles nicotine.'
+    - 'Do not release the moths: the species comes from the Americas.'
+    - Do not chill them below about 13 °C.
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 85
+    - 85
+    protein_pct:
+    - 9
+    - 10
+    fat_pct:
+    - 3
+    - 10
+  sources:
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: All Angles Creatures (shop) — Hornworm Nutrition Facts
+    url: https://www.allanglescreatures.com/blogs/news/hornworm-nutrition-facts-the-hydration-powerhouse
+  - title: All Angles Creatures (shop) — Storing Feeders
+    url: https://www.allanglescreatures.com/blogs/news/how-to-store-feeder-insects-keep-mealworms-hornworms-and-roaches-alive-longer
+  - title: Dubia.com (shop) — How to Care for Your Hornworms
+    url: https://dubiaroaches.com/blogs/feeder-insect-care/how-to-care-for-your-hornworms
+  - title: 'Carolina Biological Supply — Care Guide: Hornworms'
+    url: https://www.carolina.com/teacher-resources/Interactive/care-guide-hornworms/tr10510.tr
+  - title: Barrick Lab (university) — Tobacco hornworm care protocol
+    url: https://www.barricklab.org/twiki/bin/view/Lab/ProtocolsHornwormCare
+  - title: Wikipedia — Manduca sexta
+    url: https://en.wikipedia.org/wiki/Manduca_sexta
+  - title: LLLReptile — Feeding Insectivorous Reptiles
+    url: https://www.lllreptile.com/articles/134-feeding-insectivorous-reptiles
+  - title: Reptilian Arts (shop) — Feeder Insect Storage
+    url: https://reptilianarts.com/pages/feeder-insect-storage
+
+- code: drosophila_melanogaster
+  kind: roach
+  food_group: insect_hard
+  latin: Drosophila melanogaster
+  name:
+    en: Fruit fly, small (melanogaster)
+    cs: Octomilka obecná
+  care:
+    cs:
+      about: Malá octomilka se zakrnělými křídly, obvyklý první hmyz pro malé žáby a další drobné
+        hmyzožravce. Vyvíjí se rychle a jak rychle, silně záleží na teplotě.
+      keeping: Sklenice nebo kelímky s médiem a něčím na lezení, při 21–26 °C a vlhkosti 45–65
+        %. První mušky přijdou 10–14 dní po založení a kultura jich dá tisíce; většina chovatelů
+        kulturu po 28–35 dnech vyhodí.
+      breeding: Od vajíčka po dospělce to trvá asi 8,5–10 dní při 25 °C a asi 19 dní při 18 °C.
+        Médium je z ovoce a ovesných vloček, kukuřičné mouky nebo krupice s kvasnicemi, často
+        s přípravkem proti plísni; živé kvasnice navrchu plíseň potlačí. Pro stálý přísun zakládej
+        nové kultury každý týden.
+      gut_load: 'Zvlášť se nevykrmují: mušky žerou médium, do kterého chovatelé přimíchávají doplňky.
+        Před krmením je poprašuj vápníkem.'
+      suits: Malé pralesničky jako Ranitomeya, Oophaga pumilio nebo Dendrobates tinctorius, další
+        žáby, draví hmyzáci, mláďata malých ještěrů a malí čolci a mloci.
+    en:
+      about: A small fruit fly with stunted wings, the usual first insect for small frogs and
+        other tiny insectivores. It develops fast, and how fast depends strongly on warmth.
+      keeping: Jars or cups of medium with something to climb, at 21-26 °C and 45-65 % humidity.
+        The first flies come 10-14 days after setup and a culture yields thousands; most keepers
+        throw a culture out at 28-35 days.
+      breeding: Egg to adult takes about 8.5-10 days at 25 °C and about 19 days at 18 °C. Media
+        are fruit and oat, cornmeal or semolina bases with yeast, often with a mould inhibitor;
+        live yeast on top keeps mould down. Set up new cultures weekly for a steady supply.
+      gut_load: 'No separate gut-loading: the flies eat the medium, which keepers mix supplement
+        powder into. Dust them with calcium before feeding.'
+      suits: Small dart frogs such as Ranitomeya, Oophaga pumilio or Dendrobates tinctorius, other
+        frogs, predatory insects, young small lizards, and small newts and salamanders.
+  tips:
+    cs:
+    - Kultury starší než zhruba 28–35 dní vyhoď nebo odlož stranou, ať se nešíří roztoči.
+    - Kultury stav na papír proti roztočům nebo na látku či papír ošetřené akaricidem.
+    - Kultury drž dál od uskladněného obilí, terárií a pokojových rostlin.
+    - Dřevitá vlna nebo kávové filtry dají víc místa pro kuklení.
+    en:
+    - Throw out or set apart cultures older than about 28-35 days to keep mites down.
+    - Stand cultures on mite paper or on cloth or paper treated with a miticide.
+    - Keep cultures away from stored grain, vivaria and houseplants.
+    - Wood wool or coffee filters give more room to pupate.
+  cautions:
+    cs:
+    - Ve stárnoucích kulturách se množí roztoči a šíří se mezi nimi; napadené kultury se vyhazují.
+    - 'Velmi málo vápníku vůči fosforu (zhruba 1:8 až 1:11): nepoprášené nejsou plnohodnotnou
+      stravou.'
+    - Nad zhruba 29–30 °C kultury degenerují nebo jsou neplodné.
+    en:
+    - Grain mites multiply in ageing cultures and spread between them; infested cultures are thrown
+      out.
+    - 'Very little calcium to their phosphorus (about 1:8 to 1:11): undusted they are not an adequate
+      diet.'
+    - Above about 29-30 °C cultures degenerate or go sterile.
+  nutrition:
+    basis: as_fed
+    moisture_pct:
+    - 69
+    - 79
+    protein_pct:
+    - 18
+    - 21
+    fat_pct:
+    - 5
+    - 6
+    ca_p: 1:8 – 1:11
+  sources:
+  - title: NEHERP (shop) — How To Make The Best Fruit Fly Cultures
+    url: https://www.neherpetoculture.com/flycaresheet
+  - title: 'Josh''s Frogs (shop) — Fruit Fly Cultures: Tips to maximize production'
+    url: https://joshsfrogs.com/cms/fruit-fly-cultures-tips-maximize-production
+  - title: Monmouth Frogs (keeper) — Culturing Fruit Flies - A Quick Start Guide
+    url: https://monmouthfrogs.com/culturing_fruit_flies/
+  - title: akvarista.cz, P. Novák — Octomilky jako krmivo akvarijních a terarijních živočichů
+    url: https://www.akvarista.cz/web/clanky/tisk/?id=385
+  - title: Caudata Culture (Björnebo, rev. 2006) — Food items for captive caudates
+    url: https://www.caudata.org/cc/articles/foods.shtml
+  - title: Gecko Time, M. Finke 2014 — Nutritional Value of Commercially Raised Insects
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: Caudata Culture / AZA NAG — Nutritional Values of Amphibian Foods (Bernard & Allen
+      1997, NAG FS003)
+    url: https://www.caudata.org/cc/articles/foods2.shtml
+  - title: ReptiFiles — Feeder Insect Nutrition Facts
+    url: https://reptifiles.com/feeder-insect-nutrition-facts-chart/
+  - title: Bloomington Drosophila Stock Center, Indiana Univ. — Fly culture
+    url: https://bdsc.indiana.edu/information/fly-culture.html
+  - title: Wikipedia — Drosophila melanogaster
+    url: https://en.wikipedia.org/wiki/Drosophila_melanogaster
+  - title: EAZA Terrestrial Invertebrate TAG / Bristol Zoo, 2006 — Management Guideline Manual
+      for Invertebrate Live Food Species
+    url: https://www.amphibianark.org/fileadmin/uploads/aark/Husbandry_Library/2006_EAZA-Management-Guideline-Manual-for-Invertebrate-Live-Food-Species.pdf
+  - title: iFauna.cz — Octomilka obecná (Drosophila melanogaster)
+    url: https://www.ifauna.cz/clanky/1201-octomilka-obecna-drosophila-melanogaster.html
+
+- code: drosophila_hydei
+  kind: roach
+  food_group: insect_hard
+  latin: Drosophila hydei
+  name:
+    en: Fruit fly, large (hydei)
+    cs: Octomilka velká
+  care:
+    cs:
+      about: Větší krmná octomilka, chovaná v nelétavých liniích, pro zvířata, kterým je D. melanogaster
+        malá.
+      keeping: Větrané kelímky s kvasícím médiem a dřevitou vlnou nebo kávovými filtry na lezení,
+        při 21–27 °C. První mušky se objeví 17–22 dní po založení a kultura dává mušky asi 3–8
+        týdnů, často i po 40. dni – déle než kultura melanogaster.
+      breeding: Dospělce z plodící kultury přesyp do čerstvého média; živé kvasnice nebo ocet
+        v médiu drží plíseň na uzdě.
+      gut_load: 'Zvlášť se nevykrmují: mušky žerou médium, do kterého chovatelé přimíchávají doplňky.
+        Před krmením je poprašuj vápníkem.'
+      suits: Malí obojživelníci – středně velcí pralesničky, malí čolci a mloci – a nymfy kudlanek
+        a pavouci.
+    en:
+      about: The larger feeder fruit fly, cultured in flightless strains, for when D. melanogaster
+        is too small.
+      keeping: Vented cups of fermenting medium with wood wool or coffee filters to climb, at
+        21-27 °C. The first flies come 17-22 days after setup, and a culture produces for about
+        3-8 weeks, often past day 40 - longer than a melanogaster culture.
+      breeding: Tip the adults from a producing culture into fresh medium; live yeast or vinegar
+        in the medium keeps mould back.
+      gut_load: 'No separate gut-loading: the flies eat the medium, which keepers mix supplement
+        powder into. Dust them with calcium before feeding.'
+      suits: Small amphibians - mid-size dart frogs, small newts and salamanders - and mantis
+        nymphs and spiders.
+  tips:
+    cs:
+    - 'Kultury hydei zakládej dřív a nech je déle než melanogaster: začínají i končí později.'
+    - Kultury stav na papír proti roztočům nebo na papírovou utěrku ošetřenou sprejem proti roztočům.
+    en:
+    - 'Start hydei cultures earlier and keep them longer than melanogaster: they start and finish
+      later.'
+    - Stand cultures on mite paper or on paper towel treated with a mite spray.
+  cautions:
+    cs:
+    - Ve starších kulturách se namnoží roztoči a přejdou do dalších.
+    - Nad zhruba 27 °C se v nelétavých liniích mohou objevit létající mušky a kolem 29 °C jsou
+      mušky neplodné.
+    - 'Velmi málo vápníku vůči fosforu (zhruba 1:8 až 1:11): nepoprášené nejsou plnohodnotnou
+      stravou.'
+    en:
+    - Grain mites build up in older cultures and spread to the others.
+    - Above about 27 °C flightless strains may throw flying flies, and around 29 °C the flies
+      go sterile.
+    - 'Very little calcium to their phosphorus (about 1:8 to 1:11): undusted they are not an adequate
+      diet.'
+  sources:
+  - title: NEHERP (shop) — How To Make The Best Fruit Fly Cultures
+    url: https://www.neherpetoculture.com/flycaresheet
+  - title: 'Josh''s Frogs (shop) — Fruit Fly Cultures: Tips to maximize production'
+    url: https://joshsfrogs.com/cms/fruit-fly-cultures-tips-maximize-production
+  - title: Monmouth Frogs (keeper) — Culturing Fruit Flies - A Quick Start Guide
+    url: https://monmouthfrogs.com/culturing_fruit_flies/
+  - title: akvarista.cz, P. Novák — Octomilky jako krmivo akvarijních a terarijních živočichů
+    url: https://www.akvarista.cz/web/clanky/tisk/?id=385
+  - title: Cutemantis (CZ shop) — Velké octomilky
+    url: https://www.cutemantis.com/velke-octomilky/
+  - title: Geckonia (CZ shop) — Octomilka velká
+    url: https://www.geckonia.eu/p/octomilka-velka-drosophila-hydei
+  - title: Caudata Culture (Björnebo, rev. 2006) — Food items for captive caudates
+    url: https://www.caudata.org/cc/articles/foods.shtml
+  - title: Gecko Time, M. Finke 2014 — Nutritional Value of Commercially Raised Insects
+    url: https://geckotime.com/nutritional-value-of-commercially-raised-insects/
+  - title: Caudata Culture / AZA NAG — Nutritional Values of Amphibian Foods (Bernard & Allen
+      1997, NAG FS003)
+    url: https://www.caudata.org/cc/articles/foods2.shtml
+
+- code: folsomia_candida
+  kind: roach
+  food_group: insect_soft
+  latin: Folsomia candida
+  name:
+    en: Springtail
+    cs: Chvostoskok
+  care:
+    cs:
+      about: Drobný bílý půdní chvostoskok. Populaci tvoří jen samice, které se množí bez páření.
+        První potrava pro žabky a drobné hmyzožravce a úklidová četa v teráriích.
+      keeping: Uzavřené boxy na dřevěném uhlí, sádře s uhlím nebo na rašelině, kokosovém vlákně
+        či jílu, při 20–25 °C – nad zhruba 27 °C se množení zpomalí – a vlhkosti 85–100 %. Trocha
+        sušených pivovarských nebo pekařských kvasnic každých pár dní až jednou týdně.
+      breeding: 'Kultura se množí sama: vajíčka se líhnou za 1–2 týdny a mláďata dospívají asi
+        o 3 týdny později. Udržuj ji dělením do nových nádob každých pár týdnů.'
+      suits: Čerstvě přeměněné a malé pralesničky a další malé žáby, drobní gekoni jako mláďata
+        Lygodactylus a ryby, které berou potravu z hladiny.
+    en:
+      about: A tiny white soil springtail. The population is all female and breeds without mating.
+        First food for froglets and tiny insectivores, and a clean-up crew in vivaria.
+      keeping: Closed tubs on charcoal, plaster with charcoal, or peat, coir or clay, at 20-25
+        °C - breeding slows above about 27 °C - and 85-100 % humidity. A light sprinkle of dry
+        brewer's or baker's yeast every few days to once a week.
+      breeding: 'The culture breeds on its own: eggs hatch in 1-2 weeks and the young mature about
+        3 weeks later. Keep it going by splitting into new containers every few weeks.'
+      suits: Freshly metamorphosed and small dart frogs and other small frogs, small geckos such
+        as young Lygodactylus, and surface-feeding fish.
+  tips:
+    cs:
+    - 'Krm jen tolik, kolik zmizí za den dva: ve vlhku zbytky zplesniví.'
+    - 'Roztoči přicházejí obvykle s krmením nebo starým substrátem: krm jednoduše a do nových
+      kultur přenášej jen chvostoskoky.'
+    en:
+    - 'Feed only what goes within a day or two: leftovers go mouldy in the damp.'
+    - 'Mites usually come in with the food or old substrate: keep the food simple and move only
+      springtails into new cultures.'
+  cautions:
+    cs:
+    - Roztoči chvostoskokům konkurují a kulturu umějí převálcovat; silně napadenou vyhoď.
+    - Překrmení přinese plíseň.
+    en:
+    - Mites compete with springtails and can overrun a culture; a badly infested one is thrown
+      out.
+    - Overfeeding brings mould.
+  sources:
+  - title: EAZA Terrestrial Invertebrate TAG / Bristol Zoo, 2006 — Management Guideline Manual
+      for Invertebrate Live Food Species
+    url: https://www.amphibianark.org/fileadmin/uploads/aark/Husbandry_Library/2006_EAZA-Management-Guideline-Manual-for-Invertebrate-Live-Food-Species.pdf
+  - title: Wikipedia — Folsomia candida (citing Fountain & Hopkin 2005, Annu. Rev. Entomol. 50:201-222)
+    url: https://en.wikipedia.org/wiki/Folsomia_candida
+  - title: NEHERP (shop) — Springtail Care & Breeding
+    url: https://www.neherpetoculture.com/springtailcare
+  - title: akvarista.cz, P. Novák — Chvostoskoci jako krmivo pro akvarijní a terarijní živočichy
+    url: https://www.akvarista.cz/web/clanky/tisk/?id=393
+  - title: Czech gecko keeper — Chov chvostoskoků Folsomia candida
+    url: https://lygodactylus.webnode.cz/news/chov-chvostoskoku-folsomia-candida/
+  - title: Mesofauna.com — Folsomia candida species profile
+    url: https://mesofauna.com/species-profiles/springtail-species-profiles/folsomia-candida/
+
+- code: isopods
+  kind: roach
+  food_group: insect_hard
+  latin: Porcellionides pruinosus, Porcellio scaber
+  name:
+    en: Woodlice
+    cs: Stínky
+  care:
+    cs:
+      about: Stínky – suchozemští korýši, kteří žerou rozkládající se rostliny – slouží jako úklidová
+        četa i jako doplňková živá potrava. Porcellionides pruinosus má měkké tělo a množí se
+        rychle; stínka zední, Porcellio scaber, je větší a odolná.
+      keeping: Boxy s kompostem, kokosovým vláknem nebo hlínou, spadaným listím a trouchnivým
+        dřevem, jedna strana vlhká rosením, při 18–26 °C. Listí a změklé dřevo, zelenina a trochu
+        bílkovin – rybí vločky nebo hotové krmivo pro bezobratlé.
+      breeding: Kolonie se množí sama. P. scaber nosí 25–90 vajíček ve vaku zhruba 3–7 týdnů a
+        mláďata dospívají asi za 3 měsíce.
+      suits: Pralesničky a další malé terarijní žáby.
+    en:
+      about: Woodlice - land crustaceans that eat decaying plants - used as clean-up crew and
+        a supplementary live food. The powder isopod, Porcellionides pruinosus, is soft-bodied
+        and breeds fast; the rough woodlouse, Porcellio scaber, is bigger and hardy.
+      keeping: Tubs of compost, coir or soil with leaf litter and rotten wood, one side kept moist
+        by misting, at 18-26 °C. Leaf litter and softened wood, vegetables and some protein -
+        fish flakes or a prepared bug diet.
+      breeding: The colony breeds on its own. P. scaber carries 25-90 eggs in a brood pouch for
+        about 3-7 weeks, and the young mature in about 3 months.
+      suits: Dart frogs and other small vivarium frogs.
+  tips:
+    cs:
+    - Pro malé žáby spíš měkčí P. pruinosus než Porcellio – jak radí dva prodejci.
+    en:
+    - For small frogs the softer-bodied P. pruinosus rather than Porcellio - as two sellers advise.
+  cautions:
+    cs:
+    - V kulturách se objevují roztoči a smutnice a krmivo z obilí roztoče přitahuje.
+    - Spíš doplněk než základ – jak radí dva prodejci.
+    en:
+    - Mites and fungus gnats turn up in cultures, and grain-based food draws mites.
+    - A supplement rather than a staple - as two sellers advise.
+  sources:
+  - title: EAZA Terrestrial Invertebrate TAG / Bristol Zoo, 2006 — Management Guideline Manual
+      for Invertebrate Live Food Species
+    url: https://www.amphibianark.org/fileadmin/uploads/aark/Husbandry_Library/2006_EAZA-Management-Guideline-Manual-for-Invertebrate-Live-Food-Species.pdf
+  - title: Wikipedia — Porcellio scaber
+    url: https://en.wikipedia.org/wiki/Porcellio_scaber
+  - title: L. M. Riepl (keeper) — Isopods care sheet
+    url: http://dartfrog.pet/isopods/ISOPODS-Laura-Mae-Riepl.pdf
+  - title: 'Josh''s Frogs (shop) — Microfauna: Isopods'
+    url: https://joshsfrogs.com/cms/microfauna-part-ii
+  - title: Wikipedia — Porcellionides pruinosus
+    url: https://en.wikipedia.org/wiki/Porcellionides_pruinosus
+  - title: Smug-Bug (shop) — Isopods for Frogs
+    url: https://www.smug-bug.com/post/isopods-for-frogs
+  - title: PostPods (shop) — Isopods as Feeders
+    url: https://postpods.co.uk/blogs/isopods-useful-articles/isopods-as-feeders
+
+- code: compost_worms
+  kind: roach
+  food_group: insect_soft
+  latin: Eisenia fetida, Dendrobaena veneta
+  name:
+    en: Compost worms
+    cs: Kompostové žížaly
+  care:
+    cs:
+      about: Žížaly chované v nádobách na organickém odpadu – žížala hnojní (Eisenia fetida) a
+        dendrobena (Dendrobaena veneta) – prodávané jako návnada, do kompostu i jako krmivo. E.
+        fetida při manipulaci nebo rozříznutí vylučuje páchnoucí tekutinu a mnoho zvířat ji odmítá.
+      keeping: Boxy s vlhkou podestýlkou – hlínou, rašelinou, natrhaným papírem, listím nebo kokosovým
+        vláknem – rovnoměrně vlhkou, ale ne mokrou, při zhruba 12–25 °C, nejlépe 15–25 °C. Zbytky
+        zeleniny a ovoce nebo směsi obilí a vloček.
+      breeding: 'Hermafrodité: E. fetida naklade zhruba 2–3 kokony týdně, v každém 1–9 mláďat.'
+      suits: Obojživelníci včetně čolků a mloků, ryby a plazi.
+    en:
+      about: Worms bred in bins on organic waste - the red wiggler (Eisenia fetida, žížala hnojní)
+        and the European nightcrawler (Dendrobaena veneta, dendrobena) - sold as bait, compost
+        worms and feeders. E. fetida gives off a foul fluid when handled or cut, and many animals
+        refuse it.
+      keeping: Boxes of moist bedding - soil, peat, shredded paper, leaves or coir - evenly damp
+        but not waterlogged, at about 12-25 °C, best at 15-25 °C. Vegetable and fruit scraps,
+        or grain and oat mixes.
+      breeding: 'Hermaphrodites: E. fetida lays about 2-3 cocoons a week with 1-9 young each.'
+      suits: Amphibians, newts and salamanders included, and fish and reptiles.
+  tips:
+    cs:
+    - Nádobu založ aspoň s několika stovkami žížal.
+    en:
+    - Start a bin with a few hundred worms or more.
+  cautions:
+    cs:
+    - E. fetida bývá odmítána kvůli páchnoucí tekutině, hlavně když je rozříznutá.
+    en:
+    - E. fetida is often refused for its foul fluid, above all when cut.
+  sources:
+  - title: Caudata Culture (Björnebo, rev. 2006) — Food items for captive caudates
+    url: https://www.caudata.org/cc/articles/foods.shtml
+  - title: EAZA Terrestrial Invertebrate TAG / Bristol Zoo, 2006 — Management Guideline Manual
+      for Invertebrate Live Food Species
+    url: https://www.amphibianark.org/fileadmin/uploads/aark/Husbandry_Library/2006_EAZA-Management-Guideline-Manual-for-Invertebrate-Live-Food-Species.pdf
+  - title: NC State Extension — Worms Can Recycle Your Garbage
+    url: https://content.ces.ncsu.edu/worms-can-recycle-your-garbage
+  - title: Wikipedia — Eisenia fetida
+    url: https://en.wikipedia.org/wiki/Eisenia_fetida
+  - title: Wikipedia — Eisenia hortensis (D. veneta)
+    url: https://en.wikipedia.org/wiki/Eisenia_hortensis
+  - title: zizaly.com (CZ worm farm) — Které si vybrat?
+    url: https://www.zizaly.com/ktere-si-vybrat-/
+  - title: tera.poradna.net (CZ keepers) — Odchov žížal na skrmení…
+    url: https://tera.poradna.net/questions/2117954-odchov-zizal-na-skrmeni-pro-terarijni-a-akvarijni-zivocichy-vyber-druhu
+
+- code: lumbricus_terrestris
+  kind: cricket
+  food_group: insect_soft
+  latin: Lumbricus terrestris
+  name:
+    en: Nightcrawler
+    cs: Žížala obecná
+  care:
+    cs:
+      about: Velká, hluboko se zavrtávající žížala, prodávaná hlavně jako rybářská návnada, většinou
+        sbíraná v přírodě v Kanadě. Doma se chovat prakticky nedá – chce chlad a dospívá rok i
+        déle – zvířata ji ale berou ochotně.
+      keeping: Koupené žížaly drž v chladu, tmě a vlhké hlíně, pod zhruba 20 °C.
+      suits: Dospělí axolotlové, čolci a mloci, větší zvířata a ryby.
+    en:
+      about: A large, deep-burrowing earthworm sold mainly as fishing bait, most of it collected
+        wild in Canada. Not practical to breed at home - it wants cool conditions and takes a
+        year or more to mature - but animals take it readily.
+      keeping: Keep a bought batch cool, dark and moist in soil, below about 20 °C.
+      suits: Adult axolotls, newts and salamanders, larger animals and fish.
+  tips:
+    cs:
+    - 'Velikost žížaly přizpůsob zvířeti: příliš velkou pustí, malým čolkům a mlokům ji proto
+      rozkrájej.'
+    en:
+    - 'Match the worm to the animal: one too big gets let go, so cut it for small newts and salamanders.'
+  cautions:
+    cs:
+    - 'Žížaly vykopané v přírodě mohou nést pesticidy, těžké kovy a jiné nečistoty: sbírej jen
+      na neošetřené půdě, nebo je kup.'
+    - Žížaly přenášejí parazity ptáků; o riziku pro plazy a obojživelníky prostudované zdroje
+      nic neříkají.
+    en:
+    - 'Wild-dug worms can carry pesticides, heavy metals or other pollutants: collect only from
+      untreated ground, or buy them.'
+    - Earthworms carry parasites of birds; the sources read say nothing of a risk to reptiles
+      or amphibians.
+  nutrition:
+    basis: dry_matter
+    protein_pct:
+    - 62
+    - 64
+    fat_pct:
+    - 10
+    - 18
+    ca_mg:
+    - 271
+    - 1720
+    p_mg:
+    - 900
+    - 970
+  sources:
+  - title: Caudata Culture (Björnebo, rev. 2006) — Food items for captive caudates
+    url: https://www.caudata.org/cc/articles/foods.shtml
+  - title: Caudata Culture / AZA NAG — Nutritional Values of Amphibian Foods (Bernard & Allen
+      1997, NAG FS003)
+    url: https://www.caudata.org/cc/articles/foods2.shtml
+  - title: EAZA Terrestrial Invertebrate TAG / Bristol Zoo, 2006 — Management Guideline Manual
+      for Invertebrate Live Food Species
+    url: https://www.amphibianark.org/fileadmin/uploads/aark/Husbandry_Library/2006_EAZA-Management-Guideline-Manual-for-Invertebrate-Live-Food-Species.pdf
+  - title: zizaly.com (CZ worm farm) — Které si vybrat?
+    url: https://www.zizaly.com/ktere-si-vybrat-/
+  - title: tera.poradna.net (CZ keepers) — Odchov žížal na skrmení…
+    url: https://tera.poradna.net/questions/2117954-odchov-zizal-na-skrmeni-pro-terarijni-a-akvarijni-zivocichy-vyber-druhu
+  - title: eOrganic / J. Jacob, Univ. Kentucky, 2013 — Including Earthworms in Organic Poultry
+      Diets (Table 1 = Finke 2002, Zoo Biol 21:269-285)
+    url: https://eorganic.org/node/8103
+  - title: Wikipedia — Lumbricus terrestris
+    url: https://en.wikipedia.org/wiki/Lumbricus_terrestris
+  - title: axolotl.org, J. P. Clare — Feeding axolotls
+    url: http://www.axolotl.org/feeding.htm
+  - title: Wikipedia — Syngamus trachea
+    url: https://en.wikipedia.org/wiki/Syngamus_trachea
+  - title: Extension (poultry) — Internal Parasites of Poultry
+    url: https://poultry.extension.org/articles/poultry-health/internal-parasites-of-poultry/

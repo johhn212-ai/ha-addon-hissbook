@@ -523,16 +523,32 @@ def record_source_label(source: RecordSource | str) -> str:
     return _from_value(_RECORD_SOURCE, RecordSource, source)
 
 
+# Named by how the stock is counted, which is what the kind decides: a
+# mealworm is kept like a roach and a hornworm bought like a cricket, and a
+# chip reading "Roach" on either would be wrong.
 _FEEDER_KIND: Final[dict[FeederKind, str]] = {
-    FeederKind.RODENT: N_("Rodent"),
-    FeederKind.ROACH: N_("Roach"),
-    FeederKind.CRICKET: N_("Cricket"),
+    FeederKind.RODENT: N_("Bred in litters"),
+    FeederKind.ROACH: N_("Kept as a colony"),
+    FeederKind.CRICKET: N_("Bought in batches"),
+}
+
+_FEEDER_CARE_SECTION: Final[dict[str, str]] = {
+    "about": N_("About the feeder"),
+    "keeping": N_("How it is kept"),
+    "breeding": N_("How it is bred"),
+    "gut_load": N_("Before it is fed"),
+    "suits": N_("Who it suits"),
 }
 
 
 def care_section_label(name: str) -> str:
     """Return the translated heading of one section of the care sheet."""
     return gettext(_CARE_SECTION.get(name, name))
+
+
+def feeder_care_section_label(name: str) -> str:
+    """Return the translated heading of one section of a feeder's card."""
+    return gettext(_FEEDER_CARE_SECTION.get(name, name))
 
 
 def feeder_kind_label(kind: FeederKind | str) -> str:

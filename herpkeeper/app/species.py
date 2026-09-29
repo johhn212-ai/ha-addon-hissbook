@@ -52,7 +52,7 @@ from app.models import (
     SpeciesSubstrate,
     SpeciesSupplement,
 )
-from app.seeding import DISMISSED_FEEDER, DISMISSED_SPECIES, dismiss
+from app.seeding import DISMISSED_FEEDER, DISMISSED_SPECIES, FEEDER_CARE_SECTIONS, dismiss
 
 # The order the care sheet reads in: what it is, where it lives, what it needs,
 # what it eats, what it stands on, how it is handled, what goes wrong, and how
@@ -290,6 +290,33 @@ def care_of(species: Species, language: str) -> list[tuple[str, str]]:
     ]
 
 
+def feeder_care_of(feeder: FeederSpecies, language: str) -> list[tuple[str, str]]:
+    """Return a feeder's card texts in the reader's language, in reading order.
+
+    Falls back to the other language section by section, for the reason a
+    species' care sheet does.
+    """
+    document = feeder.care_i18n or {}
+    written = document.get(language) or {}
+    fallback: dict[str, str] = {}
+    for other, sections in document.items():
+        if other != language and isinstance(sections, dict):
+            fallback = {**sections, **fallback}
+    return [
+        (name, written.get(name) or fallback.get(name, ""))
+        for name in FEEDER_CARE_SECTIONS
+        if written.get(name) or fallback.get(name)
+    ]
+
+
+def feeder_lines_of(lines_i18n: dict[str, list[str]] | None, language: str) -> list[str]:
+    """Return a feeder's tips or cautions in the reader's language, or in the other one."""
+    document = lines_i18n or {}
+    if document.get(language):
+        return list(document[language])
+    return next((list(lines) for lines in document.values() if lines), [])
+
+
 def listed(species: Species) -> bool:
     """Whether the species is on CITES or in an annex at all."""
     return (species.cites, species.eu_annex) != UNLISTED
@@ -342,7 +369,9 @@ __all__ = [
     "delete",
     "delete_feeder",
     "entry_of",
+    "feeder_care_of",
     "feeder_entry_of",
+    "feeder_lines_of",
     "feeder_listing",
     "kept_counts",
     "listed",

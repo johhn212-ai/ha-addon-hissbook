@@ -441,9 +441,10 @@ def test_the_form_offers_what_is_left_of_what_the_species_eats(seeded_session: S
         }
 
     assert offered("python_regius") == {"mastomys_natalensis": [f"litter:{live.id}"]}
+    # A roach bin is kept, so the roaches are what a dragon is offered, not
+    # every cricket and locust in the catalogue.
     assert offered("pogona_vitticeps") == {
         "blaptica_dubia": [f"stock:{medium.id}:{dubia.id}"],
-        "cricket": [],
     }
     assert offered("testudo_hermanni") == {}
 

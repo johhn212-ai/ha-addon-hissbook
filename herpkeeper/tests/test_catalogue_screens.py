@@ -246,10 +246,10 @@ def test_a_feeder_species_can_be_written_down(build_client: ClientFactory) -> No
         response = client.post(
             "/catalogue/feeders/new",
             data={
-                "code": "rattus_norvegicus",
-                "name_cs": "Potkan",
-                "name_en": "Rat",
-                "latin": "Rattus norvegicus",
+                "code": "meriones_unguiculatus",
+                "name_cs": "Pískomil",
+                "name_en": "Gerbil",
+                "latin": "Meriones unguiculatus",
                 "kind": "rodent",
                 "csrf_token": _token(client, "/catalogue/feeders/new"),
             },
@@ -259,7 +259,7 @@ def test_a_feeder_species_can_be_written_down(build_client: ClientFactory) -> No
     assert response.status_code == HTTPStatus.SEE_OTHER
     with session_scope() as session:
         written = session.scalar(
-            select(FeederSpecies).where(FeederSpecies.code == "rattus_norvegicus")
+            select(FeederSpecies).where(FeederSpecies.code == "meriones_unguiculatus")
         )
         assert written is not None
         assert written.source is RecordSource.OWN

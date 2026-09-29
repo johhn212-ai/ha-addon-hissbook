@@ -1083,6 +1083,22 @@ class FeederSpecies(Reference, Base):
     # which is a different question: a mealworm is counted like a roach and
     # eaten like a larva.
     food_group: Mapped[FoodGroup | None] = enum_column(FoodGroup, nullable=True)
+    # What the card says about it, per language: `about`, `keeping`,
+    # `breeding`, `gut_load` and `suits`, as a species carries its care sheet.
+    care_i18n: Mapped[dict[str, dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    # Short lines per language: what helps, and what to watch out for.
+    tips_i18n: Mapped[dict[str, list[str]] | None] = mapped_column(JSON, nullable=True)
+    cautions_i18n: Mapped[dict[str, list[str]] | None] = mapped_column(JSON, nullable=True)
+    # What 100 g of it holds: `basis` (as_fed or dry_matter) and ranges for
+    # `moisture_pct`, `protein_pct`, `fat_pct`, `ca_mg`, `p_mg`, with `ca_p`
+    # as the ratio written out. Only what two sources agree on.
+    nutrition: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    # A title and a link per source, as on a species.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    # The picture shipped for it and its credit, as on a species, with the
+    # `site` it came from and what it `shows` where that is not the feeder
+    # itself - the beetle of a larva, a preserved specimen.
+    photo: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
 class FeederItem(Reference, Base):
@@ -1106,6 +1122,13 @@ class FeederItem(Reference, Base):
     age_to_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     unit_weight_g: Mapped[float | None] = mapped_column(nullable=True)
     min_stock: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # How long and how heavy one of this size is, as the sources put it. The
+    # unit weight above is a single figure a feed is judged by; these are the
+    # range a keeper sorts a box by.
+    length_from_mm: Mapped[float | None] = mapped_column(nullable=True)
+    length_to_mm: Mapped[float | None] = mapped_column(nullable=True)
+    weight_from_g: Mapped[float | None] = mapped_column(nullable=True)
+    weight_to_g: Mapped[float | None] = mapped_column(nullable=True)
 
 
 class Colony(Base):

@@ -46,8 +46,16 @@ from app.events import (
     REASON_FEEDER,
     EventError,
 )
-from app.i18n import N_, gettext
-from app.models import Event, FeederItem, FeederSpecies, Species, SpeciesDiet
+from app.i18n import N_, collation_key, gettext, local_text
+from app.models import (
+    Colony,
+    Event,
+    FeederItem,
+    FeederSpecies,
+    Species,
+    SpeciesDiet,
+    StockMovement,
+)
 from app.seeding import DISMISSED_DIET, diet_key, dismiss
 
 ROLES: Final[tuple[DietRole, ...]] = tuple(DietRole)
@@ -132,17 +140,47 @@ def _verdicts(session: Session, species: Species) -> dict[FoodGroup, DietRole]:
     return {line.food_group: line.role for line in diet_of(session, species)}
 
 
+def _in_use(session: Session) -> set[int]:
+    """Return the feeder species the keeper keeps or has fed: a colony, a stock
+    movement, or a feed that named one of its sizes."""
+    used = set(session.scalars(select(Colony.species_id)))
+    used |= set(
+        session.scalars(
+            select(FeederItem.species_id).join(
+                StockMovement, StockMovement.feeder_item_id == FeederItem.id
+            )
+        )
+    )
+    named = Event.payload["feeder_item_id"].as_integer()
+    fed_items = select(named).where(Event.type == EventType.FEED, named.is_not(None))
+    used |= set(session.scalars(select(FeederItem.species_id).where(FeederItem.id.in_(fed_items))))
+    return used
+
+
 def _feeders(session: Session, groups: set[FoodGroup], *, everything: bool) -> list[FeederChoice]:
     """Return the feeder species a species may be offered, with their sizes.
 
     A feeder whose group nobody has written down is offered only to a species
     whose diet nobody has written down either. Offered to a tortoise, it could
     be the mouse the whole of this module exists to keep off the list.
+
+    The catalogue ships some thirty feeders, and a feed form offering every
+    cricket and roach there is to a bearded dragon is a form nobody can use.
+    So what the keeper keeps or has fed is offered; only while none of the
+    fitting feeders is in use are all of them offered, so a first feed can
+    still name a size.
     """
+    fitting = [
+        feeder
+        for feeder in session.scalars(select(FeederSpecies))
+        if everything or (feeder.food_group is not None and feeder.food_group in groups)
+    ]
+    used = _in_use(session)
+    chosen = [feeder for feeder in fitting if feeder.id in used] or fitting
     found: list[FeederChoice] = []
-    for feeder in session.scalars(select(FeederSpecies).order_by(FeederSpecies.code)):
-        if not everything and (feeder.food_group is None or feeder.food_group not in groups):
-            continue
+    for feeder in sorted(
+        chosen, key=lambda row: (collation_key(local_text(row.name_i18n)), row.code)
+    ):
         items = list(
             session.scalars(
                 select(FeederItem)
