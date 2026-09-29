@@ -14,22 +14,7 @@
 {% endif %}
 {% endmacro %}
 
-{# One figure of the animal as a tile at the top of the page. #}
-{% macro fact(name, value) %}
-{% if value %}
-<div class="fact">
-  <dt>{{ name }}</dt>
-  <dd>{{ value }}</dd>
-</div>
-{% endif %}
-{% endmacro %}
-
-{% macro span(low, high, unit) %}
-{%- if low and high -%}{{ millimetres(low) }}–{{ millimetres(high) }} {{ unit }}
-{%- elif low -%}≥ {{ millimetres(low) }} {{ unit }}
-{%- elif high -%}≤ {{ millimetres(high) }} {{ unit }}
-{%- endif -%}
-{% endmacro %}
+{% from "partials/care_sheet.html" import fact, span, facts, climate_table with context %}
 
 {% block title %}{{ local_text(species.name_i18n) }} · HerpKeeper{% endblock %}
 
@@ -60,6 +45,7 @@
         </p>
       </div>
       <div class="actions">
+        <a class="button ghost" href="{{ path('catalogue_summary', species_id=species.id) }}">{{ _("On one sheet") }}</a>
         <a class="button ghost" href="{{ path('catalogue_edit', species_id=species.id) }}">{{ _("Change this species") }}</a>
         {% if entry.removable %}
         <form method="post" action="{{ path('catalogue_delete', species_id=species.id) }}"
@@ -75,23 +61,7 @@
 
     <section class="species-facts" aria-labelledby="the-animal">
       <h2 id="the-animal" class="sr-only">{{ _("The animal") }}</h2>
-      <dl class="fact-grid">
-        {{ fact(_("Grown-up length"), span(species.adult_length_mm_min, species.adult_length_mm_max, 'mm')) }}
-        {{ fact(_("Grown-up weight"), span(species.adult_weight_g_min, species.adult_weight_g_max, 'g')) }}
-        {% if species.lifespan_years_typical %}
-        {% set typical %}{% trans count=species.lifespan_years_typical %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}{% endset %}
-        {{ fact(_("Lives for"), typical) }}
-        {% endif %}
-        {% if species.lifespan_years_max %}
-        {% set oldest %}{% trans count=species.lifespan_years_max %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}{% endset %}
-        {{ fact(_("Oldest one recorded"), oldest) }}
-        {% endif %}
-        {{ fact(_("Awake"), activity_label(species.activity) if species.activity else '') }}
-        {{ fact(_("Ultraviolet"), uvb_label(species.uvb) if species.uvb else '') }}
-        {{ fact(_("Ultraviolet index"), range_label(species.uvi_min_tenths, species.uvi_max_tenths) if species.uvi_min_tenths or species.uvi_max_tenths else '') }}
-        {{ fact(_("Over winter"), brumation_label(species.brumation) if species.brumation else '') }}
-        {{ fact(_("Sheds its skin"), _("yes") if species.sheds else _("no")) }}
-      </dl>
+      {{ facts(species) }}
       <p class="muted">{{ _("Anything left empty is something nobody could corroborate.") }}</p>
     </section>
   </div>
@@ -143,26 +113,7 @@
     <h2>{{ _("Target warmth and humidity") }}</h2>
     <span class="muted">{{ _("A box of this species is judged against these unless it carries its own.") }}</span>
   </div>
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Measured") }}</th>
-        <th scope="col">{{ _("Part of the year") }}</th>
-        <th scope="col">{{ _("By day") }}</th>
-        <th scope="col">{{ _("By night") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for target in climate %}
-      <tr>
-        <td>{{ entity_role_label(target.role) }}</td>
-        <td>{{ season_label(target.season) }}</td>
-        <td>{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
-        <td>{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  {{ climate_table(climate) }}
 </section>
 {% endif %}
 

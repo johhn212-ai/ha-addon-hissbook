@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 15:50+0000\n"
+"POT-Creation-Date: 2026-09-29 16:24+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1357,6 +1357,20 @@ msgstr "Zatím se nic nezálohovalo. První kopie vznikne dnes v noci o půl tř
 msgid "Export all data, or bring an export back"
 msgstr "Exportovat všechna data, nebo vrátit export zpět"
 
+msgid "Care"
+msgstr "Péče"
+
+msgid "Print"
+msgstr "Vytisknout"
+
+#, python-format
+msgid ""
+"From HerpKeeper, %(day)s. The card of the species has the care sheet in "
+"full and the sources of every figure."
+msgstr ""
+"Z HerpKeeperu, %(day)s. Celý chovatelský list i zdroje každého údaje "
+"najdeš na kartě druhu."
+
 #, python-format
 msgid "Photo of %(name)s"
 msgstr "Fotka – %(name)s"
@@ -1414,6 +1428,15 @@ msgstr "Nepřiřazeno"
 
 msgid "Too small"
 msgstr "Příliš malé"
+
+msgid "How to look after it"
+msgstr "Jak se o něj starat"
+
+msgid "A sheet to print"
+msgstr "List k tisku"
+
+msgid "The species on one sheet"
+msgstr "Druh na jednom listu"
 
 #, python-format
 msgid "Weight of %(name)s over time"
@@ -2709,6 +2732,9 @@ msgstr "Jako u všech druhů: %(rating)s"
 msgid "Not rated"
 msgstr "Bez hodnocení"
 
+msgid "On one sheet"
+msgstr "Na jednom listu"
+
 msgid "Take this species away for good?"
 msgstr "Opravdu druh nenávratně smazat?"
 
@@ -2717,34 +2743,6 @@ msgstr "Smazat druh"
 
 msgid "Records point at it, so it stays."
 msgstr "Ukazují na něj záznamy, takže zůstává."
-
-msgid "Grown-up length"
-msgstr "Délka dospělce"
-
-msgid "Grown-up weight"
-msgstr "Hmotnost dospělce"
-
-#, python-format
-msgid "%(count)s year"
-msgid_plural "%(count)s years"
-msgstr[0] "%(count)s rok"
-msgstr[1] "%(count)s roky"
-msgstr[2] "%(count)s let"
-
-msgid "Lives for"
-msgstr "Dožívá se"
-
-msgid "Oldest one recorded"
-msgstr "Nejstarší zaznamenaný"
-
-msgid "Ultraviolet index"
-msgstr "Index UV záření"
-
-msgid "yes"
-msgstr "ano"
-
-msgid "no"
-msgstr "ne"
 
 msgid "Anything left empty is something nobody could corroborate."
 msgstr "Co je prázdné, to se nepodařilo ověřit ze dvou zdrojů."
@@ -2765,18 +2763,6 @@ msgstr ""
 
 msgid "A box of this species is judged against these unless it carries its own."
 msgstr "Box s tímto druhem se posuzuje podle nich, pokud nemá vlastní."
-
-msgid "Measured"
-msgstr "Měřeno"
-
-msgid "Part of the year"
-msgstr "Část roku"
-
-msgid "By day"
-msgstr "Ve dne"
-
-msgid "By night"
-msgstr "V noci"
 
 msgid "The clear inside floor, by how heavy the animal is."
 msgstr "Čistá vnitřní podlaha podle hmotnosti zvířete."
@@ -3004,6 +2990,34 @@ msgstr[2] "%(count)s druhů na ní žije"
 
 msgid "No mix is written down yet."
 msgstr "Zatím není zapsaná žádná směs."
+
+msgid "Summary"
+msgstr "Souhrn"
+
+#, python-format
+msgid "Young: every %(count)s day"
+msgid_plural "Young: every %(count)s days"
+msgstr[0] "Mláďata: interval %(count)s den"
+msgstr[1] "Mláďata: interval %(count)s dny"
+msgstr[2] "Mláďata: interval %(count)s dní"
+
+#, python-format
+msgid "grown: every %(count)s day"
+msgid_plural "grown: every %(count)s days"
+msgstr[0] "dospělí: interval %(count)s den"
+msgstr[1] "dospělí: interval %(count)s dny"
+msgstr[2] "dospělí: interval %(count)s dní"
+
+msgid "No menu is written down yet."
+msgstr "Jídelníček zatím není zapsaný."
+
+#, python-format
+msgid ""
+"From the HerpKeeper catalogue, %(day)s. The card of the species has the "
+"care sheet in full and the sources of every figure."
+msgstr ""
+"Z katalogu HerpKeeperu, %(day)s. Celý chovatelský list i zdroje každého "
+"údaje najdeš na kartě druhu."
 
 msgid ""
 "A topic with no answer is one nobody has written down. Not needed is an "
@@ -3987,6 +4001,9 @@ msgstr ""
 msgid "Target range"
 msgstr "Cílové pásmo"
 
+msgid "By day"
+msgstr "Ve dne"
+
 msgid "At night"
 msgstr "V noci"
 
@@ -4514,6 +4531,24 @@ msgstr "Po založení se otevře jeho karta: tam připojíš čidla a vytiskneš
 msgid "Steps of the guide"
 msgstr "Kroky průvodce"
 
+msgid "Fed as a youngster"
+msgstr "Krmí se jako mládě"
+
+msgid "Breeding female"
+msgstr "Chovná samice"
+
+msgid "Fed as a grown one"
+msgstr "Krmí se jako dospělec"
+
+msgid "Nothing is written down that it should be given on top of its food."
+msgstr "Není zapsané nic, co by měl dostávat navíc k potravě."
+
+msgid "Its place"
+msgstr "Jeho místo"
+
+msgid "not rated for this species"
+msgstr "pro tento druh nehodnoceno"
+
 msgid "An animal cannot be paired with itself."
 msgstr "Zvíře nejde spárovat samo se sebou."
 
@@ -4548,6 +4583,46 @@ msgstr "Tohle se zapsat nedá."
 
 msgid "no window; the species has no incubation on record"
 msgstr "bez termínu, druh nemá zapsanou inkubaci"
+
+msgid "Grown-up length"
+msgstr "Délka dospělce"
+
+msgid "Grown-up weight"
+msgstr "Hmotnost dospělce"
+
+#, python-format
+msgid "%(count)s year"
+msgid_plural "%(count)s years"
+msgstr[0] "%(count)s rok"
+msgstr[1] "%(count)s roky"
+msgstr[2] "%(count)s let"
+
+msgid "Lives for"
+msgstr "Dožívá se"
+
+msgid "Oldest one recorded"
+msgstr "Nejstarší zaznamenaný"
+
+msgid "Ultraviolet index"
+msgstr "Index UV záření"
+
+msgid "yes"
+msgstr "ano"
+
+msgid "no"
+msgstr "ne"
+
+msgid "Measured"
+msgstr "Měřeno"
+
+msgid "Part of the year"
+msgstr "Část roku"
+
+msgid "By night"
+msgstr "V noci"
+
+msgid "this place's own"
+msgstr "vlastní pro toto místo"
 
 msgid "Parts of the catalogue"
 msgstr "Části katalogu"

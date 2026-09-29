@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.0.65
+
+**Česky**
+
+- **Druh na jednom listu.** Karta druhu má nové tlačítko **Na jednom
+  listu**. Otevře souhrn pro chovatele u terária: cílové teplo
+  a vlhkost, interval krmení mláďat i dospělých, jídelníček podle rolí
+  (základ, občas, výjimečně, nikdy), doplňky s tím, co koupit, na čem se
+  dá chovat (vrstva substrátu a doporučené i zakázané podklady), kolik
+  podlahy chce a jak je druh veden. List je složený ze stejných řádků
+  jako karta, takže si nikdy neodporují, a vejde se na jednu tištěnou
+  stránku.
+- **Péče o konkrétní zvíře.** Na kartě zvířete je nový panel **Jak se
+  o něj starat**. Je to list druhu přečtený pro to jedno zvíře:
+  - mládě se krmí v intervalu mláďat a doplňky dostává podle rad pro
+    mláďata, chovná samice podle rad pro chovné samice; kde zdroje nic
+    přesnějšího neříkají, platí rada pro dospělce,
+  - doplňky, které druh nepotřebuje, se nezobrazují,
+  - teplota a vlhkost jsou vlastní cíle místa, kde je místo má, jinak
+    cíle druhu,
+  - místo ukazuje, jestli je dost velké, a substrát, který v něm leží,
+    s hodnocením pro tento druh; podklad, na kterém se druh chovat
+    nesmí, je zvýrazněný.
+- **List k tisku.** Péči o zvíře si můžeš vytisknout a pověsit k jeho
+  místu. Tištěný list je bez odkazů a navigace, se dnem, kdy vznikl. Na
+  papír jde vždy ve světlých barvách, i když máš tmavý motiv.
+
+**English**
+
+- **A species on one sheet.** A species card has a new **On one sheet**
+  button. It opens a summary for a keeper standing at the terrarium:
+  target warmth and humidity, the feeding interval for the young and the
+  grown, the menu by role (staple, now and then, as a treat, never), the
+  supplements with what to buy, what it can be kept on (the substrate
+  layer and the recommended and forbidden floors), how much floor it
+  wants and how it is listed. The sheet is made from the same rows as
+  the card, so the two never disagree, and it fits one printed page.
+- **The care of one animal.** An animal's page has a new **How to look
+  after it** panel. It is the species' sheet read for that one animal:
+  - a juvenile is fed on the juvenile interval and given supplements as
+    the sources say for the young, a breeding female as they say for
+    breeding females; where the sources say nothing more exact, the
+    adult's advice stands,
+  - supplements the species does not need are left off,
+  - warmth and humidity are the place's own targets where it has them,
+    the species' otherwise,
+  - the place shows whether it is big enough and the substrate lying in
+    it, rated for this species; a floor the species must never be kept
+    on is marked.
+- **A sheet to print.** The care of an animal can be printed and hung on
+  its place. The printed sheet has no links or navigation and carries
+  the day it was made. It always goes to paper in the light colours,
+  even with the dark theme on.
+
 ## 0.0.64
 
 **Česky**

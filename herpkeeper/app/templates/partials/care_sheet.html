@@ -1,0 +1,92 @@
+{# The pieces a species' card and the summaries share: the figures of the
+   animal as tiles, and the tables of warmth, floor and food. #}
+
+{% macro fact(name, value) %}
+{% if value %}
+<div class="fact">
+  <dt>{{ name }}</dt>
+  <dd>{{ value }}</dd>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro span(low, high, unit) %}
+{%- if low and high -%}{{ millimetres(low) }}–{{ millimetres(high) }} {{ unit }}
+{%- elif low -%}≥ {{ millimetres(low) }} {{ unit }}
+{%- elif high -%}≤ {{ millimetres(high) }} {{ unit }}
+{%- endif -%}
+{% endmacro %}
+
+{% macro facts(species) %}
+<dl class="fact-grid">
+  {{ fact(_("Grown-up length"), span(species.adult_length_mm_min, species.adult_length_mm_max, 'mm')) }}
+  {{ fact(_("Grown-up weight"), span(species.adult_weight_g_min, species.adult_weight_g_max, 'g')) }}
+  {% if species.lifespan_years_typical %}
+  {% set typical %}{% trans count=species.lifespan_years_typical %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}{% endset %}
+  {{ fact(_("Lives for"), typical) }}
+  {% endif %}
+  {% if species.lifespan_years_max %}
+  {% set oldest %}{% trans count=species.lifespan_years_max %}{{ count }} year{% pluralize %}{{ count }} years{% endtrans %}{% endset %}
+  {{ fact(_("Oldest one recorded"), oldest) }}
+  {% endif %}
+  {{ fact(_("Awake"), activity_label(species.activity) if species.activity else '') }}
+  {{ fact(_("Ultraviolet"), uvb_label(species.uvb) if species.uvb else '') }}
+  {{ fact(_("Ultraviolet index"), range_label(species.uvi_min_tenths, species.uvi_max_tenths) if species.uvi_min_tenths or species.uvi_max_tenths else '') }}
+  {{ fact(_("Over winter"), brumation_label(species.brumation) if species.brumation else '') }}
+  {{ fact(_("Sheds its skin"), _("yes") if species.sheds else _("no")) }}
+</dl>
+{% endmacro %}
+
+{# Warmth and humidity; `targets` are ClimateTarget rows, or (target, own)
+   pairs where a place's own target stands in for the species'. #}
+{% macro climate_table(targets, marked=false) %}
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">{{ _("Measured") }}</th>
+      <th scope="col">{{ _("Part of the year") }}</th>
+      <th scope="col">{{ _("By day") }}</th>
+      <th scope="col">{{ _("By night") }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in targets %}
+    {% set target = item.target if marked else item %}
+    <tr>
+      <td>{{ entity_role_label(target.role) }}{% if marked and item.own %} <span class="chip small">{{ _("this place's own") }}</span>{% endif %}</td>
+      <td>{{ season_label(target.season) }}</td>
+      <td>{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
+      <td>{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{# The menu by role: what it lives on, what it gets now and then, what never. #}
+{% macro diet_list(rows) %}
+<dl class="summary-diet">
+  {% for row in rows %}
+  <div>
+    <dt><span class="chip small{% if row.role.value == 'never' %} warn-high{% endif %}">{{ diet_role_label(row.role) }}</span></dt>
+    <dd>{% for line in row.lines %}{{ food_group_label(line.food_group) }}{% if row.role.value == 'never' and line.note_i18n %} <span class="muted">({{ local_text(line.note_i18n) }})</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{# The floor as a whole, then the single substrates that are best and never. #}
+{# `linked=false` leaves the mix as plain text, for a sheet that is printed. #}
+{% macro floor_block(floor, species_id=none, linked=true) %}
+{% if floor.layer %}
+<p class="summary-line">
+  {% if floor.layer.mix and linked %}<a href="{{ path('catalogue_mix', mix_id=floor.layer.mix.id) }}{% if species_id %}?species={{ species_id }}#calculator{% endif %}">{{ local_text(floor.layer.mix.name_i18n) }}</a>
+  {%- elif floor.layer.mix %}<strong>{{ local_text(floor.layer.mix.name_i18n) }}</strong>{% endif %}
+  {% if floor.layer.bedding.depth_min_cm is not none %}<span class="chip small">{{ _("Layer %(depth)s cm", depth=plain_span(floor.layer.bedding.depth_min_cm, floor.layer.bedding.depth_max_cm)) }}</span>{% endif %}
+</p>
+{% if floor.layer.bedding.note_i18n and not floor.layer.mix %}<p class="muted small">{{ local_text(floor.layer.bedding.note_i18n) }}</p>{% endif %}
+{% endif %}
+{% if floor.recommended %}<p class="summary-line"><span class="chip small">{{ substrate_rating_label(substrate_ratings[0]) }}</span> {% for substrate in floor.recommended %}{{ local_text(substrate.name_i18n) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if floor.never %}<p class="summary-line"><span class="chip small warn-high">{{ substrate_rating_label(substrate_ratings[-1]) }}</span> {% for substrate in floor.never %}{{ local_text(substrate.name_i18n) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if not floor.layer and not floor.recommended and not floor.never %}<p class="muted">{{ _("No substrate has been rated for this species yet.") }}</p>{% endif %}
+{% endmacro %}

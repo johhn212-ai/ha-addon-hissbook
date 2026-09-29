@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.64\n"
+"Project-Id-Version: HerpKeeper 0.0.65\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 15:50+0000\n"
+"POT-Creation-Date: 2026-09-29 16:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1338,6 +1338,18 @@ msgstr ""
 msgid "Export all data, or bring an export back"
 msgstr ""
 
+msgid "Care"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+#, python-format
+msgid ""
+"From HerpKeeper, %(day)s. The card of the species has the care sheet in "
+"full and the sources of every figure."
+msgstr ""
+
 #, python-format
 msgid "Photo of %(name)s"
 msgstr ""
@@ -1391,6 +1403,15 @@ msgid "Not assigned"
 msgstr ""
 
 msgid "Too small"
+msgstr ""
+
+msgid "How to look after it"
+msgstr ""
+
+msgid "A sheet to print"
+msgstr ""
+
+msgid "The species on one sheet"
 msgstr ""
 
 #, python-format
@@ -2590,6 +2611,9 @@ msgstr ""
 msgid "Not rated"
 msgstr ""
 
+msgid "On one sheet"
+msgstr ""
+
 msgid "Take this species away for good?"
 msgstr ""
 
@@ -2597,33 +2621,6 @@ msgid "Take this species away"
 msgstr ""
 
 msgid "Records point at it, so it stays."
-msgstr ""
-
-msgid "Grown-up length"
-msgstr ""
-
-msgid "Grown-up weight"
-msgstr ""
-
-#, python-format
-msgid "%(count)s year"
-msgid_plural "%(count)s years"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Lives for"
-msgstr ""
-
-msgid "Oldest one recorded"
-msgstr ""
-
-msgid "Ultraviolet index"
-msgstr ""
-
-msgid "yes"
-msgstr ""
-
-msgid "no"
 msgstr ""
 
 msgid "Anything left empty is something nobody could corroborate."
@@ -2642,18 +2639,6 @@ msgid ""
 msgstr ""
 
 msgid "A box of this species is judged against these unless it carries its own."
-msgstr ""
-
-msgid "Measured"
-msgstr ""
-
-msgid "Part of the year"
-msgstr ""
-
-msgid "By day"
-msgstr ""
-
-msgid "By night"
 msgstr ""
 
 msgid "The clear inside floor, by how heavy the animal is."
@@ -2859,6 +2844,30 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "No mix is written down yet."
+msgstr ""
+
+msgid "Summary"
+msgstr ""
+
+#, python-format
+msgid "Young: every %(count)s day"
+msgid_plural "Young: every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "grown: every %(count)s day"
+msgid_plural "grown: every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No menu is written down yet."
+msgstr ""
+
+#, python-format
+msgid ""
+"From the HerpKeeper catalogue, %(day)s. The card of the species has the "
+"care sheet in full and the sources of every figure."
 msgstr ""
 
 msgid ""
@@ -3758,6 +3767,9 @@ msgstr ""
 msgid "Target range"
 msgstr ""
 
+msgid "By day"
+msgstr ""
+
 msgid "At night"
 msgstr ""
 
@@ -4240,6 +4252,24 @@ msgstr ""
 msgid "Steps of the guide"
 msgstr ""
 
+msgid "Fed as a youngster"
+msgstr ""
+
+msgid "Breeding female"
+msgstr ""
+
+msgid "Fed as a grown one"
+msgstr ""
+
+msgid "Nothing is written down that it should be given on top of its food."
+msgstr ""
+
+msgid "Its place"
+msgstr ""
+
+msgid "not rated for this species"
+msgstr ""
+
 msgid "An animal cannot be paired with itself."
 msgstr ""
 
@@ -4273,6 +4303,45 @@ msgid "That could not be recorded."
 msgstr ""
 
 msgid "no window; the species has no incubation on record"
+msgstr ""
+
+msgid "Grown-up length"
+msgstr ""
+
+msgid "Grown-up weight"
+msgstr ""
+
+#, python-format
+msgid "%(count)s year"
+msgid_plural "%(count)s years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Lives for"
+msgstr ""
+
+msgid "Oldest one recorded"
+msgstr ""
+
+msgid "Ultraviolet index"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "no"
+msgstr ""
+
+msgid "Measured"
+msgstr ""
+
+msgid "Part of the year"
+msgstr ""
+
+msgid "By night"
+msgstr ""
+
+msgid "this place's own"
 msgstr ""
 
 msgid "Parts of the catalogue"
