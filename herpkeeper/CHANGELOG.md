@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.52
+
+**Česky**
+
+- Seznam zvířat už nemá vlastní políčko pro kód. Naskenovaný nebo napsaný
+  kód čte políčko nahoře na každé stránce. Tlačítko Štítky je v záhlaví
+  seznamu vedle „Přidat zvíře“. Texty na archu štítků odkazují na to horní
+  políčko.
+
+**English**
+
+- The animal list no longer has a code box of its own. A scanned or typed
+  code goes into the box at the top of every page. The Labels button sits
+  in the list's heading beside "Add animal", and the label sheets point to
+  that box.
+
 ## 0.0.51
 
 **Česky**
