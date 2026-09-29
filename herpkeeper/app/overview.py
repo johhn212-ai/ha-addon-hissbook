@@ -150,7 +150,8 @@ class Overview:
         return max(0, self.places - self.occupied)
 
 
-def _interval_for(animal: Animal, species: Species) -> int:
+def interval_for(animal: Animal, species: Species) -> int:
+    """Return how many days apart the animal is fed: shorter while it is young."""
     if animal.status in YOUNG:
         return species.feed_interval_juvenile_days
     return species.feed_interval_adult_days
@@ -187,7 +188,7 @@ def feeding_due(session: Session, today: date | None = None) -> tuple[list[Due],
             species=species,
             enclosure=session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
             last_fed=fed.get(animal.id),
-            interval_days=_interval_for(animal, species),
+            interval_days=interval_for(animal, species),
         )
         if entry.never:
             never.append(entry)
@@ -298,6 +299,8 @@ def just_fed(session: Session, raw: str | None, now: datetime | None = None) -> 
 
 
 __all__ = [
+    "NOT_FED",
+    "YOUNG",
     "Due",
     "JustFed",
     "Overview",
@@ -306,6 +309,7 @@ __all__ = [
     "build",
     "feeder_stock",
     "feeding_due",
+    "interval_for",
     "just_fed",
     "out_of_range",
 ]

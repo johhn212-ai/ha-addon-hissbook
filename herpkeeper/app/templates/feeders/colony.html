@@ -25,7 +25,7 @@
     <a class="button ghost" href="{{ path('feeders_colony_edit', colony_id=colony.id) }}">{{ _("Change this colony") }}</a>
     {% if can_delete %}
     <form method="post" action="{{ path('feeders_colony_delete', colony_id=colony.id) }}"
-          onsubmit="return confirm('{{ _("Take this colony away for good?") }}')">
+          onsubmit='return confirm({{ _("Take this colony away for good?") | tojson }})'>
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <button class="button ghost danger" type="submit">{{ _("Take it away") }}</button>
     </form>

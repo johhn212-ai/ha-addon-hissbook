@@ -56,7 +56,7 @@
       </form>
       {% endif %}
       <form method="post" action="{{ path('events_delete', event_id=entry.id) }}"
-            onsubmit="return confirm('{{ _("Remove this entry for good?") }}')">
+            onsubmit='return confirm({{ _("Remove this entry for good?") | tojson }})'>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button class="link danger" type="submit">{{ _("Remove") }}</button>
       </form>

@@ -115,7 +115,7 @@
         <td class="uid">{{ millimetres(item.width_mm) }} × {{ millimetres(item.height_mm) }} mm</td>
         <td>
           <form method="post" action="{{ path('cabinet_compartment_delete', cabinet_id=cabinet.id, compartment_id=item.id) }}"
-                onsubmit="return confirm('{{ _("Remove this compartment?") }}')">
+                onsubmit='return confirm({{ _("Remove this compartment?") | tojson }})'>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button class="link danger" type="submit">{{ _("Remove") }}</button>
           </form>

@@ -118,7 +118,7 @@
         <td>
           {% if columns | length > 1 %}
           <form method="post" action="{{ path('rack_column_delete', rack_id=rack.id, index=column.index) }}"
-                onsubmit="return confirm('{{ _("Remove this column and its boxes?") }}')">
+                onsubmit='return confirm({{ _("Remove this column and its boxes?") | tojson }})'>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button class="link danger" type="submit">{{ _("Remove") }}</button>
           </form>

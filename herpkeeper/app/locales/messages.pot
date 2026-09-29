@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.50\n"
+"Project-Id-Version: HerpKeeper 0.0.51\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1252,6 +1252,14 @@ msgstr ""
 msgid "Export all data, or bring an export back"
 msgstr ""
 
+#, python-format
+msgid "Photo of %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Picture of the species · %(author)s"
+msgstr ""
+
 msgid "Edit"
 msgstr ""
 
@@ -1259,6 +1267,58 @@ msgid "Remove this animal from the list? Its records stay."
 msgstr ""
 
 msgid "Remove"
+msgstr ""
+
+msgid "Last fed"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day ago"
+msgid_plural "%(count)s days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Not recorded"
+msgstr ""
+
+msgid "Next feed"
+msgstr ""
+
+#, python-format
+msgid "in %(count)s day"
+msgid_plural "in %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "every %(count)s day"
+msgid_plural "every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Last shed"
+msgstr ""
+
+msgid "Enclosure"
+msgstr ""
+
+msgid "Not assigned"
+msgstr ""
+
+msgid "Too small"
+msgstr ""
+
+#, python-format
+msgid "Weight of %(name)s over time"
+msgstr ""
+
+msgid "Lately"
+msgstr ""
+
+msgid "Put it back"
+msgstr ""
+
+msgid "Nothing recorded yet."
 msgstr ""
 
 msgid "Gene"
@@ -1276,35 +1336,10 @@ msgstr ""
 msgid "Purchase price"
 msgstr ""
 
-msgid "Enclosure"
-msgstr ""
-
-msgid "Not assigned"
-msgstr ""
-
-msgid "Too small"
-msgstr ""
-
 msgid "Parents"
 msgstr ""
 
-msgid "Not recorded"
-msgstr ""
-
 msgid "Notes"
-msgstr ""
-
-#, python-format
-msgid "Weight of %(name)s over time"
-msgstr ""
-
-msgid "Lately"
-msgstr ""
-
-msgid "Put it back"
-msgstr ""
-
-msgid "Nothing recorded yet."
 msgstr ""
 
 msgid "New animal"
@@ -1377,10 +1412,6 @@ msgid "Scan or type a code"
 msgstr ""
 
 msgid "Labels"
-msgstr ""
-
-#, python-format
-msgid "Picture of the species · %(author)s"
 msgstr ""
 
 msgid "No animal matches"
@@ -3682,10 +3713,6 @@ msgid_plural "%(count)s photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#, python-format
-msgid "Photo of %(name)s"
-msgstr ""
-
 msgid "Not on the share"
 msgstr ""
 
@@ -3996,12 +4023,6 @@ msgstr ""
 #, python-format
 msgid "%(count)s day overdue"
 msgid_plural "%(count)s days overdue"
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-format
-msgid "in %(count)s day"
-msgid_plural "in %(count)s days"
 msgstr[0] ""
 msgstr[1] ""
 
