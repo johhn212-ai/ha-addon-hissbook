@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import catalogue_views as views
-from app import diet, plants, substrates
+from app import diet, plants, substrates, supplements
 from app import species as service
 from app import species_forms as forms
 from app.db import get_db_session
@@ -436,12 +436,13 @@ async def substrate_list(request: Request, session: SessionDep) -> Response:
 
 @router.get("/food", response_class=HTMLResponse, name="catalogue_food")
 async def food(request: Request, session: SessionDep) -> Response:
-    """Show every food group and which species eat it, by how much."""
+    """Show every food group and which species eat it, and what each is given on top."""
     return _templates(request).TemplateResponse(
         request=request,
         name="catalogue/food.html",
         context={
             "overview": views.food_overview(session),
+            "matrix": supplements.matrix(session),
             "roles": views.ROLES,
             "plant_groups": views.plant_groups(),
         },
@@ -463,6 +464,8 @@ async def species_card(request: Request, session: SessionDep, species_id: int) -
             "diet": menu,
             "substrate_verdicts": substrates.verdicts(session, species),
             "plant_verdicts": plant_verdicts,
+            "supplements": supplements.supplements_of(session, species),
+            "supplement_edited": supplements.edited,
             # A snake's card has no room for plants; a species whose menu names
             # a plant group, or that has a verdict on a plant, has.
             "eats_plants": bool(plant_verdicts)
@@ -568,6 +571,41 @@ async def save_diet(request: Request, session: SessionDep, species_id: int) -> R
     _LOGGER.info("Saved the diet of %s, %s lines changed", species.code, changed)
     target = request.url_for("catalogue_species", species_id=species.id).path
     return RedirectResponse(f"{target}?saved=1#diet", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/{species_id}/supplements", response_class=HTMLResponse, name="catalogue_supplements")
+async def edit_supplements(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show what the species is given of each supplement, to be changed."""
+    species = _species_or_404(session, species_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/supplements_form.html",
+        context={
+            "species": species,
+            "form": supplements.form_of(session, species, get_language()),
+            "advices": supplements.ADVICES,
+        },
+    )
+
+
+@router.post("/{species_id}/supplements", name="catalogue_supplements_save")
+async def save_supplements(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Save what the species is given of each supplement."""
+    species = _species_or_404(session, species_id)
+    form = supplements.parse_form(await request.form())
+    if not form.valid:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="catalogue/supplements_form.html",
+            context={"species": species, "form": form, "advices": supplements.ADVICES},
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+
+    changed = supplements.save(session, species, form, get_language())
+    session.commit()
+    _LOGGER.info("Saved the supplements of %s, %s lines changed", species.code, changed)
+    target = request.url_for("catalogue_species", species_id=species.id).path
+    return RedirectResponse(f"{target}?saved=1#supplements", status_code=HTTPStatus.SEE_OTHER)
 
 
 def _substrate_or_404(session: Session, substrate_id: int) -> Substrate:

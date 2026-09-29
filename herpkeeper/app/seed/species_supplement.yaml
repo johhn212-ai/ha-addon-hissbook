@@ -1,0 +1,1303 @@
+# What each shipped species is given of each supplement, and how often.
+#
+# topic: calcium, d3, multivit (a multivitamin), thiamine (vitamin B1, for the
+# fish-eaters) and gut_load (feeding the feeder insects before they go in).
+# advice: give, not_needed, or depends - on UVB, mostly, or on whether a complete
+# diet is the food. young, adult and breeding say how often, where the sources
+# say it by stage of life; the note says what goes wrong when it is overdone.
+#
+# Every line rests on at least two sources that did not copy each other; where
+# they disagreed the cautious reading is kept, and what only one source said is
+# left out. A topic with no line is one nobody has written down, which is not
+# the same as not needed.
+#
+# A line saved from the species card belongs to the keeper, and the seed leaves
+# it alone.
+
+pogona_vitticeps:
+- topic: calcium
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz a lehce posyp salát.
+    en: Dust feeder insects and sprinkle lightly over the salad.
+  young:
+    cs: Při každém krmení (denně).
+    en: Every feeding (daily).
+  adult:
+    cs: Dvakrát až třikrát týdně.
+    en: Two to three times a week.
+  sources:
+  - title: LafeberVet — Clinical Medicine of Bearded Dragons
+    url: https://lafeber.com/vet/clin-med-bearded-dragons/
+  - title: 'LafeberVet — Client Education: Bearded Dragon'
+    url: https://lafeber.com/vet/wp-content/uploads/Bearded-Dragons.pdf
+  - title: 'VCA (Rich, Hess, Axelson DVM) — Bearded Dragons: Feeding'
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: ReptiFiles — Bearded Dragon Food
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: NSW FMPA — Husbandry Manual for Bearded Dragons
+    url: https://nswfmpa.org/Husbandry%20Manuals/Published%20Manuals/Reptilia/Bearded%20Dragons%20(Nelson).pdf
+  - title: RSPCA South Australia — Bearded Dragon Care Sheet
+    url: https://www.rspcasa.org.au/wp-content/uploads/2020/11/Bearded-Dragon-Care-Sheet.pdf
+  - title: Merck Veterinary Manual — Management of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-of-reptiles
+- topic: d3
+  advice: not_needed
+  how:
+    cs: Při dostatečném UVB používej vápník bez D3 a D3 do potravy nepřidávej.
+    en: With adequate UVB use calcium without D3 and add no D3 to the food.
+  note:
+    cs: 'Přehnané doplňování, hlavně D3, je časté a může zabít. Co dávat bez UVB, se dva zdroje
+      neshodují: poraď se s veterinářem.'
+    en: 'Over-supplementing, above all with D3, is common and can kill. What to give without UVB
+      is not something two sources agree on: ask a vet.'
+  sources:
+  - title: LafeberVet — Clinical Medicine of Bearded Dragons
+    url: https://lafeber.com/vet/clin-med-bearded-dragons/
+  - title: 'VCA (Rich, Hess, Axelson DVM) — Bearded Dragons: Feeding'
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: ReptiFiles — Bearded Dragon Food
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: ReptiFiles — Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: RSPCA South Australia — Bearded Dragon Care Sheet
+    url: https://www.rspcasa.org.au/wp-content/uploads/2020/11/Bearded-Dragon-Care-Sheet.pdf
+  - title: RSPCA (UK) — Bearded dragon care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/bearded+dragon+care+sheet+(pdf+350kb).pdf/151bb6df-1c35-a484-6de8-bffed4985abf
+- topic: multivit
+  advice: give
+  how:
+    cs: Posyp zeleninu nebo poprašuj hmyz.
+    en: Sprinkle on the greens or dust on insects.
+  adult:
+    cs: Zhruba dvakrát měsíčně.
+    en: About twice a month.
+  sources:
+  - title: LafeberVet — Clinical Medicine of Bearded Dragons
+    url: https://lafeber.com/vet/clin-med-bearded-dragons/
+  - title: PetMD (Zayas DVM) — Bearded Dragon Care Sheet
+    url: https://www.petmd.com/reptile/bearded-dragon-care-sheet
+  - title: ReptiFiles — Bearded Dragon Food
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: ReptiFiles — Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: RSPCA South Australia — Bearded Dragon Care Sheet
+    url: https://www.rspcasa.org.au/wp-content/uploads/2020/11/Bearded-Dragon-Care-Sheet.pdf
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz vykrm 12 hodin až 3 dny předem; poprašování to nenahradí.
+    en: Gut-load feeders 12 hours to 3 days before they go in; dusting does not replace it.
+  sources:
+  - title: LafeberVet — Clinical Medicine of Bearded Dragons
+    url: https://lafeber.com/vet/clin-med-bearded-dragons/
+  - title: 'VCA (Rich, Hess, Axelson DVM) — Bearded Dragons: Feeding'
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: ReptiFiles — Bearded Dragon Food
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: RSPCA South Australia — Bearded Dragon Care Sheet
+    url: https://www.rspcasa.org.au/wp-content/uploads/2020/11/Bearded-Dragon-Care-Sheet.pdf
+  - title: RSPCA (UK) — Bearded dragon care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/bearded+dragon+care+sheet+(pdf+350kb).pdf/151bb6df-1c35-a484-6de8-bffed4985abf
+  - title: NC State Veterinary Hospital — How To Feed Your Bearded Dragon
+    url: https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/
+
+eublepharis_macularius:
+- topic: calcium
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz; v teráriu může stát i miska s čistým vápníkem bez D3.
+    en: Dust feeder insects; a dish of plain calcium without D3 may stand in the terrarium too.
+  adult:
+    cs: Dvakrát týdně.
+    en: Twice a week.
+  breeding:
+    cs: Víc než ostatní dospělci, s miskou čistého vápníku vždy na dosah.
+    en: More than other adults, with a dish of plain calcium always in reach.
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Leopard Gecko'
+    url: https://lafeber.com/vet/basic-information-for-leopard-gecko/
+  - title: MedVet — Leopard Gecko Information and Care
+    url: https://www.medvet.com/leopard-gecko-information-care-sheet/
+  - title: Arbor View Animal Hospital (C. Love DVM) — Leopard Gecko
+    url: https://arborviewah.com/wp-content/uploads/2021/03/Leopard-Gecko-PDF.pdf
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: RSPCA (UK) — Leopard Gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Leopard+Gecko+Care+Sheet.pdf/21cc5c30-572e-121f-4436-958ef37ca993
+  - title: Clinician's Brief (T. Boyer DVM, DABVP) — Vitamin A Deficiency in Insectivorous Lizards
+    url: https://www.cliniciansbrief.com/article/vitamin-deficiency-insectivorous-lizards
+  - title: Merck Veterinary Manual — Management of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-of-reptiles
+- topic: d3
+  advice: depends
+  how:
+    cs: 'S UVB: vápník bez D3; D3 v potravě málo nebo vůbec.'
+    en: 'With UVB: calcium without D3; little or no D3 in the food.'
+  note:
+    cs: 'Bez UVB: vápník s D3 je nutný.'
+    en: 'Without UVB: calcium with D3 is needed.'
+  sources:
+  - title: MedVet — Leopard Gecko Information and Care
+    url: https://www.medvet.com/leopard-gecko-information-care-sheet/
+  - title: Arbor View Animal Hospital (C. Love DVM) — Leopard Gecko
+    url: https://arborviewah.com/wp-content/uploads/2021/03/Leopard-Gecko-PDF.pdf
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: RSPCA (UK) — Leopard Gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Leopard+Gecko+Care+Sheet.pdf/21cc5c30-572e-121f-4436-958ef37ca993
+  - title: PetMD (Zayas DVM) — Leopard Gecko Care Sheet
+    url: https://www.petmd.com/reptile/leopard-gecko-care-sheet
+- topic: multivit
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz.
+    en: Dust feeder insects.
+  young:
+    cs: Jednou týdně.
+    en: Once a week.
+  adult:
+    cs: Jednou za dva týdny.
+    en: Every other week.
+  note:
+    cs: Musí obsahovat hotový vitamin A (retinol), nejen betakaroten. Drž se návodu – vitaminy
+      i minerály se dají předávkovat; otrava vitaminem A pochází hlavně z injekcí.
+    en: It must contain preformed vitamin A (retinol), not only beta-carotene. Follow the label
+      - vitamins and minerals can be overdosed; vitamin A poisoning comes mainly from injections.
+  sources:
+  - title: MedVet — Leopard Gecko Information and Care
+    url: https://www.medvet.com/leopard-gecko-information-care-sheet/
+  - title: Arbor View Animal Hospital (C. Love DVM) — Leopard Gecko
+    url: https://arborviewah.com/wp-content/uploads/2021/03/Leopard-Gecko-PDF.pdf
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: RSPCA (UK) — Leopard Gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Leopard+Gecko+Care+Sheet.pdf/21cc5c30-572e-121f-4436-958ef37ca993
+  - title: Clinician's Brief (T. Boyer DVM, DABVP) — Vitamin A Deficiency in Insectivorous Lizards
+    url: https://www.cliniciansbrief.com/article/vitamin-deficiency-insectivorous-lizards
+  - title: Arizona Exotic Animal Hospital — Hypovitaminosis A in Leopard Geckos and Chameleons
+    url: https://azeah.com/lizards/hypovitaminosis-leopard-geckos-and-chameleons
+  - title: Merck Veterinary Manual — Nutritional, Metabolic and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz 12 hodin až 3 dny předem vykrm potravou bohatou na vápník, a k tomu ho poprašuj.
+    en: Gut-load feeders on a high-calcium diet 12 hours to 3 days before feeding, as well as
+      dusting them.
+  sources:
+  - title: MedVet — Leopard Gecko Information and Care
+    url: https://www.medvet.com/leopard-gecko-information-care-sheet/
+  - title: Arbor View Animal Hospital (C. Love DVM) — Leopard Gecko
+    url: https://arborviewah.com/wp-content/uploads/2021/03/Leopard-Gecko-PDF.pdf
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: RSPCA (UK) — Leopard Gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Leopard+Gecko+Care+Sheet.pdf/21cc5c30-572e-121f-4436-958ef37ca993
+  - title: Clinician's Brief (T. Boyer DVM, DABVP) — Vitamin A Deficiency in Insectivorous Lizards
+    url: https://www.cliniciansbrief.com/article/vitamin-deficiency-insectivorous-lizards
+
+correlophus_ciliatus:
+- topic: calcium
+  advice: give
+  how:
+    cs: Kompletní prášková směs ho už obsahuje, do ní nic nepřidávej. Poprašuj každý krmný hmyz.
+    en: A complete powdered diet already has it, so add nothing to the diet. Dust any feeder insects.
+  young:
+    cs: Při každém krmení hmyzem.
+    en: Every insect feeding.
+  adult:
+    cs: Při každém krmení hmyzem.
+    en: Every insect feeding.
+  sources:
+  - title: Reptiles Magazine — Crested Gecko Care Sheet
+    url: https://reptilesmagazine.com/crested-gecko-care-sheet/
+  - title: ReptiFiles — Crested Gecko Food
+    url: https://reptifiles.com/crested-gecko-care/crested-gecko-food/
+  - title: Chicago Exotics Animal Hospital — Crested Gecko Care
+    url: https://www.exoticpetvet.com/crested-gecko-care.html
+  - title: BeWild Reptile Rescue — Crested Gecko
+    url: https://bewildnc.org/crested-gecko/
+  - title: PetMD (Zayas DVM) — Crested Gecko Care Sheet
+    url: https://www.petmd.com/reptile/crested-gecko-care-sheet
+- topic: d3
+  advice: depends
+  how:
+    cs: 'S UVB: na hmyz vápník bez D3.'
+    en: 'With UVB: calcium without D3 on the insects.'
+  note:
+    cs: 'Bez UVB: D3 přijde z kompletní směsi, nebo hmyz poprašuj vápníkem s D3.'
+    en: 'Without UVB: D3 comes from the complete diet, or dust insects with calcium with D3.'
+  sources:
+  - title: ReptiFiles — Crested Gecko Food
+    url: https://reptifiles.com/crested-gecko-care/crested-gecko-food/
+  - title: BeWild Reptile Rescue — Crested Gecko
+    url: https://bewildnc.org/crested-gecko/
+  - title: PetMD (Zayas DVM) — Crested Gecko Care Sheet
+    url: https://www.petmd.com/reptile/crested-gecko-care-sheet
+  - title: Long Island Bird & Exotics Veterinary Clinic — Crested Gecko Care Guide
+    url: https://www.birdexoticsvet.com/crested-gecko-care-guide
+  - title: RSPCA (UK) — Crested gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Crested+gecko+care+sheet+(PDF+676KB).pdf/4a4aab54-0a6b-b401-6ee4-c2f88fbd2ad3
+- topic: multivit
+  advice: depends
+  how:
+    cs: Jen tam, kde tvoří hmyz velkou část potravy; při kompletní směsi není potřeba.
+    en: Only where insects are a large part of the food; on a complete diet it is not needed.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: Doplňky navíc ke kompletní směsi se mohou sečíst do nadbytku.
+    en: Supplements on top of a complete diet can add up to too much.
+  sources:
+  - title: Reptiles Magazine — Crested Gecko Care Sheet
+    url: https://reptilesmagazine.com/crested-gecko-care-sheet/
+  - title: Chicago Exotics Animal Hospital — Crested Gecko Care
+    url: https://www.exoticpetvet.com/crested-gecko-care.html
+  - title: BeWild Reptile Rescue — Crested Gecko
+    url: https://bewildnc.org/crested-gecko/
+  - title: PetMD (Zayas DVM) — Crested Gecko Care Sheet
+    url: https://www.petmd.com/reptile/crested-gecko-care-sheet
+  - title: RSPCA (UK) — Crested gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Crested+gecko+care+sheet+(PDF+676KB).pdf/4a4aab54-0a6b-b401-6ee4-c2f88fbd2ad3
+- topic: gut_load
+  advice: give
+  how:
+    cs: Hmyz před krmením vykrm.
+    en: Gut-load insects before feeding.
+  sources:
+  - title: ReptiFiles — Crested Gecko Food
+    url: https://reptifiles.com/crested-gecko-care/crested-gecko-food/
+  - title: BeWild Reptile Rescue — Crested Gecko
+    url: https://bewildnc.org/crested-gecko/
+  - title: PetMD (Zayas DVM) — Crested Gecko Care Sheet
+    url: https://www.petmd.com/reptile/crested-gecko-care-sheet
+  - title: Long Island Bird & Exotics Veterinary Clinic — Crested Gecko Care Guide
+    url: https://www.birdexoticsvet.com/crested-gecko-care-guide
+  - title: RSPCA (UK) — Crested gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Crested+gecko+care+sheet+(PDF+676KB).pdf/4a4aab54-0a6b-b401-6ee4-c2f88fbd2ad3
+
+chamaeleo_calyptratus:
+- topic: calcium
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz čistým vápníkem.
+    en: Dust feeder insects with plain calcium.
+  young:
+    cs: Při každém krmení (denně).
+    en: Every feeding (daily).
+  adult:
+    cs: Při každém krmení.
+    en: Every feeding.
+  sources:
+  - title: Chameleon Academy — Veiled Chameleon Care
+    url: https://chameleonacademy.com/veiled-chameleon-care/
+  - title: BeWild Reptile Rescue — Veiled Chameleon
+    url: https://bewildnc.org/veiled-chameleon/
+  - title: Long Island Bird & Exotics Veterinary Clinic — Chameleon Care Guide
+    url: https://www.birdexoticsvet.com/chameleon-care-guide
+  - title: Clinician's Brief (T. Boyer DVM) — Vitamin A Deficiency in Insectivorous Lizards
+    url: https://www.cliniciansbrief.com/article/vitamin-deficiency-insectivorous-lizards
+  - title: 'Arizona/Colorado Exotic Animal Hospital — Basic Care: Veiled Chameleons'
+    url: https://coloradoexoticanimalhospital.com/lizards/basic-care-veiled-chameleons
+- topic: d3
+  advice: give
+  how:
+    cs: Na každý den čistý vápník; D3 jen v multivitaminu.
+    en: Plain calcium for every day; D3 only through the multivitamin.
+  adult:
+    cs: Nejvýš dvakrát měsíčně.
+    en: At most twice a month.
+  note:
+    cs: Nadbytek D3 je toxický.
+    en: Too much D3 is toxic.
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Veiled Chameleon'
+    url: https://lafeber.com/vet/basic-information-for-veiled-chameleon/
+  - title: Chameleon Academy — Veiled Chameleon Care
+    url: https://chameleonacademy.com/veiled-chameleon-care/
+  - title: ReptiFiles — Veiled Chameleon Care Sheet
+    url: https://reptifiles.com/veiled-chameleon-care-sheet/
+- topic: multivit
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz.
+    en: Dust feeder insects.
+  adult:
+    cs: Dvakrát měsíčně.
+    en: Twice a month.
+  note:
+    cs: 'Musí obsahovat hotový vitamin A (retinol), nejen betakaroten. Drž se rozpisu: vitaminy
+      A a D3 se ukládají v tuku a hromadí se. Otrava vitaminem A pochází hlavně z injekcí.'
+    en: 'It must contain preformed vitamin A (retinol), not only beta-carotene. Keep to the schedule:
+      vitamins A and D3 are stored in fat and build up. Vitamin A poisoning comes mainly from
+      injections.'
+  sources:
+  - title: Chameleon Academy — Veiled Chameleon Care
+    url: https://chameleonacademy.com/veiled-chameleon-care/
+  - title: ReptiFiles — Veiled Chameleon Care Sheet
+    url: https://reptifiles.com/veiled-chameleon-care-sheet/
+  - title: Long Island Bird & Exotics Veterinary Clinic — Chameleon Care Guide
+    url: https://www.birdexoticsvet.com/chameleon-care-guide
+  - title: Clinician's Brief (T. Boyer DVM) — Vitamin A Deficiency in Insectivorous Lizards
+    url: https://www.cliniciansbrief.com/article/vitamin-deficiency-insectivorous-lizards
+  - title: 'Arizona/Colorado Exotic Animal Hospital — Basic Care: Veiled Chameleons'
+    url: https://coloradoexoticanimalhospital.com/lizards/basic-care-veiled-chameleons
+  - title: Merck Veterinary Manual — Nutritional, Metabolic and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz vykrmuj 24 hodin až 3 dny; doplňky to nenahradí.
+    en: Gut-load feeders for 24 hours to 3 days; supplements do not replace it.
+  sources:
+  - title: Chameleon Academy — Veiled Chameleon Care
+    url: https://chameleonacademy.com/veiled-chameleon-care/
+  - title: Long Island Bird & Exotics Veterinary Clinic — Chameleon Care Guide
+    url: https://www.birdexoticsvet.com/chameleon-care-guide
+  - title: Clinician's Brief (T. Boyer DVM) — Vitamin A Deficiency in Insectivorous Lizards
+    url: https://www.cliniciansbrief.com/article/vitamin-deficiency-insectivorous-lizards
+  - title: PetMD — Veiled Chameleon Care Sheet
+    url: https://www.petmd.com/reptile/veiled-chameleon-care-sheet
+  - title: Journal of Nutrition — Hoby et al. 2010, J Nutr 140:1923 - NMBD in juvenile veiled
+      chameleons
+    url: https://www.sciencedirect.com/science/article/pii/S0022316622071322
+
+tiliqua_scincoides:
+- topic: calcium
+  advice: give
+  how:
+    cs: Poprašuj hmyz nebo posyp potravu.
+    en: Dust insects or sprinkle over the food.
+  adult:
+    cs: Dvakrát až třikrát týdně.
+    en: Two to three times a week.
+  sources:
+  - title: The Unusual Pet Vets — Caring for Blue-Tongued Skinks
+    url: https://www.unusualpetvets.com.au/caring-for-blue-tongued-skinks/
+  - title: 'LafeberVet — Client Education: Blue-Tongued Skink'
+    url: https://lafeber.com/vet/wp-content/uploads/blue-tongued-skink-basic-information-sheet.pdf
+  - title: Ness Exotic Wellness Center — Blue Tongue Skink Care
+    url: https://nessexotic.com/wp-content/uploads/2022/04/Blue-Tongue_Skink_Care.pdf
+  - title: ReptiFiles — Blue Tongue Skink Food
+    url: https://reptifiles.com/blue-tongue-skink-care/blue-tongue-skink-food/
+- topic: d3
+  advice: not_needed
+  how:
+    cs: 'S UVB: vápník bez D3.'
+    en: 'With UVB: calcium without D3.'
+  note:
+    cs: Doplňky s vitaminem D mohou otrávit.
+    en: Supplements with vitamin D can poison.
+  sources:
+  - title: The Unusual Pet Vets — Caring for Blue-Tongued Skinks
+    url: https://www.unusualpetvets.com.au/caring-for-blue-tongued-skinks/
+  - title: 'LafeberVet — Client Education: Blue-Tongued Skink'
+    url: https://lafeber.com/vet/wp-content/uploads/blue-tongued-skink-basic-information-sheet.pdf
+  - title: ReptiFiles — Blue Tongue Skink Food
+    url: https://reptifiles.com/blue-tongue-skink-care/blue-tongue-skink-food/
+  - title: ReptiFiles — Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+- topic: multivit
+  advice: give
+  how:
+    cs: Posyp zeleninu nebo poprašuj potravu.
+    en: Sprinkle on the vegetables or dust on the food.
+  adult:
+    cs: Dvakrát měsíčně.
+    en: Twice a month.
+  sources:
+  - title: The Unusual Pet Vets — Caring for Blue-Tongued Skinks
+    url: https://www.unusualpetvets.com.au/caring-for-blue-tongued-skinks/
+  - title: ReptiFiles — Blue Tongue Skink Food
+    url: https://reptifiles.com/blue-tongue-skink-care/blue-tongue-skink-food/
+  - title: Long Island Bird & Exotics Veterinary Clinic — Blue-Tongued Skink Care Guide
+    url: https://www.birdexoticsvet.com/blue-tongued-skink-care-guide
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz vykrm 12 hodin až 3 dny předem; poprašování to nenahradí.
+    en: Gut-load feeders 12 hours to 3 days before they go in; dusting does not replace it.
+  sources:
+  - title: The Unusual Pet Vets — Caring for Blue-Tongued Skinks
+    url: https://www.unusualpetvets.com.au/caring-for-blue-tongued-skinks/
+  - title: 'LafeberVet — Client Education: Blue-Tongued Skink'
+    url: https://lafeber.com/vet/wp-content/uploads/blue-tongued-skink-basic-information-sheet.pdf
+  - title: ReptiFiles — Blue Tongue Skink Food
+    url: https://reptifiles.com/blue-tongue-skink-care/blue-tongue-skink-food/
+
+testudo_hermanni:
+- topic: calcium
+  advice: give
+  how:
+    cs: Čistý uhličitan vápenatý (vápencová moučka) posypaný na potravu; sépiovou kost můžeš nechat
+      v ohradě k okusování.
+    en: Plain calcium carbonate (limestone flour) sprinkled on food; a cuttlebone may lie in the
+      enclosure to gnaw.
+  young:
+    cs: Při každém krmení (denně).
+    en: Every feeding (daily).
+  adult:
+    cs: Dvakrát až třikrát týdně.
+    en: Two to three times a week.
+  breeding:
+    cs: Nejméně třikrát týdně.
+    en: At least three times a week.
+  note:
+    cs: Samotný uhličitan vápenatý se předávkovat dá jen těžko; nebezpečí je v D3.
+    en: Plain calcium carbonate on its own is hard to overdose; the danger lies in D3.
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Mediterranean Tortoises'
+    url: https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/
+  - title: British Chelonia Group — Care of Mediterranean Tortoise Hatchlings
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/hatchlings
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: Tortoise Trust (A.C. Highfield) — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Tortoise Protection Group — Preparation for tortoise breeding
+    url: https://www.tortoise-protection-group.org.uk/site/159.asp
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Brelades Vets — Hermann's Tortoise Care Sheet (2026)
+    url: https://cdn.prod.website-files.com/643bf9c53426eff79668297c/6985ee9732af499ce235f6ab_Brelades%20Vets%20Hermann's%20Tortoise%20Care%20Sheet.pdf
+  - title: Reptiles Magazine (C. Leone) — Hermann's Tortoise Care
+    url: https://reptilesmagazine.com/hermanns-tortoise-care-and-information/
+- topic: d3
+  advice: depends
+  how:
+    cs: Při dobrém UVB – hlavně pár hodinách nefiltrovaného slunce venku denně – si želva D3 vytvoří
+      sama, proto je běžný vápník bez D3.
+    en: With good UVB - above all a few hours of unfiltered sun outdoors each day - the tortoise
+      makes its own D3, so the everyday calcium is without D3.
+  note:
+    cs: 'D3 v potravě UVB nenahradí. Kde chybí slunce, dej vápník s D3 nebo vitamin s D3 nejvýš
+      jednou až dvakrát týdně. Předávkování hrozí hlavně u D3: tekutého nebo čistého D3, nebo
+      D3 navíc k dobrému UVB.'
+    en: 'D3 in food does not replace UVB. Where sun is lacking, give calcium with D3 or a vitamin
+      with D3 at most once or twice a week. Overdosing comes mainly from D3: liquid or pure D3,
+      or D3 on top of good UVB.'
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Mediterranean Tortoises'
+    url: https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/
+  - title: British Chelonia Group — Supplementation of Tortoise Diets (Vets' Corner)
+    url: http://archive.britishcheloniagroup.org.uk/vetscorner/supplementation
+  - title: Tortoise Trust (A.C. Highfield) — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Veterinární klinika Na Hůrce — Krmení suchozemských želv
+    url: https://vets4pets.cz/tipy/32
+  - title: Today's Veterinary Practice (Mayer & Huang) — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+- topic: multivit
+  advice: give
+  how:
+    cs: Prášek na potravu, v jiné dny než čistý vápník.
+    en: A powder on the food, on other days than the plain calcium.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: Vitamin A má pocházet ze zeleně; vitamin A v injekci je toxický a způsobuje olupování
+      kůže.
+    en: Vitamin A should come from the greens; injected vitamin A is toxic and makes the skin
+      slough.
+  sources:
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: Tortoise Trust (A.C. Highfield) — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Royal Veterinary College — Mediterranean Tortoise Care (2022)
+    url: https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean-tortoise%20care-and-advice-Dec-2022-jh.pdf
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Today's Veterinary Practice (Mayer & Huang) — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+  - title: Brelades Vets — Hermann's Tortoise Care Sheet (2026)
+    url: https://cdn.prod.website-files.com/643bf9c53426eff79668297c/6985ee9732af499ce235f6ab_Brelades%20Vets%20Hermann's%20Tortoise%20Care%20Sheet.pdf
+
+testudo_graeca:
+- topic: calcium
+  advice: give
+  how:
+    cs: Čistý uhličitan vápenatý (vápencová moučka) posypaný na potravu; sépiovou kost můžeš nechat
+      v ohradě k okusování.
+    en: Plain calcium carbonate (limestone flour) sprinkled on food; a cuttlebone may lie in the
+      enclosure to gnaw.
+  young:
+    cs: Při každém krmení (denně).
+    en: Every feeding (daily).
+  adult:
+    cs: Dvakrát až třikrát týdně.
+    en: Two to three times a week.
+  breeding:
+    cs: Nejméně třikrát týdně.
+    en: At least three times a week.
+  note:
+    cs: Samotný uhličitan vápenatý se předávkovat dá jen těžko; nebezpečí je v D3.
+    en: Plain calcium carbonate on its own is hard to overdose; the danger lies in D3.
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Mediterranean Tortoises'
+    url: https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/
+  - title: British Chelonia Group — Care of Mediterranean Tortoise Hatchlings
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/hatchlings
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: Tortoise Trust (A.C. Highfield) — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Tortoise Protection Group — Preparation for tortoise breeding
+    url: https://www.tortoise-protection-group.org.uk/site/159.asp
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Veterinární klinika Na Hůrce — Krmení suchozemských želv
+    url: https://vets4pets.cz/tipy/32
+- topic: d3
+  advice: depends
+  how:
+    cs: Při dobrém UVB – hlavně pár hodinách nefiltrovaného slunce venku denně – si želva D3 vytvoří
+      sama, proto je běžný vápník bez D3.
+    en: With good UVB - above all a few hours of unfiltered sun outdoors each day - the tortoise
+      makes its own D3, so the everyday calcium is without D3.
+  note:
+    cs: 'D3 v potravě UVB nenahradí. Kde chybí slunce, dej vápník s D3 nebo vitamin s D3 nejvýš
+      jednou až dvakrát týdně. Předávkování hrozí hlavně u D3: tekutého nebo čistého D3, nebo
+      D3 navíc k dobrému UVB.'
+    en: 'D3 in food does not replace UVB. Where sun is lacking, give calcium with D3 or a vitamin
+      with D3 at most once or twice a week. Overdosing comes mainly from D3: liquid or pure D3,
+      or D3 on top of good UVB.'
+  sources:
+  - title: 'LafeberVet — Basic Information Sheet: Mediterranean Tortoises'
+    url: https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/
+  - title: British Chelonia Group — Supplementation of Tortoise Diets (Vets' Corner)
+    url: http://archive.britishcheloniagroup.org.uk/vetscorner/supplementation
+  - title: Tortoise Trust (A.C. Highfield) — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Veterinární klinika Na Hůrce — Krmení suchozemských želv
+    url: https://vets4pets.cz/tipy/32
+  - title: Today's Veterinary Practice (Mayer & Huang) — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+- topic: multivit
+  advice: give
+  how:
+    cs: Prášek na potravu, v jiné dny než čistý vápník.
+    en: A powder on the food, on other days than the plain calcium.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: Vitamin A má pocházet ze zeleně; vitamin A v injekci je toxický a způsobuje olupování
+      kůže.
+    en: Vitamin A should come from the greens; injected vitamin A is toxic and makes the skin
+      slough.
+  sources:
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: Tortoise Trust (A.C. Highfield) — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Royal Veterinary College — Mediterranean Tortoise Care (2022)
+    url: https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean-tortoise%20care-and-advice-Dec-2022-jh.pdf
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Today's Veterinary Practice (Mayer & Huang) — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+
+stigmochelys_pardalis:
+- topic: calcium
+  advice: give
+  how:
+    cs: Vápník bez fosforu posypaný na potravu.
+    en: Phosphorus-free calcium powder sprinkled on food.
+  young:
+    cs: Čtyřikrát týdně.
+    en: Four times a week.
+  adult:
+    cs: Dvakrát týdně.
+    en: Twice a week.
+  breeding:
+    cs: 'Častěji než ostatní dospělci: nejméně třikrát až čtyřikrát týdně, dokud nesnese vejce.'
+    en: 'More often than other adults: at least three to four times a week until the eggs are
+      laid.'
+  sources:
+  - title: LafeberVet (Latney & Penn) — Care of the Leopard Tortoise
+    url: https://lafeber.com/vet/wp-content/uploads/Leopard-Tortoise-Latney-Penn.pdf
+  - title: Chicago Exotics Animal Hospital — Leopard Tortoise Care
+    url: https://www.exoticpetvet.com/leopard-tortoise-care.html
+  - title: 'Warren Woods Veterinary Hospital — Leopard Tortoise: Care and Husbandry'
+    url: https://www.wwvhcares.com/leopard-tortoise-care-and-husbandry
+  - title: British Chelonia Group — The Leopard Tortoise
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/leopard
+- topic: d3
+  advice: depends
+  how:
+    cs: Venku na každodenním slunci D3 nepotřebuje. Uvnitř pod UVB lampami veterinární návody
+      přesto používají vápník s D3.
+    en: Kept outdoors in daily sun it needs no D3. Indoors under UVB lamps, vet care sheets still
+      use calcium with D3.
+  note:
+    cs: Bez slunce a UVB musí D3 přijít z vápníku s D3 nebo z multivitaminu s D3, nejvýš jednou
+      až dvakrát týdně. Vápník s D3 spolu s multivitaminem s D3 zvyšují riziko předávkování.
+    en: Without sun or UVB, D3 has to come from calcium with D3 or a multivitamin with D3, at
+      most once or twice a week. Calcium with D3 and a multivitamin with D3 together raise the
+      risk of an overdose.
+  sources:
+  - title: LafeberVet (Latney & Penn) — Care of the Leopard Tortoise
+    url: https://lafeber.com/vet/wp-content/uploads/Leopard-Tortoise-Latney-Penn.pdf
+  - title: 'Warren Woods Veterinary Hospital — Leopard Tortoise: Care and Husbandry'
+    url: https://www.wwvhcares.com/leopard-tortoise-care-and-husbandry
+  - title: Tortoise Trust — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Reptiles Magazine (J. Fife) — Leopard Tortoise Care Sheet
+    url: https://reptilesmagazine.com/leopard-tortoise-care-sheet/
+- topic: multivit
+  advice: give
+  how:
+    cs: Prášek vmíchaný do potravy.
+    en: A powder mixed into the food.
+  young:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: 'Vitamin A jen ústy nebo v potravě, nikdy injekcí: po injekcích se olupuje kůže.'
+    en: 'Vitamin A only by mouth or in the food, never injected: injections make the skin slough.'
+  sources:
+  - title: LafeberVet (Latney & Penn) — Care of the Leopard Tortoise
+    url: https://lafeber.com/vet/wp-content/uploads/Leopard-Tortoise-Latney-Penn.pdf
+  - title: Chicago Exotics Animal Hospital — Leopard Tortoise Care
+    url: https://www.exoticpetvet.com/leopard-tortoise-care.html
+  - title: British Chelonia Group — The Leopard Tortoise
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/leopard
+  - title: Tortoise Trust — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Today's Veterinary Practice — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+
+centrochelys_sulcata:
+- topic: calcium
+  advice: give
+  how:
+    cs: Vápník bez fosforu posypaný na potravu; sépiová kost může být stále k dispozici.
+    en: Phosphorus-free calcium powder sprinkled on food; a cuttlebone may be kept available.
+  young:
+    cs: Čtyřikrát týdně.
+    en: Four times a week.
+  adult:
+    cs: Dvakrát týdně.
+    en: Twice a week.
+  breeding:
+    cs: 'Častěji než ostatní dospělci: nejméně třikrát až čtyřikrát týdně, dokud nesnese vejce.'
+    en: 'More often than other adults: at least three to four times a week until the eggs are
+      laid.'
+  sources:
+  - title: LafeberVet (Latney) — Care of the Sulcata Tortoise
+    url: https://lafeber.com/vet/wp-content/uploads/Sulcata-Tortoise-Latney2016updated.pdf
+  - title: Chicago Exotics Animal Hospital — Sulcata Care
+    url: https://www.exoticpetvet.com/sulcata-care.html
+  - title: Warren Woods Veterinary Hospital — Sulcata Tortoise Husbandry and Care
+    url: https://www.wwvhcares.com/sulcata-tortoise-husbandry-and-care
+  - title: San Diego Turtle & Tortoise Society — Sulcata Care Sheet (2021)
+    url: https://sdturtle.squarespace.com/s/SDTTS_sulcata_caresheet_2-2021.pdf
+  - title: ReptiFiles — Sulcata Tortoise Care Sheet
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+- topic: d3
+  advice: depends
+  how:
+    cs: Venku na každodenním slunci D3 nepotřebuje. Uvnitř pod UVB lampami veterinární návody
+      přesto používají vápník s D3.
+    en: Kept outdoors in daily sun it needs no D3. Indoors under UVB lamps, vet care sheets still
+      use calcium with D3.
+  note:
+    cs: Bez slunce a UVB musí D3 přijít z vápníku s D3 nebo z multivitaminu s D3, nejvýš jednou
+      až dvakrát týdně. Vápník s D3 spolu s multivitaminem s D3 zvyšují riziko předávkování.
+    en: Without sun or UVB, D3 has to come from calcium with D3 or a multivitamin with D3, at
+      most once or twice a week. Calcium with D3 and a multivitamin with D3 together raise the
+      risk of an overdose.
+  sources:
+  - title: LafeberVet (Latney) — Care of the Sulcata Tortoise
+    url: https://lafeber.com/vet/wp-content/uploads/Sulcata-Tortoise-Latney2016updated.pdf
+  - title: Warren Woods Veterinary Hospital — Sulcata Tortoise Husbandry and Care
+    url: https://www.wwvhcares.com/sulcata-tortoise-husbandry-and-care
+  - title: San Diego Turtle & Tortoise Society — Sulcata Care Sheet (2021)
+    url: https://sdturtle.squarespace.com/s/SDTTS_sulcata_caresheet_2-2021.pdf
+  - title: Tortoise Trust — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+- topic: multivit
+  advice: give
+  how:
+    cs: Prášek na potravu.
+    en: A powder on the food.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: Čisté vitaminy ani injekce bez veterináře; nadbytek vitaminu A je toxický.
+    en: No pure or injected vitamins without a vet; too much vitamin A is toxic.
+  sources:
+  - title: LafeberVet (Latney) — Care of the Sulcata Tortoise
+    url: https://lafeber.com/vet/wp-content/uploads/Sulcata-Tortoise-Latney2016updated.pdf
+  - title: Chicago Exotics Animal Hospital — Sulcata Care
+    url: https://www.exoticpetvet.com/sulcata-care.html
+  - title: British Chelonia Group — Sulcata care sheet
+    url: http://archive.britishcheloniagroup.org.uk/caresheets/sulcata
+  - title: Tortoise Trust — Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: ReptiFiles — Sulcata Tortoise Care Sheet
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Today's Veterinary Practice — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+
+trachemys_scripta_elegans:
+- topic: calcium
+  advice: give
+  how:
+    cs: Sépiová kost bez tvrdé zadní destičky nebo vápníkový blok k okusování, k tomu vápník z
+      kompletních granulí. Některé zdroje navíc posypávají potravu vápníkem bez fosforu.
+    en: A cuttlebone with the hard backing removed, or a calcium block, to gnaw, on top of the
+      calcium in complete pellets. Some sources also sprinkle phosphorus-free calcium on the food.
+  young:
+    cs: Častěji než dospělci.
+    en: More often than adults.
+  adult:
+    cs: Dvakrát až třikrát týdně.
+    en: Two to three times a week.
+  breeding:
+    cs: Vápník navíc; nech ve vodě sépiovou kost navíc.
+    en: Extra calcium; keep an extra cuttlebone in the water.
+  sources:
+  - title: LafeberVet — Care of Aquatic & Semi-Aquatic Turtles
+    url: https://lafeber.com/vet/wp-content/uploads/2019/09/Aquatic-turtle-handout-color-0919.pdf
+  - title: VCA Animal Hospitals — Feeding Aquatic Turtles
+    url: https://vcahospitals.com/know-your-pet/turtles-aquatic-feeding
+  - title: Chicago Exotics Animal Hospital — Red Eared Slider Care
+    url: https://www.exoticpetvet.com/red-eared-slider-care.html
+  - title: ReptiFiles — What Do Red-Eared Sliders Eat?
+    url: https://reptifiles.com/red-eared-slider-care/what-do-red-eared-sliders-eat/
+  - title: ReptiFiles — Eggs – Red-Eared Slider Health
+    url: https://reptifiles.com/red-eared-slider-care/red-eared-slider-diseases-health/eggs/
+  - title: Redearslider.com — Supplements and Vitamins
+    url: https://www.redearslider.com/supplements.html
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+- topic: d3
+  advice: not_needed
+  how:
+    cs: 'S UVB: vápník bez D3.'
+    en: 'With UVB: calcium without D3.'
+  sources:
+  - title: LafeberVet — Care of Aquatic & Semi-Aquatic Turtles
+    url: https://lafeber.com/vet/wp-content/uploads/2019/09/Aquatic-turtle-handout-color-0919.pdf
+  - title: Redearslider.com — Supplements and Vitamins
+    url: https://www.redearslider.com/supplements.html
+- topic: multivit
+  advice: give
+  how:
+    cs: Přidaný do potravy.
+    en: Added to the food.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: Kompletní granule už vitaminy i minerály obsahují. Vitamin A v injekci je toxický a způsobuje
+      olupování kůže.
+    en: Complete pellets already contain vitamins and minerals. Injected vitamin A is toxic and
+      makes the skin slough.
+  sources:
+  - title: VCA Animal Hospitals — Feeding Aquatic Turtles
+    url: https://vcahospitals.com/know-your-pet/turtles-aquatic-feeding
+  - title: Chicago Exotics Animal Hospital — Red Eared Slider Care
+    url: https://www.exoticpetvet.com/red-eared-slider-care.html
+  - title: ReptiFiles — What Do Red-Eared Sliders Eat?
+    url: https://reptifiles.com/red-eared-slider-care/what-do-red-eared-sliders-eat/
+  - title: Arizona Exotics veterinary clinic — Diet Supplements for Reptiles
+    url: https://azeah.com/reptiles-amphibians-reptiles-amphibians-lizards-reptiles-amphibians-tortoises-turtles/diet
+  - title: Today's Veterinary Practice — Hypervitaminosis A in Reptiles
+    url: https://todaysveterinarypractice.com/exotic-medicine/hypervitaminosis-a-in-reptiles/
+  - title: Merck Veterinary Manual — Nutritional Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+
+python_regius:
+- topic: calcium
+  advice: not_needed
+  how:
+    cs: Celí hlodavci si vápník nesou sami. Občasné lehké poprášení kořisti práškem s vápníkem
+      a multivitaminem v jednom je volitelné.
+    en: Whole rodents bring their own calcium. An occasional light dusting of prey with an all-in-one
+      calcium and multivitamin powder is optional.
+  sources:
+  - title: VCA Animal Hospitals — Feeding Pet Snakes (Rich, Hess, Axelson)
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes (client handout)
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to care for a royal python
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython
+  - title: Swiftail Exotic Veterinary Services — Ball Python Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/ball-python
+  - title: ReptiFiles — Ball python feeding
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-feeding/
+  - title: Chicago Exotics Animal Hospital — Ball Python Care
+    url: https://www.exoticpetvet.com/ball-python-care.html
+- topic: d3
+  advice: not_needed
+  how:
+    cs: 'D3 v potravě nepřidávej, s UVB ani bez něj: celá kořist stačí.'
+    en: 'No D3 in the food, with or without UVB: whole prey is enough.'
+  sources:
+  - title: VCA Animal Hospitals — Feeding Pet Snakes (Rich, Hess, Axelson)
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes (client handout)
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to care for a royal python
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython
+  - title: Chicago Exotics Animal Hospital — Ball Python Care
+    url: https://www.exoticpetvet.com/ball-python-care.html
+- topic: multivit
+  advice: not_needed
+  how:
+    cs: 'Volitelně: prášek s vápníkem a multivitaminem v jednom, občas lehce na kořist.'
+    en: 'Optional: an all-in-one calcium and multivitamin powder lightly dusted on prey now and
+      then.'
+  sources:
+  - title: VCA Animal Hospitals — Feeding Pet Snakes (Rich, Hess, Axelson)
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes (client handout)
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to care for a royal python
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython
+  - title: Swiftail Exotic Veterinary Services — Ball Python Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/ball-python
+  - title: ReptiFiles — Ball python feeding
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-feeding/
+
+pantherophis_guttatus:
+- topic: calcium
+  advice: not_needed
+  how:
+    cs: 'Není potřeba: celá kořist si vápník nese sama.'
+    en: 'Not needed: whole prey brings its own calcium.'
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to care for a corn snake
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake
+  - title: Swiftail — Corn Snake Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/corn-snake
+- topic: d3
+  advice: not_needed
+  how:
+    cs: 'D3 v potravě nepřidávej, s UVB ani bez něj: celá kořist stačí.'
+    en: 'No D3 in the food, with or without UVB: whole prey is enough.'
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to care for a corn snake
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake
+  - title: Swiftail — Corn Snake Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/corn-snake
+  - title: Univ. Illinois / AVMA — Acierno et al. 2008, UVR and plasma 25(OH)D3 in corn snakes,
+      AJVR
+    url: https://vetmed.illinois.edu/mmitch/pdf/corn%20snake.pdf
+- topic: multivit
+  advice: not_needed
+  how:
+    cs: Na celé kořisti není potřeba.
+    en: Not needed on whole prey.
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: RSPCA — How to care for a corn snake
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake
+  - title: Swiftail — Corn Snake Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/corn-snake
+
+lampropeltis_californiae:
+- topic: calcium
+  advice: not_needed
+  how:
+    cs: 'Není potřeba: celá kořist si vápník nese sama.'
+    en: 'Not needed: whole prey brings its own calcium.'
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to take care of your kingsnake
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/kingsnake
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+- topic: d3
+  advice: not_needed
+  how:
+    cs: 'D3 v potravě nepřidávej, s UVB ani bez něj: celá kořist stačí.'
+    en: 'No D3 in the food, with or without UVB: whole prey is enough.'
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: RSPCA — How to take care of your kingsnake
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/kingsnake
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+- topic: multivit
+  advice: not_needed
+  how:
+    cs: Na celé kořisti není potřeba.
+    en: Not needed on whole prey.
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: RSPCA — How to take care of your kingsnake
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/kingsnake
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+
+boa_constrictor_imperator:
+- topic: calcium
+  advice: not_needed
+  how:
+    cs: 'Není potřeba: celá kořist si vápník nese sama.'
+    en: 'Not needed: whole prey brings its own calcium.'
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: Swiftail — Boa Constrictor Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/boa-constrictor
+  - title: Reptiles Magazine — Boa Constrictor Care Sheet (Phil Goss)
+    url: https://reptilesmagazine.com/colombian-boa-constrictor-care-sheet/
+- topic: d3
+  advice: not_needed
+  how:
+    cs: 'D3 v potravě nepřidávej, s UVB ani bez něj: celá kořist stačí.'
+    en: 'No D3 in the food, with or without UVB: whole prey is enough.'
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: LafeberVet — Feeding Snakes
+    url: https://lafeber.com/vet/wp-content/uploads/Feeding-Snakes-black-white.pdf
+  - title: Swiftail — Boa Constrictor Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/boa-constrictor
+  - title: Reptiles Magazine — Boa Constrictor Care Sheet (Phil Goss)
+    url: https://reptilesmagazine.com/colombian-boa-constrictor-care-sheet/
+- topic: multivit
+  advice: not_needed
+  how:
+    cs: Na celé kořisti není potřeba.
+    en: Not needed on whole prey.
+  sources:
+  - title: VCA — Feeding Pet Snakes
+    url: https://vcahospitals.com/know-your-pet/snakes-feeding
+  - title: Swiftail — Boa Constrictor Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/boa-constrictor
+  - title: Reptiles Magazine — Boa Constrictor Care Sheet (Phil Goss)
+    url: https://reptilesmagazine.com/colombian-boa-constrictor-care-sheet/
+
+thamnophis_sirtalis:
+- topic: calcium
+  advice: give
+  how:
+    cs: 'Lehce poprašuj ryby a žížaly: žížaly i rybí filé mají málo vápníku.'
+    en: 'Lightly dust fish and worms: worms and fish fillet are low in calcium.'
+  adult:
+    cs: Občas.
+    en: Now and then.
+  sources:
+  - title: RSPCA — Garter snake care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/Garter+Snake+Care+Sheet+(PDF+372KB).pdf
+  - title: Reptiles Magazine — Garter Snake Care Sheet (Jeff Benfer)
+    url: https://reptilesmagazine.com/garter-snake-care-sheet/
+  - title: Gartersnake.info — Feeding
+    url: http://www.gartersnake.info/care/feeding.php
+- topic: d3
+  advice: depends
+  how:
+    cs: 'S UVB: čistý vápník, žádné vysoké dávky D3 v potravě.'
+    en: 'With UVB: plain calcium, no high doses of D3 in the food.'
+  note:
+    cs: 'Bez UVB: prášek s vápníkem nebo vitaminy s D3, jen občas. Přehnané poprašování dodá příliš
+      vápníku i D3.'
+    en: 'Without UVB: a calcium or vitamin powder with D3, used now and then. Over-dusting gives
+      too much calcium and D3.'
+  sources:
+  - title: RSPCA — Garter snake care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/Garter+Snake+Care+Sheet+(PDF+372KB).pdf
+  - title: Reptiles Magazine — Garter Snake Care Sheet (Jeff Benfer)
+    url: https://reptilesmagazine.com/garter-snake-care-sheet/
+  - title: Gartersnake.info — Feeding
+    url: http://www.gartersnake.info/care/feeding.php
+- topic: multivit
+  advice: give
+  how:
+    cs: Prášek s vitaminy a minerály lehce poprášený na potravu.
+    en: A vitamin and mineral powder lightly dusted on the food.
+  adult:
+    cs: Občas.
+    en: Now and then.
+  note:
+    cs: 'Drž se návodu: nadbytek vede k předávkování vitaminy.'
+    en: 'Follow the label: too much leads to a vitamin overdose.'
+  sources:
+  - title: RSPCA — Garter snake care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/Garter+Snake+Care+Sheet+(PDF+372KB).pdf
+  - title: Reptiles Magazine — Garter Snake Care Sheet (Jeff Benfer)
+    url: https://reptilesmagazine.com/garter-snake-care-sheet/
+  - title: Gartersnake.info — Feeding
+    url: http://www.gartersnake.info/care/feeding.php
+- topic: thiamine
+  advice: give
+  how:
+    cs: Krm rybami s nízkým obsahem thiaminázy, třeba lososem nebo pstruhem, a nikdy zlatými rybkami.
+      Mražení thiaminázu nezničí, proto k rybí stravě přidávej thiamin, nebo rybu prohřej 5 minut
+      na 80 °C.
+    en: Feed fish low in thiaminase, such as salmon or trout, and never goldfish. Freezing does
+      not destroy thiaminase, so add thiamine to a fish-based diet or heat the fish to 80 °C for
+      5 minutes.
+  note:
+    cs: Příznaky ze strany nervové soustavy patří k veterináři a vyžadují thiamin v injekci.
+    en: Signs from the nervous system need a vet and injected thiamine.
+  sources:
+  - title: RSPCA — Garter snake care sheet
+    url: https://www.rspca.org.uk/documents/1494939/0/Garter+Snake+Care+Sheet+(PDF+372KB).pdf
+  - title: Gartersnake.info — Feeding
+    url: http://www.gartersnake.info/care/feeding.php
+  - title: Merck Veterinary Manual — Nutritional/Metabolic Diseases of Reptiles
+    url: https://merckvetmanual.com/exotic-and-laboratory-animals/reptiles/metabolic-and-endocrine-diseases-of-reptiles
+  - title: WikiVet — Snake Hypothiaminosis
+    url: https://en.wikivet.net/Snake_Hypothiaminosis
+  - title: The Exotic Pet Vet Blog — Thiamine deficiency in garter snakes (S. McCormack MRCVS)
+    url: https://exoticpetvetblog.wordpress.com/2015/02/17/thiamine-vitamin-b1-deficiency-in-garter-snakes/
+
+ambystoma_mexicanum:
+- topic: calcium
+  advice: not_needed
+  how:
+    cs: Pestrá strava ze žížal a kvalitních granulí stačí.
+    en: A varied diet of earthworms and good pellets is enough.
+  sources:
+  - title: Reptiles Magazine — Axolotl Care Sheet (John Clare)
+    url: https://reptilesmagazine.com/axolotl-care-sheet/
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: Merck Veterinary Manual — Diet for Amphibians (N. Antinoff DVM)
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+- topic: d3
+  advice: not_needed
+  how:
+    cs: Nepotřebuje UVB ani vitaminové doplňky.
+    en: It needs no UVB and no vitamin supplement.
+  sources:
+  - title: Reptiles Magazine — Axolotl Care Sheet (John Clare)
+    url: https://reptilesmagazine.com/axolotl-care-sheet/
+  - title: Chicago Exotics Animal Hospital — Axolotl Care
+    url: https://www.exoticpetvet.com/axolotl-care.html
+- topic: multivit
+  advice: not_needed
+  sources:
+  - title: Reptiles Magazine — Axolotl Care Sheet (John Clare)
+    url: https://reptilesmagazine.com/axolotl-care-sheet/
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+
+ceratophrys_ornata:
+- topic: calcium
+  advice: give
+  how:
+    cs: Krmný hmyz poprašuj těsně před krmením.
+    en: Dust feeder insects just before feeding.
+  young:
+    cs: Při každém krmení.
+    en: Every feeding.
+  adult:
+    cs: Jednou až dvakrát týdně (zhruba každé druhé až čtvrté krmení).
+    en: Once or twice a week (about every second to fourth feeding).
+  sources:
+  - title: AmphibianCare.com — Horned Frogs care sheet
+    url: https://amphibiancare.com/2005/06/05/horned-frogs/
+  - title: Aurora Animal Hospital — Pacman Frog Care
+    url: https://assets.ctfassets.net/rt5zmd3ipxai/2G4iKVBSoAJ7TE4C4buD6A/59807433ce6e2eaa8abf9d494d79bc10/PacmanFrogCaresheetAuroraAnimalHospital.pdf
+  - title: Tree of Life Exotic Pet Medical Center — Pacman Frog Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/pacman-frog-care
+  - title: Swiftail — Pacman Frog Care Sheet
+    url: https://www.swiftailvet.com/exotic-pet-care-sheets/pacman-frog
+  - title: PetSmart (retailer) — Pacman frog care
+    url: https://www.petsmart.com/learning-center/reptile-care/pacman-frog
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+- topic: d3
+  advice: give
+  how:
+    cs: Vápník s D3 ponech ve střídání; slabé UVB ho nenahradí.
+    en: Keep calcium with D3 in the rotation; weak UVB does not replace it.
+  note:
+    cs: 'Bez UVB přichází všechen D3 z posypu: z vápníku s D3 nebo z multivitaminu s D3.'
+    en: 'Without UVB all D3 comes from the dust: calcium with D3 or a multivitamin with D3.'
+  sources:
+  - title: AmphibianCare.com — Horned Frogs care sheet
+    url: https://amphibiancare.com/2005/06/05/horned-frogs/
+  - title: Exo Terra (manufacturer) — Ceratophrys ornata care guide
+    url: https://exo-terra.com/explore/care-guides/frogs-toads/ceratophrys-ornata/
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+  - title: Elsevier — Antwis & Browne 2009, UV radiation and vitamin D3 in amphibians, Comp Biochem
+      Physiol A
+    url: https://www.sciencedirect.com/science/article/abs/pii/S1095643309009623
+- topic: multivit
+  advice: give
+  how:
+    cs: Poprašuj krmný hmyz.
+    en: Dust feeder insects.
+  young:
+    cs: Jednou týdně.
+    en: Once a week.
+  adult:
+    cs: Zhruba dvakrát měsíčně.
+    en: About twice a month.
+  note:
+    cs: Používej jen jeden přípravek s D3; nadbytek vitaminu A může narušit vitamin D. Když se
+      přípravky sčítají, dostane zvíře příliš vitaminů A a D3, které se ukládají v tuku.
+    en: Use only one product with D3; too much vitamin A can upset vitamin D. Stacking several
+      products gives too much of the fat-soluble vitamins A and D3.
+  sources:
+  - title: Aurora Animal Hospital — Pacman Frog Care
+    url: https://assets.ctfassets.net/rt5zmd3ipxai/2G4iKVBSoAJ7TE4C4buD6A/59807433ce6e2eaa8abf9d494d79bc10/PacmanFrogCaresheetAuroraAnimalHospital.pdf
+  - title: Tree of Life Exotic Pet Medical Center — Pacman Frog Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/pacman-frog-care
+  - title: PetSmart (retailer) — Pacman frog care
+    url: https://www.petsmart.com/learning-center/reptile-care/pacman-frog
+  - title: MSD/Merck Veterinary Manual — Noninfectious Disorders of Amphibians
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/amphibians/noninfectious-disorders-of-amphibians
+  - title: Tree of Life — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+
+ranoidea_caerulea:
+- topic: calcium
+  advice: give
+  how:
+    cs: Krmný hmyz poprašuj práškem s vápníkem a multivitaminem.
+    en: Dust feeder insects with a calcium and multivitamin powder.
+  young:
+    cs: Zhruba dvakrát týdně.
+    en: About twice a week.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  sources:
+  - title: Greg Rich DVM — White's Tree Frog Care Sheet
+    url: https://gregrichdvm.com/wp-content/uploads/2018/04/white-tree-frog-care-sheet.pdf
+  - title: Exotics Keeper Magazine — A Vet's Care Guide for White's Tree Frogs (Dr M. Betts)
+    url: https://exoticskeeper.com/blog/a-vets-care-guide-for-whites-tree-frogs/
+  - title: Tree of Life — White's Tree Frog Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/white-s-tree-frog-care
+- topic: d3
+  advice: depends
+  note:
+    cs: 'Bez UVB musí D3 přijít z potravy: z posypu s vápníkem, multivitaminem a D3.'
+    en: 'Without UVB, D3 has to come from the food: a calcium and multivitamin dust with D3.'
+  sources:
+  - title: Greg Rich DVM — White's Tree Frog Care Sheet
+    url: https://gregrichdvm.com/wp-content/uploads/2018/04/white-tree-frog-care-sheet.pdf
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+  - title: Elsevier — Antwis & Browne 2009
+    url: https://www.sciencedirect.com/science/article/abs/pii/S1095643309009623
+- topic: multivit
+  advice: give
+  how:
+    cs: Ve stejném posypu s vápníkem a multivitaminem na hmyz.
+    en: In the same calcium and multivitamin dust on the insects.
+  young:
+    cs: Zhruba dvakrát týdně.
+    en: About twice a week.
+  adult:
+    cs: Jednou týdně.
+    en: Once a week.
+  note:
+    cs: Používej jen jeden přípravek s D3; nadbytek vitaminu A může narušit vitamin D. Když se
+      přípravky sčítají, dostane zvíře příliš vitaminů A a D3, které se ukládají v tuku.
+    en: Use only one product with D3; too much vitamin A can upset vitamin D. Stacking several
+      products gives too much of the fat-soluble vitamins A and D3.
+  sources:
+  - title: Greg Rich DVM — White's Tree Frog Care Sheet
+    url: https://gregrichdvm.com/wp-content/uploads/2018/04/white-tree-frog-care-sheet.pdf
+  - title: Exotics Keeper Magazine — A Vet's Care Guide for White's Tree Frogs (Dr M. Betts)
+    url: https://exoticskeeper.com/blog/a-vets-care-guide-for-whites-tree-frogs/
+  - title: Tree of Life — White's Tree Frog Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/white-s-tree-frog-care
+  - title: MSD/Merck — Noninfectious Disorders of Amphibians
+    url: https://www.msdvetmanual.com/exotic-and-laboratory-animals/amphibians/noninfectious-disorders-of-amphibians
+  - title: Tree of Life — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz před krmením vykrm.
+    en: Gut-load feeder insects before feeding.
+  sources:
+  - title: Greg Rich DVM — White's Tree Frog Care Sheet
+    url: https://gregrichdvm.com/wp-content/uploads/2018/04/white-tree-frog-care-sheet.pdf
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+
+tliltocatl_albopilosus:
+- topic: calcium
+  advice: not_needed
+  how:
+    cs: Žádný; místo toho vykrm kořist.
+    en: None; gut-load the prey instead.
+  sources:
+  - title: The Bio Dude — Care of the Curly Hair Tarantula (Richard, Tarantula Collective)
+    url: https://www.thebiodude.com/blogs/arachnid-caresheets/the-care-and-maintenance-of-the-curly-hair-tarantula
+  - title: Cute Monster Care (blog) — Why calcium can be harmful to tarantulas
+    url: https://cutecaremonster.wordpress.com/2020/02/25/why-calcium-can-be-harmful-to-tarantulas/
+- topic: gut_load
+  advice: give
+  how:
+    cs: Krmný hmyz vykrmuj zhruba 24 hodin před krmením.
+    en: Gut-load feeder insects for about 24 hours before feeding.
+  sources:
+  - title: The Bio Dude — Care of the Curly Hair Tarantula (Richard, Tarantula Collective)
+    url: https://www.thebiodude.com/blogs/arachnid-caresheets/the-care-and-maintenance-of-the-curly-hair-tarantula
+  - title: Univ. Illinois College of Veterinary Medicine — Care and Keeping of Tarantulas
+    url: https://vetmed.illinois.edu/pet-health-columns/caring-for-pet-tarantulas/
+  - title: Petco (retailer) — What do tarantulas eat
+    url: https://www.petco.com/pet-education/reptile/spider-invertebrate/what-do-tarantulas-eat
+
+archispirostreptus_gigas:
+- topic: calcium
+  advice: give
+  how:
+    cs: Kousek sépiové kosti v teráriu nebo uhličitan vápenatý v prášku na potravu.
+    en: A piece of cuttlebone in the enclosure, or calcium carbonate powder on the food.
+  sources:
+  - title: Tree of Life — Giant Millipede Care
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/invertebrates/giant-millipede-care
+  - title: Amateur Entomologists' Society — Giant Millipede caresheet
+    url: https://www.amentsoc.org/insects/caresheets/millipedes.html
+  - title: Herpetological Society of Ireland — Giant African Train Millipede Care
+    url: https://thehsi.org/2015/04/20/giant-african-train-millipede-care/
+  - title: AZA Ambassador Animal SAG — African Giant Millipedes
+    url: https://ambassadoranimalsag.wordpress.com/2018/08/17/african-giant-millipedes/

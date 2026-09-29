@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Supplements") }} · {{ local_text(species.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Kept species") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("Supplements") }}</h1>
+    <p class="subtitle">
+      <span class="latin">{{ species.latin }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post" action="{{ path('catalogue_supplements_save', species_id=species.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <p class="muted">{{ _("A topic with no answer is one nobody has written down. Not needed is an answer of its own.") }}</p>
+    {% if species.source.value == 'builtin' %}
+    <p class="muted">{{ _("A line you change becomes yours, and a new edition of the catalogue leaves it alone. A line you take off stays off.") }}</p>
+    {% endif %}
+    <p class="muted">{{ _("The texts are written in the language the panel is in. The other language is kept as it was.") }}</p>
+
+    <div class="stack">
+      {% for line in form.lines %}
+      {% set topic = line.topic.value %}
+      <fieldset class="supplement-fields" id="topic-{{ topic }}">
+        <legend>{{ supplement_topic_label(line.topic) }}</legend>
+        <label class="field-row">
+          <span>{{ _("Answer") }}</span>
+          <select class="field" name="advice_{{ topic }}">
+            <option value="">{{ _("Not written down") }}</option>
+            {% for advice in advices %}
+            <option value="{{ advice.value }}" {% if line.advice == advice %}selected{% endif %}>{{ supplement_advice_label(advice) }}</option>
+            {% endfor %}
+          </select>
+          {% if form.errors.get(line.topic) %}<span class="error">{{ form.errors.get(line.topic) }}</span>{% endif %}
+        </label>
+        <label class="field-row">
+          <span>{{ _("How it is given") }}</span>
+          <textarea class="field grow" name="how_{{ topic }}" rows="2" maxlength="400">{{ line.texts.how }}</textarea>
+        </label>
+        <div class="grid">
+          <label class="field-row">
+            <span>{{ _("Young animals") }}</span>
+            <input class="field grow" type="text" name="young_{{ topic }}" maxlength="400" value="{{ line.texts.young }}">
+          </label>
+          <label class="field-row">
+            <span>{{ _("Adults") }}</span>
+            <input class="field grow" type="text" name="adult_{{ topic }}" maxlength="400" value="{{ line.texts.adult }}">
+          </label>
+          <label class="field-row">
+            <span>{{ _("Breeding females") }}</span>
+            <input class="field grow" type="text" name="breeding_{{ topic }}" maxlength="400" value="{{ line.texts.breeding }}">
+          </label>
+        </div>
+        <label class="field-row">
+          <span>{{ _("Watch out for") }}</span>
+          <textarea class="field grow" name="note_{{ topic }}" rows="2" maxlength="400">{{ line.texts.note }}</textarea>
+        </label>
+      </fieldset>
+      {% endfor %}
+    </div>
+
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{{ path('catalogue_species', species_id=species.id) }}#supplements">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

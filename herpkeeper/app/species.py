@@ -50,6 +50,7 @@ from app.models import (
     SpeciesDiet,
     SpeciesPlant,
     SpeciesSubstrate,
+    SpeciesSupplement,
 )
 from app.seeding import DISMISSED_FEEDER, DISMISSED_SPECIES, dismiss
 
@@ -212,6 +213,13 @@ def delete(session: Session, species: Species) -> bool:
         select(SpeciesPlant).where(SpeciesPlant.species_id == species.id)
     ):
         session.delete(verdict)
+    for advice in session.scalars(
+        select(SpeciesSupplement).where(SpeciesSupplement.species_id == species.id)
+    ):
+        session.delete(advice)
+    # The lines above name the species only by a column, with no relationship
+    # for the unit of work to order by, so they go first in a flush of their own.
+    session.flush()
     if species.source is RecordSource.BUILTIN:
         dismiss(session, DISMISSED_SPECIES, species.code)
     session.delete(species)

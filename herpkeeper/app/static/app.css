@@ -1803,7 +1803,10 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 
 /* A table wider than a phone scrolls inside its panel rather than widening
    the page; the plan's five columns do not fit 390 px. */
-.table-wrap { overflow-x: auto; }
+/* Positioned, so that what is positioned inside a cell - the hidden text a
+   screen reader reads - is clipped by the scroller too, rather than taking
+   its place in the page and widening it past the phone's screen. */
+.table-wrap { overflow-x: auto; position: relative; }
 /* A table that scrolls sideways takes the keyboard's focus, so it can be scrolled without a mouse. */
 .table-wrap:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: var(--radius-small); }
 
@@ -2247,3 +2250,44 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 
 .rated-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 #ratings .table th { vertical-align: top; padding-top: 0.7rem; }
+
+/* Supplements: one card per topic on the species card, one cell per topic
+   on the food page. The chip says what to do; green is give, blue is "it
+   depends", the plain chip is "not needed". */
+.advice-give .advice-chip { background: color-mix(in srgb, var(--jade) 16%, transparent); color: var(--jade); }
+.advice-depends .advice-chip { background: color-mix(in srgb, var(--sky) 18%, transparent); color: var(--sky); }
+.supplement-list {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+.supplement {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+}
+.supplement.advice-give { border-left: 3px solid var(--jade); }
+.supplement.advice-depends { border-left: 3px solid var(--sky); }
+.supplement h3 { margin: 0; font-size: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; }
+.supplement p { margin: 0; overflow-wrap: anywhere; }
+.supplement-when { margin: 0; display: grid; gap: 0.3rem; }
+.supplement-when > div { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: 0.2rem 0.6rem; align-items: baseline; }
+.supplement-when dt { margin: 0; font-size: 0.8rem; color: var(--fg-muted); }
+.supplement-when dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 30rem) {
+  .supplement-when > div { grid-template-columns: 1fr; }
+}
+.supplement-note { font-size: 0.9rem; padding-left: 0.6rem; border-left: 2px solid var(--amber); }
+.supplement-sources summary { cursor: pointer; font-size: 0.85rem; color: var(--fg-muted); }
+.supplement-sources summary:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: var(--radius-small); }
+.supplement-sources ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.85rem; }
+.supplement-sources a { overflow-wrap: anywhere; }
+.supplement-matrix td { vertical-align: top; }
+.supplement-matrix td .chip { white-space: nowrap; }
+.supplement-often { display: block; margin-top: 0.2rem; min-width: 8rem; }
+.supplement-fields { border: 1px solid var(--line); border-radius: var(--radius); margin: 0; padding: 0.75rem 1rem 1rem; display: grid; gap: 0.6rem; min-width: 0; }
+.supplement-fields legend { font-family: var(--display); font-weight: 700; padding: 0 0.3rem; }

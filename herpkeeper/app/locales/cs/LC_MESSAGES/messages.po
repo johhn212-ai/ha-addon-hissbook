@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 09:35+0000\n"
+"POT-Creation-Date: 2026-09-29 10:36+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -779,6 +779,30 @@ msgstr "S mírou"
 msgid "Sparingly"
 msgstr "Střídmě"
 
+msgid "Calcium"
+msgstr "Vápník"
+
+msgid "Vitamin D3"
+msgstr "Vitamin D3"
+
+msgid "Multivitamin"
+msgstr "Multivitamin"
+
+msgid "Vitamin B1 (thiamine)"
+msgstr "Vitamin B1 (thiamin)"
+
+msgid "Gut-loading feeders"
+msgstr "Vykrmení krmného hmyzu"
+
+msgid "Give"
+msgstr "Dávat"
+
+msgid "Not needed"
+msgstr "Není potřeba"
+
+msgid "Depends"
+msgstr "Podle podmínek"
+
 msgid "Marketplace"
 msgstr "Inzertní server"
 
@@ -1006,6 +1030,15 @@ msgstr "Uveď nejvýše {count} zdrojů."
 
 msgid "Choose one of the offered ratings."
 msgstr "Vyber jedno z nabízených hodnocení."
+
+msgid "Choose one of the offered answers."
+msgstr "Vyber jednu z nabízených odpovědí."
+
+msgid "A text is at most 400 characters."
+msgstr "Text může mít nejvýš 400 znaků."
+
+msgid "The texts need an answer to belong to. Choose one, or clear the texts."
+msgstr "Texty potřebují odpověď, ke které patří. Nějakou vyber, nebo texty smaž."
 
 #, python-brace-format
 msgid "{low} to {high}"
@@ -1875,16 +1908,42 @@ msgstr[2] "%(count)s kolonií"
 msgid "Nothing is kept as food yet."
 msgstr "Zatím se nic nechová jako krmivo."
 
-msgid "Food"
-msgstr "Potrava"
+msgid "Food and supplements"
+msgstr "Potrava a doplňky"
 
 msgid ""
-"Every group of food a menu is written in, which species eat it and how "
-"much of their food it should be. A menu is changed on the species' card."
+"What each species is given of calcium and vitamins, then every group of "
+"food a menu is written in, which species eat it and how much of their "
+"food it should be. Both are changed on the species' card."
 msgstr ""
-"Všechny skupiny potravy, ve kterých se píšou jídelníčky: které druhy je "
-"jedí a jak velká část jejich potravy to má být. Jídelníček se mění na "
-"kartě druhu."
+"Co který druh dostává z vápníku a vitaminů, a pod tím každá skupina "
+"potravy z jídelníčků: které druhy ji jedí a jak velkou část jejich "
+"potravy má tvořit. Obojí změníš na kartě druhu."
+
+msgid "On this page"
+msgstr "Na této stránce"
+
+msgid "Supplements"
+msgstr "Doplňky"
+
+msgid ""
+"How often an adult gets it, where the sources say so. The species' card "
+"has the young, the breeding females, what to watch out for and the "
+"sources."
+msgstr ""
+"Jak často ho dostává dospělec, pokud to zdroje uvádějí. Mláďata, chovné "
+"samice, na co si dát pozor a zdroje najdeš na kartě druhu."
+
+msgid "Not written down"
+msgstr "Nezapsáno"
+
+msgid "Nothing written down for:"
+msgstr "Nic není zapsané u:"
+
+msgid ""
+"Nobody has written down what any species is given of calcium and vitamins"
+" yet."
+msgstr "Zatím není u žádného druhu zapsané, co dostává z vápníku a vitaminů."
 
 #, python-format
 msgid "%(count)s species has no menu yet, so the feed form offers it everything:"
@@ -2268,9 +2327,6 @@ msgstr "ne"
 msgid "Anything left empty is something nobody could corroborate."
 msgstr "Co je prázdné, to se nepodařilo ověřit ze dvou zdrojů."
 
-msgid "On this page"
-msgstr "Na této stránce"
-
 msgid "Target warmth and humidity"
 msgstr "Cílové teplo a vlhkost"
 
@@ -2348,6 +2404,38 @@ msgid ""
 "Nobody has written down what it eats yet, so the feed form offers "
 "everything."
 msgstr "Zatím nikdo nezapsal, co žere, takže formulář krmení nabízí všechno."
+
+msgid "Change the supplements"
+msgstr "Změnit doplňky"
+
+msgid "changed by you"
+msgstr "tvoje úprava"
+
+msgid "Young animals"
+msgstr "Mláďata"
+
+msgid "Adults"
+msgstr "Dospělci"
+
+msgid "Breeding females"
+msgstr "Chovné samice"
+
+#, python-format
+msgid "%(count)s source"
+msgid_plural "%(count)s sources"
+msgstr[0] "%(count)s zdroj"
+msgstr[1] "%(count)s zdroje"
+msgstr[2] "%(count)s zdrojů"
+
+msgid ""
+"A supplement that is not listed has not been written down for this "
+"species, which is not the same as not needed."
+msgstr ""
+"Doplněk, který tu chybí, zatím u tohoto druhu nikdo nezapsal – to "
+"neznamená, že není potřeba."
+
+msgid "Nobody has written down what it is given of calcium and vitamins yet."
+msgstr "Zatím nikdo nezapsal, co dostává z vápníku a vitaminů."
 
 msgid "Change the ratings"
 msgstr "Upravit hodnocení"
@@ -2462,6 +2550,27 @@ msgstr[2] "Leží na %(count)s místech"
 
 msgid "No substrate is written down yet."
 msgstr "Zatím není zapsaný žádný substrát."
+
+msgid ""
+"A topic with no answer is one nobody has written down. Not needed is an "
+"answer of its own."
+msgstr ""
+"Téma bez odpovědi zatím nikdo nezapsal. „Není potřeba“ je samostatná "
+"odpověď."
+
+msgid ""
+"The texts are written in the language the panel is in. The other language"
+" is kept as it was."
+msgstr "Texty se píšou v jazyce, ve kterém je panel. Druhý jazyk zůstane, jak byl."
+
+msgid "Answer"
+msgstr "Odpověď"
+
+msgid "How it is given"
+msgstr "Jak se podává"
+
+msgid "Watch out for"
+msgstr "Na co si dát pozor"
 
 msgid "Labels of places"
 msgstr "Štítky míst"
@@ -4159,6 +4268,9 @@ msgstr "Váha v gramech"
 msgid "Something else"
 msgstr "Něco jiného"
 
+msgid "Food"
+msgstr "Potrava"
+
 msgid "Food item"
 msgstr "Krmivo"
 
@@ -4583,8 +4695,8 @@ msgstr "Druhy chované jako krmivo, jejich velikosti a kdo je jí"
 msgid "What each species can be kept on"
 msgstr "Na čem se dá který druh chovat"
 
-msgid "Which species eat which food, and how much"
-msgstr "Který druh jí jakou potravu a kolik"
+msgid "Which species eat which food, and what they get on top"
+msgstr "Který druh jí jakou potravu a co dostává navíc"
 
 msgid "Income against costs, season by season"
 msgstr "Příjmy a náklady po sezónách"

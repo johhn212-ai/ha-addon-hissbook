@@ -833,7 +833,7 @@
         (ZZ) embryos into functional females.
   sources:
   - title: RSPCA - Bearded dragon care sheet
-    url: https://www.rspca.org.uk/documents/1494939/0/bearded+dragon+care+sheet+(pdf+350kb).pdf
+    url: https://www.rspca.org.uk/documents/1494939/0/bearded+dragon+care+sheet+(pdf+350kb).pdf/151bb6df-1c35-a484-6de8-bffed4985abf
   - title: Animal Diversity Web (University of Michigan) - Pogona vitticeps
     url: https://animaldiversity.org/accounts/Pogona_vitticeps/
   - title: Husbandry Manual for Bearded Dragons, genus Pogona (NSW FMPA)
@@ -903,12 +903,12 @@
         70–80 %. Ačkoli jde o noční druh, prokazatelně využívá UVB k tvorbě vitaminu D3; nabídni
         nízké UVB s UV indexem 0,6–1,4 na osvětleném místě a dostatek stínu.
       diet: Krm výhradně hmyzem – mláďata denně, dospělce zhruba každý třetí den. Krmný
-        hmyz 24–48 hodin předem vykrm kvalitní potravou, protože samotný cvrček má nepříznivý
-        poměr Ca:P kolem 1:3. Přibližně dvakrát týdně hmyz posypávej vápníkem bez D3 a jednou
-        týdně až jednou za dva týdny podávej multivitamin s vitaminem A. Pokud zvíře nemá
-        UVB, je nutný vápník s D3, dávkuj ho ale opatrně. Cílový poměr Ca:P v celé stravě
-        je nejméně 2:1. Miska s čistým vápníkem k volnému přístupu (ad libitum) je u tohoto
-        druhu běžnou praxí, u zvířat s UVB ji však omez.
+        hmyz 24–48 hodin předem vykrm kvalitní potravou, protože samotný cvrček má mnohem
+        víc fosforu než vápníku. Přibližně dvakrát týdně hmyz posypávej vápníkem bez D3;
+        multivitamin s vitaminem A (retinolem) dávej mláďatům jednou týdně a dospělcům jednou
+        za dva týdny. Pokud zvíře nemá UVB, je nutný vápník s D3, dávkuj ho ale opatrně.
+        Cílový poměr Ca:P v celé stravě je nejméně 2:1. V teráriu může stát i miska s čistým
+        vápníkem bez D3; samice, které kladou vejce, ji mají mít na dosah vždy.
       substrate: Pro mláďata a karanténu je nejbezpečnější papír. Dospělým zvířatům vyhovuje
         udusaná směs hlíny a jemného písku, ve které mohou hrabat. Volný písek, zvláště kalcitový,
         drcené skořápky vlašských ořechů ani kukuřičnou drť nepoužívej – ucpání trávicího
@@ -951,12 +951,12 @@
         uses UVB to synthesise vitamin D3; offer low-level UVB at UV index 0.6-1.4 in the
         lit area with ample shade.
       diet: Feed insects exclusively - juveniles daily, adults roughly every third day. Gut-load
-        feeders on good food 24-48 hours beforehand, since a plain cricket has a Ca:P ratio
-        near 1:3. Dust with calcium without D3 about twice weekly and give a vitamin A-containing
-        multivitamin weekly to fortnightly. Without UVB, calcium with D3 is required, but
-        dose it conservatively. Target a whole-diet Ca:P ratio of at least 2:1. A dish of
-        plain calcium offered ad libitum is common practice for this species, but restrict
-        it where UVB is provided.
+        feeders on good food 24-48 hours beforehand, since a plain cricket carries far more
+        phosphorus than calcium. Dust with calcium without D3 about twice weekly; give a
+        multivitamin with preformed vitamin A (retinol) weekly to juveniles and every other
+        week to adults. Without UVB, calcium with D3 is required, but dose it conservatively.
+        Target a whole-diet Ca:P ratio of at least 2:1. A dish of plain calcium without D3
+        may stand in the enclosure too, and egg-laying females should always have one in reach.
       substrate: Paper is the safest choice for juveniles and quarantine. Adults do well on
         a packed soil and fine sand mix they can dig in. Avoid loose sand - particularly calcium
         sand - and crushed walnut or corncob; impaction is a common cause of death in this
@@ -1003,6 +1003,10 @@
     url: https://reptilesmagazine.com/leopard-gecko-breeding/
   - title: ReptiFiles - Leopard Gecko Care Sheet
     url: https://reptifiles.com/wp-content/uploads/2020/10/Leopard-Gecko-Care-Sheet-PDF.pdf
+  - title: ReptiFiles - Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: RSPCA (UK) - Leopard Gecko care sheet
+    url: https://www.rspca.org.uk/documents/1494939/7712578/Leopard+Gecko+Care+Sheet.pdf/21cc5c30-572e-121f-4436-958ef37ca993
 
 
 - code: correlophus_ciliatus
@@ -1074,7 +1078,7 @@
         po dvou vejcích každých 30–45 dní během sezony trvající zhruba osm až devět měsíců.
         Vejce se inkubují ve vlhkém substrátu při pokojové teplotě, přesný inkubátor není
         potřeba. Délka inkubace silně závisí na teplotě a pohybuje se od 60 do 150 dní. Chovným
-        samicím zajisti po sezoně klidové období a trvalý přístup k vápníku.
+        samicím zajisti po sezoně klidové období.
     en:
       overview: 'The crested gecko is a nocturnal arboreal gecko endemic to New Caledonia,
         long presumed extinct and rediscovered in the 1990s. Adults reach around 15-20 cm
@@ -1118,7 +1122,7 @@
         30-45 days across a season of roughly eight to nine months. Eggs are incubated in
         damp substrate at room temperature; a precision incubator is unnecessary. Incubation
         length is strongly temperature-dependent and ranges from 60 to 150 days. Give breeding
-        females a rest period after the season and continuous access to calcium.
+        females a rest period after the season.
   sources:
   - title: Animal Diversity Web (University of Michigan) - Rhacodactylus (Correlophus) ciliatus
     url: https://animaldiversity.org/accounts/Rhacodactylus_ciliatus/
@@ -1343,7 +1347,7 @@
         den. Kromě listové zeleniny podávej hmyz, hlemýždě, občas holátko a malý podíl ovoce.
         Psí a kočičí konzervy nepoužívej jako základ krmiva – jsou příliš tučné a mají nevhodný
         poměr Ca:P. Posypávej vápníkem dvakrát až třikrát týdně a multivitamin podávej
-        jednou za jeden až dva týdny. Cílový poměr Ca:P v celé stravě je nejméně 2:1.
+        dvakrát měsíčně. Cílový poměr Ca:P v celé stravě je nejméně 2:1.
       substrate: Nejlépe vyhovuje směs hlíny a písku nebo bioaktivní terárium s vrstvou substrátu
         dostatečně hlubokou na hrabání. Pro tropické poddruhy, které potřebují vyšší vlhkost,
         se hodí cypřišový mulč. Papír používej jen při karanténě nebo léčbě. Cedr a borovice
@@ -1386,7 +1390,7 @@
         and adults every other day. Alongside leafy greens offer insects, snails, an occasional
         pinky mouse and a small proportion of fruit. Avoid making tinned dog or cat food the
         staple - it is too fatty and the Ca:P ratio is wrong. Dust with calcium two to three
-        times weekly and give a multivitamin every one to two weeks. Target a whole-diet Ca:P
+        times weekly and give a multivitamin twice a month. Target a whole-diet Ca:P
         ratio of at least 2:1.
       substrate: A soil and sand mix or a bioactive setup with a layer deep enough for digging
         works best. Cypress mulch suits the tropical subspecies that need higher humidity.
@@ -1431,6 +1435,8 @@
     url: https://www.faunaportal.cz/clanek/tilikva_obrovska
   - title: iFauna.cz - Tiliqua scincoides, tilikva obrovská
     url: https://ifauna.cz/clanky/2914-tiliqua-scincoides-scincidae-tilikva-obrovska.html
+  - title: ReptiFiles - Blue Tongue Skink Food
+    url: https://reptifiles.com/blue-tongue-skink-care/blue-tongue-skink-food/
 
 
 - code: testudo_hermanni
@@ -1494,8 +1500,8 @@
         se na otevřeném slunci. Zimování probíhá při 4–10 °C.
       diet: 'Krm denně, převážně planě rostoucími bylinami: pampeliškou, jitrocelem, jetelem,
         mléčem a jejich květy. Strava musí být bohatá na vlákninu, chudá na bílkoviny
-        a s poměrem Ca:P přibližně 2:1; vápník se na potravu posypává ve formě uhličitanu
-        vápenatého nebo sépiové kosti. Vyhni se špenátu, mangoldu a petrželi kvůli šťavelanům,
+        a s poměrem Ca:P přibližně 2:1; na potravu se posypává čistý uhličitan vápenatý
+        a sépiovou kost můžeš nechat v ohradě k okusování. Vyhni se špenátu, mangoldu a petrželi kvůli šťavelanům,
         brukvovité zelenině kvůli goitrogenům a ledovému salátu, který nemá výživovou hodnotu.
         Živočišná bílkovina do jídelníčku nepatří – způsobuje pyramidování krunýře a poškození
         ledvin. Ovoce do jídelníčku želvy zelenavé také nepatří. Obsahuje hodně cukru, který
@@ -1548,7 +1554,8 @@
         at 4–10 °C.
       diet: 'Feed daily and mainly on wild weeds: dandelion, plantain, clover, sow thistle
         and their flowers. The diet must be high in fibre, low in protein and around
-        2:1 calcium to phosphorus, with calcium carbonate or cuttlebone dusted onto food.
+        2:1 calcium to phosphorus, with plain calcium carbonate sprinkled onto food and
+        a cuttlebone left in the enclosure to gnaw.
         Avoid spinach, chard and parsley for their oxalates, brassicas for their goitrogens,
         and iceberg lettuce, which has no nutritional value. Animal protein has no place in the
         diet - it causes pyramiding and renal damage. Fruit does not belong in a Hermann''s
@@ -1611,6 +1618,10 @@
     url: https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile
   - title: 'ZOO Ústí nad Labem — lexikon zvířat: želva zelenavá'
     url: https://www.zoousti.cz/zvirata-v-zoo/lexikon-zvirat/page/zelva-zelenava
+  - title: The Tortoise Table - Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: Tortoise Trust (A.C. Highfield) - Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
 
 
 - code: testudo_graeca
@@ -2000,8 +2011,9 @@
         zdroje řadí druh do Fergusonovy zóny 3 až 4, tedy mezi druhy vyhřívající se na plném
         slunci. Zimování se u tohoto druhu neprovádí.
       diet: Krm denně, převážně travním senem a trávami s vysokým obsahem vlákniny, doplněnými
-        širokolistými plevely. Poměr Ca:P má být zhruba 2:1; vápník a vitamin D3 se doplňují
-        podle věku, u rostoucích mláďat častěji. Vyhni se šťavnaté zelenině s nízkým obsahem
+        širokolistými plevely. Poměr Ca:P má být zhruba 2:1; vápník se doplňuje podle věku,
+        u rostoucích mláďat častěji. Vitamin D3 v potravě patří jen tam, kde chybí slunce
+        nebo UVB. Vyhni se šťavnaté zelenině s nízkým obsahem
         vlákniny, nadbytku kapusty, nadbytku špenátu kvůli šťavelanům a ledovému salátu. Ovoce
         a živočišná bílkovina do jídelníčku nepatří; jsou jednou z hlavních příčin pyramidování
         krunýře a močových kamenů. Trvale dostupná voda a pravidelná koupel jsou nezbytné,
@@ -2047,8 +2059,9 @@
         UVB is essential; sources place the species in Ferguson zone 3 to 4, among full-sun
         baskers. No hibernation is given for this species.
       diet: Feed daily and mainly on grass hay and high-fibre grasses, supplemented with broad-leaved
-        weeds. Aim for a calcium to phosphorus ratio of about 2:1, supplementing calcium and
-        vitamin D3 according to age, more often in growing juveniles. Avoid watery low-fibre
+        weeds. Aim for a calcium to phosphorus ratio of about 2:1, supplementing calcium
+        according to age, more often in growing juveniles. Vitamin D3 in the food belongs
+        only where sun or UVB is lacking. Avoid watery low-fibre
         vegetables, excess kale, excess spinach for its oxalates, and iceberg lettuce. Fruit
         and animal protein have no place in the diet and are a leading cause of pyramiding
         and bladder stones. Permanently available water and regular soaking are essential,
@@ -2104,6 +2117,10 @@
   - title: UC Davis School of Veterinary Medicine — Desert Tortoise Care (herbivorous chelonian
       diet)
     url: https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/desert-tortoise-care
+  - title: San Diego Turtle & Tortoise Society - Sulcata Care Sheet (2021)
+    url: https://sdturtle.squarespace.com/s/SDTTS_sulcata_caresheet_2-2021.pdf
+  - title: Tortoise Trust - Choosing and Using Supplements (2024)
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
 
 
 - code: trachemys_scripta_elegans
@@ -2569,9 +2586,9 @@
         UVB (zářivka typu 5.0) není nutné, ale prokazatelně podporuje tvorbu vitaminu D3 a
         metabolismus vápníku.
       diet: Mláďata se krmí denně, dospělci každé 2–3 dny. Základem jsou cvrčci, švábi a saranče,
-        jako zpestření žížaly a housenky bource morušového. Hmyz se dvakrát až třikrát týdně
-        posypává vápníkem s D3 a jednou týdně multivitaminem, ideálně poté, co byl sám vykrmen
-        kvalitní potravou. Rosnice siná je notoricky náchylná k obezitě – dospělce krm střídmě
+        jako zpestření žížaly a housenky bource morušového. Hmyz posypávej práškem s vápníkem,
+        multivitaminem a D3 – mláďatům zhruba dvakrát týdně, dospělcům jednou týdně – ideálně
+        poté, co byl sám vykrmen kvalitní potravou. Rosnice siná je notoricky náchylná k obezitě – dospělce krm střídmě
         a sleduj, zda se jim nad očima a za příušními žlázami netvoří tukové polštáře.
       substrate: Osvědčuje se kokosový substrát nebo cypřišový mulč s vrchní vrstvou rašeliníku,
         případně bioaktivní podklad s drenážní vrstvou. Substrát se udržuje vlhký, ale mezi
@@ -2613,9 +2630,9 @@
         5.0-type lamp) is not mandatory but demonstrably supports vitamin D3 synthesis and
         calcium metabolism.
       diet: Juveniles are fed daily, adults every 2–3 days. Crickets, roaches and locusts
-        form the base, with earthworms and silkworms for variety. Insects are dusted with
-        calcium plus D3 two to three times a week and with a multivitamin weekly, ideally
-        after gut-loading. The species is notoriously prone to obesity — feed adults sparingly
+        form the base, with earthworms and silkworms for variety. Dust insects with a calcium
+        and multivitamin powder containing D3 — about twice a week for juveniles and once
+        a week for adults — ideally after gut-loading. The species is notoriously prone to obesity — feed adults sparingly
         and watch for fat pads developing above the eyes and behind the parotoid ridges.
       substrate: Coco fibre or cypress mulch topped with sphagnum moss works well, as does
         a bioactive setup over a drainage layer. Keep the substrate damp but let it dry off

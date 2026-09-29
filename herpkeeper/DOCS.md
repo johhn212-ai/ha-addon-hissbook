@@ -300,15 +300,17 @@ The options `palette`, `theme` and `density` set the look everyone sees. Each ke
 
 ## Catalogue
 
-The catalogue is in five parts, with a row of tabs at the top of every list and card in it: **Kept species**, **Feeder animals**, **Plants**, **Substrates** and **Food**. On a phone the row scrolls sideways.
+The catalogue is in five parts, with a row of tabs at the top of every list and card in it: **Kept species**, **Feeder animals**, **Plants**, **Substrates** and **Food and supplements**. On a phone the row scrolls sideways.
 
 - **Feeder animals** lists every species kept as food with what is in stock and how many colonies keep it. Its card has the sizes with their age in days or the weight of one, the warning threshold and the stock of each size now, the colonies, and which of the kept species eat its food group — as a staple, now and then, as a treat or never — as their menus say.
 - **Substrates** lists every substrate with how many species rate it which way and whether its verdict holds for every species. Its card lists the species by rating, with the reason where one was written, the species nobody has rated it for, and the places it lies in now.
-- **Food** has one block per food group: which species eat it and how much of their food it should be, the feeder animals and the plants that belong to it, and the species with no menu yet, which the feed form offers everything.
+- **Food and supplements** starts with a table of every species against calcium, vitamin D3, a multivitamin, thiamine and gut-loading: give, not needed, or depends (on UVB, mostly), with how often an adult gets it. Below it is one block per food group: which species eat it and how much of their food it should be, the feeder animals and the plants that belong to it, and the species with no menu yet, which the feed form offers everything.
 
 The **Kept species** part shows every kept species as a card with its photograph, its group, how experienced a keeper it wants and whether it is protected; a badge says how many you keep. Narrow it by group, to **Only what I keep** (living animals, not sold ones), or by a name — the Czech or English name, the Latin one or the code, typed with or without accents. The plants are cards too, and the poisonous ones are marked. Every photograph carries its author and licence.
 
-A species' own page reads as a care sheet. Its photograph sits beside the figures that describe the animal — length, weight, lifespan, when it is awake, ultraviolet, winter rest — and a row of links under them jumps to any part of the page. The care sheet comes first, in two columns on a wide screen; the tables follow: target warmth and humidity, floor space by weight, the defaults a new animal gets, the menu, the substrates and plants rated for it, and the sources every figure was checked against.
+A species' own page reads as a care sheet. Its photograph sits beside the figures that describe the animal — length, weight, lifespan, when it is awake, ultraviolet, winter rest — and a row of links under them jumps to any part of the page. The care sheet comes first, in two columns on a wide screen; the tables follow: target warmth and humidity, floor space by weight, the defaults a new animal gets, the menu, the supplements, the substrates and plants rated for it, and the sources every figure was checked against.
+
+The **Supplements** panel has a block per topic: what to do, how it is given, how often for young animals, adults and breeding females, what to watch out for, and the sources that line was read in — at least two for every shipped line. A topic that is missing is one nobody has written down, which is not the same as not needed. **Change the supplements** edits them; a line you change becomes yours and keeps its sources, marked as your change, and a line you take off stays off after an update.
 
 ## Selling an animal
 

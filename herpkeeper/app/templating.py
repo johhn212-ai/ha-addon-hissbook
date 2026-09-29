@@ -71,7 +71,9 @@ from app.labels import (
     status_label,
     stock_reason_label,
     substrate_rating_label,
+    supplement_advice_label,
     supplement_kind_label,
+    supplement_topic_label,
     uvb_label,
     zygosity_label,
 )
@@ -190,6 +192,8 @@ def build_templates() -> Jinja2Templates:
         food_group_label=food_group_label,
         diet_role_label=diet_role_label,
         substrate_rating_label=substrate_rating_label,
+        supplement_topic_label=supplement_topic_label,
+        supplement_advice_label=supplement_advice_label,
         substrate_ratings=list(SubstrateRating),
         plant_verdict_label=plant_verdict_label,
         plant_verdicts=list(PlantVerdict),

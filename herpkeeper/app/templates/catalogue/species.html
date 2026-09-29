@@ -103,6 +103,7 @@
   {% if climate %}<a href="#climate">{{ _("Target warmth and humidity") }}</a>{% endif %}
   {% if rules %}<a href="#floor">{{ _("How much floor it wants") }}</a>{% endif %}
   <a href="#diet">{{ _("On the menu") }}</a>
+  <a href="#supplements">{{ _("Supplements") }}</a>
   <a href="#substrates">{{ _("What it can be kept on") }}</a>
   {% if eats_plants %}<a href="#plants">{{ _("Which plants it can be fed") }}</a>{% endif %}
   {% if species.sources %}<a href="#sources">{{ _("Where this came from") }}</a>{% endif %}
@@ -260,6 +261,48 @@
   </table>
   {% else %}
   <p class="muted">{{ _("Nobody has written down what it eats yet, so the feed form offers everything.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel wide" id="supplements">
+  <div class="panel-head">
+    <h2>{{ _("Supplements") }}</h2>
+    <a class="link" href="{{ path('catalogue_supplements', species_id=species.id) }}">{{ _("Change the supplements") }}</a>
+  </div>
+  {% if supplements %}
+  <div class="supplement-list">
+    {% for line in supplements %}
+    <article class="supplement advice-{{ line.advice.value }}" id="supplement-{{ line.topic.value }}">
+      <h3>
+        {{ supplement_topic_label(line.topic) }}
+        <span class="chip small advice-chip">{{ supplement_advice_label(line.advice) }}</span>
+        {% if supplement_edited(line) %}<span class="muted small">· {{ _("changed by you") }}</span>{% endif %}
+      </h3>
+      {% if line.how_i18n %}<p>{{ local_text(line.how_i18n) }}</p>{% endif %}
+      {% if line.young_i18n or line.adult_i18n or line.breeding_i18n %}
+      <dl class="supplement-when">
+        {% if line.young_i18n %}<div><dt>{{ _("Young animals") }}</dt><dd>{{ local_text(line.young_i18n) }}</dd></div>{% endif %}
+        {% if line.adult_i18n %}<div><dt>{{ _("Adults") }}</dt><dd>{{ local_text(line.adult_i18n) }}</dd></div>{% endif %}
+        {% if line.breeding_i18n %}<div><dt>{{ _("Breeding females") }}</dt><dd>{{ local_text(line.breeding_i18n) }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+      {% if line.note_i18n %}<p class="supplement-note">{{ local_text(line.note_i18n) }}</p>{% endif %}
+      {% if line.sources %}
+      <details class="supplement-sources">
+        <summary>{% trans count=line.sources|length %}{{ count }} source{% pluralize %}{{ count }} sources{% endtrans %}</summary>
+        <ul>
+          {% for source in line.sources %}
+          <li><a href="{{ source.url }}" rel="noreferrer noopener" target="_blank">{{ source.title or source.url }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="muted">{{ _("A supplement that is not listed has not been written down for this species, which is not the same as not needed.") }}</p>
+  {% else %}
+  <p class="muted">{{ _("Nobody has written down what it is given of calcium and vitamins yet.") }}</p>
   {% endif %}
 </section>
 

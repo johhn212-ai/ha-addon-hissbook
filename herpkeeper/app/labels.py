@@ -41,7 +41,9 @@ from app.enums import (
     SpeciesGroup,
     StockReason,
     SubstrateRating,
+    SupplementAdvice,
     SupplementKind,
+    SupplementTopic,
     UvbNeed,
     Zygosity,
 )
@@ -598,6 +600,31 @@ _PLANT_VERDICT: Final[dict[PlantVerdict, str]] = {
 def plant_verdict_label(verdict: PlantVerdict | str) -> str:
     """Return the translated name of what a plant is to a species."""
     return _from_value(_PLANT_VERDICT, PlantVerdict, verdict)
+
+
+_SUPPLEMENT_TOPIC: Final[dict[SupplementTopic, str]] = {
+    SupplementTopic.CALCIUM: N_("Calcium"),
+    SupplementTopic.D3: N_("Vitamin D3"),
+    SupplementTopic.MULTIVITAMIN: N_("Multivitamin"),
+    SupplementTopic.THIAMINE: N_("Vitamin B1 (thiamine)"),
+    SupplementTopic.GUT_LOAD: N_("Gut-loading feeders"),
+}
+
+_SUPPLEMENT_ADVICE: Final[dict[SupplementAdvice, str]] = {
+    SupplementAdvice.GIVE: N_("Give"),
+    SupplementAdvice.NOT_NEEDED: N_("Not needed"),
+    SupplementAdvice.DEPENDS: N_("Depends"),
+}
+
+
+def supplement_topic_label(topic: SupplementTopic | str) -> str:
+    """Return the translated name of what a species' supplement advice is about."""
+    return _from_value(_SUPPLEMENT_TOPIC, SupplementTopic, topic)
+
+
+def supplement_advice_label(advice: SupplementAdvice | str) -> str:
+    """Return the translated name of what the sources say to do about a supplement."""
+    return _from_value(_SUPPLEMENT_ADVICE, SupplementAdvice, advice)
 
 
 _SALE_CHANNEL: Final[dict[SaleChannel, str]] = {
