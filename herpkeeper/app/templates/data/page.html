@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Your data") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('index') }}">{{ _("Overview") }}</a></p>
+    <h1>{{ _("Your data") }}</h1>
+    <p class="muted">{{ _("Everything the add-on keeps, in one file you can open in a spreadsheet or bring back into a new install.") }}</p>
+  </div>
+</div>
+
+{% if imported %}
+<div class="inline-error ok" role="status"><span>{{ _("The export was brought back: %(count)s records.", count=imported) }}</span></div>
+{% endif %}
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure.reason == 'archive' %}{{ _("Choose the ZIP file of an export.") }}
+    {% elif failure.reason == 'format' %}{{ _("This is not an export of HerpKeeper, or it was changed after it was made.") }}
+    {% elif failure.reason == 'schema' %}{{ _("This export was made by version %(version)s, whose records are kept differently. Bring it back into that version, then update.", version=failure.names | join(", ")) }}
+    {% elif failure.reason == 'table' %}{{ _("A part of the export is missing: %(names)s", names=failure.names | join(", ")) }}
+    {% elif failure.reason == 'not_empty' %}{{ _("This install already has records of its own, so nothing was changed. An export is brought back only into an empty install.") }}
+    {% elif failure.reason == 'integrity' %}{{ _("The records in the export do not hold together, so nothing was changed: %(names)s", names=failure.names | join(", ")) }}
+    {% elif failure.reason == 'large' %}{{ _("That file is larger than %(size)s MB, far more than an export of this add-on.", size=max_megabytes) }}
+    {% else %}{{ _("The export could not be brought back.") }}{% endif %}
+  </span>
+</div>
+{% endif %}
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Export") }}</h2>
+    <p class="muted">{{ _("A ZIP with every table twice: as CSV for a spreadsheet and as JSON for bringing it back. Times are UTC, amounts have two decimals and choices are their stored values.") }}</p>
+    <div class="form-actions">
+      <a class="button" href="{{ path('data_export') }}" download>{{ _("Download the export") }}</a>
+    </div>
+    <p class="muted small">{{ _("The nightly backup copies the database itself; this file is for reading and for moving to another install.") }}</p>
+    <p class="muted small">{{ _("Photos and documents are files in the media folder on the share. The export holds their records, not the files: when moving, copy that folder along to the same place.") }}</p>
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Bring back") }}</h2>
+    {% if busy %}
+    <p class="muted">{{ _("An export replaces everything, so it is brought back only into an install with nothing of its own yet. This one already has records in: %(names)s.", names=busy | join(", ")) }}</p>
+    {% else %}
+    <p class="muted">{{ _("This install has nothing of its own yet. Bringing an export back replaces the catalogue as well, with the one in the export.") }}</p>
+    <form class="form" method="post" action="{{ path('data_import') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field-row">
+        <span>{{ _("Export file") }}</span>
+        <input class="field" type="file" name="archive" accept=".zip,application/zip" required>
+      </label>
+      <div class="form-actions">
+        <button class="button" type="submit">{{ _("Bring it back") }}</button>
+      </div>
+    </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

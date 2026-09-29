@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.0.41
+
+**Česky**
+
+- **Export všech dat** (Přehled → Záloha → Exportovat všechna data). Jeden ZIP
+  s každou tabulkou dvakrát – jako CSV pro tabulkový procesor a jako JSON pro
+  návrat zpět – a s manifestem, která verze ho vytvořila a kolik má každá
+  tabulka řádků. Hodnoty jsou přesně ty, které drží databáze: časy v UTC,
+  částky se dvěma desetinnými místy, volby jako uložené hodnoty.
+- **Návrat exportu do nové instalace** na stejné obrazovce. Jen do instalace,
+  která ještě nemá nic vlastního; nahradí všechny tabulky včetně katalogu
+  najednou a vazby mezi záznamy zkontroluje dřív, než cokoli uloží. Export
+  jiné verze schématu nebo s nenavazujícími záznamy se odmítne a nic se
+  nezmění. Fotky a doklady jsou soubory ve složce médií; export nese jejich
+  záznamy, složku při stěhování zkopírujte zvlášť.
+
+**English**
+
+- **Export all data** (Overview → Backup → Export all data). One ZIP with every
+  table twice – as CSV for a spreadsheet and as JSON for bringing it back – and
+  a manifest saying which version made it and how many rows each table has.
+  The values are exactly the ones the database holds: times in UTC, amounts
+  with two decimals, choices as their stored values.
+- **Bringing an export back into a new install** on the same screen. Only into
+  an install with nothing of its own yet; it replaces every table, the
+  catalogue included, in one step, and checks the links between records before
+  anything is kept. An export of another schema version, or one whose records
+  do not hold together, is refused and nothing changes. Photos and documents
+  are files in the media folder; the export carries their records, so copy
+  that folder separately when moving.
+
 ## 0.0.40
 
 **Česky**
