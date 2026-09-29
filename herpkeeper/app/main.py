@@ -49,8 +49,10 @@ from app.templating import STATIC_DIR, build_templates
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
 # The slim base image has no /etc/mime.types, and the Python it runs does not
-# map .webp on its own, so the species pictures went out as octet-stream.
+# map .webp or .woff2 on its own, so the species pictures and the typefaces
+# went out as octet-stream.
 mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("font/woff2", ".woff2")
 
 
 class HealthResponse(BaseModel):

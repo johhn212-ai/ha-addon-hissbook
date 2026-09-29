@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.0.49
+
+**Česky**
+
+- **Vlastní písma v doplňku.** Panel má svá písma: IBM Plex Sans na text,
+  IBM Plex Mono na čísla a kódy a Space Grotesk na nadpisy. Všechna jsou
+  přibalená, nic se nestahuje z internetu. Každý řez je rozdělený na
+  základní latinku a rozšířenou (česká písmena), takže prohlížeč stáhne jen
+  to, co stránka potřebuje. Licence SIL OFL 1.1 leží vedle písem.
+
+**English**
+
+- **Typefaces shipped with the add-on.** The panel now has its own faces:
+  IBM Plex Sans for text, IBM Plex Mono for figures and codes, Space Grotesk
+  for headings. All are bundled, nothing is fetched from the internet. Each
+  weight is split into basic and extended Latin (the Czech letters), so a
+  browser downloads only what a page needs. The SIL OFL 1.1 licences sit
+  beside the files.
+
 ## 0.0.48
 
 **Česky**
