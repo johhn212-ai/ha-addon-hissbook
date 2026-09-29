@@ -24,6 +24,12 @@ Home Assistant is not a backup of it:
 
 The database stays inside the add-on and is included in Home Assistant backups.
 
+### Your data
+
+**Overview → Backup → Export all data** downloads one ZIP with every table the add-on keeps, twice: as CSV to open in a spreadsheet and as JSON to bring it back. A `manifest.json` says which version made it and how many rows each table had. The values are the ones the database holds: times in UTC, amounts with two decimals, choices as their stored values rather than a translated label.
+
+An export is brought back on the same screen, but only into an install that has nothing of its own yet — no animals, places, cabinets, racks, colonies, events, sales or reminders. It replaces every table, the catalogue included, in one step, and the links between records are checked before anything is kept: an export whose records do not hold together, or one made by a version that kept its records differently, is refused and nothing changes. To move a collection to another Home Assistant, install the same version of the add-on there, copy the media folder (`media_path`) to the same place on the new share — photos and documents are files there, and the export holds only their records — bring the export back, and update afterwards.
+
 ## Photos and paperwork
 
 Each animal's card takes photographs and documents. A photograph is converted to

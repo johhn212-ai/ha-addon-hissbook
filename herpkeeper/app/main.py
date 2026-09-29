@@ -26,6 +26,7 @@ from app.routers import breeding as breeding_router
 from app.routers import cabinet_edit as cabinet_edit_router
 from app.routers import catalogue as catalogue_router
 from app.routers import codes as codes_router
+from app.routers import data as data_router
 from app.routers import events as events_router
 from app.routers import feeders as feeders_router
 from app.routers import genetics as genetics_router
@@ -109,6 +110,7 @@ def create_app() -> FastAPI:
     application.include_router(media_router.router)
     application.include_router(moves_router.router)
     application.include_router(codes_router.router)
+    application.include_router(data_router.router)
     application.include_router(places_router.router)
     application.include_router(rack_edit_router.router)
     application.include_router(cabinet_edit_router.router)

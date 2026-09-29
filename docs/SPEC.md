@@ -194,7 +194,7 @@ Geny krajty královské:
 **Fáze 3**
 20. Prodej: stav na prodej/rezervace/prodáno, záloha, kanál, certifikát původu a genetiky v PDF (fpdf2 + DejaVuSans, v jazyce UI), text inzerátu podle jazyka.
 21. Náklady a sezónní přehled výnos vs. náklady, včetně ceny krmiva z nákupních dávek.
-22. Export CSV/JSON všech tabulek.
+22. Export CSV/JSON všech tabulek (`app/data_export.py`, obrazovka `/data`): ZIP s `manifest.json` (`format`, `format_version`, `app_version`, `schema_revision`, `created_at`, počty řádků), `csv/<tabulka>.csv` (UTF-8 s BOM) a `json/<tabulka>.json`; hodnoty tak, jak je drží databáze (čas v UTC, částky jako text se dvěma desetinnými místy, JSON jako text, volby jako uložené hodnoty). Návrat exportu jen do instalace bez vlastních záznamů a jen ze stejné revize schématu; nahradí všechny tabulky v jedné transakci s odloženou kontrolou cizích klíčů a `PRAGMA foreign_key_check` před potvrzením.
 
 ## 7. Genetické jádro (fáze 2)
 
@@ -223,6 +223,7 @@ Geny krajty královské:
 
 - DB: `/data/herpkeeper.db`, pragmas `journal_mode=WAL`, `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`. Migrace Alembic při startu; při chybě migrace add-on skončí s jasnou hláškou v logu.
 - Média: `media_path/{uid}/{uuid}.webp`. Když share není připojený: UI funguje dál, obrázky zobrazí zástupný symbol, upload vrátí 503 s přeloženou hláškou.
+- Export všech dat (§6 bod 22) je doplněk zálohy: čitelný a přenosný mezi instalacemi, ne její náhrada.
 - Noční záloha 02:30 místního času: `sqlite3.backup` do dočasného souboru → `PRAGMA integrity_check` → atomické přejmenování na `herpkeeper-YYYYMMDD.db` → smazání starších než `backup_keep_days`. Výsledek (čas, chyba) se ukládá a zobrazuje na přehledu.
 
 ## 10. Ošetření chyb a hraniční stavy

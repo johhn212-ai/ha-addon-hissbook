@@ -1090,6 +1090,9 @@ msgid ""
 "past two."
 msgstr "Zatím se nic nezálohovalo. První kopie vznikne dnes v noci o půl třetí."
 
+msgid "Export all data, or bring an export back"
+msgstr "Exportovat všechna data, nebo vrátit export zpět"
+
 msgid "Edit"
 msgstr "Upravit"
 
@@ -2163,6 +2166,115 @@ msgid ""
 "That is not a code from this collection. They look like "
 "%(example)sPR-0001."
 msgstr "Tohle není kód z téhle sbírky. Vypadají jako %(example)sPR-0001."
+
+msgid "Your data"
+msgstr "Vaše data"
+
+msgid ""
+"Everything the add-on keeps, in one file you can open in a spreadsheet or"
+" bring back into a new install."
+msgstr ""
+"Všechno, co doplněk uchovává, v jednom souboru, který otevřete v "
+"tabulkovém procesoru nebo vrátíte do nové instalace."
+
+#, python-format
+msgid "The export was brought back: %(count)s records."
+msgstr "Export je vrácen zpět, záznamů: %(count)s."
+
+msgid "Choose the ZIP file of an export."
+msgstr "Vyberte soubor ZIP s exportem."
+
+msgid "This is not an export of HerpKeeper, or it was changed after it was made."
+msgstr "Tohle není export HerpKeeperu, nebo byl po vytvoření změněn."
+
+#, python-format
+msgid ""
+"This export was made by version %(version)s, whose records are kept "
+"differently. Bring it back into that version, then update."
+msgstr ""
+"Tento export vytvořila verze %(version)s, která ukládá záznamy jinak. "
+"Vraťte ho do té verze a potom aktualizujte."
+
+#, python-format
+msgid "A part of the export is missing: %(names)s"
+msgstr "V exportu chybí část: %(names)s"
+
+msgid ""
+"This install already has records of its own, so nothing was changed. An "
+"export is brought back only into an empty install."
+msgstr ""
+"Tato instalace už má vlastní záznamy, proto se nic nezměnilo. Export se "
+"vrací jen do prázdné instalace."
+
+#, python-format
+msgid ""
+"The records in the export do not hold together, so nothing was changed: "
+"%(names)s"
+msgstr "Záznamy v exportu na sebe nenavazují, proto se nic nezměnilo: %(names)s"
+
+#, python-format
+msgid ""
+"That file is larger than %(size)s MB, far more than an export of this "
+"add-on."
+msgstr "Soubor je větší než %(size)s MB, mnohem víc než export tohoto doplňku."
+
+msgid "The export could not be brought back."
+msgstr "Export se nepodařilo vrátit zpět."
+
+msgid "Export"
+msgstr "Export"
+
+msgid ""
+"A ZIP with every table twice: as CSV for a spreadsheet and as JSON for "
+"bringing it back. Times are UTC, amounts have two decimals and choices "
+"are their stored values."
+msgstr ""
+"ZIP s každou tabulkou dvakrát: jako CSV pro tabulkový procesor a jako "
+"JSON pro návrat zpět. Časy jsou v UTC, částky mají dvě desetinná místa a "
+"volby jsou uložené hodnoty."
+
+msgid "Download the export"
+msgstr "Stáhnout export"
+
+msgid ""
+"The nightly backup copies the database itself; this file is for reading "
+"and for moving to another install."
+msgstr ""
+"Noční záloha kopíruje samotnou databázi; tento soubor je na čtení a na "
+"přesun do jiné instalace."
+
+msgid ""
+"Photos and documents are files in the media folder on the share. The "
+"export holds their records, not the files: when moving, copy that folder "
+"along to the same place."
+msgstr ""
+"Fotky a doklady jsou soubory ve složce médií na sdíleném úložišti. Export"
+" obsahuje jejich záznamy, ne soubory: při stěhování tu složku zkopírujte "
+"na stejné místo."
+
+msgid "Bring back"
+msgstr "Vrátit zpět"
+
+#, python-format
+msgid ""
+"An export replaces everything, so it is brought back only into an install"
+" with nothing of its own yet. This one already has records in: %(names)s."
+msgstr ""
+"Export nahradí všechno, proto se vrací jen do instalace, která ještě nemá"
+" nic vlastního. Tahle už má záznamy v: %(names)s."
+
+msgid ""
+"This install has nothing of its own yet. Bringing an export back replaces"
+" the catalogue as well, with the one in the export."
+msgstr ""
+"Tato instalace zatím nemá nic vlastního. Vrácení exportu nahradí i "
+"katalog tím, který je v exportu."
+
+msgid "Export file"
+msgstr "Soubor s exportem"
+
+msgid "Bring it back"
+msgstr "Vrátit zpět"
 
 msgid "Timeline"
 msgstr "Časová osa"

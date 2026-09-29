@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.40\n"
+"Project-Id-Version: HerpKeeper 0.0.41\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1072,6 +1072,9 @@ msgid ""
 "past two."
 msgstr ""
 
+msgid "Export all data, or bring an export back"
+msgstr ""
+
 msgid "Edit"
 msgstr ""
 
@@ -2068,6 +2071,97 @@ msgstr ""
 msgid ""
 "That is not a code from this collection. They look like "
 "%(example)sPR-0001."
+msgstr ""
+
+msgid "Your data"
+msgstr ""
+
+msgid ""
+"Everything the add-on keeps, in one file you can open in a spreadsheet or"
+" bring back into a new install."
+msgstr ""
+
+#, python-format
+msgid "The export was brought back: %(count)s records."
+msgstr ""
+
+msgid "Choose the ZIP file of an export."
+msgstr ""
+
+msgid "This is not an export of HerpKeeper, or it was changed after it was made."
+msgstr ""
+
+#, python-format
+msgid ""
+"This export was made by version %(version)s, whose records are kept "
+"differently. Bring it back into that version, then update."
+msgstr ""
+
+#, python-format
+msgid "A part of the export is missing: %(names)s"
+msgstr ""
+
+msgid ""
+"This install already has records of its own, so nothing was changed. An "
+"export is brought back only into an empty install."
+msgstr ""
+
+#, python-format
+msgid ""
+"The records in the export do not hold together, so nothing was changed: "
+"%(names)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"That file is larger than %(size)s MB, far more than an export of this "
+"add-on."
+msgstr ""
+
+msgid "The export could not be brought back."
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid ""
+"A ZIP with every table twice: as CSV for a spreadsheet and as JSON for "
+"bringing it back. Times are UTC, amounts have two decimals and choices "
+"are their stored values."
+msgstr ""
+
+msgid "Download the export"
+msgstr ""
+
+msgid ""
+"The nightly backup copies the database itself; this file is for reading "
+"and for moving to another install."
+msgstr ""
+
+msgid ""
+"Photos and documents are files in the media folder on the share. The "
+"export holds their records, not the files: when moving, copy that folder "
+"along to the same place."
+msgstr ""
+
+msgid "Bring back"
+msgstr ""
+
+#, python-format
+msgid ""
+"An export replaces everything, so it is brought back only into an install"
+" with nothing of its own yet. This one already has records in: %(names)s."
+msgstr ""
+
+msgid ""
+"This install has nothing of its own yet. Bringing an export back replaces"
+" the catalogue as well, with the one in the export."
+msgstr ""
+
+msgid "Export file"
+msgstr ""
+
+msgid "Bring it back"
 msgstr ""
 
 msgid "Timeline"
