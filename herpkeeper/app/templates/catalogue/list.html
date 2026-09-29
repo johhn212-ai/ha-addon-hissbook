@@ -15,6 +15,7 @@
     <h1>{{ _("Catalogue") }}</h1>
     <p class="subtitle">
       <span class="muted">{{ _("What the add-on knows about the animals you keep, and about what you feed them.") }}</span>
+      <span class="chip small catalogue-edition">{{ _("Catalogue %(version)s", version=catalogue_version()) }}</span>
     </p>
   </div>
   <div class="actions">
@@ -53,7 +54,7 @@
       <a class="species-card-link" href="{{ path('catalogue_species', species_id=species.id) }}">
         <span class="species-card-photo">
           {% if species.photo %}
-          <img src="{{ static('species/' ~ species.photo.file) }}" alt="" loading="lazy">
+          <img src="{{ catalogue_asset('species/' ~ species.photo.file) }}" alt="" loading="lazy">
           {% else %}
           <span class="species-card-none" aria-hidden="true">{{ local_text(species.name_i18n)[:1] }}</span>
           {% endif %}

@@ -19,6 +19,7 @@ from sqlalchemy import Engine, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app import data_export, housing_wizard
+from app.catalogue_source import version as catalogue_version
 from app.db import create_database_engine, session_scope
 from app.enums import EventType, ReminderKind, SaleChannel, Sex
 from app.ingress import CSRF_COOKIE
@@ -133,6 +134,7 @@ def test_the_export_holds_every_table_twice_and_a_manifest(seeded_session: Sessi
     assert manifest["format"] == data_export.FORMAT
     assert manifest["tables"]["animal"] == 2
     assert manifest["schema_revision"]
+    assert manifest["catalogue_version"] == catalogue_version()
     assert manifest["created_at"] == MOMENT.isoformat()
 
 

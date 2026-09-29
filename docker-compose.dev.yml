@@ -16,6 +16,7 @@ services:
       - "8099:8099"
     volumes:
       - ./herpkeeper/app:/app/app:ro
+      - ./herpkeeper/catalogue:/app/catalogue:ro
       - ./dev-data:/data
     command:
       - uvicorn

@@ -6,7 +6,7 @@ the screens work out its size from the day they are opened.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from http import HTTPStatus
 from typing import Any
 
@@ -16,6 +16,7 @@ from sqlalchemy import func, select
 from app import feeders
 from app.db import session_scope
 from app.enums import ColonyKind, StockReason
+from app.i18n import local_today
 from app.ingress import CSRF_COOKIE
 from app.models import Animal, Colony, Event, FeederItem, FeederSpecies, Species, StockMovement
 from tests.conftest import ClientFactory
@@ -41,7 +42,7 @@ def _kept(code: str = "python_regius") -> int:
 
 def _litter(born: int = 7, days_old: int = 16) -> int:
     """A grow-out box of mastomys with one litter of hoppers in it."""
-    today = datetime.now(UTC).date()
+    today = local_today()
     with session_scope() as session:
         feeder = session.scalar(
             select(FeederSpecies).where(FeederSpecies.code == "mastomys_natalensis")
@@ -182,7 +183,7 @@ def test_the_overview_says_when_the_records_count_to_less_than_nothing(
                 name="Dubia A",
                 kind=ColonyKind.ROACH,
                 species_id=feeder.id,
-                founded_at=datetime.now(UTC).date(),
+                founded_at=local_today(),
                 active=True,
             )
             session.add(colony)

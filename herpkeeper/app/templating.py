@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
 from starlette.routing import NoMatchFound
 
-from app import __version__, badges
+from app import __version__, badges, catalogue_source
 from app.enums import (
     PLANT_GROUPS,
     ColonyKind,
@@ -97,6 +97,9 @@ def _request_context(request: Request) -> dict[str, Any]:
     def static(filename: str) -> str:
         return request.url_for("static", path=filename).path
 
+    def catalogue_asset(filename: str) -> str:
+        return request.url_for("catalogue_asset", path=filename).path
+
     route = request.scope.get("route")
     section = section_for(getattr(route, "path", None))
     # The address of this very page, built the way every link is, so a menu
@@ -121,6 +124,7 @@ def _request_context(request: Request) -> dict[str, Any]:
         "version": __version__,
         "path": path,
         "static": static,
+        "catalogue_asset": catalogue_asset,
         # Called by the menu, so a page without one never counts anything.
         "badges": badges.current,
     }
@@ -182,6 +186,7 @@ def build_templates() -> Jinja2Templates:
         tenths=tenths,
         range_label=range_label,
         plain_span=plain_span,
+        catalogue_version=catalogue_source.version,
         millimetres=millimetres,
         species_group_label=species_group_label,
         activity_label=activity_label,

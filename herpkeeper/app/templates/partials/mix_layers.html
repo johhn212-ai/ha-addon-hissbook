@@ -3,7 +3,7 @@
 {% macro layers(items, tall=false) %}
 <span class="mix-layers{% if tall %} tall{% endif %}" aria-hidden="true">
   {% for layer in items %}
-  <span class="mix-layer" style="--share: {{ layer.share }}{% if layer.part.component.picture %}; --picture: url('{{ static('substrates/' ~ layer.part.component.picture) }}'){% endif %}">
+  <span class="mix-layer" style="--share: {{ layer.share }}{% if layer.part.component.picture %}; --picture: url('{{ catalogue_asset('substrates/' ~ layer.part.component.picture) }}'){% endif %}">
     <span class="mix-layer-label">{{ layer.share }} %</span>
   </span>
   {% endfor %}

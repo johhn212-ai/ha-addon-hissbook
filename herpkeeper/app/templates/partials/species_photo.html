@@ -18,7 +18,7 @@
 {% macro figure(item, folder='species') %}
 {% if item.photo %}
 <figure class="species-photo">
-  <img src="{{ static(folder ~ '/' ~ item.photo.file) }}" alt="{{ local_text(item.name_i18n) }}" loading="lazy">
+  <img src="{{ catalogue_asset(folder ~ '/' ~ item.photo.file) }}" alt="{{ local_text(item.name_i18n) }}" loading="lazy">
   <figcaption class="muted">{{ credit(item.photo) }}</figcaption>
 </figure>
 {% endif %}
@@ -26,6 +26,6 @@
 
 {% macro thumb(item, folder='species') %}
 {% if item.photo %}
-<img class="species-thumb" src="{{ static(folder ~ '/' ~ item.photo.file) }}" alt="" loading="lazy">
+<img class="species-thumb" src="{{ catalogue_asset(folder ~ '/' ~ item.photo.file) }}" alt="" loading="lazy">
 {% endif %}
 {% endmacro %}

@@ -17,7 +17,7 @@
       {% if cover %}
       <img src="{{ path('media_thumb', document_id=cover) }}" alt="{{ _('Photo of %(name)s', name=animal.name or animal.uid) }}">
       {% elif species and species.photo %}
-      <img src="{{ static('species/' ~ species.photo.file) }}" alt="">
+      <img src="{{ catalogue_asset('species/' ~ species.photo.file) }}" alt="">
       {% else %}
       <span class="portrait-empty">{{ icon("animals", 36) }}</span>
       {% endif %}

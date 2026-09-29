@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.0.68
+
+**Česky**
+
+- **Katalog jako samostatný verzovaný balíček.** Druhy, krmná zvířata,
+  rostliny, substráty, směsi, karty doplňků a všechny fotky a kresby
+  jsou teď v samostatné složce `herpkeeper/catalogue` s vlastním
+  manifestem, verzí a změnovým logem. Katalog má verzi 1.0.0 a licenci
+  Apache-2.0; fotky si nechávají vlastní licence. Stejný katalog tak
+  mohou používat i jiné aplikace, například budoucí web nebo mobil.
+- **Kontrola při startu.** Add-on katalog před načtením zkontroluje
+  podle manifestu: neznámý formát, chybějící soubor nebo soubor navíc
+  zastaví seed dřív, než se cokoli zapíše.
+- **Balíček pro jiné aplikace.** Příkaz `python -m app.catalogue_bundle`
+  vytvoří `herpkeeper-catalogue-<verze>.zip`: celý katalog v jednom
+  `catalogue.json`, původní YAML a obrázky. Ze stejného katalogu vznikne
+  vždy bajtově stejný soubor.
+- **Verze katalogu na obrazovce.** Verzi ukazuje stránka Katalog i Tvoje
+  data a export si ji zapíše do svého manifestu.
+
+**English**
+
+- **The catalogue as a versioned package of its own.** Species, feeder
+  animals, plants, substrates, mixes, supplement cards and all
+  photographs and drawings now live in their own folder,
+  `herpkeeper/catalogue`, with a manifest, a version and a changelog.
+  The catalogue is at version 1.0.0 under the Apache-2.0 licence; the
+  photographs keep their own licences. Other apps, such as a future web
+  or phone app, can use the same catalogue.
+- **Checked at start.** The add-on checks the catalogue against its
+  manifest before loading it: an unknown format, a missing file or an
+  extra one stops the seed before anything is written.
+- **A bundle for other apps.** `python -m app.catalogue_bundle` writes
+  `herpkeeper-catalogue-<version>.zip`: the whole catalogue in one
+  `catalogue.json`, with the original YAML and the pictures. The same
+  catalogue always gives the same bytes.
+- **The catalogue version on screen.** The Catalogue page and Your data
+  show the version, and an export writes it into its manifest.
+
 ## 0.0.67
 
 **Česky**

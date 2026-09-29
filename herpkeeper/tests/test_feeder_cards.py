@@ -276,7 +276,7 @@ def test_the_feeder_list_is_shelved_by_food_group(build_client: ClientFactory) -
     assert page.status_code == HTTPStatus.OK
     shelves = re.findall(r'<section class="feeder-shelf" id="feeders-([a-z_]+)">', page.text)
     assert shelves == ["rodent", "insect_soft", "insect_hard"]
-    assert 'src="/static/feeders/mus_musculus.webp' in page.text
+    assert 'src="/catalogue-assets/feeders/mus_musculus.webp' in page.text
     assert "Bought in batches" in page.text
 
 

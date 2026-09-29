@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 19:39+0000\n"
+"POT-Creation-Date: 2026-09-29 22:09+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -2302,6 +2302,10 @@ msgid ""
 " them."
 msgstr "Co add-on ví o zvířatech, která chováš, a o tom, čím je krmíš."
 
+#, python-format
+msgid "Catalogue %(version)s"
+msgstr "Katalog %(version)s"
+
 msgid "Kept animals"
 msgstr "Chovaná zvířata"
 
@@ -3187,6 +3191,10 @@ msgid ""
 msgstr ""
 "Všechno, co doplněk uchovává, v jednom souboru, který otevřeš v "
 "tabulkovém procesoru nebo vrátíš do nové instalace."
+
+#, python-format
+msgid "The catalogue shipped with the add-on is version %(version)s."
+msgstr "Katalog dodaný s doplňkem je ve verzi %(version)s."
 
 #, python-format
 msgid "The export was brought back: %(count)s records."
