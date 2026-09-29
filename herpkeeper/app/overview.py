@@ -22,8 +22,10 @@ from sqlalchemy.orm import Session
 from app import feeders
 from app.backup import last_run, last_success
 from app.breeding import Countdown, countdown, incubating, season_of
+from app.digits import is_whole
 from app.entities import resolve_for_enclosure
 from app.enums import AnimalStatus, EventType, PairingStatus
+from app.events import can_undo
 from app.feeders import SizeStock, SpeciesStock
 from app.ha_client import HomeAssistant, get_client
 from app.models import (
@@ -264,13 +266,46 @@ def build(
     )
 
 
+@dataclass(frozen=True)
+class JustFed:
+    """The feed a round on the overview has just written, while it can be taken back."""
+
+    event: Event
+    animal: Animal
+    taken: bool
+
+
+def just_fed(session: Session, raw: str | None, now: datetime | None = None) -> JustFed | None:
+    """Return the feed the overview was sent back with, if it may still be undone.
+
+    Anything else - another kind of record, one that is too old, one whose
+    animal is gone - shows nothing: the banner offers a way back, and a way
+    back that would be refused is worse than none.
+    """
+    if not is_whole(raw):
+        return None
+    event = session.get(Event, int(str(raw)))
+    if event is None or event.type is not EventType.FEED or event.animal_id is None:
+        return None
+    if not can_undo(event, now):
+        return None
+    animal = session.get(Animal, event.animal_id)
+    if animal is None:
+        return None
+    accepted = (event.payload or {}).get("accepted", True)
+    taken = accepted not in (False, "false", "False", 0, "0")
+    return JustFed(event=event, animal=animal, taken=taken)
+
+
 __all__ = [
     "Due",
+    "JustFed",
     "Overview",
     "Short",
     "Wrong",
     "build",
     "feeder_stock",
     "feeding_due",
+    "just_fed",
     "out_of_range",
 ]

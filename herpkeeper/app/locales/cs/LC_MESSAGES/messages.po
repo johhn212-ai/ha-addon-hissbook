@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 06:23+0000\n"
+"POT-Creation-Date: 2026-09-29 06:24+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1102,6 +1102,20 @@ msgid "All animals"
 msgstr "Všechna zvířata"
 
 #, python-format
+msgid "Fed: %(animal)s"
+msgstr "Nakrmeno: %(animal)s"
+
+#, python-format
+msgid "Refused: %(animal)s"
+msgstr "Odmítl: %(animal)s"
+
+msgid "Take it back"
+msgstr "Vrátit zpět"
+
+msgid "Taken back."
+msgstr "Vráceno zpět."
+
+#, python-format
 msgid "%(count)s day late"
 msgid_plural "%(count)s days late"
 msgstr[0] "%(count)s den po termínu"
@@ -1113,6 +1127,9 @@ msgstr "dnes"
 
 msgid "Fed"
 msgstr "Nakrmeno"
+
+msgid "Refused"
+msgstr "Odmítl"
 
 msgid "Nothing is due today."
 msgstr "Dnes nic nečeká."
@@ -3945,12 +3962,6 @@ msgstr "Zapsáno: %(what)s"
 
 msgid "Undo"
 msgstr "Vrátit"
-
-msgid "Taken back."
-msgstr "Vráceno zpět."
-
-msgid "Refused"
-msgstr "Odmítl"
 
 msgid "Stool"
 msgstr "Trus"

@@ -42,6 +42,10 @@ are, not by what the browser calls them.
 When the share is not reachable the card still works: the gallery says so and the
 upload is refused with a message instead of an error page.
 
+## Feeding a round
+
+The overview's **To feed** list has **Fed** and **Refused** on every row. A tap records the staple feed, offered the way it was last time, and brings you back to the list with the entry you just made and **Take it back** above it; the animal you fed drops off the list, so a round is done without leaving the overview. The details — what exactly, how many, from which litter — are on the animal's own page.
+
 ## Where an animal lives
 
 Every move is written down: which place, when, and why — arrival, a grow out, a
