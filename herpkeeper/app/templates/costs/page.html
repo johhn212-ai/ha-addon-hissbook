@@ -114,7 +114,7 @@
   <section class="panel">
     <h2>{{ _("Expenses") }}</h2>
     {% if book.expenses or book.purchases %}
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Expenses') }}">
     <table class="table">
       <tbody>
         {% for expense in book.expenses %}

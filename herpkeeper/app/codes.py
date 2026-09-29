@@ -85,7 +85,8 @@ def qr_svg(text: str) -> str:
 
     The colour lives in the stylesheet, like every other drawing here, so that
     the same markup is a black label on paper and a legible one on a dark
-    screen.
+    screen. The drawing is hidden from screen readers: it says in squares what
+    the label beside it says in words.
     """
     code = segno.make(text, error=ERROR_LEVEL)
     buffer = io.BytesIO()
@@ -107,7 +108,7 @@ def qr_svg(text: str) -> str:
     markup = markup.replace(' stroke="#000"', "", 1)
     return markup.replace(
         f'<svg width="{width}" height="{width}">',
-        f'<svg viewBox="0 0 {width} {width}" role="img">',
+        f'<svg viewBox="0 0 {width} {width}" aria-hidden="true" focusable="false">',
         1,
     )
 

@@ -208,7 +208,8 @@
   --raised: #f1eee6;
   --line: #e2ddd1;
   --fg: #1b2224;
-  --fg-muted: #656f6d;
+  /* 5.2:1 on the raised ground a chip or a label sits on, not 4.47:1. */
+  --fg-muted: #5b6563;
   --sand: #96620f;
   --sand-solid: #2e3a33;
   --sand-ink: #f6f4ef;
@@ -662,7 +663,9 @@ body {
 .page-head h1 { margin: 0.15rem 0 0; }
 
 .crumb { margin: 0; font-size: 0.85rem; }
-.crumb a { color: var(--fg-muted); text-decoration: none; }
+/* A crumb is a link among plain words, so it is underlined, not told apart by colour alone. */
+.crumb a { color: var(--fg-muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+.crumb a:hover { text-decoration-color: currentColor; }
 .crumb .sep { color: var(--line); }
 
 .subtitle {
@@ -1122,19 +1125,20 @@ body {
 .tap-row .field > input,
 .tap-row .field > select { max-width: 100%; }
 .tap-row .button { min-height: 44px; }
-/* A labelled box in a quick-log row: the label is the frame, its words sit on
-   top and the value is typed into the rest of it, so the box is as wide as
-   the frame rather than the few characters a bare input is by default. */
-.tap-row label.field {
+/* A labelled box (the quick log, pairings, the calculator): the label is the
+   frame, its words sit on top and the value is typed into the rest of it, so
+   the box is as wide as the frame rather than the few characters a bare input
+   or select is by default. */
+label.field {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
   padding: 0.35rem 0.75rem;
 }
-.tap-row label.field:focus-within { border-color: var(--jade); outline: 2px solid var(--jade); outline-offset: -1px; }
-.tap-row label.field > span { font-size: 0.75rem; color: var(--fg-muted); }
-.tap-row label.field > input,
-.tap-row label.field > select {
+label.field:focus-within { border-color: var(--jade); outline: 2px solid var(--jade); outline-offset: -1px; }
+label.field > span { font-size: 0.75rem; color: var(--fg-muted); }
+label.field > input,
+label.field > select {
   width: 100%;
   min-height: 1.75rem;
   padding: 0;
@@ -1672,6 +1676,8 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 /* A table wider than a phone scrolls inside its panel rather than widening
    the page; the plan's five columns do not fit 390 px. */
 .table-wrap { overflow-x: auto; }
+/* A table that scrolls sideways takes the keyboard's focus, so it can be scrolled without a mouse. */
+.table-wrap:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: var(--radius-small); }
 
 /* The housing guide. Steps across the top, the form on the left and the
    drawing beside it, kept in view while the figures change. On a phone the
