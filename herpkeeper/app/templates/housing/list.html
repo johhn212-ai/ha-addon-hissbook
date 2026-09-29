@@ -12,9 +12,10 @@
     </p>
   </div>
   <div class="actions">
+    <a class="button" href="{{ path('housing_new') }}">{{ _("New housing") }}</a>
     <form class="upload" method="post" action="{{ path('housing_upload') }}" enctype="multipart/form-data">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <label class="button" for="document">{{ _("Choose a description…") }}</label>
+      <label class="button ghost" for="document">{{ _("Choose a description…") }}</label>
       <input id="document" type="file" name="document" accept=".yaml,.yml,text/yaml,application/x-yaml"
              onchange="this.form.submit()">
       <noscript><button class="button" type="submit">{{ _("Read it in") }}</button></noscript>
@@ -125,6 +126,7 @@
 <div class="empty">
   <p class="empty-title">{{ _("Nothing is described yet") }}</p>
   <p class="muted">{{ _("Choose the description above and it is read in at once. It can also be left at %(path)s on the share.", path=document_path) }}</p>
+  <p class="muted"><a class="button" href="{{ path('housing_new') }}">{{ _("Build it with the guide") }}</a></p>
 </div>
 {% endif %}
 {% endblock %}

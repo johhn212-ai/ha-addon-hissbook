@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.38\n"
+"Project-Id-Version: HerpKeeper 0.0.40\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 23:23+0000\n"
+"POT-Creation-Date: 2026-09-29 06:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,6 +150,20 @@ msgid "Only a terrarium or an incubator compartment can hold an enclosure."
 msgstr ""
 
 msgid "A compartment for animals has to hold something."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The levels need {needed} mm but the inside is {available} mm tall: "
+"{missing} mm short."
+msgstr ""
+
+#, python-brace-format
+msgid "The tub is {tub} mm wide but a column is only {column} mm."
+msgstr ""
+
+#, python-brace-format
+msgid "The tub is {tub} mm tall but a shelf leaves only {clear} mm above it."
 msgstr ""
 
 msgid "Breeding"
@@ -2776,6 +2790,9 @@ msgstr ""
 msgid "%(occupied)s of %(places)s places taken"
 msgstr ""
 
+msgid "New housing"
+msgstr ""
+
 msgid "Choose a description…"
 msgstr ""
 
@@ -2852,6 +2869,38 @@ msgstr ""
 msgid ""
 "Choose the description above and it is read in at once. It can also be "
 "left at %(path)s on the share."
+msgstr ""
+
+msgid "Build it with the guide"
+msgstr ""
+
+msgid ""
+"Pick what you are building. The guide draws it to scale as you type and "
+"creates every compartment and box in one go."
+msgstr ""
+
+msgid "Cabinet with compartments"
+msgstr ""
+
+msgid ""
+"Boards cut into levels one above the other; each level holds a terrarium,"
+" a rack of tubs, an incubator or the technology."
+msgstr ""
+
+msgid "Rack of tubs"
+msgstr ""
+
+msgid ""
+"Shelves times columns of tubs. Every tub gets a code like R2-1A and a "
+"card of its own for sensors and upkeep."
+msgstr ""
+
+msgid "Terrarium on its own"
+msgstr ""
+
+msgid ""
+"One place with a floor of its own: a terrarium on a stand, an incubator "
+"or a quarantine box."
 msgstr ""
 
 msgid "The grid"
@@ -2990,6 +3039,208 @@ msgid "Column label"
 msgstr ""
 
 msgid "Add column"
+msgstr ""
+
+msgid "New cabinet"
+msgstr ""
+
+msgid "New rack"
+msgstr ""
+
+msgid "New terrarium"
+msgstr ""
+
+msgid "How the boxes are coded"
+msgstr ""
+
+msgid ""
+"Whole millimetres, as on the joinery drawing. The drawing follows every "
+"figure; nothing is saved until you create it."
+msgstr ""
+
+msgid ""
+"The outside of the cabinet. Panels and plinth are taken off to get the "
+"inside."
+msgstr ""
+
+msgid "Inner depth of a terrarium in mm"
+msgstr ""
+
+msgid ""
+"Measured inside, glass to back wall. Given, it becomes the floor of every"
+" terrarium and incubator here."
+msgstr ""
+
+msgid ""
+"A rack is as tall as its shelves and as wide as its columns and the "
+"dividers between them."
+msgstr ""
+
+msgid "Width of a column in mm"
+msgstr ""
+
+msgid "From the top of one shelf to the top of the next."
+msgstr ""
+
+msgid "Shelf in mm"
+msgstr ""
+
+msgid "The floor the animal lives on, measured inside."
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid ""
+"From the bottom up, the way it is built. Each level spans the whole "
+"inside; a board as thick as the panels goes between two levels. A rack "
+"level is filled with a rack of tubs made of the same boards."
+msgstr ""
+
+msgid ""
+"An empty height leaves the row out. A level without a name is named after"
+" the cabinet and its number, like S2-1."
+msgstr ""
+
+msgid "+ Add a level"
+msgstr ""
+
+msgid "Boxes"
+msgstr ""
+
+msgid ""
+"Every position gets a box of its own. Pick the tub from the catalogue, "
+"give its size, or leave it for later."
+msgstr ""
+
+msgid "Name and room"
+msgstr ""
+
+msgid "Short, because the box codes are made from it."
+msgstr ""
+
+msgid "The name on the card and on the label."
+msgstr ""
+
+msgid "Room"
+msgstr ""
+
+msgid "Or a new room"
+msgstr ""
+
+msgid "Redraw"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+#, python-format
+msgid ""
+"A cabinet needs at least one level and at most %(high)s. Give each level "
+"its height."
+msgstr ""
+
+msgid "Every level needs what it holds and a height of at least 50 mm."
+msgstr ""
+
+#, python-format
+msgid ""
+"A rack level has 1 to %(shelves)s shelves and 1 to %(columns)s columns. "
+"Its shelves come out more than a board and at most 1000 mm apart, and "
+"every column at least 20 mm wide."
+msgstr ""
+
+#, python-format
+msgid ""
+"A level name has no slashes; a rack name is at most 32 characters: "
+"%(names)s"
+msgstr ""
+
+#, python-format
+msgid "Two parts of the plan would share a name: %(names)s"
+msgstr ""
+
+#, python-format
+msgid "These names are already used elsewhere in the housing: %(names)s"
+msgstr ""
+
+msgid "Pick a room from the list, or name a new one."
+msgstr ""
+
+msgid "Pick how the boxes are coded."
+msgstr ""
+
+#, python-format
+msgid "A rack has between 1 and %(high)s columns."
+msgstr ""
+
+msgid "Give the floor: both sides in whole millimetres, between 20 and 5000."
+msgstr ""
+
+msgid "The inner depth is between 20 and 5000 mm and no deeper than the cabinet."
+msgstr ""
+
+msgid "mm"
+msgstr ""
+
+msgid "automatic"
+msgstr ""
+
+msgid "shelves"
+msgstr ""
+
+msgid "columns"
+msgstr ""
+
+msgid "Remove this level"
+msgstr ""
+
+msgid "Check and create"
+msgstr ""
+
+#, python-format
+msgid "Preview of %(name)s"
+msgstr ""
+
+msgid "Outside"
+msgstr ""
+
+msgid "Inside"
+msgstr ""
+
+msgid "Places for animals"
+msgstr ""
+
+msgid "Left at the top"
+msgstr ""
+
+msgid "Will be created, top to bottom"
+msgstr ""
+
+#, python-format
+msgid "each %(width)s × %(height)s mm"
+msgstr ""
+
+#, python-format
+msgid "floor %(width)s × %(depth)s mm"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Codes"
+msgstr ""
+
+msgid "Clear height of a box"
+msgstr ""
+
+msgid "Floor"
+msgstr ""
+
+msgid "After creating, its card opens: attach sensors there and print the labels."
+msgstr ""
+
+msgid "Steps of the guide"
 msgstr ""
 
 msgid "An animal cannot be paired with itself."

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}{% if kind.value == 'cabinet' %}{{ _("New cabinet") }}{% elif kind.value == 'rack' %}{{ _("New rack") }}{% else %}{{ _("New terrarium") }}{% endif %} · HerpKeeper{% endblock %}
+
+{% block content %}
+{% macro number(name, label, low, high, required=true, hint=none) %}
+<label class="field-row">
+  <span>{{ label }}</span>
+  <input class="field" type="number" name="{{ name }}" inputmode="numeric" min="{{ low }}" max="{{ high }}"
+         value="{{ values[name] }}"{% if required %} required{% endif %}>
+  {% if hint %}<small class="hint">{{ hint }}</small>{% endif %}
+</label>
+{% endmacro %}
+
+{% macro pattern_choice() %}
+<fieldset class="choice">
+  <legend>{{ _("How the boxes are coded") }}</legend>
+  {% for pattern in patterns %}
+  <label class="chip toggle{% if values.pattern == pattern.value %} on{% endif %}">
+    <input type="radio" name="pattern" value="{{ pattern.value }}"{% if values.pattern == pattern.value %} checked{% endif %}>
+    {% if pattern.value == '1A' %}1A · 1B · 2A{% elif pattern.value == 'A1' %}A1 · B1 · A2{% else %}1-1 · 1-2 · 2-1{% endif %}
+  </label>
+  {% endfor %}
+</fieldset>
+{% endmacro %}
+
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('housing_new') }}">{{ _("New housing") }}</a>
+    </p>
+    <h1>{% if kind.value == 'cabinet' %}{{ _("New cabinet") }}{% elif kind.value == 'rack' %}{{ _("New rack") }}{% else %}{{ _("New terrarium") }}{% endif %}</h1>
+    <p class="muted">{{ _("Whole millimetres, as on the joinery drawing. The drawing follows every figure; nothing is saved until you create it.") }}</p>
+  </div>
+</div>
+
+{% with current = 2 %}{% include "housing/wizard_steps.html" %}{% endwith %}
+
+<form class="wizard" method="post" action="{{ path('housing_new_save', kind=kind.value) }}"
+      data-wizard data-preview-url="{{ path('housing_new_preview', kind=kind.value) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <div class="wizard-form">
+    <section class="panel" id="size">
+      <h2><span class="step-no">2</span>{{ _("Size") }}</h2>
+      {% if kind.value == 'cabinet' %}
+      <p class="muted">{{ _("The outside of the cabinet. Panels and plinth are taken off to get the inside.") }}</p>
+      <div class="grid">
+        {{ number('width_mm', _("Outside width in mm"), 100, 10000) }}
+        {{ number('height_mm', _("Outside height in mm"), 100, 5000) }}
+        {{ number('depth_front_mm', _("Depth at the front in mm"), 50, 2000, required=false) }}
+        {{ number('panel_mm', _("Panel in mm"), 0, 100) }}
+        {{ number('plinth_mm', _("Plinth in mm"), 0, 500) }}
+        {{ number('inner_depth_mm', _("Inner depth of a terrarium in mm"), 20, 5000, required=false, hint=_("Measured inside, glass to back wall. Given, it becomes the floor of every terrarium and incubator here.")) }}
+      </div>
+      {% elif kind.value == 'rack' %}
+      <p class="muted">{{ _("A rack is as tall as its shelves and as wide as its columns and the dividers between them.") }}</p>
+      <div class="grid">
+        {{ number('shelf_count', _("Shelves"), 1, max_shelves) }}
+        {{ number('column_count', _("Columns"), 1, max_columns) }}
+        {{ number('width_mm', _("Width of a column in mm"), 20, 2000) }}
+        {{ number('shelf_pitch_mm', _("Shelf pitch in mm"), 10, 1000, hint=_("From the top of one shelf to the top of the next.")) }}
+        {{ number('shelf_thickness_mm', _("Shelf in mm"), 0, 100) }}
+        {{ number('divider_mm', _("Divider in mm"), 0, 100) }}
+      </div>
+      {% else %}
+      <p class="muted">{{ _("The floor the animal lives on, measured inside.") }}</p>
+      <div class="grid">
+        <label class="field-row">
+          <span>{{ _("Kind of place") }}</span>
+          <select class="field" name="kind">
+            {% for item in place_kinds %}
+            <option value="{{ item.value }}"{% if values.kind == item.value %} selected{% endif %}>{{ enclosure_kind_label(item) }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {{ number('floor_width_mm', _("Floor width in mm"), 20, 5000) }}
+        {{ number('floor_depth_mm', _("Floor depth in mm"), 20, 5000) }}
+      </div>
+      {% endif %}
+    </section>
+
+    {% if kind.value == 'cabinet' %}
+    <section class="panel" id="layout">
+      <h2><span class="step-no">3</span>{{ _("Layout") }}</h2>
+      <p class="muted">{{ _("From the bottom up, the way it is built. Each level spans the whole inside; a board as thick as the panels goes between two levels. A rack level is filled with a rack of tubs made of the same boards.") }}</p>
+      <div class="level-head" aria-hidden="true">
+        <span>#</span><span>{{ _("What it holds") }}</span><span>{{ _("Height in mm") }}</span><span>{{ _("Name") }}</span><span>{{ _("Shelves") }}</span><span>{{ _("Columns") }}</span><span></span>
+      </div>
+      <ol class="level-rows" data-level-rows>
+        {% for row in levels + [{'kind': 'terrarium', 'height_mm': '', 'label': '', 'shelves': '', 'columns': ''}] %}
+        {% include "housing/wizard_level.html" %}
+        {% endfor %}
+      </ol>
+      <template data-level-template>
+        {% with row = {'kind': 'terrarium', 'height_mm': '', 'label': '', 'shelves': '', 'columns': ''} %}
+        {% include "housing/wizard_level.html" %}
+        {% endwith %}
+      </template>
+      <p class="muted small">{{ _("An empty height leaves the row out. A level without a name is named after the cabinet and its number, like S2-1.") }}</p>
+      <button class="button ghost" type="button" data-add-level hidden>{{ _("+ Add a level") }}</button>
+      {{ pattern_choice() }}
+    </section>
+    {% elif kind.value == 'rack' %}
+    <section class="panel" id="layout">
+      <h2><span class="step-no">3</span>{{ _("Boxes") }}</h2>
+      <p class="muted">{{ _("Every position gets a box of its own. Pick the tub from the catalogue, give its size, or leave it for later.") }}</p>
+      <div class="grid">
+        <label class="field-row">
+          <span>{{ _("Tub from the catalogue") }}</span>
+          <select class="field" name="box_model_id">
+            <option value="">{{ _("None") }}</option>
+            {% for model in box_models %}
+            <option value="{{ model.id }}"{% if values.box_model_id == model.id|string %} selected{% endif %}>{{ model.vendor ~ ' ' if model.vendor else '' }}{{ model.name }} · {{ model.width_mm }} × {{ model.depth_mm }} × {{ model.height_mm }} mm</option>
+            {% endfor %}
+          </select>
+        </label>
+        {{ number('box_width_mm', _("Tub width in mm"), 20, 2000, required=false) }}
+        {{ number('box_depth_mm', _("Tub depth in mm"), 20, 2000, required=false) }}
+        {{ number('box_height_mm', _("Tub height in mm"), 20, 2000, required=false) }}
+      </div>
+      {{ pattern_choice() }}
+    </section>
+    {% endif %}
+
+    <section class="panel" id="naming">
+      <h2><span class="step-no">{{ 4 if kind.value != 'place' else 3 }}</span>{{ _("Name and room") }}</h2>
+      <div class="grid">
+        <label class="field-row">
+          <span>{{ _("Name") }}</span>
+          <input class="field" type="text" name="name" maxlength="{{ 64 if kind.value == 'place' else 32 }}" required value="{{ values.name }}">
+          <small class="hint">{{ _("Short, because the box codes are made from it.") if kind.value != 'place' else _("The name on the card and on the label.") }}</small>
+        </label>
+        {% if kind.value != 'place' %}
+        <label class="field-row">
+          <span>{{ _("Label") }}</span>
+          <input class="field" type="text" name="label" maxlength="64" value="{{ values.label }}">
+        </label>
+        {% endif %}
+        <label class="field-row">
+          <span>{{ _("Room") }}</span>
+          <select class="field" name="room_id">
+            <option value="">{{ _("None") }}</option>
+            {% for room in rooms %}
+            <option value="{{ room.id }}"{% if values.room_id == room.id|string %} selected{% endif %}>{{ room.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field-row">
+          <span>{{ _("Or a new room") }}</span>
+          <input class="field" type="text" name="new_room" maxlength="64" value="{{ values.new_room }}">
+        </label>
+        {% if kind.value != 'place' %}
+        <label class="field-row">
+          <span>{{ _("Where it stands") }}</span>
+          <input class="field" type="text" name="location" maxlength="128" value="{{ values.location }}">
+        </label>
+        {% endif %}
+      </div>
+      <label class="field-row">
+        <span>{{ _("Notes") }}</span>
+        <textarea class="field" name="notes" rows="2" maxlength="2000">{{ values.notes }}</textarea>
+      </label>
+    </section>
+  </div>
+
+  <aside class="wizard-side" id="check">
+    <div data-wizard-preview aria-live="polite">
+      {% include "housing/wizard_preview.html" %}
+    </div>
+    <div class="form-actions">
+      {# The first button is what Enter presses: it redraws, it never creates. #}
+      <button class="button ghost" type="submit" name="action" value="preview">{{ _("Redraw") }}</button>
+      <button class="button" type="submit" name="action" value="create">{{ _("Create") }}</button>
+    </div>
+  </aside>
+</form>
+<script src="{{ static('housing_wizard.js') }}" defer></script>
+{% endblock %}

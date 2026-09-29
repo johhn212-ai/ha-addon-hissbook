@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("New housing") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('housing_list') }}">{{ _("Housing") }}</a></p>
+    <h1>{{ _("New housing") }}</h1>
+    <p class="muted">{{ _("Pick what you are building. The guide draws it to scale as you type and creates every compartment and box in one go.") }}</p>
+  </div>
+</div>
+
+{% with current = 1 %}{% include "housing/wizard_steps.html" %}{% endwith %}
+
+<ul class="kind-cards">
+  <li>
+    <a class="kind-card" href="{{ path('housing_new_kind', kind='cabinet') }}">
+      <svg class="kind-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM5 9h14M5 15h14"/></svg>
+      <strong>{{ _("Cabinet with compartments") }}</strong>
+      <span>{{ _("Boards cut into levels one above the other; each level holds a terrarium, a rack of tubs, an incubator or the technology.") }}</span>
+    </a>
+  </li>
+  <li>
+    <a class="kind-card" href="{{ path('housing_new_kind', kind='rack') }}">
+      <svg class="kind-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M15 4v16"/></svg>
+      <strong>{{ _("Rack of tubs") }}</strong>
+      <span>{{ _("Shelves times columns of tubs. Every tub gets a code like R2-1A and a card of its own for sensors and upkeep.") }}</span>
+    </a>
+  </li>
+  <li>
+    <a class="kind-card" href="{{ path('housing_new_kind', kind='place') }}">
+      <svg class="kind-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3zM3 12h18M7 5h10"/></svg>
+      <strong>{{ _("Terrarium on its own") }}</strong>
+      <span>{{ _("One place with a floor of its own: a terrarium on a stand, an incubator or a quarantine box.") }}</span>
+    </a>
+  </li>
+</ul>
+{% endblock %}

@@ -1,0 +1,32 @@
+{# The five steps of the guide. The first is a page of its own; the other four
+   are the parts of one form, shown together and linked as anchors, so a
+   keeper jumps between them instead of paging back and forth. #}
+{% set on_form = current > 1 %}
+{% if on_form and kind.value == 'place' %}
+{% set step_names = [_("What"), _("Size"), _("Name and room"), _("Check and create")] %}
+{% set anchors = ['', '#size', '#naming', '#check'] %}
+{% else %}
+{% set step_names = [
+  _("What"),
+  _("Size"),
+  _("Boxes") if on_form and kind.value == 'rack' else _("Layout"),
+  _("Name and room"),
+  _("Check and create"),
+] %}
+{% set anchors = ['', '#size', '#layout', '#naming', '#check'] %}
+{% endif %}
+<nav class="wizard-steps" aria-label="{{ _('Steps of the guide') }}">
+  <ol>
+    {% for name in step_names %}
+    {% if loop.index == 1 and on_form %}
+    <li class="done"><a class="step" href="{{ path('housing_new') }}"><span class="dot">✓</span><span class="name">{{ name }}</span></a></li>
+    {% elif loop.index == 1 %}
+    <li class="here" aria-current="step"><span class="step"><span class="dot">1</span><span class="name">{{ name }}</span></span></li>
+    {% elif on_form %}
+    <li class="here"><a class="step" href="{{ anchors[loop.index0] }}"><span class="dot">{{ loop.index }}</span><span class="name">{{ name }}</span></a></li>
+    {% else %}
+    <li><span class="step"><span class="dot">{{ loop.index }}</span><span class="name">{{ name }}</span></span></li>
+    {% endif %}
+    {% endfor %}
+  </ol>
+</nav>

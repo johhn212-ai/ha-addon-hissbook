@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 23:23+0000\n"
+"POT-Creation-Date: 2026-09-29 06:23+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -156,6 +156,22 @@ msgstr "Umístění může nést jen přihrádka typu terárium nebo inkubátor.
 
 msgid "A compartment for animals has to hold something."
 msgstr "Přihrádka pro zvířata musí něco obsahovat."
+
+#, python-brace-format
+msgid ""
+"The levels need {needed} mm but the inside is {available} mm tall: "
+"{missing} mm short."
+msgstr ""
+"Patra potřebují {needed} mm, ale vnitřek je vysoký {available} mm: chybí "
+"{missing} mm."
+
+#, python-brace-format
+msgid "The tub is {tub} mm wide but a column is only {column} mm."
+msgstr "Vana je široká {tub} mm, ale sloupec má jen {column} mm."
+
+#, python-brace-format
+msgid "The tub is {tub} mm tall but a shelf leaves only {clear} mm above it."
+msgstr "Vana je vysoká {tub} mm, ale police nad ní nechává jen {clear} mm."
 
 msgid "Breeding"
 msgstr "Chovné"
@@ -2346,7 +2362,7 @@ msgid "%(count)s animal has no size worked out and is not counted above."
 msgid_plural "%(count)s animals have no size worked out and are not counted above."
 msgstr[0] "%(count)s zvíře nemá určenou velikost kořisti a výš se nepočítá."
 msgstr[1] "%(count)s zvířata nemají určenou velikost kořisti a výš se nepočítají."
-msgstr[2] "%(count)s zvířat nemá určenou velikost kořisti a výš se nepočítají."
+msgstr[2] "%(count)s zvířat nemá určenou velikost kořisti a výš se nepočítá."
 
 #, python-format
 msgid ""
@@ -2912,6 +2928,9 @@ msgstr "Kdo tu byl dřív"
 msgid "%(occupied)s of %(places)s places taken"
 msgstr "obsazeno %(occupied)s ze %(places)s míst"
 
+msgid "New housing"
+msgstr "Nové umístění"
+
 msgid "Choose a description…"
 msgstr "Vybrat popis…"
 
@@ -2998,6 +3017,46 @@ msgid ""
 msgstr ""
 "Vyber popis nahoře a rovnou se načte. Nebo ho můžeš nechat ležet na "
 "sdíleném úložišti v %(path)s."
+
+msgid "Build it with the guide"
+msgstr "Postavit průvodcem"
+
+msgid ""
+"Pick what you are building. The guide draws it to scale as you type and "
+"creates every compartment and box in one go."
+msgstr ""
+"Vyberte, co stavíte. Průvodce to kreslí v měřítku už při psaní a všechny "
+"přihrádky a boxy založí najednou."
+
+msgid "Cabinet with compartments"
+msgstr "Skříň s přihrádkami"
+
+msgid ""
+"Boards cut into levels one above the other; each level holds a terrarium,"
+" a rack of tubs, an incubator or the technology."
+msgstr ""
+"Skříň z desek rozdělená na patra nad sebou; v patře je terárium, rack s "
+"vanami, inkubátor nebo technika."
+
+msgid "Rack of tubs"
+msgstr "Rack s vanami"
+
+msgid ""
+"Shelves times columns of tubs. Every tub gets a code like R2-1A and a "
+"card of its own for sensors and upkeep."
+msgstr ""
+"Police krát sloupce van. Každá vana dostane kód jako R2-1A a vlastní "
+"kartu pro čidla a údržbu."
+
+msgid "Terrarium on its own"
+msgstr "Samostatné terárium"
+
+msgid ""
+"One place with a floor of its own: a terrarium on a stand, an incubator "
+"or a quarantine box."
+msgstr ""
+"Jedno místo s vlastní podlahou: terárium na stojanu, inkubátor nebo "
+"karanténní box."
 
 msgid "The grid"
 msgstr "Mřížka"
@@ -3144,6 +3203,228 @@ msgstr "Popisek sloupce"
 
 msgid "Add column"
 msgstr "Přidat sloupec"
+
+msgid "New cabinet"
+msgstr "Nová skříň"
+
+msgid "New rack"
+msgstr "Nový rack"
+
+msgid "New terrarium"
+msgstr "Nové terárium"
+
+msgid "How the boxes are coded"
+msgstr "Jak se boxy označí"
+
+msgid ""
+"Whole millimetres, as on the joinery drawing. The drawing follows every "
+"figure; nothing is saved until you create it."
+msgstr ""
+"Celé milimetry jako na truhlářském výkresu. Výkres sleduje každé číslo; "
+"nic se neuloží, dokud to nezaložíte."
+
+msgid ""
+"The outside of the cabinet. Panels and plinth are taken off to get the "
+"inside."
+msgstr "Vnější rozměry skříně. Vnitřek je po odečtení bočnic a soklu."
+
+msgid "Inner depth of a terrarium in mm"
+msgstr "Vnitřní hloubka terária v mm"
+
+msgid ""
+"Measured inside, glass to back wall. Given, it becomes the floor of every"
+" terrarium and incubator here."
+msgstr ""
+"Měřeno uvnitř, od skla k zadní stěně. Když ji zadáte, stane se podlahou "
+"každého terária a inkubátoru v této skříni."
+
+msgid ""
+"A rack is as tall as its shelves and as wide as its columns and the "
+"dividers between them."
+msgstr ""
+"Rack je vysoký jako jeho police a široký jako jeho sloupce s přepážkami "
+"mezi nimi."
+
+msgid "Width of a column in mm"
+msgstr "Šířka sloupce v mm"
+
+msgid "From the top of one shelf to the top of the next."
+msgstr "Od horní hrany jedné police k horní hraně další."
+
+msgid "Shelf in mm"
+msgstr "Police v mm"
+
+msgid "The floor the animal lives on, measured inside."
+msgstr "Podlaha, na které zvíře žije, měřená uvnitř."
+
+msgid "Layout"
+msgstr "Rozvržení"
+
+msgid ""
+"From the bottom up, the way it is built. Each level spans the whole "
+"inside; a board as thick as the panels goes between two levels. A rack "
+"level is filled with a rack of tubs made of the same boards."
+msgstr ""
+"Odspodu nahoru, jak se skříň staví. Každé patro zabírá celou vnitřní "
+"šířku; mezi dvěma patry je deska silná jako bočnice. Patro s rackem "
+"vyplní rack s vanami ze stejných desek."
+
+msgid ""
+"An empty height leaves the row out. A level without a name is named after"
+" the cabinet and its number, like S2-1."
+msgstr ""
+"Řádek bez výšky se vynechá. Patro bez názvu dostane název podle skříně a "
+"svého čísla, třeba S2-1."
+
+msgid "+ Add a level"
+msgstr "+ Přidat patro"
+
+msgid "Boxes"
+msgstr "Boxy"
+
+msgid ""
+"Every position gets a box of its own. Pick the tub from the catalogue, "
+"give its size, or leave it for later."
+msgstr ""
+"Každá pozice dostane vlastní box. Vyberte vanu z katalogu, zadejte její "
+"rozměry, nebo to nechte na později."
+
+msgid "Name and room"
+msgstr "Název a místnost"
+
+msgid "Short, because the box codes are made from it."
+msgstr "Krátký, protože se z něj skládají kódy boxů."
+
+msgid "The name on the card and on the label."
+msgstr "Název na kartě a na štítku."
+
+msgid "Room"
+msgstr "Místnost"
+
+msgid "Or a new room"
+msgstr "Nebo nová místnost"
+
+msgid "Redraw"
+msgstr "Překreslit"
+
+msgid "Create"
+msgstr "Založit"
+
+#, python-format
+msgid ""
+"A cabinet needs at least one level and at most %(high)s. Give each level "
+"its height."
+msgstr ""
+"Skříň potřebuje aspoň jedno patro a nejvýš %(high)s. Každému patru "
+"zadejte výšku."
+
+msgid "Every level needs what it holds and a height of at least 50 mm."
+msgstr "Každé patro potřebuje, co obsahuje, a výšku aspoň 50 mm."
+
+#, python-format
+msgid ""
+"A rack level has 1 to %(shelves)s shelves and 1 to %(columns)s columns. "
+"Its shelves come out more than a board and at most 1000 mm apart, and "
+"every column at least 20 mm wide."
+msgstr ""
+"Patro s rackem má 1 až %(shelves)s polic a 1 až %(columns)s sloupců. "
+"Police v něm vyjdou od sebe víc než tloušťku desky a nejvýš 1000 mm a "
+"každý sloupec je široký aspoň 20 mm."
+
+#, python-format
+msgid ""
+"A level name has no slashes; a rack name is at most 32 characters: "
+"%(names)s"
+msgstr ""
+"Název patra nesmí obsahovat lomítka; název racku má nejvýš 32 znaků: "
+"%(names)s"
+
+#, python-format
+msgid "Two parts of the plan would share a name: %(names)s"
+msgstr "Dvě části plánu by měly stejný název: %(names)s"
+
+#, python-format
+msgid "These names are already used elsewhere in the housing: %(names)s"
+msgstr "Tyto názvy už v umístění jinde existují: %(names)s"
+
+msgid "Pick a room from the list, or name a new one."
+msgstr "Vyberte místnost ze seznamu, nebo zadejte novou."
+
+msgid "Pick how the boxes are coded."
+msgstr "Vyberte, jak se boxy označí."
+
+#, python-format
+msgid "A rack has between 1 and %(high)s columns."
+msgstr "Rack má 1 až %(high)s sloupců."
+
+msgid "Give the floor: both sides in whole millimetres, between 20 and 5000."
+msgstr "Zadejte podlahu: obě strany v celých milimetrech, od 20 do 5000."
+
+msgid "The inner depth is between 20 and 5000 mm and no deeper than the cabinet."
+msgstr "Vnitřní hloubka je 20 až 5000 mm a není větší než hloubka skříně."
+
+msgid "mm"
+msgstr "mm"
+
+msgid "automatic"
+msgstr "automaticky"
+
+msgid "shelves"
+msgstr "polic"
+
+msgid "columns"
+msgstr "sloupců"
+
+msgid "Remove this level"
+msgstr "Odebrat toto patro"
+
+msgid "Check and create"
+msgstr "Zkontrolovat a založit"
+
+#, python-format
+msgid "Preview of %(name)s"
+msgstr "Náhled %(name)s"
+
+msgid "Outside"
+msgstr "Zvenku"
+
+msgid "Inside"
+msgstr "Uvnitř"
+
+msgid "Places for animals"
+msgstr "Míst pro zvířata"
+
+msgid "Left at the top"
+msgstr "Nahoře zbývá"
+
+msgid "Will be created, top to bottom"
+msgstr "Založí se, shora dolů"
+
+#, python-format
+msgid "each %(width)s × %(height)s mm"
+msgstr "každý %(width)s × %(height)s mm"
+
+#, python-format
+msgid "floor %(width)s × %(depth)s mm"
+msgstr "podlaha %(width)s × %(depth)s mm"
+
+msgid "Grid"
+msgstr "Mřížka"
+
+msgid "Codes"
+msgstr "Kódy"
+
+msgid "Clear height of a box"
+msgstr "Světlá výška boxu"
+
+msgid "Floor"
+msgstr "Podlaha"
+
+msgid "After creating, its card opens: attach sensors there and print the labels."
+msgstr "Po založení se otevře jeho karta: tam připojíte čidla a vytisknete štítky."
+
+msgid "Steps of the guide"
+msgstr "Kroky průvodce"
 
 msgid "An animal cannot be paired with itself."
 msgstr "Zvíře nejde spárovat samo se sebou."
