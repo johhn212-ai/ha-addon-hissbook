@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Labels of places") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head no-print">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      {% if cabinet %}<span class="sep">/</span><a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a>{% endif %}
+      {% if rack %}<span class="sep">/</span><a href="{{ path('housing_rack', rack_id=rack.id) }}">{{ rack.label or rack.name }}</a>{% endif %}
+    </p>
+    <h1>{{ _("Labels of places") }}</h1>
+    <p class="subtitle">
+      {% trans count=labels|length %}{{ count }} label{% pluralize %}{{ count }} labels{% endtrans %}
+    </p>
+  </div>
+</div>
+
+{% if labels %}
+<p class="muted no-print">{{ _("Print this page and stick each label on its box or terrarium. The code is the place's name; the box beside the animal list reads it back and opens the place's card.") }}</p>
+
+<div class="label-sheet">
+  {% for label in labels %}
+  <div class="label">
+    <div class="label-code">{{ label.svg | safe }}</div>
+    <div class="label-text">
+      <span class="uid">{{ label.place.name }}</span>
+      <span class="label-name">{{ enclosure_kind_label(label.place.kind) }}</span>
+      {% if label.where %}<span class="label-species">{{ label.where }}</span>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty no-print">
+  <p class="empty-title">{{ _("Nothing to print") }}</p>
+  <p class="muted">{{ _("There is no place here yet. Build one with the guide and its labels will be here.") }}</p>
+</div>
+{% endif %}
+{% endblock %}

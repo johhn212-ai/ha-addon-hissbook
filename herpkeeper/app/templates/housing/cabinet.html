@@ -16,6 +16,7 @@
     {% if cabinet.location %}<p class="muted">{{ cabinet.location }}</p>{% endif %}
   </div>
   <div class="actions">
+    <a class="button ghost" href="{{ path('place_labels_sheet') }}?cabinet_id={{ cabinet.id }}">{{ _("Labels of places") }}</a>
     <a class="button ghost" href="{{ path('cabinet_edit', cabinet_id=cabinet.id) }}">{{ _("Change") }}</a>
   </div>
 </div>

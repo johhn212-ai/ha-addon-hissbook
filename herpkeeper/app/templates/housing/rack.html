@@ -20,6 +20,7 @@
     {% if rack.location %}<p class="muted">{{ rack.location }}</p>{% endif %}
   </div>
   <div class="actions">
+    <a class="button ghost" href="{{ path('place_labels_sheet') }}?rack_id={{ rack.id }}">{{ _("Labels of places") }}</a>
     <a class="button ghost" href="{{ path('rack_edit', rack_id=rack.id) }}">{{ _("Change") }}</a>
   </div>
 </div>

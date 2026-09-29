@@ -10,10 +10,11 @@
   {% else %}
   <p class="muted">{{ _("That is not a code from this collection. They look like %(example)sPR-0001.", example=prefix) }}</p>
   {% endif %}
+  <p class="muted">{{ _("The label on a box or a terrarium carries the place's name, like %(example)sT1.", example=prefix) }}</p>
   <form class="scan" method="get" action="{{ path('scan_code') }}">
     <label class="field-row">
       <span>{{ _("Code") }}</span>
-      <input class="field" type="text" name="code" maxlength="32" autofocus
+      <input class="field" type="text" name="code" maxlength="80" autofocus
              placeholder="{{ prefix }}PR-0001" value="{{ typed }}">
     </label>
     <button class="button" type="submit">{{ _("Open") }}</button>
