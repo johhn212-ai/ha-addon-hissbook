@@ -23,7 +23,19 @@ ADDON = APP.parent
 # way are listed apart: "zvířete" is a genitive, "čte" a third person.
 FORMAL = re.compile(r"\b(\w+te|[Vv]aš\w*|[Vv]ám|[Vv]ás|[Vv]ámi|abyste)\b")
 NOT_FORMAL = frozenset(
-    {"zvířete", "čte", "přečte", "načte", "roste", "nedoroste", "kvete", "poté", "dospěte"}
+    {
+        "zvířete",
+        "čte",
+        "přečte",
+        "načte",
+        "roste",
+        "nedoroste",
+        "kvete",
+        "poté",
+        "dospěte",
+        "neroste",
+        "phosphate",
+    }
 )
 
 

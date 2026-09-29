@@ -14,10 +14,46 @@
   </div>
 </div>
 
+{% if removed_product %}
+<div class="inline-error ok" role="status"><span>{{ _("The supplement card was taken away.") }}</span></div>
+{% endif %}
+
 <nav class="jump" aria-label="{{ _('On this page') }}">
+  <a href="#products">{{ _("What to buy") }}</a>
   <a href="#supplements">{{ _("Supplements") }}</a>
   {% for shelf in overview.shelves %}<a href="#food-{{ shelf.group.value }}">{{ food_group_label(shelf.group) }}</a>{% endfor %}
 </nav>
+
+<section class="catalogue-shelf" id="products">
+  <div class="shelf-head">
+    <h2>{{ _("What to buy") }}</h2>
+    <a class="button ghost" href="{{ path('catalogue_product_new') }}">{{ _("Add a supplement card") }}</a>
+  </div>
+  <p class="muted">{{ _("A card for each kind of supplement as it is bought: what it is, for whom, how it is given, what to read on the label and what to watch out for.") }}</p>
+  {% for shelf in shelves %}
+  <h3 class="shelf-topic">{% if shelf.topic %}{{ supplement_topic_label(shelf.topic) }}{% else %}{{ _("Other supplements") }}{% endif %}</h3>
+  <ul class="species-cards compact">
+    {% for product in shelf.products %}
+    <li class="species-card">
+      <a class="species-card-link" href="{{ path('catalogue_product', product_id=product.id) }}">
+        <span class="species-card-photo drawing">
+          {% if product.picture %}
+          <img src="{{ static('supplements/' ~ product.picture) }}" alt="" loading="lazy">
+          {% else %}
+          <span class="species-card-none" aria-hidden="true">{{ local_text(product.name_i18n)[:1] }}</span>
+          {% endif %}
+        </span>
+        <span class="species-card-body">
+          <strong class="species-card-name">{{ local_text(product.name_i18n) }}</strong>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("No supplement card is written down yet.") }}</p>
+  {% endfor %}
+</section>
 
 <section class="panel wide" id="supplements">
   <div class="panel-head">

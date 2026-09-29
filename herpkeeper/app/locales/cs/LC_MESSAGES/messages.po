@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 15:01+0000\n"
+"POT-Creation-Date: 2026-09-29 15:50+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1080,6 +1080,9 @@ msgstr "Každý řádek může mít nejvýš {count} znaků."
 msgid "Choose one of the offered ratings."
 msgstr "Vyber jedno z nabízených hodnocení."
 
+msgid "A supplement card with this code already exists."
+msgstr "Karta doplňku s tímto kódem už existuje."
+
 msgid "Choose one of the offered answers."
 msgstr "Vyber jednu z nabízených odpovědí."
 
@@ -2082,8 +2085,30 @@ msgstr ""
 "potravy z jídelníčků: které druhy ji jedí a jak velkou část jejich "
 "potravy má tvořit. Obojí změníš na kartě druhu."
 
+msgid "The supplement card was taken away."
+msgstr "Karta doplňku je smazaná."
+
+msgid "What to buy"
+msgstr "Co koupit"
+
 msgid "Supplements"
 msgstr "Doplňky"
+
+msgid "Add a supplement card"
+msgstr "Přidat kartu doplňku"
+
+msgid ""
+"A card for each kind of supplement as it is bought: what it is, for whom,"
+" how it is given, what to read on the label and what to watch out for."
+msgstr ""
+"Karta pro každý druh doplňku, jak se kupuje: co to je, pro koho, jak se "
+"podává, co číst na etiketě a na co si dát pozor."
+
+msgid "Other supplements"
+msgstr "Ostatní doplňky"
+
+msgid "No supplement card is written down yet."
+msgstr "Zatím není zapsaná žádná karta doplňku."
 
 msgid ""
 "How often an adult gets it, where the sources say so. The species' card "
@@ -2588,6 +2613,82 @@ msgstr ""
 msgid "No plant is marked as poisonous."
 msgstr "Žádná rostlina není označená jako jedovatá."
 
+#, python-format
+msgid "Drawing: %(name)s"
+msgstr "Kresba: %(name)s"
+
+#, python-format
+msgid "Answers: %(topic)s"
+msgstr "Patří k: %(topic)s"
+
+msgid "Take this supplement card away for good?"
+msgstr "Smazat tuhle kartu doplňku natrvalo?"
+
+msgid "Take this card away"
+msgstr "Smazat kartu"
+
+msgid "For whom"
+msgstr "Pro koho"
+
+msgid "How it is given"
+msgstr "Jak se podává"
+
+msgid "On the label"
+msgstr "Na etiketě"
+
+msgid "Who is told to have it"
+msgstr "Kdo ho má dostávat"
+
+msgid "How it keeps"
+msgstr "Jak ho skladovat"
+
+msgid "All species and supplements"
+msgstr "Všechny druhy a doplňky"
+
+msgid "No species' card suggests it: the sources keep it off routine use."
+msgstr "Žádná karta druhu ho nenabízí: zdroje ho k běžnému používání nedoporučují."
+
+#, python-format
+msgid ""
+"The species whose advice on %(topic)s is to give it, or to give it "
+"depending on the conditions. How often is on each species' card."
+msgstr ""
+"Druhy, kterým se u tématu %(topic)s radí dávat, nebo dávat podle "
+"podmínek. Jak často, najdeš na kartě každého druhu."
+
+msgid "No species' advice asks for it yet."
+msgstr "Zatím ho žádný druh v doporučeních nemá."
+
+msgid "Other cards on the same:"
+msgstr "Další karty ke stejnému tématu:"
+
+msgid ""
+"A kind of supplement as it is bought: what it is, for whom, how it is "
+"given, how it keeps, what to read on the label and what to watch out for."
+msgstr ""
+"Druh doplňku, jak se kupuje: co to je, pro koho, jak se podává, jak ho "
+"skladovat, co číst na etiketě a na co si dát pozor."
+
+msgid "Answers"
+msgstr "Patří k"
+
+msgid "No topic of the species' advice"
+msgstr "K žádnému tématu doporučení"
+
+msgid "Suggested on the cards of"
+msgstr "Nabízet na kartách skupin"
+
+msgid ""
+"A species' card points to the cards of its topic that name its group. "
+"Tick none for a card the sources keep off routine use."
+msgstr ""
+"Karta druhu ukazuje karty svého tématu, které uvádějí jeho skupinu. U "
+"karty, kterou zdroje k běžnému používání nedoporučují, nech nic "
+"nezaškrtnuté."
+
+msgid "One warning per line."
+msgstr "Jedno varování na řádek."
+
 msgid "What it can be kept on"
 msgstr "Na čem se dá chovat"
 
@@ -2741,6 +2842,9 @@ msgstr "Dospělci"
 msgid "Breeding females"
 msgstr "Chovné samice"
 
+msgid "What to buy:"
+msgstr "Co koupit:"
+
 #, python-format
 msgid "%(count)s source"
 msgid_plural "%(count)s sources"
@@ -2811,10 +2915,6 @@ msgid "Substrates"
 msgstr "Substráty"
 
 #, python-format
-msgid "Drawing: %(name)s"
-msgstr "Kresba: %(name)s"
-
-#, python-format
 msgid "For every species: %(rating)s"
 msgstr "Pro všechny druhy: %(rating)s"
 
@@ -2823,6 +2923,13 @@ msgstr "Opravdu substrát nenávratně smazat?"
 
 msgid "Take this substrate away"
 msgstr "Smazat substrát"
+
+#, python-format
+msgid "Lies in %(count)s place"
+msgid_plural "Lies in %(count)s places"
+msgstr[0] "Leží na %(count)s místě"
+msgstr[1] "Leží na %(count)s místech"
+msgstr[2] "Leží na %(count)s místech"
 
 msgid "How the species rate it"
 msgstr "Jak ho hodnotí jednotlivé druhy"
@@ -2878,13 +2985,6 @@ msgstr "Směs je smazaná."
 msgid "Not rated for any species yet"
 msgstr "Zatím ho nehodnotí žádný druh"
 
-#, python-format
-msgid "Lies in %(count)s place"
-msgid_plural "Lies in %(count)s places"
-msgstr[0] "Leží na %(count)s místě"
-msgstr[1] "Leží na %(count)s místech"
-msgstr[2] "Leží na %(count)s místech"
-
 msgid "No substrate is written down yet."
 msgstr "Zatím není zapsaný žádný substrát."
 
@@ -2914,9 +3014,6 @@ msgstr ""
 
 msgid "Answer"
 msgstr "Odpověď"
-
-msgid "How it is given"
-msgstr "Jak se podává"
 
 msgid "Labels of places"
 msgstr "Štítky míst"

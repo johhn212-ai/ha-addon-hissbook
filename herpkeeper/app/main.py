@@ -42,6 +42,7 @@ from app.routers import rack_edit as rack_edit_router
 from app.routers import reminders as reminders_router
 from app.routers import sales as sales_router
 from app.routers import shell as shell_router
+from app.routers import supplement_cards as supplement_cards_router
 from app.routers import upkeep as upkeep_router
 from app.seeding import load_seed
 from app.settings import get_settings
@@ -131,6 +132,7 @@ def create_app() -> FastAPI:
     # /catalogue/plants, and refuse it for not being a number.
     application.include_router(plants_router.router)
     application.include_router(mixes_router.router)
+    application.include_router(supplement_cards_router.router)
     application.include_router(catalogue_router.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])

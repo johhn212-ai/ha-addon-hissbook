@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.63\n"
+"Project-Id-Version: HerpKeeper 0.0.64\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 15:01+0000\n"
+"POT-Creation-Date: 2026-09-29 15:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1067,6 +1067,9 @@ msgstr ""
 msgid "Choose one of the offered ratings."
 msgstr ""
 
+msgid "A supplement card with this code already exists."
+msgstr ""
+
 msgid "Choose one of the offered answers."
 msgstr ""
 
@@ -2017,7 +2020,27 @@ msgid ""
 "food it should be. Both are changed on the species' card."
 msgstr ""
 
+msgid "The supplement card was taken away."
+msgstr ""
+
+msgid "What to buy"
+msgstr ""
+
 msgid "Supplements"
+msgstr ""
+
+msgid "Add a supplement card"
+msgstr ""
+
+msgid ""
+"A card for each kind of supplement as it is bought: what it is, for whom,"
+" how it is given, what to read on the label and what to watch out for."
+msgstr ""
+
+msgid "Other supplements"
+msgstr ""
+
+msgid "No supplement card is written down yet."
 msgstr ""
 
 msgid ""
@@ -2480,6 +2503,75 @@ msgstr ""
 msgid "No plant is marked as poisonous."
 msgstr ""
 
+#, python-format
+msgid "Drawing: %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Answers: %(topic)s"
+msgstr ""
+
+msgid "Take this supplement card away for good?"
+msgstr ""
+
+msgid "Take this card away"
+msgstr ""
+
+msgid "For whom"
+msgstr ""
+
+msgid "How it is given"
+msgstr ""
+
+msgid "On the label"
+msgstr ""
+
+msgid "Who is told to have it"
+msgstr ""
+
+msgid "How it keeps"
+msgstr ""
+
+msgid "All species and supplements"
+msgstr ""
+
+msgid "No species' card suggests it: the sources keep it off routine use."
+msgstr ""
+
+#, python-format
+msgid ""
+"The species whose advice on %(topic)s is to give it, or to give it "
+"depending on the conditions. How often is on each species' card."
+msgstr ""
+
+msgid "No species' advice asks for it yet."
+msgstr ""
+
+msgid "Other cards on the same:"
+msgstr ""
+
+msgid ""
+"A kind of supplement as it is bought: what it is, for whom, how it is "
+"given, how it keeps, what to read on the label and what to watch out for."
+msgstr ""
+
+msgid "Answers"
+msgstr ""
+
+msgid "No topic of the species' advice"
+msgstr ""
+
+msgid "Suggested on the cards of"
+msgstr ""
+
+msgid ""
+"A species' card points to the cards of its topic that name its group. "
+"Tick none for a card the sources keep off routine use."
+msgstr ""
+
+msgid "One warning per line."
+msgstr ""
+
 msgid "What it can be kept on"
 msgstr ""
 
@@ -2625,6 +2717,9 @@ msgstr ""
 msgid "Breeding females"
 msgstr ""
 
+msgid "What to buy:"
+msgstr ""
+
 #, python-format
 msgid "%(count)s source"
 msgid_plural "%(count)s sources"
@@ -2685,10 +2780,6 @@ msgid "Substrates"
 msgstr ""
 
 #, python-format
-msgid "Drawing: %(name)s"
-msgstr ""
-
-#, python-format
 msgid "For every species: %(rating)s"
 msgstr ""
 
@@ -2697,6 +2788,12 @@ msgstr ""
 
 msgid "Take this substrate away"
 msgstr ""
+
+#, python-format
+msgid "Lies in %(count)s place"
+msgid_plural "Lies in %(count)s places"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "How the species rate it"
 msgstr ""
@@ -2747,12 +2844,6 @@ msgstr ""
 msgid "Not rated for any species yet"
 msgstr ""
 
-#, python-format
-msgid "Lies in %(count)s place"
-msgid_plural "Lies in %(count)s places"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "No substrate is written down yet."
 msgstr ""
 
@@ -2776,9 +2867,6 @@ msgid ""
 msgstr ""
 
 msgid "Answer"
-msgstr ""
-
-msgid "How it is given"
 msgstr ""
 
 msgid "Labels of places"

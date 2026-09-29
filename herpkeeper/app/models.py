@@ -429,6 +429,38 @@ class SpeciesSupplement(Reference, Base):
     sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
+class SupplementProduct(Reference, Base):
+    """A supplement as a keeper buys it: a tub of plain calcium, a D3 powder, a cuttlebone.
+
+    The species' advice says calcium, twice a week; this says what a tub of
+    calcium is, whom it suits, how it is dusted on, how long it keeps, what to
+    read on its label and what to watch out for. `topic` ties it to the advice
+    on the same topic, so a species' card can point from "give calcium" to the
+    tubs that give it. Water drops and vitamin C have no topic of their own.
+    """
+
+    __tablename__ = "supplement_product"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    topic: Mapped[SupplementTopic | None] = enum_column(SupplementTopic, nullable=True)
+    about_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    for_whom_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    how_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    storage_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    label_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # {"cs": [line, ...], "en": [...]}: short lines, one warning each.
+    cautions_i18n: Mapped[dict[str, list[str]] | None] = mapped_column(JSON, nullable=True)
+    # The groups of species whose card suggests it, as SpeciesGroup values: a
+    # limestone block answers calcium for a tortoise, not for a gecko. An
+    # empty list is a card no species' card suggests - D3 drops, which the
+    # sources keep for a vet.
+    groups: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    # The drawing on its card, a file in static/supplements.
+    picture: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+
+
 class SeedDismissal(Base):
     """A shipped row the keeper took away, so the next start does not put it back.
 

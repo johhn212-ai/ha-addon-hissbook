@@ -1,5 +1,71 @@
 # Changelog
 
+## 0.0.64
+
+**Česky**
+
+- **Doplňky jako karty.** Na stránce Potrava a doplňky je nová část
+  **Co koupit** s dvanácti kartami doplňků, jak se kupují, každá
+  s vlastní kresbou:
+  - vápník: čistý uhličitan vápenatý, vápník s fosforem, sépiová kost,
+    vápníkové bloky a vápencová moučka pro želvy,
+  - vitamin D3: vápník s D3 a tekutý D3 v kapkách,
+  - multivitaminy: s hotovým vitaminem A (retinolem) a jen
+    s beta-karotenem,
+  - thiamin (B1) pro rybožravce, krmivo na dokrmení hmyzu,
+    elektrolyty a vitaminy do vody a vitamin C pro morčata.
+  Karta říká, co to je, pro koho, jak se podává, jak ho skladovat, co
+  číst na etiketě a na co si dát pozor, například že D3 v misce
+  k volnému lízání nemá co dělat. Každý text stojí aspoň na dvou
+  nezávislých zdrojích. Včelí pyl kartu nemá, protože o něm píšou jen
+  výrobce a blogy.
+- **Z doporučení rovnou na doplněk.** U každého doplňku na kartě druhu
+  je řádek **Co koupit** s kartami, které k tématu patří a hodí se pro
+  skupinu druhu: agama dostane odkaz na čistý vápník, želva i na
+  sépiovou kost a vápencový blok. Doplněk, který druh nepotřebuje,
+  odkaz nemá. Tekuté D3, vápník s fosforem a kapky do vody zdroje
+  k běžnému používání nedoporučují, takže je žádná karta druhu
+  nenabízí.
+- **Kdo ho má dostávat.** Karta doplňku ukazuje druhy, kterým se podle
+  jejich doporučení dává, i jak často u dospělce, a další karty ke
+  stejnému tématu.
+- **Vlastní karty.** Kartu si můžeš přidat nebo upravit (texty v jazyce,
+  ve kterém právě jsi, varování, zdroje, téma a skupiny druhů). Upravená
+  dodaná karta je tvoje a smazaná se nevrátí.
+
+**English**
+
+- **Supplements as cards.** The Food and supplements page has a new
+  **What to buy** part with twelve cards for supplements as they are
+  bought, each with its own drawing:
+  - calcium: plain calcium carbonate, calcium with phosphorus,
+    cuttlebone, calcium blocks and limestone flour for chelonians,
+  - vitamin D3: calcium with D3 and liquid D3 drops,
+  - multivitamins: with preformed vitamin A (retinol) and with
+    beta-carotene only,
+  - thiamine (B1) for fish-eaters, a gut-load diet for feeder insects,
+    electrolyte and vitamin drops for water, and vitamin C for guinea
+    pigs.
+  A card says what it is, for whom, how it is given, how it keeps, what
+  to read on the label and what to watch out for, such as D3 having no
+  place in a free-access dish. Every text rests on at least two
+  independent sources. Bee pollen has no card: only makers and blogs
+  write about it.
+- **From the advice straight to the supplement.** Each supplement on a
+  species card has a **What to buy** line with the cards of that topic
+  that suit the species' group: a bearded dragon is pointed to plain
+  calcium, a tortoise to a cuttlebone and a limestone block as well. A
+  supplement the species does not need has no line. Liquid D3, calcium
+  with phosphorus and water drops are kept off routine use by the
+  sources, so no species card suggests them.
+- **Who is told to have it.** A supplement card lists the species whose
+  advice is to give it, with how often for an adult, and the other cards
+  on the same topic.
+- **Your own cards.** You can add or change a card (texts in the
+  language you are in, warnings, sources, the topic and the groups of
+  species). A shipped card you change is yours, and one you remove
+  stays removed.
+
 ## 0.0.63
 
 **Česky**

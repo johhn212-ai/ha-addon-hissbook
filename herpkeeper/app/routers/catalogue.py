@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import catalogue_views as views
-from app import diet, mixes, plants, substrates, supplements
+from app import diet, mixes, plants, substrates, supplement_cards, supplements
 from app import species as service
 from app import species_forms as forms
 from app.db import get_db_session
@@ -485,8 +485,10 @@ async def food(request: Request, session: SessionDep) -> Response:
         context={
             "overview": views.food_overview(session),
             "matrix": supplements.matrix(session),
+            "shelves": supplement_cards.shelves(session),
             "roles": views.ROLES,
             "plant_groups": views.plant_groups(),
+            "removed_product": request.query_params.get("removed_product") == "1",
         },
     )
 
@@ -508,6 +510,7 @@ async def species_card(request: Request, session: SessionDep, species_id: int) -
             "layer": mixes.layer_of(session, species),
             "plant_verdicts": plant_verdicts,
             "supplements": supplements.supplements_of(session, species),
+            "products": supplement_cards.for_species(session, species),
             "supplement_edited": supplements.edited,
             # A snake's card has no room for plants; a species whose menu names
             # a plant group, or that has a verdict on a plant, has.
