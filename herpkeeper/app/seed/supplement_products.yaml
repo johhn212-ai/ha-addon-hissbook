@@ -1,0 +1,748 @@
+# The supplements a keeper buys, one card each: a tub of plain calcium, calcium
+# with D3, a multivitamin, a cuttlebone, thiamine for fish-eaters and the rest.
+# What it is, for whom, how it is given, how it is kept, what to read on the
+# label and what to watch out for. topic ties a card to the species' advice on
+# the same topic in species_supplement.yaml, and groups lists the groups of
+# species whose card suggests it (empty: no routine use, so none does).
+# Every text was read in at least two independent sources; a shop counts as
+# one weak voice. The pictures are drawings in static/supplements.
+#
+# A card saved from the panel belongs to the keeper, and the seed leaves it
+# alone. One the keeper removes is not put back.
+
+- code: calcium_plain
+  name:
+    en: Calcium carbonate powder (phosphorus-free, no D3)
+    cs: Čistý vápník – uhličitan vápenatý (bez fosforu a bez D3)
+  topic: calcium
+  groups: [lizard, tortoise, turtle, amphibian]
+  about:
+    en: 'A fine powder of calcium carbonate with no added phosphorus or vitamin D3 – the basic supplement
+      for insect-eating and plant-eating herps. Feeder insects carry far more phosphorus than calcium,
+      and the powder tips the balance back. It adds calcium only: to absorb it, the animal still needs
+      vitamin D3 from UVB or from a D3 product.'
+    cs: 'Jemný prášek z uhličitanu vápenatého bez přidaného fosforu a vitaminu D3 – základní doplněk pro
+      hmyzožravce i býložravce. Krmný hmyz má mnohem víc fosforu než vápníku a prášek ten poměr srovná.
+      Dodá ale jen vápník: aby ho zvíře vstřebalo, potřebuje ještě D3 z UVB nebo z přípravku s D3.'
+  for_whom:
+    en: Insect-eating, omnivorous and herbivorous lizards, land amphibians, and tortoises and land turtles
+      kept indoors; growing animals and egg-laying females need it most. Where the animal has good UVB,
+      sources choose the D3-free version.
+    cs: Hmyzožraví, všežraví i býložraví ještěři, suchozemští obojživelníci a želvy chované uvnitř; nejvíc
+      ho potřebují mláďata a samice před snůškou. Kde má zvíře kvalitní UVB, volí zdroje verzi bez D3.
+  how:
+    en: 'Put the feeders in a bag or cup with a little powder, shake until they are lightly coated and
+      feed them straight away; take out dusted insects not eaten within 20–30 minutes. Sprinkle a thin
+      layer over salads and plant food. Some keepers also leave a small dish of it in the enclosure (e.g.
+      for leopard geckos) – only ever the D3-free kind. How often: see the species card.'
+    cs: 'Nasyp krmný hmyz do sáčku nebo kelímku s trochou prášku, protřepej, až je lehce obalený, a hned
+      krm; poprášený hmyz, který do 20–30 minut nikdo nesežere, vyber. Salát a rostlinnou potravu jen
+      tence posyp. Někdo nechává v teráriu i misku s práškem (např. u gekončíků) – vždycky jen s vápníkem
+      bez D3. Jak často: viz karta druhu.'
+  storage:
+    en: Keep it tightly closed in a cool, dry place, away from heat and damp.
+    cs: Skladuj dobře zavřený v chladu a suchu, mimo teplo a vlhko.
+  label:
+    en: 'The ingredients should be just calcium carbonate: phosphorus-free and without vitamin D3. Pure
+      calcium carbonate is about 40% calcium.'
+    cs: 'Ve složení má být jen uhličitan vápenatý: bez fosforu (často „phosphorus-free“) a bez vitaminu
+      D3. Čistý uhličitan vápenatý obsahuje zhruba 40 % vápníku.'
+  cautions:
+    en:
+    - Calcium alone does not prevent metabolic bone disease without UVB or another source of D3 – check
+      the lighting too.
+    - 'Dust right before feeding: insects groom the powder off and the effect fades within hours, faster
+      on adult crickets than on younger nymphs.'
+    - Only D3-free calcium belongs in a free-access dish – you cannot control how much the animal takes.
+    - 'Don''t overdo it: excess calcium has been linked to bladder stones in tortoises and to poorer uptake
+      of other nutrients, although other sources consider plain calcium carbonate very hard to overdose.'
+    cs:
+    - Samotný vápník bez UVB nebo jiného zdroje D3 metabolickému onemocnění kostí nezabrání – hlídej i
+      osvětlení.
+    - 'Poprašuj těsně před krmením: hmyz si prášek očišťuje a účinek během pár hodin slábne, u dospělých
+      cvrčků rychleji než u mladších nymf.'
+    - Do misky k volnému lízání patří jen vápník bez D3 – kolik si ho zvíře vezme, neuhlídáš.
+    - 'Nepřehánej to: nadbytek vápníku se dává do souvislosti s močovými kameny u želv a s horším vstřebáváním
+      dalších živin, i když jiné zdroje považují čistý uhličitan vápenatý za těžko předávkovatelný.'
+  picture: calcium_plain.svg
+  sources:
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+  - title: Merck Veterinary Manual — Management and Husbandry of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: The Tortoise Trust — Choosing and Using Supplements
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: 'Chameleon Academy — Basics: Chameleon Nutrition'
+    url: https://chameleonacademy.com/basics-chameleon-nutrition/
+  - title: OnlineGeckos (breeder) — Leopard gecko calcium powder
+    url: https://blog.onlinegeckos.com/leopard-gecko-calcium-powder-what-reptile-supplement-to-use-how-to-dust-feeders-calcium-with-d3-or-without-best-multivitamin-how-often-do-i-dust-feeding-guide/
+  - title: Michaels et al. 2014, J. Zoo Aquarium Res. — Manipulation of the calcium content of insectivore
+      diets through supplementary dusting
+    url: https://jzar.org/jzar/article/download/59/37/346
+  - title: dvm360 (De Voe, DVM) — Insectivorous reptile nutrition and disease
+    url: https://www.dvm360.com/view/insectivorous-reptile-nutrition-and-disease-proceedings
+  - title: Reptiles Magazine (Los Kamp, DVM) — Gut Loading Feeder Insects and Why It's Important
+    url: https://reptilesmagazine.com/gut-loading-feeder-insects-and-why-its-important/
+  - title: Veterian Key — Reptile and Amphibian Nutrition
+    url: https://veteriankey.com/reptile-and-amphibian-nutrition/
+  - title: Merck Veterinary Manual — Nutritional, Metabolic, and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+  - title: ExoticDirect (Alderton) — Tortoise diet, calcium and vitamin D3
+    url: https://exoticdirect.co.uk/news/tortoise-diet-calcium-vitamin-d3-and-not-eating/
+  - title: LLLReptile (shop) — Vitamins, Minerals, and Captive Herps
+    url: https://www.lllreptile.com/articles/111-vitamins-minerals-and-captive-herps
+  - title: startortoises.net — Diet supplements
+    url: https://startortoises.net/diet-supplements.html
+  - title: Furry Critter Network — Calcium with D3 for Reptiles
+    url: https://www.furrycritter.com/pages/pharma/reptiles/calcium_with_d3.htm
+  - title: Big and Small Tortoise Rescue — Calcium Supplementation
+    url: https://bigandsmalltortoise.org/main/calcium-supplementation/
+  - title: Reptiles Magazine (supplement manufacturer as author) — Supplemental Nutrition for Your Reptiles
+    url: https://reptilesmagazine.com/supplemental-nutrition-for-your-reptiles/
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+- code: calcium_d3
+  name:
+    en: Calcium with vitamin D3
+    cs: Vápník s vitaminem D3
+  topic: d3
+  groups: [lizard, tortoise, turtle, amphibian]
+  about:
+    en: Calcium powder (usually carbonate) with added vitamin D3 (cholecalciferol), which the body needs
+      to absorb calcium. It stands in for the D3 the animal would otherwise make in its skin under UVB.
+      D3 is fat-soluble and builds up in the body, so this is the powder to handle with care.
+    cs: Vápníkový prášek (obvykle uhličitan) s přidaným vitaminem D3 (cholekalciferolem), bez kterého
+      tělo vápník nevstřebá. Nahrazuje D3, které by si zvíře jinak vyrobilo v kůži pod UVB. D3 se rozpouští
+      v tucích a v těle se hromadí, takže s tímhle práškem zacházej opatrně.
+  for_whom:
+    en: Animals kept without adequate UVB or sunlight, and amphibians, for which vets and frog keepers
+      recommend calcium with D3. With good UVB most sources choose calcium without D3, or only a small
+      D3 dose now and then.
+    cs: Zvířata bez dostatečného UVB nebo slunce a obojživelníci, u kterých ho doporučují veterináři i
+      chovatelé žab. S kvalitním UVB většina zdrojů volí vápník bez D3, nanejvýš občas malou dávku D3.
+  how:
+    en: 'Dust the same way as plain calcium (bag or cup, shake, feed at once) or sprinkle over food, as
+      often as the species card says. Use only one product containing D3 at a time: if your multivitamin
+      already has D3, pair it with D3-free calcium.'
+    cs: 'Poprašuj stejně jako čistým vápníkem (sáček nebo kelímek, protřepat, hned krmit) nebo posyp potravu
+      – tak často, jak říká karta druhu. Používej vždy jen jeden přípravek s D3: když už D3 obsahuje multivitamin,
+      kombinuj ho s vápníkem bez D3.'
+  storage:
+    en: 'It contains a vitamin: keep it closed, cool and dry, away from sunlight and heat, write the opening
+      date on the tub and replace it after roughly 6–12 months.'
+    cs: 'Obsahuje vitamin: skladuj ho zavřený v chladu a suchu, mimo slunce a teplo, napiš si na dózu
+      datum otevření a zhruba po 6–12 měsících ji vyměň.'
+  label:
+    en: Check vitamin D3 in IU/kg and compare products – the amounts differ a lot, so a pinch of one is
+      not a pinch of another. The rest should be calcium without added phosphorus.
+    cs: Sleduj obsah D3 v IU/kg a porovnávej výrobky – liší se hodně, takže špetka jednoho není špetka
+      druhého. Zbytek má být vápník bez přidaného fosforu.
+  cautions:
+    en:
+    - Too much D3 raises blood calcium and deposits calcium in soft tissues – kidneys and other organs
+      – and can kill. The body cannot limit D3 taken in with food.
+    - Never put it in a free-access dish; a dish gets D3-free calcium only.
+    - 'Don''t stack D3 sources: D3 calcium, a D3 multivitamin and good UVB add up.'
+    cs:
+    - Příliš D3 zvedne hladinu vápníku v krvi a vápník se začne ukládat v měkkých tkáních – v ledvinách
+      a dalších orgánech – což může zabít. D3 přijaté potravou si tělo omezit neumí.
+    - Nikdy ho nedávej do misky k volnému lízání; do misky patří jen vápník bez D3.
+    - 'Nesčítej zdroje D3: vápník s D3, multivitamin s D3 a kvalitní UVB se sčítají.'
+  picture: calcium_d3.svg
+  sources:
+  - title: LLLReptile (shop) — Vitamins, Minerals, and Captive Herps
+    url: https://www.lllreptile.com/articles/111-vitamins-minerals-and-captive-herps
+  - title: ExoticDirect (Alderton) — Tortoise diet, calcium and vitamin D3
+    url: https://exoticdirect.co.uk/news/tortoise-diet-calcium-vitamin-d3-and-not-eating/
+  - title: Veterian Key — Reptile and Amphibian Nutrition
+    url: https://veteriankey.com/reptile-and-amphibian-nutrition/
+  - title: Furry Critter Network — Calcium with D3 for Reptiles
+    url: https://www.furrycritter.com/pages/pharma/reptiles/calcium_with_d3.htm
+  - title: Reptiles Magazine (supplement manufacturer as author) — Supplemental Nutrition for Your Reptiles
+    url: https://reptilesmagazine.com/supplemental-nutrition-for-your-reptiles/
+  - title: 'Chameleon Academy — Basics: Chameleon Nutrition'
+    url: https://chameleonacademy.com/basics-chameleon-nutrition/
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: startortoises.net — Diet supplements
+    url: https://startortoises.net/diet-supplements.html
+  - title: The Tortoise Trust — Choosing and Using Supplements
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+  - title: DartFrog.pet (breeder) — Supplementation
+    url: https://www.dartfrog.pet/Supplementing/
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: OnlineGeckos (breeder) — Leopard gecko calcium powder
+    url: https://blog.onlinegeckos.com/leopard-gecko-calcium-powder-what-reptile-supplement-to-use-how-to-dust-feeders-calcium-with-d3-or-without-best-multivitamin-how-often-do-i-dust-feeding-guide/
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: dvm360 (De Voe, DVM) — Insectivorous reptile nutrition and disease
+    url: https://www.dvm360.com/view/insectivorous-reptile-nutrition-and-disease-proceedings
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+  - title: The Bio Dude (shop) — How to properly utilize supplements
+    url: https://www.thebiodude.com/blogs/reptile-and-amphibian-husbandry-basics/how-to-properly-utilize-supplements-for-your-reptiles-amphibians-and-arachnids
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+- code: calcium_phosphorus
+  name:
+    en: Calcium with phosphorus (Ca:P products)
+    cs: Vápník s fosforem (přípravky s poměrem Ca:P)
+  topic: calcium
+  groups: []
+  about:
+    en: 'Calcium powders that also contain phosphorus – e.g. as calcium phosphate – and state a Ca:P ratio
+      such as 2:1 on the label. Feeder insects already carry far more phosphorus than calcium (crickets
+      roughly 0.1–0.3 : 1), so extra phosphorus works against what the powder should fix. That is why
+      sources recommend phosphorus-free calcium for routine dusting.'
+    cs: 'Vápníkové prášky, které obsahují i fosfor – třeba jako fosforečnan vápenatý – a na etiketě uvádějí
+      poměr Ca:P, například 2:1. Krmný hmyz má sám mnohem víc fosforu než vápníku (cvrčci zhruba 0,1–0,3
+      : 1), takže fosfor navíc jde proti tomu, co má prášek napravit. Proto zdroje k běžnému poprašování
+      doporučují vápník bez fosforu.'
+  for_whom:
+    en: Not a routine choice for insect-eaters or herbivores – their food covers phosphorus already. Pick
+      phosphorus-free calcium instead unless a vet says otherwise.
+    cs: Pro hmyzožravce ani býložravce to není běžná volba – fosforu mají v potravě dost. Sáhni radši
+      po vápníku bez fosforu, pokud veterinář neřekne jinak.
+  how:
+    en: Used like any supplement powder – dusted onto feeders or sprinkled over food.
+    cs: Používá se jako jiné prášky – poprašuje se jím hmyz nebo se sype na potravu.
+  label:
+    en: 'The ratio on the tub describes the powder, not the meal. What counts is the whole diet: at least
+      1:1 and ideally 2:1 for insect-eaters, while tortoise keepers aim higher (around 3:1 to 5:1). Check
+      the ingredients for any phosphate.'
+    cs: 'Poměr na dóze popisuje prášek, ne celé krmení. Rozhoduje celá strava: u hmyzožravců aspoň 1:1,
+      ideálně 2:1, u suchozemských želv se míří výš (zhruba 3:1 až 5:1). Ve složení hledej jakýkoli fosforečnan
+      („phosphate“).'
+  cautions:
+    en:
+    - With too much phosphorus in the diet the body absorbs more phosphorus and less calcium – a low Ca:P
+      diet is a classic cause of metabolic bone disease.
+    cs:
+    - Při nadbytku fosforu ve stravě tělo vstřebá víc fosforu a míň vápníku – strava s nízkým poměrem
+      Ca:P je klasická příčina metabolického onemocnění kostí.
+  picture: calcium_phosphorus.svg
+  sources:
+  - title: LLLReptile (shop) — Vitamins, Minerals, and Captive Herps
+    url: https://www.lllreptile.com/articles/111-vitamins-minerals-and-captive-herps
+  - title: Michaels et al. 2014, J. Zoo Aquarium Res. — Manipulation of the calcium content of insectivore
+      diets through supplementary dusting
+    url: https://jzar.org/jzar/article/download/59/37/346
+  - title: 'Chameleon Academy — Basics: Chameleon Nutrition'
+    url: https://chameleonacademy.com/basics-chameleon-nutrition/
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: OnlineGeckos (breeder) — Leopard gecko calcium powder
+    url: https://blog.onlinegeckos.com/leopard-gecko-calcium-powder-what-reptile-supplement-to-use-how-to-dust-feeders-calcium-with-d3-or-without-best-multivitamin-how-often-do-i-dust-feeding-guide/
+  - title: startortoises.net — Diet supplements
+    url: https://startortoises.net/diet-supplements.html
+  - title: Merck Veterinary Manual — Nutrition in Reptiles
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+  - title: The Tortoise Trust — Choosing and Using Supplements
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: Merck Veterinary Manual — Nutritional, Metabolic, and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+- code: multivit_retinol
+  name:
+    en: Multivitamin with preformed vitamin A (retinol)
+    cs: Multivitamin s hotovým vitaminem A (retinolem)
+  topic: multivit
+  groups: [lizard, amphibian]
+  about:
+    en: A vitamin–mineral powder whose vitamin A is already in its active form – retinol, retinyl acetate
+      or retinyl palmitate. Many insect-eating reptiles and amphibians cannot turn beta-carotene into
+      vitamin A, so for them this is the form that works. Many of these products also contain D3.
+    cs: Vitaminovo-minerální prášek, ve kterém je vitamin A rovnou v účinné podobě – jako retinol, retinylacetát
+      nebo retinylpalmitát. Spousta hmyzožravých plazů a obojživelníků si z beta-karotenu vitamin A nevyrobí,
+      takže u nich funguje právě tahle forma. Mnohé tyhle přípravky obsahují i D3.
+  for_whom:
+    en: Insect-eating and omnivorous lizards and amphibians – e.g. geckos, chameleons, frogs. Omnivores
+      and carnivores should get true vitamin A rather than beta-carotene.
+    cs: Hmyzožraví a všežraví ještěři a obojživelníci – třeba gekoni, chameleoni, žáby. Všežravci a masožravci
+      mají dostat skutečný vitamin A, ne beta-karoten.
+  how:
+    en: Dust feeders or sprinkle over food like calcium, but much less often – not daily. Schedules in
+      the sources range from two or three times a week down to once or twice a month for adults; follow
+      the species card and the label.
+    cs: Poprašuj hmyz nebo posyp potravu stejně jako vápníkem, ale mnohem méně často – ne denně. Zdroje
+      uvádějí od dvou až tří dávek týdně až po jednu dvě měsíčně u dospělců; drž se karty druhu a etikety.
+  storage:
+    en: Vitamins lose strength once the tub is open, vitamin A especially. Keep it closed, cool and dry,
+      write the opening date on it and replace it after about 6 months (a year at the latest).
+    cs: Vitaminy po otevření slábnou, hlavně vitamin A. Dózu drž zavřenou v chladu a suchu, napiš na ni
+      datum otevření a zhruba po 6 měsících (nejpozději po roce) ji vyměň.
+  label:
+    en: Look for vitamin A as retinol, retinyl acetate or retinyl palmitate; if beta-carotene is the only
+      vitamin A source listed, it is the other type. Compare vitamin A and D3 in IU/kg and check whether
+      D3 is in it at all.
+    cs: Hledej vitamin A jako retinol, retinylacetát nebo retinylpalmitát; když je jediným zdrojem vitaminu
+      A beta-karoten, jde o druhý typ. Porovnávej vitamin A a D3 v IU/kg a zkontroluj, jestli D3 vůbec
+      obsahuje.
+  cautions:
+    en:
+    - Preformed vitamin A is fat-soluble and builds up; overdosing causes hypervitaminosis A, which also
+      shows on the skin. Don't give it daily unless a vet says so.
+    - 'If it contains D3, count it with your calcium: only one of your products should carry D3.'
+    cs:
+    - Hotový vitamin A se rozpouští v tucích a hromadí se; předávkování vede k hypervitaminóze A, která
+      se projeví i na kůži. Nedávej ho denně, pokud to neřekne veterinář.
+    - 'Pokud obsahuje D3, započítej ho k vápníku: D3 má mít jen jeden z tvých přípravků.'
+  picture: multivit_retinol.svg
+  sources:
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+  - title: Merck Veterinary Manual — Nutritional, Metabolic, and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+  - title: Merck Veterinary Manual — Nutrition in Reptiles
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles
+  - title: Chicago Exotics Animal Hospital — Short Tongue Syndrome
+    url: https://www.exoticpetvet.com/short-tongue-syndrome.html
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+  - title: 'Chameleon Academy — Basics: Chameleon Nutrition'
+    url: https://chameleonacademy.com/basics-chameleon-nutrition/
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: DartFrog.pet (breeder) — Supplementation
+    url: https://www.dartfrog.pet/Supplementing/
+  - title: The Bio Dude (shop) — How to properly utilize supplements
+    url: https://www.thebiodude.com/blogs/reptile-and-amphibian-husbandry-basics/how-to-properly-utilize-supplements-for-your-reptiles-amphibians-and-arachnids
+  - title: OnlineGeckos (breeder) — Leopard gecko calcium powder
+    url: https://blog.onlinegeckos.com/leopard-gecko-calcium-powder-what-reptile-supplement-to-use-how-to-dust-feeders-calcium-with-d3-or-without-best-multivitamin-how-often-do-i-dust-feeding-guide/
+- code: multivit_betacarotene
+  name:
+    en: Multivitamin with beta-carotene only
+    cs: Multivitamin jen s beta-karotenem
+  topic: multivit
+  groups: [tortoise]
+  about:
+    en: A vitamin–mineral powder whose vitamin A comes only as beta-carotene, a precursor the body has
+      to convert itself. Plant-eating reptiles most likely can; many insect-eating reptiles and amphibians
+      after metamorphosis cannot.
+    cs: Vitaminovo-minerální prášek, ve kterém je vitamin A jen jako beta-karoten – předstupeň, který
+      si tělo musí přeměnit samo. Býložraví plazi to nejspíš zvládnou, spousta hmyzožravých plazů a obojživelníci
+      po metamorfóze ne.
+  for_whom:
+    en: Herbivorous reptiles, which most likely convert beta-carotene themselves. Not a sufficient vitamin
+      A source for insect-eating lizards or amphibians.
+    cs: Býložraví plazi, kteří si beta-karoten nejspíš přemění sami. Hmyzožravým ještěrům a obojživelníkům
+      jako zdroj vitaminu A nestačí.
+  how:
+    en: Sprinkle over greens or dust feeders a few times a week at most, as the species card says – not
+      daily.
+    cs: Posyp zeleninu nebo poprašuj hmyz nanejvýš párkrát týdně podle karty druhu – ne denně.
+  storage:
+    en: 'Like any vitamin product it loses strength once opened: keep it closed, cool and dry, write the
+      opening date on it and replace it after about 6–12 months.'
+    cs: 'Jako každý vitaminový přípravek po otevření slábne: drž ho zavřený v chladu a suchu, napiš na
+      něj datum otevření a zhruba po 6–12 měsících ho vyměň.'
+  label:
+    en: Vitamin A listed only as beta-carotene means this type. Retinol, retinyl acetate or retinyl palmitate
+      on the label mean preformed vitamin A.
+    cs: Když je vitamin A uvedený jen jako beta-karoten, jde o tenhle typ. Retinol, retinylacetát nebo
+      retinylpalmitát na etiketě znamenají hotový vitamin A.
+  cautions:
+    en:
+    - Given to insect-eaters on its own, it can leave them short of vitamin A – look out for swelling
+      around the eyes.
+    - 'It still carries other vitamins and often D3: don''t give it daily and don''t double up on D3.'
+    cs:
+    - Když ho hmyzožravci dostávají samotný, může jim chybět vitamin A – všímej si otoků kolem očí.
+    - 'Pořád obsahuje další vitaminy a často i D3: nedávej ho denně a D3 nezdvojuj.'
+  picture: multivit_betacarotene.svg
+  sources:
+  - title: Merck Veterinary Manual — Nutrition in Reptiles
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles
+  - title: Merck Veterinary Manual — Nutritional, Metabolic, and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: Chicago Exotics Animal Hospital — Short Tongue Syndrome
+    url: https://www.exoticpetvet.com/short-tongue-syndrome.html
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+  - title: The Bio Dude (shop) — How to properly utilize supplements
+    url: https://www.thebiodude.com/blogs/reptile-and-amphibian-husbandry-basics/how-to-properly-utilize-supplements-for-your-reptiles-amphibians-and-arachnids
+  - title: OnlineGeckos (breeder) — Leopard gecko calcium powder
+    url: https://blog.onlinegeckos.com/leopard-gecko-calcium-powder-what-reptile-supplement-to-use-how-to-dust-feeders-calcium-with-d3-or-without-best-multivitamin-how-often-do-i-dust-feeding-guide/
+  - title: DartFrog.pet (breeder) — Supplementation
+    url: https://www.dartfrog.pet/Supplementing/
+  - title: Veterian Key — Short Tongue Syndrome and Hypovitaminosis A
+    url: https://veteriankey.com/short-tongue-syndrome-and-hypovitaminosis-a/
+- code: cuttlebone
+  name:
+    en: Cuttlebone (sepia) to gnaw
+    cs: Sépiová kost na okusování
+  topic: calcium
+  groups: [tortoise, turtle]
+  about:
+    en: The internal shell of the cuttlefish, made mostly of calcium carbonate (aragonite) with some trace
+      minerals. It is sold in pet shops, often in the bird section, and left out for the animal to bite
+      at whenever it wants.
+    cs: Vnitřní schránka sépie, tvořená hlavně uhličitanem vápenatým (aragonitem) se stopovými prvky.
+      Koupíš ji v chovatelských potřebách, často v oddělení pro ptáky, a necháš ji zvířeti, ať si z ní
+      ukusuje, kdy chce.
+  for_whom:
+    en: Tortoises and aquatic turtles (terrapins).
+    cs: Suchozemské i vodní želvy.
+  how:
+    en: 'Tortoises: leave a piece in the enclosure (break a big one into pieces) and let them nibble as
+      they like. Aquatic turtles: put a piece in the tank for them to bite.'
+    cs: Suchozemským želvám nech kus ve výběhu nebo teráriu (velkou kost klidně nalámej) a ať si ukusují,
+      jak chtějí. Vodním želvám dej kus do nádrže, ať ho okusují.
+  cautions:
+    en:
+    - It is calcium without vitamin D3 – it only helps if the animal gets UVB or sunlight.
+    cs:
+    - Je to vápník bez vitaminu D3 – pomůže jen tehdy, když má zvíře UVB nebo slunce.
+  picture: cuttlebone.svg
+  sources:
+  - title: startortoises.net — Diet supplements
+    url: https://startortoises.net/diet-supplements.html
+  - title: PetMD (Witherell, DVM) — Aquatic Turtle Care Sheet
+    url: https://www.petmd.com/reptile/aquatic-turtle-care-sheet
+  - title: The Tortoise Trust — Choosing and Using Supplements
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: ExoticDirect (Alderton) — Tortoise diet, calcium and vitamin D3
+    url: https://exoticdirect.co.uk/news/tortoise-diet-calcium-vitamin-d3-and-not-eating/
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+  - title: VCA Animal Hospitals — Feeding Aquatic Turtles
+    url: https://vcahospitals.com/know-your-pet/turtles-aquatic-feeding
+  - title: Big and Small Tortoise Rescue — Calcium Supplementation
+    url: https://bigandsmalltortoise.org/main/calcium-supplementation/
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: LLLReptile (shop) — Vitamins, Minerals, and Captive Herps
+    url: https://www.lllreptile.com/articles/111-vitamins-minerals-and-captive-herps
+  - title: Merck Veterinary Manual — Nutritional, Metabolic, and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+- code: thiamine
+  name:
+    en: Thiamine (vitamin B1) for fish-eaters
+    cs: Thiamin (vitamin B1) pro rybožravce
+  topic: thiamine
+  groups: [snake, turtle]
+  about:
+    en: Vitamin B1 given as tablets or powder to animals fed on fish. Many fish, goldfish among them,
+      contain thiaminase, an enzyme that destroys thiamine, and freezing does not switch it off. A diet
+      built on such fish leads to B1 deficiency with nervous signs such as tremors, twitching or seizures.
+    cs: Vitamin B1 v tabletách nebo prášku pro zvířata krmená rybami. Spousta ryb, mimo jiné karasi (zlaté
+      rybky), obsahuje thiaminázu – enzym, který thiamin ničí – a zmražení ji nevyřadí. Strava postavená
+      na takových rybách vede k nedostatku B1 s nervovými příznaky jako třes, záškuby nebo křeče.
+  for_whom:
+    en: Snakes, turtles and crocodilians fed mainly fish – e.g. garter snakes and aquatic turtles.
+    cs: Hadi, želvy a krokodýli krmení převážně rybami – třeba užovky podvazkové nebo vodní želvy.
+  how:
+    en: When fish is a regular part of the menu, add the B1 supplement to the fish before feeding. Prefer
+      fish low in thiaminase, such as livebearers (guppies and the like), and give high-thiaminase fish
+      only as an occasional treat.
+    cs: Když jsou ryby běžnou součástí jídelníčku, přidávej doplněk s B1 k rybám před krmením. Dávej přednost
+      rybám s nízkým obsahem thiaminázy, třeba živorodkám (gupky a podobně), a ryby s vysokým obsahem
+      dávej jen občas jako pamlsek.
+  label:
+    en: Look for thiamine (vitamin B1) on the label; on pellets for fish-eaters, check that B1 has been
+      added.
+    cs: Hledej na etiketě thiamin (vitamin B1); u granulí pro rybožravce zkontroluj, že B1 obsahují.
+  cautions:
+    en:
+    - Freezing does not destroy thiaminase – thawed frozen fish are the classic cause.
+    - 'Tremors, twitching or seizures in a fish-eater are a job for the vet: treatment is high-dose B1
+      that the vet gives.'
+    cs:
+    - Zmražení thiaminázu nezničí – rozmražené ryby jsou klasickou příčinou.
+    - 'Třes, záškuby nebo křeče u rybožravce patří k veterináři: léčí se vysokými dávkami B1, které podá
+      on.'
+  picture: thiamine.svg
+  sources:
+  - title: Merck Veterinary Manual — Nutritional, Metabolic, and Endocrine Diseases of Reptiles
+    url: https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles
+  - title: Merck Veterinary Manual — Nutrition in Reptiles
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles
+  - title: The Exotic Pet Vet Blog (McCormack, MRCVS) — Thiamine (Vitamin B1) Deficiency in Garter Snakes
+    url: https://exoticpetvetblog.wordpress.com/2015/02/17/thiamine-vitamin-b1-deficiency-in-garter-snakes/
+  - title: ReptiFiles — Red-Eared Slider Vitamin B1 (Thiamine) Deficiency
+    url: https://reptifiles.com/red-eared-slider-care/red-eared-slider-diseases-health/red-eared-slider-vitamin-b1-thiamine-deficiency/
+  - title: Veterian Key — Reptile and Amphibian Nutrition
+    url: https://veteriankey.com/reptile-and-amphibian-nutrition/
+- code: gut_load
+  name:
+    en: Gut-load diet for feeder insects
+    cs: Krmivo na dokrmení (gut-load) krmného hmyzu
+  topic: gut_load
+  groups: [snake, lizard, tortoise, turtle, amphibian, invertebrate, other]
+  about:
+    en: A concentrated feed – usually a powder rich in calcium and vitamins – that feeder insects eat
+      for a day or two before they are fed off, so they carry it in their gut. It improves what the insect
+      delivers, calcium above all, but works alongside dusting rather than replacing it.
+    cs: Koncentrované krmivo – obvykle prášek s vysokým obsahem vápníku a vitaminů – které krmný hmyz
+      dostane den dva před zkrmením, takže ho pak nese ve střevě. Zlepší, co hmyz zvířeti dodá, hlavně
+      vápník, ale poprašování nenahrazuje, doplňuje ho.
+  for_whom:
+    en: Anyone feeding crickets, roaches, mealworms and similar insects to reptiles or amphibians.
+    cs: Každý, kdo krmí plazy nebo obojživelníky cvrčky, šváby, moučnými červy a podobným hmyzem.
+  how:
+    en: Move the insects into a separate box with the gut-load diet about 24–48 hours before feeding (some
+      sources say up to 72). Keep the rest in a 'maintenance' box with ordinary food and vegetables for
+      moisture. Dust them as well, right before feeding.
+    cs: Přesuň hmyz zhruba 24–48 hodin před zkrmením (podle některých zdrojů až 72) do zvláštního boxu
+      s gut-load krmivem. Zbytek drž v „udržovacím“ boxu s běžným krmením a zeleninou na vláhu. Těsně
+      před krmením ho ještě poprašuj.
+  label:
+    en: 'Look at the guaranteed analysis: a real gut-load product has more than about 8% calcium.'
+    cs: 'Podívej se na garantovaný rozbor: skutečné gut-load krmivo má přes zhruba 8 % vápníku.'
+  cautions:
+    en:
+    - 'High-calcium gut-load is not a permanent diet: insects kept on it for days don''t grow and die
+      of constipation – give it only for the last day or two.'
+    - Neither method is reliable alone – insects groom off the dust, and gut content varies – so use both.
+    cs:
+    - 'Gut-load s vysokým obsahem vápníku není trvalá strava: hmyz na něm neroste a po pár dnech hyne
+      na zácpu – dávej ho jen poslední den dva.'
+    - Ani jeden způsob sám o sobě nestačí – hmyz si prášek očišťuje a obsah střeva kolísá – takže používej
+      obojí.
+  picture: gut_load.svg
+  sources:
+  - title: Reptiles Magazine (Los Kamp, DVM) — Gut Loading Feeder Insects and Why It's Important
+    url: https://reptilesmagazine.com/gut-loading-feeder-insects-and-why-its-important/
+  - title: Merck Veterinary Manual — Diet for Amphibians
+    url: https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians
+  - title: Merck Veterinary Manual — Nutrition in Reptiles
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles
+  - title: Veterian Key — Reptile and Amphibian Nutrition
+    url: https://veteriankey.com/reptile-and-amphibian-nutrition/
+  - title: dvm360 (De Voe, DVM) — Insectivorous reptile nutrition and disease
+    url: https://www.dvm360.com/view/insectivorous-reptile-nutrition-and-disease-proceedings
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+  - title: 'Chameleon Academy — Basics: Chameleon Nutrition'
+    url: https://chameleonacademy.com/basics-chameleon-nutrition/
+  - title: ReptiFiles — Leopard Gecko Feeding
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-feeding/
+  - title: The Bio Dude (shop) — How to properly utilize supplements
+    url: https://www.thebiodude.com/blogs/reptile-and-amphibian-husbandry-basics/how-to-properly-utilize-supplements-for-your-reptiles-amphibians-and-arachnids
+- code: calcium_block_limestone
+  name:
+    en: Calcium blocks and limestone flour for chelonians
+    cs: Vápníkové bloky a vápencová moučka pro želvy
+  topic: calcium
+  groups: [tortoise, turtle]
+  about:
+    en: Two ways to leave calcium out for tortoises and turtles. Limestone flour is finely ground limestone
+      – calcium carbonate with about 40% calcium and no phosphorus – sold by feed and agricultural suppliers
+      as a livestock supplement. Calcium blocks are pressed blocks that turtles and tortoises gnaw.
+    cs: Dva způsoby, jak nechat želvám vápník k dispozici. Vápencová moučka (krmný vápenec) je jemně mletý
+      vápenec – uhličitan vápenatý s asi 40 % vápníku a bez fosforu – který prodávají zemědělské potřeby
+      jako doplněk pro hospodářská zvířata. Vápníkové bloky jsou lisované kostky, které želvy okusují.
+  for_whom:
+    en: Tortoises and aquatic turtles.
+    cs: Suchozemské i vodní želvy.
+  how:
+    en: 'Limestone flour: sprinkle a fine layer over the food, or leave a small mound in the enclosure
+      for the tortoise to take at will. Blocks: place one in the enclosure or tank; for aquatic turtles
+      some vets suggest a block or cuttlebone as the calcium source plus a multivitamin once a week.'
+    cs: Vápencovou moučku jemně posyp na potravu nebo nech ve výběhu malou hromádku, ať si želva bere,
+      kolik chce. Blok dej do terária nebo nádrže; u vodních želv někteří veterináři doporučují jako zdroj
+      vápníku blok nebo sépiovou kost a k tomu jednou týdně multivitamin.
+  label:
+    en: Limestone flour should be plain ground calcium carbonate (limestone), about 40% calcium, with
+      no phosphorus. For blocks, read what they are made of.
+    cs: Vápencová moučka má být čistý mletý uhličitan vápenatý (vápenec), asi 40 % vápníku, bez fosforu.
+      U bloků si přečti, z čeho jsou.
+  cautions:
+    en:
+    - 'Sources disagree on commercial turtle blocks: vets and care guides list them as a calcium source,
+      while a tortoise charity advises against them. If unsure, use limestone flour or cuttlebone.'
+    - It is calcium without vitamin D3 – indoor animals still need UVB.
+    cs:
+    - 'Na komerční bloky pro želvy se zdroje neshodnou: veterináři a chovatelské příručky je uvádějí jako
+      zdroj vápníku, jedna želví organizace je ale nedoporučuje. Když si nejsi jistý, sáhni po vápencové
+      moučce nebo sépiové kosti.'
+    - Je to vápník bez vitaminu D3 – zvířata chovaná uvnitř dál potřebují UVB.
+  picture: calcium_block_limestone.svg
+  sources:
+  - title: The Tortoise Table — Nutritional Mineral and Vitamin Supplements
+    url: https://www.thetortoisetable.org.uk/tortoise-diet/minerals-and-supplements/
+  - title: The Tortoise Trust — Choosing and Using Supplements
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: startortoises.net — Diet supplements
+    url: https://startortoises.net/diet-supplements.html
+  - title: VCA Animal Hospitals — Feeding Aquatic Turtles
+    url: https://vcahospitals.com/know-your-pet/turtles-aquatic-feeding
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: ExoticDirect (Alderton) — Tortoise diet, calcium and vitamin D3
+    url: https://exoticdirect.co.uk/news/tortoise-diet-calcium-vitamin-d3-and-not-eating/
+- code: d3_liquid
+  name:
+    en: Vitamin D3 liquid / drops
+    cs: Tekutý vitamin D3 (kapky)
+  topic: d3
+  groups: []
+  about:
+    en: 'Vitamin D3 in liquid form, given by mouth or on food. D3 is fat-soluble and is stored in the
+      body: unlike D3 made in the skin under UVB, D3 taken in with food cannot be limited by the body.'
+    cs: 'Vitamin D3 v tekuté podobě, podává se do tlamy nebo na potravu. D3 se rozpouští v tucích a ukládá
+      se v těle: D3 vyrobené v kůži pod UVB si tělo umí ohlídat, to z potravy ne.'
+  for_whom:
+    en: No routine use for keepers. D3 is better covered by UVB or sunlight, or by a measured D3 powder
+      where needed; therapeutic D3 dosing belongs to a vet.
+    cs: Pro běžné chovatele bez rutinního použití. D3 líp pokryje UVB nebo slunce, případně odměřený prášek
+      s D3; léčebné dávky D3 patří do rukou veterináře.
+  how:
+    en: Only if a vet prescribes it – exactly the dose and interval prescribed, and no other D3 products
+      alongside.
+    cs: Jen když ho předepíše veterinář – přesně v dávce a intervalu, které určí, a bez dalších přípravků
+      s D3.
+  cautions:
+    en:
+    - 'Overdose by mouth is possible and dangerous: it causes high blood calcium and calcification of
+      the kidneys and other organs, which can be fatal.'
+    - It adds up with D3 powders, D3 multivitamins and UVB.
+    cs:
+    - 'Předávkování ústy je reálné a nebezpečné: následkem je vysoká hladina vápníku v krvi a zvápenatění
+      ledvin a dalších orgánů, což může skončit smrtí.'
+    - Sčítá se s práškem s D3, multivitaminem s D3 i s UVB.
+  picture: d3_liquid.svg
+  sources:
+  - title: The Tortoise Trust — Choosing and Using Supplements
+    url: https://www.tortoisetrust.com/post/promoting-proper-bone-development-choosing-and-using-supplements
+  - title: startortoises.net — Diet supplements
+    url: https://startortoises.net/diet-supplements.html
+  - title: 'Chameleon Academy — Basics: Chameleon Nutrition'
+    url: https://chameleonacademy.com/basics-chameleon-nutrition/
+  - title: Furry Critter Network — Calcium with D3 for Reptiles
+    url: https://www.furrycritter.com/pages/pharma/reptiles/calcium_with_d3.htm
+  - title: ReptiFiles — What You Need to Know About Reptile Calcium & Vitamins
+    url: https://reptifiles.com/reptile-vitamins-reptile-calcium/
+  - title: Reptiles Magazine (supplement manufacturer as author) — Supplemental Nutrition for Your Reptiles
+    url: https://reptilesmagazine.com/supplemental-nutrition-for-your-reptiles/
+  - title: Merck Veterinary Manual — Nutrition in Reptiles
+    url: https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles
+  - title: dvm360 (De Voe, DVM) — Insectivorous reptile nutrition and disease
+    url: https://www.dvm360.com/view/insectivorous-reptile-nutrition-and-disease-proceedings
+  - title: Tree of Life Exotic Pet Medical Center — Diet Supplements for Reptiles and Amphibians
+    url: https://treeoflifeexotics.vet/education-resource-center/for-clients/amphibians/diet-supplements-for-reptiles-and-amphibians
+  - title: Black Jungle Terrarium Supply (shop) — Poison Dart Frog Nutrition Guide
+    url: https://www.blackjungleterrariumsupply.com/Poison-Dart-Frog-Nutrition-Guide_ep_115.html
+- code: water_drops
+  name:
+    en: Electrolyte and vitamin drops for drinking water
+    cs: Elektrolyty a vitaminy do pitné vody
+  groups: []
+  about:
+    en: 'Liquid vitamins or electrolytes meant to be added to the drinking water or a bath. Independent
+      sources don''t back them: the dose depends on how much the animal happens to drink.'
+    cs: 'Tekuté vitaminy nebo elektrolyty určené do pitné vody nebo do koupele. Nezávislé zdroje je nepodporují:
+      dávka záleží na tom, kolik zvíře zrovna vypije.'
+  for_whom:
+    en: No routine use. Supplements belong on the food; a dehydrated animal belongs with a vet, who gives
+      fluids directly.
+    cs: Bez rutinního použití. Doplňky patří na potravu; dehydrované zvíře patří k veterináři, který mu
+      tekutiny podá přímo.
+  how:
+    en: If you use them anyway, always offer a second bowl of plain water and change the treated water
+      every day.
+    cs: Pokud je přesto použiješ, dej vedle vždycky druhou misku s čistou vodou a upravenou vodu měň každý
+      den.
+  picture: water_drops.svg
+  sources:
+  - title: RSPCA — Food supplements for exotic pets
+    url: https://www.rspca.org.uk/adviceandwelfare/pets/other/foodsupplements
+  - title: Guinea Lynx — Scurvy (Vitamin C Deficiency)
+    url: https://www.guinealynx.info/scurvy.html
+  - title: PetMD — Vitamin C Deficiency in Guinea Pigs
+    url: https://www.petmd.com/exotic/conditions/cardiovascular/c_ex_gp_vitamin_c_deficiency
+  - title: PDSA — Your guinea pig's diet
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-guinea-pig-s-diet
+  - title: Mariposa Veterinary Wellness Center — Guinea Pigs & Vitamin C Supplementation
+    url: https://mariposavet.com/guinea-pigs-vitamin-c-supplementation-know/
+  - title: dvm360 (Mitchell, DVM) — Fluid therapy for reptiles
+    url: https://www.dvm360.com/view/fluid-therapy-reptiles-proceedings
+  - title: 'Reptiles Magazine (Mader, DVM) — The Vet Report: Fluid Therapy in Reptiles'
+    url: https://reptilesmagazine.com/the-vet-report-fluid-therapy-in-reptiles/
+- code: vitamin_c
+  name:
+    en: Vitamin C for guinea pigs
+    cs: Vitamin C pro morčata
+  groups: []
+  about:
+    en: Guinea pigs cannot make vitamin C and must get it every day from food. The main sources are fresh
+      vegetables rich in vitamin C and pellets fortified with it; tablets or drops are an addition when
+      the diet falls short or the animal is ill, pregnant or growing.
+    cs: Morče si vitamin C neumí vyrobit, musí ho dostávat každý den v potravě. Hlavním zdrojem je čerstvá
+      zelenina bohatá na vitamin C a granule s přidaným vitaminem C; tablety nebo kapky jsou doplněk,
+      když strava nestačí nebo je zvíře nemocné, březí či roste.
+  for_whom:
+    en: Guinea pigs (small-mammal section). A healthy adult on a good diet with fresh vegetables often
+      needs nothing extra; young, pregnant or ill animals need more.
+    cs: Morčata (sekce drobných savců). Zdravý dospělec na dobré stravě s čerstvou zeleninou často nic
+      navíc nepotřebuje; mláďata, březí a nemocná zvířata potřebují víc.
+  how:
+    en: Give it directly or on the food – e.g. a chewable tablet – not in the drinking water. A usual
+      daily amount is about 10–30 mg per kg of body weight; vets give more for a deficiency.
+    cs: Dávej ho přímo nebo na potravu – třeba jako žvýkací tabletu – ne do pitné vody. Běžná denní dávka
+      je zhruba 10–30 mg na kilogram hmotnosti; při nedostatku dává veterinář víc.
+  storage:
+    en: Vitamin C breaks down fast. Store pellets cool, dark and dry and use them within about 3 months
+      (90 days) – older pellets no longer cover the need. Check the manufacture date on the bag.
+    cs: Vitamin C se rychle rozkládá. Granule skladuj v chladu, temnu a suchu a spotřebuj je zhruba do
+      3 měsíců (90 dní) – starší už potřebu nepokryjí. Na pytli hlídej datum výroby.
+  label:
+    en: On tablets, check the mg of vitamin C per tablet (a 100 mg tablet can be split into quarters).
+      On pellets, look for added vitamin C and the manufacture date.
+    cs: U tablet sleduj, kolik mg vitaminu C tableta obsahuje (100mg tabletu jde rozdělit na čtvrtky).
+      U granulí hledej přidaný vitamin C a datum výroby.
+  cautions:
+    en:
+    - 'Not in the water: vitamin C in water loses about half its strength within a day, you can''t tell
+      how much the animal drank, and the taste can put it off drinking.'
+    - Avoid multivitamins – the other vitamins in them can be overdosed.
+    - At normal doses vitamin C is hard to overdose (the excess leaves in the urine), but agree long-term
+      high doses with a vet.
+    cs:
+    - 'Ne do vody: vitamin C ve vodě ztratí zhruba za den polovinu účinnosti, nevíš, kolik morče vypilo,
+      a chuť ho může od pití odradit.'
+    - Vyhni se multivitaminům – ostatní vitaminy v nich se dají předávkovat.
+    - V běžných dávkách se vitamin C předávkovat skoro nedá (přebytek odejde močí), ale dlouhodobě vysoké
+      dávky domluv s veterinářem.
+  picture: vitamin_c.svg
+  sources:
+  - title: PDSA — Your guinea pig's diet
+    url: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-guinea-pig-s-diet
+  - title: VCA Animal Hospitals — Feeding Guinea Pigs
+    url: https://vcahospitals.com/know-your-pet/guinea-pigs-feeding
+  - title: PetMD — Vitamin C Deficiency in Guinea Pigs
+    url: https://www.petmd.com/exotic/conditions/cardiovascular/c_ex_gp_vitamin_c_deficiency
+  - title: Mariposa Veterinary Wellness Center — Guinea Pigs & Vitamin C Supplementation
+    url: https://mariposavet.com/guinea-pigs-vitamin-c-supplementation-know/
+  - title: Guinea Lynx — Scurvy (Vitamin C Deficiency)
+    url: https://www.guinealynx.info/scurvy.html

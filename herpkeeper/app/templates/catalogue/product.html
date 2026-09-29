@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ local_text(card.product.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+{% set product = card.product %}
+{% set cautions = card.cautions(language) %}
+{{ tabs.catalogue_tabs("food") }}
+<p class="crumb">
+  <a href="{{ path('catalogue_food') }}#products">{{ _("What to buy") }}</a>
+  <span class="sep">›</span>
+  {{ local_text(product.name_i18n) }}
+</p>
+
+{% if created %}
+<div class="inline-error ok" role="status"><span>{{ _("Written down.") }}</span></div>
+{% elif saved %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
+
+<div class="species-hero{% if not product.picture %} no-photo{% endif %}">
+  {% if product.picture %}
+  <div class="species-hero-photo">
+    <figure class="species-photo drawing">
+      <img src="{{ static('supplements/' ~ product.picture) }}" alt="{{ _('Drawing: %(name)s', name=local_text(product.name_i18n)) }}" width="240" height="180">
+    </figure>
+  </div>
+  {% endif %}
+  <div class="species-hero-body">
+    <div class="page-head">
+      <div>
+        <h1>{{ local_text(product.name_i18n) }}</h1>
+        {% if product.topic %}
+        <p class="subtitle"><span class="chip small">{{ _("Answers: %(topic)s", topic=supplement_topic_label(product.topic)) }}</span></p>
+        {% endif %}
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="{{ path('catalogue_product_edit', product_id=product.id) }}">{{ _("Change") }}</a>
+        <form method="post" action="{{ path('catalogue_product_delete', product_id=product.id) }}"
+              onsubmit='return confirm({{ _("Take this supplement card away for good?") | tojson }})'>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button ghost danger" type="submit">{{ _("Take this card away") }}</button>
+        </form>
+      </div>
+    </div>
+    {% if product.about_i18n %}<p class="lead">{{ local_text(product.about_i18n) }}</p>{% endif %}
+  </div>
+</div>
+
+<nav class="jump" aria-label="{{ _('On this page') }}">
+  {% if product.for_whom_i18n %}<a href="#for-whom">{{ _("For whom") }}</a>{% endif %}
+  {% if product.how_i18n %}<a href="#how">{{ _("How it is given") }}</a>{% endif %}
+  {% if cautions %}<a href="#cautions">{{ _("Watch out for") }}</a>{% endif %}
+  {% if product.label_i18n %}<a href="#label">{{ _("On the label") }}</a>{% endif %}
+  {% if product.topic %}<a href="#given">{{ _("Who is told to have it") }}</a>{% endif %}
+  {% if product.sources %}<a href="#sources">{{ _("Where this came from") }}</a>{% endif %}
+</nav>
+
+<div class="care-sheet">
+  {% if product.for_whom_i18n %}
+  <section class="panel" id="for-whom">
+    <h2>{{ _("For whom") }}</h2>
+    <p class="notes">{{ local_text(product.for_whom_i18n) }}</p>
+  </section>
+  {% endif %}
+  {% if product.how_i18n %}
+  <section class="panel" id="how">
+    <h2>{{ _("How it is given") }}</h2>
+    <p class="notes">{{ local_text(product.how_i18n) }}</p>
+  </section>
+  {% endif %}
+  {% if cautions %}
+  <section class="panel feeder-cautions" id="cautions">
+    <h2>{{ _("Watch out for") }}</h2>
+    <ul class="feeder-lines">
+      {% for line in cautions %}<li>{{ line }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if product.label_i18n or product.storage_i18n %}
+  <section class="panel" id="label">
+    {% if product.label_i18n %}
+    <h2>{{ _("On the label") }}</h2>
+    <p class="notes">{{ local_text(product.label_i18n) }}</p>
+    {% endif %}
+    {% if product.storage_i18n %}
+    <h3>{{ _("How it keeps") }}</h3>
+    <p class="notes">{{ local_text(product.storage_i18n) }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+
+<div class="species-data">
+{% if product.topic %}
+<section class="panel wide" id="given">
+  <div class="panel-head">
+    <h2>{{ _("Who is told to have it") }}</h2>
+    <a class="link" href="{{ path('catalogue_food') }}#supplements">{{ _("All species and supplements") }}</a>
+  </div>
+  {% if not product.groups %}
+  <p class="muted">{{ _("No species' card suggests it: the sources keep it off routine use.") }}</p>
+  {% elif card.given %}
+  <p class="muted">{{ _("The species whose advice on %(topic)s is to give it, or to give it depending on the conditions. How often is on each species' card.", topic=supplement_topic_label(product.topic)) }}</p>
+  <ul class="given-list">
+    {% for entry in card.given %}
+    <li>
+      <a href="{{ path('catalogue_species', species_id=entry.species.id) }}#supplement-{{ product.topic.value }}">{{ local_text(entry.species.name_i18n) }}</a>
+      <span class="chip small advice-chip advice-{{ entry.line.advice.value }}">{{ supplement_advice_label(entry.line.advice) }}</span>
+      {% set often = entry.line.adult_i18n or entry.line.young_i18n %}
+      {% if often %}<span class="muted small">{{ local_text(often) }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("No species' advice asks for it yet.") }}</p>
+  {% endif %}
+  {% if card.others %}
+  <p class="muted">{{ _("Other cards on the same:") }} {% for other in card.others %}<a href="{{ path('catalogue_product', product_id=other.id) }}">{{ local_text(other.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if product.sources %}
+<section class="panel wide" id="sources">
+  <div class="panel-head">
+    <h2>{{ _("Where this came from") }}</h2>
+    {% if product.source.value == 'builtin' and not product.customised %}<span class="muted">{{ _("Everything on this card was read in at least two of these.") }}</span>{% endif %}
+  </div>
+  <ul class="timeline full">
+    {% for source in product.sources %}
+    <li>
+      <span class="what">
+        {% if source.url %}<a href="{{ source.url }}" rel="noreferrer noopener" target="_blank">{{ source.title or source.url }}</a>
+        {% else %}{{ source.title }}{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+</div>
+{% endblock %}

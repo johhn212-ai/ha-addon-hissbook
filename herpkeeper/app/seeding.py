@@ -54,6 +54,7 @@ from app.models import (
     SubstrateComponent,
     SubstrateMix,
     SubstrateMixPart,
+    SupplementProduct,
 )
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
@@ -78,11 +79,13 @@ FEEDER_PHOTOS_FILE: Final[str] = "feeder_photos.yaml"
 COMPONENTS_FILE: Final[str] = "substrate_components.yaml"
 MIXES_FILE: Final[str] = "substrate_mixes.yaml"
 BEDDING_FILE: Final[str] = "species_bedding.yaml"
+PRODUCTS_FILE: Final[str] = "supplement_products.yaml"
 # The pictures the photo seeds name, served as static files.
 PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "species"
 PLANT_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "plants"
 FEEDER_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "feeders"
 PICTURES_DIR: Final[Path] = Path(__file__).parent / "static" / "substrates"
+PRODUCT_PICTURES_DIR: Final[Path] = Path(__file__).parent / "static" / "supplements"
 # The deepest layer a seed row may ask for. A sulcata burrows in 60 cm.
 MAX_DEPTH_CM: Final[float] = 100.0
 # The sections of a feeder's card, in the order it reads them.
@@ -109,6 +112,7 @@ DISMISSED_SPECIES_PLANT: Final[str] = "species_plant"
 DISMISSED_SUPPLEMENT: Final[str] = "species_supplement"
 DISMISSED_MIX: Final[str] = "substrate_mix"
 DISMISSED_BEDDING: Final[str] = "species_bedding"
+DISMISSED_PRODUCT: Final[str] = "supplement_product"
 
 type Dismissed = set[tuple[str, str]]
 
@@ -201,6 +205,8 @@ class SeedReport:
     mixes_updated: int = 0
     bedding_added: int = 0
     bedding_updated: int = 0
+    products_added: int = 0
+    products_updated: int = 0
     photos_updated: int = 0
 
     @property
@@ -208,6 +214,8 @@ class SeedReport:
         """Whether anything at all was written."""
         return bool(
             self.photos_updated
+            or self.products_added
+            or self.products_updated
             or self.components_added
             or self.components_updated
             or self.mixes_added
@@ -998,6 +1006,83 @@ def _apply_mixes(
     return added, updated
 
 
+PRODUCT_TEXTS: Final[tuple[str, ...]] = ("about", "for_whom", "how", "storage", "label")
+LANGUAGES: Final[frozenset[str]] = frozenset({"cs", "en"})
+
+
+def _both(value: Any, where: str) -> dict[str, str] | None:  # noqa: ANN401
+    """Return a text in both languages, refusing one that is missing either."""
+    if value is None:
+        return None
+    if not isinstance(value, dict) or set(value) != LANGUAGES or not all(value.values()):
+        message = f"The seed gives {where} a text that is not in both languages"
+        raise SeedError(message)
+    return {language: str(text) for language, text in value.items()}
+
+
+def _cautions(value: Any, where: str) -> dict[str, list[str]] | None:  # noqa: ANN401
+    """Return warning lines in both languages, as many in one as in the other."""
+    if value is None:
+        return None
+    if (
+        not isinstance(value, dict)
+        or set(value) != LANGUAGES
+        or not all(isinstance(lines, list) and lines for lines in value.values())
+        or len(value["cs"]) != len(value["en"])
+    ):
+        message = f"The seed gives {where} warnings that do not pair up in both languages"
+        raise SeedError(message)
+    return {language: [str(line) for line in lines] for language, lines in value.items()}
+
+
+def _apply_products(
+    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed, pictures: Path
+) -> tuple[int, int]:
+    """Write the supplement cards, leaving a card the keeper made their own alone.
+
+    The drawing follows the file on every shipped card, as a species' photo does.
+    """
+    added = updated = 0
+    for row in rows or []:
+        code = row["code"]
+        if (DISMISSED_PRODUCT, code) in dismissed:
+            continue
+        where = f"the supplement card {code}"
+        topic = row.get("topic")
+        groups = row.get("groups")
+        if not isinstance(groups, list):
+            message = f"The seed gives {where} no list of groups"
+            raise SeedError(message)
+        values: dict[str, Any] = {
+            "name_i18n": _both(row.get("name"), where),
+            "topic": None if topic is None else _enum(SupplementTopic, topic, code, "topic"),
+            "groups": [
+                group.value
+                for group in SpeciesGroup
+                if group in {_enum(SpeciesGroup, raw, code, "group") for raw in groups}
+            ],
+            "cautions_i18n": _cautions(row.get("cautions"), where),
+            "sources": _sources(row.get("sources"), where),
+        }
+        if values["name_i18n"] is None:
+            message = f"The seed gives {where} no name"
+            raise SeedError(message)
+        values.update({f"{name}_i18n": _both(row.get(name), where) for name in PRODUCT_TEXTS})
+        picture = _picture(row.get("picture"), code, pictures)
+        product = session.scalar(select(SupplementProduct).where(SupplementProduct.code == code))
+        if product is None:
+            session.add(SupplementProduct(code=code, picture=picture, **_shipped(values)))
+            added += 1
+            continue
+        changed = _apply(product, values)
+        if product.source is RecordSource.BUILTIN and product.picture != picture:
+            product.picture = picture
+            changed = True
+        updated += int(changed)
+    session.flush()
+    return added, updated
+
+
 def _apply_species_bedding(
     session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed
 ) -> tuple[int, int]:
@@ -1370,6 +1455,9 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     bedding_added, bedding_updated = _apply_species_bedding(
         session, _read(BEDDING_FILE, source), gone
     )
+    products_added, products_updated = _apply_products(
+        session, _read(PRODUCTS_FILE, source), gone, PRODUCT_PICTURES_DIR
+    )
     ratings_added, ratings_updated = _apply_species_substrates(
         session, _read(SPECIES_SUBSTRATE_FILE, source), gone
     )
@@ -1398,6 +1486,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         mixes_updated=mixes_updated,
         bedding_added=bedding_added,
         bedding_updated=bedding_updated,
+        products_added=products_added,
+        products_updated=products_updated,
         supplements_added=supplements_added,
         supplements_updated=supplements_updated,
         plants_added=plants_added,
@@ -1457,6 +1547,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "mixes_updated": mixes_updated,
                 "bedding_added": bedding_added,
                 "bedding_updated": bedding_updated,
+                "products_added": products_added,
+                "products_updated": products_updated,
                 "photos_updated": photos_updated,
             },
         )

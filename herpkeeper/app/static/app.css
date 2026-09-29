@@ -2392,3 +2392,21 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .bedding-sources summary:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: var(--radius-small); }
 .bedding-sources ul { margin: 0.4rem 0 0; font-size: 0.85rem; }
 .bedding-sources a { overflow-wrap: anywhere; }
+
+/* Supplement cards: a drawing of the product, shelved by the topic of the
+   species' advice it answers, and linked from each advice on a species. */
+.shelf-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.4rem; }
+.shelf-head h2 { margin: 0; font-size: 1.15rem; }
+.shelf-topic { margin: 1.1rem 0 0.6rem; font-size: 0.95rem; color: var(--fg-muted); }
+.supplement-buy { font-size: 0.88rem; overflow-wrap: anywhere; }
+.advice-chip.advice-give { background: color-mix(in srgb, var(--jade) 16%, transparent); color: var(--jade); }
+.advice-chip.advice-depends { background: color-mix(in srgb, var(--sky) 18%, transparent); color: var(--sky); }
+.given-list { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.4rem; }
+.given-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  .species-cards.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+}
+.checks { border: 1px solid var(--line); border-radius: var(--radius); margin: 1rem 0 0; padding: 0.6rem 1rem 0.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; min-width: 0; }
+.checks legend { font-size: 0.78rem; color: var(--fg-muted); padding: 0 0.3rem; }
+.checks .choice { margin: 0; }
+.checks p { flex-basis: 100%; margin: 0.2rem 0 0; }

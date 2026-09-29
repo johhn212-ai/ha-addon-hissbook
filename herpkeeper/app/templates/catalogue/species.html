@@ -287,6 +287,10 @@
       </dl>
       {% endif %}
       {% if line.note_i18n %}<p class="supplement-note">{{ local_text(line.note_i18n) }}</p>{% endif %}
+      {% set bought = products.get(line.topic, []) %}
+      {% if bought and line.advice.value != 'not_needed' %}
+      <p class="supplement-buy"><span class="muted">{{ _("What to buy:") }}</span> {% for product in bought %}<a href="{{ path('catalogue_product', product_id=product.id) }}">{{ local_text(product.name_i18n) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      {% endif %}
       {% if line.sources %}
       <details class="supplement-sources">
         <summary>{% trans count=line.sources|length %}{{ count }} source{% pluralize %}{{ count }} sources{% endtrans %}</summary>
