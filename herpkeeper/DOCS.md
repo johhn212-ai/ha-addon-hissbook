@@ -8,6 +8,12 @@ Records for a reptile collection, breeding projects and feeder colonies, availab
 
 Home Assistant measures and controls the enclosures (temperature, humidity, lights, UVB, heating) and raises alarms. HerpKeeper keeps the records: animals, genetics, feeding, sheds, weights, pairings, clutches, incubation and feeder stock. It only reads Home Assistant entities and sends reminders through a notify service.
 
+## Who can use it
+
+Every Home Assistant user sees **HerpKeeper** in the sidebar, not only the administrators: a family collection is fed, weighed and cleaned by the whole household. Everyone can do everything in the panel. What each person records carries their name — a feeding, a weighing or a shed on the animal's timeline, a stock movement on the colony — so you can always see who wrote what.
+
+Bringing an export back is accepted only into an installation that holds no records of its own, so nobody can overwrite the collection that way. Removing an animal takes it off the list but keeps its records. If a Home Assistant account should not see the panel at all (a guest or a wall tablet), hide it in that account's own sidebar settings; that hides it, it does not lock it.
+
 ## Getting around
 
 On a wide screen the menu is down the left side; when Home Assistant's own sidebar leaves less room it folds to a column of icons, each named when you point at it. On a phone it is a bar along the bottom: **Overview**, **Animals**, **+**, **Feeders** and **More**, which lists every other part as a tile.

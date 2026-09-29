@@ -4,10 +4,18 @@ from __future__ import annotations
 
 import asyncio
 
+import yaml
+from sqlalchemy import select
 from starlette.types import Message, Receive
 
-from app.ingress import MAX_TOKEN_SCAN, _read_head, _resume
+from app.db import session_scope
+from app.enums import EventType
+from app.ingress import CSRF_COOKIE, MAX_TOKEN_SCAN, _read_head, _resume
+from app.models import Animal, Event, Species
+from app.templating import STATIC_DIR
 from tests.conftest import ClientFactory
+
+ADDON = STATIC_DIR.parents[1]
 
 INGRESS_PREFIX = "/api/hassio_ingress/abcdef0123456789"
 
@@ -134,3 +142,43 @@ def test_a_body_without_a_limit_is_read_whole() -> None:
 
     assert head == b"".join(chunks)
     assert not pending
+
+
+def test_every_home_assistant_user_gets_the_panel() -> None:
+    """A family collection is kept by the household, not only by the administrators."""
+    config = yaml.safe_load((ADDON / "config.yaml").read_text(encoding="utf-8"))
+
+    assert config["ingress"] is True
+    assert config["panel_admin"] is False
+
+
+def test_each_member_of_the_household_is_named_on_what_they_record(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env={"HERPKEEPER_LANGUAGE": "en"}) as client:
+        with session_scope() as session:
+            species = session.scalar(select(Species).where(Species.code == "python_regius"))
+            assert species is not None
+            animal = Animal(uid="PR-9001", species_id=species.id)
+            session.add(animal)
+            session.flush()
+            animal_id = animal.id
+        client.get("/")
+        token = client.cookies[CSRF_COOKIE]
+        for who, kind in (("Jana", "shed"), ("Honza", "note")):
+            client.post(
+                f"/animals/{animal_id}/events",
+                data={"type": kind, "note": "Checked", "csrf_token": token},
+                headers={"X-Remote-User-Display-Name": who},
+                follow_redirects=False,
+            )
+        timeline = client.get(f"/animals/{animal_id}/events")
+
+    with session_scope() as session:
+        written = {
+            event.type: event.user
+            for event in session.scalars(select(Event).where(Event.animal_id == animal_id))
+        }
+    assert written == {EventType.SHED: "Jana", EventType.NOTE: "Honza"}
+    assert "Jana" in timeline.text
+    assert "Honza" in timeline.text
