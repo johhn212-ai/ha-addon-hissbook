@@ -1,0 +1,101 @@
+{# The strip at the top of the overview: one tile for each thing a keeper
+   checks every day, each a link to where it is dealt with. A tile says how
+   things stand by its colour as well as in words: done, needs a look, wrong.
+   A tile for what the keeper does not keep - no feeder colony - is left
+   out rather than shown empty. The keeper's own reminders are not a tile:
+   they stand beside the feeding round, and their count is in the menu. #}
+
+{# Today's feeding round as a ring: `percent` of it done. #}
+{% macro ring(percent) %}
+<svg class="ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+  <circle class="ring-track" cx="18" cy="18" r="15.5" pathLength="100"/>
+  {% if percent > 0 %}<circle class="ring-done" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="{{ percent }} 100" transform="rotate(-90 18 18)"/>{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro tile(href, state, label) %}
+<a class="dash-tile is-{{ state }}" href="{{ href }}">
+  <span class="dash-label">{{ label }}</span>
+  {{ caller() }}
+</a>
+{% endmacro %}
+
+{% macro strip(view) %}
+{% set round = view.round %}
+<nav class="dash-strip" aria-label="{{ _('At a glance') }}">
+  {% set feed_state = 'ok' if round.total == 0 else ('alert' if view.late else ('ok' if round.left == 0 else 'warn')) %}
+  {% call tile('#feed', feed_state, _("Fed today")) %}
+  <span class="dash-body">
+    {{ ring(round.percent) }}
+    <span class="dash-figure">{{ round.done }}<span class="dash-of">/{{ round.total }}</span></span>
+  </span>
+  <span class="dash-note">
+    {% if round.total == 0 %}{{ _("Nothing is due today.") }}
+    {% elif round.left == 0 %}{{ _("Everyone is fed.") }}
+    {% else %}{% trans count=round.left %}{{ count }} still to feed{% pluralize %}{{ count }} still to feed{% endtrans %}{% if view.late %}<strong class="dash-flag">{% trans count=view.late %}{{ count }} late{% pluralize %}{{ count }} late{% endtrans %}</strong>{% endif %}{% endif %}
+  </span>
+  {% endcall %}
+
+  {% set reading_state = 'quiet' if not view.readings_known else ('alert' if view.wrong else 'ok') %}
+  {% call tile('#readings' if view.wrong else path('housing_list'), reading_state, _("Readings")) %}
+  {% if view.readings_known %}
+  <span class="dash-figure">{{ view.wrong | length }}</span>
+  <span class="dash-note">{% if view.wrong %}{% trans count=view.wrong|length %}{{ count }} out of range{% pluralize %}{{ count }} out of range{% endtrans %}{% else %}{{ _("all within range") }}{% endif %}</span>
+  {% else %}
+  <span class="dash-figure">–</span>
+  <span class="dash-note">{{ _("no answer from Home Assistant") }}</span>
+  {% endif %}
+  {% endcall %}
+
+  {% set upkeep_state = 'alert' if view.upkeep_overdue else ('warn' if view.upkeep else 'ok') %}
+  {% call tile(path('upkeep_list'), upkeep_state, _("Upkeep")) %}
+  <span class="dash-figure">{{ view.upkeep | length }}</span>
+  <span class="dash-note">
+    {% if view.upkeep_overdue %}{% trans count=view.upkeep_overdue %}{{ count }} overdue{% pluralize %}{{ count }} overdue{% endtrans %}
+    {% elif view.upkeep %}{{ _("coming up") }}
+    {% else %}{{ _("nothing due") }}{% endif %}
+  </span>
+  {% endcall %}
+
+  {% if view.feeders %}
+  {% set stock_state = 'alert' if view.mismatch else ('warn' if view.short else 'ok') %}
+  {% call tile(path('feeders_stock'), stock_state, _("Feeders")) %}
+  <span class="dash-figure">{{ view.short | length }}</span>
+  <span class="dash-note">
+    {% if view.mismatch %}{{ _("Less than nothing") }}
+    {% elif view.short %}{% trans count=view.short|length %}{{ count }} size running low{% pluralize %}{{ count }} sizes running low{% endtrans %}
+    {% else %}{{ _("all above the threshold") }}{% endif %}
+  </span>
+  {% endcall %}
+  {% endif %}
+
+  {% set down = view.next_hatch %}
+  {% set hatch_state = 'quiet' if not down else ('alert' if down.overdue else ('warn' if down.due else 'ok')) %}
+  {% call tile(path('breeding_season'), hatch_state, _("Incubating")) %}
+  <span class="dash-figure">{{ view.hatching | length }}</span>
+  <span class="dash-note">
+    {% if not down %}{% if view.pairings %}{% trans count=view.pairings|length %}{{ count }} pairing running{% pluralize %}{{ count }} pairings running{% endtrans %}{% else %}{{ _("nothing incubating") }}{% endif %}
+    {% elif down.overdue %}{{ _("past the window") }}
+    {% elif down.due %}{{ _("any day now") }}
+    {% else %}{% trans count=down.days_to_first %}first in {{ count }} day{% pluralize %}first in {{ count }} days{% endtrans %}{% endif %}
+  </span>
+  {% endcall %}
+
+  {% set backup = view.last_backup %}
+  {% set backup_age = view.backup_age %}
+  {% set backup_state = 'warn' if not backup else ('alert' if backup.error else ('ok' if backup_age is not none and backup_age <= 1 else 'warn')) %}
+  {% call tile('#backup', backup_state, _("Backup")) %}
+  <span class="dash-figure dash-word">
+    {% if not backup %}{{ _("none yet") }}
+    {% elif backup.error %}{{ _("failed") }}
+    {% elif backup_age == 0 %}{{ _("today") }}
+    {% else %}{% trans count=backup_age %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}
+  </span>
+  <span class="dash-note">
+    {% if backup and not backup.error %}{{ format_datetime(backup.finished_at, 'short') }}
+    {% elif backup %}{{ format_datetime(backup.started_at, 'short') }}
+    {% else %}{{ _("tonight at half past two") }}{% endif %}
+  </span>
+  {% endcall %}
+</nav>
+{% endmacro %}

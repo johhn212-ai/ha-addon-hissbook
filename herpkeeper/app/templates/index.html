@@ -1,113 +1,27 @@
 {% extends "base.html" %}
 {% import "partials/upkeep.html" as upkeep with context %}
 {% import "partials/quick_log.html" as log with context %}
+{% import "partials/dashboard.html" as board with context %}
 
 {% block title %}{{ _("Overview") }} · HerpKeeper{% endblock %}
 
 {% block content %}
+{% set attention = own_due or view.wrong or view.upkeep or view.outgrown %}
 <div class="page-head">
   <div>
     <h1>{{ _("Overview") }}</h1>
     <p class="muted">
+      <span class="dash-day">{{ format_date(today, 'full') }}</span> ·
       {% trans count=view.animals %}{{ count }} animal{% pluralize %}{{ count }} animals{% endtrans %} ·
       {% trans occupied=view.occupied, count=view.places %}{{ occupied }} of {{ count }} place taken{% pluralize %}{{ occupied }} of {{ count }} places taken{% endtrans %}
     </p>
   </div>
 </div>
 
-{% if own_due %}
-<section class="panel">
-  <div class="panel-head">
-    <h2>{{ _("Your reminders") }}</h2>
-    <a class="link" href="{{ path('reminders_list') }}">{{ _("Everything") }}</a>
-  </div>
-  <ul class="timeline full">
-    {% for reminder in own_due %}
-    <li>
-      <span class="what">{{ reminder.note }}</span>
-      <span class="uid">{{ format_datetime(reminder.due_at, 'short') }}</span>
-      <form method="post" action="{{ path('reminders_done', reminder_id=reminder.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="back" value="overview">
-        <button class="link" type="submit">{{ _("Done") }}</button>
-      </form>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
+{{ board.strip(view) }}
 
-{% if view.wrong %}
-<section class="panel">
-  <h2>{{ _("Reading wrong now") }}</h2>
-  <ul class="timeline full">
-    {% for item in view.wrong %}
-    <li>
-      <span class="what">
-        <a href="{{ path('housing_enclosure', enclosure_id=item.enclosure.id) }}">{{ item.enclosure.name }}</a>
-        <span class="muted">· {{ entity_role_label(item.reading.role) }}</span>
-      </span>
-      <span class="uid reading {{ item.reading.verdict }}">
-        {{ item.reading.shown }}
-        {% if item.reading.verdict == 'low' %}<span class="chip small warn-low">{{ _("too low") }}</span>
-        {% else %}<span class="chip small warn-high">{{ _("too high") }}</span>{% endif %}
-      </span>
-      <span class="uid muted">{{ range_label(*item.reading.bounds) }}</span>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-
-{% if view.upkeep %}
-<section class="panel">
-  <div class="panel-head">
-    <h2>{{ _("Due to be seen to") }}</h2>
-    <a class="link" href="{{ path('upkeep_list') }}">{{ _("Everything") }}</a>
-  </div>
-  <ul class="timeline full">
-    {% for entry in view.upkeep %}
-    <li>
-      <span class="what">
-        {% set made_of = substrate_by_id.get(entry.item.substrate_id) if entry.item.substrate_id else none %}
-        {% set part_name = entry.item.label or (local_text(made_of.name_i18n) if made_of else maintenance_kind_label(entry.item.kind)) %}
-        {% if entry.enclosure_id %}
-        <a href="{{ path('housing_enclosure', enclosure_id=entry.enclosure_id) }}">{{ part_name }}</a>
-        {% else %}
-        {{ part_name }}
-        {% endif %}
-        <span class="muted">· {{ maintenance_kind_label(entry.item.kind) }}{% if entry.where %} · {{ entry.where }}{% endif %}</span>
-      </span>
-      <span class="uid">{{ upkeep.due_line(entry) }}</span>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-
-{% if view.outgrown %}
-<section class="panel">
-  <h2>{{ _("Outgrown its place") }}</h2>
-  <ul class="timeline full">
-    {% for item in view.outgrown %}
-    <li>
-      <span class="what">
-        <a href="{{ path('animals_detail', animal_id=item.animal.id) }}">{{ item.animal.name or item.animal.uid }}</a>
-        <span class="muted">· {{ item.enclosure.name }}</span>
-      </span>
-      <span class="uid muted">
-        {% if item.verdict.floor.known %}{{ item.verdict.floor.long_mm }} × {{ item.verdict.floor.short_mm }}{% endif %}
-        {% if item.verdict.need.long_mm %} → {{ item.verdict.need.long_mm }} × {{ item.verdict.need.short_mm }} mm{% endif %}
-      </span>
-      <a class="link" href="{{ path('placement_form', animal_id=item.animal.id) }}">{{ _("Move") }}</a>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-
-<div class="columns">
-  <section class="panel" id="feed">
+<div class="dash-main{% if attention %} with-side{% endif %}">
+  <section class="panel dash-feed" id="feed">
     <div class="panel-head">
       <h2>{{ _("To feed") }}</h2>
       <a class="link" href="{{ path('animals_list') }}">{{ _("All animals") }}</a>
@@ -178,8 +92,104 @@
     <p class="muted">{{ _("A feeding has never been recorded for these, so nothing can be due yet.") }}</p>
     {% endif %}
   </section>
+  {% if attention %}
+  <div class="stack dash-side" id="attention">
+  {% if own_due %}
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Your reminders") }}</h2>
+      <a class="link" href="{{ path('reminders_list') }}">{{ _("Everything") }}</a>
+    </div>
+    <ul class="timeline full">
+      {% for reminder in own_due %}
+      <li>
+        <span class="what">{{ reminder.note }}</span>
+        <span class="uid">{{ format_datetime(reminder.due_at, 'short') }}</span>
+        <form method="post" action="{{ path('reminders_done', reminder_id=reminder.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="back" value="overview">
+          <button class="link" type="submit">{{ _("Done") }}</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
-  <div class="stack">
+  {% if view.wrong %}
+  <section class="panel" id="readings">
+    <h2>{{ _("Reading wrong now") }}</h2>
+    <ul class="timeline full">
+      {% for item in view.wrong %}
+      <li>
+        <span class="what">
+          <a href="{{ path('housing_enclosure', enclosure_id=item.enclosure.id) }}">{{ item.enclosure.name }}</a>
+          <span class="muted">· {{ entity_role_label(item.reading.role) }}</span>
+        </span>
+        <span class="uid reading {{ item.reading.verdict }}">
+          {{ item.reading.shown }}
+          {% if item.reading.verdict == 'low' %}<span class="chip small warn-low">{{ _("too low") }}</span>
+          {% else %}<span class="chip small warn-high">{{ _("too high") }}</span>{% endif %}
+        </span>
+        <span class="uid muted">{{ range_label(*item.reading.bounds) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if view.upkeep %}
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Due to be seen to") }}</h2>
+      <a class="link" href="{{ path('upkeep_list') }}">{{ _("Everything") }}</a>
+    </div>
+    <ul class="timeline full">
+      {% for entry in view.upkeep %}
+      <li>
+        <span class="what">
+          {% set made_of = substrate_by_id.get(entry.item.substrate_id) if entry.item.substrate_id else none %}
+          {% set part_name = entry.item.label or (local_text(made_of.name_i18n) if made_of else maintenance_kind_label(entry.item.kind)) %}
+          {% if entry.enclosure_id %}
+          <a href="{{ path('housing_enclosure', enclosure_id=entry.enclosure_id) }}">{{ part_name }}</a>
+          {% else %}
+          {{ part_name }}
+          {% endif %}
+          <span class="muted">· {{ maintenance_kind_label(entry.item.kind) }}{% if entry.where %} · {{ entry.where }}{% endif %}</span>
+        </span>
+        <span class="uid">{{ upkeep.due_line(entry) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if view.outgrown %}
+  <section class="panel">
+    <h2>{{ _("Outgrown its place") }}</h2>
+    <ul class="timeline full">
+      {% for item in view.outgrown %}
+      <li>
+        <span class="what">
+          <a href="{{ path('animals_detail', animal_id=item.animal.id) }}">{{ item.animal.name or item.animal.uid }}</a>
+          <span class="muted">· {{ item.enclosure.name }}</span>
+        </span>
+        <span class="uid muted">
+          {% if item.verdict.floor.known %}{{ item.verdict.floor.long_mm }} × {{ item.verdict.floor.short_mm }}{% endif %}
+          {% if item.verdict.need.long_mm %} → {{ item.verdict.need.long_mm }} × {{ item.verdict.need.short_mm }} mm{% endif %}
+        </span>
+        <a class="link" href="{{ path('placement_form', animal_id=item.animal.id) }}">{{ _("Move") }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+
+<div class="dash-grid">
     {% if view.feeders %}
     <section class="panel">
       <div class="panel-head">
@@ -266,7 +276,7 @@
       {% endif %}
     </section>
 
-    <section class="panel">
+    <section class="panel" id="backup">
       <h2>{{ _("Backup") }}</h2>
       {% if view.last_backup and not view.last_backup.error %}
       <p>{{ _("The collection was copied to the share on %(when)s.", when=format_datetime(view.last_backup.finished_at, 'short')) }}</p>
@@ -290,6 +300,5 @@
       {% endif %}
       <p><a class="link" href="{{ path('data_page') }}">{{ _("Export all data, or bring an export back") }}</a></p>
     </section>
-  </div>
 </div>
 {% endblock %}

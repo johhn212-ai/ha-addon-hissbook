@@ -684,12 +684,131 @@ body {
 .tile-title { font-weight: 600; }
 .tile-blurb { color: var(--fg-muted); font-size: 0.85rem; line-height: 1.35; }
 
+/* Counts beside Reminders and Upkeep in the menu, and a mark on More on a
+   phone. Rust on the page's own ground: 6:1 or more in every palette. */
+.sidenav-link { position: relative; }
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.nav-badge.dot { min-width: 0; width: 0.6rem; height: 0.6rem; padding: 0; }
+.tile-title .nav-badge { margin-left: 0.35rem; vertical-align: 0.1em; }
+
+/* The overview as a board: a strip of tiles, the feeding round beside what
+   needs a look, and the rest below in a grid. */
+.dash-day::first-letter { text-transform: uppercase; }
+
+.dash-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.75rem;
+}
+
+.dash-tile {
+  --state: var(--line);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.35rem;
+  min-height: 7.25rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--state);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+.dash-tile:hover { border-color: var(--fg-muted); border-top-color: var(--state); }
+.dash-tile:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+.dash-tile.is-ok { --state: var(--jade); }
+.dash-tile.is-warn { --state: var(--amber); }
+.dash-tile.is-alert { --state: var(--rust); }
+.dash-tile.is-quiet { --state: var(--line); }
+
+.dash-label {
+  color: var(--fg-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.dash-body { display: flex; align-items: center; gap: 0.7rem; }
+.dash-figure {
+  align-self: center;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dash-figure.dash-word { font-size: 1.2rem; line-height: 1.2; }
+.dash-of { color: var(--fg-muted); font-size: 1.1rem; font-weight: 600; }
+.dash-note { color: var(--fg-muted); font-size: 0.82rem; line-height: 1.35; }
+.dash-flag { display: block; font-weight: 600; }
+.dash-tile.is-alert .dash-figure,
+.dash-flag { color: var(--rust); }
+
+.ring { width: 2.9rem; height: 2.9rem; flex: none; }
+.ring circle { fill: none; stroke-width: 4.2; }
+.ring-track { stroke: var(--raised); }
+.ring-done { stroke: var(--state); stroke-linecap: round; }
+.dash-tile.is-alert .ring-done { stroke: var(--jade); }
+
+.dash-main {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.dash-main.with-side { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+
+.dash-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+}
+/* Counts side by side in a panel of the board, not one under another. */
+.dash-grid .facts { grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); }
+
+@media (max-width: 60rem) {
+  .dash-main.with-side { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 48rem) {
+  .dash-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .dash-tile { min-height: 6.25rem; padding: 0.7rem 0.8rem 0.75rem; }
+  .dash-figure { font-size: 1.6rem; }
+  .ring { width: 2.4rem; height: 2.4rem; }
+}
+
 /* A rail of icons: the words stay for screen readers and in the tooltip. */
 @media (max-width: 72rem) {
   .sidenav { width: 4.5rem; padding-left: 0.6rem; padding-right: 0.6rem; align-items: center; }
   .sidenav .brand { padding: 0.2rem 0 1rem; }
   .sidenav-list { width: 100%; }
   .sidenav-link { justify-content: center; padding: 0; }
+  .sidenav-link .nav-badge {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.1rem;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.25rem;
+    font-size: 0.62rem;
+  }
   .sidenav .brand-name,
   .sidenav-label,
   .sidenav-foot .user {
@@ -746,6 +865,8 @@ body {
   }
 
   .tab > span:not(.tab-new-mark) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab { position: relative; }
+  .tab > .nav-badge.dot { position: absolute; top: 0.45rem; left: calc(50% + 0.5rem); margin: 0; }
   /* The raised button stands above the bar; clipping it would cut its top off. */
   .tab.tab-new { overflow: visible; }
 

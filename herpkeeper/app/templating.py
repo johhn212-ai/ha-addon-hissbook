@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
 from starlette.routing import NoMatchFound
 
-from app import __version__
+from app import __version__, badges
 from app.enums import (
     PLANT_GROUPS,
     ColonyKind,
@@ -121,6 +121,8 @@ def _request_context(request: Request) -> dict[str, Any]:
         "version": __version__,
         "path": path,
         "static": static,
+        # Called by the menu, so a page without one never counts anything.
+        "badges": badges.current,
     }
 
 

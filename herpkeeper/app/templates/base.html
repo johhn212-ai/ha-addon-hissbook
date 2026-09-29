@@ -1,4 +1,5 @@
 {% from "partials/icons.html" import icon %}
+{% from "partials/badge.html" import nav_badge %}
 <!DOCTYPE html>
 <html lang="{{ lang }}" data-theme="{{ look.theme }}" data-palette="{{ look.palette }}" data-density="{{ look.density }}">
 <head>
@@ -33,6 +34,8 @@
     ("look", path('look_page'), _("Look"), "look"),
   ],
 ] %}
+{# How much waits behind Reminders and Upkeep; worked out once per page. #}
+{% set shell_badges = badges() if badges is defined else none %}
 <nav class="sidenav" aria-label="{{ _('Main menu') }}">
   <a class="brand" href="{{ path('index') }}">
     <span class="brand-mark">{{ icon("animals", 18) }}</span>
@@ -44,6 +47,8 @@
     <li>
       <a class="sidenav-link" href="{{ href }}" title="{{ label }}"{% if section == key %} aria-current="{{ 'page' if href == here else 'true' }}"{% endif %}>
         {{ icon(glyph) }}<span class="sidenav-label">{{ label }}</span>
+        {% set shell_waiting = shell_badges.get(key) if shell_badges else 0 %}
+        {% if shell_waiting %}{{ nav_badge(shell_waiting) }}{% endif %}
       </a>
     </li>
     {% endfor %}
@@ -83,7 +88,7 @@
   <a class="tab" href="{{ path('animals_list') }}"{% if tab == "animals" %} aria-current="{{ 'page' if path('animals_list') == here else 'true' }}"{% endif %}>{{ icon("animals", 22) }}<span>{{ _("Animals") }}</span></a>
   <a class="tab tab-new" href="{{ path('new_entry') }}"{% if tab == "new" %} aria-current="{{ 'page' if path('new_entry') == here else 'true' }}"{% endif %}><span class="tab-new-mark">{{ icon("new", 24) }}</span><span class="sr-only">{{ _("New entry") }}</span></a>
   <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="{{ 'page' if path('feeders_stock') == here else 'true' }}"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
-  <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span></a>
+  <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span>{% if shell_badges and shell_badges.total %}{{ nav_badge(shell_badges.total, dot=true) }}{% endif %}</a>
 </nav>
 </body>
 </html>

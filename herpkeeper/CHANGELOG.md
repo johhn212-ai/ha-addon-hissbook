@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.0.66
+
+**Česky**
+
+- **Přehled jako nástěnka.** Nahoře je řada dlaždic s tím, co
+  kontroluješ každý den, a každá vede tam, kde se to řeší: **Nakrmeno**
+  s kroužkem dnešního krmení (nakrmeno z toho, co je dnes na řadě, kolik
+  zbývá a kolik je po termínu), **Měření** z Home Assistantu,
+  **Údržba**, **Krmivo** (jen když chováš krmná zvířata), **V inkubaci**
+  s nejbližším líhnutím a **Záloha**. Barva horního proužku říká, jak na
+  tom dlaždice je: v pořádku, chce to pohled, něco je špatně.
+- **Krmení jako první.** Pod dlaždicemi je hned seznam Ke krmení
+  s tlačítky Nakrmeno a Odmítl, vedle něj to, co čeká na tebe (tvoje
+  připomínky, měření mimo rozsah, údržba, přerostlá místa), a pod tím
+  krmivo, umístění, sezóna a záloha vedle sebe. Odmítnuté krmení zvíře
+  v seznamu nechá, nabídnuté není snědené.
+- **Počty v menu.** U Připomínek a Údržby je v menu počet toho, co čeká,
+  stejný jako na jejich stránce. V úzkém menu je počet v rohu ikony, na
+  telefonu má tečku tlačítko Další a počty jsou i na jeho dlaždicích.
+  Počty se přepočítají po každém zápisu a nejpozději za minutu.
+
+**English**
+
+- **The overview as a board.** A row of tiles at the top holds what you
+  check every day, each a link to where it is dealt with: **Fed today**
+  with a ring for today's round (fed against what is due today, how many
+  are left and how many are late), **Readings** from Home Assistant,
+  **Upkeep**, **Feeders** (only when you keep feeder animals),
+  **Incubating** with the nearest hatch, and **Backup**. The band on top
+  of a tile says how it stands: fine, worth a look, or wrong.
+- **Feeding first.** Right under the tiles comes the To feed list with
+  its Fed and Refused buttons, beside it what waits for you (your
+  reminders, readings out of range, upkeep, outgrown places), and below
+  them feeders, housing, the season and the backup side by side. A
+  refused feed leaves the animal on the list: offered is not eaten.
+- **Counts in the menu.** Reminders and Upkeep carry a count of what
+  waits, the same as on their pages. In the narrow menu the count sits
+  on the corner of the icon; on a phone the More button carries a dot,
+  and its tiles carry the counts. The counts are worked out again after
+  every change and at least once a minute.
+
 ## 0.0.65
 
 **Česky**
