@@ -1181,3 +1181,29 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .sale-step > form { margin-top: 0.5rem; }
 .advert { width: 100%; font-family: var(--body); resize: vertical; margin-top: 0.4rem; }
 .sale-panel > form:last-child { margin-top: 0.75rem; }
+
+/* Money: three figures a keeper reads first, then where they come from. */
+.money-cards {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.money-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.money-label { color: var(--fg-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; }
+.money-figure { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; }
+.money-card.gain .money-figure { color: var(--jade); }
+.money-card.loss .money-figure { color: var(--rose); }
+.table .num { text-align: right; white-space: nowrap; }
+.table tfoot th { border-top: 1px solid var(--line); padding-top: 0.5rem; }

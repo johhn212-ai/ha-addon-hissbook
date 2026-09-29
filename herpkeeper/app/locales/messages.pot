@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.42\n"
+"Project-Id-Version: HerpKeeper 0.0.43\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -789,6 +789,21 @@ msgstr ""
 msgid "Elsewhere"
 msgstr ""
 
+msgid "Food and feeders"
+msgstr ""
+
+msgid "Energy"
+msgstr ""
+
+msgid "Equipment"
+msgstr ""
+
+msgid "Vet"
+msgstr ""
+
+msgid "Animals bought"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -1006,6 +1021,9 @@ msgid "Reminders"
 msgstr ""
 
 msgid "Feeders"
+msgstr ""
+
+msgid "Money"
 msgstr ""
 
 msgid "Calculator"
@@ -2158,6 +2176,90 @@ msgid ""
 "%(example)sPR-0001."
 msgstr ""
 
+msgid ""
+"A breeding season runs from July to June. Sales count on the day they "
+"were closed, feeders bought with a price on the day the batch came in."
+msgstr ""
+
+msgid "Season before"
+msgstr ""
+
+msgid "Season after"
+msgstr ""
+
+msgid "The day of an expense is a real day, not in the future."
+msgstr ""
+
+msgid "Pick what the money was spent on."
+msgstr ""
+
+msgid ""
+"An amount is a number above zero with at most two decimals, for example "
+"450 or 1 250,50."
+msgstr ""
+
+msgid "A season is written like 2026/27. Showing the current one."
+msgstr ""
+
+msgid "The change could not be saved."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Brought in"
+msgstr ""
+
+msgid "Spent"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Spent, by what on"
+msgstr ""
+
+msgid "Feeders bought in batches"
+msgstr ""
+
+msgid "Together"
+msgstr ""
+
+msgid ""
+"Feeders bought with a price on the feeder screen are counted here "
+"already. Do not write the same batch down again as food."
+msgstr ""
+
+msgid "Write an expense down"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Spent on"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Write it down"
+msgstr ""
+
+msgid "Sales closed"
+msgstr ""
+
+msgid "No sale was closed in this season."
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "Take this expense out?"
+msgstr ""
+
+msgid "Nothing was spent in this season yet."
+msgstr ""
+
 msgid "Your data"
 msgstr ""
 
@@ -2585,9 +2687,6 @@ msgstr ""
 msgid "%(occupied)s of %(places)s"
 msgstr ""
 
-msgid "Saved."
-msgstr ""
-
 msgid "Elevation"
 msgstr ""
 
@@ -2677,9 +2776,6 @@ msgstr ""
 
 #, python-format
 msgid "This compartment still holds an animal: %(names)s. Move it first."
-msgstr ""
-
-msgid "The change could not be saved."
 msgstr ""
 
 msgid "The cabinet itself"
@@ -2833,9 +2929,6 @@ msgid ""
 msgstr ""
 
 msgid "Role"
-msgstr ""
-
-msgid "Day"
 msgstr ""
 
 msgid "Night"

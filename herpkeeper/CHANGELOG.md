@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.0.43
+
+**Česky**
+
+- **Hospodaření** (nová položka v nabídce): příjmy, výdaje a výsledek za
+  chovnou sezónu červenec–červen (2026/27), s přepínáním sezón. Příjmy jsou
+  ceny uzavřených prodejů ke dni prodeje. Výdaje jsou vaše zapsané výdaje
+  podle účelu (krmivo a potrava, energie, vybavení, veterinář, nákup zvířat,
+  jiné) a krmivo koupené v dávkách s cenou na obrazovce krmiva (počet × cena
+  za kus). Nic se neodhaduje: dávka bez ceny nic nestojí a nabídnuté,
+  neprodané zvíře zatím nic nevydělalo.
+- Výdaj se zapíše i odebere na stejné obrazovce a ukáže se v sezóně, do
+  které patří.
+
+**English**
+
+- **Money** (new in the menu): what came in, what was spent and the result for
+  a breeding season from July to June (2026/27), one season at a time. Income
+  is the price of the sales closed in it, on the day they were closed.
+  Spending is your own expenses by category (food and feeders, energy,
+  equipment, vet, animals bought, other) plus feeders bought in batches with a
+  price on the feeder screen (count times price per piece). Nothing is
+  estimated: a batch without a price costs nothing, and an animal offered but
+  not sold has earned nothing yet.
+- An expense is written down and taken out on the same screen and shows in
+  the season it belongs to.
+
 ## 0.0.42
 
 **Česky**
