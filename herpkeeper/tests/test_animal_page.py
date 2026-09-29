@@ -103,14 +103,22 @@ def test_the_weight_carries_the_change_since_the_weighing_before(
     assert seen.last_shed == NOON - timedelta(days=12)
 
 
+def _local_noon(days_ago: int) -> datetime:
+    """Noon in Prague, whole local days ago: never near a midnight or a clock change."""
+    from zoneinfo import ZoneInfo
+
+    prague = ZoneInfo("Europe/Prague")
+    day = datetime.now(prague).date() - timedelta(days=days_ago)
+    return datetime(day.year, day.month, day.day, 12, tzinfo=prague)
+
+
 def test_the_page_opens_on_the_figures_and_the_quick_log(build_client: ClientFactory) -> None:
-    now = datetime.now(UTC)
     with build_client(ENGLISH) as client:
         with session_scope() as session:
             animal = _animal(session, "PR-9301", name="Daisy")
-            _event(session, animal, EventType.FEED, now - timedelta(days=3), accepted=True)
-            _event(session, animal, EventType.WEIGHT, now - timedelta(days=30), grams=1450)
-            _event(session, animal, EventType.WEIGHT, now - timedelta(days=1), grams=1485)
+            _event(session, animal, EventType.FEED, _local_noon(3), accepted=True)
+            _event(session, animal, EventType.WEIGHT, _local_noon(30), grams=1450)
+            _event(session, animal, EventType.WEIGHT, _local_noon(1), grams=1485)
             animal_id = animal.id
         page = client.get(f"/animals/{animal_id}").text
 
@@ -130,11 +138,10 @@ def test_the_page_opens_on_the_figures_and_the_quick_log(build_client: ClientFac
 
 
 def test_a_late_feed_is_marked_and_counted_in_czech(build_client: ClientFactory) -> None:
-    now = datetime.now(UTC)
     with build_client(CZECH) as client:
         with session_scope() as session:
             animal = _animal(session, "PR-9302")
-            _event(session, animal, EventType.FEED, now - timedelta(days=17), accepted=True)
+            _event(session, animal, EventType.FEED, _local_noon(17), accepted=True)
             animal_id = animal.id
         page = client.get(f"/animals/{animal_id}").text
 
@@ -193,6 +200,8 @@ def test_the_head_says_how_well_the_hatch_date_is_known_and_credits_the_picture(
         page = client.get(f"/animals/{animal_id}").text
 
     head = page[page.index('class="animal-hero"') : page.index('class="fact-grid glance"')]
-    assert "January 1, 2024 (" in head
+    # Known to the year only: the year, not a made-up first of January.
+    assert "Hatched 2024<" in head.replace("\n", "").replace("</span>", "<")
+    assert "January 1" not in head
     assert "Picture of the species." in head
     assert "https://creativecommons.org/" in head

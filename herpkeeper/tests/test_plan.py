@@ -236,3 +236,28 @@ def test_a_shortfall_in_the_fortnight_is_a_reminder(seeded_session: Session) -> 
     adult = _sizes(seeded_session)["adult"]
     assert [notice.key for notice in notices] == [f"plan:{adult.id}:{TODAY.isoformat()}"]
     assert notices[0].route == "feeders_plan"
+
+
+def test_the_plan_counts_the_last_feed_in_local_days(
+    seeded_session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Half past midnight in Prague is the next day's feed here too, as on the overview."""
+    from app.settings import get_settings
+
+    monkeypatch.setenv("HERPKEEPER_TIMEZONE", "Europe/Prague")
+    get_settings.cache_clear()
+    animal = _python(seeded_session, "PR-7301", grams=None, fed_days_ago=None)
+    # 22:30 UTC on 5 October is 00:30 on the 6th in Prague.
+    log.record(
+        seeded_session,
+        EventType.FEED,
+        animal=animal,
+        payload={"accepted": "true", "food_group": "rodent", "count": "1"},
+        ts=datetime(2026, 10, 5, 22, 30, tzinfo=UTC),
+    )
+
+    need = next(item for item in plan.needs(seeded_session, TODAY) if item.animal.id == animal.id)
+
+    # Fed on the 6th locally, every 14 days: next due on the 20th, not the 19th.
+    assert need.days[0] == date(2026, 10, 20)
+    get_settings.cache_clear()

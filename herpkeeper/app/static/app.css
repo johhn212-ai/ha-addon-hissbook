@@ -1430,7 +1430,9 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   background: var(--jade);
 }
 .is-low .level-fill { background: var(--sand); }
-.is-negative .level-fill { background: var(--rose); }
+/* With nothing left the fill is gone, so the track carries the warning. */
+.is-low .level { background: var(--raised); background: color-mix(in srgb, var(--sand) 30%, var(--raised)); }
+.is-negative .level { background: var(--raised); background: color-mix(in srgb, var(--rose) 40%, var(--raised)); }
 .level-mark {
   position: absolute;
   top: -0.2rem;

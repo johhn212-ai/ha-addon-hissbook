@@ -24,13 +24,14 @@ and saying so is the whole point: it is the tube nobody knows the age of.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from typing import Final
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import MaintenanceAction, MaintenanceKind
+from app.i18n import local_today
 from app.models import Cabinet, Compartment, Enclosure, MaintenanceItem, MaintenanceLog, Rack
 
 # How far ahead is worth putting on the first screen. Long enough to order a
@@ -187,7 +188,7 @@ def _one(
 
 def everything(session: Session, today: date | None = None) -> list[Upkeep]:
     """Return every part, soonest due first, with the unanswerable ones last."""
-    day = today or datetime.now(UTC).date()
+    day = today or local_today()
     names = _place_names(session)
     history: dict[int, list[MaintenanceLog]] = {}
     for entry in session.scalars(
@@ -230,7 +231,7 @@ def record(
     """Write down that something was done to a part."""
     entry = MaintenanceLog(
         item_id=item.id,
-        done_on=done_on or datetime.now(UTC).date(),
+        done_on=done_on or local_today(),
         action=action,
         note=(note or None),
     )

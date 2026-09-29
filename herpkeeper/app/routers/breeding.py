@@ -17,6 +17,7 @@ from app import breeding as service
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import PairingEventType, PairingStatus, Sex
+from app.i18n import local_today
 from app.models import Animal, Clutch, Enclosure, Pairing, PairingEvent, Species
 
 router = APIRouter(prefix="/breeding", tags=["breeding"])
@@ -90,7 +91,7 @@ async def season(request: Request, session: SessionDep) -> Response:
         for animal in session.scalars(select(Animal).where(Animal.deleted_at.is_(None)))
     }
     clutches = list(session.scalars(select(Clutch).order_by(Clutch.laid_date.desc())))
-    today = datetime.now(UTC).date()
+    today = local_today()
 
     context = {
         "season": chosen,
@@ -141,7 +142,7 @@ async def pairing_detail(request: Request, session: SessionDep, pairing_id: int)
             select(Clutch).where(Clutch.pairing_id == pairing.id).order_by(Clutch.laid_date)
         )
     )
-    today = datetime.now(UTC).date()
+    today = local_today()
     context = {
         "pairing": pairing,
         "male": session.get(Animal, pairing.male_id),
@@ -252,7 +253,7 @@ async def clutch_detail(request: Request, session: SessionDep, clutch_id: int) -
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     female = session.get(Animal, clutch.female_id)
     pairing = session.get(Pairing, clutch.pairing_id) if clutch.pairing_id else None
-    today = datetime.now(UTC).date()
+    today = local_today()
     context = {
         "clutch": clutch,
         "female": female,

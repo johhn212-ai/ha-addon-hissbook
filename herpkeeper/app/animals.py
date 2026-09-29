@@ -105,11 +105,17 @@ def list_animals(session: Session, filters: AnimalFilters) -> list[AnimalRow]:
         statement = statement.where(Animal.sex == filters.sex)
     if filters.enclosure_id is not None:
         statement = statement.where(Animal.enclosure_id == filters.enclosure_id)
-    if filters.search:
-        pattern = f"%{filters.search.strip()}%"
-        statement = statement.where(Animal.uid.ilike(pattern) | Animal.name.ilike(pattern))
-
     animals = list(session.scalars(statement.order_by(Animal.uid)))
+    if filters.search and filters.search.strip():
+        # Matched here rather than with LIKE: SQLite folds the case of ASCII
+        # letters only, so "šárka" would miss Šárka, and a % or _ typed into
+        # the box would match anything.
+        needle = filters.search.strip().casefold()
+        animals = [
+            animal
+            for animal in animals
+            if needle in animal.uid.casefold() or needle in (animal.name or "").casefold()
+        ]
     morphs = morph_names(session, [animal.id for animal in animals])
     species = {item.id: item for item in session.scalars(select(Species))}
     enclosures = {item.id: item for item in session.scalars(select(Enclosure))}

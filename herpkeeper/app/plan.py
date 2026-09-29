@@ -37,6 +37,7 @@ from sqlalchemy.orm import Session
 from app import diet, feeders
 from app.digits import is_whole
 from app.enums import DietRole, EventType, FeederKind, FoodGroup
+from app.i18n import local_day
 from app.models import Animal, Colony, Event, FeederItem, FeederSpecies, Species
 from app.overview import NOT_FED, YOUNG
 from app.settings import get_settings
@@ -234,7 +235,8 @@ def needs(session: Session, today: date, percent: int | None = None) -> list[Nee
             else species.feed_interval_adult_days
         )
         last = fed.get(animal.id)
-        first = (last[0].date() + timedelta(days=interval)) if last is not None else today
+        # Counted in local days, as the overview and the animal's page count them.
+        first = (local_day(last[0]) + timedelta(days=interval)) if last is not None else today
         feeder = _feeder_for(session, last[1] if last else None, rodents, kept)
         weight = weights.get(animal.id)
         item = (

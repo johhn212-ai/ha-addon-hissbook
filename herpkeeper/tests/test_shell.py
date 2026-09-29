@@ -289,3 +289,23 @@ def test_the_empty_box_marks_no_part_of_the_panel(build_client: ClientFactory) -
 
     assert _marked(page.text, "sidenav-link") == []
     assert _marked(page.text, "tab") == []
+
+
+def test_a_name_with_a_hacek_is_found_whatever_its_case(build_client: ClientFactory) -> None:
+    """SQLite folds the case of ASCII letters only; Šárka typed as šárka is still Šárka."""
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            sarka = _animal(session, "PR-0041", name="Šárka")
+            _place(session, "Šárka")
+            _animal(session, "PR-0042", name="Čiko")
+            _animal(session, "PR-0043", name="Čikorka")
+        whole = client.get("/find?q=šárka", follow_redirects=False)
+        part = client.get("/animals?search=čik")
+        anything = client.get("/animals?search=%25")
+
+    assert whole.headers["location"] == f"/animals/{sarka}"
+    assert "PR-0042" in part.text
+    assert "PR-0043" in part.text
+    assert "PR-0041" not in part.text
+    # A percent sign is a character to look for, not a wildcard.
+    assert "PR-0041" not in anything.text

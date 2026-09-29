@@ -48,6 +48,16 @@ def _add_test_routes(application: FastAPI) -> None:
         raise RuntimeError(message)
 
 
+@pytest.fixture(autouse=True)
+def _no_supervisor_time_zone(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the machine's own TZ out of every test.
+
+    The Supervisor's TZ stands in for an empty time zone option, so a machine
+    that happens to set one would otherwise change what the tests count.
+    """
+    monkeypatch.delenv("TZ", raising=False)
+
+
 @pytest.fixture
 def isolated_database(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[Path]:
     """Point the application at an empty database file for one test."""

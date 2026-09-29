@@ -14,11 +14,13 @@ from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import animals as service
 from app import codes
 from app.db import get_db_session
+from app.models import Animal
 
 router = APIRouter(tags=["shell"])
 
@@ -79,12 +81,20 @@ async def find(request: Request, session: SessionDep) -> Response:
     if place is not None and labelled:
         return _to(request, "housing_enclosure", enclosure_id=place.id)
 
-    matches = service.list_animals(session, service.AnimalFilters(search=typed))
-    named = [row for row in matches if (row.animal.name or "").casefold() == typed.casefold()]
+    # The whole name is compared here rather than in SQL: SQLite folds the case
+    # of ASCII letters only, and Šárka typed as šárka is still Šárka.
+    wanted = typed.casefold()
+    named = [
+        candidate
+        for candidate in session.scalars(select(Animal).where(Animal.deleted_at.is_(None)))
+        if (candidate.name or "").casefold() == wanted
+    ]
     if len(named) == 1:
-        return _to(request, "animals_detail", animal_id=named[0].animal.id)
+        return _to(request, "animals_detail", animal_id=named[0].id)
     if place is not None and not named:
         return _to(request, "housing_enclosure", enclosure_id=place.id)
+
+    matches = service.list_animals(session, service.AnimalFilters(search=typed))
     if len(matches) == 1:
         return _to(request, "animals_detail", animal_id=matches[0].animal.id)
     _LOGGER.debug("A search from the top box matched %d animals", len(matches))

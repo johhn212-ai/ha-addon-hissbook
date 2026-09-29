@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import unicodedata
 from contextvars import ContextVar
 from datetime import date, datetime, tzinfo
@@ -102,8 +103,13 @@ def get_locale() -> Locale:
 
 
 def get_timezone() -> tzinfo:
-    """Return the configured display time zone, falling back to UTC."""
-    name = get_settings().timezone.strip()
+    """Return the time zone days are counted and shown in.
+
+    The option wins when it is set. Left empty, it is Home Assistant's own time
+    zone, which the Supervisor hands every add-on as ``TZ``; outside Home
+    Assistant with neither, it is UTC.
+    """
+    name = get_settings().timezone.strip() or os.environ.get("TZ", "").strip()
     if not name:
         return ZoneInfo("UTC")
     try:
