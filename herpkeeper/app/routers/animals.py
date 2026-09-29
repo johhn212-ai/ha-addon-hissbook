@@ -12,7 +12,18 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import certificate, diet, feeding, glance, media, pedigree, placement, plants, sales
+from app import (
+    certificate,
+    diet,
+    feeding,
+    glance,
+    media,
+    pedigree,
+    placement,
+    plants,
+    sales,
+    summaries,
+)
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.digits import is_whole
@@ -297,6 +308,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "cover": media.cover_ids(session, [animal.id]).get(animal.id) if share else None,
         "recent": recent,
         "fit": placement.judge(session, animal, where) if where is not None else None,
+        "care": (
+            summaries.animal_summary(session, animal, species) if species is not None else None
+        ),
         "share_ready": share,
         "photos": media.photos_for(session, animal.id) if share else [],
         "papers": media.papers_for(session, animal.id) if share else [],

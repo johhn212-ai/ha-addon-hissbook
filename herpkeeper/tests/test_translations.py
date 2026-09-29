@@ -127,6 +127,8 @@ SAME_MEANING: Final[frozenset[str]] = frozenset(
     {
         "Breeding season",
         "Female",
+        # A feeding recorded on an animal and the heading of how it is fed.
+        "Feeding",
         "Incubator",
         # A length measured on an animal and the length of a feeder size.
         "Length",

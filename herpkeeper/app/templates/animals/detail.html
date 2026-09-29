@@ -6,6 +6,7 @@
 {% import "partials/sale.html" as selling with context %}
 {% from "partials/icons.html" import icon %}
 {% import "partials/species_photo.html" as photo with context %}
+{% import "partials/animal_care.html" as sheet with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
@@ -116,6 +117,19 @@
 </dl>
 
 {{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago) }}
+
+{% if care %}
+<section class="panel wide animal-care" id="care">
+  <div class="panel-head">
+    <h2>{{ _("How to look after it") }}</h2>
+    <span class="panel-links">
+      <a class="link" href="{{ path('animals_care', animal_id=animal.id) }}">{{ _("A sheet to print") }}</a>
+      <a class="link" href="{{ path('catalogue_summary', species_id=species.id) }}">{{ _("The species on one sheet") }}</a>
+    </span>
+  </div>
+  {{ sheet.care(care) }}
+</section>
+{% endif %}
 
 <div class="columns">
   <section class="panel">

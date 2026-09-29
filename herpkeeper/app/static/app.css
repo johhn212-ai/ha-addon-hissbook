@@ -2410,3 +2410,80 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .checks legend { font-size: 0.78rem; color: var(--fg-muted); padding: 0 0.3rem; }
 .checks .choice { margin: 0; }
 .checks p { flex-basis: 100%; margin: 0.2rem 0 0; }
+
+/* Summaries: a species on one sheet, and the care of one animal on its page
+   and as a sheet to print and hang on its place. */
+.summary-sheet { display: grid; gap: var(--gap); }
+.summary-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; }
+.summary-head > div:first-of-type { flex: 1 1 16rem; min-width: 0; }
+.summary-head h1 { margin: 0; }
+.summary-photo { width: 6rem; height: 4.5rem; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.summary-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.summary-block { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; display: grid; gap: 0.5rem; align-content: start; min-width: 0; background: var(--surface); }
+.summary-block h2, .summary-block h3 { margin: 0; font-size: 1rem; }
+.summary-block .table { font-size: 0.85rem; }
+.summary-sub { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--fg-muted); }
+.summary-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.5rem; overflow-wrap: anywhere; }
+.summary-line .chip { white-space: normal; }
+.summary-diet { margin: 0; display: grid; gap: 0.35rem; }
+.summary-diet > div { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: 0.2rem 0.6rem; align-items: baseline; }
+.summary-diet dt, .summary-diet dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.summary-doses { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.summary-doses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; overflow-wrap: anywhere; }
+.summary-buy { flex-basis: 100%; font-size: 0.82rem; color: var(--fg-muted); }
+.summary-foot { font-size: 0.8rem; color: var(--fg-muted); }
+.panel-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.animal-care .summary-block { background: transparent; }
+@media (max-width: 30rem) {
+  .summary-diet > div { grid-template-columns: 1fr; }
+}
+@media print {
+  .summary-sheet { gap: 3mm; font-size: 9.5pt; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .summary-block { break-inside: avoid; padding: 2.5mm 3mm; border-color: #999; background: #fff; }
+  .summary-sheet a { color: inherit; text-decoration: none; }
+  .summary-sheet .fact-grid { gap: 2mm; }
+}
+
+/* Paper is white whatever the screen is. A browser leaves backgrounds out
+   when it prints, so a dark theme would put its pale text on white paper;
+   in print every palette takes its light tokens back. These come last and
+   match as specifically as the dark blocks above, so they win. */
+@media print {
+  :root[data-palette][data-theme] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --raised: #f1eee6;
+    --line: #b9b3a6;
+    --fg: #1b2224;
+    --fg-muted: #4a5452;
+    --sand: #915f0e;
+    --sand-solid: #2e3a33;
+    --sand-ink: #f6f4ef;
+    --amber: #7a5411;
+    --jade: #1f5e4b;
+    --sky: #1f4e77;
+    --rust: #8a3f13;
+    --rose: #8a2230;
+    --figure-ink: rgba(27, 34, 36, 0.58);
+  }
+  :root[data-palette="velin"][data-theme] {
+    --raised: #e2e9e7;
+    --line: #a9b8b4;
+    --fg: #111b1d;
+    --fg-muted: #3f4d4a;
+    --sand: #0f6b53;
+    --sand-solid: #13302f;
+    --sand-ink: #e9f5f1;
+    --amber: #7d520d;
+    --jade: #0f6b53;
+    --sky: #1d5381;
+    --rust: #93400f;
+    --rose: #9a2236;
+    --figure-ink: rgba(17, 27, 29, 0.58);
+  }
+  body { background: #fff; color: var(--fg); }
+  /* Without its ground a chip is a word; a thin ring keeps it a label. */
+  .summary-sheet .chip { border: 0.5pt solid currentColor; }
+}

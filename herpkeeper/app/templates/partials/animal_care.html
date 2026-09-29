@@ -1,0 +1,67 @@
+{% from "partials/care_sheet.html" import climate_table, diet_list, floor_block with context %}
+
+{# The species' sheet read for one animal: its stage, its food and doses, the
+   warmth it should have and what its place is made of. #}
+{% macro care(summary, printed=false) %}
+{% set animal = summary.animal %}
+{% set species = summary.species %}
+<div class="summary-grid">
+  <section class="summary-block">
+    <h3>{{ _("Feeding") }}</h3>
+    <p class="summary-line">
+      <span class="chip small">{% if summary.stage == 'young' %}{{ _("Fed as a youngster") }}{% elif summary.stage == 'breeding' %}{{ _("Breeding female") }}{% else %}{{ _("Fed as a grown one") }}{% endif %}</span>
+      {% trans count=summary.interval_days %}every {{ count }} day{% pluralize %}every {{ count }} days{% endtrans %}
+    </p>
+    {% if summary.diet %}{{ diet_list(summary.diet) }}{% else %}<p class="muted">{{ _("No menu is written down yet.") }}</p>{% endif %}
+  </section>
+
+  <section class="summary-block">
+    <h3>{{ _("Supplements") }}</h3>
+    {% if summary.doses %}
+    <ul class="summary-doses">
+      {% for dose in summary.doses %}
+      <li>
+        <strong>{{ supplement_topic_label(dose.line.topic) }}</strong>
+        <span class="chip small advice-chip advice-{{ dose.line.advice.value }}">{{ supplement_advice_label(dose.line.advice) }}</span>
+        {% if dose.often_i18n %}<span>{{ local_text(dose.often_i18n) }}</span>{% endif %}
+        {% if dose.products and not printed %}<span class="summary-buy">{{ _("What to buy:") }} {% for product in dose.products %}<a href="{{ path('catalogue_product', product_id=product.id) }}">{{ local_text(product.name_i18n) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _("Nothing is written down that it should be given on top of its food.") }}</p>
+    {% endif %}
+  </section>
+
+  {% if summary.climate %}
+  <section class="summary-block">
+    <h3>{{ _("Target warmth and humidity") }}</h3>
+    {{ climate_table(summary.climate, marked=true) }}
+  </section>
+  {% endif %}
+
+  <section class="summary-block">
+    <h3>{{ _("Its place") }}</h3>
+    {% if summary.place %}
+    <p class="summary-line">
+      {% if printed %}{{ summary.place.name }}{% else %}<a href="{{ path('housing_enclosure', enclosure_id=summary.place.id) }}">{{ summary.place.name }}</a>{% endif %}
+      {% if summary.fit %}
+      {% if summary.fit.fits %}<span class="chip small">{{ _("Big enough") }}</span>
+      {% elif summary.fit.too_small %}<span class="chip small warn-high">{{ _("Too small") }}</span>
+      {% elif summary.fit.code == 'no_floor' %}<span class="chip small">{{ _("Floor not measured") }}</span>{% endif %}
+      {% endif %}
+    </p>
+    {% for here in summary.substrates_here %}
+    <p class="summary-line">
+      {{ local_text(here.substrate.name_i18n) }}
+      {% if here.rating %}<span class="chip small{% if here.rating.value == 'never' %} warn-high{% endif %}">{{ substrate_rating_label(here.rating) }}</span>{% else %}<span class="muted">· {{ _("not rated for this species") }}</span>{% endif %}
+    </p>
+    {% endfor %}
+    {% else %}
+    <p class="muted">{{ _("Not assigned") }}</p>
+    {% endif %}
+    <h4 class="summary-sub">{{ _("What it can be kept on") }}</h4>
+    {{ floor_block(summary.floor, species.id, linked=not printed) }}
+  </section>
+</div>
+{% endmacro %}
