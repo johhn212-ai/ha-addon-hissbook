@@ -61,7 +61,7 @@ Z T06 vypadlo do vlastní práce (viz issue #1): editace ustájení v UI (dnes j
 
 | ID | Úkol | Závisí na | Akceptace |
 |---|---|---|---|
-| T15 | Prodej: stavy, záloha, kanál, anonymizace kupce, certifikát původu a genetiky v PDF, text inzerátu v jazyce UI | T04, T11 | PDF s diakritikou (DejaVuSans); text inzerátu obsahuje morf, pohlaví, datum líhnutí, cenu v nastavené měně, stav krmení |
+| T15 ✅ | Prodej: stavy, záloha, kanál, anonymizace kupce, certifikát původu a genetiky v PDF, text inzerátu v jazyce UI. Panel Prodej na kartě zvířete: nabídnout (cena, kanál) → rezervovat (kupující, kontakt, záloha) → prodat (cena, den; zvíře opustí místo se zápisem přesunu „prodej“) → zapomenout kupujícího; stažení z prodeje vrátí zvíře jako holdback. Volba `breeder_name` pro certifikát | T04, T11 | PDF s diakritikou (DejaVuSans); text inzerátu obsahuje morf, pohlaví, datum líhnutí, cenu v nastavené měně, stav krmení |
 | T16 | Náklady + sezónní přehled výnos vs. náklady, včetně krmiva z nákupních dávek | T15, T18 | Součty sedí s daty v DB, filtr podle sezóny |
 | T17 ✅ | Export CSV/JSON všech tabulek (ZIP) s manifestem (formát, verze appky, revize schématu, počty řádků); hodnoty přesně tak, jak je drží databáze; obrazovka Vaše data (`/data`) se stažením exportu a návratem exportu do prázdné instalace (nahradí všechny tabulky v jedné transakci, cizí klíče kontrolované až na konci, pak `foreign_key_check`) | T03 | Export je kompletní a znovu importovatelný do čisté DB testem (řádek po řádku stejné tabulky); instalace s vlastními záznamy, export jiného schématu nebo s nenavazujícími vazbami se odmítne a nic se nezmění |
 

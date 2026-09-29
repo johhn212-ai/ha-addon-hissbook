@@ -8,6 +8,9 @@ configuration:
   currency:
     name: Currency
     description: ISO 4217 code used for prices and costs, e.g. CZK, EUR, USD.
+  breeder_name:
+    name: Breeder name
+    description: Your name or the name of your breeding, printed as the breeder on a certificate of origin. Empty prints none.
   media_path:
     name: Media path
     description: Folder for photos and documents, e.g. a NAS share mounted in Home Assistant under /share.

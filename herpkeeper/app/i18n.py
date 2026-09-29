@@ -222,6 +222,11 @@ def format_datetime(value: datetime, fmt: str = "medium") -> str:
     return _babel_format_datetime(value, format=fmt, tzinfo=get_timezone(), locale=get_locale())
 
 
+def format_day(value: datetime, fmt: str = "medium") -> str:
+    """Format the day an instant falls on in the configured time zone."""
+    return format_date(value.astimezone(get_timezone()).date(), fmt)
+
+
 def format_decimal(value: Decimal | float, fmt: str | None = None) -> str:
     """Format a number for the current locale."""
     return _babel_format_decimal(value, format=fmt, locale=get_locale())

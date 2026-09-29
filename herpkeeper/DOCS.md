@@ -257,6 +257,7 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `language` | `auto`, `cs` or `en` |
 | `timezone` | Empty = Home Assistant time zone |
 | `currency` | ISO 4217 code, e.g. `CZK`, `EUR` |
+| `breeder_name` | Printed as the breeder on a certificate of origin; empty prints none |
 | `media_path` | Folder for photos and documents |
 | `backup_path` | Folder for nightly database backups |
 | `housing_file` | Where the housing description is read from |
@@ -267,6 +268,12 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `cricket_max_age_days` | Warning threshold for stored cricket batches |
 | `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
 | `ha_entities` | Publish the collection's needs as entities in Home Assistant, default on |
+
+## Selling an animal
+
+The **Sale** panel on an animal's card takes a sale one step at a time. **Offer for sale** with an asking price and where it is offered sets the status to for sale and writes an advert from the records — species, morph, sex, when it hatched, its last weight, how its last five feeds went, its parents, the price in your currency and its code — ready to copy. **Reserve** holds it for a buyer, with a contact and a deposit if you took one. **Record the sale** closes it with the price paid and the day, which cannot be before the animal's last move; the animal leaves its place, and the move is written down as a sale. Once the sale is closed, **Forget the buyer** clears the buyer's name and contact for good; the price, the day and the channel stay. **Take off sale** returns an offered animal to the collection as a holdback.
+
+**Certificate of origin (PDF)** prints the animal, its genetics and its parents and grandparents in the language of the screen, with the name from `breeder_name` as the breeder. Anything not on record is printed as unknown.
 
 ## Feed plan
 

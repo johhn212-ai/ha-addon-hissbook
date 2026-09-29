@@ -1169,3 +1169,15 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   .wizard.js .level-row:not(.is-rack) .rack-only { display: none; }
   .level-row .sr-only { position: static; width: auto; height: auto; margin: 0; clip-path: none; white-space: normal; font-size: 0.72rem; color: var(--fg-muted); }
 }
+
+/* Selling one animal: the next step open, the others folded away, and the
+   advert in a box a keeper selects and copies. */
+.sale-panel { margin-top: var(--gap); }
+.sale-panel > .inline-error + .wizard-facts,
+.sale-panel > .inline-error + p,
+.sale-panel > .inline-error + form { margin-top: 0.75rem; }
+.sale-step { margin-top: 0.75rem; border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.sale-step > summary { cursor: pointer; font-weight: 600; padding: 0.35rem 0; }
+.sale-step > form { margin-top: 0.5rem; }
+.advert { width: 100%; font-family: var(--body); resize: vertical; margin-top: 0.4rem; }
+.sale-panel > form:last-child { margin-top: 0.75rem; }
