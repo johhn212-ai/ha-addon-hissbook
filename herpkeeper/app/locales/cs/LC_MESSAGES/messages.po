@@ -796,6 +796,21 @@ msgstr "Napřímo"
 msgid "Elsewhere"
 msgstr "Jinde"
 
+msgid "Food and feeders"
+msgstr "Krmivo a potrava"
+
+msgid "Energy"
+msgstr "Energie"
+
+msgid "Equipment"
+msgstr "Vybavení"
+
+msgid "Vet"
+msgstr "Veterinář"
+
+msgid "Animals bought"
+msgstr "Nákup zvířat"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -1020,6 +1035,9 @@ msgstr "Připomínky"
 
 msgid "Feeders"
 msgstr "Krmivo"
+
+msgid "Money"
+msgstr "Hospodaření"
 
 msgid "Calculator"
 msgstr "Kalkulátor"
@@ -2253,6 +2271,96 @@ msgid ""
 "%(example)sPR-0001."
 msgstr "Tohle není kód z téhle sbírky. Vypadají jako %(example)sPR-0001."
 
+msgid ""
+"A breeding season runs from July to June. Sales count on the day they "
+"were closed, feeders bought with a price on the day the batch came in."
+msgstr ""
+"Chovná sezóna trvá od července do června. Prodeje se počítají ke dni "
+"uzavření, krmivo koupené s cenou ke dni, kdy dávka přišla."
+
+msgid "Season before"
+msgstr "Předchozí sezóna"
+
+msgid "Season after"
+msgstr "Další sezóna"
+
+msgid "The day of an expense is a real day, not in the future."
+msgstr "Den výdaje je skutečný den a není v budoucnosti."
+
+msgid "Pick what the money was spent on."
+msgstr "Vyberte, za co se utrácelo."
+
+msgid ""
+"An amount is a number above zero with at most two decimals, for example "
+"450 or 1 250,50."
+msgstr ""
+"Částka je číslo větší než nula s nejvýš dvěma desetinnými místy, "
+"například 450 nebo 1 250,50."
+
+msgid "A season is written like 2026/27. Showing the current one."
+msgstr "Sezóna se píše jako 2026/27. Zobrazuji tu aktuální."
+
+msgid "The change could not be saved."
+msgstr "Změnu se nepodařilo uložit."
+
+msgid "Saved."
+msgstr "Uloženo."
+
+msgid "Brought in"
+msgstr "Příjmy"
+
+msgid "Spent"
+msgstr "Výdaje"
+
+msgid "Result"
+msgstr "Výsledek"
+
+msgid "Spent, by what on"
+msgstr "Výdaje podle účelu"
+
+msgid "Feeders bought in batches"
+msgstr "Krmivo koupené v dávkách"
+
+msgid "Together"
+msgstr "Celkem"
+
+msgid ""
+"Feeders bought with a price on the feeder screen are counted here "
+"already. Do not write the same batch down again as food."
+msgstr ""
+"Krmivo koupené s cenou na obrazovce krmiva je tu započtené. Stejnou dávku"
+" už nezapisujte znovu jako potravu."
+
+msgid "Write an expense down"
+msgstr "Zapsat výdaj"
+
+msgid "Day"
+msgstr "Den"
+
+msgid "Spent on"
+msgstr "Za co"
+
+msgid "Amount"
+msgstr "Částka"
+
+msgid "Write it down"
+msgstr "Zapsat"
+
+msgid "Sales closed"
+msgstr "Uzavřené prodeje"
+
+msgid "No sale was closed in this season."
+msgstr "V této sezóně se nic neprodalo."
+
+msgid "Expenses"
+msgstr "Výdaje"
+
+msgid "Take this expense out?"
+msgstr "Odebrat tento výdaj?"
+
+msgid "Nothing was spent in this season yet."
+msgstr "V této sezóně zatím žádné výdaje."
+
 msgid "Your data"
 msgstr "Vaše data"
 
@@ -2719,9 +2827,6 @@ msgstr "Spárovat tu jde každé zvíře, které máš zapsané i s genetikou."
 msgid "%(occupied)s of %(places)s"
 msgstr "%(occupied)s z %(places)s"
 
-msgid "Saved."
-msgstr "Uloženo."
-
 msgid "Elevation"
 msgstr "Nárys"
 
@@ -2817,9 +2922,6 @@ msgstr "Přihrádka pro rack potřebuje rack, který ještě není v žádné sk
 #, python-format
 msgid "This compartment still holds an animal: %(names)s. Move it first."
 msgstr "V téhle přihrádce ještě je zvíře: %(names)s. Nejdřív ho přesuň."
-
-msgid "The change could not be saved."
-msgstr "Změnu se nepodařilo uložit."
 
 msgid "The cabinet itself"
 msgstr "Samotná skříň"
@@ -2985,9 +3087,6 @@ msgstr ""
 
 msgid "Role"
 msgstr "Role"
-
-msgid "Day"
-msgstr "Den"
 
 msgid "Night"
 msgstr "Noc"

@@ -275,6 +275,10 @@ The **Sale** panel on an animal's card takes a sale one step at a time. **Offer 
 
 **Certificate of origin (PDF)** prints the animal, its genetics and its parents and grandparents in the language of the screen, with the name from `breeder_name` as the breeder. Anything not on record is printed as unknown.
 
+## Money
+
+**Money** shows one breeding season at a time — July to June, written `2026/27` — with what the closed sales brought in, what was spent and the difference. The spending is your own expenses by category, typed on the same screen, plus the feeders bought in batches with a price on the feeder screen: count times price per piece, on the day the batch came in. A batch recorded with a price is counted already, so do not write it down again as food. A batch without a price costs nothing here, and an animal offered but not yet sold has earned nothing; nothing is estimated.
+
 ## Feed plan
 
 *Feeders → Feed plan for two weeks* works out what the rodent eaters will need over the next fourteen days and whether your litters cover it.

@@ -20,6 +20,7 @@ from app.enums import (
     EntityScope,
     EuAnnex,
     EventType,
+    ExpenseCategory,
     Experience,
     FeederKind,
     FoodGroup,
@@ -611,3 +612,18 @@ _SALE_CHANNEL: Final[dict[SaleChannel, str]] = {
 def sale_channel_label(channel: SaleChannel | str) -> str:
     """Return the translated name of where an animal is offered."""
     return _from_value(_SALE_CHANNEL, SaleChannel, channel)
+
+
+_EXPENSE_CATEGORY: Final[dict[ExpenseCategory, str]] = {
+    ExpenseCategory.FOOD: N_("Food and feeders"),
+    ExpenseCategory.ENERGY: N_("Energy"),
+    ExpenseCategory.EQUIPMENT: N_("Equipment"),
+    ExpenseCategory.VET: N_("Vet"),
+    ExpenseCategory.ANIMALS: N_("Animals bought"),
+    ExpenseCategory.OTHER: N_("Other"),
+}
+
+
+def expense_category_label(category: ExpenseCategory | str) -> str:
+    """Return the translated name of what money was spent on."""
+    return _from_value(_EXPENSE_CATEGORY, ExpenseCategory, category)
