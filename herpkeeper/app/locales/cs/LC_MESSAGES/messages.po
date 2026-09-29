@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 11:07+0000\n"
+"POT-Creation-Date: 2026-09-29 15:01+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -847,6 +847,32 @@ msgstr "Veterinář"
 
 msgid "Animals bought"
 msgstr "Nákup zvířat"
+
+msgid "A mix with this code already exists."
+msgstr "Směs s tímto kódem už existuje."
+
+msgid "Enter a share from 0 to 100."
+msgstr "Zadej podíl od 0 do 100."
+
+msgid "Give the lowest and the highest share, or leave both empty."
+msgstr "Vyplň nejnižší i nejvyšší podíl, nebo nech obě pole prázdná."
+
+msgid "Give at least one component a share."
+msgstr "Aspoň jedné složce dej podíl."
+
+#, python-brace-format
+msgid ""
+"The shares cannot add up to a hundred: the lowest together make {low} %, "
+"the highest {high} %."
+msgstr ""
+"Podíly nemůžou dát dohromady sto: nejnižší dávají dohromady {low} %, "
+"nejvyšší {high} %."
+
+msgid "This place has no floor size written down."
+msgstr "U tohohle místa není zapsaný rozměr dna."
+
+msgid "Give at least one component a share above zero."
+msgstr "Aspoň jedné složce dej podíl větší než nula."
 
 msgid "Normal"
 msgstr "Normal"
@@ -1741,6 +1767,42 @@ msgstr "Vyber"
 msgid "Pair them"
 msgstr "Spárovat"
 
+msgid "The layer"
+msgstr "Vrstva substrátu"
+
+msgid "Kept species"
+msgstr "Chované druhy"
+
+msgid ""
+"The floor as a whole: the mix it is kept on, how deep, and a note. Leave "
+"everything empty to take the layer away."
+msgstr ""
+"Dno jako celek: směs, na které se druh chová, jak vysoká je vrstva, a "
+"poznámka. Když necháš všechno prázdné, vrstvu smažeš."
+
+msgid ""
+"The texts are written in the language the panel is in. The other language"
+" is kept as it was."
+msgstr "Texty se píšou v jazyce, ve kterém je panel. Druhý jazyk zůstane, jak byl."
+
+msgid "Mix"
+msgstr "Směs"
+
+msgid "No mix"
+msgstr "Bez směsi"
+
+msgid "Layer depth (cm)"
+msgstr "Výška vrstvy (cm)"
+
+msgid "Shallowest layer (cm)"
+msgstr "Nejnižší vrstva (cm)"
+
+msgid "Deepest layer (cm)"
+msgstr "Nejvyšší vrstva (cm)"
+
+msgid "Leave it"
+msgstr "Nechat být"
+
 msgid "On the menu"
 msgstr "Jídelníček"
 
@@ -1771,9 +1833,6 @@ msgstr "Jak často"
 
 msgid "Not on the menu"
 msgstr "Není v jídelníčku"
-
-msgid "Leave it"
-msgstr "Nechat být"
 
 msgid "Feeder animals"
 msgstr "Krmná zvířata"
@@ -2239,6 +2298,182 @@ msgstr "Zobrazit vše"
 msgid "No species yet. Write the first one down and the animals can follow."
 msgstr "Zatím žádný druh. Zapiš první a zvířata můžou následovat."
 
+msgid "Mixes"
+msgstr "Směsi"
+
+#, python-format
+msgid "Layer %(depth)s cm"
+msgstr "Vrstva %(depth)s cm"
+
+msgid "Take this mix away for good?"
+msgstr "Smazat tuhle směs natrvalo?"
+
+msgid "Take this mix away"
+msgstr "Smazat směs"
+
+msgid "Shares of the volume, as the range the sources give."
+msgstr "Podíly z objemu v rozpětí, které uvádějí zdroje."
+
+msgid "How it is made"
+msgstr "Jak ji připravit"
+
+msgid "Keep out of it"
+msgstr "Co do ní nedávat"
+
+msgid "How much to buy"
+msgstr "Kolik čeho koupit"
+
+msgid "Who is kept on it"
+msgstr "Kdo se na ní chová"
+
+msgid "Drainage"
+msgstr "Drenáž"
+
+msgid "For"
+msgstr "Pro"
+
+msgid "Take the floor from a place"
+msgstr "Rozměr dna z místa"
+
+msgid "Use its floor"
+msgstr "Použít jeho dno"
+
+msgid "Floor length (cm)"
+msgstr "Délka dna (cm)"
+
+msgid "Floor width (cm)"
+msgstr "Šířka dna (cm)"
+
+#, python-format
+msgid "The sources: %(depth)s cm"
+msgstr "Podle zdrojů: %(depth)s cm"
+
+msgid "Components"
+msgstr "Složky"
+
+msgid "Component"
+msgstr "Složka"
+
+#, python-format
+msgid "Share (%%)"
+msgstr "Podíl (%%)"
+
+msgid "One pack (litres)"
+msgstr "Jedno balení (l)"
+
+msgid "Litres"
+msgstr "Litry"
+
+msgid "Packs"
+msgstr "Balení"
+
+#, python-format
+msgid "The sources: %(share)s %%"
+msgstr "Podle zdrojů: %(share)s %%"
+
+#, python-format
+msgid "Share of %(name)s (%%)"
+msgstr "Podíl složky %(name)s (%%)"
+
+msgid "Outside the sources"
+msgstr "Mimo zdroje"
+
+#, python-format
+msgid "One pack of %(name)s (litres)"
+msgstr "Jedno balení složky %(name)s (l)"
+
+msgid "Work it out"
+msgstr "Spočítat"
+
+msgid "Start again"
+msgstr "Začít znovu"
+
+#, python-format
+msgid "The layer: %(length)s × %(width)s × %(depth)s cm, that is"
+msgstr "Vrstva %(length)s × %(width)s × %(depth)s cm, to je"
+
+#, python-format
+msgid "%(litres)s litres"
+msgstr "%(litres)s l"
+
+#, python-format
+msgid "The shares add up to %(total)s %%, so each was scaled to make a hundred."
+msgstr ""
+"Podíly dávají dohromady %(total)s %%, proto se každý přepočítal tak, aby "
+"dohromady daly sto."
+
+#, python-format
+msgid "The depth is outside what the sources give for this layer (%(depth)s cm)."
+msgstr "Výška je mimo to, co pro tuhle vrstvu uvádějí zdroje (%(depth)s cm)."
+
+msgid "Outside the sources' share:"
+msgstr "Podíl mimo rozpětí zdrojů:"
+
+msgid ""
+"The volume of the layer as it lies, with nothing added: how much a "
+"pressed brick of coir swells or damp soil settles differs from one "
+"product to the next."
+msgstr ""
+"Objem vrstvy tak, jak leží, bez rezervy: o kolik nabobtná lisovaná "
+"kokosová cihla nebo sedne vlhká zemina, se liší výrobek od výrobku."
+
+msgid "Work it out for it"
+msgstr "Spočítat pro tento druh"
+
+msgid "No species' layer names this mix."
+msgstr "Žádný druh tuhle směs ve své vrstvě nemá."
+
+msgid "Every part of the recipe was read in at least two of these."
+msgstr "Každou část receptu potvrzují aspoň dva z těchto zdrojů."
+
+msgid "Add a mix"
+msgstr "Přidat směs"
+
+msgid ""
+"A recipe for the floor: each component with the lowest and the highest "
+"share of the volume, and how deep the layer is."
+msgstr ""
+"Recept na dno: každá složka s nejnižším a nejvyšším podílem z objemu a "
+"jak vysoká je vrstva."
+
+msgid "The mix"
+msgstr "Směs"
+
+msgid ""
+"The share of the volume each component takes, as a range. Leave both "
+"fields empty for a component that is not in the mix; for a fixed share "
+"write the same number twice. The lowest shares together must stay at or "
+"under a hundred and the highest at or above it."
+msgstr ""
+"Jakou část objemu každá složka zabírá, jako rozpětí. U složky, která ve "
+"směsi není, nech obě pole prázdná; pevný podíl napiš dvakrát stejně. "
+"Nejnižší podíly dohromady musí dát nejvýš sto a nejvyšší aspoň sto."
+
+#, python-format
+msgid "Lowest share (%%)"
+msgstr "Nejnižší podíl (%%)"
+
+#, python-format
+msgid "Highest share (%%)"
+msgstr "Nejvyšší podíl (%%)"
+
+#, python-format
+msgid "Lowest share of %(name)s (%%)"
+msgstr "Nejnižší podíl složky %(name)s (%%)"
+
+#, python-format
+msgid "Highest share of %(name)s (%%)"
+msgstr "Nejvyšší podíl složky %(name)s (%%)"
+
+msgid "About the mix"
+msgstr "O směsi"
+
+msgid "What it suits"
+msgstr "Pro koho se hodí"
+
+msgid "One per line, as: Title | https://..."
+msgstr "Jeden na řádek, jako: Název | https://..."
+
 msgid "Plants"
 msgstr "Rostliny"
 
@@ -2372,9 +2607,6 @@ msgstr "Jako u všech druhů: %(rating)s"
 
 msgid "Not rated"
 msgstr "Bez hodnocení"
-
-msgid "Kept species"
-msgstr "Chované druhy"
 
 msgid "Take this species away for good?"
 msgstr "Opravdu druh nenávratně smazat?"
@@ -2529,6 +2761,15 @@ msgstr "Zatím nikdo nezapsal, co dostává z vápníku a vitaminů."
 msgid "Change the ratings"
 msgstr "Upravit hodnocení"
 
+msgid "Change the layer"
+msgstr "Změnit vrstvu"
+
+msgid "Nothing is written down about the layer as a whole: no mix, no depth."
+msgstr "O vrstvě jako celku není nic zapsané: žádná směs ani výška."
+
+msgid "Single substrates"
+msgstr "Jednotlivé substráty"
+
 msgid "for every species"
 msgstr "pro všechny druhy"
 
@@ -2568,6 +2809,10 @@ msgstr "Každý údaj výše je z nejméně dvou z nich."
 
 msgid "Substrates"
 msgstr "Substráty"
+
+#, python-format
+msgid "Drawing: %(name)s"
+msgstr "Kresba: %(name)s"
 
 #, python-format
 msgid "For every species: %(rating)s"
@@ -2619,13 +2864,16 @@ msgstr ""
 
 msgid ""
 "What the floor of a box or terrarium can be covered with, how each "
-"species rates it and where it lies now."
+"species rates it and where it lies now, and the mixes a floor is made of."
 msgstr ""
-"Čím jde pokrýt dno boxu nebo terária, jak to hodnotí jednotlivé druhy a "
-"kde to teď leží."
+"Čím se dá pokrýt dno boxu nebo terária, jak to hodnotí jednotlivé druhy a"
+" kde to teď leží, a směsi, ze kterých se dno míchá."
 
 msgid "The substrate was taken away."
 msgstr "Substrát je smazaný."
+
+msgid "The mix was taken away."
+msgstr "Směs je smazaná."
 
 msgid "Not rated for any species yet"
 msgstr "Zatím ho nehodnotí žádný druh"
@@ -2641,16 +2889,28 @@ msgid "No substrate is written down yet."
 msgstr "Zatím není zapsaný žádný substrát."
 
 msgid ""
+"Recipes for the floor: what goes in, in what share, how deep, and a "
+"calculator for how much to buy."
+msgstr ""
+"Recepty na dno: co do nich patří, v jakém poměru a jak vysoko, a "
+"kalkulačka, kolik čeho koupit."
+
+#, python-format
+msgid "%(count)s species kept on it"
+msgid_plural "%(count)s species kept on it"
+msgstr[0] "%(count)s druh na ní žije"
+msgstr[1] "%(count)s druhy na ní žijí"
+msgstr[2] "%(count)s druhů na ní žije"
+
+msgid "No mix is written down yet."
+msgstr "Zatím není zapsaná žádná směs."
+
+msgid ""
 "A topic with no answer is one nobody has written down. Not needed is an "
 "answer of its own."
 msgstr ""
 "Téma bez odpovědi zatím nikdo nezapsal. „Není potřeba“ je samostatná "
 "odpověď."
-
-msgid ""
-"The texts are written in the language the panel is in. The other language"
-" is kept as it was."
-msgstr "Texty se píšou v jazyce, ve kterém je panel. Druhý jazyk zůstane, jak byl."
 
 msgid "Answer"
 msgstr "Odpověď"
@@ -3207,9 +3467,6 @@ msgstr "Kalkulátor krytí"
 
 msgid "What a pairing can produce, and how likely each outcome is."
 msgstr "Co může z krytí vzejít a s jakou pravděpodobností."
-
-msgid "Work it out"
-msgstr "Spočítat"
 
 msgid "Those two are different species. Pick a pair of the same species."
 msgstr "Tihle dva jsou jiný druh. Vyber pár stejného druhu."

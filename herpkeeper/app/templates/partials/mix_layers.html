@@ -1,0 +1,11 @@
+{# A mix drawn as bands, one per component, each as thick as its share.
+   Decoration only: the recipe is written out in words beside it. #}
+{% macro layers(items, tall=false) %}
+<span class="mix-layers{% if tall %} tall{% endif %}" aria-hidden="true">
+  {% for layer in items %}
+  <span class="mix-layer" style="--share: {{ layer.share }}{% if layer.part.component.picture %}; --picture: url('{{ static('substrates/' ~ layer.part.component.picture) }}'){% endif %}">
+    <span class="mix-layer-label">{{ layer.share }} %</span>
+  </span>
+  {% endfor %}
+</span>
+{% endmacro %}

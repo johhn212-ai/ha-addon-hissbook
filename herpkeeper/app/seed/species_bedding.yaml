@@ -1,0 +1,275 @@
+# The floor of each species' enclosure as a whole: the mix it is kept on, how
+# deep the layer is, and a note where the sources agree on the kind of floor
+# but not on a recipe. Only what at least two independent sources say is
+# here; a species the sources left open has no line. The ratings of single
+# substrates are in species_substrate.yaml.
+
+python_regius:
+  note:
+    en: Sources agree on a loose, humidity-holding substrate based on coco fibre or coco husk (also cypress
+      mulch, orchid bark or sphagnum). ReptiFiles uses 40% topsoil + 40% ReptiSoil/coco + 20% sand, but
+      Reptiles Magazine says to avoid sand and peat. Never cedar or pine.
+    cs: Zdroje se shodují na sypkém substrátu, který drží vlhkost, na bázi kokosového vlákna nebo kokosových
+      chipsů (případně cypřišový mulč, orchidejová kůra nebo rašeliník). ReptiFiles používá 40 % zeminy
+      + 40 % ReptiSoil/kokosu + 20 % písku, ale Reptiles Magazine radí vyhnout se písku a rašelině. Nikdy
+      ceder ani borovici.
+  sources:
+  - title: ReptiFiles – Ball Python Substrate
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-substrate/
+  - title: ReptiFiles – Ball Python Care Sheet PDF
+    url: https://reptifiles.com/wp-content/uploads/2020/11/Ball-Python-Care-Sheet-PDF-1.pdf
+  - title: Reptiles Magazine – Ball Python (K. McCurley)
+    url: https://reptilesmagazine.com/ball-python-care-sheet/
+pantherophis_guttatus:
+  note:
+    en: A loose substrate it can burrow into. ReptiFiles prefers soil/coco mixes (40% topsoil + 40% ReptiSoil
+      + 20% sand) or coco fibre; Reptiles Magazine (Kathy Love) recommends aspen shavings or cypress mulch.
+      Both say no pine or cedar.
+    cs: 'Sypký substrát, do kterého se může zahrabat. ReptiFiles preferuje směsi zeminy a kokosu (40 %
+      zeminy + 40 % ReptiSoil + 20 % písku) nebo kokosové vlákno; Reptiles Magazine (Kathy Love) doporučuje
+      osikové hobliny nebo cypřišový mulč. Oba: žádná borovice ani ceder.'
+  sources:
+  - title: ReptiFiles – Corn Snake Substrate
+    url: https://reptifiles.com/corn-snake-care-guide/corn-snake-substrate/
+  - title: Reptiles Magazine – Corn Snake (K. Love)
+    url: https://reptilesmagazine.com/corn-snake-care-sheet/
+lampropeltis_californiae:
+  note:
+    en: Coco fibre is the common ground. Reptiles Magazine also lists aspen and cypress mulch; ReptiFiles
+      lists soil-like mixes (40% topsoil + 40% ReptiSoil + 20% sand). Avoid aromatic/oily woods and chemically
+      treated substrates.
+    cs: Společný jmenovatel je kokosové vlákno. Reptiles Magazine uvádí i osiku a cypřišový mulč, ReptiFiles
+      zeminové směsi (40 % zeminy + 40 % ReptiSoil + 20 % písku). Vyhni se aromatickému/olejnatému dřevu
+      a chemicky ošetřeným substrátům.
+  sources:
+  - title: ReptiFiles – Kingsnake Care Sheet
+    url: https://reptifiles.com/kingsnake-care-sheet/
+  - title: Reptiles Magazine – California Kingsnake (R. Applegate)
+    url: https://reptilesmagazine.com/california-kingsnake-care-sheet/
+thamnophis_sirtalis:
+  depth_cm: [2.5, 5]
+  note:
+    en: Absorbent loose substrate; both sources accept coco products (coco husk/coir). ReptiFiles prefers
+      soil/coco mixes with leaf litter on top; Reptiles Magazine lists aspen and paper pellets. Both favour
+      a deeper, more absorbent layer. No cedar or pine.
+    cs: Savý sypký substrát; oba zdroje berou kokosové produkty (kokosové chipsy/vlákno). ReptiFiles preferuje
+      směsi zeminy a kokosu s listím navrchu, Reptiles Magazine uvádí osikové hobliny a papírové pelety.
+      Oba doporučují spíš vyšší a savější vrstvu. Žádný ceder ani borovice.
+  sources:
+  - title: ReptiFiles – Garter Snake Care Sheet
+    url: https://reptifiles.com/garter-snake-care-sheet/
+  - title: Reptiles Magazine – Garter Snake (J. Benfer)
+    url: https://reptilesmagazine.com/garter-snake-care-sheet/
+pogona_vitticeps:
+  mix: arid_soil_sand
+  depth_cm: [10, 15]
+  note:
+    en: 'Adults on a packed topsoil/play-sand mix, 10–15 cm deep so they can dig. Juveniles and animals
+      in quarantine: paper towel or similar.'
+    cs: 'Dospělé na udusané směsi zeminy a dětského písku, 10–15 cm, ať si můžou hrabat. Mláďata a zvířata
+      v karanténě: papírové utěrky apod.'
+  sources:
+  - title: ReptiFiles – Bearded Dragon Substrate
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-substrate-housing/
+  - title: Reptiles Magazine – Bearded Dragon (R. Case)
+    url: https://reptilesmagazine.com/bearded-dragon-care-sheet/
+  - title: ExoPetGuides – Bearded Dragon Bioactive Setup
+    url: https://exopetguides.com/bearded-dragon/bearded-dragon-bioactive-setup-guide/
+  - title: Our Reptile Forum – Bearded Dragon Bioactive Substrate
+    url: https://ourreptileforum.com/community/threads/bearded-dragon-bioactive-substrate.27903/
+  - title: Chewy – Best Substrate for Bearded Dragons (shop, vet-reviewed)
+    url: https://www.chewy.com/education/reptile-and-amphibian/general/best-substrate-for-bearded-dragons
+eublepharis_macularius:
+  mix: arid_soil_sand
+  depth_cm: [5, 10]
+  note:
+    en: Packed topsoil/sand mix (clay optional), kept dry; let it dry completely before the gecko goes
+      in. Ron Tremper (Reptiles Magazine) warns that young or weak geckos may swallow sand and suggests
+      newspaper or stones for them.
+    cs: Udusaná směs zeminy a písku (jíl volitelně), udržovaná suchá; než gekona nastěhuješ, nech ji úplně
+      vyschnout. Ron Tremper (Reptiles Magazine) upozorňuje, že mladí nebo oslabení gekoni můžou písek
+      spolknout – pro ně spíš noviny nebo kameny.
+  sources:
+  - title: ReptiFiles – Leopard Gecko Substrate
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-substrate/
+  - title: BuildMyHabitat – Leopard Gecko Substrate Mix
+    url: https://www.buildmyhabitat.com/guides/leopard-gecko-substrate-mix
+  - title: Zen Habitats – Leopard Gecko Substrate Guide (shop)
+    url: https://www.zenhabitats.com/blogs/reptile-care-sheets-resources/leopard-gecko-complete-substrate-guide
+  - title: Reptiles Magazine – Leopard Gecko (R. Tremper)
+    url: https://reptilesmagazine.com/leopard-gecko-care-sheet/
+correlophus_ciliatus:
+  mix: soil_coir
+  note:
+    en: Topsoil + coco fibre (50–60 / 40–50), no perlite; keep moist, not wet.
+    cs: Zemina + kokosové vlákno (50–60 / 40–50), bez perlitu; drž vlhké, ne mokré.
+  sources:
+  - title: ReptiFiles – Crested Gecko Substrate
+    url: https://reptifiles.com/crested-gecko-care/crested-gecko-substrate-options/
+  - title: Reptiles Magazine – Crested Gecko (P. de Vosjoli)
+    url: https://reptilesmagazine.com/crested-gecko-care-sheet/
+chamaeleo_calyptratus:
+  note:
+    en: 'No loose particle substrate: bare floor or paper towels (both sources). ReptiFiles adds a drainage
+      system for the misting water.'
+    cs: 'Žádný sypký substrát: holé dno nebo papírové utěrky (oba zdroje). ReptiFiles přidává odvodnění
+      na vodu z rosení.'
+  sources:
+  - title: ReptiFiles – Veiled Chameleon
+    url: https://reptifiles.com/veiled-chameleon-care-sheet/
+  - title: Reptiles Magazine – Veiled Chameleon (M. Monge)
+    url: https://reptilesmagazine.com/veiled-chameleon-care-sheet/
+testudo_hermanni:
+  mix: tortoise_soil_sand
+  depth_cm: [2.5, 10]
+  note:
+    en: Fertiliser-free topsoil + play sand (~50/50), lightly misted so it isn't dusty. Hatchlings from
+      2.5–5 cm; older tortoises deep enough to bury themselves completely (≥10 cm).
+    cs: Zemina bez hnojiv + dětský písek (~50/50), lehce rosená, ať se nepráší. Mláďata od 2,5–5 cm, starší
+      želvy tolik, aby se celé zahrabaly (≥10 cm).
+  sources:
+  - title: The Tortoise Table – Indoor Housing
+    url: https://www.thetortoisetable.org.uk/tortoise-care/enclosures/indoor-housing/
+  - title: Tortoise Protection Group – Baby Tortoise Setup
+    url: https://www.tortoise-protection-group.org.uk/site/164.asp
+  - title: Tortoise Protection Group – Testudo graeca sheet
+    url: https://www.tortoise-protection-group.org.uk/site/files/TGGJuly08.pdf
+testudo_graeca:
+  mix: tortoise_soil_sand
+  depth_cm: [2.5, 10]
+  note:
+    en: 50/50 chemical-free topsoil and play sand. Adults at least 10 cm deep for thermoregulation; hatchlings
+      on 50% sand + 50% fertiliser-free compost/topsoil, 2.5–5 cm, kept fairly flat and misted daily.
+    cs: 50/50 zemina bez chemie a dětský písek. Dospělé aspoň 10 cm kvůli termoregulaci; mláďata na 50
+      % písku + 50 % kompostu/zeminy bez hnojiv, 2,5–5 cm, spíš rovný povrch a denně rosit.
+  sources:
+  - title: Tortoise Protection Group – Testudo graeca sheet
+    url: https://www.tortoise-protection-group.org.uk/site/files/TGGJuly08.pdf
+  - title: The Tortoise Table – Indoor Housing
+    url: https://www.thetortoisetable.org.uk/tortoise-care/enclosures/indoor-housing/
+  - title: Tortoise Protection Group – Baby Tortoise Setup
+    url: https://www.tortoise-protection-group.org.uk/site/164.asp
+stigmochelys_pardalis:
+  note:
+    en: Topsoil/potting-soil based substrate (all three sources); slightly damp underneath but never permanently
+      wet. Whether to add sand is disputed (Dubia 60/40 soil/sand vs TortoiseSpot 'avoid sand').
+    cs: Substrát na bázi zeminy (shodují se všechny tři zdroje); spodek mírně vlhký, ale nikdy trvale
+      mokrý. Jestli přidávat písek, je sporné (Dubia 60/40 zemina/písek vs. TortoiseSpot „písku se vyhni“).
+  sources:
+  - title: TheTortoiseSpot – Leopard Tortoise
+    url: https://thetortoisespot.com/care-guides/leopard-tortoise/
+  - title: Reptiles Magazine – Leopard Tortoise
+    url: https://reptilesmagazine.com/leopard-tortoise-care-sheet/
+  - title: Dubia.com – Leopard Tortoise Care Sheet (shop)
+    url: https://dubiaroaches.com/blogs/tortoise-care/leopard-tortoise-care-sheet
+centrochelys_sulcata:
+  mix: tortoise_soil_sand
+  depth_cm: [15, 60]
+  note:
+    en: 'Topsoil + play sand (ReptiFiles 60/40; Badgerland lists topsoil, play sand, coco fibre and cypress
+      mulch). Very deep: at least 15 cm for juveniles, 30–60 cm for adults.'
+    cs: 'Zemina + dětský písek (ReptiFiles 60/40; Badgerland uvádí zeminu, písek, kokos i cypřišový mulč).
+      Hodně hluboko: mláďata aspoň 15 cm, dospělé 30–60 cm.'
+  sources:
+  - title: ReptiFiles – Sulcata Tortoise
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: Badgerland Reptile Rescue – Sulcata Care
+    url: https://badgerlandrescue.com/sulcata-tortoise-care-guide/
+ambystoma_mexicanum:
+  depth_cm: [0, 3]
+  note:
+    en: 'Bare bottom (safest, recommended for juveniles) or very fine sand (<1 mm), no more than ~3 cm.
+      Never gravel (>2 mm): axolotls suck it in and it causes impaction, often fatal.'
+    cs: 'Holé dno (nejbezpečnější, u mláďat doporučené) nebo velmi jemný písek (<1 mm), max. asi 3 cm.
+      Nikdy štěrk (>2 mm): axolotl ho nasaje a ucpe mu trávení, často smrtelně.'
+  sources:
+  - title: Caudata Culture – Aquarium Substrates
+    url: https://www.caudata.org/cc/articles/substrate1.shtml
+  - title: LotlCare – Axolotl Tank Substrate
+    url: https://lotlcare.com/axolotl-tank-substrate/
+  - title: Axolotl Central – Safe Substrates
+    url: https://www.axolotlcentral.com/post/which-substrates-are-safe-for-axolotls
+ceratophrys_ornata:
+  mix: soil_coir
+  depth_cm: [5, 10]
+  note:
+    en: Coco fibre on its own or a coco + fertiliser-free topsoil mix, deep enough for the frog to bury
+      itself (5–10 cm), moist but not wet. No bark or gravel.
+    cs: Samotné kokosové vlákno nebo směs kokosu a zeminy bez hnojiv, tak hluboko, aby se žába zahrabala
+      (5–10 cm), vlhké, ale ne mokré. Žádná kůra ani štěrk.
+  sources:
+  - title: Frog Forum – Pacman/Horned Frogs
+    url: https://www.frogforum.net/content.php/170-Pacman-Horned-Frogs-Ceratophrys-Care-Breeding
+  - title: Frogfather – Pacman/Horned Frog (shop)
+    url: https://frogfather.co.uk/pacman-horned-frog-care-sheet-ceratophrys-spp/
+  - title: Dubia.com – Pacman Frog (shop)
+    url: https://dubiaroaches.com/blogs/amphibian-care/pacman-frog-care-sheet
+ranoidea_caerulea:
+  note:
+    en: Moist, fine soil/coco-type substrate over a drainage layer separated by mesh; paper towels for
+      quarantine. Avoid small particles (small bark, small gravel) the frog could swallow.
+    cs: Vlhký jemný substrát typu zemina/kokos nad drenáží oddělenou síťkou; v karanténě papírové utěrky.
+      Vyhni se drobným kouskům (drobná kůra, drobný štěrk), které by žába mohla spolknout.
+  sources:
+  - title: Reptiles Magazine – White's Treefrog (J. Clare)
+    url: https://reptilesmagazine.com/whites-treefrog-enclosure-information-and-care/
+  - title: Exo Terra – White's Tree Frog (manufacturer)
+    url: https://exo-terra.com/explore/care-guides/frogs-toads/ranoidea-caerulea-litoria-caerulea/
+  - title: Greg Rich DVM – White's Tree Frog Care Sheet
+    url: https://gregrichdvm.com/wp-content/uploads/2018/04/white-tree-frog-care-sheet.pdf
+tliltocatl_albopilosus:
+  mix: soil_coir
+  depth_cm: [7.5, 15]
+  note:
+    en: Coco fibre, peat and/or fertiliser-free topsoil, on their own or mixed. Keep adults mostly dry
+      with one damp corner; keep slings slightly moist. For burrowing, go deeper (~15 cm).
+    cs: Kokosové vlákno, rašelina a/nebo zemina bez hnojiv, samotné nebo smíchané. Dospělé drž spíš v
+      suchu s jedním vlhkým rohem, mláďata mírně vlhce. Když chceš, aby si hrabal noru, dej víc (~15 cm).
+  sources:
+  - title: Grimoire Exotics – Curly Hair Tarantula
+    url: https://www.grimoireexotics.com/post/curly-hair-tarantula-tliltocatl-albopilosus-care-guide
+  - title: Jamie's Tarantulas – T. albopilosus
+    url: https://jamiestarantulas.com/wordpress/2020/07/05/tliltocatl-albopilosus-brachypelma-albopilosum-curly-hair-tarantula-care-sheet/
+  - title: Keeping Exotic Pets – Curly Hair Tarantula
+    url: https://www.keepingexoticpets.com/honduran-curly-hair-tarantula-brachypelma-albopilosum/
+  - title: InvertKeeping – Terrestrial Tarantula Enclosure
+    url: https://invertkeeping.com/terrestrial-tarantula-enclosure/
+  - title: The Tarantula Collective – T. albopilosus
+    url: https://www.thetarantulacollective.com/caresheets/tliltocatl-albopilosus
+  - title: The Tye-Dyed Iguana – Tarantula Terrarium (shop)
+    url: https://thetyedyediguana.com/blog/what-you-really-want-in-a-tarantula-terrarium/
+archispirostreptus_gigas:
+  mix: millipede_forest
+  depth_cm: [15, 30]
+  note:
+    en: Forest-floor detritus mix (humus/topsoil + white-rotted hardwood + decaying leaves) with a layer
+      of leaves on top; at least as deep as the millipede is long; damp lower layers.
+    cs: Lesní hrabanka (humus/zemina + bíle trouchnivé listnaté dřevo + tlející listí) s vrstvou listí
+      navrchu; aspoň tak hluboko, jak je mnohonožka dlouhá; spodní vrstvy vlhké.
+  sources:
+  - title: Millipede Enthusiast's Database – Substrate and Food
+    url: https://sites.google.com/view/millipedeenthusiastdatabase/basic-millipede-husbandry_1/3-substrate-and-food
+  - title: InvertKeeping – Giant African Millipede
+    url: https://invertkeeping.com/giant-african-millipede-care/
+  - title: Boogie Down Bugs – A. gigas (shop)
+    url: https://boogiedownbugs.com/care-guides/archispirostreptus-gigas-care-guide
+  - title: The Tye-Dyed Iguana – Giant Millipede (shop)
+    url: https://thetyedyediguana.com/blog/giant-millipede-care-the-gentle-giant-of-the-invertebrate-world/
+  - title: The Defiant Forest – A. gigas (shop)
+    url: https://www.thedefiantforest.com/blogs/news/african-giant-black-millipede-species-and-care-guide-archispirostreptus-gigas
+scolopendra_dehaani:
+  depth_cm: [10, 15]
+  note:
+    en: Coco fibre and/or peat, or fertiliser-free soil. Keep the lower layers damp and ventilate well
+      (too wet plus stale air leads to fungal problems). Deep enough to burrow.
+    cs: Kokosové vlákno a/nebo rašelina, případně zemina bez hnojiv. Spodní vrstvy drž vlhké a pořádně
+      větrej (moc mokro plus vydýchaný vzduch vede k plísním). Tak hluboko, aby se mohla zahrabat.
+  sources:
+  - title: Atlarium – Scolopendra dehaani
+    url: https://atlarium.bio/en/catalog/terrestrial-invertebrates/scolopendra-dehaani
+  - title: Grimoire Exotics – Scolopendra dehaani
+    url: https://www.grimoireexotics.com/post/scolopendra-dehaani-thai-yellow-leg-centipede-care-guide
+  - title: Arachnoboards – Scolopender21's Centipede Care Sheet
+    url: https://arachnoboards.com/threads/scolopender21s-centipede-care-sheet.360251/
+  - title: Exotic-Pets.co.uk – Vietnam Giant Centipede
+    url: https://www.exotic-pets.co.uk/giant-centipede.html

@@ -18,30 +18,49 @@
 <div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
 {% endif %}
 
-<div class="page-head">
-  <div>
-    <h1>{{ local_text(substrate.name_i18n) }}</h1>
-    {% if substrate.default_rating %}
-    <p class="subtitle">
-      <span class="chip small{% if substrate.default_rating.value == 'never' %} warn-high{% endif %}">{{ _("For every species: %(rating)s", rating=substrate_rating_label(substrate.default_rating)|lower) }}</span>
+<div class="species-hero{% if not substrate.picture %} no-photo{% endif %}">
+  {% if substrate.picture %}
+  <div class="species-hero-photo">
+    <figure class="species-photo drawing">
+      <img src="{{ static('substrates/' ~ substrate.picture) }}" alt="{{ _('Drawing: %(name)s', name=local_text(substrate.name_i18n)) }}" width="240" height="180">
+    </figure>
+  </div>
+  {% endif %}
+  <div class="species-hero-body">
+    <div class="page-head">
+      <div>
+        <h1>{{ local_text(substrate.name_i18n) }}</h1>
+        {% if substrate.default_rating %}
+        <p class="subtitle">
+          <span class="chip small{% if substrate.default_rating.value == 'never' %} warn-high{% endif %}">{{ _("For every species: %(rating)s", rating=substrate_rating_label(substrate.default_rating)|lower) }}</span>
+        </p>
+        {% endif %}
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="{{ path('catalogue_substrate_edit', substrate_id=substrate.id) }}">{{ _("Change") }}</a>
+        {% if card.removable %}
+        <form method="post" action="{{ path('catalogue_substrate_delete', substrate_id=substrate.id) }}"
+              onsubmit='return confirm({{ _("Take this substrate away for good?") | tojson }})'>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button ghost danger" type="submit">{{ _("Take this substrate away") }}</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% if substrate.note_i18n %}
+    <p class="lead">{{ local_text(substrate.note_i18n) }}</p>
+    {% endif %}
+    {% if card.rated %}
+    <p class="substrate-counts">
+      {% for rating in ratings %}
+      {% set members = card.of(rating) %}
+      {% if members %}<a class="substrate-count rating-{{ rating.value }}" href="#ratings"><span class="uid">{{ members|length }}</span> {{ substrate_rating_label(rating)|lower }}</a>{% endif %}
+      {% endfor %}
+      {% if card.places %}<a class="substrate-count" href="#places">{% trans count=card.places|length %}Lies in {{ count }} place{% pluralize %}Lies in {{ count }} places{% endtrans %}</a>{% endif %}
     </p>
     {% endif %}
   </div>
-  <div class="actions">
-    <a class="button ghost" href="{{ path('catalogue_substrate_edit', substrate_id=substrate.id) }}">{{ _("Change") }}</a>
-    {% if card.removable %}
-    <form method="post" action="{{ path('catalogue_substrate_delete', substrate_id=substrate.id) }}"
-          onsubmit='return confirm({{ _("Take this substrate away for good?") | tojson }})'>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <button class="button ghost danger" type="submit">{{ _("Take this substrate away") }}</button>
-    </form>
-    {% endif %}
-  </div>
 </div>
-
-{% if substrate.note_i18n %}
-<p class="lead">{{ local_text(substrate.note_i18n) }}</p>
-{% endif %}
 
 <div class="species-data">
 <section class="panel wide" id="ratings">

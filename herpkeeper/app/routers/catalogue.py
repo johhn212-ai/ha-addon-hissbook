@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import catalogue_views as views
-from app import diet, plants, substrates, supplements
+from app import diet, mixes, plants, substrates, supplements
 from app import species as service
 from app import species_forms as forms
 from app.db import get_db_session
@@ -468,8 +468,10 @@ async def substrate_list(request: Request, session: SessionDep) -> Response:
         name="catalogue/substrates.html",
         context={
             "summaries": views.substrate_summaries(session),
+            "mixes": mixes.listing(session),
             "ratings": views.RATINGS,
             "removed": request.query_params.get("removed") == "1",
+            "removed_mix": request.query_params.get("removed_mix") == "1",
         },
     )
 
@@ -503,6 +505,7 @@ async def species_card(request: Request, session: SessionDep, species_id: int) -
             "species": species,
             "diet": menu,
             "substrate_verdicts": substrates.verdicts(session, species),
+            "layer": mixes.layer_of(session, species),
             "plant_verdicts": plant_verdicts,
             "supplements": supplements.supplements_of(session, species),
             "supplement_edited": supplements.edited,

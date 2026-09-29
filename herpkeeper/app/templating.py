@@ -81,7 +81,7 @@ from app.labels import (
 from app.look import for_request as look_for
 from app.media import FULL_EDGE_PX, MAX_BYTES
 from app.navigation import section_for, tab_for
-from app.units import millimetres, range_label, tenths
+from app.units import millimetres, plain_span, range_label, tenths
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
 STATIC_DIR: Final[Path] = Path(__file__).parent / "static"
@@ -179,6 +179,7 @@ def build_templates() -> Jinja2Templates:
         gene_warning=gene_warning,
         tenths=tenths,
         range_label=range_label,
+        plain_span=plain_span,
         millimetres=millimetres,
         species_group_label=species_group_label,
         activity_label=activity_label,

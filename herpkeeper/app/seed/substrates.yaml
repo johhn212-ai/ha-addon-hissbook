@@ -13,6 +13,7 @@
   name:
     en: Aspen shavings
     cs: Osikové hobliny
+  picture: aspen.svg
 - code: pine_shavings
   name:
     en: Pine shavings
@@ -23,6 +24,7 @@
       the substrates to avoid. None recommends kiln-dried pine.
     cs: Borovice uvolňuje aromatické silice stejně jako cedr a chovatelské zdroje je uvádějí spolu
       mezi substráty, kterým se vyhnout. Žádný nedoporučuje ani technicky sušené borové hobliny.
+  picture: pine_shavings.svg
 - code: cedar
   name:
     en: Cedar shavings
@@ -33,47 +35,59 @@
       care source lists it among the substrates to avoid.
     cs: Aromatické silice cedru dráždí kůži a poškozují dýchací cesty a nervovou soustavu. Všechny
       chovatelské zdroje ho řadí mezi substráty, kterým se vyhnout.
+  picture: cedar.svg
 - code: coco_chips
   name:
     en: Coconut husk chips
     cs: Kokosová štěpka
+  picture: coco_chips.svg
 - code: coco_fibre
   name:
     en: Coconut fibre (coir)
     cs: Kokosové vlákno
+  picture: coco_fibre.svg
 - code: soil_sand
   name:
     en: Soil mix
     cs: Zeminová směs
+  picture: soil_sand.svg
 - code: paper
   name:
     en: Paper (towel, newspaper)
     cs: Papír (utěrky, noviny)
+  picture: paper.svg
 - code: bark
   name:
     en: Bark and wood
     cs: Kůra a dřevo
+  picture: bark.svg
 - code: cypress_mulch
   name:
     en: Cypress mulch
     cs: Cypřišový mulč
+  picture: cypress_mulch.svg
 - code: sand
   name:
     en: Sand on its own
     cs: Samotný písek
+  picture: sand.svg
 - code: hay
   name:
     en: Hay
     cs: Seno
+  picture: hay.svg
 - code: moss
   name:
     en: Sphagnum moss
     cs: Rašeliník
+  picture: moss.svg
 - code: bioactive
   name:
     en: Bioactive set-up
     cs: Bioaktivní substrát
+  picture: bioactive.svg
 - code: bare
   name:
     en: Bare floor
     cs: Holé dno
+  picture: bare.svg

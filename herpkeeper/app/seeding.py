@@ -45,11 +45,15 @@ from app.models import (
     Reference,
     SeedDismissal,
     Species,
+    SpeciesBedding,
     SpeciesDiet,
     SpeciesPlant,
     SpeciesSubstrate,
     SpeciesSupplement,
     Substrate,
+    SubstrateComponent,
+    SubstrateMix,
+    SubstrateMixPart,
 )
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
@@ -71,10 +75,16 @@ SUPPLEMENT_FILE: Final[str] = "species_supplement.yaml"
 SPECIES_PHOTOS_FILE: Final[str] = "species_photos.yaml"
 PLANT_PHOTOS_FILE: Final[str] = "plant_photos.yaml"
 FEEDER_PHOTOS_FILE: Final[str] = "feeder_photos.yaml"
+COMPONENTS_FILE: Final[str] = "substrate_components.yaml"
+MIXES_FILE: Final[str] = "substrate_mixes.yaml"
+BEDDING_FILE: Final[str] = "species_bedding.yaml"
 # The pictures the photo seeds name, served as static files.
 PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "species"
 PLANT_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "plants"
 FEEDER_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "feeders"
+PICTURES_DIR: Final[Path] = Path(__file__).parent / "static" / "substrates"
+# The deepest layer a seed row may ask for. A sulcata burrows in 60 cm.
+MAX_DEPTH_CM: Final[float] = 100.0
 # The sections of a feeder's card, in the order it reads them.
 FEEDER_CARE_SECTIONS: Final[tuple[str, ...]] = ("about", "keeping", "breeding", "gut_load", "suits")
 NUTRITION_RANGES: Final[tuple[str, ...]] = (
@@ -97,6 +107,8 @@ DISMISSED_SPECIES_SUBSTRATE: Final[str] = "species_substrate"
 DISMISSED_PLANT: Final[str] = "plant"
 DISMISSED_SPECIES_PLANT: Final[str] = "species_plant"
 DISMISSED_SUPPLEMENT: Final[str] = "species_supplement"
+DISMISSED_MIX: Final[str] = "substrate_mix"
+DISMISSED_BEDDING: Final[str] = "species_bedding"
 
 type Dismissed = set[tuple[str, str]]
 
@@ -183,6 +195,12 @@ class SeedReport:
     plant_verdicts_updated: int = 0
     supplements_added: int = 0
     supplements_updated: int = 0
+    components_added: int = 0
+    components_updated: int = 0
+    mixes_added: int = 0
+    mixes_updated: int = 0
+    bedding_added: int = 0
+    bedding_updated: int = 0
     photos_updated: int = 0
 
     @property
@@ -190,6 +208,12 @@ class SeedReport:
         """Whether anything at all was written."""
         return bool(
             self.photos_updated
+            or self.components_added
+            or self.components_updated
+            or self.mixes_added
+            or self.mixes_updated
+            or self.bedding_added
+            or self.bedding_updated
             or self.supplements_added
             or self.supplements_updated
             or self.plants_added
@@ -761,10 +785,25 @@ def _rating(value: Any, where: str) -> SubstrateRating | None:  # noqa: ANN401
         raise SeedError(message) from error
 
 
+def _picture(value: Any, where: str, pictures: Path) -> str | None:  # noqa: ANN401
+    """Return the name of a shipped drawing, refusing one that is not shipped."""
+    if value is None:
+        return None
+    name = str(value)
+    if "/" in name or "\\" in name or not (pictures / name).is_file():
+        message = f"The seed names a drawing for {where} that is not shipped: {name}"
+        raise SeedError(message)
+    return name
+
+
 def _apply_substrates(
-    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed
+    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed, pictures: Path
 ) -> tuple[int, int]:
-    """Write the substrate catalogue, leaving what the keeper owns alone."""
+    """Write the substrate catalogue, leaving what the keeper owns alone.
+
+    The drawing is not something the keeper edits, so like a species' photo it
+    follows the file even on a substrate whose texts the keeper made their own.
+    """
     added = updated = 0
     for row in rows or []:
         code = row["code"]
@@ -775,12 +814,223 @@ def _apply_substrates(
             "default_rating": _rating(row.get("default_rating"), code),
             "note_i18n": row.get("note"),
         }
+        picture = _picture(row.get("picture"), code, pictures)
         substrate = session.scalar(select(Substrate).where(Substrate.code == code))
         if substrate is None:
-            session.add(Substrate(code=code, **_shipped(values)))
+            session.add(Substrate(code=code, picture=picture, **_shipped(values)))
             added += 1
             continue
-        updated += int(_apply(substrate, values))
+        changed = _apply(substrate, values)
+        if substrate.source is RecordSource.BUILTIN and substrate.picture != picture:
+            substrate.picture = picture
+            changed = True
+        updated += int(changed)
+    session.flush()
+    return added, updated
+
+
+def _apply_components(
+    session: Session, rows: list[dict[str, Any]] | None, pictures: Path
+) -> tuple[int, int]:
+    """Write what the mixes are made of."""
+    added = updated = 0
+    for row in rows or []:
+        code = row["code"]
+        values = {
+            "name_i18n": row["name"],
+            "picture": _picture(row.get("picture"), code, pictures),
+        }
+        component = session.scalar(
+            select(SubstrateComponent).where(SubstrateComponent.code == code)
+        )
+        if component is None:
+            session.add(SubstrateComponent(code=code, **_shipped(values)))
+            added += 1
+            continue
+        updated += int(_apply(component, values))
+    session.flush()
+    return added, updated
+
+
+def _sources(value: Any, where: str) -> list[dict[str, str]]:  # noqa: ANN401
+    """Return the sources of a seed row, refusing a row that rests on one voice."""
+    sources = value or []
+    if len(sources) < 2 or not all(
+        isinstance(source, dict) and source.get("title") and source.get("url") for source in sources
+    ):
+        message = f"The seed gives {where} fewer than two sources with a title and url"
+        raise SeedError(message)
+    return [{"title": str(source["title"]), "url": str(source["url"])} for source in sources]
+
+
+def _depth(value: Any, where: str) -> tuple[float | None, float | None]:  # noqa: ANN401
+    """Return a layer's depth range in centimetres, refusing one that makes no sense."""
+    if value is None:
+        return None, None
+    try:
+        low, high = (float(number) for number in value)
+    except (TypeError, ValueError) as error:
+        message = f"The seed gives {where} a depth that is not two numbers: {value!r}"
+        raise SeedError(message) from error
+    if not 0 <= low <= high <= MAX_DEPTH_CM:
+        message = f"The seed gives {where} a depth that makes no sense: {value!r}"
+        raise SeedError(message)
+    return low, high
+
+
+type Recipe = list[tuple[str, int, int]]
+
+
+def _recipe(session: Session, code: str, rows: Any) -> Recipe:  # noqa: ANN401
+    """Return a mix's parts as (component, lowest share, highest share), in order.
+
+    The ranges have to leave room for a mix that adds up to a hundred: the
+    lowest shares together at most that, the highest at least.
+    """
+    recipe: Recipe = []
+    seen: set[str] = set()
+    for row in rows or []:
+        component = str(row.get("component"))
+        if component in seen:
+            message = f"The mix seed names {component} twice in {code}"
+            raise SeedError(message)
+        seen.add(component)
+        if (
+            session.scalar(
+                select(SubstrateComponent.id).where(SubstrateComponent.code == component)
+            )
+            is None
+        ):
+            message = f"The mix seed names an unknown component in {code}: {component}"
+            raise SeedError(message)
+        try:
+            low, high = (int(number) for number in row["share"])
+        except (KeyError, TypeError, ValueError) as error:
+            message = f"The mix seed gives {code}/{component} a share that is not two numbers"
+            raise SeedError(message) from error
+        if not 0 <= low <= high <= 100:
+            message = f"The mix seed gives {code}/{component} a share that makes no sense"
+            raise SeedError(message)
+        recipe.append((component, low, high))
+    if len(recipe) < 2:
+        message = f"The mix seed gives {code} fewer than two components"
+        raise SeedError(message)
+    if sum(low for _, low, _ in recipe) > 100 or sum(high for _, _, high in recipe) < 100:
+        message = f"The shares the mix seed gives {code} cannot add up to a hundred"
+        raise SeedError(message)
+    return recipe
+
+
+def recipe_of(session: Session, mix: SubstrateMix) -> Recipe:
+    """Return the parts a mix has now, in the shape the seed reads them in."""
+    rows = session.execute(
+        select(
+            SubstrateComponent.code, SubstrateMixPart.share_min_pct, SubstrateMixPart.share_max_pct
+        )
+        .join(SubstrateComponent, SubstrateComponent.id == SubstrateMixPart.component_id)
+        .where(SubstrateMixPart.mix_id == mix.id)
+        .order_by(SubstrateMixPart.position, SubstrateMixPart.id)
+    ).all()
+    return [(code, low, high) for code, low, high in rows]
+
+
+def write_recipe(session: Session, mix: SubstrateMix, recipe: Recipe) -> None:
+    """Replace a mix's parts with the ones given, in their order."""
+    for part in session.scalars(select(SubstrateMixPart).where(SubstrateMixPart.mix_id == mix.id)):
+        session.delete(part)
+    session.flush()
+    for position, (code, low, high) in enumerate(recipe):
+        component = session.scalar(
+            select(SubstrateComponent).where(SubstrateComponent.code == code)
+        )
+        if component is None:  # pragma: no cover - checked before
+            message = f"Unknown component {code}"
+            raise SeedError(message)
+        session.add(
+            SubstrateMixPart(
+                mix_id=mix.id,
+                component_id=component.id,
+                share_min_pct=low,
+                share_max_pct=high,
+                position=position,
+            )
+        )
+    session.flush()
+
+
+MIX_TEXTS: Final[tuple[str, ...]] = ("prepare", "drainage", "suits", "avoid")
+
+
+def _apply_mixes(
+    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write the recipes, leaving a mix the keeper made their own alone, parts and all."""
+    added = updated = 0
+    for row in rows or []:
+        code = row["code"]
+        if (DISMISSED_MIX, code) in dismissed:
+            continue
+        low, high = _depth(row.get("depth_cm"), code)
+        values: dict[str, Any] = {
+            "name_i18n": row["name"],
+            "depth_min_cm": low,
+            "depth_max_cm": high,
+            "sources": _sources(row.get("sources"), f"the mix {code}"),
+        }
+        values.update({f"{name}_i18n": row.get(name) for name in MIX_TEXTS})
+        recipe = _recipe(session, code, row.get("parts"))
+        mix = session.scalar(select(SubstrateMix).where(SubstrateMix.code == code))
+        if mix is None:
+            mix = SubstrateMix(code=code, **_shipped(values))
+            session.add(mix)
+            session.flush()
+            write_recipe(session, mix, recipe)
+            added += 1
+            continue
+        if theirs(mix):
+            continue
+        changed = _apply(mix, values)
+        if recipe_of(session, mix) != recipe:
+            write_recipe(session, mix, recipe)
+            changed = True
+        updated += int(changed)
+    session.flush()
+    return added, updated
+
+
+def _apply_species_bedding(
+    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed
+) -> tuple[int, int]:
+    """Write each species' layer: the mix, its depth and the note."""
+    added = updated = 0
+    for species_code, row in (data or {}).items():
+        species = _species_for(session, species_code, dismissed, "species bedding")
+        if species is None or (DISMISSED_BEDDING, species_code) in dismissed:
+            continue
+        mix_id: int | None = None
+        mix_code = row.get("mix")
+        if mix_code is not None and (DISMISSED_MIX, mix_code) not in dismissed:
+            mix_id = session.scalar(select(SubstrateMix.id).where(SubstrateMix.code == mix_code))
+            if mix_id is None:
+                message = f"The bedding seed names an unknown mix for {species_code}: {mix_code}"
+                raise SeedError(message)
+        low, high = _depth(row.get("depth_cm"), species_code)
+        values = {
+            "mix_id": mix_id,
+            "depth_min_cm": low,
+            "depth_max_cm": high,
+            "note_i18n": row.get("note"),
+            "sources": _sources(row.get("sources"), f"the bedding of {species_code}"),
+        }
+        if mix_id is None and low is None and not values["note_i18n"]:
+            message = f"The bedding seed says nothing about {species_code}"
+            raise SeedError(message)
+        line = session.scalar(select(SpeciesBedding).where(SpeciesBedding.species_id == species.id))
+        if line is None:
+            session.add(SpeciesBedding(species_id=species.id, **_shipped(values)))
+            added += 1
+            continue
+        updated += int(_apply(line, values))
     session.flush()
     return added, updated
 
@@ -1111,7 +1361,14 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     climate_added = _apply_climate_targets(session, _read(CLIMATE_FILE, source), gone)
     diet_added, diet_updated = _apply_species_diet(session, _read(DIET_FILE, source), gone)
     substrates_added, substrates_updated = _apply_substrates(
-        session, _read(SUBSTRATES_FILE, source), gone
+        session, _read(SUBSTRATES_FILE, source), gone, PICTURES_DIR
+    )
+    components_added, components_updated = _apply_components(
+        session, _read(COMPONENTS_FILE, source), PICTURES_DIR
+    )
+    mixes_added, mixes_updated = _apply_mixes(session, _read(MIXES_FILE, source), gone)
+    bedding_added, bedding_updated = _apply_species_bedding(
+        session, _read(BEDDING_FILE, source), gone
     )
     ratings_added, ratings_updated = _apply_species_substrates(
         session, _read(SPECIES_SUBSTRATE_FILE, source), gone
@@ -1135,6 +1392,12 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
 
     report = SeedReport(
         photos_updated=photos_updated,
+        components_added=components_added,
+        components_updated=components_updated,
+        mixes_added=mixes_added,
+        mixes_updated=mixes_updated,
+        bedding_added=bedding_added,
+        bedding_updated=bedding_updated,
         supplements_added=supplements_added,
         supplements_updated=supplements_updated,
         plants_added=plants_added,
@@ -1188,6 +1451,12 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "plant_verdicts_updated": verdicts_updated,
                 "supplements_added": supplements_added,
                 "supplements_updated": supplements_updated,
+                "components_added": components_added,
+                "components_updated": components_updated,
+                "mixes_added": mixes_added,
+                "mixes_updated": mixes_updated,
+                "bedding_added": bedding_added,
+                "bedding_updated": bedding_updated,
                 "photos_updated": photos_updated,
             },
         )
