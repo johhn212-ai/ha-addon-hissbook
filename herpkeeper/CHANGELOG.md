@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.0.39
+
+**Česky**
+
+- **Entity v Home Assistantu pro automatizace a nástěnky**, všechny pod jedním
+  zařízením „HerpKeeper“: kolik zvířat je dnes na řadě ke krmení, kolik
+  připomínek je na řadě, zásoba každé velikosti krmiva, nízká zásoba (se
+  seznamem velikostí), stáří nejstarší dávky cvrčků, dny do příštího líhnutí
+  a čas poslední zálohy.
+- **S MQTT brokerem (doplněk Mosquitto) přes MQTT discovery**: entity mají
+  stálé id, a když se HerpKeeper zastaví, hned přejdou na „nedostupné“. Změna
+  se pošle do minuty, všechno znovu každých pět minut; broker, který spadne,
+  se připojuje znovu s čekáním až pět minut. **Bez brokeru přes REST API**
+  každých pět minut (takové entity HA po svém restartu do dalšího kola
+  zapomene a nemají zařízení).
+- Velikost krmiva, kterou už nechováte, z Home Assistantu zmizí.
+- Nová volba `ha_entities` (výchozí zapnuto).
+- Plán krmiva teď řekne, kolik zvířat nemá určenou velikost kořisti a do
+  součtů se proto nepočítá.
+
+**English**
+
+- **Entities in Home Assistant for automations and dashboards**, all under one
+  device, "HerpKeeper": animals due to be fed today, reminders due, the stock
+  of every feeder size, low stock (with the sizes listed), the age of the
+  oldest cricket batch, days to the next hatch, and when the last backup ran.
+- **With an MQTT broker (the Mosquitto add-on), through MQTT discovery**: the
+  entities keep their ids, and they go unavailable the moment HerpKeeper stops.
+  A change is sent within a minute, everything again every five minutes; a
+  broker that goes down is reconnected with a wait of up to five minutes.
+  **Without a broker, through the REST API** every five minutes (Home
+  Assistant forgets those at its own restart until the next round, and they
+  have no device).
+- A feeder size you no longer keep disappears from Home Assistant.
+- New option `ha_entities` (on by default).
+- The feed plan now says how many animals have no prey size worked out and so
+  are not counted in the totals.
+
 ## 0.0.38
 
 **Česky**

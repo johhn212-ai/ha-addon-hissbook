@@ -246,6 +246,7 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `weigh_every_days` | Days without a weighing before an animal gets a reminder, `0` = never |
 | `cricket_max_age_days` | Warning threshold for stored cricket batches |
 | `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
+| `ha_entities` | Publish the collection's needs as entities in Home Assistant, default on |
 
 ## Feed plan
 
@@ -266,6 +267,22 @@ The Reminders screen lists what is due now and what you wrote down yourself.
 With `notify_service` set (the name from *Developer tools → Actions*, with or without `notify.`), the add-on sends one notification with everything new at `notify_time`, and your own reminders at their own time. Each thing goes out once: the same animal due on the same day is not sent twice, but a new due date is new. A feeder size that runs low again after it was topped up is news again. A tap on the notification opens the panel. "Send a test notification" on the Reminders screen tells you at once whether the service works.
 
 With `notify_service` empty, nothing is sent and the screen still shows everything.
+
+## Entities in Home Assistant
+
+With `ha_entities` on (the default), the add-on tells Home Assistant what the collection needs, as entities under one device, **HerpKeeper**, for automations and dashboards:
+
+| Entity | What it says |
+|---|---|
+| `sensor.herpkeeper_feeding_due_today` | Animals due to be fed today, overdue ones and never-fed ones included |
+| `sensor.herpkeeper_reminders_due` | Everything the Reminders screen lists as due now |
+| `sensor.herpkeeper_stock_<feeder>_<size>` | How many of that size there are, for every feeder species you keep a colony of |
+| `binary_sensor.herpkeeper_low_stock` | On while a size is below its threshold or counts below zero; the sizes are in its attributes |
+| `sensor.herpkeeper_cricket_batch_age` | Days since the oldest cricket batch with anything left was bought |
+| `sensor.herpkeeper_next_hatch` | Days until the next clutch's hatching window opens, 0 once it is open |
+| `sensor.herpkeeper_last_backup` | When the last good backup finished |
+
+With the Mosquitto broker add-on installed, the entities come through MQTT discovery: they keep their ids across restarts, and they turn *unavailable* the moment the add-on stops. A value is sent when it changes and everything every five minutes. Without a broker the states are written through the Home Assistant API every five minutes instead; Home Assistant forgets those at its own restart until the next round, and they have no device.
 
 ## Safety
 

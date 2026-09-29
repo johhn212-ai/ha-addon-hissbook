@@ -68,6 +68,9 @@ class Settings(BaseSettings):
     # animal's last weighing, in per cent. The feed plan picks the size whose
     # typical weight is nearest to it.
     prey_percent: int = Field(default=10, ge=1, le=50)
+    # Whether the add-on tells Home Assistant what the collection needs, as
+    # entities: through MQTT discovery with a broker, the REST API without.
+    ha_entities: bool = True
 
     dev_mode: bool = False
     log_level: str = "INFO"
