@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.41\n"
+"Project-Id-Version: HerpKeeper 0.0.42\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -16,6 +16,74 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+msgid "unknown"
+msgstr ""
+
+#, python-format
+msgid "Issued on %(day)s by %(breeder)s"
+msgstr ""
+
+#, python-format
+msgid "Issued on %(day)s"
+msgstr ""
+
+msgid "Certificate of origin and genetics"
+msgstr ""
+
+msgid "The animal"
+msgstr ""
+
+msgid "Species"
+msgstr ""
+
+msgid "Morph"
+msgstr ""
+
+msgid "Sex"
+msgstr ""
+
+msgid "Hatched"
+msgstr ""
+
+msgid "Origin"
+msgstr ""
+
+msgid "Breeder"
+msgstr ""
+
+msgid "Genetics"
+msgstr ""
+
+msgid "Genes"
+msgstr ""
+
+msgid "No gene is recorded for this animal."
+msgstr ""
+
+msgid "Parents and grandparents"
+msgstr ""
+
+msgid "Sire"
+msgstr ""
+
+msgid "Dam"
+msgstr ""
+
+msgid "Sire's sire"
+msgstr ""
+
+msgid "Sire's dam"
+msgstr ""
+
+msgid "Dam's sire"
+msgstr ""
+
+msgid "Dam's dam"
+msgstr ""
+
+msgid "Signature of the breeder"
+msgstr ""
 
 msgid "Choose one of the offered verdicts."
 msgstr ""
@@ -706,6 +774,21 @@ msgstr ""
 msgid "Sparingly"
 msgstr ""
 
+msgid "Marketplace"
+msgstr ""
+
+msgid "Social network"
+msgstr ""
+
+msgid "Expo"
+msgstr ""
+
+msgid "Directly"
+msgstr ""
+
+msgid "Elsewhere"
+msgstr ""
+
 msgid "Normal"
 msgstr ""
 
@@ -840,6 +923,36 @@ msgstr[1] ""
 msgid "HerpKeeper reminders"
 msgstr ""
 
+#, python-format
+msgid "hatched %(when)s"
+msgstr ""
+
+#, python-format
+msgid "Weight: %(grams)s g"
+msgstr ""
+
+#, python-format
+msgid "Eats: %(taken)s of the last %(offered)s feed taken"
+msgid_plural "Eats: %(taken)s of the last %(offered)s feeds taken"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "last on %(day)s"
+msgstr ""
+
+#, python-format
+msgid "Parents: %(sire)s × %(dam)s"
+msgstr ""
+
+#, python-format
+msgid "Price: %(price)s"
+msgstr ""
+
+#, python-format
+msgid "Code: %(uid)s"
+msgstr ""
+
 msgid "Enter a number, a decimal point is allowed."
 msgstr ""
 
@@ -873,6 +986,11 @@ msgid "{low} to {high}"
 msgstr ""
 
 msgid "A test notification. If you can read this, reminders will reach you."
+msgstr ""
+
+msgid ""
+"The certificate cannot be printed: its typeface is missing from the add-"
+"on."
 msgstr ""
 
 msgid "Animals"
@@ -1084,9 +1202,6 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-msgid "Genetics"
-msgstr ""
-
 msgid "Gene"
 msgstr ""
 
@@ -1096,22 +1211,7 @@ msgstr ""
 msgid "Complex"
 msgstr ""
 
-msgid "No gene is recorded for this animal."
-msgstr ""
-
 msgid "Details"
-msgstr ""
-
-msgid "Species"
-msgstr ""
-
-msgid "Sex"
-msgstr ""
-
-msgid "Hatched"
-msgstr ""
-
-msgid "Origin"
 msgstr ""
 
 msgid "Purchase price"
@@ -1127,9 +1227,6 @@ msgid "Too small"
 msgstr ""
 
 msgid "Parents"
-msgstr ""
-
-msgid "unknown"
 msgstr ""
 
 msgid "Not recorded"
@@ -1173,15 +1270,6 @@ msgid "Hatch date"
 msgstr ""
 
 msgid "How exact is that date"
-msgstr ""
-
-msgid "Breeder"
-msgstr ""
-
-msgid "Sire"
-msgstr ""
-
-msgid "Dam"
 msgstr ""
 
 msgid ""
@@ -1583,9 +1671,6 @@ msgid "Hatches after, at the earliest"
 msgstr ""
 
 msgid "Hatches after, at the latest"
-msgstr ""
-
-msgid "The animal"
 msgstr ""
 
 msgid ""
@@ -3605,6 +3690,126 @@ msgid "in one piece"
 msgstr ""
 
 msgid "in pieces"
+msgstr ""
+
+msgid "Price paid"
+msgstr ""
+
+msgid "Day of the sale"
+msgstr ""
+
+msgid "Buyer"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Record the sale"
+msgstr ""
+
+msgid "Sale"
+msgstr ""
+
+msgid "Certificate of origin (PDF)"
+msgstr ""
+
+msgid ""
+"That step does not fit where the sale is now. The card shows what can "
+"come next."
+msgstr ""
+
+msgid ""
+"An amount is a number with at most two decimals, for example 2500 or 2 "
+"500,50."
+msgstr ""
+
+msgid "A deposit is an amount, and not more than the price."
+msgstr ""
+
+msgid "Pick where the animal is offered."
+msgstr ""
+
+msgid "A reservation needs the buyer's name."
+msgstr ""
+
+msgid "The day of the sale cannot be in the future."
+msgstr ""
+
+msgid "The day of the sale cannot be before the animal's last move."
+msgstr ""
+
+msgid ""
+"Not offered. Offering sets the status to for sale and writes an advert "
+"from the records."
+msgstr ""
+
+msgid "Asking price"
+msgstr ""
+
+msgid "Where it is offered"
+msgstr ""
+
+msgid "Not said"
+msgstr ""
+
+msgid "Where exactly"
+msgstr ""
+
+msgid "Offer for sale"
+msgstr ""
+
+msgid "Advert"
+msgstr ""
+
+msgid "Change the offer"
+msgstr ""
+
+msgid "Reserve for a buyer"
+msgstr ""
+
+msgid "Deposit"
+msgstr ""
+
+msgid "Reserve"
+msgstr ""
+
+msgid "Sold without a reservation"
+msgstr ""
+
+msgid "Take off sale"
+msgstr ""
+
+msgid "Reserved on"
+msgstr ""
+
+msgid "Close the sale"
+msgstr ""
+
+msgid "Let the reservation go"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Sold on"
+msgstr ""
+
+msgid "Where it was offered"
+msgstr ""
+
+msgid "forgotten"
+msgstr ""
+
+msgid "Forget the buyer's name and contact? This cannot be undone."
+msgstr ""
+
+msgid "Forget the buyer"
+msgstr ""
+
+msgid "Marked as sold without a sale on record."
+msgstr ""
+
+msgid "A deceased animal is not offered."
 msgstr ""
 
 msgid "Gone"

@@ -1,5 +1,5 @@
 name: HerpKeeper
-version: "0.0.41"
+version: "0.0.42"
 slug: herpkeeper
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-herpkeeper
@@ -25,6 +25,7 @@ options:
   theme: auto
   timezone: ""
   currency: CZK
+  breeder_name: ""
   media_path: /share/herpkeeper/media
   backup_path: /share/herpkeeper/backup
   housing_file: /share/herpkeeper/housing.yaml
@@ -40,6 +41,7 @@ schema:
   theme: list(auto|light|dark)
   timezone: str?
   currency: match(^[A-Z]{3}$)
+  breeder_name: str?
   media_path: str
   backup_path: str
   housing_file: str

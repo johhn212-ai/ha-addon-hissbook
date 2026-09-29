@@ -18,6 +18,74 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "unknown"
+msgstr "není známo"
+
+#, python-format
+msgid "Issued on %(day)s by %(breeder)s"
+msgstr "Vystaveno %(day)s, vystavil %(breeder)s"
+
+#, python-format
+msgid "Issued on %(day)s"
+msgstr "Vystaveno %(day)s"
+
+msgid "Certificate of origin and genetics"
+msgstr "Certifikát původu a genetiky"
+
+msgid "The animal"
+msgstr "Zvíře"
+
+msgid "Species"
+msgstr "Druh"
+
+msgid "Morph"
+msgstr "Morf"
+
+msgid "Sex"
+msgstr "Pohlaví"
+
+msgid "Hatched"
+msgstr "Vylíhnuto"
+
+msgid "Origin"
+msgstr "Původ"
+
+msgid "Breeder"
+msgstr "Chovatel"
+
+msgid "Genetics"
+msgstr "Genetika"
+
+msgid "Genes"
+msgstr "Geny"
+
+msgid "No gene is recorded for this animal."
+msgstr "U tohoto zvířete není zapsaný žádný gen."
+
+msgid "Parents and grandparents"
+msgstr "Rodiče a prarodiče"
+
+msgid "Sire"
+msgstr "Otec"
+
+msgid "Dam"
+msgstr "Matka"
+
+msgid "Sire's sire"
+msgstr "Otec otce"
+
+msgid "Sire's dam"
+msgstr "Matka otce"
+
+msgid "Dam's sire"
+msgstr "Otec matky"
+
+msgid "Dam's dam"
+msgstr "Matka matky"
+
+msgid "Signature of the breeder"
+msgstr "Podpis chovatele"
+
 msgid "Choose one of the offered verdicts."
 msgstr "Vyberte jedno z nabízených hodnocení."
 
@@ -713,6 +781,21 @@ msgstr "S mírou"
 msgid "Sparingly"
 msgstr "Střídmě"
 
+msgid "Marketplace"
+msgstr "Inzertní server"
+
+msgid "Social network"
+msgstr "Sociální síť"
+
+msgid "Expo"
+msgstr "Burza"
+
+msgid "Directly"
+msgstr "Napřímo"
+
+msgid "Elsewhere"
+msgstr "Jinde"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -852,6 +935,37 @@ msgstr[2] "…a %(num)s dalších v panelu"
 msgid "HerpKeeper reminders"
 msgstr "Připomínky HerpKeeper"
 
+#, python-format
+msgid "hatched %(when)s"
+msgstr "vylíhnuto %(when)s"
+
+#, python-format
+msgid "Weight: %(grams)s g"
+msgstr "Váha: %(grams)s g"
+
+#, python-format
+msgid "Eats: %(taken)s of the last %(offered)s feed taken"
+msgid_plural "Eats: %(taken)s of the last %(offered)s feeds taken"
+msgstr[0] "Žere: přijato %(taken)s z posledního %(offered)s krmení"
+msgstr[1] "Žere: přijato %(taken)s z posledních %(offered)s krmení"
+msgstr[2] "Žere: přijato %(taken)s z posledních %(offered)s krmení"
+
+#, python-format
+msgid "last on %(day)s"
+msgstr "naposledy %(day)s"
+
+#, python-format
+msgid "Parents: %(sire)s × %(dam)s"
+msgstr "Rodiče: %(sire)s × %(dam)s"
+
+#, python-format
+msgid "Price: %(price)s"
+msgstr "Cena: %(price)s"
+
+#, python-format
+msgid "Code: %(uid)s"
+msgstr "Kód: %(uid)s"
+
 msgid "Enter a number, a decimal point is allowed."
 msgstr "Zadejte číslo, desetinná čárka je povolená."
 
@@ -886,6 +1000,11 @@ msgstr "{low} až {high}"
 
 msgid "A test notification. If you can read this, reminders will reach you."
 msgstr "Zkušební notifikace. Pokud ji čtete, připomínky k vám dorazí."
+
+msgid ""
+"The certificate cannot be printed: its typeface is missing from the add-"
+"on."
+msgstr "Certifikát nejde vytisknout: v doplňku chybí jeho písmo."
 
 msgid "Animals"
 msgstr "Zvířata"
@@ -1102,9 +1221,6 @@ msgstr "Odebrat zvíře ze seznamu? Jeho záznamy zůstanou."
 msgid "Remove"
 msgstr "Odebrat"
 
-msgid "Genetics"
-msgstr "Genetika"
-
 msgid "Gene"
 msgstr "Gen"
 
@@ -1114,23 +1230,8 @@ msgstr "Forma"
 msgid "Complex"
 msgstr "Komplex"
 
-msgid "No gene is recorded for this animal."
-msgstr "U tohoto zvířete není zapsaný žádný gen."
-
 msgid "Details"
 msgstr "Údaje"
-
-msgid "Species"
-msgstr "Druh"
-
-msgid "Sex"
-msgstr "Pohlaví"
-
-msgid "Hatched"
-msgstr "Vylíhnuto"
-
-msgid "Origin"
-msgstr "Původ"
 
 msgid "Purchase price"
 msgstr "Pořizovací cena"
@@ -1146,9 +1247,6 @@ msgstr "Příliš malé"
 
 msgid "Parents"
 msgstr "Rodiče"
-
-msgid "unknown"
-msgstr "není známo"
 
 msgid "Not recorded"
 msgstr "Neuvedeno"
@@ -1192,15 +1290,6 @@ msgstr "Datum vylíhnutí"
 
 msgid "How exact is that date"
 msgstr "Jak přesné je to datum"
-
-msgid "Breeder"
-msgstr "Chovatel"
-
-msgid "Sire"
-msgstr "Otec"
-
-msgid "Dam"
-msgstr "Matka"
 
 msgid ""
 "Pick the gene and how the animal carries it. A possible het also needs a "
@@ -1630,9 +1719,6 @@ msgstr "Líhne se nejdříve za, ve dnech"
 
 msgid "Hatches after, at the latest"
 msgstr "Líhne se nejpozději za, ve dnech"
-
-msgid "The animal"
-msgstr "Zvíře"
 
 msgid ""
 "Leave empty whatever you do not know. The card says so rather than "
@@ -3822,6 +3908,130 @@ msgstr "v celku"
 
 msgid "in pieces"
 msgstr "po kusech"
+
+msgid "Price paid"
+msgstr "Zaplacená cena"
+
+msgid "Day of the sale"
+msgstr "Den prodeje"
+
+msgid "Buyer"
+msgstr "Kupující"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Record the sale"
+msgstr "Zapsat prodej"
+
+msgid "Sale"
+msgstr "Prodej"
+
+msgid "Certificate of origin (PDF)"
+msgstr "Certifikát původu (PDF)"
+
+msgid ""
+"That step does not fit where the sale is now. The card shows what can "
+"come next."
+msgstr ""
+"Tento krok nesedí k tomu, kde prodej právě je. Karta ukazuje, co může "
+"následovat."
+
+msgid ""
+"An amount is a number with at most two decimals, for example 2500 or 2 "
+"500,50."
+msgstr ""
+"Částka je číslo s nejvýš dvěma desetinnými místy, například 2500 nebo 2 "
+"500,50."
+
+msgid "A deposit is an amount, and not more than the price."
+msgstr "Záloha je částka a není vyšší než cena."
+
+msgid "Pick where the animal is offered."
+msgstr "Vyberte, kde se zvíře nabízí."
+
+msgid "A reservation needs the buyer's name."
+msgstr "Rezervace potřebuje jméno kupujícího."
+
+msgid "The day of the sale cannot be in the future."
+msgstr "Den prodeje nemůže být v budoucnosti."
+
+msgid "The day of the sale cannot be before the animal's last move."
+msgstr "Den prodeje nemůže být před posledním přesunem zvířete."
+
+msgid ""
+"Not offered. Offering sets the status to for sale and writes an advert "
+"from the records."
+msgstr "Nenabízí se. Nabídka nastaví stav na prodej a ze záznamů napíše inzerát."
+
+msgid "Asking price"
+msgstr "Požadovaná cena"
+
+msgid "Where it is offered"
+msgstr "Kde se nabízí"
+
+msgid "Not said"
+msgstr "Neuvedeno"
+
+msgid "Where exactly"
+msgstr "Kde přesně"
+
+msgid "Offer for sale"
+msgstr "Nabídnout k prodeji"
+
+msgid "Advert"
+msgstr "Inzerát"
+
+msgid "Change the offer"
+msgstr "Změnit nabídku"
+
+msgid "Reserve for a buyer"
+msgstr "Rezervovat pro kupujícího"
+
+msgid "Deposit"
+msgstr "Záloha"
+
+msgid "Reserve"
+msgstr "Rezervovat"
+
+msgid "Sold without a reservation"
+msgstr "Prodáno bez rezervace"
+
+msgid "Take off sale"
+msgstr "Stáhnout z prodeje"
+
+msgid "Reserved on"
+msgstr "Rezervováno"
+
+msgid "Close the sale"
+msgstr "Uzavřít prodej"
+
+msgid "Let the reservation go"
+msgstr "Zrušit rezervaci"
+
+msgid "Price"
+msgstr "Cena"
+
+msgid "Sold on"
+msgstr "Prodáno dne"
+
+msgid "Where it was offered"
+msgstr "Kde se nabízelo"
+
+msgid "forgotten"
+msgstr "zapomenut"
+
+msgid "Forget the buyer's name and contact? This cannot be undone."
+msgstr "Zapomenout jméno a kontakt kupujícího? Nejde to vrátit."
+
+msgid "Forget the buyer"
+msgstr "Zapomenout kupujícího"
+
+msgid "Marked as sold without a sale on record."
+msgstr "Označeno jako prodané bez záznamu o prodeji."
+
+msgid "A deceased animal is not offered."
+msgstr "Uhynulé zvíře se nenabízí."
 
 msgid "Gone"
 msgstr "Pryč"

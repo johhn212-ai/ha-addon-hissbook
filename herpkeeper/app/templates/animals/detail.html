@@ -3,6 +3,7 @@
 {% import "partials/weight_chart.html" as figure with context %}
 {% import "partials/media.html" as files with context %}
 {% import "partials/pedigree.html" as lineage with context %}
+{% import "partials/sale.html" as selling with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
@@ -149,6 +150,8 @@
 {% if pedigree and pedigree.known %}
 {{ lineage.chart(pedigree) }}
 {% endif %}
+
+{{ selling.panel(animal, sale, advert, channels, today, sale_error, sale_done, certify) }}
 
 <div class="columns">
   {{ files.gallery(animal, photos, share_ready) }}

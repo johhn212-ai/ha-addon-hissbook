@@ -34,6 +34,7 @@ from app.enums import (
     PlantVerdict,
     PreyState,
     RecordSource,
+    SaleChannel,
     Season,
     Sex,
     SpeciesGroup,
@@ -596,3 +597,17 @@ _PLANT_VERDICT: Final[dict[PlantVerdict, str]] = {
 def plant_verdict_label(verdict: PlantVerdict | str) -> str:
     """Return the translated name of what a plant is to a species."""
     return _from_value(_PLANT_VERDICT, PlantVerdict, verdict)
+
+
+_SALE_CHANNEL: Final[dict[SaleChannel, str]] = {
+    SaleChannel.MARKETPLACE: N_("Marketplace"),
+    SaleChannel.SOCIAL: N_("Social network"),
+    SaleChannel.EXPO: N_("Expo"),
+    SaleChannel.DIRECT: N_("Directly"),
+    SaleChannel.OTHER: N_("Elsewhere"),
+}
+
+
+def sale_channel_label(channel: SaleChannel | str) -> str:
+    """Return the translated name of where an animal is offered."""
+    return _from_value(_SALE_CHANNEL, SaleChannel, channel)

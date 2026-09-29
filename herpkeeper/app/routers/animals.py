@@ -13,10 +13,10 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import diet, feeding, media, pedigree, placement, plants
+from app import certificate, diet, feeding, media, pedigree, placement, plants, sales
 from app.charts import weight_chart
 from app.db import get_db_session
-from app.enums import AnimalStatus, HatchPrecision, Origin, Sex, Zygosity
+from app.enums import AnimalStatus, HatchPrecision, Origin, SaleChannel, Sex, Zygosity
 from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.models import Animal, Enclosure, Event, Gene, NamedCombo, Species
@@ -254,6 +254,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     species = session.get(Species, animal.species_id)
     recent = list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS)))
     menu = diet.menu_for(session, species) if species is not None else None
+    morph = compose_morph_name(carried, combos)
+    sale = sales.sale_of(session, animal)
     context = {
         "animal": animal,
         "species": species,
@@ -272,10 +274,21 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "put_back": feeding.put_back_ids(session, recent),
         "enclosure": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
         "carried": carried,
-        "morph": compose_morph_name(carried, combos),
+        "morph": morph,
         "sire": session.get(Animal, animal.sire_id) if animal.sire_id else None,
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
         "pedigree": pedigree.of(session, animal),
+        "sale": sale,
+        "advert": (
+            sales.advert(session, animal, species, morph, sale)
+            if sale is not None and species is not None
+            else ""
+        ),
+        "channels": list(SaleChannel),
+        "today": sales.local_today(),
+        "sale_error": request.query_params.get("sale_error"),
+        "sale_done": request.query_params.get("sale_done"),
+        "certify": certificate.fonts_available(),
         "chart": weight_chart(weight_series(session, animal.id)),
         "recent": recent,
         "fit": placement.judge(session, animal, where) if where is not None else None,

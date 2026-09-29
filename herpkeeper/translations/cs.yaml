@@ -8,6 +8,9 @@ configuration:
   currency:
     name: Měna
     description: Kód ISO 4217 pro ceny a náklady, např. CZK, EUR, USD.
+  breeder_name:
+    name: Jméno chovatele
+    description: Jméno nebo název chovu, který se tiskne jako chovatel na certifikát původu. Prázdné = bez chovatele.
   media_path:
     name: Složka médií
     description: Složka pro fotky a doklady, např. sdílená složka NAS připojená v Home Assistantu pod /share.

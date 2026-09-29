@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.0.42
+
+**Česky**
+
+- **Prodej zvířete** v panelu Prodej na kartě zvířete, krok za krokem:
+  nabídnout (požadovaná cena, kde se nabízí) → rezervovat (kupující, kontakt,
+  záloha) → zapsat prodej (zaplacená cena, den). Prodané zvíře opustí své
+  místo a přesun se zapíše jako prodej. Po uzavření jde jméno a kontakt
+  kupujícího nevratně zapomenout; cena, den a kanál zůstanou. Stažení
+  z prodeje vrátí zvíře do chovu jako holdback.
+- **Inzerát** se napíše sám ze záznamů v jazyce obrazovky: druh, morf,
+  pohlaví, datum líhnutí, poslední váha, jak zvíře žere (kolik z posledních
+  krmení přijalo, jak se podává, kdy naposledy), rodiče, cena v nastavené
+  měně a kód. Co v záznamech není, v inzerátu není.
+- **Certifikát původu a genetiky v PDF** s českou diakritikou: zvíře, geny,
+  rodiče a prarodiče; neznámý předek je „není známo“. Nová volba
+  `breeder_name` se tiskne jako chovatel.
+
+**English**
+
+- **Selling an animal** from the Sale panel on its card, one step at a time:
+  offer (asking price, where it is offered) → reserve (buyer, contact,
+  deposit) → record the sale (price paid, day). A sold animal leaves its place
+  and the move is written down as a sale. Once the sale is closed, the buyer's
+  name and contact can be forgotten for good; the price, the day and the
+  channel stay. Taking it off sale returns the animal to the collection as a
+  holdback.
+- **An advert** writes itself from the records in the language of the screen:
+  species, morph, sex, hatch date, last weight, how it is eating (how many of
+  its latest feeds it took, how it is fed, when it last ate), parents, the
+  price in your currency and its code. Nothing that is not on record is in it.
+- **A certificate of origin and genetics as a PDF**: the animal, its genes,
+  its parents and grandparents; an unknown ancestor is printed as unknown. The
+  new option `breeder_name` is printed as the breeder.
+
 ## 0.0.41
 
 **Česky**

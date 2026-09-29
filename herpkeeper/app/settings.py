@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     theme: Literal["auto", "light", "dark"] = "auto"
     timezone: str = ""
     currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
+    # The name printed as the breeder on a certificate of origin. Empty prints
+    # none rather than a guess from a Home Assistant user name.
+    breeder_name: str = Field(default="", max_length=128)
     database_path: Path = Path("/data/herpkeeper.db")
     # Only the Supervisor's own share is mapped into the add-on, so these
     # default to a folder inside it. A NAS added as network storage appears

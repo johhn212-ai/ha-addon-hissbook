@@ -1,0 +1,166 @@
+{# The sale of one animal: offered, reserved, sold. Each state shows only the
+   step that can come next, so a keeper is never asked for a buyer before the
+   animal is offered or for a price twice. #}
+{% macro amount_field(name, label, value, required=false) %}
+<label class="field-row">
+  <span>{{ label }}</span>
+  <input class="field" type="text" name="{{ name }}" inputmode="decimal" autocomplete="off"
+         value="{{ value if value is not none else '' }}"{% if required %} required{% endif %}>
+</label>
+{% endmacro %}
+
+{% macro sell_form(animal, sale, today) %}
+<form class="grid" method="post" action="{{ path('sale_sell', animal_id=animal.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {{ amount_field('price', _("Price paid"), sale.asking_price) }}
+  <label class="field-row">
+    <span>{{ _("Day of the sale") }}</span>
+    <input class="field" type="date" name="sold_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+  </label>
+  {% if not sale.buyer_name %}
+  <label class="field-row">
+    <span>{{ _("Buyer") }}</span>
+    <input class="field" type="text" name="buyer_name" maxlength="128" autocomplete="off">
+  </label>
+  <label class="field-row">
+    <span>{{ _("Contact") }}</span>
+    <input class="field" type="text" name="buyer_contact" maxlength="128" autocomplete="off">
+  </label>
+  {% endif %}
+  <div class="form-actions"><button class="button" type="submit">{{ _("Record the sale") }}</button></div>
+</form>
+{% endmacro %}
+
+{% macro panel(animal, sale, advert, channels, today, sale_error, sale_done, certify) %}
+<section class="panel sale-panel" id="sale">
+  <div class="panel-head">
+    <h2>{{ _("Sale") }}</h2>
+    {% if certify and animal.status.value != 'deceased' %}
+    <a class="link" href="{{ path('sale_certificate', animal_id=animal.id) }}" target="_blank" rel="noopener">{{ _("Certificate of origin (PDF)") }}</a>
+    {% endif %}
+  </div>
+
+  {% if sale_error %}
+  <div class="inline-error" role="alert">
+    <span>
+      {% if sale_error == 'state' %}{{ _("That step does not fit where the sale is now. The card shows what can come next.") }}
+      {% elif sale_error == 'amount' %}{{ _("An amount is a number with at most two decimals, for example 2500 or 2 500,50.") }}
+      {% elif sale_error == 'deposit' %}{{ _("A deposit is an amount, and not more than the price.") }}
+      {% elif sale_error == 'channel' %}{{ _("Pick where the animal is offered.") }}
+      {% elif sale_error == 'buyer' %}{{ _("A reservation needs the buyer's name.") }}
+      {% elif sale_error == 'date' %}{{ _("The day of the sale cannot be in the future.") }}
+      {% elif sale_error == 'before_move' %}{{ _("The day of the sale cannot be before the animal's last move.") }}
+      {% else %}{{ _("The change could not be saved.") }}{% endif %}
+    </span>
+  </div>
+  {% elif sale_done %}
+  <div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+  {% endif %}
+
+  {% set status = animal.status.value %}
+  {% if status in ('breeding', 'holdback', 'juvenile') or (status in ('for_sale', 'reserved') and not sale) %}
+  <p class="muted">{{ _("Not offered. Offering sets the status to for sale and writes an advert from the records.") }}</p>
+  <form class="grid" method="post" action="{{ path('sale_offer', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ amount_field('asking_price', _("Asking price"), none) }}
+    <label class="field-row">
+      <span>{{ _("Where it is offered") }}</span>
+      <select class="field" name="channel">
+        <option value="">{{ _("Not said") }}</option>
+        {% for channel in channels %}<option value="{{ channel.value }}">{{ sale_channel_label(channel) }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Where exactly") }}</span>
+      <input class="field" type="text" name="channel_note" maxlength="128">
+    </label>
+    <div class="form-actions"><button class="button" type="submit">{{ _("Offer for sale") }}</button></div>
+  </form>
+
+  {% elif status == 'for_sale' and sale %}
+  <dl class="wizard-facts">
+    <div><dt>{{ _("Asking price") }}</dt><dd>{{ format_money(sale.asking_price) if sale.asking_price is not none else '—' }}</dd></div>
+    <div><dt>{{ _("Where it is offered") }}</dt><dd>{{ sale_channel_label(sale.channel) if sale.channel else '—' }}{% if sale.channel_note %} · {{ sale.channel_note }}{% endif %}</dd></div>
+  </dl>
+  <h3 class="wizard-sub">{{ _("Advert") }}</h3>
+  <textarea class="field advert" rows="7" readonly aria-label="{{ _('Advert') }}">{{ advert }}</textarea>
+  <details class="sale-step">
+    <summary>{{ _("Change the offer") }}</summary>
+    <form class="grid" method="post" action="{{ path('sale_offer', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {{ amount_field('asking_price', _("Asking price"), sale.asking_price) }}
+      <label class="field-row">
+        <span>{{ _("Where it is offered") }}</span>
+        <select class="field" name="channel">
+          <option value="">{{ _("Not said") }}</option>
+          {% for channel in channels %}<option value="{{ channel.value }}"{% if sale.channel == channel %} selected{% endif %}>{{ sale_channel_label(channel) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field-row">
+        <span>{{ _("Where exactly") }}</span>
+        <input class="field" type="text" name="channel_note" maxlength="128" value="{{ sale.channel_note or '' }}">
+      </label>
+      <div class="form-actions"><button class="button ghost" type="submit">{{ _("Save") }}</button></div>
+    </form>
+  </details>
+  <details class="sale-step" open>
+    <summary>{{ _("Reserve for a buyer") }}</summary>
+    <form class="grid" method="post" action="{{ path('sale_reserve', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field-row">
+        <span>{{ _("Buyer") }}</span>
+        <input class="field" type="text" name="buyer_name" maxlength="128" required autocomplete="off">
+      </label>
+      <label class="field-row">
+        <span>{{ _("Contact") }}</span>
+        <input class="field" type="text" name="buyer_contact" maxlength="128" autocomplete="off">
+      </label>
+      {{ amount_field('deposit', _("Deposit"), none) }}
+      <div class="form-actions"><button class="button" type="submit">{{ _("Reserve") }}</button></div>
+    </form>
+  </details>
+  <details class="sale-step">
+    <summary>{{ _("Sold without a reservation") }}</summary>
+    {{ sell_form(animal, sale, today) }}
+  </details>
+  <form method="post" action="{{ path('sale_withdraw', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="link" type="submit">{{ _("Take off sale") }}</button>
+  </form>
+
+  {% elif status == 'reserved' and sale %}
+  <dl class="wizard-facts">
+    <div><dt>{{ _("Buyer") }}</dt><dd>{{ sale.buyer_name }}{% if sale.buyer_contact %} · {{ sale.buyer_contact }}{% endif %}</dd></div>
+    <div><dt>{{ _("Deposit") }}</dt><dd>{{ format_money(sale.deposit) if sale.deposit is not none else '—' }}</dd></div>
+    <div><dt>{{ _("Asking price") }}</dt><dd>{{ format_money(sale.asking_price) if sale.asking_price is not none else '—' }}</dd></div>
+    <div><dt>{{ _("Reserved on") }}</dt><dd>{{ format_datetime(sale.reserved_at, 'short') if sale.reserved_at else '—' }}</dd></div>
+  </dl>
+  <h3 class="wizard-sub">{{ _("Close the sale") }}</h3>
+  {{ sell_form(animal, sale, today) }}
+  <form method="post" action="{{ path('sale_release', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="link" type="submit">{{ _("Let the reservation go") }}</button>
+  </form>
+
+  {% elif status == 'sold' and sale %}
+  <dl class="wizard-facts">
+    <div><dt>{{ _("Price") }}</dt><dd>{{ format_money(sale.price) if sale.price is not none else '—' }}</dd></div>
+    <div><dt>{{ _("Sold on") }}</dt><dd>{{ format_day(sale.sold_at, 'long') if sale.sold_at else '—' }}</dd></div>
+    <div><dt>{{ _("Where it was offered") }}</dt><dd>{{ sale_channel_label(sale.channel) if sale.channel else '—' }}</dd></div>
+    <div><dt>{{ _("Buyer") }}</dt><dd>{% if sale.buyer_name or sale.buyer_contact %}{{ sale.buyer_name or '' }}{% if sale.buyer_contact %} · {{ sale.buyer_contact }}{% endif %}{% else %}<span class="muted">{{ _("forgotten") }}</span>{% endif %}</dd></div>
+  </dl>
+  {% if sale.buyer_name or sale.buyer_contact %}
+  <form method="post" action="{{ path('sale_anonymise', animal_id=animal.id) }}"
+        onsubmit='return confirm({{ _("Forget the buyer's name and contact? This cannot be undone.") | tojson }})'>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="button ghost" type="submit">{{ _("Forget the buyer") }}</button>
+  </form>
+  {% endif %}
+
+  {% elif status == 'sold' %}
+  <p class="muted">{{ _("Marked as sold without a sale on record.") }}</p>
+  {% elif status == 'deceased' %}
+  <p class="muted">{{ _("A deceased animal is not offered.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}
