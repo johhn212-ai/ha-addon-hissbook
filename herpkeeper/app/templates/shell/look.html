@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Look") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Look") }}</h1>
+    <p class="muted">{{ _("How HerpKeeper looks in this browser. Everyone else keeps their own.") }}</p>
+  </div>
+</div>
+
+{% if saved %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% elif reset %}
+<div class="inline-error ok" role="status"><span>{{ _("Back to the look set in the add-on's options.") }}</span></div>
+{% endif %}
+
+{# The palettes' names are names, the same in every language, like the
+   typefaces they come with; what they look like is said in words. #}
+{% set look_palettes = [
+  ("terarium", "Terárium", _("Warm, with sandy accents and Space Grotesk headings")),
+  ("velin", "Velín", _("Cooler and darker, with green accents and Sora headings")),
+] %}
+{% set look_themes = [
+  ("auto", _("Automatic"), _("Follows the phone or the computer")),
+  ("light", _("Always light"), _("Even at night")),
+  ("dark", _("Always dark"), _("Even by day")),
+] %}
+{% set look_densities = [
+  ("comfortable", _("Comfortable"), _("Room to tap on a phone")),
+  ("compact", _("Compact"), _("More on a screen, a little smaller type")),
+] %}
+
+<form class="panel look-form" method="post" action="{{ path('look_save') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <fieldset class="look-group">
+    <legend>{{ _("Palette") }}</legend>
+    <div class="look-options">
+      {% for value, label, blurb in look_palettes %}
+      <label class="look-option">
+        <input type="radio" name="palette" value="{{ value }}"{% if current.palette == value %} checked{% endif %}>
+        <span class="look-sample look-sample-{{ value }}" aria-hidden="true">
+          <span class="look-sample-light">Aa</span><span class="look-sample-dark">Aa</span>
+        </span>
+        <span class="look-text">
+          <span class="look-name">{{ label }}</span>
+          <span class="look-blurb">{{ blurb }}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset class="look-group">
+    <legend>{{ _("Theme") }}</legend>
+    <div class="look-options">
+      {% for value, label, blurb in look_themes %}
+      <label class="look-option">
+        <input type="radio" name="theme" value="{{ value }}"{% if current.theme == value %} checked{% endif %}>
+        <span class="look-text">
+          <span class="look-name">{{ label }}</span>
+          <span class="look-blurb">{{ blurb }}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset class="look-group">
+    <legend>{{ _("Density") }}</legend>
+    <div class="look-options">
+      {% for value, label, blurb in look_densities %}
+      <label class="look-option">
+        <input type="radio" name="density" value="{{ value }}"{% if current.density == value %} checked{% endif %}>
+        <span class="look-text">
+          <span class="look-name">{{ label }}</span>
+          <span class="look-blurb">{{ blurb }}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+  </div>
+</form>
+
+<section class="panel look-source">
+  {% if own %}
+  <p class="lead">{{ _("This browser keeps its own look.") }}</p>
+  <form method="post" action="{{ path('look_reset') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="button ghost" type="submit">{{ _("Use the add-on's options") }}</button>
+  </form>
+  {% else %}
+  <p class="lead">{{ _("This browser follows the look set in the add-on's options.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

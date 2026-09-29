@@ -2,6 +2,15 @@ configuration:
   language:
     name: Language
     description: User interface language. "auto" follows the browser language, falling back to English.
+  theme:
+    name: Theme
+    description: Light or dark. "auto" follows the phone or the computer. Each user can choose their own under More → Look.
+  palette:
+    name: Palette
+    description: Terárium is warm with sandy accents, Velín cooler and darker with green accents. Each user can choose their own under More → Look.
+  density:
+    name: Density
+    description: Compact fits more on a screen with a little smaller type. Each user can choose their own under More → Look.
   timezone:
     name: Time zone
     description: IANA time zone, e.g. Europe/Prague. Leave empty to use the Home Assistant time zone.
@@ -17,6 +26,9 @@ configuration:
   backup_path:
     name: Backup path
     description: Folder for nightly database backups.
+  housing_file:
+    name: Housing file
+    description: Where the description of rooms, cabinets and racks is read from.
   backup_keep_days:
     name: Keep backups (days)
     description: Backups older than this are deleted automatically.

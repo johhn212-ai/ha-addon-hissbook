@@ -18,10 +18,21 @@ ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
 STYLESHEET = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
 
 
-def _tokens(block_start: str) -> dict[str, str]:
+def _declarations(block_start: str) -> dict[str, str]:
+    """Every declaration of a block, colours or not, as written."""
     start = STYLESHEET.index(block_start)
-    body = STYLESHEET[start : STYLESHEET.index("}", start)]
-    return dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", body))
+    body = STYLESHEET[start + len(block_start) : STYLESHEET.index("}", start)]
+    body = re.sub(r"/\*.*?\*/", "", body, flags=re.DOTALL)
+    pairs = (line.strip().rstrip(";").split(":", 1) for line in body.split(";\n"))
+    return {name.strip(): value.strip() for name, value in (p for p in pairs if len(p) == 2)}
+
+
+def _tokens(block_start: str) -> dict[str, str]:
+    return {
+        name[2:]: value
+        for name, value in _declarations(block_start).items()
+        if name.startswith("--") and re.fullmatch(r"#[0-9a-fA-F]{6}", value)
+    }
 
 
 def _luminance(colour: str) -> float:
@@ -35,14 +46,73 @@ def _contrast(one: str, other: str) -> float:
     return (lighter + 0.05) / (darker + 0.05)
 
 
-@pytest.mark.parametrize("block", [":root {", ':root[data-theme="dark"] {'])
-def test_quiet_text_is_readable_on_every_ground(block: str) -> None:
-    """Muted text sits on chips and labels as small as 11 px: it needs 4.5 to 1."""
-    tokens = _tokens(block)
+# Each palette in each theme, as the blocks that apply to it, in the order
+# the stylesheet applies them.
+PALETTES = {
+    ("terarium", "light"): [":root {"],
+    ("terarium", "dark"): [":root {", ':root[data-theme="dark"] {'],
+    ("velin", "light"): [":root {", ':root[data-palette="velin"] {'],
+    ("velin", "dark"): [
+        ":root {",
+        ':root[data-theme="dark"] {',
+        ':root[data-palette="velin"] {',
+        ':root[data-palette="velin"][data-theme="dark"] {',
+    ],
+}
+
+
+def _palette(blocks: list[str]) -> dict[str, str]:
+    tokens: dict[str, str] = {}
+    for block in blocks:
+        tokens.update(_tokens(block))
+    return tokens
+
+
+@pytest.mark.parametrize("look", sorted(PALETTES), ids="-".join)
+def test_every_text_is_readable_on_every_ground_in_every_palette(look: tuple[str, str]) -> None:
+    """Muted text sits on chips and labels as small as 11 px: it needs 4.5 to 1.
+
+    So do links and the words that carry a state, which are coloured; and the
+    words on a button against the button.
+    """
+    tokens = _palette(PALETTES[look])
 
     for ground in ("bg", "surface", "raised"):
-        assert _contrast(tokens["fg-muted"], tokens[ground]) >= 4.5, ground
         assert _contrast(tokens["fg"], tokens[ground]) >= 7, ground
+        for colour in ("fg-muted", "sand", "jade", "sky", "rust", "rose"):
+            assert _contrast(tokens[colour], tokens[ground]) >= 4.5, (colour, ground)
+    assert _contrast(tokens["sand-ink"], tokens["sand-solid"]) >= 4.5
+    # Amber marks what needs attention as a fill (stock running low, a box
+    # in use), so it needs 3 to 1 as a shape, and must not read as the green
+    # of what is fine or the red-brown of what is out of range.
+    for ground in ("bg", "surface", "raised"):
+        assert _contrast(tokens["amber"], tokens[ground]) >= 3, ground
+    assert tokens["amber"] not in (tokens["jade"], tokens["rust"])
+
+
+@pytest.mark.parametrize(
+    ("by_the_system", "chosen"),
+    [
+        (':root:not([data-theme="light"]) {', ':root[data-theme="dark"] {'),
+        (
+            ':root[data-palette="velin"]:not([data-theme="light"]) {',
+            ':root[data-palette="velin"][data-theme="dark"] {',
+        ),
+    ],
+)
+def test_dark_by_the_system_is_the_same_as_dark_by_choice(by_the_system: str, chosen: str) -> None:
+    """The dark tokens are written twice; the two copies must not drift apart."""
+    system = {k: v for k, v in _declarations(by_the_system).items() if k != "color-scheme"}
+    choice = {k: v for k, v in _declarations(chosen).items() if k != "color-scheme"}
+
+    assert system == choice
+    assert "--figure-ink" in choice
+
+
+def test_an_explicit_light_theme_draws_the_browsers_own_controls_light() -> None:
+    """Radios, select lists and scroll bars follow color-scheme, not the tokens."""
+    assert _declarations(':root[data-theme="light"] {') == {"color-scheme": "light"}
+    assert _declarations(':root[data-theme="dark"] {')["color-scheme"] == "dark"
 
 
 def test_a_qr_code_is_hidden_from_screen_readers_beside_its_words() -> None:
