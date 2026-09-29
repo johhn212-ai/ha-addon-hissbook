@@ -171,7 +171,7 @@ Geny krajty královské:
 ## 6. Funkce a obrazovky
 
 **Fáze 1 – MVP (termín: konec listopadu 2026, před krytím)**
-1. Přehled: dnes ke krmení, připomínky, aktivní páry, inkubace s odpočtem, stav poslední zálohy.
+1. Přehled: dnes ke krmení, připomínky, aktivní páry, inkubace s odpočtem, stav poslední zálohy. Nahoře řada dlaždic (Nakrmeno s kroužkem dnešního kola, Měření, Údržba, Krmivo, V inkubaci, Záloha), pod ní Ke krmení a vedle co čeká. Počty u Připomínek a Údržby v menu odpovídají jejich stránkám (`app/badges.py`).
 2. Zvířata: seznam s filtry (druh, stav, box, pohlaví), karta zvířete (foto, genetika jako čitelný název morfu, váhový graf jako server-side SVG, časová osa událostí).
 3. Rychlý zápis (velká tlačítka pro mobil): nakrmeno / odmítl / svlek / váha / poznámka. Jedno klepnutí = jeden záznam, s vrácením do 10 s.
 4. Umístění: přehled skříní kreslených ve společném měřítku, nárys skříně s přihrádkami a okruhy, rack jako mřížka, karta boxu s obyvatelem, entitami, cílovým rozsahem, údržbou a historií. Kresba je v milimetrech skříně (`viewBox` = vnější rozměr), barvy jen ve stylopisu.

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
+{% from "partials/badge.html" import nav_badge %}
 
 {% block title %}{{ _("More") }} · HerpKeeper{% endblock %}
 
@@ -32,12 +33,14 @@
   (path('data_page'), "data", _("Your data"), _("Every table to download, and back")),
   (path('look_page'), "look", _("Look"), _("Palette, light or dark, and how much fits a screen")),
 ] %}
+{% set waiting_by = badges() if badges is defined else none %}
 <nav class="tile-grid" aria-label="{{ _('Every part of HerpKeeper') }}">
   {% for href, glyph, title, blurb in tiles %}
+  {% set waiting = waiting_by.get(glyph) if waiting_by and href in (path('reminders_list'), path('upkeep_list')) else 0 %}
   <a class="tile" href="{{ href }}">
     <span class="tile-mark">{{ icon(glyph, 22) }}</span>
     <span class="tile-text">
-      <span class="tile-title">{{ title }}</span>
+      <span class="tile-title">{{ title }}{% if waiting %} {{ nav_badge(waiting) }}{% endif %}</span>
       <span class="tile-blurb">{{ blurb }}</span>
     </span>
   </a>

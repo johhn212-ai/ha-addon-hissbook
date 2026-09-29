@@ -117,6 +117,31 @@ def feeder_stock(session: Session, today: date) -> tuple[list[SpeciesStock], lis
     return blocks, short
 
 
+@dataclass(frozen=True)
+class Round:
+    """Today's feeding round, for the ring at the top of the overview.
+
+    An animal fed today is done; one still due, today or late, is left. A
+    refusal leaves the animal due, so it stays among what is left: offered
+    is not fed.
+    """
+
+    done: int
+    left: int
+
+    @property
+    def total(self) -> int:
+        """Everything the round holds today."""
+        return self.done + self.left
+
+    @property
+    def percent(self) -> int:
+        """How much of the round is done, as a whole percent; a round of nothing is done."""
+        if self.total == 0:
+            return 100
+        return (100 * self.done) // self.total
+
+
 @dataclass
 class Overview:
     """Everything the first screen shows."""
@@ -139,6 +164,46 @@ class Overview:
     upkeep: list[Upkeep] = field(default_factory=list)
     feeders: list[SpeciesStock] = field(default_factory=list)
     short: list[Short] = field(default_factory=list)
+    fed_today: int = 0
+    today: date | None = None
+
+    @property
+    def late(self) -> int:
+        """How many of the animals due are past their day."""
+        day = self.today or local_today()
+        return sum(1 for item in self.due if item.overdue_days(day) > 0)
+
+    @property
+    def round(self) -> Round:
+        """Today's feeding round: fed so far against what is still due."""
+        return Round(done=self.fed_today, left=len(self.due))
+
+    @property
+    def upkeep_overdue(self) -> int:
+        """How many parts are past due rather than merely coming up."""
+        return sum(1 for entry in self.upkeep if entry.overdue)
+
+    @property
+    def backup_age(self) -> int | None:
+        """Local days since the last backup, when the last one worked; None otherwise."""
+        run = self.last_backup
+        if run is None or run.error:
+            return None
+        day = self.today or local_today()
+        return max(0, (day - local_day(run.finished_at)).days)
+
+    @property
+    def next_hatch(self) -> Countdown | None:
+        """The clutch whose window opens first, past the window before any other."""
+        if not self.hatching:
+            return None
+        return min(
+            self.hatching,
+            key=lambda down: (
+                not down.overdue,
+                down.days_to_first if down.days_to_first is not None else 10_000,
+            ),
+        )
 
     @property
     def mismatch(self) -> bool:
@@ -168,6 +233,21 @@ def _last_feed_by_animal(session: Session) -> dict[int, datetime]:
             continue
         latest[event.animal_id] = event.ts
     return latest
+
+
+def fed_on(session: Session, day: date) -> int:
+    """Return how many animals kept for feeding took food on this local day."""
+    fed = _last_feed_by_animal(session)
+    if not fed:
+        return 0
+    kept = session.scalars(
+        select(Animal.id).where(
+            Animal.deleted_at.is_(None),
+            Animal.status.not_in(NOT_FED),
+            Animal.id.in_(list(fed)),
+        )
+    )
+    return sum(1 for animal_id in kept if local_day(fed[animal_id]) == day)
 
 
 def feeding_due(session: Session, today: date | None = None) -> tuple[list[Due], list[Due]]:
@@ -265,6 +345,8 @@ def build(
         hatching=[countdown(clutch, day) for clutch in incubating(session)],
         outgrown=outgrown(session),
         upkeep=due_now(session, day),
+        fed_today=fed_on(session, day),
+        today=day,
     )
 
 
@@ -305,9 +387,11 @@ __all__ = [
     "Due",
     "JustFed",
     "Overview",
+    "Round",
     "Short",
     "Wrong",
     "build",
+    "fed_on",
     "feeder_stock",
     "feeding_due",
     "interval_for",

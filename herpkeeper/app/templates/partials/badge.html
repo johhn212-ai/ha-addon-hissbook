@@ -1,0 +1,7 @@
+{# A count beside a menu entry. The figure is for the eye; a screen reader
+   hears it as words, after the name of the entry. `dot` shows only a mark,
+   for a button too small to carry a figure. #}
+{% macro nav_badge(count, dot=false) %}
+<span class="nav-badge{% if dot %} dot{% endif %}" aria-hidden="true">{% if not dot %}{{ count if count < 100 else '99+' }}{% endif %}</span>
+<span class="sr-only">{% trans count=count %}{{ count }} waiting{% pluralize %}{{ count }} waiting{% endtrans %}</span>
+{%- endmacro %}

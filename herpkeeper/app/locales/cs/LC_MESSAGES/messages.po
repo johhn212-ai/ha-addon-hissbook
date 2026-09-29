@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 16:24+0000\n"
+"POT-Creation-Date: 2026-09-29 17:13+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1178,33 +1178,6 @@ msgstr[0] "obsazeno %(occupied)s z %(count)s místa"
 msgstr[1] "obsazeno %(occupied)s ze %(count)s míst"
 msgstr[2] "obsazeno %(occupied)s ze %(count)s míst"
 
-msgid "Your reminders"
-msgstr "Tvoje připomínky"
-
-msgid "Everything"
-msgstr "Vše"
-
-msgid "Done"
-msgstr "Hotovo"
-
-msgid "Reading wrong now"
-msgstr "Právě mimo rozsah"
-
-msgid "too low"
-msgstr "moc nízko"
-
-msgid "too high"
-msgstr "moc vysoko"
-
-msgid "Due to be seen to"
-msgstr "Čeká na údržbu"
-
-msgid "Outgrown its place"
-msgstr "Nestačí jim místo"
-
-msgid "Move"
-msgstr "Přesunout"
-
 msgid "To feed"
 msgstr "Ke krmení"
 
@@ -1249,6 +1222,33 @@ msgstr "Nikdy nekrmeno"
 
 msgid "A feeding has never been recorded for these, so nothing can be due yet."
 msgstr "U těchhle zatím nebylo zapsané žádné krmení, takže nemá co být po termínu."
+
+msgid "Your reminders"
+msgstr "Tvoje připomínky"
+
+msgid "Everything"
+msgstr "Vše"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Reading wrong now"
+msgstr "Právě mimo rozsah"
+
+msgid "too low"
+msgstr "moc nízko"
+
+msgid "too high"
+msgstr "moc vysoko"
+
+msgid "Due to be seen to"
+msgstr "Čeká na údržbu"
+
+msgid "Outgrown its place"
+msgstr "Nestačí jim místo"
+
+msgid "Move"
+msgstr "Přesunout"
 
 msgid "Open"
 msgstr "Otevřít"
@@ -4549,6 +4549,13 @@ msgstr "Jeho místo"
 msgid "not rated for this species"
 msgstr "pro tento druh nehodnoceno"
 
+#, python-format
+msgid "%(count)s waiting"
+msgid_plural "%(count)s waiting"
+msgstr[0] "%(count)s čeká"
+msgstr[1] "%(count)s čekají"
+msgstr[2] "%(count)s čeká"
+
 msgid "An animal cannot be paired with itself."
 msgstr "Zvíře nejde spárovat samo se sebou."
 
@@ -4626,6 +4633,91 @@ msgstr "vlastní pro toto místo"
 
 msgid "Parts of the catalogue"
 msgstr "Části katalogu"
+
+msgid "At a glance"
+msgstr "Na první pohled"
+
+msgid "Fed today"
+msgstr "Nakrmeno"
+
+msgid "Everyone is fed."
+msgstr "Všichni jsou nakrmení."
+
+#, python-format
+msgid "%(count)s still to feed"
+msgid_plural "%(count)s still to feed"
+msgstr[0] "zbývá nakrmit %(count)s"
+msgstr[1] "zbývá nakrmit %(count)s"
+msgstr[2] "zbývá nakrmit %(count)s"
+
+#, python-format
+msgid "%(count)s late"
+msgid_plural "%(count)s late"
+msgstr[0] "%(count)s po termínu"
+msgstr[1] "%(count)s po termínu"
+msgstr[2] "%(count)s po termínu"
+
+#, python-format
+msgid "%(count)s out of range"
+msgid_plural "%(count)s out of range"
+msgstr[0] "%(count)s mimo rozsah"
+msgstr[1] "%(count)s mimo rozsah"
+msgstr[2] "%(count)s mimo rozsah"
+
+msgid "all within range"
+msgstr "vše v rozsahu"
+
+msgid "no answer from Home Assistant"
+msgstr "Home Assistant neodpovídá"
+
+#, python-format
+msgid "%(count)s overdue"
+msgid_plural "%(count)s overdue"
+msgstr[0] "%(count)s po termínu"
+msgstr[1] "%(count)s po termínu"
+msgstr[2] "%(count)s po termínu"
+
+msgid "coming up"
+msgstr "blíží se"
+
+msgid "nothing due"
+msgstr "nic nečeká"
+
+#, python-format
+msgid "%(count)s size running low"
+msgid_plural "%(count)s sizes running low"
+msgstr[0] "dochází %(count)s velikost"
+msgstr[1] "dochází %(count)s velikosti"
+msgstr[2] "dochází %(count)s velikostí"
+
+msgid "all above the threshold"
+msgstr "vše nad hranicí"
+
+#, python-format
+msgid "%(count)s pairing running"
+msgid_plural "%(count)s pairings running"
+msgstr[0] "probíhá %(count)s pár"
+msgstr[1] "probíhají %(count)s páry"
+msgstr[2] "probíhá %(count)s párů"
+
+msgid "nothing incubating"
+msgstr "nic v inkubaci"
+
+#, python-format
+msgid "first in %(count)s day"
+msgid_plural "first in %(count)s days"
+msgstr[0] "první za %(count)s den"
+msgstr[1] "první za %(count)s dny"
+msgstr[2] "první za %(count)s dní"
+
+msgid "none yet"
+msgstr "zatím žádná"
+
+msgid "failed"
+msgstr "selhala"
+
+msgid "tonight at half past two"
+msgstr "dnes v noci o půl třetí"
 
 msgid "Occupied box"
 msgstr "Obsazený box"
