@@ -8,7 +8,10 @@
     <h1>{{ _("Animals") }}</h1>
     <p class="muted">{{ _("%(shown)s of %(total)s", shown=rows|length, total=total) }}</p>
   </div>
-  <a class="button" href="{{ path('animals_new') }}">{{ _("Add animal") }}</a>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('labels_sheet') }}">{{ _("Labels") }}</a>
+    <a class="button" href="{{ path('animals_new') }}">{{ _("Add animal") }}</a>
+  </div>
 </div>
 
 <form class="filters" method="get" action="{{ path('animals_list') }}">
@@ -48,15 +51,6 @@
   {% if filters.active %}
   <a class="button ghost" href="{{ path('animals_list') }}">{{ _("Clear") }}</a>
   {% endif %}
-</form>
-
-<form class="filters scan" method="get" action="{{ path('scan_code') }}">
-  {# A scanner types what it reads and presses enter, so the box is a plain
-     text field and the form needs nothing else. #}
-  <input class="field grow" type="text" name="code" maxlength="80"
-         placeholder="{{ _("Scan or type a code") }}">
-  <button class="button ghost" type="submit">{{ _("Open") }}</button>
-  <a class="button ghost" href="{{ path('labels_sheet') }}">{{ _("Labels") }}</a>
 </form>
 
 {% if rows %}

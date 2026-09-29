@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.51\n"
+"Project-Id-Version: HerpKeeper 0.0.52\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1384,6 +1384,9 @@ msgstr ""
 msgid "%(shown)s of %(total)s"
 msgstr ""
 
+msgid "Labels"
+msgstr ""
+
 msgid "Add animal"
 msgstr ""
 
@@ -1406,12 +1409,6 @@ msgid "Filter"
 msgstr ""
 
 msgid "Clear"
-msgstr ""
-
-msgid "Scan or type a code"
-msgstr ""
-
-msgid "Labels"
 msgstr ""
 
 msgid "No animal matches"
@@ -2245,8 +2242,8 @@ msgstr[1] ""
 
 msgid ""
 "Print this page and stick each label on its box or terrarium. The code is"
-" the place's name; the box beside the animal list reads it back and opens"
-" the place's card."
+" the place's name; the box at the top of every page reads it back and "
+"opens the place's card."
 msgstr ""
 
 msgid "Nothing to print"
@@ -2261,8 +2258,8 @@ msgid "Include sold and deceased"
 msgstr ""
 
 msgid ""
-"Print this page. Every label carries the animal's code, which the box "
-"beside the animal list reads back."
+"Print this page. Every label carries the animal's code, which the box at "
+"the top of every page reads back."
 msgstr ""
 
 msgid "Add an animal and its label will be here."

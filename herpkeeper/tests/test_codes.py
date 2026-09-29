@@ -213,12 +213,17 @@ def test_a_barcode_off_a_feed_bag_is_told_apart_from_one_of_ours(
     assert "carries the place's name, like HK:T1" in response.text
 
 
-def test_the_animal_list_offers_the_box_and_the_sheet(build_client: ClientFactory) -> None:
+def test_the_animal_list_offers_the_sheet_and_the_box_at_the_top_reads_it(
+    build_client: ClientFactory,
+) -> None:
     with build_client(ENGLISH) as client:
         page = client.get("/animals")
 
-    assert 'action="/scan"' in page.text
     assert 'href="/labels"' in page.text
+    # One box reads a scanned code, the one at the top of every page; the list
+    # no longer carries a second one of its own.
+    assert page.text.count('action="/find"') == 1
+    assert 'action="/scan"' not in page.text
 
 
 def test_the_sheet_is_laid_out_for_paper_and_not_for_the_screen(

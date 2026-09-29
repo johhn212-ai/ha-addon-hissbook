@@ -1408,6 +1408,9 @@ msgstr "Zrušit"
 msgid "%(shown)s of %(total)s"
 msgstr "%(shown)s z %(total)s"
 
+msgid "Labels"
+msgstr "Štítky"
+
 msgid "Add animal"
 msgstr "Přidat zvíře"
 
@@ -1431,12 +1434,6 @@ msgstr "Filtrovat"
 
 msgid "Clear"
 msgstr "Zrušit filtr"
-
-msgid "Scan or type a code"
-msgstr "Naskenuj nebo napiš kód"
-
-msgid "Labels"
-msgstr "Štítky"
 
 msgid "No animal matches"
 msgstr "Žádné zvíře neodpovídá"
@@ -2341,12 +2338,12 @@ msgstr[2] "%(count)s štítků"
 
 msgid ""
 "Print this page and stick each label on its box or terrarium. The code is"
-" the place's name; the box beside the animal list reads it back and opens"
-" the place's card."
+" the place's name; the box at the top of every page reads it back and "
+"opens the place's card."
 msgstr ""
 "Vytiskni tuhle stránku a každý štítek nalep na jeho box nebo terárium. "
-"Kód je název místa; políčko vedle seznamu zvířat ho přečte a otevře kartu"
-" místa."
+"Kód je název místa; políčko nahoře na každé stránce ho přečte a otevře "
+"kartu místa."
 
 msgid "Nothing to print"
 msgstr "Není co tisknout"
@@ -2362,11 +2359,11 @@ msgid "Include sold and deceased"
 msgstr "Včetně prodaných a uhynulých"
 
 msgid ""
-"Print this page. Every label carries the animal's code, which the box "
-"beside the animal list reads back."
+"Print this page. Every label carries the animal's code, which the box at "
+"the top of every page reads back."
 msgstr ""
 "Vytiskni tuhle stránku. Každý štítek nese kód zvířete, který přečte "
-"políčko vedle seznamu zvířat."
+"políčko nahoře na každé stránce."
 
 msgid "Add an animal and its label will be here."
 msgstr "Přidej zvíře a jeho štítek tu bude."
