@@ -1222,6 +1222,103 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   border: 1px solid var(--line);
 }
 .species-photo figcaption { font-size: 0.75rem; }
+
+/* A species' page: the photograph beside the figures that describe the
+   animal, a row of links down the page, the care sheet in columns and the
+   tables two to a row where they are short. */
+.species-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .species-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.75rem; }
+  .species-hero.no-photo { grid-template-columns: minmax(0, 1fr); }
+}
+
+.species-hero .species-photo { margin: 0; max-width: none; }
+.species-hero .species-photo img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.species-hero-body { display: grid; gap: 1rem; min-width: 0; }
+.species-facts .muted { font-size: 0.8rem; }
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.fact {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.fact dt {
+  color: var(--fg-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.jump a:hover { border-color: var(--fg-muted); }
+/* On a phone the links make one row that scrolls sideways instead of a
+   block of seven rows before anything is said. */
+@media (max-width: 48rem) {
+  .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 0 var(--gap); }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a { flex: none; }
+}
+
+.care-sheet { columns: 2 26rem; column-gap: var(--gap); }
+.care-sheet > .panel { break-inside: avoid; margin: 0 0 var(--gap); }
+.care-sheet > .panel:last-child { margin-bottom: 0; }
+
+.species-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.species-data > .wide { grid-column: 1 / -1; }
+/* Half a row is too narrow for a heading and its note side by side. */
+.species-data > .panel:not(.wide) .panel-head { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.species-data > .panel:not(.wide) .panel-head h2 { margin: 0; }
+
+/* A link to a part of a page lands below the bar at the top, not under it. */
+.content [id] { scroll-margin-top: 5.5rem; }
 .with-thumb { display: flex; gap: 0.75rem; align-items: flex-start; }
 .species-thumb {
   flex: none;

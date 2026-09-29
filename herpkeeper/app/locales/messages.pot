@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.48\n"
+"Project-Id-Version: HerpKeeper 0.0.50\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -2050,22 +2050,10 @@ msgstr ""
 msgid "Records point at it, so it stays."
 msgstr ""
 
-msgid ""
-"What a listing means for one animal depends on where you are and on the "
-"papers it came with. Check it with the authority that issues them where "
-"you live."
-msgstr ""
-
-msgid "Anything left empty is something nobody could corroborate."
-msgstr ""
-
 msgid "Grown-up length"
 msgstr ""
 
 msgid "Grown-up weight"
-msgstr ""
-
-msgid "Lives for"
 msgstr ""
 
 #, python-format
@@ -2073,6 +2061,9 @@ msgid "%(count)s year"
 msgid_plural "%(count)s years"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Lives for"
+msgstr ""
 
 msgid "Oldest one recorded"
 msgstr ""
@@ -2084,6 +2075,54 @@ msgid "yes"
 msgstr ""
 
 msgid "no"
+msgstr ""
+
+msgid "Anything left empty is something nobody could corroborate."
+msgstr ""
+
+msgid "On this page"
+msgstr ""
+
+msgid "Target warmth and humidity"
+msgstr ""
+
+msgid "How much floor it wants"
+msgstr ""
+
+msgid ""
+"What a listing means for one animal depends on where you are and on the "
+"papers it came with. Check it with the authority that issues them where "
+"you live."
+msgstr ""
+
+msgid "A box of this species is judged against these unless it carries its own."
+msgstr ""
+
+msgid "Measured"
+msgstr ""
+
+msgid "Part of the year"
+msgstr ""
+
+msgid "By day"
+msgstr ""
+
+msgid "By night"
+msgstr ""
+
+msgid "The clear inside floor, by how heavy the animal is."
+msgstr ""
+
+msgid "Life stage"
+msgstr ""
+
+msgid "Weighing"
+msgstr ""
+
+msgid "At least"
+msgstr ""
+
+msgid "refused below this"
 msgstr ""
 
 msgid "Feed a youngster every"
@@ -2145,42 +2184,6 @@ msgid ""
 msgstr ""
 
 msgid "Poisonous plants to keep out of a pen"
-msgstr ""
-
-msgid "Target warmth and humidity"
-msgstr ""
-
-msgid "A box of this species is judged against these unless it carries its own."
-msgstr ""
-
-msgid "Measured"
-msgstr ""
-
-msgid "Part of the year"
-msgstr ""
-
-msgid "By day"
-msgstr ""
-
-msgid "By night"
-msgstr ""
-
-msgid "How much floor it wants"
-msgstr ""
-
-msgid "The clear inside floor, by how heavy the animal is."
-msgstr ""
-
-msgid "Life stage"
-msgstr ""
-
-msgid "Weighing"
-msgstr ""
-
-msgid "At least"
-msgstr ""
-
-msgid "refused below this"
 msgstr ""
 
 msgid "Every figure above was read in at least two of these."

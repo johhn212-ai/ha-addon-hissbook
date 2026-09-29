@@ -2125,26 +2125,11 @@ msgstr "Smazat druh"
 msgid "Records point at it, so it stays."
 msgstr "Ukazují na něj záznamy, takže zůstává."
 
-msgid ""
-"What a listing means for one animal depends on where you are and on the "
-"papers it came with. Check it with the authority that issues them where "
-"you live."
-msgstr ""
-"Co zařazení znamená pro konkrétní zvíře, závisí na tom, kde jste, a na "
-"dokladech, se kterými přišlo. Ověřte si to u úřadu, který je u vás "
-"vydává."
-
-msgid "Anything left empty is something nobody could corroborate."
-msgstr "Co je prázdné, to se nepodařilo ověřit ze dvou zdrojů."
-
 msgid "Grown-up length"
 msgstr "Délka dospělce"
 
 msgid "Grown-up weight"
 msgstr "Hmotnost dospělce"
-
-msgid "Lives for"
-msgstr "Dožívá se"
 
 #, python-format
 msgid "%(count)s year"
@@ -2152,6 +2137,9 @@ msgid_plural "%(count)s years"
 msgstr[0] "%(count)s rok"
 msgstr[1] "%(count)s roky"
 msgstr[2] "%(count)s let"
+
+msgid "Lives for"
+msgstr "Dožívá se"
 
 msgid "Oldest one recorded"
 msgstr "Nejstarší zaznamenaný"
@@ -2164,6 +2152,57 @@ msgstr "ano"
 
 msgid "no"
 msgstr "ne"
+
+msgid "Anything left empty is something nobody could corroborate."
+msgstr "Co je prázdné, to se nepodařilo ověřit ze dvou zdrojů."
+
+msgid "On this page"
+msgstr "Na této stránce"
+
+msgid "Target warmth and humidity"
+msgstr "Cílové teplo a vlhkost"
+
+msgid "How much floor it wants"
+msgstr "Kolik podlahy potřebuje"
+
+msgid ""
+"What a listing means for one animal depends on where you are and on the "
+"papers it came with. Check it with the authority that issues them where "
+"you live."
+msgstr ""
+"Co zařazení znamená pro konkrétní zvíře, závisí na tom, kde jste, a na "
+"dokladech, se kterými přišlo. Ověřte si to u úřadu, který je u vás "
+"vydává."
+
+msgid "A box of this species is judged against these unless it carries its own."
+msgstr "Box s tímto druhem se posuzuje podle nich, pokud nemá vlastní."
+
+msgid "Measured"
+msgstr "Měřeno"
+
+msgid "Part of the year"
+msgstr "Část roku"
+
+msgid "By day"
+msgstr "Ve dne"
+
+msgid "By night"
+msgstr "V noci"
+
+msgid "The clear inside floor, by how heavy the animal is."
+msgstr "Čistá vnitřní podlaha podle hmotnosti zvířete."
+
+msgid "Life stage"
+msgstr "Životní fáze"
+
+msgid "Weighing"
+msgstr "Váží"
+
+msgid "At least"
+msgstr "Nejméně"
+
+msgid "refused below this"
+msgstr "pod tím se odmítá"
 
 msgid "Feed a youngster every"
 msgstr "Mládě krmit každých"
@@ -2235,42 +2274,6 @@ msgstr ""
 
 msgid "Poisonous plants to keep out of a pen"
 msgstr "Jedovaté rostliny, které nepatří do výběhu"
-
-msgid "Target warmth and humidity"
-msgstr "Cílové teplo a vlhkost"
-
-msgid "A box of this species is judged against these unless it carries its own."
-msgstr "Box s tímto druhem se posuzuje podle nich, pokud nemá vlastní."
-
-msgid "Measured"
-msgstr "Měřeno"
-
-msgid "Part of the year"
-msgstr "Část roku"
-
-msgid "By day"
-msgstr "Ve dne"
-
-msgid "By night"
-msgstr "V noci"
-
-msgid "How much floor it wants"
-msgstr "Kolik podlahy potřebuje"
-
-msgid "The clear inside floor, by how heavy the animal is."
-msgstr "Čistá vnitřní podlaha podle hmotnosti zvířete."
-
-msgid "Life stage"
-msgstr "Životní fáze"
-
-msgid "Weighing"
-msgstr "Váží"
-
-msgid "At least"
-msgstr "Nejméně"
-
-msgid "refused below this"
-msgstr "pod tím se odmítá"
 
 msgid "Every figure above was read in at least two of these."
 msgstr "Každý údaj výše je z nejméně dvou z nich."
