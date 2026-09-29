@@ -178,8 +178,10 @@ def places_for(
     """Return the labels of every place in a cabinet, in a rack, or everywhere.
 
     A cabinet's places are its terrariums and incubators and every box of the
-    racks standing in it, bottom level first; a rack's boxes go shelf by
-    shelf, left to right, the way they are stuck on.
+    racks standing in it, bottom level first and left to right along a level;
+    a rack's boxes go shelf by shelf, left to right, the way they are stuck on.
+    The labels of one cabinet or rack stay together: cabinets first, then the
+    racks that stand on their own, then places that are in neither.
     """
     racks = {item.id: item for item in session.scalars(select(Rack))}
     cabinets = {item.id: item for item in session.scalars(select(Cabinet))}
@@ -207,10 +209,25 @@ def places_for(
         statement = statement.where(Enclosure.id.in_(place_ids) | Enclosure.rack_id.in_(rack_ids))
     places = list(session.scalars(statement))
 
-    def order(place: Enclosure) -> tuple[int, int, int, str]:
+    def order(place: Enclosure) -> tuple[int, int, int, int, int, int, int, str]:
         compartment = in_cabinet.get(place.id) or rack_home.get(place.rack_id or -1)
-        level = compartment.level if compartment is not None else 0
-        return (level, place.shelf or 0, place.column or 0, place.name)
+        if compartment is not None:
+            group, holder = 0, compartment.cabinet_id
+            level, bay = compartment.level, compartment.column
+        elif place.rack_id is not None:
+            group, holder, level, bay = 1, place.rack_id, 0, 0
+        else:
+            group, holder, level, bay = 2, 0, 0, 0
+        return (
+            group,
+            holder,
+            level,
+            bay,
+            place.rack_id or 0,
+            place.shelf or 0,
+            place.column or 0,
+            place.name,
+        )
 
     places.sort(key=order)
     return [

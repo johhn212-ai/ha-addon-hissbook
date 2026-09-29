@@ -13,7 +13,7 @@ appears as its own case instead of being folded into the count of what is due.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Final
 
 from sqlalchemy import select
@@ -28,6 +28,7 @@ from app.enums import AnimalStatus, EventType, PairingStatus
 from app.events import can_undo
 from app.feeders import SizeStock, SpeciesStock
 from app.ha_client import HomeAssistant, get_client
+from app.i18n import local_day, local_today
 from app.models import (
     Animal,
     BackupRun,
@@ -62,10 +63,10 @@ class Due:
 
     @property
     def due_on(self) -> date | None:
-        """The day it should next be offered food."""
+        """The day it should next be offered food, counted in local days."""
         if self.last_fed is None:
             return None
-        return (self.last_fed + timedelta(days=self.interval_days)).date()
+        return local_day(self.last_fed) + timedelta(days=self.interval_days)
 
     def overdue_days(self, today: date) -> int:
         """How many days past due it is; zero when it is due today."""
@@ -171,7 +172,7 @@ def _last_feed_by_animal(session: Session) -> dict[int, datetime]:
 
 def feeding_due(session: Session, today: date | None = None) -> tuple[list[Due], list[Due]]:
     """Return what is due to be fed, and what has never been fed at all."""
-    day = today or datetime.now(UTC).date()
+    day = today or local_today()
     species_by_id = {item.id: item for item in session.scalars(select(Species))}
     fed = _last_feed_by_animal(session)
 
@@ -233,7 +234,7 @@ def build(
 ) -> Overview:
     """Gather everything the first screen shows, in one pass."""
     source = client or get_client()
-    day = today or datetime.now(UTC).date()
+    day = today or local_today()
     this_season = season_of(day)
     due, never = feeding_due(session, day)
     places, occupied = _counted(session)

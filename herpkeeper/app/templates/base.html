@@ -41,7 +41,7 @@
   <ul class="sidenav-list">
     {% for key, href, label, glyph in group %}
     <li>
-      <a class="sidenav-link" href="{{ href }}" title="{{ label }}"{% if section == key %} aria-current="page"{% endif %}>
+      <a class="sidenav-link" href="{{ href }}" title="{{ label }}"{% if section == key %} aria-current="{{ 'page' if href == here else 'true' }}"{% endif %}>
         {{ icon(glyph) }}<span class="sidenav-label">{{ label }}</span>
       </a>
     </li>
@@ -68,7 +68,7 @@
       </label>
     </form>
     <a class="icon-button find-link" href="{{ path('find') }}" aria-label="{{ _('Find') }}">{{ icon("find") }}</a>
-    <a class="button new-entry" href="{{ path('new_entry') }}"{% if section == "new" %} aria-current="page"{% endif %}>{{ icon("new", 18) }}{{ _("New entry") }}</a>
+    <a class="button new-entry" href="{{ path('new_entry') }}"{% if section == "new" %} aria-current="{{ 'page' if path('new_entry') == here else 'true' }}"{% endif %}>{{ icon("new", 18) }}{{ _("New entry") }}</a>
   </header>
   <main id="main" class="content" tabindex="-1">
   {% block content %}{% endblock %}
@@ -78,11 +78,11 @@
 {# On a phone the side menu is gone and this bar stands in for it: the four
    places a keeper goes every day, and More for the rest. #}
 <nav class="tabbar" aria-label="{{ _('Quick menu') }}">
-  <a class="tab" href="{{ path('index') }}"{% if tab == "overview" %} aria-current="page"{% endif %}>{{ icon("home", 22) }}<span>{{ _("Overview") }}</span></a>
-  <a class="tab" href="{{ path('animals_list') }}"{% if tab == "animals" %} aria-current="page"{% endif %}>{{ icon("animals", 22) }}<span>{{ _("Animals") }}</span></a>
-  <a class="tab tab-new" href="{{ path('new_entry') }}"{% if tab == "new" %} aria-current="page"{% endif %}><span class="tab-new-mark">{{ icon("new", 24) }}</span><span class="sr-only">{{ _("New entry") }}</span></a>
-  <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="page"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
-  <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="page"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span></a>
+  <a class="tab" href="{{ path('index') }}"{% if tab == "overview" %} aria-current="{{ 'page' if path('index') == here else 'true' }}"{% endif %}>{{ icon("home", 22) }}<span>{{ _("Overview") }}</span></a>
+  <a class="tab" href="{{ path('animals_list') }}"{% if tab == "animals" %} aria-current="{{ 'page' if path('animals_list') == here else 'true' }}"{% endif %}>{{ icon("animals", 22) }}<span>{{ _("Animals") }}</span></a>
+  <a class="tab tab-new" href="{{ path('new_entry') }}"{% if tab == "new" %} aria-current="{{ 'page' if path('new_entry') == here else 'true' }}"{% endif %}><span class="tab-new-mark">{{ icon("new", 24) }}</span><span class="sr-only">{{ _("New entry") }}</span></a>
+  <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="{{ 'page' if path('feeders_stock') == here else 'true' }}"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
+  <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span></a>
 </nav>
 </body>
 </html>

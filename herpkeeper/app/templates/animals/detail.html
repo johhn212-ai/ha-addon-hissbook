@@ -5,21 +5,27 @@
 {% import "partials/pedigree.html" as lineage with context %}
 {% import "partials/sale.html" as selling with context %}
 {% from "partials/icons.html" import icon %}
+{% import "partials/species_photo.html" as photo with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
 {% block content %}
 <div class="animal-hero">
-  <div class="animal-portrait">
-    {% if cover %}
-    <img src="{{ path('media_thumb', document_id=cover) }}" alt="{{ _('Photo of %(name)s', name=animal.name or animal.uid) }}">
-    {% elif species and species.photo %}
-    <img src="{{ static('species/' ~ species.photo.file) }}" alt="">
-    <span class="portrait-note">{{ _("Picture of the species · %(author)s", author=species.photo.author) }}</span>
-    {% else %}
-    <span class="portrait-empty">{{ icon("animals", 36) }}</span>
+  <figure class="animal-portrait">
+    <div class="animal-portrait-frame">
+      {% if cover %}
+      <img src="{{ path('media_thumb', document_id=cover) }}" alt="{{ _('Photo of %(name)s', name=animal.name or animal.uid) }}">
+      {% elif species and species.photo %}
+      <img src="{{ static('species/' ~ species.photo.file) }}" alt="">
+      {% else %}
+      <span class="portrait-empty">{{ icon("animals", 36) }}</span>
+      {% endif %}
+    </div>
+    {% if not cover and species and species.photo %}
+    {# Not this animal: the species' picture, with the credit its licence asks for. #}
+    <figcaption class="portrait-credit">{{ _("Picture of the species.") }} {{ photo.credit(species.photo) }}</figcaption>
     {% endif %}
-  </div>
+  </figure>
   <div class="animal-hero-body">
     <p class="crumb"><a href="{{ path('animals_list') }}">{{ _("Animals") }}</a></p>
     <h1>{{ animal.name or morph }}</h1>
@@ -32,7 +38,7 @@
     {% if species %}
     <p class="animal-line">
       {{ local_text(species.name_i18n) }} <span class="latin muted">{{ species.latin }}</span>
-      {% if animal.hatch_date %}<span class="muted">· {{ _("Hatched") }} {{ format_date(animal.hatch_date, 'long') }}</span>{% endif %}
+      {% if animal.hatch_date %}<span class="muted">· {{ _("Hatched") }} {{ format_date(animal.hatch_date, 'long') }}{% if animal.hatch_precision.value != 'day' %} ({{ precision_label(animal.hatch_precision) }}){% endif %}</span>{% endif %}
     </p>
     {% endif %}
   </div>

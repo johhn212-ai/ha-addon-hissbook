@@ -31,7 +31,6 @@ _BY_FIRST_PART: Final[dict[str, str]] = {
     "animals": ANIMALS,
     "labels": ANIMALS,
     "scan": ANIMALS,
-    "find": ANIMALS,
     "feeders": FEEDERS,
     "reminders": REMINDERS,
     "upkeep": UPKEEP,

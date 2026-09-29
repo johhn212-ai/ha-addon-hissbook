@@ -8,6 +8,7 @@ from typing import Any, Final
 from fastapi.templating import Jinja2Templates
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
+from starlette.routing import NoMatchFound
 
 from app import __version__
 from app.enums import (
@@ -95,10 +96,20 @@ def _request_context(request: Request) -> dict[str, Any]:
 
     route = request.scope.get("route")
     section = section_for(getattr(route, "path", None))
+    # The address of this very page, built the way every link is, so a menu
+    # entry can tell "this page" from "the part of the panel this page is in".
+    here = None
+    route_name = getattr(route, "name", None)
+    if route_name:
+        try:
+            here = request.url_for(route_name, **request.path_params).path
+        except NoMatchFound:
+            here = None
 
     return {
         "section": section,
         "tab": tab_for(section),
+        "here": here,
         "lang": state.get("language", DEFAULT_LANGUAGE),
         "theme": get_settings().theme,
         "user": state.get("user") or "",
