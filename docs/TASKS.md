@@ -71,6 +71,7 @@ Nejdřív funkce, aby appka chovatelům dávala co nejvíc; vzhled a ovládání
 
 | ID | Úkol | Závisí na | Akceptace |
 |---|---|---|---|
+| T23 ✅ | Katalog druhů a rostlin jako karty s fotkou (součást T30 nezávislá na volbě varianty): filtr podle skupiny, „jen co chovám“ (živá, neprodaná, neuhynulá zvířata), hledání podle názvu, latinského názvu i kódu bez ohledu na diakritiku; na kartě počet chovaných, skupina, zkušenost, CITES/příloha EU, kredit fotky s odkazem; jedovaté rostliny s varováním; filtry jsou odkazy a formulář, fungují bez skriptu | T1b-27, T1b-28 | Filtry se dají kombinovat a záložkovat; neznámá skupina ukáže vše; na 390 px dvě karty vedle sebe bez přetečení |
 | T30 | Přepracování vzhledu a ovládání: audit obrazovek, klikací návrh ve dvou variantách ke schválení, design systém (barvy, typografie, rozestupy, komponenty, světlý i tmavý motiv), přestavba obrazovek po částech | T17 | Návrh schválený uživatelem; každá část vlastní PR se screenshoty před a po na 1280 a 390 px |
 
 ## Ruční kroky mimo vývoj

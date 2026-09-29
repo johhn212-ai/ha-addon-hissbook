@@ -4,6 +4,27 @@
 {% block title %}{{ _("Plants") }} · HerpKeeper{% endblock %}
 
 {% block content %}
+{% macro plant_card(entry, warning) %}
+<li class="species-card{% if warning %} poisonous{% endif %}">
+  <a class="species-card-link" href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">
+    <span class="species-card-photo">
+      {% if entry.plant.photo %}
+      <img src="{{ static('plants/' ~ entry.plant.photo.file) }}" alt="" loading="lazy">
+      {% else %}
+      <span class="species-card-none" aria-hidden="true">{{ local_text(entry.plant.name_i18n)[:1] }}</span>
+      {% endif %}
+      {% if warning %}<span class="species-card-kept danger">{{ warning }}</span>{% endif %}
+    </span>
+    <span class="species-card-body">
+      <strong class="species-card-name">{{ local_text(entry.plant.name_i18n) }}</strong>
+      {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
+      {% if warning and entry.plant.parts_i18n %}<span class="muted small">{{ local_text(entry.plant.parts_i18n) }}</span>{% endif %}
+      {% if not warning and not entry.rated %}<span class="muted small">{{ _("no species has a verdict on it yet") }}</span>{% endif %}
+    </span>
+  </a>
+  {% if entry.plant.photo %}<p class="muted credit">{{ photo.credit(entry.plant.photo) }}</p>{% endif %}
+</li>
+{% endmacro %}
 <p class="crumb">
   <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
   <span class="sep">›</span>
@@ -32,25 +53,11 @@
     <h2>{{ food_group_label(shelf.group) }}</h2>
     <span class="muted">{% trans count=shelf.entries|length %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</span>
   </div>
-  <table class="table">
-    <tbody>
-      {% for entry in shelf.entries %}
-      <tr>
-        <td>
-          <div class="with-thumb">
-            {{ photo.thumb(entry.plant, 'plants') }}
-            <div>
-              <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
-              {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
-              {% if not entry.rated %}<span class="muted"> · {{ _("no species has a verdict on it yet") }}</span>{% endif %}
-              {% if entry.plant.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.plant.photo.credit_line or entry.plant.photo.author }}</div>{% endif %}
-            </div>
-          </div>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <ul class="species-cards compact">
+    {% for entry in shelf.entries %}
+    {{ plant_card(entry, none) }}
+    {% endfor %}
+  </ul>
 </section>
 {% endfor %}
 
@@ -60,25 +67,11 @@
   </div>
   <p class="muted">{{ _("These harm whatever eats them. An outdoor pen, and anything planted in a terrarium, is checked against this list.") }}</p>
   {% if poisonous %}
-  <table class="table">
-    <tbody>
-      {% for entry in poisonous %}
-      <tr>
-        <td>
-          <div class="with-thumb">
-            {{ photo.thumb(entry.plant, 'plants') }}
-            <div>
-              <a href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">{{ local_text(entry.plant.name_i18n) }}</a>
-              {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
-              {% if entry.plant.parts_i18n %}<div class="muted">{{ local_text(entry.plant.parts_i18n) }}</div>{% endif %}
-              {% if entry.plant.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.plant.photo.credit_line or entry.plant.photo.author }}</div>{% endif %}
-            </div>
-          </div>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <ul class="species-cards compact">
+    {% for entry in poisonous %}
+    {{ plant_card(entry, _("Poisonous")) }}
+    {% endfor %}
+  </ul>
   {% else %}
   <p class="muted">{{ _("No plant is marked as poisonous.") }}</p>
   {% endif %}

@@ -140,7 +140,8 @@ def test_the_catalogue_shows_each_species_with_its_picture(build_client: ClientF
         picture = client.get("/static/species/python_regius.webp")
 
     assert "species/python_regius.webp" in page.text
-    assert "Photo: Bound8" in page.text
+    # The card credits the author with a link to the source, as the licence asks.
+    assert ">Bound8</a>" in page.text
     assert picture.status_code == 200
     assert picture.headers["content-type"] == "image/webp"
 

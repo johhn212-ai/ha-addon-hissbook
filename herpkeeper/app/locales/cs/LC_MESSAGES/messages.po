@@ -1836,30 +1836,47 @@ msgstr[0] "%(count)s druh v katalogu"
 msgstr[1] "%(count)s druhy v katalogu"
 msgstr[2] "%(count)s druhů v katalogu"
 
-msgid "Species name"
-msgstr "Název druhu"
+msgid "Search by name"
+msgstr "Hledat podle názvu"
 
-msgid "Protected"
-msgstr "Chráněný"
+msgid "Search by name, Latin name or code"
+msgstr "Hledat podle názvu, latinského názvu nebo kódu"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Narrow the catalogue"
+msgstr "Zúžit katalog"
+
+msgid "All groups"
+msgstr "Všechny skupiny"
+
+msgid "Only what I keep"
+msgstr "Jen co chovám"
 
 #, python-format
-msgid "%(count)s animal kept"
-msgid_plural "%(count)s animals kept"
-msgstr[0] "%(count)s chované zvíře"
-msgstr[1] "%(count)s chovaná zvířata"
-msgstr[2] "%(count)s chovaných zvířat"
+msgid "%(count)s kept"
+msgid_plural "%(count)s kept"
+msgstr[0] "%(count)s v chovu"
+msgstr[1] "%(count)s v chovu"
+msgstr[2] "%(count)s v chovu"
 
-msgid "Photo:"
-msgstr "Foto:"
+msgid "Nothing in the catalogue matches. Try another group or name, or show all."
+msgstr ""
+"V katalogu nic neodpovídá. Zkuste jinou skupinu nebo název, nebo zobrazte"
+" vše."
 
-msgid "no"
-msgstr "ne"
+msgid "Show all"
+msgstr "Zobrazit vše"
 
 msgid "No species yet. Write the first one down and the animals can follow."
 msgstr "Zatím žádný druh. Zapište první a zvířata můžou následovat."
 
 msgid "Kept as food"
 msgstr "Chované jako krmivo"
+
+msgid "Species name"
+msgstr "Název druhu"
 
 msgid "Colonies"
 msgstr "Kolonie"
@@ -2013,6 +2030,9 @@ msgstr ""
 msgid "No verdict"
 msgstr "Bez hodnocení"
 
+msgid "no species has a verdict on it yet"
+msgstr "zatím ji nehodnotí žádný druh"
+
 msgid ""
 "What a plant-eating animal can be fed, and what must not grow where it "
 "lives. What each species makes of a plant is on the plant's card and on "
@@ -2021,9 +2041,6 @@ msgstr ""
 "Čím lze krmit zvíře, které jí rostliny, a co nesmí růst tam, kde žije. "
 "Jak rostlinu hodnotí jednotlivé druhy, najdete na kartě rostliny i na "
 "kartě druhu."
-
-msgid "no species has a verdict on it yet"
-msgstr "zatím ji nehodnotí žádný druh"
 
 msgid "Poisonous: keep them out of the pen"
 msgstr "Jedovaté: do výběhu nepatří"
@@ -2103,6 +2120,9 @@ msgstr "Index UV záření"
 
 msgid "yes"
 msgstr "ano"
+
+msgid "no"
+msgstr "ne"
 
 msgid "Feed a youngster every"
 msgstr "Mládě krmit každých"
@@ -4131,6 +4151,9 @@ msgstr "Označeno jako prodané bez záznamu o prodeji."
 
 msgid "A deceased animal is not offered."
 msgstr "Uhynulé zvíře se nenabízí."
+
+msgid "Photo:"
+msgstr "Foto:"
 
 msgid "Gone"
 msgstr "Pryč"

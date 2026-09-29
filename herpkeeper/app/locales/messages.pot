@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.43\n"
+"Project-Id-Version: HerpKeeper 0.0.44\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1786,28 +1786,43 @@ msgid_plural "%(count)s species in the catalogue"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Species name"
+msgid "Search by name"
 msgstr ""
 
-msgid "Protected"
+msgid "Search by name, Latin name or code"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Narrow the catalogue"
+msgstr ""
+
+msgid "All groups"
+msgstr ""
+
+msgid "Only what I keep"
 msgstr ""
 
 #, python-format
-msgid "%(count)s animal kept"
-msgid_plural "%(count)s animals kept"
+msgid "%(count)s kept"
+msgid_plural "%(count)s kept"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Photo:"
+msgid "Nothing in the catalogue matches. Try another group or name, or show all."
 msgstr ""
 
-msgid "no"
+msgid "Show all"
 msgstr ""
 
 msgid "No species yet. Write the first one down and the animals can follow."
 msgstr ""
 
 msgid "Kept as food"
+msgstr ""
+
+msgid "Species name"
 msgstr ""
 
 msgid "Colonies"
@@ -1947,13 +1962,13 @@ msgstr ""
 msgid "No verdict"
 msgstr ""
 
+msgid "no species has a verdict on it yet"
+msgstr ""
+
 msgid ""
 "What a plant-eating animal can be fed, and what must not grow where it "
 "lives. What each species makes of a plant is on the plant's card and on "
 "the species' card."
-msgstr ""
-
-msgid "no species has a verdict on it yet"
 msgstr ""
 
 msgid "Poisonous: keep them out of the pen"
@@ -2025,6 +2040,9 @@ msgid "Ultraviolet index"
 msgstr ""
 
 msgid "yes"
+msgstr ""
+
+msgid "no"
 msgstr ""
 
 msgid "Feed a youngster every"
@@ -3903,6 +3921,9 @@ msgid "Marked as sold without a sale on record."
 msgstr ""
 
 msgid "A deceased animal is not offered."
+msgstr ""
+
+msgid "Photo:"
 msgstr ""
 
 msgid "Gone"
