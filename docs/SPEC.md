@@ -63,7 +63,7 @@ ha-addon-herpkeeper/
 ## 3. Add-on konfigurace (`herpkeeper/config.yaml`)
 
 Platná verze je v repozitáři. Klíčové body:
-- `ingress: true`, `ingress_port: 8099`, `panel_icon: mdi:snake`, `arch: [amd64]`, `init: false`
+- `ingress: true`, `ingress_port: 8099`, `panel_icon: mdi:snake`, `panel_admin: false` (panel vidí všichni uživatelé HA, nejen správci – rodinný chov), `arch: [amd64]`, `init: false`
 - `homeassistant_api: true`, `hassio_api: true`, `services: [mqtt:want]`
 - `map: [{type: share, read_only: false}]`
 - `backup_pre: python -m app.backup --checkpoint`
@@ -79,6 +79,7 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 - Middleware nastaví `request.scope["root_path"]` z hlavičky `X-Ingress-Path`. Všechny odkazy přes `url_for`, včetně HTMX (`hx-get`, `hx-post`).
 - IP allowlist: požadavky mimo `172.30.32.2` → 403; navíc je povolen loopback kontejneru, ze kterého běží `HEALTHCHECK`. Kontroluje se skutečná peer adresa, nikoli hlavička. Výjimka jen při `HERPKEEPER_DEV_MODE=1`.
 - Uživatel pro audit z `X-Remote-User-Display-Name` (fallback `X-Remote-User-Name`, jinak „unknown“ přeložené).
+- Přístup: panel otevře každý uživatel HA a může v něm všechno. Proto se u událostí a pohybů zásob zapisuje, kdo je zadal, a návrat exportu se přijme jen do instalace bez vlastních záznamů, takže žádný uživatel nepřepíše evidenci.
 - Změnové operace jen `POST`/`DELETE` s CSRF tokenem (double-submit, cookie `SameSite=Strict`).
 - Upload: max 15 MB, whitelist MIME (`image/jpeg`, `image/png`, `image/webp`, `image/heic`, `application/pdf`), název souboru se generuje (UUID), originál jen v DB.
 - Údaje kupců: jen jméno a kontakt, akce „anonymizovat“ po uzavření prodeje.

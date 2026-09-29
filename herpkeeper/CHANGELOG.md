@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.67
+
+**Česky**
+
+- **Panel vidí celá domácnost.** HerpKeeper se v bočním panelu Home
+  Assistantu ukáže každému uživateli, ne jen správcům. Rodinný chov
+  krmí, váží a uklízí víc lidí. Každý může v panelu všechno a u toho,
+  co zapíše, je jeho jméno: krmení, vážení nebo svlek na časové ose
+  zvířete a pohyb zásob u chovu krmiva. Návrat exportu přijme jen
+  instalace bez vlastních záznamů, takže evidenci tak nikdo nepřepíše.
+
+**English**
+
+- **The whole household sees the panel.** HerpKeeper shows up in the
+  Home Assistant sidebar for every user, not only for administrators: a
+  family collection is fed, weighed and cleaned by more than one person.
+  Everyone can do everything in the panel, and what each person records
+  carries their name: a feeding, a weighing or a shed on the animal's
+  timeline, a stock movement on the colony. Bringing an export back is
+  accepted only into an installation with no records of its own, so
+  nobody can overwrite the collection that way.
+
 ## 0.0.66
 
 **Česky**
