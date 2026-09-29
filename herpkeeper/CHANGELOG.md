@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.0.48
+
+**Česky**
+
+- **Nová navigace.** Na počítači je menu po levé straně, rozdělené na denní
+  práci, sbírku a záznamy. Když je místa míň (třeba s otevřeným bočním
+  panelem Home Assistantu), sbalí se na sloupec ikon. Na mobilu ho nahrazuje
+  lišta dole: Přehled, Zvířata, **+**, Krmivo a Další. Obě vždy ukazují, kde
+  právě jste.
+- **Pole nahoře** otevře, co do něj napíšete nebo naskenujete: kód nebo
+  identifikátor zvířete, název místa, nebo jméno. Když ho má jediné zvíře,
+  otevře ho, jinak ukáže seznam zúžený na shody.
+- **Nový zápis** (+) na jednom místě: nové zvíře, pár, zásoba krmiva,
+  kolonie, výdaj, připomínka, umístění, druh.
+- **Další:** všechny části HerpKeeperu jako dlaždice s popisem.
+
+**English**
+
+- **New navigation.** On a wide screen the menu runs down the left side, in
+  three groups: the daily round, the collection and the records. With less
+  room, for instance beside Home Assistant's open sidebar, it folds to a
+  column of icons. On a phone a bar along the bottom takes its place:
+  Overview, Animals, **+**, Feeders and More. Both always show where you are.
+- **The box at the top** opens what you type or scan into it: an animal's
+  code or identifier, a place's name, or a name – one animal with it opens
+  that animal, more open the list narrowed to them.
+- **New entry** (+) in one place: a new animal, a pair, feeder stock, a
+  colony, an expense, a reminder, housing, a species.
+- **More:** every part of HerpKeeper as a tile with a line on what it holds.
+
 ## 0.0.47
 
 **Česky**

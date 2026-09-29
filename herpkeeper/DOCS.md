@@ -8,6 +8,14 @@ Records for a reptile collection, breeding projects and feeder colonies, availab
 
 Home Assistant measures and controls the enclosures (temperature, humidity, lights, UVB, heating) and raises alarms. HerpKeeper keeps the records: animals, genetics, feeding, sheds, weights, pairings, clutches, incubation and feeder stock. It only reads Home Assistant entities and sends reminders through a notify service.
 
+## Getting around
+
+On a wide screen the menu is down the left side; when Home Assistant's own sidebar leaves less room it folds to a column of icons, each named when you point at it. On a phone it is a bar along the bottom: **Overview**, **Animals**, **+**, **Feeders** and **More**, which lists every other part as a tile.
+
+The box at the top opens what you type or scan into it. An animal's code or identifier opens that animal and a place's name opens the place, the same as the box beside the animal list. Any other word searches the animals by identifier and name: one match opens it, several open the list narrowed to them. On a phone the magnifier at the top opens the same box.
+
+**New entry** — the **+** — gathers every form that adds something: a new animal, a pair, feeder stock, a colony, an expense, a reminder, housing, a species. A feeding, a weight or a shed is written on the animal's own page, so the same page starts with the box to find the animal and a link to the overview's feeding round.
+
 ## Storage
 
 Photos, documents and backups are written to Home Assistant's own share by

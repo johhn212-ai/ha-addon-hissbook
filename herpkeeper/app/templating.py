@@ -75,6 +75,7 @@ from app.labels import (
     zygosity_label,
 )
 from app.media import FULL_EDGE_PX, MAX_BYTES
+from app.navigation import section_for, tab_for
 from app.settings import get_settings
 from app.units import millimetres, range_label, tenths
 
@@ -92,7 +93,12 @@ def _request_context(request: Request) -> dict[str, Any]:
     def static(filename: str) -> str:
         return request.url_for("static", path=filename).path
 
+    route = request.scope.get("route")
+    section = section_for(getattr(route, "path", None))
+
     return {
+        "section": section,
+        "tab": tab_for(section),
         "lang": state.get("language", DEFAULT_LANGUAGE),
         "theme": get_settings().theme,
         "user": state.get("user") or "",

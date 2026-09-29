@@ -84,7 +84,7 @@
     {% endif %}
   </section>
 
-  <section class="panel">
+  <section class="panel" id="pair">
     <h2>{{ _("Put a pair together") }}</h2>
     <form class="form" method="post" action="{{ path('breeding_pair') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

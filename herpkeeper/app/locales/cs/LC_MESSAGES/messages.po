@@ -1021,23 +1021,26 @@ msgid ""
 "on."
 msgstr "Certifikát nejde vytisknout: v doplňku chybí jeho písmo."
 
+msgid "Skip to content"
+msgstr "Přeskočit na obsah"
+
+msgid "Overview"
+msgstr "Přehled"
+
 msgid "Animals"
 msgstr "Zvířata"
-
-msgid "Housing"
-msgstr "Umístění"
-
-msgid "Upkeep"
-msgstr "Údržba"
-
-msgid "Reminders"
-msgstr "Připomínky"
 
 msgid "Feeders"
 msgstr "Krmivo"
 
-msgid "Money"
-msgstr "Hospodaření"
+msgid "Reminders"
+msgstr "Připomínky"
+
+msgid "Upkeep"
+msgstr "Údržba"
+
+msgid "Housing"
+msgstr "Umístění"
 
 msgid "Calculator"
 msgstr "Kalkulátor"
@@ -1045,14 +1048,35 @@ msgstr "Kalkulátor"
 msgid "Catalogue"
 msgstr "Katalog"
 
+msgid "Money"
+msgstr "Hospodaření"
+
+msgid "Your data"
+msgstr "Vaše data"
+
+msgid "Main menu"
+msgstr "Hlavní nabídka"
+
 msgid "Signed in as"
 msgstr "Přihlášen jako"
 
+msgid "Find"
+msgstr "Najít"
+
+msgid "Find an animal or a place, or scan a label"
+msgstr "Najdi zvíře nebo místo, nebo naskenuj štítek"
+
+msgid "New entry"
+msgstr "Nový zápis"
+
+msgid "Quick menu"
+msgstr "Rychlá nabídka"
+
+msgid "More"
+msgstr "Další"
+
 msgid "Back to the overview"
 msgstr "Zpět na přehled"
-
-msgid "Overview"
-msgstr "Přehled"
 
 #, python-format
 msgid "%(count)s animal"
@@ -2422,9 +2446,6 @@ msgstr "Odebrat tento výdaj?"
 
 msgid "Nothing was spent in this season yet."
 msgstr "V této sezóně zatím žádné výdaje."
-
-msgid "Your data"
-msgstr "Vaše data"
 
 msgid ""
 "Everything the add-on keeps, in one file you can open in a spreadsheet or"
@@ -4321,6 +4342,77 @@ msgstr "Bez času přijde v ranní čas nastavený ve volbách."
 
 msgid "Save reminder"
 msgstr "Uložit připomínku"
+
+msgid ""
+"An identifier or a place's name opens it straight away; any other word "
+"searches the animals by identifier and name."
+msgstr ""
+"Identifikátor nebo název místa ho rovnou otevře; cokoli jiného hledá mezi"
+" zvířaty podle identifikátoru a jména."
+
+msgid "Every part of HerpKeeper in one place."
+msgstr "Každá část HerpKeeperu na jednom místě."
+
+msgid "What is due today and what is out of range"
+msgstr "Co je dnes na řadě a co je mimo rozsah"
+
+msgid "Every animal with its records"
+msgstr "Všechna zvířata s jejich záznamy"
+
+msgid "Colonies and the stock of food animals"
+msgstr "Chovy a zásoba krmných zvířat"
+
+msgid "Two weeks of feedings against the stock"
+msgstr "Krmení na dva týdny porovnané se zásobou"
+
+msgid "What is due and your own reminders"
+msgstr "Co je na řadě a tvoje vlastní připomínky"
+
+msgid "Parts that wear out: UVB tubes, filters, substrate"
+msgstr "Díly, které se opotřebují: UVB zářivky, filtry, substrát"
+
+msgid "Rooms, cabinets, racks and boxes, drawn to scale"
+msgstr "Místnosti, skříně, racky a boxy v měřítku"
+
+msgid "Pairings, clutches and incubation"
+msgstr "Páry, snůšky a inkubace"
+
+msgid "The offspring a pairing can be expected to give"
+msgstr "Jaká mláďata lze od páru čekat"
+
+msgid "Species with their care sheets and climate"
+msgstr "Druhy s chovatelskými listy a klimatem"
+
+msgid "Plants rated for each species"
+msgstr "Rostliny posouzené pro každý druh"
+
+msgid "Income against costs, season by season"
+msgstr "Příjmy a náklady po sezónách"
+
+msgid "Codes to print for the animals"
+msgstr "Kódy k vytištění pro zvířata"
+
+msgid "Codes to print for the boxes and terrariums"
+msgstr "Kódy k vytištění pro boxy a terária"
+
+msgid "Every table to download, and back"
+msgstr "Všechny tabulky ke stažení i k nahrání zpět"
+
+msgid "Every part of HerpKeeper"
+msgstr "Všechny části HerpKeeperu"
+
+msgid ""
+"A feeding, a weight or a shed is written on the animal's page. Find the "
+"animal, or scan its label."
+msgstr ""
+"Krmení, váha nebo svlek se zapisují na kartě zvířete. Najdi zvíře, nebo "
+"naskenuj jeho štítek."
+
+msgid "Name, identifier or a scanned code"
+msgstr "Jméno, identifikátor nebo naskenovaný kód"
+
+msgid "Add something"
+msgstr "Přidat něco"
 
 #, python-format
 msgid "%(count)s part is overdue"
