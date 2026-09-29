@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.54
+
+**Česky**
+
+- **Zásoba krmiva jako přehled.** Každý krmný druh má kartu a každá
+  velikost na ní pruh. Pruhy jednoho druhu mají společné měřítko, takže se
+  velikosti dají porovnat jedním pohledem. Značka na pruhu ukazuje hranici,
+  pod kterou chcete upozornit, a velikost pod ní zežloutne (zčervená, když
+  záznamy počítají méně než nic). Hranice se mění pod „Změnit, kdy
+  upozornit“ na kartě a nezabírají místo, dokud je nepotřebujete.
+
+**English**
+
+- **Feeder stock at a glance.** Every feeder species has a card with a bar
+  for each size. The bars of one species share a scale, so one glance
+  compares the sizes. A mark on a bar shows the threshold you want to be
+  warned below, and a size under it turns amber (red when the records count
+  to less than nothing). The thresholds are changed under "Change when to
+  warn" on each card and take no room until you need them.
+
 ## 0.0.53
 
 **Česky**

@@ -38,6 +38,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time
 from decimal import Decimal
+from math import ceil
 from typing import Final
 
 from sqlalchemy import select
@@ -125,6 +126,25 @@ class SizeStock:
         """Whether the records say there is less than none, which cannot be."""
         return self.quantity < 0
 
+    def share(self, scale: int) -> float:
+        """How much of the bar the stock fills, from 0 to 1, on a species' scale."""
+        return _fraction(self.quantity, scale)
+
+    def mark(self, scale: int) -> float:
+        """Where along the bar the warning threshold sits, from 0 to 1."""
+        return _fraction(self.item.min_stock, scale)
+
+
+def _fraction(value: int, scale: int) -> float:
+    if scale <= 0 or value <= 0:
+        return 0.0
+    return round(min(1.0, value / scale), 4)
+
+
+# How far past the highest threshold a species' bars reach, so the mark of a
+# threshold never sits at the very end of its bar where it cannot be seen.
+THRESHOLD_HEADROOM: Final[float] = 1.5
+
 
 @dataclass(frozen=True)
 class SpeciesStock:
@@ -142,6 +162,19 @@ class SpeciesStock:
     def low(self) -> bool:
         """Whether any size is below its threshold."""
         return any(size.low for size in self.sizes)
+
+    @property
+    def scale(self) -> int:
+        """The count a full bar stands for, shared by every size of the species.
+
+        One scale per species, so a glance down the bars compares the sizes:
+        the largest stock, or half again the highest threshold, whichever is
+        more, and never less than one.
+        """
+        stocks = [size.quantity for size in self.sizes]
+        thresholds = [size.item.min_stock for size in self.sizes]
+        headroom = ceil(max(thresholds, default=0) * THRESHOLD_HEADROOM)
+        return max([*stocks, headroom, 1])
 
     @property
     def negative(self) -> bool:
@@ -570,6 +603,7 @@ __all__ = [
     "BY_HAND",
     "KINDS_FOR",
     "LOSSES",
+    "THRESHOLD_HEADROOM",
     "Batch",
     "LitterStock",
     "SizeStock",
