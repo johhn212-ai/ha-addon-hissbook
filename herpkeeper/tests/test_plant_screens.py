@@ -53,9 +53,10 @@ def test_the_plant_list_sorts_the_food_from_the_poison(build_client: ClientFacto
 def test_the_catalogue_leads_to_the_plants(build_client: ClientFactory) -> None:
     with build_client(env=ENGLISH) as client:
         page = client.get("/catalogue")
+        plants = client.get("/catalogue/plants")
 
-    assert "/catalogue/plants" in page.text
-    assert "poisonous plants to keep out of a pen" in page.text
+    assert 'class="subnav-link" href="/catalogue/plants"' in page.text
+    assert "poisonous plants to keep out of a pen" in plants.text
 
 
 def test_a_plant_card_says_what_each_species_makes_of_it(build_client: ClientFactory) -> None:

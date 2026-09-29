@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.59\n"
+"Project-Id-Version: HerpKeeper 0.0.60\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 06:40+0000\n"
+"POT-Creation-Date: 2026-09-29 09:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1684,6 +1684,83 @@ msgstr ""
 msgid "Leave it"
 msgstr ""
 
+msgid "Feeder animals"
+msgstr ""
+
+msgid "Written down."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Take this feeder species away for good?"
+msgstr ""
+
+msgid "Take this feeder species away"
+msgstr ""
+
+msgid "Sizes"
+msgstr ""
+
+msgid "In stock"
+msgstr ""
+
+msgid "Feeder size"
+msgstr ""
+
+msgid "Age"
+msgstr ""
+
+msgid "Weight of one"
+msgstr ""
+
+msgid "Warn below"
+msgstr ""
+
+#, python-format
+msgid "%(low)s to %(high)s days old"
+msgstr ""
+
+#, python-format
+msgid "%(low)s days old and older"
+msgstr ""
+
+msgid "Open the stock"
+msgstr ""
+
+msgid "No sizes are written down for this species yet."
+msgstr ""
+
+msgid "Colonies"
+msgstr ""
+
+msgid "Add a colony"
+msgstr ""
+
+msgid "Closed"
+msgstr ""
+
+msgid "No colony keeps this species."
+msgstr ""
+
+msgid "Who eats it"
+msgstr ""
+
+msgid "What the menus of the kept species say about its food group."
+msgstr ""
+
+msgid "No menu says anything about its food group yet."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species has no menu yet and is offered everything, this too."
+msgid_plural "%(count)s species have no menu yet and are offered everything, this too."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Add a feeder species"
 msgstr ""
 
@@ -1720,6 +1797,54 @@ msgid ""
 "How its stock is counted cannot change once it exists: every movement and"
 " every litter written against it was counted by the rule it had at the "
 "time."
+msgstr ""
+
+msgid ""
+"The species kept as food: their sizes, what is in stock and which of your"
+" animals eat them."
+msgstr ""
+
+msgid "The feeder species was taken away."
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal in stock"
+msgid_plural "%(count)s animals in stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s colony"
+msgid_plural "%(count)s colonies"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing is kept as food yet."
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid ""
+"Every group of food a menu is written in, which species eat it and how "
+"much of their food it should be. A menu is changed on the species' card."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species has no menu yet, so the feed form offers it everything:"
+msgid_plural ""
+"%(count)s species have no menu yet, so the feed form offers them "
+"everything:"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s plant"
+msgid_plural "%(count)s plants"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No menu names this group yet."
 msgstr ""
 
 msgid "Add a species"
@@ -1894,78 +2019,7 @@ msgstr ""
 msgid "No species yet. Write the first one down and the animals can follow."
 msgstr ""
 
-msgid "Kept as food"
-msgstr ""
-
-msgid "Species name"
-msgstr ""
-
-msgid "Colonies"
-msgstr ""
-
-msgid "Change it"
-msgstr ""
-
-msgid "Change"
-msgstr ""
-
-msgid "Take this feeder species away for good?"
-msgstr ""
-
-msgid "Take this feeder species away"
-msgstr ""
-
-msgid "Nothing is kept as food yet."
-msgstr ""
-
 msgid "Plants"
-msgstr ""
-
-msgid "Open the plants"
-msgstr ""
-
-msgid ""
-"What a plant-eating animal can be fed, and what must not grow where it "
-"lives."
-msgstr ""
-
-#, python-format
-msgid "%(count)s plant"
-msgid_plural "%(count)s plants"
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-format
-msgid "%(count)s poisonous plant to keep out of a pen"
-msgid_plural "%(count)s poisonous plants to keep out of a pen"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Substrates"
-msgstr ""
-
-msgid "Add a substrate"
-msgstr ""
-
-msgid ""
-"A substrate rated for every species says so here; the rest are rated on "
-"each species' card."
-msgstr ""
-
-#, python-format
-msgid "For every species: %(rating)s"
-msgstr ""
-
-#, python-format
-msgid "in %(count)s place"
-msgid_plural "in %(count)s places"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Take this substrate away for good?"
-msgstr ""
-
-msgid "Take this substrate away"
 msgstr ""
 
 msgid "Poisonous"
@@ -2046,6 +2100,12 @@ msgid ""
 "the species' card."
 msgstr ""
 
+#, python-format
+msgid "%(count)s poisonous plant to keep out of a pen"
+msgid_plural "%(count)s poisonous plants to keep out of a pen"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Poisonous: keep them out of the pen"
 msgstr ""
 
@@ -2073,6 +2133,9 @@ msgid "As for every species: %(rating)s"
 msgstr ""
 
 msgid "Not rated"
+msgstr ""
+
+msgid "Kept species"
 msgstr ""
 
 msgid "Take this species away for good?"
@@ -2223,6 +2286,40 @@ msgstr ""
 msgid "Every figure above was read in at least two of these."
 msgstr ""
 
+msgid "Substrates"
+msgstr ""
+
+#, python-format
+msgid "For every species: %(rating)s"
+msgstr ""
+
+msgid "Take this substrate away for good?"
+msgstr ""
+
+msgid "Take this substrate away"
+msgstr ""
+
+msgid "How the species rate it"
+msgstr ""
+
+msgid "No species has rated it yet."
+msgstr ""
+
+msgid "Not rated for:"
+msgstr ""
+
+msgid "Not rated is not the same as unsuitable."
+msgstr ""
+
+msgid "Where it lies"
+msgstr ""
+
+msgid "No place has it as its substrate."
+msgstr ""
+
+msgid "Add a substrate"
+msgstr ""
+
 msgid ""
 "What the floor of a box or terrarium is covered with. Each species rates "
 "it on its own card."
@@ -2235,6 +2332,26 @@ msgid ""
 "A rating for every species is for the few substrates that are wrong or "
 "right whatever lives on them, like cedar. A species' own rating on its "
 "card overrides it."
+msgstr ""
+
+msgid ""
+"What the floor of a box or terrarium can be covered with, how each "
+"species rates it and where it lies now."
+msgstr ""
+
+msgid "The substrate was taken away."
+msgstr ""
+
+msgid "Not rated for any species yet"
+msgstr ""
+
+#, python-format
+msgid "Lies in %(count)s place"
+msgid_plural "Lies in %(count)s places"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No substrate is written down yet."
 msgstr ""
 
 msgid "Labels of places"
@@ -2318,9 +2435,6 @@ msgid "A season is written like 2026/27. Showing the current one."
 msgstr ""
 
 msgid "The change could not be saved."
-msgstr ""
-
-msgid "Saved."
 msgstr ""
 
 msgid "Brought in"
@@ -2489,9 +2603,6 @@ msgstr ""
 msgid "kept since %(when)s"
 msgstr ""
 
-msgid "Closed"
-msgstr ""
-
 msgid "Change this colony"
 msgstr ""
 
@@ -2502,9 +2613,6 @@ msgid "Take it away"
 msgstr ""
 
 msgid "With records kept, a colony can only be closed."
-msgstr ""
-
-msgid "In stock"
 msgstr ""
 
 msgid "Counted across every colony of this species."
@@ -2520,9 +2628,6 @@ msgid "A litter moves into the next size on its own, by its age."
 msgstr ""
 
 msgid "Born"
-msgstr ""
-
-msgid "Age"
 msgstr ""
 
 msgid "Size today"
@@ -2614,9 +2719,6 @@ msgstr ""
 msgid "Nothing has been written against this colony yet."
 msgstr ""
 
-msgid "Add a colony"
-msgstr ""
-
 msgid "One breeding group, one grow-out box or one bin of bought food."
 msgstr ""
 
@@ -2662,12 +2764,6 @@ msgid ""
 "feed, one rodent a feed, of the size nearest %(percent)s %% of its last "
 "weighing. Litters are aged day by day; litters not yet born and rodents "
 "bought frozen are not counted."
-msgstr ""
-
-msgid "Sizes"
-msgstr ""
-
-msgid "Feeder size"
 msgstr ""
 
 msgid "Next 7 days"
@@ -2716,17 +2812,6 @@ msgid "Old batches"
 msgstr ""
 
 msgid "Feed this batch off before the fresher ones."
-msgstr ""
-
-#, python-format
-msgid "%(low)s to %(high)s days old"
-msgstr ""
-
-#, python-format
-msgid "%(low)s days old and older"
-msgstr ""
-
-msgid "Warn below"
 msgstr ""
 
 msgid "Change when to warn"
@@ -3666,6 +3751,9 @@ msgstr ""
 msgid "no window; the species has no incubation on record"
 msgstr ""
 
+msgid "Parts of the catalogue"
+msgstr ""
+
 msgid "Occupied box"
 msgstr ""
 
@@ -3823,9 +3911,6 @@ msgid "Weight in grams"
 msgstr ""
 
 msgid "Something else"
-msgstr ""
-
-msgid "Food"
 msgstr ""
 
 msgid "Food item"
@@ -4226,6 +4311,15 @@ msgid "Species with their care sheets and climate"
 msgstr ""
 
 msgid "Plants rated for each species"
+msgstr ""
+
+msgid "Species kept as food, their sizes and who eats them"
+msgstr ""
+
+msgid "What each species can be kept on"
+msgstr ""
+
+msgid "Which species eat which food, and how much"
 msgstr ""
 
 msgid "Income against costs, season by season"

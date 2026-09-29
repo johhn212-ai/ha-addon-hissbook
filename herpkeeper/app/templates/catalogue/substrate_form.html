@@ -4,9 +4,9 @@
 
 {% block content %}
 <p class="crumb">
-  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <a href="{{ path('catalogue_substrates') }}">{{ _("Substrates") }}</a>
   <span class="sep">›</span>
-  {% if substrate %}{{ local_text(substrate.name_i18n) }}{% else %}{{ _("Add a substrate") }}{% endif %}
+  {% if substrate %}<a href="{{ path('catalogue_substrate', substrate_id=substrate.id) }}">{{ local_text(substrate.name_i18n) }}</a>{% else %}{{ _("Add a substrate") }}{% endif %}
 </p>
 
 <div class="page-head">
@@ -62,7 +62,7 @@
     <p class="muted">{{ _("A rating for every species is for the few substrates that are wrong or right whatever lives on them, like cedar. A species' own rating on its card overrides it.") }}</p>
     <div class="form-actions">
       <button class="button" type="submit">{{ _("Save") }}</button>
-      <a class="button ghost" href="{{ path('catalogue_list') }}">{{ _("Leave it") }}</a>
+      <a class="button ghost" href="{% if substrate %}{{ path('catalogue_substrate', substrate_id=substrate.id) }}{% else %}{{ path('catalogue_substrates') }}{% endif %}">{{ _("Leave it") }}</a>
     </div>
   </section>
 </form>

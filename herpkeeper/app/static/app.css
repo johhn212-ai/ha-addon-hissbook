@@ -321,7 +321,7 @@
   --sand: #0f6b53;
   --sand-solid: #13302f;
   --sand-ink: #e9f5f1;
-  --amber: #a86f14;
+  --amber: #9c6711;
   --jade: #0f6b53;
   --sky: #1d5381;
   --rust: #93400f;
@@ -2170,3 +2170,80 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .look-sample-velin .look-sample-dark { background: #0e1315; color: #6fd1ae; }
 .look-source { margin-top: var(--gap); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .look-source .lead { margin: 0; }
+
+/* The parts of the catalogue: a row of tabs above every list and card in it.
+   On a phone the row scrolls sideways inside itself, never the page. */
+.subnav {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.subnav-link:hover { color: var(--fg); }
+.subnav-link[aria-current] { color: var(--fg); border-bottom-color: var(--sand-solid); }
+.subnav-link:focus-visible { outline: 2px solid var(--jade); outline-offset: -2px; border-radius: var(--radius-small); }
+.subnav-link .glyph { flex: none; }
+
+/* Who eats something: a verdict, then the species it holds for. */
+.eaters { margin: 0; display: grid; gap: 0.55rem; }
+.eaters-row { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: 0.35rem 0.75rem; align-items: baseline; }
+.eaters dt { margin: 0; }
+.eaters dd { margin: 0; min-width: 0; overflow-wrap: anywhere; line-height: 1.6; }
+@media (max-width: 30rem) {
+  .eaters-row { grid-template-columns: 1fr; }
+}
+.food-feeders { margin: 0.75rem 0 0; overflow-wrap: anywhere; }
+
+.species-card-kept.attention { background: var(--amber); color: var(--surface); }
+
+/* Substrates carry no photograph, so their cards are text: the name, the
+   verdict for every species, and how many species rate it which way. */
+.substrate-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.substrate-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.substrate-card.never { border-color: color-mix(in srgb, var(--rose) 45%, var(--line)); }
+.substrate-card:has(.substrate-card-link:hover),
+.substrate-card:has(.substrate-card-link:focus-visible) { border-color: var(--jade); transform: translateY(-1px); }
+.substrate-card-link { display: grid; gap: 0.4rem; align-content: start; padding: 0.9rem 1rem; color: var(--fg); text-decoration: none; height: 100%; }
+.substrate-card-link:focus-visible { outline: 2px solid var(--jade); outline-offset: -2px; border-radius: var(--radius); }
+.substrate-card-link > * { overflow-wrap: anywhere; }
+.substrate-card-link .chip { justify-self: start; white-space: normal; }
+.substrate-counts { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: 0.85rem; color: var(--fg-muted); }
+.substrate-count.rating-recommended .uid { color: var(--jade); }
+.substrate-count.rating-never .uid { color: var(--rose); }
+@media (prefers-reduced-motion: reduce) {
+  .substrate-card { transition: none; }
+  .substrate-card:has(.substrate-card-link:hover),
+  .substrate-card:has(.substrate-card-link:focus-visible) { transform: none; }
+}
+
+.rated-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+#ratings .table th { vertical-align: top; padding-top: 0.7rem; }

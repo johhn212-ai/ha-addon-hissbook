@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.0.60
+
+**Česky**
+
+- **Katalog po částech.** Nahoře je řada záložek **Chované druhy · Krmná
+  zvířata · Rostliny · Substráty · Potrava**. Záložky jsou na každém
+  seznamu i kartě katalogu a na telefonu se posouvají do strany. Na
+  stránce Další jsou nové části i jako dlaždice.
+- **Krmná zvířata** mají vlastní seznam s tím, co je na skladě, a kartu
+  druhu. Karta ukazuje:
+  - velikosti s věkem ve dnech nebo váhou kusu, hranici upozornění
+    a aktuální zásobu každé velikosti,
+  - kolonie, které druh chovají,
+  - které chované druhy jedí jeho skupinu potravy: jako základ, občas,
+    výjimečně, nebo nikdy.
+- **Substráty** mají vlastní seznam s tím, kolik druhů je hodnotí jak,
+  a kartu. Karta ukazuje druhy podle hodnocení i s důvodem, druhy bez
+  hodnocení a místa, kde substrát právě leží.
+- **Potrava** ukazuje všech 12 skupin potravy. U každé je vidět, které
+  druhy ji jedí a jak velká část jejich potravy to má být, jaká krmná
+  zvířata a kolik rostlin do ní patří. Nahoře jsou druhy, které zatím
+  nemají jídelníček.
+- Po uložení nebo smazání krmného druhu či substrátu se vracíš na jeho
+  kartu nebo seznam, ne na začátek katalogu.
+- Odznak „Málo“ na jantarové ploše má ve Velínu kontrast 4,5 : 1 i pro
+  malé písmo.
+
+**English**
+
+- **The catalogue in parts.** A row of tabs at the top: **Kept species ·
+  Feeder animals · Plants · Substrates · Food**, on every list and card
+  of the catalogue, scrolling sideways on a phone. The new parts are
+  tiles on the More page too.
+- **Feeder animals** have a list of their own with what is in stock,
+  and a card per species showing:
+  - the sizes with their age in days or the weight of one, the warning
+    threshold and the stock of each size now,
+  - the colonies that keep it,
+  - which kept species eat its food group: as a staple, now and then,
+    as a treat or never.
+- **Substrates** have a list with how many species rate each which way,
+  and a card with the species by rating and their reason, the species
+  nobody has rated it for, and the places it lies in now.
+- **Food** shows all 12 food groups: which species eat each and how
+  much of their food it should be, and the feeder animals and plants
+  that belong to it. The species with no menu yet are listed at the top.
+- Saving or taking away a feeder species or a substrate returns to its
+  card or its list, not to the start of the catalogue.
+- The "Running low" badge on amber has 4.5:1 contrast in Velín too, small
+  type included.
+
 ## 0.0.59
 
 **Česky**

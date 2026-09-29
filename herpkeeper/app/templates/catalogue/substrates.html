@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ _("Substrates") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+{{ tabs.catalogue_tabs("substrates") }}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Substrates") }}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("What the floor of a box or terrarium can be covered with, how each species rates it and where it lies now.") }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('catalogue_substrate_new') }}">{{ _("Add a substrate") }}</a>
+  </div>
+</div>
+
+{% if removed %}
+<div class="inline-error ok" role="status"><span>{{ _("The substrate was taken away.") }}</span></div>
+{% endif %}
+
+{% if summaries %}
+<ul class="substrate-cards">
+  {% for summary in summaries %}
+  {% set substrate = summary.substrate %}
+  <li class="substrate-card{% if substrate.default_rating and substrate.default_rating.value == 'never' %} never{% endif %}">
+    <a class="substrate-card-link" href="{{ path('catalogue_substrate', substrate_id=substrate.id) }}">
+      <strong class="species-card-name">{{ local_text(substrate.name_i18n) }}</strong>
+      {% if substrate.default_rating %}
+      <span class="chip small{% if substrate.default_rating.value == 'never' %} warn-high{% endif %}">{{ _("For every species: %(rating)s", rating=substrate_rating_label(substrate.default_rating)|lower) }}</span>
+      {% endif %}
+      <span class="substrate-counts">
+        {% for rating in ratings %}
+        {% if summary.ratings[rating] %}
+        <span class="substrate-count rating-{{ rating.value }}"><span class="uid">{{ summary.ratings[rating] }}</span> {{ substrate_rating_label(rating)|lower }}</span>
+        {% endif %}
+        {% endfor %}
+        {% if not summary.rated and not substrate.default_rating %}<span class="muted">{{ _("Not rated for any species yet") }}</span>{% endif %}
+      </span>
+      {% if summary.used %}<span class="muted small">{% trans count=summary.used %}Lies in {{ count }} place{% pluralize %}Lies in {{ count }} places{% endtrans %}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">{{ _("No substrate is written down yet.") }}</p>
+{% endif %}
+{% endblock %}

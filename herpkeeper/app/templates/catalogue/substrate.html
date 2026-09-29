@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ local_text(card.substrate.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+{% set substrate = card.substrate %}
+{{ tabs.catalogue_tabs("substrates") }}
+<p class="crumb">
+  <a href="{{ path('catalogue_substrates') }}">{{ _("Substrates") }}</a>
+  <span class="sep">›</span>
+  {{ local_text(substrate.name_i18n) }}
+</p>
+
+{% if created %}
+<div class="inline-error ok" role="status"><span>{{ _("Written down.") }}</span></div>
+{% elif saved %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ local_text(substrate.name_i18n) }}</h1>
+    {% if substrate.default_rating %}
+    <p class="subtitle">
+      <span class="chip small{% if substrate.default_rating.value == 'never' %} warn-high{% endif %}">{{ _("For every species: %(rating)s", rating=substrate_rating_label(substrate.default_rating)|lower) }}</span>
+    </p>
+    {% endif %}
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('catalogue_substrate_edit', substrate_id=substrate.id) }}">{{ _("Change") }}</a>
+    {% if card.removable %}
+    <form method="post" action="{{ path('catalogue_substrate_delete', substrate_id=substrate.id) }}"
+          onsubmit='return confirm({{ _("Take this substrate away for good?") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Take this substrate away") }}</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+{% if substrate.note_i18n %}
+<p class="lead">{{ local_text(substrate.note_i18n) }}</p>
+{% endif %}
+
+<div class="species-data">
+<section class="panel wide" id="ratings">
+  <div class="panel-head">
+    <h2>{{ _("How the species rate it") }}</h2>
+  </div>
+  {% if card.rated %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('How the species rate it') }}">
+  <table class="table">
+    <tbody>
+      {% for rating in ratings %}
+      {% set members = card.of(rating) %}
+      {% if members %}
+      <tr>
+        <th scope="row"><span class="chip small{% if rating.value == 'never' %} warn-high{% endif %}">{{ substrate_rating_label(rating) }}</span></th>
+        <td>
+          <ul class="rated-list">
+            {% for line in members %}
+            <li>
+              <a href="{{ path('catalogue_species', species_id=line.species.id) }}">{{ local_text(line.species.name_i18n) }}</a>
+              {% if line.general %}<span class="muted">· {{ _("for every species") }}</span>{% endif %}
+              {% if line.note_i18n %}<div class="muted">{{ local_text(line.note_i18n) }}</div>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">{{ _("No species has rated it yet.") }}</p>
+  {% endif %}
+  {% if card.unrated %}
+  <p class="muted small">{{ _("Not rated for:") }} {% for species in card.unrated %}<a href="{{ path('catalogue_ratings', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. {{ _("Not rated is not the same as unsuitable.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel wide" id="places">
+  <div class="panel-head">
+    <h2>{{ _("Where it lies") }}</h2>
+  </div>
+  {% if card.places %}
+  <ul class="plain-list">
+    {% for place in card.places %}
+    <li><a href="{{ path(place.route, **place.params) }}">{{ place.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("No place has it as its substrate.") }}</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

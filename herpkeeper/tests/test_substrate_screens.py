@@ -132,7 +132,7 @@ def test_a_keeper_can_add_a_substrate_of_their_own(build_client: ClientFactory) 
             "/catalogue/substrates/new",
             {"code": "beech_chips", "name_en": "Beech chips", "name_cs": "Bukové štěpky"},
         )
-        listing = client.get("/catalogue")
+        listing = client.get("/catalogue/substrates")
 
     assert response.status_code == HTTPStatus.SEE_OTHER
     assert "Beech chips" in listing.text

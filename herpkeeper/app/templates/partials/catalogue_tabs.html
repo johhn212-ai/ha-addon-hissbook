@@ -1,0 +1,18 @@
+{% from "partials/icons.html" import icon %}
+{# The parts of the catalogue, at the top of every list and card in it.
+   `current` names the part a page belongs to. The tab says "page" on the
+   part's own list and "true" on a card below it, the way the side menu does. #}
+{% macro catalogue_tabs(current) %}
+{% set catalogue_parts = [
+  ("species", path('catalogue_list'), _("Kept species"), "catalogue"),
+  ("feeders", path('catalogue_feeders'), _("Feeder animals"), "feeders"),
+  ("plants", path('catalogue_plants'), _("Plants"), "plants"),
+  ("substrates", path('catalogue_substrates'), _("Substrates"), "substrate"),
+  ("food", path('catalogue_food'), _("Food"), "food"),
+] %}
+<nav class="subnav" aria-label="{{ _('Parts of the catalogue') }}">
+  {% for key, href, label, glyph in catalogue_parts %}
+  <a class="subnav-link" href="{{ href }}"{% if key == current %} aria-current="{{ 'page' if href == here else 'true' }}"{% endif %}>{{ icon(glyph, 18) }}<span>{{ label }}</span></a>
+  {% endfor %}
+</nav>
+{% endmacro %}

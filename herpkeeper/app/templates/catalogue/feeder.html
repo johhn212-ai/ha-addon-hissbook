@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ local_text(card.species.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+{% set feeder = card.species %}
+{{ tabs.catalogue_tabs("feeders") }}
+<p class="crumb">
+  <a href="{{ path('catalogue_feeders') }}">{{ _("Feeder animals") }}</a>
+  <span class="sep">›</span>
+  {{ local_text(feeder.name_i18n) }}
+</p>
+
+{% if created %}
+<div class="inline-error ok" role="status"><span>{{ _("Written down.") }}</span></div>
+{% elif saved %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ local_text(feeder.name_i18n) }}</h1>
+    <p class="subtitle">
+      {% if feeder.latin %}<span class="muted latin">{{ feeder.latin }}</span>{% endif %}
+      <span class="chip small">{{ feeder_kind_label(feeder.kind) }}</span>
+      <span class="chip small">{{ food_group_label(feeder.food_group) }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('catalogue_feeder_edit', species_id=feeder.id) }}">{{ _("Change") }}</a>
+    {% if card.removable %}
+    <form method="post" action="{{ path('catalogue_feeder_delete', species_id=feeder.id) }}"
+          onsubmit='return confirm({{ _("Take this feeder species away for good?") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Take this feeder species away") }}</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="species-data">
+<section class="panel wide" id="sizes">
+  <div class="panel-head">
+    <h2>{{ _("Sizes") }}</h2>
+    <span class="muted">{{ _("In stock") }}: <span class="uid">{{ card.stock.total }}</span></span>
+  </div>
+  {% if card.stock.sizes %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Sizes') }}">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Feeder size") }}</th>
+        <th scope="col">{{ _("Age") }}</th>
+        <th scope="col">{{ _("Weight of one") }}</th>
+        <th scope="col">{{ _("Warn below") }}</th>
+        <th scope="col">{{ _("In stock") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for size in card.stock.sizes %}
+      {% set item = size.item %}
+      <tr>
+        <th scope="row">{{ local_text(item.name_i18n) }}</th>
+        <td>
+          {% if item.age_from_days is not none and item.age_to_days is not none %}
+          {{ _("%(low)s to %(high)s days old", low=item.age_from_days, high=item.age_to_days) }}
+          {% elif item.age_from_days is not none %}
+          {{ _("%(low)s days old and older", low=item.age_from_days) }}
+          {% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td>{% if item.unit_weight_g %}{{ format_decimal(item.unit_weight_g) }} g{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>{% if item.min_stock %}<span class="uid">{{ item.min_stock }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>
+          <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
+          {% if size.negative %}
+          <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
+          {% elif size.low %}
+          <span class="chip small warn-low">{{ _("Running low") }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p><a class="link" href="{{ path('feeders_stock') }}">{{ _("Open the stock") }}</a></p>
+  {% else %}
+  <p class="muted">{{ _("No sizes are written down for this species yet.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel" id="colonies">
+  <div class="panel-head">
+    <h2>{{ _("Colonies") }}</h2>
+    <a class="link" href="{{ path('feeders_colony_new') }}">{{ _("Add a colony") }}</a>
+  </div>
+  {% if card.colonies %}
+  <ul class="plain-list">
+    {% for colony in card.colonies %}
+    <li>
+      <a href="{{ path('feeders_colony', colony_id=colony.id) }}">{{ colony.name }}</a>
+      <span class="muted">· {{ colony_kind_label(colony.kind) }}</span>
+      {% if not colony.active %}<span class="chip small">{{ _("Closed") }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("No colony keeps this species.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel" id="eaters">
+  <div class="panel-head">
+    <h2>{{ _("Who eats it") }}</h2>
+    <a class="link" href="{{ path('catalogue_food') }}#food-{{ feeder.food_group.value }}">{{ food_group_label(feeder.food_group) }}</a>
+  </div>
+  {% if card.eaters.any %}
+  <p class="muted">{{ _("What the menus of the kept species say about its food group.") }}</p>
+  <dl class="eaters">
+    {% for role in roles %}
+    {% set members = card.eaters.of(role) %}
+    {% if members %}
+    <div class="eaters-row">
+      <dt><span class="chip small{% if role.value == 'never' %} warn-low{% endif %}">{{ diet_role_label(role) }}</span></dt>
+      <dd>
+        {% for species in members %}<a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>{% if card.kept.get(species.id) %} <span class="muted">({{ card.kept.get(species.id) }})</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+      </dd>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p class="muted">{{ _("No menu says anything about its food group yet.") }}</p>
+  {% endif %}
+  {% if card.eaters.unwritten %}
+  <p class="muted small">{% trans count=card.eaters.unwritten|length %}{{ count }} species has no menu yet and is offered everything, this too.{% pluralize %}{{ count }} species have no menu yet and are offered everything, this too.{% endtrans %}</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

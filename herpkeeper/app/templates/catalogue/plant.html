@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% import "partials/species_photo.html" as photo with context %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
 
 {% block title %}{{ local_text(plant.name_i18n) }} · HerpKeeper{% endblock %}
 
 {% block content %}
+{{ tabs.catalogue_tabs("plants") }}
 <p class="crumb">
-  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
-  <span class="sep">›</span>
   <a href="{{ path('catalogue_plants') }}">{{ _("Plants") }}</a>
   <span class="sep">›</span>
   {{ local_text(plant.name_i18n) }}

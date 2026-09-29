@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 06:40+0000\n"
+"POT-Creation-Date: 2026-09-29 09:35+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1719,6 +1719,90 @@ msgstr "Není v jídelníčku"
 msgid "Leave it"
 msgstr "Nechat být"
 
+msgid "Feeder animals"
+msgstr "Krmná zvířata"
+
+msgid "Written down."
+msgstr "Zapsáno."
+
+msgid "Saved."
+msgstr "Uloženo."
+
+msgid "Change"
+msgstr "Upravit"
+
+msgid "Take this feeder species away for good?"
+msgstr "Opravdu krmný druh nenávratně smazat?"
+
+msgid "Take this feeder species away"
+msgstr "Smazat krmný druh"
+
+msgid "Sizes"
+msgstr "Velikosti"
+
+msgid "In stock"
+msgstr "Na skladě"
+
+msgid "Feeder size"
+msgstr "Velikost krmiva"
+
+msgid "Age"
+msgstr "Věk"
+
+msgid "Weight of one"
+msgstr "Váha kusu"
+
+msgid "Warn below"
+msgstr "Upozornit pod"
+
+#, python-format
+msgid "%(low)s to %(high)s days old"
+msgstr "%(low)s až %(high)s dní"
+
+#, python-format
+msgid "%(low)s days old and older"
+msgstr "od %(low)s dní"
+
+msgid "Open the stock"
+msgstr "Otevřít zásobu"
+
+msgid "No sizes are written down for this species yet."
+msgstr "U tohoto druhu zatím nejsou zapsané žádné velikosti."
+
+msgid "Colonies"
+msgstr "Kolonie"
+
+msgid "Add a colony"
+msgstr "Přidat kolonii"
+
+msgid "Closed"
+msgstr "Ukončená"
+
+msgid "No colony keeps this species."
+msgstr "Tenhle druh nechová žádná kolonie."
+
+msgid "Who eats it"
+msgstr "Kdo ho jí"
+
+msgid "What the menus of the kept species say about its food group."
+msgstr "Co o jeho skupině potravy říkají jídelníčky chovaných druhů."
+
+msgid "No menu says anything about its food group yet."
+msgstr "O jeho skupině potravy zatím neříká nic žádný jídelníček."
+
+#, python-format
+msgid "%(count)s species has no menu yet and is offered everything, this too."
+msgid_plural "%(count)s species have no menu yet and are offered everything, this too."
+msgstr[0] ""
+"%(count)s druh zatím nemá jídelníček, a tak se mu nabízí všechno, tohle "
+"taky."
+msgstr[1] ""
+"%(count)s druhy zatím nemají jídelníček, a tak se jim nabízí všechno, "
+"tohle taky."
+msgstr[2] ""
+"%(count)s druhů zatím nemá jídelníček, a tak se jim nabízí všechno, tohle"
+" taky."
+
 msgid "Add a feeder species"
 msgstr "Přidat krmný druh"
 
@@ -1763,6 +1847,69 @@ msgid ""
 msgstr ""
 "Způsob počítání zásoby se po vzniku nemění: každý pohyb i každý vrh se "
 "počítal podle pravidla, které platilo tehdy."
+
+msgid ""
+"The species kept as food: their sizes, what is in stock and which of your"
+" animals eat them."
+msgstr ""
+"Druhy chované jako krmivo: jejich velikosti, co je na skladě a která "
+"tvoje zvířata je jedí."
+
+msgid "The feeder species was taken away."
+msgstr "Krmný druh je smazaný."
+
+#, python-format
+msgid "%(count)s animal in stock"
+msgid_plural "%(count)s animals in stock"
+msgstr[0] "%(count)s kus na skladě"
+msgstr[1] "%(count)s kusy na skladě"
+msgstr[2] "%(count)s kusů na skladě"
+
+#, python-format
+msgid "%(count)s colony"
+msgid_plural "%(count)s colonies"
+msgstr[0] "%(count)s kolonie"
+msgstr[1] "%(count)s kolonie"
+msgstr[2] "%(count)s kolonií"
+
+msgid "Nothing is kept as food yet."
+msgstr "Zatím se nic nechová jako krmivo."
+
+msgid "Food"
+msgstr "Potrava"
+
+msgid ""
+"Every group of food a menu is written in, which species eat it and how "
+"much of their food it should be. A menu is changed on the species' card."
+msgstr ""
+"Všechny skupiny potravy, ve kterých se píšou jídelníčky: které druhy je "
+"jedí a jak velká část jejich potravy to má být. Jídelníček se mění na "
+"kartě druhu."
+
+#, python-format
+msgid "%(count)s species has no menu yet, so the feed form offers it everything:"
+msgid_plural ""
+"%(count)s species have no menu yet, so the feed form offers them "
+"everything:"
+msgstr[0] ""
+"%(count)s druh zatím nemá jídelníček, a tak mu formulář krmení nabízí "
+"všechno:"
+msgstr[1] ""
+"%(count)s druhy zatím nemají jídelníček, a tak jim formulář krmení nabízí"
+" všechno:"
+msgstr[2] ""
+"%(count)s druhů zatím nemá jídelníček, a tak jim formulář krmení nabízí "
+"všechno:"
+
+#, python-format
+msgid "%(count)s plant"
+msgid_plural "%(count)s plants"
+msgstr[0] "%(count)s rostlina"
+msgstr[1] "%(count)s rostliny"
+msgstr[2] "%(count)s rostlin"
+
+msgid "No menu names this group yet."
+msgstr "Tuhle skupinu zatím nemá v jídelníčku žádný druh."
 
 msgid "Add a species"
 msgstr "Přidat druh"
@@ -1944,84 +2091,8 @@ msgstr "Zobrazit vše"
 msgid "No species yet. Write the first one down and the animals can follow."
 msgstr "Zatím žádný druh. Zapiš první a zvířata můžou následovat."
 
-msgid "Kept as food"
-msgstr "Chované jako krmivo"
-
-msgid "Species name"
-msgstr "Název druhu"
-
-msgid "Colonies"
-msgstr "Kolonie"
-
-msgid "Change it"
-msgstr "Úprava"
-
-msgid "Change"
-msgstr "Upravit"
-
-msgid "Take this feeder species away for good?"
-msgstr "Opravdu krmný druh nenávratně smazat?"
-
-msgid "Take this feeder species away"
-msgstr "Smazat krmný druh"
-
-msgid "Nothing is kept as food yet."
-msgstr "Zatím se nic nechová jako krmivo."
-
 msgid "Plants"
 msgstr "Rostliny"
-
-msgid "Open the plants"
-msgstr "Otevřít rostliny"
-
-msgid ""
-"What a plant-eating animal can be fed, and what must not grow where it "
-"lives."
-msgstr "Čím lze krmit zvíře, které jí rostliny, a co nesmí růst tam, kde žije."
-
-#, python-format
-msgid "%(count)s plant"
-msgid_plural "%(count)s plants"
-msgstr[0] "%(count)s rostlina"
-msgstr[1] "%(count)s rostliny"
-msgstr[2] "%(count)s rostlin"
-
-#, python-format
-msgid "%(count)s poisonous plant to keep out of a pen"
-msgid_plural "%(count)s poisonous plants to keep out of a pen"
-msgstr[0] "%(count)s jedovatá rostlina, která nepatří do výběhu"
-msgstr[1] "%(count)s jedovaté rostliny, které nepatří do výběhu"
-msgstr[2] "%(count)s jedovatých rostlin, které nepatří do výběhu"
-
-msgid "Substrates"
-msgstr "Substráty"
-
-msgid "Add a substrate"
-msgstr "Přidat substrát"
-
-msgid ""
-"A substrate rated for every species says so here; the rest are rated on "
-"each species' card."
-msgstr ""
-"Substrát hodnocený pro všechny druhy to má uvedené tady, ostatní se "
-"hodnotí na kartě každého druhu."
-
-#, python-format
-msgid "For every species: %(rating)s"
-msgstr "Pro všechny druhy: %(rating)s"
-
-#, python-format
-msgid "in %(count)s place"
-msgid_plural "in %(count)s places"
-msgstr[0] "použitý na %(count)s místě"
-msgstr[1] "použitý na %(count)s místech"
-msgstr[2] "použitý na %(count)s místech"
-
-msgid "Take this substrate away for good?"
-msgstr "Opravdu substrát nenávratně smazat?"
-
-msgid "Take this substrate away"
-msgstr "Smazat substrát"
 
 msgid "Poisonous"
 msgstr "Jedovatá"
@@ -2114,6 +2185,13 @@ msgstr ""
 "Jak rostlinu hodnotí jednotlivé druhy, najdeš na kartě rostliny i na "
 "kartě druhu."
 
+#, python-format
+msgid "%(count)s poisonous plant to keep out of a pen"
+msgid_plural "%(count)s poisonous plants to keep out of a pen"
+msgstr[0] "%(count)s jedovatá rostlina, která nepatří do výběhu"
+msgstr[1] "%(count)s jedovaté rostliny, které nepatří do výběhu"
+msgstr[2] "%(count)s jedovatých rostlin, které nepatří do výběhu"
+
 msgid "Poisonous: keep them out of the pen"
 msgstr "Jedovaté: do výběhu nepatří"
 
@@ -2146,6 +2224,9 @@ msgstr "Jako u všech druhů: %(rating)s"
 
 msgid "Not rated"
 msgstr "Bez hodnocení"
+
+msgid "Kept species"
+msgstr "Chované druhy"
 
 msgid "Take this species away for good?"
 msgstr "Opravdu druh nenávratně smazat?"
@@ -2308,6 +2389,40 @@ msgstr "Jedovaté rostliny, které nepatří do výběhu"
 msgid "Every figure above was read in at least two of these."
 msgstr "Každý údaj výše je z nejméně dvou z nich."
 
+msgid "Substrates"
+msgstr "Substráty"
+
+#, python-format
+msgid "For every species: %(rating)s"
+msgstr "Pro všechny druhy: %(rating)s"
+
+msgid "Take this substrate away for good?"
+msgstr "Opravdu substrát nenávratně smazat?"
+
+msgid "Take this substrate away"
+msgstr "Smazat substrát"
+
+msgid "How the species rate it"
+msgstr "Jak ho hodnotí jednotlivé druhy"
+
+msgid "No species has rated it yet."
+msgstr "Zatím ho nehodnotí žádný druh."
+
+msgid "Not rated for:"
+msgstr "Bez hodnocení pro:"
+
+msgid "Not rated is not the same as unsuitable."
+msgstr "Bez hodnocení neznamená nevhodný."
+
+msgid "Where it lies"
+msgstr "Kde leží"
+
+msgid "No place has it as its substrate."
+msgstr "Žádné místo ho nemá jako substrát."
+
+msgid "Add a substrate"
+msgstr "Přidat substrát"
+
 msgid ""
 "What the floor of a box or terrarium is covered with. Each species rates "
 "it on its own card."
@@ -2324,6 +2439,29 @@ msgstr ""
 "Hodnocení pro všechny druhy je pro těch pár substrátů, které jsou špatné "
 "nebo dobré bez ohledu na to, co na nich žije, třeba cedr. Vlastní "
 "hodnocení druhu na jeho kartě má přednost."
+
+msgid ""
+"What the floor of a box or terrarium can be covered with, how each "
+"species rates it and where it lies now."
+msgstr ""
+"Čím jde pokrýt dno boxu nebo terária, jak to hodnotí jednotlivé druhy a "
+"kde to teď leží."
+
+msgid "The substrate was taken away."
+msgstr "Substrát je smazaný."
+
+msgid "Not rated for any species yet"
+msgstr "Zatím ho nehodnotí žádný druh"
+
+#, python-format
+msgid "Lies in %(count)s place"
+msgid_plural "Lies in %(count)s places"
+msgstr[0] "Leží na %(count)s místě"
+msgstr[1] "Leží na %(count)s místech"
+msgstr[2] "Leží na %(count)s místech"
+
+msgid "No substrate is written down yet."
+msgstr "Zatím není zapsaný žádný substrát."
 
 msgid "Labels of places"
 msgstr "Štítky míst"
@@ -2421,9 +2559,6 @@ msgstr "Sezóna se píše jako 2026/27. Zobrazuji tu aktuální."
 
 msgid "The change could not be saved."
 msgstr "Změnu se nepodařilo uložit."
-
-msgid "Saved."
-msgstr "Uloženo."
 
 msgid "Brought in"
 msgstr "Příjmy"
@@ -2612,9 +2747,6 @@ msgstr "Použij rychlý zápis na kartě zvířete."
 msgid "kept since %(when)s"
 msgstr "chováno od %(when)s"
 
-msgid "Closed"
-msgstr "Ukončená"
-
 msgid "Change this colony"
 msgstr "Upravit kolonii"
 
@@ -2626,9 +2758,6 @@ msgstr "Smazat kolonii"
 
 msgid "With records kept, a colony can only be closed."
 msgstr "Se zápisy jde kolonii jen ukončit."
-
-msgid "In stock"
-msgstr "Na skladě"
 
 msgid "Counted across every colony of this species."
 msgstr "Sečteno přes všechny kolonie tohoto druhu."
@@ -2644,9 +2773,6 @@ msgstr "Vrh přechází do další velikosti sám, podle svého věku."
 
 msgid "Born"
 msgstr "Narozen"
-
-msgid "Age"
-msgstr "Věk"
 
 msgid "Size today"
 msgstr "Velikost dnes"
@@ -2738,9 +2864,6 @@ msgstr "Co se tu zapsalo"
 msgid "Nothing has been written against this colony yet."
 msgstr "K této kolonii se ještě nic nezapsalo."
 
-msgid "Add a colony"
-msgstr "Přidat kolonii"
-
 msgid "One breeding group, one grow-out box or one bin of bought food."
 msgstr ""
 "Jedna chovná skupina, jeden odchovný box nebo jeden box nakoupeného "
@@ -2798,12 +2921,6 @@ msgstr ""
 "jeho poslední váhy. Vrhy v plánu stárnou den po dni; nenarozené vrhy a "
 "koupené mražené hlodavce plán nepočítá."
 
-msgid "Sizes"
-msgstr "Velikosti"
-
-msgid "Feeder size"
-msgstr "Velikost krmiva"
-
 msgid "Next 7 days"
 msgstr "Příštích 7 dní"
 
@@ -2853,17 +2970,6 @@ msgstr "Staré dávky"
 
 msgid "Feed this batch off before the fresher ones."
 msgstr "Zkrm tuto dávku dřív než ty čerstvější."
-
-#, python-format
-msgid "%(low)s to %(high)s days old"
-msgstr "%(low)s až %(high)s dní"
-
-#, python-format
-msgid "%(low)s days old and older"
-msgstr "od %(low)s dní"
-
-msgid "Warn below"
-msgstr "Upozornit pod"
 
 msgid "Change when to warn"
 msgstr "Změnit, kdy upozornit"
@@ -3877,6 +3983,9 @@ msgstr "Tohle se zapsat nedá."
 msgid "no window; the species has no incubation on record"
 msgstr "bez termínu, druh nemá zapsanou inkubaci"
 
+msgid "Parts of the catalogue"
+msgstr "Části katalogu"
+
 msgid "Occupied box"
 msgstr "Obsazený box"
 
@@ -4049,9 +4158,6 @@ msgstr "Váha v gramech"
 
 msgid "Something else"
 msgstr "Něco jiného"
-
-msgid "Food"
-msgstr "Potrava"
 
 msgid "Food item"
 msgstr "Krmivo"
@@ -4470,6 +4576,15 @@ msgstr "Druhy s chovatelskými listy a klimatem"
 
 msgid "Plants rated for each species"
 msgstr "Rostliny posouzené pro každý druh"
+
+msgid "Species kept as food, their sizes and who eats them"
+msgstr "Druhy chované jako krmivo, jejich velikosti a kdo je jí"
+
+msgid "What each species can be kept on"
+msgstr "Na čem se dá který druh chovat"
+
+msgid "Which species eat which food, and how much"
+msgstr "Který druh jí jakou potravu a kolik"
 
 msgid "Income against costs, season by season"
 msgstr "Příjmy a náklady po sezónách"
