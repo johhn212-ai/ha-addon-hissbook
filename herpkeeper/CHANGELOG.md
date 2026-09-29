@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.0.56
+
+**Česky**
+
+Přístupnost podle automatické kontroly (axe-core) všech obrazovek
+ve světlém i tmavém motivu a sjednocená políčka formulářů:
+
+- Tlumený text (štítky, popisky polí) má ve světlém motivu kontrast aspoň
+  4,5 : 1 na každém podkladu, dřív 4,47 : 1.
+- Drobečková navigace je podtržená, nepozná se jen podle barvy.
+- Výkres skříně nebo racku s odkazy na boxy je pro čtečku skupina odkazů,
+  ne obrázek, který by je schoval.
+- QR kódy na štítcích čtečka přeskočí, protože vedle nich je to samé
+  napsané slovy.
+- Pole nahoře má pro čtečku vlastní název. Tabulky, které se posouvají do
+  strany, jdou vybrat klávesnicí. Výběr druhu na archu štítků má popisek.
+- Políčka ve formulářích párů, snůšek, kalkulátoru a zásoby krmiva mají
+  stejnou podobu jako rychlý zápis: popisek nahoře, hodnota přes celou
+  šířku rámečku. Dřív byl uvnitř rámečku malý neupravený prvek.
+
+**English**
+
+Accessibility, from an automated check (axe-core) of every screen in both
+themes, and form fields made alike:
+
+- Muted text (chips, field labels) has at least 4.5:1 contrast on every
+  ground in the light theme, up from 4.47:1.
+- The breadcrumb is underlined instead of told apart by colour alone.
+- A drawing of a cabinet or rack with links to its boxes is a group of links
+  for a screen reader, not a picture that hides them.
+- Screen readers skip the QR codes on labels, since the words beside them
+  say the same.
+- The box at the top has its own name for screen readers, tables that
+  scroll sideways can be reached with the keyboard, and the species choice
+  on the label sheet has a label.
+- The fields of the pairing, clutch, calculator and feeder stock forms look
+  like the quick log's: the label on top, the value across the whole frame,
+  where a small unstyled control used to sit inside it.
+
 ## 0.0.55
 
 **Česky**

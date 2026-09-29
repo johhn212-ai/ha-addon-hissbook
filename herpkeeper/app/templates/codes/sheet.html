@@ -14,7 +14,7 @@
 </div>
 
 <form class="filters no-print" method="get" action="{{ path('labels_sheet') }}">
-  <select class="field" name="species_id">
+  <select class="field" name="species_id" aria-label="{{ _('Species') }}">
     <option value="">{{ _("All species") }}</option>
     {% for species in species_list %}
     <option value="{{ species.id }}" {% if species.id == species_id %}selected{% endif %}>

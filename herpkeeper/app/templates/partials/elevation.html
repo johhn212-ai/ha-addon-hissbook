@@ -1,6 +1,6 @@
 {% macro elevation(drawing, description, modifier='') %}
 <svg class="elevation {{ modifier }}" viewBox="{{ drawing.view_box }}"
-     style="aspect-ratio: {{ drawing.aspect }}" role="img" aria-label="{{ description }}">
+     style="aspect-ratio: {{ drawing.aspect }}" role="{{ 'group' if drawing.rects | selectattr('href') | list else 'img' }}" aria-label="{{ description }}">
   <rect class="s-carcass" x="0" y="0" width="{{ drawing.width_mm }}" height="{{ drawing.height_mm }}" rx="16"></rect>
   {% if drawing.plinth %}
   <rect class="s-plinth" x="{{ drawing.plinth.x }}" y="{{ drawing.plinth.y }}"
