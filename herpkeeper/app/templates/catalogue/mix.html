@@ -46,7 +46,7 @@
     <ul class="mix-parts">
       {% for part in card.parts %}
       <li>
-        {% if part.component.picture %}<img class="mix-part-swatch" src="{{ static('substrates/' ~ part.component.picture) }}" alt="" width="40" height="30">{% else %}<span class="mix-part-swatch none" aria-hidden="true"></span>{% endif %}
+        {% if part.component.picture %}<img class="mix-part-swatch" src="{{ catalogue_asset('substrates/' ~ part.component.picture) }}" alt="" width="40" height="30">{% else %}<span class="mix-part-swatch none" aria-hidden="true"></span>{% endif %}
         <span class="mix-part-name">{{ local_text(part.component.name_i18n) }}</span>
         <span class="uid">{{ plain_span(part.low, part.high) }} %</span>
       </li>

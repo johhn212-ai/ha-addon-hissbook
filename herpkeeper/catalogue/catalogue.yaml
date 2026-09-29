@@ -1,0 +1,47 @@
+# The HerpKeeper catalogue: what is known about the animals people keep, the
+# food they are given and what they live on - independent of any one app.
+#
+# The add-on reads it from here; other apps take the bundle built from it
+# (python -m app.catalogue_bundle). The version is the catalogue's own:
+#   MAJOR - a change of format an older reader cannot follow,
+#   MINOR - new species, cards or fields,
+#   PATCH - corrections to what is already there.
+# format is the layout of the files below; a reader refuses a format it does
+# not know rather than guess at it.
+
+name: herpkeeper-catalogue
+version: 1.0.0
+format: 1
+license: Apache-2.0
+languages: [cs, en]
+# Every data file, in the order a reader applies them: a species before what
+# refers to it.
+data:
+  - species.yaml
+  - genes.yaml
+  - named_combos.yaml
+  - housing_rules.yaml
+  - feeder_species.yaml
+  - feeder_items.yaml
+  - climate_targets.yaml
+  - species_diet.yaml
+  - substrates.yaml
+  - substrate_components.yaml
+  - substrate_mixes.yaml
+  - species_bedding.yaml
+  - supplement_products.yaml
+  - species_substrate.yaml
+  - plants.yaml
+  - species_plant.yaml
+  - species_supplement.yaml
+  - species_photos.yaml
+  - plant_photos.yaml
+  - feeder_photos.yaml
+# The pictures the data names, by kind. Each folder lists its authors and
+# licences in its own ATTRIBUTION.md (drawings: README.md).
+assets:
+  species: assets/species
+  plants: assets/plants
+  feeders: assets/feeders
+  substrates: assets/substrates
+  supplements: assets/supplements

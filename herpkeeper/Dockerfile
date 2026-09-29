@@ -28,6 +28,8 @@ RUN uv sync --frozen --no-dev
 
 COPY alembic.ini ./
 COPY app ./app
+# The catalogue lives beside the app so other apps can take it on its own.
+COPY catalogue ./catalogue
 RUN pybabel compile --directory app/locales
 
 EXPOSE 8099

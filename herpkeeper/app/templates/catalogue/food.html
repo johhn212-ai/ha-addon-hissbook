@@ -38,7 +38,7 @@
       <a class="species-card-link" href="{{ path('catalogue_product', product_id=product.id) }}">
         <span class="species-card-photo drawing">
           {% if product.picture %}
-          <img src="{{ static('supplements/' ~ product.picture) }}" alt="" loading="lazy">
+          <img src="{{ catalogue_asset('supplements/' ~ product.picture) }}" alt="" loading="lazy">
           {% else %}
           <span class="species-card-none" aria-hidden="true">{{ local_text(product.name_i18n)[:1] }}</span>
           {% endif %}

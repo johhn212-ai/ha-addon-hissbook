@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from http import HTTPStatus
 
 import httpx2
@@ -10,6 +10,7 @@ from sqlalchemy import select
 
 from app.db import session_scope
 from app.enums import ColonyKind, StockReason
+from app.i18n import local_today
 from app.ingress import CSRF_COOKIE
 from app.models import Colony, FeederItem, FeederSpecies, Litter, StockMovement
 from tests.conftest import ClientFactory
@@ -141,7 +142,7 @@ def test_two_colonies_cannot_share_a_name(build_client: ClientFactory) -> None:
 def test_a_litter_written_down_shows_up_on_the_card(build_client: ClientFactory) -> None:
     with build_client(ENGLISH) as client:
         colony_id = _colony("mastomys_natalensis", ColonyKind.RODENT_BREEDING, "Mastomys one")
-        born = (datetime.now(UTC).date() - timedelta(days=9)).isoformat()
+        born = (local_today() - timedelta(days=9)).isoformat()
 
         written = client.post(
             f"/feeders/{colony_id}/litter",
@@ -175,7 +176,7 @@ def test_a_litter_of_none_is_refused_and_nothing_is_written(
             f"/feeders/{colony_id}/litter",
             data={
                 "csrf_token": _token(client, f"/feeders/{colony_id}"),
-                "born_date": datetime.now(UTC).date().isoformat(),
+                "born_date": local_today().isoformat(),
                 "count_born": "0",
             },
         )
@@ -188,7 +189,7 @@ def test_a_litter_of_none_is_refused_and_nothing_is_written(
 def test_a_litter_cannot_be_born_tomorrow(build_client: ClientFactory) -> None:
     with build_client(ENGLISH) as client:
         colony_id = _colony("mastomys_natalensis", ColonyKind.RODENT_BREEDING, "Mastomys one")
-        tomorrow = (datetime.now(UTC).date() + timedelta(days=1)).isoformat()
+        tomorrow = (local_today() + timedelta(days=1)).isoformat()
 
         response = client.post(
             f"/feeders/{colony_id}/litter",
@@ -248,7 +249,7 @@ def test_a_size_of_another_species_is_refused(build_client: ClientFactory) -> No
 def test_a_purchase_shows_as_a_batch_with_its_age(build_client: ClientFactory) -> None:
     with build_client(ENGLISH) as client:
         colony_id = _colony("cricket", ColonyKind.CRICKET_STORAGE, "Cricket box")
-        bought = (datetime.now(UTC).date() - timedelta(days=20)).isoformat()
+        bought = (local_today() - timedelta(days=20)).isoformat()
 
         client.post(
             f"/feeders/{colony_id}/purchase",
@@ -407,7 +408,7 @@ def test_a_litter_cannot_be_written_against_a_bin_of_crickets(
             f"/feeders/{colony_id}/litter",
             data={
                 "csrf_token": _token(client, f"/feeders/{colony_id}"),
-                "born_date": datetime.now(UTC).date().isoformat(),
+                "born_date": local_today().isoformat(),
                 "count_born": "5",
             },
         )
@@ -520,7 +521,7 @@ def test_a_colony_with_records_is_refused_even_if_the_button_is_forged(
             f"/feeders/{colony_id}/litter",
             data={
                 "csrf_token": _token(client, f"/feeders/{colony_id}"),
-                "born_date": datetime.now(UTC).date().isoformat(),
+                "born_date": local_today().isoformat(),
                 "count_born": "8",
             },
         )

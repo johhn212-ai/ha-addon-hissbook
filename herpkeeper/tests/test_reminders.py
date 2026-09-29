@@ -21,6 +21,7 @@ from app import events as log
 from app import notify, reminders
 from app.db import get_engine, session_scope
 from app.enums import AnimalStatus, EventType, ReminderKind
+from app.i18n import local_today
 from app.ingress import CSRF_COOKIE
 from app.migrate import build_config, upgrade_to_head
 from app.models import Animal, Reminder, SentNotice, Species
@@ -331,7 +332,7 @@ def test_the_screen_lists_what_is_due_and_takes_a_new_reminder(
             animal = _animal(session)
             _fed(session, animal, 60)
             animal_id = animal.id
-        tomorrow = (datetime.now(UTC).date() + timedelta(days=1)).isoformat()
+        tomorrow = (local_today() + timedelta(days=1)).isoformat()
 
         created = _post(
             client,

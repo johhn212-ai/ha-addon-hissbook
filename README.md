@@ -14,7 +14,7 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 - **Breeding:** pairings, ovulation, pre-lay shed, clutches, incubation countdown, hatchlings created with their parents.
 - **Genetics calculator:** expected offspring from your own animals, with wobble and complex warnings.
 - **Feeder colonies:** multimammate mice by litter age, dubia roaches, stored crickets; feeding takes from the stock; a two-week feed plan with shortfalls.
-- **Catalogue:** 21 species with care sheets, climate targets and diets, 81 plants rated per species, substrates; every fact checked against two sources, photos with their licences.
+- **Catalogue:** 21 species with care sheets, climate targets and diets, 81 plants rated per species, substrates; every fact checked against two sources, photos with their licences. The catalogue is a versioned package of its own in [`herpkeeper/catalogue`](herpkeeper/catalogue/README.md), so other apps can use it too.
 - **Reminders:** feeding, weighing, upkeep, hatching, low stock and your own, as Home Assistant notifications.
 - **Sales and money:** offers, reservations with deposits, adverts written from the records, a certificate of origin as PDF, income against costs per breeding season.
 - **Your data:** nightly backups to a NAS and an export of every table as CSV and JSON.

@@ -100,7 +100,7 @@ def test_the_plant_screens_show_the_pictures(build_client: ClientFactory) -> Non
             foxglove_id = _plant(session, "digitalis_purpurea").id
         listing = client.get("/catalogue/plants")
         card = client.get(f"/catalogue/plants/{foxglove_id}")
-        picture = client.get("/static/plants/digitalis_purpurea.webp")
+        picture = client.get("/catalogue-assets/plants/digitalis_purpurea.webp")
 
     assert "plants/digitalis_purpurea.webp" in listing.text
     assert "Photo:" in listing.text

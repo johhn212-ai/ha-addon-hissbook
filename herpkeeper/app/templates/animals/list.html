@@ -70,7 +70,7 @@
          with the credit the picture's licence asks for. #}
       {% elif row.species.photo %}
       <span class="card-thumb is-species">
-        <img src="{{ static('species/' ~ row.species.photo.file) }}" loading="lazy" alt="">
+        <img src="{{ catalogue_asset('species/' ~ row.species.photo.file) }}" loading="lazy" alt="">
         <span class="card-thumb-note">{{ _("Picture of the species · %(author)s", author=row.species.photo.author) }}</span>
       </span>
       {% endif %}

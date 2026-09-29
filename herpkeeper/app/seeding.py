@@ -13,6 +13,7 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.catalogue_source import ASSETS_DIR, DATA_DIR, CatalogueError, manifest
 from app.enums import (
     PLANT_GROUPS,
     Activity,
@@ -59,7 +60,9 @@ from app.models import (
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
-SEED_DIR: Final[Path] = Path(__file__).parent / "seed"
+# The data of the catalogue, which lives in a folder of its own (see
+# app/catalogue_source.py) so that other apps can take it without the add-on.
+SEED_DIR: Final[Path] = DATA_DIR
 SPECIES_FILE: Final[str] = "species.yaml"
 GENES_FILE: Final[str] = "genes.yaml"
 NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
@@ -80,12 +83,13 @@ COMPONENTS_FILE: Final[str] = "substrate_components.yaml"
 MIXES_FILE: Final[str] = "substrate_mixes.yaml"
 BEDDING_FILE: Final[str] = "species_bedding.yaml"
 PRODUCTS_FILE: Final[str] = "supplement_products.yaml"
-# The pictures the photo seeds name, served as static files.
-PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "species"
-PLANT_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "plants"
-FEEDER_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "feeders"
-PICTURES_DIR: Final[Path] = Path(__file__).parent / "static" / "substrates"
-PRODUCT_PICTURES_DIR: Final[Path] = Path(__file__).parent / "static" / "supplements"
+# The pictures the photo seeds name, in the catalogue's assets and served
+# from there (the catalogue_asset mount).
+PHOTOS_DIR: Final[Path] = ASSETS_DIR / "species"
+PLANT_PHOTOS_DIR: Final[Path] = ASSETS_DIR / "plants"
+FEEDER_PHOTOS_DIR: Final[Path] = ASSETS_DIR / "feeders"
+PICTURES_DIR: Final[Path] = ASSETS_DIR / "substrates"
+PRODUCT_PICTURES_DIR: Final[Path] = ASSETS_DIR / "supplements"
 # The deepest layer a seed row may ask for. A sulcata burrows in 60 cm.
 MAX_DEPTH_CM: Final[float] = 100.0
 # The sections of a feeder's card, in the order it reads them.
@@ -1428,7 +1432,19 @@ def _apply_feeder_photos(
 
 
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
-    """Apply the shipped reference data; running it twice changes nothing."""
+    """Apply the shipped reference data; running it twice changes nothing.
+
+    The shipped catalogue is checked against its manifest first: a folder that
+    does not hold what the manifest lists is refused before anything is written.
+    """
+    if directory is None:
+        try:
+            catalogue = manifest()
+        except CatalogueError as error:
+            raise SeedError(str(error)) from error
+        edition = catalogue.version
+    else:
+        edition = "local"
     source = directory or SEED_DIR
     gone = _dismissed(session)
     species_added, species_updated = _apply_species(session, _read(SPECIES_FILE, source), gone)
@@ -1517,6 +1533,7 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         _LOGGER.info(
             "Seed applied",
             extra={
+                "catalogue_version": edition,
                 "species_added": species_added,
                 "species_updated": species_updated,
                 "genes_added": genes_added,

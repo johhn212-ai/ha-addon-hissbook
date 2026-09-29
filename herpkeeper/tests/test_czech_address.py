@@ -15,6 +15,8 @@ import pytest
 import yaml
 from babel.messages.pofile import read_po
 
+from app.catalogue_source import DATA_DIR
+
 APP = Path(__file__).resolve().parents[1] / "app"
 ADDON = APP.parent
 
@@ -79,7 +81,7 @@ def test_the_option_descriptions_speak_informally() -> None:
     assert [word for text in texts for word in _formal_words(text)] == []
 
 
-@pytest.mark.parametrize("seed", sorted((APP / "seed").glob("*.yaml")), ids=lambda path: path.name)
+@pytest.mark.parametrize("seed", sorted(DATA_DIR.glob("*.yaml")), ids=lambda path: path.name)
 def test_the_catalogue_speaks_informally(seed: Path) -> None:
     data = yaml.safe_load(seed.read_text(encoding="utf-8"))
 

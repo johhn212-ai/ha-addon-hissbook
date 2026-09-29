@@ -137,7 +137,7 @@ def test_a_photograph_the_seed_cannot_stand_behind_is_refused(
 def test_the_catalogue_shows_each_species_with_its_picture(build_client: ClientFactory) -> None:
     with build_client(env=ENGLISH) as client:
         page = client.get("/catalogue")
-        picture = client.get("/static/species/python_regius.webp")
+        picture = client.get("/catalogue-assets/species/python_regius.webp")
 
     assert "species/python_regius.webp" in page.text
     # The card credits the author with a link to the source, as the licence asks.

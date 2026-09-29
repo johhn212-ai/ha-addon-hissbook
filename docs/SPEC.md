@@ -43,7 +43,8 @@ ha-addon-herpkeeper/
 │   │   ├── db.py                # engine, pragmas, session
 │   │   ├── models.py
 │   │   ├── migrations/          # Alembic
-│   │   ├── seed/                # YAML: druhy, geny, pojmenované kombinace, krmné druhy
+│   │   ├── catalogue_source.py  # kde je katalog, jeho manifest a verze
+│   │   ├── catalogue_bundle.py  # balíček katalogu pro jiné aplikace (zip: catalogue.json + obrázky)
 │   │   ├── ingress.py           # root_path, IP allowlist, uživatel z hlaviček
 │   │   ├── ha_client.py         # Supervisor/Core API, čtení entit
 │   │   ├── ha_export.py         # publikace entit (MQTT discovery / REST)
@@ -55,6 +56,11 @@ ha-addon-herpkeeper/
 │   │   ├── routers/             # animals, events, enclosures, breeding, feeders, genetics, sales, settings
 │   │   ├── templates/
 │   │   └── static/              # htmx, html5-qrcode (vendorováno, žádné CDN)
+│   ├── catalogue/               # katalog jako samostatný verzovaný celek (§5a)
+│   │   ├── catalogue.yaml       # manifest: verze (SemVer), formát, licence, jazyky, datové soubory
+│   │   ├── data/                # YAML: druhy, geny, klima, jídelníčky, substráty, rostliny, doplňky…
+│   │   ├── assets/              # fotky a kresby (species, plants, feeders, substrates, supplements)
+│   │   └── README.md / CHANGELOG.md
 │   └── tests/
 ├── docker-compose.dev.yml
 └── .github/workflows/build.yml  # build amd64 image → GHCR při tagu v*
@@ -168,6 +174,16 @@ Geny krajty královské:
 - neúplně dominantní: Pastel, Lesser/Mojave/Butter/Russo (komplex BEL), Enchi/Cinnamon/Black Pastel (komplex 8ball), GHI, Orange Dream, Redstripe, Copper, Mahogany, Yellow Belly/Gravel (komplex superstripe), Black Head/Spotnose/Chocolate (komplex spider), Sable (spider, `super_wobble`)
 - dominantní: Pinstripe, Confusion, Spider (spider, `wobble`), Champagne (spider, `wobble`)
 - jen s varováním: Woma, HGW, Powerball (`wobble`), Desert (`warning_i18n`: problémy s plodností samic)
+
+## 5a. Katalog
+
+Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky a kresby) je samostatný celek v `herpkeeper/catalogue/` s vlastní verzí, aby ho mohly použít i další aplikace (web, mobil) bez add-onu. Leží uvnitř složky add-onu, protože Home Assistant staví add-on jen z ní.
+
+- **Manifest** `catalogue.yaml`: `name`, `version` (SemVer nezávislý na add-onu: MAJOR = změna formátu, kterou starší čtenář nepřečte; MINOR = nové druhy, karty nebo pole; PATCH = opravy údajů), `format` (rozvržení souborů, teď 1), `license` (Apache-2.0; fotky mají vlastní licence v `ATTRIBUTION.md`), `languages`, `data` (všechny datové soubory v pořadí, v jakém se čtou), `assets` (složky obrázků podle druhu).
+- **Kontrola:** add-on odmítne neznámý formát, soubor uvedený v manifestu, který chybí, i soubor v `data/`, který v manifestu není (`app/catalogue_source.py`). Seed se pak nespustí vůbec.
+- **Obrázky** se servírují přímo ze složky katalogu na `/catalogue-assets/<druh>/<soubor>` (šablony přes `catalogue_asset()`).
+- **Balíček pro jiné aplikace:** `python -m app.catalogue_bundle --out <složka>` vytvoří `herpkeeper-catalogue-<verze>.zip` s `catalogue.json` (manifest a všechna data jako JSON), původními YAML, obrázky, README a CHANGELOG. Zip je reprodukovatelný: stejný katalog dá bajtově stejný soubor.
+- Verze katalogu je vidět na stránce Katalog a v Tvých datech a zapisuje se do logu seedu.
 
 ## 6. Funkce a obrazovky
 

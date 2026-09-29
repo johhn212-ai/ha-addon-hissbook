@@ -22,7 +22,7 @@
   {% if substrate.picture %}
   <div class="species-hero-photo">
     <figure class="species-photo drawing">
-      <img src="{{ static('substrates/' ~ substrate.picture) }}" alt="{{ _('Drawing: %(name)s', name=local_text(substrate.name_i18n)) }}" width="240" height="180">
+      <img src="{{ catalogue_asset('substrates/' ~ substrate.picture) }}" alt="{{ _('Drawing: %(name)s', name=local_text(substrate.name_i18n)) }}" width="240" height="180">
     </figure>
   </div>
   {% endif %}

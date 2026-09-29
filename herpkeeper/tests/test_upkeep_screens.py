@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from http import HTTPStatus
 
 import httpx2
@@ -10,6 +10,7 @@ from sqlalchemy import select
 
 from app.db import session_scope
 from app.enums import EnclosureKind, MaintenanceAction, MaintenanceKind
+from app.i18n import local_today
 from app.ingress import CSRF_COOKIE
 from app.models import Enclosure, MaintenanceItem, MaintenanceLog
 from tests.conftest import ClientFactory
@@ -48,7 +49,7 @@ def test_a_part_long_past_its_interval_is_shown_as_overdue(
     build_client: ClientFactory,
 ) -> None:
     with build_client(ENGLISH) as client:
-        _part(installed=datetime.now(UTC).date() - timedelta(days=400))
+        _part(installed=local_today() - timedelta(days=400))
 
         page = client.get("/upkeep")
 
@@ -69,7 +70,7 @@ def test_a_part_nobody_knows_the_age_of_is_not_shown_as_fine(
 
 
 def test_recording_a_replacement_resets_the_countdown(build_client: ClientFactory) -> None:
-    today = datetime.now(UTC).date()
+    today = local_today()
     with build_client(ENGLISH) as client:
         item_id, _ = _part(installed=today - timedelta(days=400))
         before = client.get("/upkeep")
@@ -98,7 +99,7 @@ def test_recording_a_replacement_resets_the_countdown(build_client: ClientFactor
 def test_recording_from_the_box_card_comes_back_to_the_box_card(
     build_client: ClientFactory,
 ) -> None:
-    today = datetime.now(UTC).date()
+    today = local_today()
     with build_client(ENGLISH) as client:
         item_id, place_id = _part(installed=today - timedelta(days=400))
         card = client.get(f"/housing/enclosures/{place_id}")
@@ -123,7 +124,7 @@ def test_a_date_in_the_future_is_refused(build_client: ClientFactory) -> None:
     """A part cannot have been replaced tomorrow."""
     with build_client(ENGLISH) as client:
         item_id, _ = _part()
-        tomorrow = datetime.now(UTC).date() + timedelta(days=1)
+        tomorrow = local_today() + timedelta(days=1)
 
         response = client.post(
             f"/upkeep/{item_id}",
@@ -158,7 +159,7 @@ def test_nonsense_instead_of_an_action_is_refused(build_client: ClientFactory) -
 
 def test_the_first_screen_asks_about_a_part_that_is_due(build_client: ClientFactory) -> None:
     with build_client(ENGLISH) as client:
-        _part(installed=datetime.now(UTC).date() - timedelta(days=400))
+        _part(installed=local_today() - timedelta(days=400))
 
         home = client.get("/")
 
@@ -170,7 +171,7 @@ def test_the_first_screen_says_nothing_when_nothing_is_due(
     build_client: ClientFactory,
 ) -> None:
     with build_client(ENGLISH) as client:
-        _part(interval=3650, installed=datetime.now(UTC).date())
+        _part(interval=3650, installed=local_today())
 
         home = client.get("/")
 

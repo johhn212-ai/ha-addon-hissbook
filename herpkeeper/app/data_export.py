@@ -33,6 +33,7 @@ from sqlalchemy import Connection, Table, column, func, select, table
 from sqlalchemy.orm import Session
 
 from app import __version__
+from app.catalogue_source import version as catalogue_version
 from app.migrate import current_revision
 from app.models import Base
 
@@ -156,6 +157,8 @@ def write_export(session: Session, target: IO[bytes], moment: datetime) -> dict[
             "format": FORMAT,
             "format_version": FORMAT_VERSION,
             "app_version": __version__,
+            # The edition of the catalogue the add-on shipped when the export was made.
+            "catalogue_version": catalogue_version(),
             "schema_revision": current_revision(connection.engine),
             "created_at": moment.isoformat(),
             "tables": counts,

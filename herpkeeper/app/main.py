@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app import __version__, overview, reminders, scheduler, substrates
+from app.catalogue_source import ASSETS_DIR
 from app.db import session_scope
 from app.errors import register_error_handlers
 from app.i18n import load_catalogues, local_today
@@ -102,6 +103,11 @@ def create_app() -> FastAPI:
     templates = build_templates()
     application.state.templates = templates
     application.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+    # The catalogue's own pictures, served from its folder rather than copied
+    # into the add-on's static files.
+    application.mount(
+        "/catalogue-assets", StaticFiles(directory=ASSETS_DIR), name="catalogue_asset"
+    )
 
     # Added last runs first: the ingress middleware establishes the prefix,
     # the language and the caller identity before CSRF inspects the request.
