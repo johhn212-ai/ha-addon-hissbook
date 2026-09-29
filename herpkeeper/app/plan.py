@@ -35,6 +35,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app import diet, feeders
+from app.digits import is_whole
 from app.enums import DietRole, EventType, FeederKind, FoodGroup
 from app.models import Animal, Colony, Event, FeederItem, FeederSpecies, Species
 from app.overview import NOT_FED, YOUNG
@@ -182,7 +183,7 @@ def _feeder_for(
     kept: set[int],
 ) -> FeederSpecies | None:
     """Return the rodent the animal is fed on: the one it was last given, or a kept one."""
-    if last_item_id not in (None, "") and str(last_item_id).isdigit():
+    if last_item_id not in (None, "") and is_whole(str(last_item_id)):
         item = session.get(FeederItem, int(str(last_item_id)))
         if item is not None:
             for feeder in rodents:

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.45
+
+**Česky**
+
+- Oprava: číslo v adrese nebo ve formuláři se čte jen z číslic 0–9. Horní
+  index nebo číslice jiného písma (třeba `?species_id=²`) dřív vedly
+  na chybovou stránku serveru; teď se berou jako nevyplněné.
+
+**English**
+
+- Fix: a number in an address or a form is read only from the digits 0 to 9.
+  A superscript or a digit of another script (such as `?species_id=²`) used to
+  end on a server error page; it is now treated as not given.
+
 ## 0.0.44
 
 **Česky**

@@ -16,6 +16,7 @@ from app import animals as service
 from app import certificate, diet, feeding, media, pedigree, placement, plants, sales
 from app.charts import weight_chart
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import AnimalStatus, HatchPrecision, Origin, SaleChannel, Sex, Zygosity
 from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
@@ -39,7 +40,7 @@ def _templates(request: Request) -> Any:  # noqa: ANN401
 def _just_logged(request: Request, session: Session, animal_id: int) -> Event | None:
     """Return the record the quick log has just made, if it can still be undone."""
     raw = request.query_params.get("logged")
-    if not raw or not raw.isdigit():
+    if not raw or not is_whole(raw):
         return None
     event = session.get(Event, int(raw))
     if event is None or event.animal_id != animal_id or not can_undo(event):
@@ -52,7 +53,7 @@ def _questioned(request: Request) -> dict[str, int | None]:
     numbers: dict[str, int | None] = {}
     for name in ("check", "was", "ago"):
         raw = request.query_params.get(name)
-        numbers[name] = int(raw) if raw and raw.isdigit() else None
+        numbers[name] = int(raw) if raw and is_whole(raw) else None
     return numbers
 
 
@@ -190,7 +191,7 @@ async def new_animal(request: Request, session: SessionDep) -> Response:
         raise HTTPException(status_code=HTTPStatus.SERVICE_UNAVAILABLE)
     requested = request.query_params.get("species_id")
     known = {one.id for one in species}
-    if requested and requested.isdigit() and int(requested) in known:
+    if requested and is_whole(requested) and int(requested) in known:
         species_id = int(requested)
     else:
         species_id = _most_kept(session, species).id

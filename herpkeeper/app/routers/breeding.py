@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 
 from app import breeding as service
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import PairingEventType, PairingStatus, Sex
 from app.models import Animal, Clutch, Enclosure, Pairing, PairingEvent, Species
 
@@ -29,7 +30,7 @@ def _templates(request: Request) -> Any:  # noqa: ANN401
 
 def _integer(form: FormData, key: str) -> int | None:
     raw = str(form.get(key) or "").strip()
-    return int(raw) if raw.isdigit() else None
+    return int(raw) if is_whole(raw) else None
 
 
 def _day(form: FormData, key: str) -> date | None:
