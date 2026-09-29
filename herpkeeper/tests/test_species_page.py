@@ -75,3 +75,20 @@ def test_a_species_the_keeper_wrote_has_no_photograph_to_leave_room_for(
     assert 'href="#care-' not in page.text
     # The question is handed to the script as a string literal, whatever it says.
     assert 'confirm("Take this species away for good?")' in page.text
+
+
+def test_a_plant_is_laid_out_like_a_species(build_client: ClientFactory) -> None:
+    from app.models import Plant
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            plant = session.scalar(select(Plant).where(Plant.code == "plantago_major"))
+            assert plant is not None
+            plant_id = plant.id
+        page = client.get(f"/catalogue/plants/{plant_id}").text
+
+    hero = page[page.index('class="species-hero"') :]
+    hero = hero[: hero.index("What each species makes of it")]
+    assert '<figure class="species-photo">' in hero
+    assert "<h1>" in hero
+    assert "<h2>The plant</h2>" in hero

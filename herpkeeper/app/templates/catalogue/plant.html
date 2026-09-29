@@ -12,6 +12,13 @@
   {{ local_text(plant.name_i18n) }}
 </p>
 
+{# The photograph beside the name and what there is to know about the plant,
+   the way a species' page is laid out. #}
+<div class="species-hero{% if not plant.photo %} no-photo{% endif %}">
+  {% if plant.photo %}
+  <div class="species-hero-photo">{{ photo.figure(plant, 'plants') }}</div>
+  {% endif %}
+  <div class="species-hero-body">
 <div class="page-head">
   <div>
     <h1>{{ local_text(plant.name_i18n) }}</h1>
@@ -31,8 +38,6 @@
     </form>
   </div>
 </div>
-
-{{ photo.figure(plant, 'plants') }}
 
 <section class="panel">
   <h2>{{ _("The plant") }}</h2>
@@ -58,6 +63,8 @@
     </tbody>
   </table>
 </section>
+  </div>
+</div>
 
 <section class="panel">
   <h2>{{ _("What each species makes of it") }}</h2>

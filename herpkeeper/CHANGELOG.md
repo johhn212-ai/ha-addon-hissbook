@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.0.55
+
+**Česky**
+
+- Karta rostliny má stejné rozvržení jako karta druhu: fotka vlevo, vedle
+  ní název, zařazení a co se z rostliny krmí (nebo co je na ní jedovaté).
+
+**English**
+
+- A plant's page is laid out like a species' page: the photograph on the
+  left, beside it the name, the group and what of the plant is fed (or what
+  of it is poisonous).
+
 ## 0.0.54
 
 **Česky**
