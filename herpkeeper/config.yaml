@@ -1,5 +1,5 @@
 name: HerpKeeper
-version: "0.0.38"
+version: "0.0.39"
 slug: herpkeeper
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-herpkeeper
@@ -34,6 +34,7 @@ options:
   weigh_every_days: 30
   cricket_max_age_days: 14
   prey_percent: 10
+  ha_entities: true
 schema:
   language: list(auto|cs|en)
   theme: list(auto|light|dark)
@@ -48,3 +49,4 @@ schema:
   weigh_every_days: int(0,365)
   cricket_max_age_days: int(1,90)
   prey_percent: int(1,50)
+  ha_entities: bool

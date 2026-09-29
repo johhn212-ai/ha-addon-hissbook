@@ -67,7 +67,7 @@ Platná verze je v repozitáři. Klíčové body:
 - `homeassistant_api: true`, `hassio_api: true`, `services: [mqtt:want]`
 - `map: [{type: share, read_only: false}]`
 - `backup_pre: python -m app.backup --checkpoint`
-- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`, `prey_percent` (pravidlo velikosti kořisti pro plán krmiva, výchozí 10 %)
+- Volby: `language` (`auto`/`cs`/`en`), `timezone` (prázdné = z HA), `currency` (ISO 4217, výchozí `CZK`), `media_path`, `backup_path`, `backup_keep_days`, `notify_service`, `notify_time` (`HH:MM`, kdy odchází ranní souhrn), `weigh_every_days` (0 = bez připomínek vážení), `cricket_max_age_days`, `prey_percent` (pravidlo velikosti kořisti pro plán krmiva, výchozí 10 %), `ha_entities` (publikace entit do HA, výchozí zapnuto)
 - `image` zapnout až od první release z CI; do té doby HA sestavuje image lokálně z Dockerfile.
 
 Dockerfile: `python:3.12-slim`, balíčky `fonts-dejavu-core`, instalace přes `uv sync --frozen --no-dev`, kompilace `.mo` při buildu. Spuštění:
@@ -216,7 +216,7 @@ Geny krajty královské:
 - Selhání HA (timeout, 5xx, 401): žádná výjimka do UI, hodnota „–“, další pokus nejdřív za 60 s, zápis do logu.
 - Publikace entit (fáze 2), přednostně MQTT discovery: údaje brokeru z `GET http://supervisor/services/mqtt`. Konfigurace na `homeassistant/<component>/herpkeeper/<object_id>/config` (retain) s `unique_id`, zařízením „HerpKeeper“, `state_topic` `herpkeeper/<object_id>/state`, `availability_topic` `herpkeeper/status` s LWT `offline`. Stav se publikuje při změně a každých 5 min.
 - Bez MQTT brokeru fallback `POST /api/states/<entity_id>` po startu a každých 5 min (takto zapsané stavy HA po restartu zapomene, proto periodická obnova).
-- Entity: `sensor.herpkeeper_feeding_due_today` (počet zvířat), `sensor.herpkeeper_stock_<feeder>_<size>` (ks), `sensor.herpkeeper_cricket_batch_age` (dny), `binary_sensor.herpkeeper_low_stock`, `sensor.herpkeeper_next_hatch` (dny), `sensor.herpkeeper_last_backup` (timestamp).
+- Entity: `sensor.herpkeeper_feeding_due_today` (počet zvířat na řadě dnes, včetně po termínu a nikdy nekrmených), `sensor.herpkeeper_reminders_due` (počet připomínek na řadě), `sensor.herpkeeper_stock_<kód krmného druhu>_<kód velikosti>` (ks, jen druhy s kolonií), `sensor.herpkeeper_cricket_batch_age` (dny), `binary_sensor.herpkeeper_low_stock` (s atributem `sizes`), `sensor.herpkeeper_next_hatch` (dny do otevření okna, 0 = otevřené), `sensor.herpkeeper_last_backup` (timestamp). Velikost, která zmizí, se z HA odebere prázdnou retained konfigurací. Implementace `app/ha_export.py` (paho-mqtt 2, QoS 1, retain), zapíná volba `ha_entities`.
 
 ## 9. Úložiště a zálohy
 

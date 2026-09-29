@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-28 23:00+0000\n"
+"POT-Creation-Date: 2026-09-28 23:23+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -2340,6 +2340,13 @@ msgid "No animal with rodents as its staple has a size worked out yet."
 msgstr ""
 "Zatím žádné zvíře, které žere hlavně hlodavce, nemá určenou velikost "
 "kořisti."
+
+#, python-format
+msgid "%(count)s animal has no size worked out and is not counted above."
+msgid_plural "%(count)s animals have no size worked out and are not counted above."
+msgstr[0] "%(count)s zvíře nemá určenou velikost kořisti a výš se nepočítá."
+msgstr[1] "%(count)s zvířata nemají určenou velikost kořisti a výš se nepočítají."
+msgstr[2] "%(count)s zvířat nemá určenou velikost kořisti a výš se nepočítají."
 
 #, python-format
 msgid ""

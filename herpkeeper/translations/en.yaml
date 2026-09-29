@@ -32,3 +32,6 @@ configuration:
   prey_percent:
     name: Prey size (% of the animal's weight)
     description: The feed plan picks the rodent size whose typical weight is nearest this share of the animal's last weighing. Your rule, not a recommendation.
+  ha_entities:
+    name: Entities in Home Assistant
+    description: Publish what the collection needs (feeding due, feeder stock, low stock, cricket batch age, next hatch, last backup) as entities of a HerpKeeper device. Uses the MQTT broker when there is one, the REST API otherwise.

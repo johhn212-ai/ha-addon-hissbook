@@ -16,6 +16,9 @@
       <span class="muted">{{ _("No animal with rodents as its staple has a size worked out yet.") }}</span>
       {% endif %}
     </p>
+    {% if plan.unsized and plan.sizes %}
+    <p class="muted">{% trans count=plan.unsized|length %}{{ count }} animal has no size worked out and is not counted above.{% pluralize %}{{ count }} animals have no size worked out and are not counted above.{% endtrans %}</p>
+    {% endif %}
   </div>
 </div>
 
