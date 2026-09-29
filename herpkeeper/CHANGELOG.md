@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.0.57
+
+**Česky**
+
+Opravy z druhé revize:
+
+- Prázdná volba časového pásma teď opravdu znamená pásmo Home Assistantu,
+  jak slibuje její popis. Dřív se počítalo v UTC.
+- Celá aplikace počítá dny v jednom kalendáři, v nastaveném pásmu:
+  přehled, karta zvířete, připomínky, plán krmení, chov (inkubace,
+  sezóna), údržba, zásoba krmiva i formuláře (datum „dnes“). Mezi půlnocí
+  a druhou ráno se obrazovky už neliší o den.
+- Po této změně může u zvířete krmeného pozdě večer jednou dorazit
+  připomínka krmení podruhé: připomínka počítá den splatnosti v novém
+  kalendáři.
+- Pole nahoře i hledání v seznamu zvířat berou velká a malá písmena
+  s háčky a čárkami jako stejná („šárka“ najde Šárku). Znak % v hledání je
+  obyčejný znak, ne zástupný.
+- Pruh zásoby krmiva s nulovou nebo zápornou zásobou má podbarvenou dráhu,
+  takže varování je vidět i bez výplně.
+- Záhlaví karty zvířete ukazuje datum líhnutí jen s přesností, se kterou
+  je známé: rok, měsíc a rok, nebo celé datum.
+
+**English**
+
+Fixes from a second review:
+
+- An empty time zone option now means Home Assistant's time zone, as its
+  description says. It used to mean UTC.
+- The whole add-on counts days in one calendar, in the configured zone: the
+  overview, an animal's page, reminders, the feed plan, breeding
+  (incubation, season), upkeep, feeder stock and the forms' "today".
+  Between midnight and two in the morning the screens no longer differ by a
+  day.
+- After this change an animal fed late in the evening may get its feeding
+  reminder a second time, once: the reminder counts its due day in the new
+  calendar.
+- The box at the top and the animal list's search treat upper and lower
+  case of accented letters alike ("šárka" finds Šárka). A % in a search is
+  a plain character, not a wildcard.
+- A feeder bar with no or negative stock has a tinted track, so the warning
+  shows without a fill.
+- The head of an animal's page shows the hatch date only as precisely as it
+  is known: the year, the month and year, or the full date.
+
 ## 0.0.56
 
 **Česky**

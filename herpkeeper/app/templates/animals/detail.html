@@ -38,7 +38,11 @@
     {% if species %}
     <p class="animal-line">
       {{ local_text(species.name_i18n) }} <span class="latin muted">{{ species.latin }}</span>
-      {% if animal.hatch_date %}<span class="muted">· {{ _("Hatched") }} {{ format_date(animal.hatch_date, 'long') }}{% if animal.hatch_precision.value != 'day' %} ({{ precision_label(animal.hatch_precision) }}){% endif %}</span>{% endif %}
+      {# The date only as far as it is known: a year, a month and year, or the day. #}
+      {% if animal.hatch_date and animal.hatch_precision.value != 'unknown' %}
+      {% set hatch_format = {'day': 'long', 'month': 'LLLL y', 'year': 'y'}[animal.hatch_precision.value] %}
+      <span class="muted">· {{ _("Hatched") }} {{ format_date(animal.hatch_date, hatch_format) }}</span>
+      {% endif %}
     </p>
     {% endif %}
   </div>

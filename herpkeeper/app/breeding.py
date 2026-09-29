@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 
 from app.animals import next_uid
 from app.enums import AnimalStatus, HatchPrecision, Origin, PairingStatus, Sex
+from app.i18n import local_today
 from app.models import Animal, AnimalGene, Clutch, Pairing, PairingEvent, Species
 
 # What a keeper can still do to a pairing once the season has moved on.
@@ -60,7 +61,7 @@ def season_of(day: date | None = None) -> str:
     the first half of the next are one season. July is the cut: by then last
     season's eggs have hatched and next season's pairings are being planned.
     """
-    today = day or datetime.now(UTC).date()
+    today = day or local_today()
     start = today.year if today.month >= SEASON_STARTS_IN_MONTH else today.year - 1
     return f"{start}/{(start + 1) % 100:02d}"
 
@@ -198,7 +199,7 @@ class Countdown:
 
 def countdown(clutch: Clutch, today: date | None = None) -> Countdown:
     """Return how many days remain of the incubation, at each end."""
-    day = today or datetime.now(UTC).date()
+    day = today or local_today()
     return Countdown(
         clutch=clutch,
         days_to_first=(clutch.hatch_from - day).days if clutch.hatch_from else None,
@@ -252,7 +253,7 @@ def hatch(
     if species is None:
         raise BreedingError(REASON_SPECIES)
 
-    day = hatched_on or datetime.now(UTC).date()
+    day = hatched_on or local_today()
     hatchlings: list[Animal] = []
     for _ in range(count):
         animal = Animal(

@@ -36,6 +36,7 @@ from sqlalchemy.orm import Session
 from app import diet, events, feeders
 from app.enums import EventType, FeederKind, PreyState, StockReason
 from app.events import REASON_NOT_BACK, REASON_SOURCE, EventError
+from app.i18n import local_today
 from app.models import (
     Animal,
     Colony,
@@ -91,7 +92,7 @@ def offered(session: Session, menu: diet.FeedMenu, today: date | None = None) ->
     colony to take a mouse from. A litter or a bin with nothing left in it is
     not offered; the size itself still is, as food from outside the stock.
     """
-    day = today or feeders.today_utc()
+    day = today or local_today()
     found: list[Offered] = []
     for choice in menu.feeders:
         stock: list[Source] = []

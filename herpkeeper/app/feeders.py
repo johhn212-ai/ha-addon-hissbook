@@ -45,6 +45,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import ColonyKind, FeederKind, StockReason
+from app.i18n import local_today
 from app.models import Colony, FeederItem, FeederSpecies, Litter, StockMovement
 from app.settings import get_settings
 
@@ -72,11 +73,6 @@ BY_HAND: Final[frozenset[StockReason]] = frozenset(
 
 # Losses: the same movement with a different word for it on the screen.
 LOSSES: Final[tuple[StockReason, ...]] = (StockReason.DEATH, StockReason.CULL)
-
-
-def today_utc() -> date:
-    """Return today's date, for a caller that has no reason to pass one."""
-    return datetime.now(UTC).date()
 
 
 def at_midday(day: date) -> datetime:
@@ -308,7 +304,7 @@ def litters_of(
     include_spent: bool = False,
 ) -> list[LitterStock]:
     """Return the litters of one colony, youngest first, with what is left."""
-    day = today or today_utc()
+    day = today or local_today()
     colony = session.get(Colony, colony_id)
     if colony is None:
         return []
@@ -387,7 +383,7 @@ def stock_of(
 ) -> SpeciesStock:
     """Return every size of one feeder species and how much of it there is."""
     sizes = items if items is not None else items_of(session, feeder.id)
-    day = today or today_utc()
+    day = today or local_today()
     if feeder.kind is FeederKind.RODENT:
         quantities = _rodent_quantities(session, feeder.id, sizes, day)
     else:
@@ -400,7 +396,7 @@ def stock_of(
 
 def stock(session: Session, today: date | None = None) -> list[SpeciesStock]:
     """Return the whole feeder stock, one block per species."""
-    day = today or today_utc()
+    day = today or local_today()
     return [stock_of(session, feeder, None, day) for feeder in species(session)]
 
 
@@ -418,7 +414,7 @@ def batches_of(
     newest purchases. Each purchase is handed its share of what remains, from
     the newest backwards; the ones the remainder does not reach are spent.
     """
-    day = today or today_utc()
+    day = today or local_today()
     sizes = items if items is not None else items_of(session, species_id)
     by_id = {item.id: item for item in sizes}
     if not by_id:
@@ -539,7 +535,7 @@ def count_size(
     A count that agrees with the records writes nothing: a movement of zero is a
     line of history that says nothing happened.
     """
-    day = today or today_utc()
+    day = today or local_today()
     feeder = session.get(FeederSpecies, colony.species_id)
     if feeder is None:
         return None
@@ -572,7 +568,7 @@ def count_litter(
     note: str | None = None,
 ) -> StockMovement | None:
     """Write the difference between a count of one litter and its records."""
-    day = today or today_utc()
+    day = today or local_today()
     entry = next(
         (
             found
@@ -626,5 +622,4 @@ __all__ = [
     "species",
     "stock",
     "stock_of",
-    "today_utc",
 ]

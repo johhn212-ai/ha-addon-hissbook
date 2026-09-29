@@ -25,7 +25,7 @@ from app import feeders as service
 from app import plan
 from app.db import get_db_session
 from app.enums import FeederKind, StockReason
-from app.i18n import get_timezone, gettext
+from app.i18n import get_timezone, gettext, local_today
 from app.models import Colony, Enclosure, FeederItem, FeederSpecies, Litter
 
 router = APIRouter(prefix="/feeders", tags=["feeders"])
@@ -50,7 +50,7 @@ def _user(request: Request) -> str | None:
 
 
 def _stock_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
-    today = service.today_utc()
+    today = local_today()
     blocks = service.stock(session, today)
     batch_warnings = [
         batch
@@ -70,7 +70,7 @@ def _stock_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: A
 
 
 def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
-    today = service.today_utc()
+    today = local_today()
     feeder = session.get(FeederSpecies, colony.species_id)
     if feeder is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
@@ -173,7 +173,7 @@ def _colony_form_context(session: Session, **extra: Any) -> dict[str, Any]:  # n
     return {
         "species_list": service.species(session),
         "enclosures": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
-        "today": service.today_utc(),
+        "today": local_today(),
         **extra,
     }
 
@@ -188,7 +188,7 @@ async def new_colony(request: Request, session: SessionDep) -> Response:
     does not fit is answered by the form rather than by silence.
     """
     offered = service.species(session)
-    form = forms.ColonyForm(founded_at=service.today_utc())
+    form = forms.ColonyForm(founded_at=local_today())
     if offered:
         form.species_id = offered[0].id
         form.kind = service.KINDS_FOR[offered[0].kind][0]
@@ -221,7 +221,7 @@ def _validated_colony(
 async def create_colony(request: Request, session: SessionDep) -> Response:
     """Write down a new colony."""
     data = await request.form()
-    form = forms.parse_colony_form(data, service.today_utc())
+    form = forms.parse_colony_form(data, local_today())
     _validated_colony(session, form, None)
     if not form.valid:
         return _templates(request).TemplateResponse(
@@ -286,7 +286,7 @@ async def save_colony(request: Request, session: SessionDep, colony_id: int) -> 
     """
     colony = _colony_or_404(session, colony_id)
     data = await request.form()
-    form = forms.parse_colony_form(data, service.today_utc(), require_species=False)
+    form = forms.parse_colony_form(data, local_today(), require_species=False)
     form.species_id = colony.species_id
     _validated_colony(session, form, colony)
     if not form.valid:
@@ -364,7 +364,7 @@ async def add_litter(request: Request, session: SessionDep, colony_id: int) -> R
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
 
     data = await request.form()
-    form = forms.parse_litter_form(data, service.today_utc())
+    form = forms.parse_litter_form(data, local_today())
     if not form.valid:
         return _refused(request, session, colony, "litter", form.errors)
 
@@ -379,7 +379,7 @@ async def harvest(request: Request, session: SessionDep, colony_id: int) -> Resp
     """Write down animals taken out of the bin and into the stock."""
     colony = _colony_or_404(session, colony_id)
     data = await request.form()
-    form = forms.parse_harvest_form(data, service.today_utc())
+    form = forms.parse_harvest_form(data, local_today())
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
@@ -392,7 +392,7 @@ async def harvest(request: Request, session: SessionDep, colony_id: int) -> Resp
         item,
         form.count,
         StockReason.HARVEST,
-        ts=service.at_midday(form.day or service.today_utc()),
+        ts=service.at_midday(form.day or local_today()),
         user=_user(request),
         note=form.note,
     )
@@ -406,7 +406,7 @@ async def purchase(request: Request, session: SessionDep, colony_id: int) -> Res
     """Write down a batch that was bought."""
     colony = _colony_or_404(session, colony_id)
     data = await request.form()
-    form = forms.parse_purchase_form(data, service.today_utc())
+    form = forms.parse_purchase_form(data, local_today())
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
@@ -419,7 +419,7 @@ async def purchase(request: Request, session: SessionDep, colony_id: int) -> Res
         item,
         form.count,
         StockReason.PURCHASE,
-        ts=service.at_midday(form.day or service.today_utc()),
+        ts=service.at_midday(form.day or local_today()),
         unit_price=form.unit_price,
         supplier=form.supplier,
         user=_user(request),
@@ -435,7 +435,7 @@ async def loss(request: Request, session: SessionDep, colony_id: int) -> Respons
     """Write down animals that died or were culled."""
     colony = _colony_or_404(session, colony_id)
     data = await request.form()
-    form = forms.parse_loss_form(data, service.today_utc())
+    form = forms.parse_loss_form(data, local_today())
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
@@ -452,7 +452,7 @@ async def loss(request: Request, session: SessionDep, colony_id: int) -> Respons
         -form.count,
         form.reason,
         litter=litter,
-        ts=service.at_midday(form.day or service.today_utc()),
+        ts=service.at_midday(form.day or local_today()),
         user=_user(request),
         note=form.note,
     )
@@ -466,7 +466,7 @@ async def count(request: Request, session: SessionDep, colony_id: int) -> Respon
     """Write the difference between a count and what the records say."""
     colony = _colony_or_404(session, colony_id)
     data = await request.form()
-    today = service.today_utc()
+    today = local_today()
     form = forms.parse_count_form(data, today)
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:

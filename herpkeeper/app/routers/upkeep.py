@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import UTC, date, datetime
+from datetime import date
 from http import HTTPStatus
 from typing import Annotated, Any, Final
 
@@ -17,6 +17,7 @@ from app import upkeep as service
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import MaintenanceAction
+from app.i18n import local_today
 from app.models import MaintenanceItem
 
 router = APIRouter(prefix="/upkeep", tags=["upkeep"])
@@ -39,7 +40,7 @@ def _templates(request: Request) -> Any:  # noqa: ANN401
 
 
 def _context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
-    today = datetime.now(UTC).date()
+    today = local_today()
     entries = service.everything(session, today)
     return {
         "entries": entries,
@@ -81,7 +82,7 @@ async def record(request: Request, session: SessionDep, item_id: int) -> Respons
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
 
     data = await request.form()
-    today = datetime.now(UTC).date()
+    today = local_today()
     try:
         action = MaintenanceAction(data.get("action"))
     except ValueError:

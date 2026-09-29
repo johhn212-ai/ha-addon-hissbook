@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 from http import HTTPStatus
 from pathlib import Path
 from typing import Annotated, Any
@@ -19,6 +18,7 @@ from app.drawing import cabinet_drawing, rack_drawing
 from app.entities import resolve_for_enclosure
 from app.enums import MaintenanceAction
 from app.housing import elevation
+from app.i18n import local_today
 from app.importing import HousingDocumentError, apply_housing_file, apply_housing_text
 from app.models import (
     Animal,
@@ -266,7 +266,7 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "substrate_by_id": substrates.by_id(session),
         "clashes": substrates.clashes(session, enclosure.id),
         "maintenance_actions": list(MaintenanceAction),
-        "today": datetime.now(UTC).date(),
+        "today": local_today(),
         "history": list(
             session.scalars(
                 select(Placement)

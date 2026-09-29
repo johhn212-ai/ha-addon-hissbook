@@ -90,3 +90,33 @@ def test_every_search_box_and_scrolling_table_can_be_named_and_reached(
     for wrap in re.findall(r'<div class="table-wrap"[^>]*>', plan):
         assert 'tabindex="0"' in wrap
         assert "aria-label=" in wrap
+
+
+@pytest.mark.parametrize(
+    ("option", "supervisor", "expected"),
+    [
+        ("", "Europe/Prague", "Europe/Prague"),
+        ("America/New_York", "Europe/Prague", "America/New_York"),
+        ("", "", "UTC"),
+        ("", "Not/AZone", "UTC"),
+    ],
+)
+def test_an_empty_time_zone_option_means_home_assistants_zone(
+    monkeypatch: pytest.MonkeyPatch, option: str, supervisor: str, expected: str
+) -> None:
+    """The option's help says an empty value is Home Assistant's zone, which arrives as TZ."""
+    from app.i18n import get_timezone
+    from app.settings import get_settings
+
+    monkeypatch.setenv("HERPKEEPER_TIMEZONE", option)
+    monkeypatch.setenv("TZ", supervisor)
+    get_settings.cache_clear()
+    try:
+        assert str(get_timezone()) == expected
+    finally:
+        get_settings.cache_clear()
+
+
+def test_a_size_with_nothing_left_still_shows_its_warning_on_the_bar() -> None:
+    assert ".is-low .level {" in STYLESHEET
+    assert ".is-negative .level {" in STYLESHEET

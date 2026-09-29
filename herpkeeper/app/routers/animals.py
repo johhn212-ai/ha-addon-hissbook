@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 from http import HTTPStatus
 from typing import Annotated, Any
 
@@ -213,7 +212,7 @@ async def new_animal(request: Request, session: SessionDep) -> Response:
 async def create_animal(request: Request, session: SessionDep) -> Response:
     """Create an animal from the submitted form."""
     data = await request.form()
-    form = parse_animal_form(data, datetime.now(UTC).date())
+    form = parse_animal_form(data, local_today())
     genes = {gene.id: gene for gene in _genes_for(session, form.species_id)}
     validate_genes(form, genes)
 
@@ -339,7 +338,7 @@ async def update_animal(request: Request, session: SessionDep, animal_id: int) -
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
 
     data = await request.form()
-    form = parse_animal_form(data, datetime.now(UTC).date())
+    form = parse_animal_form(data, local_today())
     genes = {gene.id: gene for gene in _genes_for(session, form.species_id)}
     validate_genes(form, genes)
 
