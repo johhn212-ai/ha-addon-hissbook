@@ -34,7 +34,7 @@ configuration:
     description: Starší skladované dávky cvrčků se označí varováním.
   prey_percent:
     name: Velikost kořisti (% váhy zvířete)
-    description: Plán krmiva vybere velikost hlodavce, jejíž typická váha je nejblíž tomuto podílu poslední váhy zvířete. Vaše pravidlo, ne doporučení.
+    description: Plán krmiva vybere velikost hlodavce, jejíž typická váha je nejblíž tomuto podílu poslední váhy zvířete. Tvoje pravidlo, ne doporučení.
   ha_entities:
     name: Entity v Home Assistantu
     description: Posílat do Home Assistantu, co sbírka potřebuje (krmení na řadě, zásoba krmiva, nízká zásoba, stáří dávky cvrčků, příští líhnutí, poslední záloha), jako entity zařízení HerpKeeper. S MQTT brokerem přes něj, jinak přes REST API.

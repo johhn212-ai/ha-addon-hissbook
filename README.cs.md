@@ -17,7 +17,7 @@ Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských pr
 - **Katalog:** 21 druhů s chovatelskou příručkou, cílovým klimatem a jídelníčkem, 81 rostlin s hodnocením podle druhu, podestýlky; každý údaj ověřený ze dvou zdrojů, fotky s licencemi.
 - **Připomínky:** krmení, vážení, údržba, líhnutí, nízká zásoba i vlastní, jako notifikace Home Assistantu.
 - **Prodej a hospodaření:** nabídky, rezervace se zálohou, inzerát ze záznamů, certifikát původu v PDF, příjmy proti výdajům za chovnou sezónu.
-- **Vaše data:** noční zálohy na NAS a export všech tabulek do CSV a JSON.
+- **Tvoje data:** noční zálohy na NAS a export všech tabulek do CSV a JSON.
 - **Propojení s Home Assistantem:** zobrazí senzory boxů na kartách i na přehledu, publikuje vlastní entity zpět do Home Assistantu.
 
 ## Principy
