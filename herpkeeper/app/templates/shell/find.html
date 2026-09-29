@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}{{ _("Find") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Find") }}</h1>
+    <p class="muted">{{ _("An identifier or a place's name opens it straight away; any other word searches the animals by identifier and name.") }}</p>
+  </div>
+</div>
+
+<form class="panel find-panel" method="get" action="{{ path('find') }}" role="search">
+  <label class="find-box find-box-large">
+    {{ icon("find", 20) }}
+    <span class="sr-only">{{ _("Find") }}</span>
+    <input type="search" name="q" maxlength="80" autocomplete="off" enterkeyhint="search" autofocus
+           placeholder="{{ _('Find an animal or a place, or scan a label') }}">
+  </label>
+  <button class="button" type="submit">{{ _("Find") }}</button>
+</form>
+{% endblock %}

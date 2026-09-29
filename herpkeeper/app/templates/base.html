@@ -1,31 +1,88 @@
+{% from "partials/icons.html" import icon %}
 <!DOCTYPE html>
 <html lang="{{ lang }}" data-theme="{{ theme }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token }}">
 <title>{% block title %}HerpKeeper{% endblock %}</title>
 <link rel="stylesheet" href="{{ static('app.css') }}">
 </head>
 <body hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'>
-<header class="topbar">
-  <a class="brand" href="{{ path('index') }}">HerpKeeper</a>
-  <nav class="nav">
-    <a href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
-    <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
-    <a href="{{ path('upkeep_list') }}">{{ _("Upkeep") }}</a>
-    <a href="{{ path('reminders_list') }}">{{ _("Reminders") }}</a>
-    <a href="{{ path('feeders_stock') }}">{{ _("Feeders") }}</a>
-    <a href="{{ path('breeding_season') }}">{{ _("Breeding season") }}</a>
-    <a href="{{ path('costs_page') }}">{{ _("Money") }}</a>
-    <a href="{{ path('genetics_calculator') }}">{{ _("Calculator") }}</a>
-    <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
-  </nav>
-  {% if user %}<span class="user" title="{{ _('Signed in as') }}">{{ user }}</span>{% endif %}
-</header>
-<main class="content">
-{% block content %}{% endblock %}
-</main>
-<footer class="footer">{{ version }}</footer>
+<a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
+{# The menu in three groups: the daily round, the collection, the records.
+   Named so that no page's own variable can be shadowed by it: a variable set
+   here is seen by every block of every page. #}
+{% set shell_menu = [
+  [
+    ("overview", path('index'), _("Overview"), "home"),
+    ("animals", path('animals_list'), _("Animals"), "animals"),
+    ("feeders", path('feeders_stock'), _("Feeders"), "feeders"),
+    ("reminders", path('reminders_list'), _("Reminders"), "reminders"),
+    ("upkeep", path('upkeep_list'), _("Upkeep"), "upkeep"),
+  ],
+  [
+    ("housing", path('housing_list'), _("Housing"), "housing"),
+    ("breeding", path('breeding_season'), _("Breeding season"), "breeding"),
+    ("genetics", path('genetics_calculator'), _("Calculator"), "genetics"),
+  ],
+  [
+    ("catalogue", path('catalogue_list'), _("Catalogue"), "catalogue"),
+    ("money", path('costs_page'), _("Money"), "money"),
+    ("data", path('data_page'), _("Your data"), "data"),
+  ],
+] %}
+<nav class="sidenav" aria-label="{{ _('Main menu') }}">
+  <a class="brand" href="{{ path('index') }}">
+    <span class="brand-mark">{{ icon("animals", 18) }}</span>
+    <span class="brand-name">HerpKeeper</span>
+  </a>
+  {% for group in shell_menu %}
+  <ul class="sidenav-list">
+    {% for key, href, label, glyph in group %}
+    <li>
+      <a class="sidenav-link" href="{{ href }}" title="{{ label }}"{% if section == key %} aria-current="page"{% endif %}>
+        {{ icon(glyph) }}<span class="sidenav-label">{{ label }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  <div class="sidenav-foot">
+    {% if user %}<span class="user" title="{{ _('Signed in as') }}">{{ user }}</span>{% endif %}
+    <span class="version">{{ version }}</span>
+  </div>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <a class="brand brand-compact" href="{{ path('index') }}">
+      <span class="brand-mark">{{ icon("animals", 18) }}</span>
+      <span class="brand-name">HerpKeeper</span>
+    </a>
+    <form class="find" method="get" action="{{ path('find') }}" role="search">
+      <label class="find-box">
+        {{ icon("find", 18) }}
+        <span class="sr-only">{{ _("Find") }}</span>
+        <input type="search" name="q" maxlength="80" autocomplete="off" enterkeyhint="search"
+               placeholder="{{ _('Find an animal or a place, or scan a label') }}">
+      </label>
+    </form>
+    <a class="icon-button find-link" href="{{ path('find') }}" aria-label="{{ _('Find') }}">{{ icon("find") }}</a>
+    <a class="button new-entry" href="{{ path('new_entry') }}"{% if section == "new" %} aria-current="page"{% endif %}>{{ icon("new", 18) }}{{ _("New entry") }}</a>
+  </header>
+  <main id="main" class="content" tabindex="-1">
+  {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">{{ version }}</footer>
+</div>
+{# On a phone the side menu is gone and this bar stands in for it: the four
+   places a keeper goes every day, and More for the rest. #}
+<nav class="tabbar" aria-label="{{ _('Quick menu') }}">
+  <a class="tab" href="{{ path('index') }}"{% if tab == "overview" %} aria-current="page"{% endif %}>{{ icon("home", 22) }}<span>{{ _("Overview") }}</span></a>
+  <a class="tab" href="{{ path('animals_list') }}"{% if tab == "animals" %} aria-current="page"{% endif %}>{{ icon("animals", 22) }}<span>{{ _("Animals") }}</span></a>
+  <a class="tab tab-new" href="{{ path('new_entry') }}"{% if tab == "new" %} aria-current="page"{% endif %}><span class="tab-new-mark">{{ icon("new", 24) }}</span><span class="sr-only">{{ _("New entry") }}</span></a>
+  <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="page"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
+  <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="page"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span></a>
+</nav>
 </body>
 </html>

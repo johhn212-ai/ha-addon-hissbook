@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.47\n"
+"Project-Id-Version: HerpKeeper 0.0.48\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-09-29 06:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1008,22 +1008,25 @@ msgid ""
 "on."
 msgstr ""
 
+msgid "Skip to content"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
 msgid "Animals"
-msgstr ""
-
-msgid "Housing"
-msgstr ""
-
-msgid "Upkeep"
-msgstr ""
-
-msgid "Reminders"
 msgstr ""
 
 msgid "Feeders"
 msgstr ""
 
-msgid "Money"
+msgid "Reminders"
+msgstr ""
+
+msgid "Upkeep"
+msgstr ""
+
+msgid "Housing"
 msgstr ""
 
 msgid "Calculator"
@@ -1032,13 +1035,34 @@ msgstr ""
 msgid "Catalogue"
 msgstr ""
 
+msgid "Money"
+msgstr ""
+
+msgid "Your data"
+msgstr ""
+
+msgid "Main menu"
+msgstr ""
+
 msgid "Signed in as"
 msgstr ""
 
-msgid "Back to the overview"
+msgid "Find"
 msgstr ""
 
-msgid "Overview"
+msgid "Find an animal or a place, or scan a label"
+msgstr ""
+
+msgid "New entry"
+msgstr ""
+
+msgid "Quick menu"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Back to the overview"
 msgstr ""
 
 #, python-format
@@ -2313,9 +2337,6 @@ msgid "Take this expense out?"
 msgstr ""
 
 msgid "Nothing was spent in this season yet."
-msgstr ""
-
-msgid "Your data"
 msgstr ""
 
 msgid ""
@@ -4074,6 +4095,73 @@ msgid "Without a time it is due at the morning time set in the options."
 msgstr ""
 
 msgid "Save reminder"
+msgstr ""
+
+msgid ""
+"An identifier or a place's name opens it straight away; any other word "
+"searches the animals by identifier and name."
+msgstr ""
+
+msgid "Every part of HerpKeeper in one place."
+msgstr ""
+
+msgid "What is due today and what is out of range"
+msgstr ""
+
+msgid "Every animal with its records"
+msgstr ""
+
+msgid "Colonies and the stock of food animals"
+msgstr ""
+
+msgid "Two weeks of feedings against the stock"
+msgstr ""
+
+msgid "What is due and your own reminders"
+msgstr ""
+
+msgid "Parts that wear out: UVB tubes, filters, substrate"
+msgstr ""
+
+msgid "Rooms, cabinets, racks and boxes, drawn to scale"
+msgstr ""
+
+msgid "Pairings, clutches and incubation"
+msgstr ""
+
+msgid "The offspring a pairing can be expected to give"
+msgstr ""
+
+msgid "Species with their care sheets and climate"
+msgstr ""
+
+msgid "Plants rated for each species"
+msgstr ""
+
+msgid "Income against costs, season by season"
+msgstr ""
+
+msgid "Codes to print for the animals"
+msgstr ""
+
+msgid "Codes to print for the boxes and terrariums"
+msgstr ""
+
+msgid "Every table to download, and back"
+msgstr ""
+
+msgid "Every part of HerpKeeper"
+msgstr ""
+
+msgid ""
+"A feeding, a weight or a shed is written on the animal's page. Find the "
+"animal, or scan its label."
+msgstr ""
+
+msgid "Name, identifier or a scanned code"
+msgstr ""
+
+msgid "Add something"
 msgstr ""
 
 #, python-format

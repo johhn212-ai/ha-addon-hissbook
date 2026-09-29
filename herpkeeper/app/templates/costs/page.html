@@ -61,7 +61,7 @@
     <p class="muted small">{{ _("Feeders bought with a price on the feeder screen are counted here already. Do not write the same batch down again as food.") }}</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="expense">
     <h2>{{ _("Write an expense down") }}</h2>
     <form class="grid" method="post" action="{{ path('costs_add') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

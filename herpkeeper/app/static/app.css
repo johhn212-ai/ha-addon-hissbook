@@ -84,8 +84,6 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--body);
@@ -104,24 +102,126 @@ h3 { font-size: 1.05rem; }
 
 a { color: var(--sand); }
 
-/* Shell */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap);
-  padding: 0.75rem var(--gap);
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+/* Shell
+ *
+ * A side menu and the page beside it. The menu has its words on a wide
+ * screen, folds to a rail of icons when Home Assistant's own sidebar leaves
+ * less room, and on a phone gives way to a bar at the bottom within reach of
+ * a thumb: the four places a keeper goes every day and More for the rest.
+ */
+body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
 }
 
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--sand-solid);
+  color: var(--sand-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 0.75rem; }
+
+.glyph { flex-shrink: 0; }
+
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--display);
   color: inherit;
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
 }
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-small);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jade);
+  color: var(--bg);
+}
+
+.sidenav {
+  position: sticky;
+  top: 0;
+  width: 15rem;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 0.75rem;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.sidenav .brand { padding: 0.2rem 0.6rem 1rem; }
+
+.sidenav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.5rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.sidenav-list + .sidenav-list {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.sidenav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-small);
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.sidenav-link:hover { background: var(--raised); color: var(--fg); }
+
+.sidenav-link[aria-current="page"],
+.tab[aria-current="page"],
+.new-entry[aria-current="page"] {
+  color: var(--jade);
+  font-weight: 600;
+}
+
+.sidenav-link[aria-current="page"] {
+  background: var(--raised);
+  background: color-mix(in srgb, var(--jade) 13%, transparent);
+}
+
+.sidenav-foot {
+  margin-top: auto;
+  padding: 0.75rem 0.6rem 0;
+  display: grid;
+  gap: 0.15rem;
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+}
+
+.sidenav-foot .version { font-family: var(--mono); }
 
 .user {
   color: var(--fg-muted);
@@ -130,6 +230,76 @@ a { color: var(--sand); }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.page {
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem var(--gap);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .brand-compact,
+.topbar .find-link { display: none; }
+
+.find { flex: 1; min-width: 0; max-width: 34rem; }
+
+.find-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg-muted);
+}
+
+.find-box:focus-within { border-color: var(--jade); outline: 2px solid var(--jade); outline-offset: -1px; }
+
+.find-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.find-box-large { min-height: 52px; font-size: 1.05rem; }
+
+.find-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.find-panel .find-box { flex: 1 1 16rem; }
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.new-entry { gap: 0.45rem; margin-left: auto; white-space: nowrap; }
+.new-entry[aria-current="page"] { color: var(--sand-ink); }
 
 .content {
   flex: 1;
@@ -145,7 +315,12 @@ a { color: var(--sand); }
   align-content: start;
 }
 
+.content:focus { outline: none; }
+
+/* The version is at the foot of the side menu; the page repeats it only
+   where that menu is not shown. */
 .footer {
+  display: none;
   padding: 0.75rem var(--gap);
   color: var(--fg-muted);
   font-size: 0.8rem;
@@ -153,35 +328,129 @@ a { color: var(--sand); }
   font-family: var(--mono);
 }
 
-/* The menu grew a fifth entry and stopped fitting a phone. It scrolls sideways
-   rather than wrapping, so the bar stays one line high and the brand does not
-   jump down the screen. */
-.nav {
+.tabbar { display: none; }
+
+/* Tiles: More and New entry. */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+/* The forms to add something: short names, so two to a row even on a phone
+   and never more than four, the icon above the name. */
+.tile-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(max(9.5rem, calc((100% - 2.25rem) / 4)), 1fr));
+}
+.tile-grid-compact .tile { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+
+.tile {
   display: flex;
-  gap: 1rem;
-  margin-right: auto;
-  margin-left: 1.5rem;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.nav::-webkit-scrollbar { display: none; }
-.nav a { white-space: nowrap; }
-
-@media (max-width: 34rem) {
-  .topbar { gap: 0.75rem; padding-left: 0.875rem; padding-right: 0.875rem; }
-  .nav { margin-left: 0.875rem; gap: 0.875rem; }
-}
-
-.nav a {
-  color: var(--fg-muted);
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
   text-decoration: none;
-  font-size: 0.925rem;
 }
 
-.nav a:hover { color: var(--fg); }
+.tile:hover { border-color: var(--fg-muted); }
+
+.tile-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-small);
+  background: var(--raised);
+  color: var(--jade);
+}
+
+.tile-text { display: grid; gap: 0.1rem; min-width: 0; }
+.tile-title { font-weight: 600; }
+.tile-blurb { color: var(--fg-muted); font-size: 0.85rem; line-height: 1.35; }
+
+/* A rail of icons: the words stay for screen readers and in the tooltip. */
+@media (max-width: 72rem) {
+  .sidenav { width: 4.5rem; padding-left: 0.6rem; padding-right: 0.6rem; align-items: center; }
+  .sidenav .brand { padding: 0.2rem 0 1rem; }
+  .sidenav-list { width: 100%; }
+  .sidenav-link { justify-content: center; padding: 0; }
+  .sidenav .brand-name,
+  .sidenav-label,
+  .sidenav-foot .user {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sidenav-foot { padding: 0.75rem 0 0; text-align: center; font-size: 0.65rem; }
+}
+
+/* A phone: the bar at the bottom instead of the side menu. */
+@media (max-width: 48rem) {
+  body { display: block; }
+  .sidenav { display: none; }
+  .page { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+  .topbar { padding: 0.55rem 0.875rem; }
+  .topbar .brand-compact { display: inline-flex; margin-right: auto; }
+  .brand-compact .brand-mark { width: 1.85rem; height: 1.85rem; }
+  .topbar .find,
+  .topbar .new-entry { display: none; }
+  .topbar .find-link { display: inline-flex; }
+  .footer { display: block; }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    padding: 0.35rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 52px;
+    color: var(--fg-muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow: hidden;
+  }
+
+  .tab > span:not(.tab-new-mark) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .tab-new-mark {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-top: -1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: var(--sand-solid);
+    color: var(--sand-ink);
+    box-shadow: 0 0 0 4px var(--surface);
+  }
+}
 
 /* Panels and headings */
 .panel {
@@ -945,7 +1214,9 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .scan .field { flex: 1 1 14rem; }
 
 @media print {
-  .no-print, .topbar, .footer { display: none !important; }
+  .no-print, .skip-link, .sidenav, .topbar, .tabbar, .footer { display: none !important; }
+  body { display: block; }
+  .page { min-height: 0; padding-bottom: 0; }
   .content { width: auto; padding: 0; }
   .label-sheet { gap: 2mm; }
   .label { border-color: #999; }

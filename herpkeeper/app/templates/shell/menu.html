@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}{{ _("More") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("More") }}</h1>
+    <p class="muted">{{ _("Every part of HerpKeeper in one place.") }}</p>
+  </div>
+</div>
+
+{% set tiles = [
+  (path('index'), "home", _("Overview"), _("What is due today and what is out of range")),
+  (path('animals_list'), "animals", _("Animals"), _("Every animal with its records")),
+  (path('feeders_stock'), "feeders", _("Feeders"), _("Colonies and the stock of food animals")),
+  (path('feeders_plan'), "plan", _("Feed plan"), _("Two weeks of feedings against the stock")),
+  (path('reminders_list'), "reminders", _("Reminders"), _("What is due and your own reminders")),
+  (path('upkeep_list'), "upkeep", _("Upkeep"), _("Parts that wear out: UVB tubes, filters, substrate")),
+  (path('housing_list'), "housing", _("Housing"), _("Rooms, cabinets, racks and boxes, drawn to scale")),
+  (path('breeding_season'), "breeding", _("Breeding season"), _("Pairings, clutches and incubation")),
+  (path('genetics_calculator'), "genetics", _("Calculator"), _("The offspring a pairing can be expected to give")),
+  (path('catalogue_list'), "catalogue", _("Catalogue"), _("Species with their care sheets and climate")),
+  (path('catalogue_plants'), "plants", _("Plants"), _("Plants rated for each species")),
+  (path('costs_page'), "money", _("Money"), _("Income against costs, season by season")),
+  (path('labels_sheet'), "labels", _("Labels"), _("Codes to print for the animals")),
+  (path('place_labels_sheet'), "labels", _("Labels of places"), _("Codes to print for the boxes and terrariums")),
+  (path('data_page'), "data", _("Your data"), _("Every table to download, and back")),
+] %}
+<nav class="tile-grid" aria-label="{{ _('Every part of HerpKeeper') }}">
+  {% for href, glyph, title, blurb in tiles %}
+  <a class="tile" href="{{ href }}">
+    <span class="tile-mark">{{ icon(glyph, 22) }}</span>
+    <span class="tile-text">
+      <span class="tile-title">{{ title }}</span>
+      <span class="tile-blurb">{{ blurb }}</span>
+    </span>
+  </a>
+  {% endfor %}
+</nav>
+{% endblock %}
