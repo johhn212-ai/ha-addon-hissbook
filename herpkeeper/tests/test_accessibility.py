@@ -88,6 +88,8 @@ def test_every_text_is_readable_on_every_ground_in_every_palette(look: tuple[str
     for ground in ("bg", "surface", "raised"):
         assert _contrast(tokens["amber"], tokens[ground]) >= 3, ground
     assert tokens["amber"] not in (tokens["jade"], tokens["rust"])
+    # A badge such as "Running low" sets the ground's colour on amber.
+    assert _contrast(tokens["surface"], tokens["amber"]) >= 4.5
 
 
 @pytest.mark.parametrize(

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "partials/species_photo.html" as photo with context %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
 
 {# Two columns and three, not five: the panel is read on a phone in front of the
    rack, and there is no room there for a table that has to scroll sideways.
@@ -8,6 +9,7 @@
 {% block title %}{{ _("Catalogue") }} · HerpKeeper{% endblock %}
 
 {% block content %}
+{{ tabs.catalogue_tabs("species") }}
 <div class="page-head">
   <div>
     <h1>{{ _("Catalogue") }}</h1>
@@ -80,99 +82,4 @@
   {% endif %}
 </section>
 
-<section class="panel">
-  <div class="panel-head">
-    <h2>{{ _("Kept as food") }}</h2>
-    <a class="button ghost" href="{{ path('catalogue_feeder_new') }}">{{ _("Add a feeder species") }}</a>
-  </div>
-  {% if feeders %}
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Species name") }}</th>
-        <th scope="col">{{ _("Colonies") }}</th>
-        <th scope="col">{{ _("Change it") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for entry in feeders %}
-      <tr>
-        <td>
-          {{ local_text(entry.species.name_i18n) }}
-          {% if entry.species.latin %}<span class="muted latin">{{ entry.species.latin }}</span>{% endif %}
-          <br>
-          <span class="chip small">{{ feeder_kind_label(entry.species.kind) }}</span>
-        </td>
-        <td><span class="uid">{{ entry.colonies }}</span></td>
-        <td>
-          <a href="{{ path('catalogue_feeder_edit', species_id=entry.species.id) }}">{{ _("Change") }}</a>
-          {% if entry.removable %}
-          <form method="post" action="{{ path('catalogue_feeder_delete', species_id=entry.species.id) }}"
-                onsubmit='return confirm({{ _("Take this feeder species away for good?") | tojson }})'>
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button class="link danger" type="submit">{{ _("Take this feeder species away") }}</button>
-          </form>
-          {% endif %}
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% else %}
-  <p class="muted">{{ _("Nothing is kept as food yet.") }}</p>
-  {% endif %}
-</section>
-
-<section class="panel" id="plants">
-  <div class="panel-head">
-    <h2>{{ _("Plants") }}</h2>
-    <a class="button ghost" href="{{ path('catalogue_plants') }}">{{ _("Open the plants") }}</a>
-  </div>
-  <p class="muted">{{ _("What a plant-eating animal can be fed, and what must not grow where it lives.") }}</p>
-  <p>
-    <span class="muted">{% trans count=plant_count %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</span>
-    {% if poisonous_count %}<a class="link" href="{{ path('catalogue_plants') }}#poisonous">{% trans count=poisonous_count %}{{ count }} poisonous plant to keep out of a pen{% pluralize %}{{ count }} poisonous plants to keep out of a pen{% endtrans %}</a>{% endif %}
-  </p>
-</section>
-
-<section class="panel" id="substrates">
-  <div class="panel-head">
-    <h2>{{ _("Substrates") }}</h2>
-    <a class="button ghost" href="{{ path('catalogue_substrate_new') }}">{{ _("Add a substrate") }}</a>
-  </div>
-  <p class="muted">{{ _("A substrate rated for every species says so here; the rest are rated on each species' card.") }}</p>
-  {% if substrates %}
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Substrate") }}</th>
-        <th scope="col">{{ _("Change it") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for entry in substrates %}
-      <tr>
-        <td>
-          {{ local_text(entry.substrate.name_i18n) }}
-          {% if entry.substrate.default_rating %}
-          <span class="chip small{% if entry.substrate.default_rating.value == 'never' %} warn-high{% endif %}">{{ _("For every species: %(rating)s", rating=substrate_rating_label(entry.substrate.default_rating)|lower) }}</span>
-          {% endif %}
-          {% if entry.used %}<span class="muted">· {% trans count=entry.used %}in {{ count }} place{% pluralize %}in {{ count }} places{% endtrans %}</span>{% endif %}
-        </td>
-        <td>
-          <a href="{{ path('catalogue_substrate_edit', substrate_id=entry.substrate.id) }}">{{ _("Change") }}</a>
-          {% if entry.removable %}
-          <form method="post" action="{{ path('catalogue_substrate_delete', substrate_id=entry.substrate.id) }}"
-                onsubmit='return confirm({{ _("Take this substrate away for good?") | tojson }})'>
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button class="link danger" type="submit">{{ _("Take this substrate away") }}</button>
-          </form>
-          {% endif %}
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% endif %}
-</section>
 {% endblock %}

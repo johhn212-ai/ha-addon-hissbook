@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "partials/species_photo.html" as photo with context %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
 
 {# Units that read the same in both languages are written out rather than sent
    through the catalogue, which would add a message for every one of them and
@@ -33,8 +34,9 @@
 {% block title %}{{ local_text(species.name_i18n) }} · HerpKeeper{% endblock %}
 
 {% block content %}
+{{ tabs.catalogue_tabs("species") }}
 <p class="crumb">
-  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <a href="{{ path('catalogue_list') }}">{{ _("Kept species") }}</a>
   <span class="sep">›</span>
   {{ local_text(species.name_i18n) }}
 </p>

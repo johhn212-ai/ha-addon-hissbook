@@ -19,6 +19,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
+from app import catalogue_views as views
 from app import diet, plants, substrates
 from app import species as service
 from app import species_forms as forms
@@ -186,9 +187,9 @@ def _filter_link(request: Request, group: str | None, mine: bool, query: str) ->
 
 @router.get("", response_class=HTMLResponse, name="catalogue_list")
 async def catalogue(request: Request, session: SessionDep) -> Response:
-    """Show every species the add-on knows, kept and kept as food.
+    """Show the kept species, the first part of the catalogue.
 
-    The kept species are cards to be browsed: narrowed by group, by what the
+    The species are cards to be browsed: narrowed by group, by what the
     keeper actually has now and by a name typed with or without accents. The
     filters are plain links and a plain form, so they work without a script
     and a filtered screen can be bookmarked.
@@ -226,10 +227,6 @@ async def catalogue(request: Request, session: SessionDep) -> Response:
             ],
             "all_link": _filter_link(request, None, mine, query),
             "mine_link": _filter_link(request, group.value if group else None, not mine, query),
-            "feeders": service.feeder_listing(session),
-            "substrates": substrates.listing(session),
-            "plant_count": len(plants.every(session)),
-            "poisonous_count": len(plants.poisonous(session)),
         },
     )
 
@@ -316,7 +313,7 @@ async def create_feeder(request: Request, session: SessionDep) -> Response:
     session.add(feeder)
     session.commit()
     _LOGGER.info("Wrote down the feeder species %s", feeder.code)
-    target = request.url_for("catalogue_list").path
+    target = request.url_for("catalogue_feeder", species_id=feeder.id).path
     return RedirectResponse(f"{target}?created=1", status_code=HTTPStatus.SEE_OTHER)
 
 
@@ -372,7 +369,7 @@ async def save_feeder(request: Request, session: SessionDep, species_id: int) ->
     service.mark_customised(feeder)
     session.commit()
     _LOGGER.info("Saved the feeder species %s", feeder.code)
-    target = request.url_for("catalogue_list").path
+    target = request.url_for("catalogue_feeder", species_id=feeder.id).path
     return RedirectResponse(f"{target}?saved=1", status_code=HTTPStatus.SEE_OTHER)
 
 
@@ -385,8 +382,70 @@ async def delete_feeder(request: Request, session: SessionDep, species_id: int) 
         raise HTTPException(status_code=HTTPStatus.CONFLICT)
     session.commit()
     _LOGGER.info("Removed the feeder species %s", species_id)
-    target = request.url_for("catalogue_list").path
+    target = request.url_for("catalogue_feeders").path
     return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/feeders/{species_id}", response_class=HTMLResponse, name="catalogue_feeder")
+async def feeder_card(request: Request, session: SessionDep, species_id: int) -> Response:
+    """Show everything the add-on knows about one feeder species.
+
+    Its sizes with their ages and weights, what is in stock of each now, the
+    colonies that keep it and which kept species eat its food group, by how
+    much of their food it should be.
+    """
+    feeder = _feeder_or_404(session, species_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/feeder.html",
+        context={
+            "card": views.feeder_card(session, feeder),
+            "roles": views.ROLES,
+            "created": request.query_params.get("created") == "1",
+            "saved": request.query_params.get("saved") == "1",
+        },
+    )
+
+
+@router.get("/feeders", response_class=HTMLResponse, name="catalogue_feeders")
+async def feeder_list(request: Request, session: SessionDep) -> Response:
+    """Show every species kept as food, with its stock."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/feeders.html",
+        context={
+            "summaries": views.feeder_summaries(session),
+            "removed": request.query_params.get("removed") == "1",
+        },
+    )
+
+
+@router.get("/substrates", response_class=HTMLResponse, name="catalogue_substrates")
+async def substrate_list(request: Request, session: SessionDep) -> Response:
+    """Show every substrate with how the species rate it and where it lies."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/substrates.html",
+        context={
+            "summaries": views.substrate_summaries(session),
+            "ratings": views.RATINGS,
+            "removed": request.query_params.get("removed") == "1",
+        },
+    )
+
+
+@router.get("/food", response_class=HTMLResponse, name="catalogue_food")
+async def food(request: Request, session: SessionDep) -> Response:
+    """Show every food group and which species eat it, by how much."""
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/food.html",
+        context={
+            "overview": views.food_overview(session),
+            "roles": views.ROLES,
+            "plant_groups": views.plant_groups(),
+        },
+    )
 
 
 @router.get("/{species_id}", response_class=HTMLResponse, name="catalogue_species")
@@ -540,10 +599,9 @@ def _substrate_page(
     )
 
 
-def _to_substrates(request: Request, **params: int) -> RedirectResponse:
-    target = request.url_for("catalogue_list").path
-    query = "&".join(f"{key}={value}" for key, value in params.items())
-    return RedirectResponse(f"{target}?{query}#substrates", status_code=HTTPStatus.SEE_OTHER)
+def _to_substrate(request: Request, substrate: Substrate, flag: str) -> RedirectResponse:
+    target = request.url_for("catalogue_substrate", substrate_id=substrate.id).path
+    return RedirectResponse(f"{target}?{flag}=1", status_code=HTTPStatus.SEE_OTHER)
 
 
 @router.get("/substrates/new", response_class=HTMLResponse, name="catalogue_substrate_new")
@@ -564,7 +622,23 @@ async def create_substrate(request: Request, session: SessionDep) -> Response:
     session.add(substrate)
     session.commit()
     _LOGGER.info("Wrote down the substrate %s", substrate.code)
-    return _to_substrates(request, created=1)
+    return _to_substrate(request, substrate, "created")
+
+
+@router.get("/substrates/{substrate_id}", response_class=HTMLResponse, name="catalogue_substrate")
+async def substrate_card(request: Request, session: SessionDep, substrate_id: int) -> Response:
+    """Show one substrate: which species rate it how, and the places it lies in."""
+    substrate = _substrate_or_404(session, substrate_id)
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="catalogue/substrate.html",
+        context={
+            "card": views.substrate_card(session, substrate),
+            "ratings": views.RATINGS,
+            "created": request.query_params.get("created") == "1",
+            "saved": request.query_params.get("saved") == "1",
+        },
+    )
 
 
 @router.get(
@@ -594,7 +668,7 @@ async def save_substrate(request: Request, session: SessionDep, substrate_id: in
     substrates.write_substrate(substrate, form, get_language())
     session.commit()
     _LOGGER.info("Saved the substrate %s", substrate.code)
-    return _to_substrates(request, saved=1)
+    return _to_substrate(request, substrate, "saved")
 
 
 @router.post("/substrates/{substrate_id}/delete", name="catalogue_substrate_delete")
@@ -606,7 +680,8 @@ async def delete_substrate(request: Request, session: SessionDep, substrate_id: 
         raise HTTPException(status_code=HTTPStatus.CONFLICT)
     session.commit()
     _LOGGER.info("Removed the substrate %s", substrate_id)
-    return _to_substrates(request, removed=1)
+    target = request.url_for("catalogue_substrates").path
+    return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)
 
 
 @router.get("/{species_id}/substrates", response_class=HTMLResponse, name="catalogue_ratings")

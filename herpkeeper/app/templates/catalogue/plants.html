@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "partials/species_photo.html" as photo with context %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
 
 {% block title %}{{ _("Plants") }} · HerpKeeper{% endblock %}
 
@@ -25,11 +26,7 @@
   {% if entry.plant.photo %}<p class="muted credit">{{ photo.credit(entry.plant.photo) }}</p>{% endif %}
 </li>
 {% endmacro %}
-<p class="crumb">
-  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
-  <span class="sep">›</span>
-  {{ _("Plants") }}
-</p>
+{{ tabs.catalogue_tabs("plants") }}
 
 <div class="page-head">
   <div>
@@ -48,7 +45,7 @@
 {% endif %}
 
 {% for shelf in shelves %}
-<section class="panel">
+<section class="panel" id="plants-{{ shelf.group.value }}">
   <div class="panel-head">
     <h2>{{ food_group_label(shelf.group) }}</h2>
     <span class="muted">{% trans count=shelf.entries|length %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</span>

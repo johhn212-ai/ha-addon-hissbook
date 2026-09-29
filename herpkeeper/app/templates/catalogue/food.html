@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ _("Food") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+{{ tabs.catalogue_tabs("food") }}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Food") }}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("Every group of food a menu is written in, which species eat it and how much of their food it should be. A menu is changed on the species' card.") }}</span>
+    </p>
+  </div>
+</div>
+
+{% if overview.unwritten %}
+<p class="lead">
+  {% trans count=overview.unwritten|length %}{{ count }} species has no menu yet, so the feed form offers it everything:{% pluralize %}{{ count }} species have no menu yet, so the feed form offers them everything:{% endtrans %}
+  {% for species in overview.unwritten %}<a href="{{ path('catalogue_diet', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+</p>
+{% endif %}
+
+<div class="species-data">
+  {% for shelf in overview.shelves %}
+  <section class="panel food-shelf" id="food-{{ shelf.group.value }}">
+    <div class="panel-head">
+      <h2>{{ food_group_label(shelf.group) }}</h2>
+      {% if shelf.plants and shelf.group in plant_groups %}
+      <a class="link" href="{{ path('catalogue_plants') }}#plants-{{ shelf.group.value }}">{% trans count=shelf.plants %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</a>
+      {% endif %}
+    </div>
+    {% if shelf.roles %}
+    <dl class="eaters">
+      {% for role in roles %}
+      {% set members = shelf.of(role) %}
+      {% if members %}
+      <div class="eaters-row">
+        <dt><span class="chip small{% if role.value == 'never' %} warn-low{% endif %}">{{ diet_role_label(role) }}</span></dt>
+        <dd>{% for species in members %}<a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </dl>
+    {% else %}
+    <p class="muted">{{ _("No menu names this group yet.") }}</p>
+    {% endif %}
+    {% if shelf.feeders %}
+    <p class="food-feeders">
+      <span class="muted">{{ _("Feeder animals") }}:</span>
+      {% for feeder in shelf.feeders %}<a href="{{ path('catalogue_feeder', species_id=feeder.id) }}">{{ local_text(feeder.name_i18n) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    </p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

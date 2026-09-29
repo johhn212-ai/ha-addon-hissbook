@@ -4,8 +4,6 @@
 
 {% block content %}
 <p class="crumb">
-  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
-  <span class="sep">›</span>
   <a href="{{ path('catalogue_plants') }}">{{ _("Plants") }}</a>
   <span class="sep">›</span>
   {% if plant %}<a href="{{ path('catalogue_plant', plant_id=plant.id) }}">{{ local_text(plant.name_i18n) }}</a>{% else %}{{ _("Add a plant") }}{% endif %}

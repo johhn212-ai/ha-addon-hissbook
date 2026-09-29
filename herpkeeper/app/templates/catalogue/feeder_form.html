@@ -4,9 +4,9 @@
 
 {% block content %}
 <p class="crumb">
-  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <a href="{{ path('catalogue_feeders') }}">{{ _("Feeder animals") }}</a>
   <span class="sep">›</span>
-  {% if feeder %}{{ local_text(feeder.name_i18n) }}{% else %}{{ _("Add a feeder species") }}{% endif %}
+  {% if feeder %}<a href="{{ path('catalogue_feeder', species_id=feeder.id) }}">{{ local_text(feeder.name_i18n) }}</a>{% else %}{{ _("Add a feeder species") }}{% endif %}
 </p>
 
 <div class="page-head">
@@ -79,7 +79,7 @@
     {% endif %}
     <div class="form-actions">
       <button class="button" type="submit">{{ _("Save") }}</button>
-      <a class="button ghost" href="{{ path('catalogue_list') }}">{{ _("Leave it") }}</a>
+      <a class="button ghost" href="{% if feeder %}{{ path('catalogue_feeder', species_id=feeder.id) }}{% else %}{{ path('catalogue_feeders') }}{% endif %}">{{ _("Leave it") }}</a>
     </div>
   </section>
 </form>

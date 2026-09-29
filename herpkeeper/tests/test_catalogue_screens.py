@@ -46,11 +46,12 @@ def _id(code: str) -> int:
 def test_the_catalogue_lists_what_is_kept_and_what_is_fed(build_client: ClientFactory) -> None:
     with build_client(ENGLISH) as client:
         page = client.get("/catalogue")
+        food = client.get("/catalogue/feeders")
 
     assert page.status_code == HTTPStatus.OK
     assert "Ball python" in page.text
     assert "Python regius" in page.text
-    assert "Natal multimammate mouse" in page.text
+    assert "Natal multimammate mouse" in food.text
 
 
 def test_the_catalogue_is_czech_when_asked_in_czech(build_client: ClientFactory) -> None:
