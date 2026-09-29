@@ -269,6 +269,10 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
 | `ha_entities` | Publish the collection's needs as entities in Home Assistant, default on |
 
+## Catalogue
+
+The **Catalogue** shows every kept species as a card with its photograph, its group, how experienced a keeper it wants and whether it is protected; a badge says how many you keep. Narrow it by group, to **Only what I keep** (living animals, not sold ones), or by a name — the Czech or English name, the Latin one or the code, typed with or without accents. The plants are cards too, and the poisonous ones are marked. Every photograph carries its author and licence.
+
 ## Selling an animal
 
 The **Sale** panel on an animal's card takes a sale one step at a time. **Offer for sale** with an asking price and where it is offered sets the status to for sale and writes an advert from the records — species, morph, sex, when it hatched, its last weight, how its last five feeds went, its parents, the price in your currency and its code — ready to copy. **Reserve** holds it for a buyer, with a contact and a deposit if you took one. **Record the sale** closes it with the price paid and the day, which cannot be before the animal's last move; the animal leaves its place, and the move is written down as a sale. Once the sale is closed, **Forget the buyer** clears the buyer's name and contact for good; the price, the day and the channel stay. **Take off sale** returns an offered animal to the collection as a holdback.

@@ -8,7 +8,7 @@ import httpx2
 from sqlalchemy import select
 
 from app.db import session_scope
-from app.enums import ColonyKind, RecordSource
+from app.enums import AnimalStatus, ColonyKind, RecordSource, Sex
 from app.ingress import CSRF_COOKIE
 from app.models import Animal, Colony, FeederSpecies, Species
 from tests.conftest import ClientFactory
@@ -313,3 +313,72 @@ def test_a_feeder_species_a_colony_keeps_cannot_be_taken_away(
     assert response.status_code == HTTPStatus.CONFLICT
     with session_scope() as session:
         assert session.get(FeederSpecies, feeder_id) is not None
+
+
+def _kept_python() -> None:
+    with session_scope() as session:
+        species = session.scalar(select(Species).where(Species.code == "python_regius"))
+        assert species is not None
+        session.add(Animal(uid="CT-0001", species_id=species.id, sex=Sex.FEMALE))
+
+
+def test_the_catalogue_is_a_grid_of_cards(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        page = client.get("/catalogue")
+
+    assert 'class="species-cards"' in page.text
+    assert page.text.count('class="species-card"') >= 21
+
+
+def test_the_catalogue_narrows_to_one_group(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        page = client.get("/catalogue?group=tortoise")
+
+    assert "Testudo hermanni" in page.text
+    assert "Python regius" not in page.text
+    assert 'aria-current="true">Tortoise' in page.text
+
+
+def test_the_catalogue_shows_only_what_is_kept(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        _kept_python()
+        page = client.get("/catalogue?mine=1")
+
+    assert "Python regius" in page.text
+    assert "Testudo hermanni" not in page.text
+    assert "1 kept" in page.text
+
+
+def test_a_sold_animal_is_not_kept(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            species = session.scalar(select(Species).where(Species.code == "python_regius"))
+            assert species is not None
+            session.add(
+                Animal(
+                    uid="CT-0002",
+                    species_id=species.id,
+                    sex=Sex.MALE,
+                    status=AnimalStatus.SOLD,
+                )
+            )
+        page = client.get("/catalogue?mine=1")
+
+    assert "Python regius" not in page.text
+    assert "Nothing in the catalogue matches" in page.text
+
+
+def test_the_catalogue_finds_a_name_typed_without_accents(build_client: ClientFactory) -> None:
+    with build_client(CZECH) as client:
+        page = client.get("/catalogue?q=zelva+zelenava")
+
+    assert "Testudo hermanni" in page.text
+    assert "Python regius" not in page.text
+
+
+def test_an_unknown_group_shows_everything(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        page = client.get("/catalogue?group=dragon")
+
+    assert page.status_code == 200
+    assert "Python regius" in page.text

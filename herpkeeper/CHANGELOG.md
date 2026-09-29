@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.0.44
+
+**Česky**
+
+- **Katalog jako karty s fotkami.** Každý druh má kartu s fotkou, skupinou,
+  potřebnou zkušeností a ochranou (CITES, příloha EU); odznak ukazuje, kolik
+  jich chováte. Filtr podle skupiny, „Jen co chovám“ (živá, neprodaná zvířata)
+  a hledání podle českého i anglického názvu, latinského názvu nebo kódu –
+  s diakritikou i bez ní („zelva“ najde želvy). Filtry jsou obyčejné odkazy,
+  dají se uložit do záložek.
+- **Rostliny jako karty**, jedovaté s výrazným označením. U každé fotky je
+  autor s odkazem a licence.
+- Na telefonu dvě karty vedle sebe, filtry se posouvají do strany.
+
+**English**
+
+- **The catalogue as photo cards.** Every species has a card with its photo,
+  group, the experience it asks for and its protection (CITES, EU annex); a
+  badge shows how many you keep. Filter by group, by "Only what I keep" (living
+  animals, not sold ones), and search by the Czech or English name, the Latin
+  name or the code, with or without accents. The filters are plain links and
+  can be bookmarked.
+- **Plants as cards**, the poisonous ones clearly marked. Every photo carries
+  its author, linked, and its licence.
+- On a phone two cards sit side by side and the filters scroll sideways.
+
 ## 0.0.43
 
 **Česky**

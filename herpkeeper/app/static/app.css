@@ -1207,3 +1207,98 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .money-card.loss .money-figure { color: var(--rose); }
 .table .num { text-align: right; white-space: nowrap; }
 .table tfoot th { border-top: 1px solid var(--line); padding-top: 0.5rem; }
+
+/* The catalogue as cards: a photograph, the name a keeper uses, the Latin one,
+   and the few facts that decide whether to read on. Filters are chips a thumb
+   can hit; the whole card is the link. */
+.filter-bar { display: flex; gap: 0.5rem; margin: 0.25rem 0 0.75rem; }
+.filter-bar .field { flex: 1 1 auto; min-width: 0; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.filter-chips .chip.toggle { padding: 0.35rem 0.8rem; font-size: 0.8rem; border: 1px solid var(--line); }
+.filter-chips .chip.toggle.mine { border-style: dashed; }
+
+.species-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+}
+
+.species-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.species-card:has(.species-card-link:hover),
+.species-card:has(.species-card-link:focus-visible) { border-color: var(--jade); transform: translateY(-1px); }
+
+.species-card-link { display: grid; align-content: start; color: var(--fg); text-decoration: none; }
+.species-card-link:focus-visible { outline: 2px solid var(--jade); outline-offset: -2px; }
+
+.species-card-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--raised);
+}
+
+.species-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.species-card-none {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+
+.species-card-kept {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sand-solid);
+  color: var(--sand-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.species-cards.compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.species-cards.compact .species-card-name { font-size: 0.95rem; }
+
+.species-card-kept.danger { background: var(--rose); color: var(--surface); }
+.species-card.poisonous { border-color: color-mix(in srgb, var(--rose) 45%, var(--line)); }
+
+.species-card-body { display: grid; gap: 0.2rem; padding: 0.75rem 0.9rem 0.9rem; min-width: 0; }
+.species-card-name { font-family: var(--display); font-size: 1.02rem; line-height: 1.25; }
+.species-card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+.species-card-tags .chip { white-space: normal; max-width: 100%; }
+.species-card-body > * { overflow-wrap: anywhere; }
+.species-card .credit { margin: 0; padding: 0 0.9rem 0.75rem; overflow-wrap: anywhere; }
+
+@media (max-width: 40rem) {
+  .species-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .species-card-body { padding: 0.55rem 0.6rem 0.65rem; }
+  .species-card-name { font-size: 0.92rem; }
+  .species-card .latin { font-size: 0.8rem; }
+  .species-card-tags .chip.small { font-size: 0.64rem; }
+  .species-card .credit { padding: 0 0.6rem 0.55rem; font-size: 0.62rem; }
+  .filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.2rem; }
+  .filter-chips::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-card { transition: none; }
+  .species-card:has(.species-card-link:hover) { transform: none; }
+}

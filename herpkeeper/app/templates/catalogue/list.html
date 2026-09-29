@@ -20,45 +20,61 @@
   </div>
 </div>
 
-<section class="panel">
+<section class="panel" id="kept">
   <div class="panel-head">
     <h2>{{ _("Kept animals") }}</h2>
     <span class="muted">{% trans count=entries|length %}{{ count }} species in the catalogue{% pluralize %}{{ count }} species in the catalogue{% endtrans %}</span>
   </div>
   {% if entries %}
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Species name") }}</th>
-        <th scope="col">{{ _("Protected") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for entry in entries %}
-      <tr>
-        <td>
-          <div class="with-thumb">
-            {{ photo.thumb(entry.species) }}
-            <div>
-              <a href="{{ path('catalogue_species', species_id=entry.species.id) }}">{{ local_text(entry.species.name_i18n) }}</a>
-              <span class="muted latin">{{ entry.species.latin }}</span>
-              <br>
-              <span class="chip small">{{ species_group_label(entry.species.group) }}</span>
-              {% if entry.species.experience %}<span class="muted">{{ experience_label(entry.species.experience) }}</span>{% endif %}
-              {% if entry.animals %}<span class="muted"> · {% trans count=entry.animals %}{{ count }} animal kept{% pluralize %}{{ count }} animals kept{% endtrans %}</span>{% endif %}
-              {% if entry.species.photo %}<div class="muted credit">{{ _("Photo:") }} {{ entry.species.photo.credit_line or entry.species.photo.author }}</div>{% endif %}
-            </div>
-          </div>
-        </td>
-        <td>
-          {% if entry.species.cites.value != 'none' %}<span class="chip small warn-low">{{ cites_label(entry.species.cites) }}</span>{% endif %}
-          {% if entry.species.eu_annex.value != 'none' %}<span class="chip small warn-low">{{ eu_annex_label(entry.species.eu_annex) }}</span>{% endif %}
-          {% if entry.species.cites.value == 'none' and entry.species.eu_annex.value == 'none' %}<span class="muted">{{ _("no") }}</span>{% endif %}
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <form class="filter-bar" method="get" action="{{ path('catalogue_list') }}#kept" role="search">
+    {% if group %}<input type="hidden" name="group" value="{{ group.value }}">{% endif %}
+    {% if mine %}<input type="hidden" name="mine" value="1">{% endif %}
+    <label class="sr-only" for="catalogue-search">{{ _("Search by name") }}</label>
+    <input class="field" id="catalogue-search" type="search" name="q" value="{{ query }}" maxlength="64"
+           placeholder="{{ _('Search by name, Latin name or code') }}">
+    <button class="button ghost" type="submit">{{ _("Search") }}</button>
+  </form>
+  <nav class="filter-chips" aria-label="{{ _('Narrow the catalogue') }}">
+    <a class="chip toggle{% if not group %} on{% endif %}" href="{{ all_link }}"{% if not group %} aria-current="true"{% endif %}>{{ _("All groups") }}</a>
+    {% for member, link in group_links %}
+    <a class="chip toggle{% if group == member %} on{% endif %}" href="{{ link }}"{% if group == member %} aria-current="true"{% endif %}>{{ species_group_label(member) }}</a>
+    {% endfor %}
+    <a class="chip toggle mine{% if mine %} on{% endif %}" href="{{ mine_link }}"{% if mine %} aria-current="true"{% endif %}>{{ _("Only what I keep") }}</a>
+  </nav>
+
+  {% if shown %}
+  <ul class="species-cards">
+    {% for entry in shown %}
+    {% set species = entry.species %}
+    {% set keeping = kept.get(species.id, 0) %}
+    <li class="species-card">
+      <a class="species-card-link" href="{{ path('catalogue_species', species_id=species.id) }}">
+        <span class="species-card-photo">
+          {% if species.photo %}
+          <img src="{{ static('species/' ~ species.photo.file) }}" alt="" loading="lazy">
+          {% else %}
+          <span class="species-card-none" aria-hidden="true">{{ local_text(species.name_i18n)[:1] }}</span>
+          {% endif %}
+          {% if keeping %}<span class="species-card-kept">{% trans count=keeping %}{{ count }} kept{% pluralize %}{{ count }} kept{% endtrans %}</span>{% endif %}
+        </span>
+        <span class="species-card-body">
+          <strong class="species-card-name">{{ local_text(species.name_i18n) }}</strong>
+          <span class="muted latin">{{ species.latin }}</span>
+          <span class="species-card-tags">
+            <span class="chip small">{{ species_group_label(species.group) }}</span>
+            {% if species.experience %}<span class="chip small">{{ experience_label(species.experience) }}</span>{% endif %}
+            {% if species.cites.value != 'none' %}<span class="chip small warn-low">{{ cites_label(species.cites) }}</span>{% endif %}
+            {% if species.eu_annex.value != 'none' %}<span class="chip small warn-low">{{ eu_annex_label(species.eu_annex) }}</span>{% endif %}
+          </span>
+        </span>
+      </a>
+      {% if species.photo %}<p class="muted credit">{{ photo.credit(species.photo) }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("Nothing in the catalogue matches. Try another group or name, or show all.") }} <a class="link" href="{{ path('catalogue_list') }}#kept">{{ _("Show all") }}</a></p>
+  {% endif %}
   {% else %}
   <p class="muted">{{ _("No species yet. Write the first one down and the animals can follow.") }}</p>
   {% endif %}

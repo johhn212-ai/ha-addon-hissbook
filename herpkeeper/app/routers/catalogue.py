@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from http import HTTPStatus
 from typing import Annotated, Any, Final
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
@@ -175,14 +176,56 @@ def _write(species: Species, form: forms.SpeciesForm, language: str) -> None:
     service.mark_customised(species)
 
 
+def _filter_link(request: Request, group: str | None, mine: bool, query: str) -> str:
+    """Return the catalogue's address with these filters, and only those set."""
+    params = {"group": group or "", "mine": "1" if mine else "", "q": query}
+    wanted = {key: value for key, value in params.items() if value}
+    target = request.url_for("catalogue_list").path
+    return f"{target}?{urlencode(wanted)}#kept" if wanted else f"{target}#kept"
+
+
 @router.get("", response_class=HTMLResponse, name="catalogue_list")
 async def catalogue(request: Request, session: SessionDep) -> Response:
-    """Show every species the add-on knows, kept and kept as food."""
+    """Show every species the add-on knows, kept and kept as food.
+
+    The kept species are cards to be browsed: narrowed by group, by what the
+    keeper actually has now and by a name typed with or without accents. The
+    filters are plain links and a plain form, so they work without a script
+    and a filtered screen can be bookmarked.
+    """
+    raw_group = request.query_params.get("group") or ""
+    try:
+        group = SpeciesGroup(raw_group) if raw_group else None
+    except ValueError:
+        group = None
+    mine = request.query_params.get("mine") == "1"
+    query = (request.query_params.get("q") or "").strip()[:64]
+
+    entries = service.listing(session)
+    kept = service.kept_counts(session)
+    present = [member for member in SpeciesGroup if any(e.species.group is member for e in entries)]
+    shown = [
+        entry
+        for entry in entries
+        if (group is None or entry.species.group is group)
+        and (not mine or kept.get(entry.species.id))
+        and service.matches(entry.species, query)
+    ]
     return _templates(request).TemplateResponse(
         request=request,
         name="catalogue/list.html",
         context={
-            "entries": service.listing(session),
+            "entries": entries,
+            "shown": shown,
+            "kept": kept,
+            "group": group,
+            "mine": mine,
+            "query": query,
+            "group_links": [
+                (member, _filter_link(request, member.value, mine, query)) for member in present
+            ],
+            "all_link": _filter_link(request, None, mine, query),
+            "mine_link": _filter_link(request, group.value if group else None, not mine, query),
             "feeders": service.feeder_listing(session),
             "substrates": substrates.listing(session),
             "plant_count": len(plants.every(session)),

@@ -21,13 +21,22 @@ otherwise.
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass
 from typing import Final
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.enums import CitesAppendix, EntityRole, EuAnnex, RecordSource, Season, SpeciesGroup
+from app.enums import (
+    AnimalStatus,
+    CitesAppendix,
+    EntityRole,
+    EuAnnex,
+    RecordSource,
+    Season,
+    SpeciesGroup,
+)
 from app.i18n import collation_key, local_text
 from app.models import (
     Animal,
@@ -283,6 +292,38 @@ def shipped(species: Species | FeederSpecies) -> bool:
     return species.source is RecordSource.BUILTIN and not species.customised
 
 
+def kept_counts(session: Session) -> dict[int, int]:
+    """Return how many animals of each species are in the collection now.
+
+    Sold, dead and removed animals are records, not animals kept; a species
+    with only those is not one the keeper keeps.
+    """
+    statement = (
+        select(Animal.species_id, func.count())
+        .where(
+            Animal.deleted_at.is_(None),
+            Animal.status.not_in([AnimalStatus.SOLD, AnimalStatus.DECEASED]),
+        )
+        .group_by(Animal.species_id)
+    )
+    return dict(session.execute(statement).all())
+
+
+def _folded(text: str) -> str:
+    """Return text without case or accents, so želva is found by typing zelva."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
+
+def matches(species: Species, query: str) -> bool:
+    """Whether a search finds this species by any of its names or its code."""
+    wanted = _folded(query.strip())
+    if not wanted:
+        return True
+    names = [species.latin or "", species.code or "", *(species.name_i18n or {}).values()]
+    return any(wanted in _folded(name) for name in names)
+
+
 __all__ = [
     "CARE_SECTIONS",
     "Entry",
@@ -295,9 +336,11 @@ __all__ = [
     "entry_of",
     "feeder_entry_of",
     "feeder_listing",
+    "kept_counts",
     "listed",
     "listing",
     "mark_customised",
+    "matches",
     "rules_of",
     "shipped",
     "sorted_by_name",
