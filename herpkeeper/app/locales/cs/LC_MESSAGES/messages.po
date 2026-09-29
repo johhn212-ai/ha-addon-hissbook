@@ -2858,9 +2858,6 @@ msgstr "Staré dávky"
 msgid "Feed this batch off before the fresher ones."
 msgstr "Zkrmte tuto dávku dřív než ty čerstvější."
 
-msgid "Warn below"
-msgstr "Upozornit pod"
-
 #, python-format
 msgid "%(low)s to %(high)s days old"
 msgstr "%(low)s až %(high)s dní"
@@ -2868,6 +2865,12 @@ msgstr "%(low)s až %(high)s dní"
 #, python-format
 msgid "%(low)s days old and older"
 msgstr "od %(low)s dní"
+
+msgid "Warn below"
+msgstr "Upozornit pod"
+
+msgid "Change when to warn"
+msgstr "Změnit, kdy upozornit"
 
 msgid "This species has no sizes yet."
 msgstr "Tento druh ještě nemá žádné velikosti."

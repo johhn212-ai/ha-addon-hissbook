@@ -1386,6 +1386,58 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .fact-late { border-color: var(--rose); }
 .fact-late dd:first-of-type { color: var(--rose); }
 
+/* Feeder stock: a card per species, a bar per size on the species' scale,
+   and a mark where the keeper wants to be warned. */
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.stock-card { display: grid; gap: 0.75rem; }
+.stock-card .panel-head h2 { margin: 0; }
+.stock-latin { margin: -0.5rem 0 0; font-size: 0.85rem; }
+.stock-levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.stock-level {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 0.75rem;
+  align-items: baseline;
+}
+.stock-name { min-width: 0; }
+.stock-name .muted { display: block; margin: 0; font-size: 0.78rem; }
+.stock-count { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+.stock-count .uid { font-size: 1.05rem; color: var(--fg); }
+.stock-threshold { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; }
+.level {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--raised);
+}
+.level-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--fill, 0) * 100%);
+  border-radius: inherit;
+  background: var(--jade);
+}
+.is-low .level-fill { background: var(--sand); }
+.is-negative .level-fill { background: var(--rose); }
+.level-mark {
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  left: calc(var(--mark, 0) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--fg-muted);
+}
+
 /* A link to a part of a page lands below the bar at the top, not under it. */
 .content [id] { scroll-margin-top: 5.5rem; }
 .with-thumb { display: flex; gap: 0.75rem; align-items: flex-start; }

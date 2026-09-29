@@ -48,66 +48,71 @@
 </section>
 {% endif %}
 
+{# One card per species: a bar per size on the species' own scale, the mark
+   on each bar where the keeper wants to be warned, and the thresholds
+   themselves folded away until they need changing. #}
+<div class="stock-grid">
 {% for block in blocks %}
-<section class="panel">
+{% set scale = block.scale %}
+<section class="panel stock-card">
   <div class="panel-head">
     <h2>{{ local_text(block.species.name_i18n) }}</h2>
-    <span class="muted">
-      {% if block.species.latin %}<span class="latin">{{ block.species.latin }}</span> · {% endif %}
-      {{ _("In stock") }}: <span class="uid">{{ block.total }}</span>
-    </span>
+    <span class="muted">{{ _("In stock") }}: <span class="uid">{{ block.total }}</span></span>
   </div>
+  {% if block.species.latin %}<p class="muted latin stock-latin">{{ block.species.latin }}</p>{% endif %}
   {% if block.sizes %}
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">{{ _("Prey size") }}</th>
-        <th scope="col">{{ _("In stock") }}</th>
-        <th scope="col">{{ _("Warn below") }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for size in block.sizes %}
-      <tr>
-        <td>
-          {{ local_text(size.item.name_i18n) }}
-          {% if size.item.age_from_days is not none %}
-          <span class="muted">
-            {% if size.item.age_to_days is not none %}
-            {{ _("%(low)s to %(high)s days old", low=size.item.age_from_days, high=size.item.age_to_days) }}
-            {% else %}
-            {{ _("%(low)s days old and older", low=size.item.age_from_days) }}
-            {% endif %}
-          </span>
+  <ul class="stock-levels">
+    {% for size in block.sizes %}
+    <li class="stock-level{% if size.negative %} is-negative{% elif size.low %} is-low{% endif %}">
+      <span class="stock-name">
+        {{ local_text(size.item.name_i18n) }}
+        {% if size.item.age_from_days is not none %}
+        <span class="muted">
+          {% if size.item.age_to_days is not none %}
+          {{ _("%(low)s to %(high)s days old", low=size.item.age_from_days, high=size.item.age_to_days) }}
+          {% else %}
+          {{ _("%(low)s days old and older", low=size.item.age_from_days) }}
           {% endif %}
-        </td>
-        <td>
-          <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
-          {% if size.negative %}
-          <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
-          {% elif size.low %}
-          <span class="chip small warn-low">{{ _("Running low") }}</span>
-          {% endif %}
-        </td>
-        <td>
-          <form method="post" action="{{ path('feeders_threshold') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <input type="hidden" name="item_id" value="{{ size.item.id }}">
-            <input class="field narrow" type="number" name="min_stock" min="0" step="1"
-                   value="{{ size.item.min_stock }}"
-                   aria-label="{{ _('Warn below') }}">
-            <button class="button ghost" type="submit">{{ _("Save") }}</button>
-          </form>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+        </span>
+        {% endif %}
+      </span>
+      <span class="stock-count">
+        <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
+        {% if size.negative %}
+        <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
+        {% elif size.low %}
+        <span class="chip small warn-low">{{ _("Running low") }}</span>
+        {% endif %}
+      </span>
+      <span class="level" style="--fill: {{ size.share(scale) }}; --mark: {{ size.mark(scale) }}" aria-hidden="true">
+        <span class="level-fill"></span>
+        {% if size.item.min_stock %}<span class="level-mark"></span>{% endif %}
+      </span>
+      {% if size.item.min_stock %}<span class="stock-threshold muted">{{ _("Warn below") }} {{ size.item.min_stock }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <details class="more">
+    <summary>{{ _("Change when to warn") }}</summary>
+    {% for size in block.sizes %}
+    <form class="tap-row" method="post" action="{{ path('feeders_threshold') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="item_id" value="{{ size.item.id }}">
+      <label class="field">
+        <span>{{ local_text(size.item.name_i18n) }} · {{ _("Warn below") }}</span>
+        <input type="number" name="min_stock" min="0" step="1" inputmode="numeric"
+               value="{{ size.item.min_stock }}">
+      </label>
+      <button class="button ghost" type="submit">{{ _("Save") }}</button>
+    </form>
+    {% endfor %}
+  </details>
   {% else %}
   <p class="muted">{{ _("This species has no sizes yet.") }}</p>
   {% endif %}
 </section>
 {% endfor %}
+</div>
 
 <section class="panel">
   <h2>{{ _("Colonies") }}</h2>
