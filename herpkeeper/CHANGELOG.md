@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.0.51
+
+**Česky**
+
+- **Karta zvířete začíná tím, co hledáte.** Nahoře je fotka zvířete (nebo
+  ilustrační foto druhu), jméno, morf, druh a stav. Pod nimi dlaždice:
+  - kdy naposledy žralo a kdy je další krmení (za X dní, dnes, nebo X dní po
+    termínu, zvýrazněné),
+  - poslední váha se změnou od předchozího vážení,
+  - poslední svlek,
+  - umístění s „Přesunout“.
+
+  Hned pod dlaždicemi je rychlý zápis. Genetika a údaje jsou níž.
+- Políčka rychlého zápisu (váha, poznámka) jsou přes celou šířku, dřív z nich
+  byla vidět jen pár znaků.
+- Oprava: všechny potvrzovací dotazy („Smazat tuto připomínku?“ a další) se
+  předávají skriptu jako řetězec, takže je nerozbije žádný znak v překladu.
+
+**English**
+
+- **An animal's page starts with what you open it for.** At the top are the
+  animal's photograph (or the species' picture, marked as such), name,
+  morph, species and status. Under them, tiles show:
+  - when it last ate and when the next feed is due (in X days, today, or X
+    days late, marked),
+  - the last weight with the change since the weighing before,
+  - the last shed,
+  - where it lives, with Move.
+
+  The quick log comes right after the tiles; genetics and details are lower
+  down.
+- The quick-log boxes (weight, note) take the whole width; before, only a few
+  characters of them showed.
+- Fix: every confirmation question ("Delete this reminder?" and the rest)
+  reaches the script as a string, so no character in a translation can
+  break it.
+
 ## 0.0.50
 
 **Česky**

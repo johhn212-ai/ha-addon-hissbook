@@ -30,7 +30,7 @@
       <button class="button" type="submit">{% if reminder.repeat_days %}{{ _("Done, next turn") }}{% else %}{{ _("Done") }}{% endif %}</button>
     </form>
     <form method="post" action="{{ path('reminders_delete', reminder_id=reminder.id) }}"
-          onsubmit="return confirm('{{ _("Delete this reminder?") }}')">
+          onsubmit='return confirm({{ _("Delete this reminder?") | tojson }})'>
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <button class="button ghost danger" type="submit">{{ _("Delete") }}</button>
     </form>

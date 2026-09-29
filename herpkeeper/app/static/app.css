@@ -1120,6 +1120,29 @@ body {
 .tap-row .field > input,
 .tap-row .field > select { max-width: 100%; }
 .tap-row .button { min-height: 44px; }
+/* A labelled box in a quick-log row: the label is the frame, its words sit on
+   top and the value is typed into the rest of it, so the box is as wide as
+   the frame rather than the few characters a bare input is by default. */
+.tap-row label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.75rem;
+}
+.tap-row label.field:focus-within { border-color: var(--jade); outline: 2px solid var(--jade); outline-offset: -1px; }
+.tap-row label.field > span { font-size: 0.75rem; color: var(--fg-muted); }
+.tap-row label.field > input,
+.tap-row label.field > select {
+  width: 100%;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
 
 .more > summary { cursor: pointer; color: var(--fg-muted); font-size: 0.85rem; padding: 0.35rem 0; }
 .more[open] { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
@@ -1316,6 +1339,52 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 /* Half a row is too narrow for a heading and its note side by side. */
 .species-data > .panel:not(.wide) .panel-head { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
 .species-data > .panel:not(.wide) .panel-head h2 { margin: 0; }
+
+/* An animal's page: its picture, name and line of facts, then the figures a
+   keeper opens the page for, then the quick log. */
+.animal-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "portrait body" "actions actions";
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+}
+@media (min-width: 48rem) {
+  .animal-hero { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "portrait body actions"; }
+}
+.animal-portrait {
+  grid-area: portrait;
+  position: relative;
+  width: clamp(5.5rem, 22vw, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.animal-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.6rem;
+  line-height: 1.25;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+}
+.portrait-empty { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--fg-muted); }
+.animal-hero-body { grid-area: body; min-width: 0; }
+.animal-hero-body h1 { overflow-wrap: anywhere; }
+.animal-hero > .actions { grid-area: actions; }
+.animal-morph { margin: 0.35rem 0 0; font-weight: 600; }
+.animal-line { margin: 0.25rem 0 0; }
+
+.glance .fact dd + dd { margin-top: 0.1rem; }
+.fact .fact-note { font-family: var(--body); font-size: 0.8rem; font-weight: 400; color: var(--fg-muted); }
+.fact-late { border-color: var(--rose); }
+.fact-late dd:first-of-type { color: var(--rose); }
 
 /* A link to a part of a page lands below the bar at the top, not under it. */
 .content [id] { scroll-margin-top: 5.5rem; }

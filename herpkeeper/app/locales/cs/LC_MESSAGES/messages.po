@@ -1271,6 +1271,14 @@ msgstr "Zatím se nic nezálohovalo. První kopie vznikne dnes v noci o půl tř
 msgid "Export all data, or bring an export back"
 msgstr "Exportovat všechna data, nebo vrátit export zpět"
 
+#, python-format
+msgid "Photo of %(name)s"
+msgstr "Fotka – %(name)s"
+
+#, python-format
+msgid "Picture of the species · %(author)s"
+msgstr "Ilustrační foto druhu · %(author)s"
+
 msgid "Edit"
 msgstr "Upravit"
 
@@ -1279,6 +1287,61 @@ msgstr "Odebrat zvíře ze seznamu? Jeho záznamy zůstanou."
 
 msgid "Remove"
 msgstr "Odebrat"
+
+msgid "Last fed"
+msgstr "Naposledy krmeno"
+
+#, python-format
+msgid "%(count)s day ago"
+msgid_plural "%(count)s days ago"
+msgstr[0] "před %(count)s dnem"
+msgstr[1] "před %(count)s dny"
+msgstr[2] "před %(count)s dny"
+
+msgid "Not recorded"
+msgstr "Neuvedeno"
+
+msgid "Next feed"
+msgstr "Další krmení"
+
+#, python-format
+msgid "in %(count)s day"
+msgid_plural "in %(count)s days"
+msgstr[0] "za %(count)s den"
+msgstr[1] "za %(count)s dny"
+msgstr[2] "za %(count)s dní"
+
+#, python-format
+msgid "every %(count)s day"
+msgid_plural "every %(count)s days"
+msgstr[0] "interval %(count)s den"
+msgstr[1] "interval %(count)s dny"
+msgstr[2] "interval %(count)s dní"
+
+msgid "Last shed"
+msgstr "Poslední svlek"
+
+msgid "Enclosure"
+msgstr "Umístění"
+
+msgid "Not assigned"
+msgstr "Nepřiřazeno"
+
+msgid "Too small"
+msgstr "Příliš malé"
+
+#, python-format
+msgid "Weight of %(name)s over time"
+msgstr "Vývoj váhy: %(name)s"
+
+msgid "Lately"
+msgstr "Poslední záznamy"
+
+msgid "Put it back"
+msgstr "Vrátit do zásoby"
+
+msgid "Nothing recorded yet."
+msgstr "Zatím nic zapsaného."
 
 msgid "Gene"
 msgstr "Gen"
@@ -1295,36 +1358,11 @@ msgstr "Údaje"
 msgid "Purchase price"
 msgstr "Pořizovací cena"
 
-msgid "Enclosure"
-msgstr "Umístění"
-
-msgid "Not assigned"
-msgstr "Nepřiřazeno"
-
-msgid "Too small"
-msgstr "Příliš malé"
-
 msgid "Parents"
 msgstr "Rodiče"
 
-msgid "Not recorded"
-msgstr "Neuvedeno"
-
 msgid "Notes"
 msgstr "Poznámky"
-
-#, python-format
-msgid "Weight of %(name)s over time"
-msgstr "Vývoj váhy: %(name)s"
-
-msgid "Lately"
-msgstr "Poslední záznamy"
-
-msgid "Put it back"
-msgstr "Vrátit do zásoby"
-
-msgid "Nothing recorded yet."
-msgstr "Zatím nic zapsaného."
 
 msgid "New animal"
 msgstr "Nové zvíře"
@@ -1399,10 +1437,6 @@ msgstr "Naskenuj nebo napiš kód"
 
 msgid "Labels"
 msgstr "Štítky"
-
-#, python-format
-msgid "Picture of the species · %(author)s"
-msgstr "Ilustrační foto druhu · %(author)s"
 
 msgid "No animal matches"
 msgstr "Žádné zvíře neodpovídá"
@@ -3902,10 +3936,6 @@ msgstr[0] "%(count)s fotka"
 msgstr[1] "%(count)s fotky"
 msgstr[2] "%(count)s fotek"
 
-#, python-format
-msgid "Photo of %(name)s"
-msgstr "Fotka – %(name)s"
-
 msgid "Not on the share"
 msgstr "Není na úložišti"
 
@@ -4233,13 +4263,6 @@ msgid_plural "%(count)s days overdue"
 msgstr[0] "%(count)s den po termínu"
 msgstr[1] "%(count)s dny po termínu"
 msgstr[2] "%(count)s dní po termínu"
-
-#, python-format
-msgid "in %(count)s day"
-msgid_plural "in %(count)s days"
-msgstr[0] "za %(count)s den"
-msgstr[1] "za %(count)s dny"
-msgstr[2] "za %(count)s dní"
 
 msgid "What was done"
 msgstr "Co se udělalo"

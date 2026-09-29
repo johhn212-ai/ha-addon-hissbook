@@ -50,6 +50,10 @@ are, not by what the browser calls them.
 When the share is not reachable the card still works: the gallery says so and the
 upload is refused with a message instead of an error page.
 
+## An animal's page
+
+The page opens on the animal: its newest photograph (or the species' picture, marked as such), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
+
 ## Feeding a round
 
 The overview's **To feed** list has **Fed** and **Refused** on every row. A tap records the staple feed, offered the way it was last time, and brings you back to the list with the entry you just made and **Take it back** above it; the animal you fed drops off the list, so a round is done without leaving the overview. The details — what exactly, how many, from which litter — are on the animal's own page.

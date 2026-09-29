@@ -108,7 +108,7 @@
           <a href="{{ path('catalogue_feeder_edit', species_id=entry.species.id) }}">{{ _("Change") }}</a>
           {% if entry.removable %}
           <form method="post" action="{{ path('catalogue_feeder_delete', species_id=entry.species.id) }}"
-                onsubmit="return confirm('{{ _("Take this feeder species away for good?") }}')">
+                onsubmit='return confirm({{ _("Take this feeder species away for good?") | tojson }})'>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button class="link danger" type="submit">{{ _("Take this feeder species away") }}</button>
           </form>
@@ -163,7 +163,7 @@
           <a href="{{ path('catalogue_substrate_edit', substrate_id=entry.substrate.id) }}">{{ _("Change") }}</a>
           {% if entry.removable %}
           <form method="post" action="{{ path('catalogue_substrate_delete', substrate_id=entry.substrate.id) }}"
-                onsubmit="return confirm('{{ _("Take this substrate away for good?") }}')">
+                onsubmit='return confirm({{ _("Take this substrate away for good?") | tojson }})'>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button class="link danger" type="submit">{{ _("Take this substrate away") }}</button>
           </form>

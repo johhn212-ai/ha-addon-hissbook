@@ -33,7 +33,7 @@
 
 {% macro remove_button(shown) %}
 <form method="post" action="{{ path('media_delete', document_id=shown.document.id) }}"
-      onsubmit="return confirm('{{ _("Remove this file for good?") }}')">
+      onsubmit='return confirm({{ _("Remove this file for good?") | tojson }})'>
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <button class="link danger" type="submit">{{ _("Remove") }}</button>
 </form>
