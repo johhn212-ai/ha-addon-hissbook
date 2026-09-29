@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 10:36+0000\n"
+"POT-Creation-Date: 2026-09-29 11:07+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -707,14 +707,29 @@ msgstr "Zdraví a časté potíže"
 msgid "Breeding this species"
 msgstr "Rozmnožování druhu"
 
-msgid "Rodent"
-msgstr "Hlodavec"
+msgid "Bred in litters"
+msgstr "Odchov ve vrzích"
 
-msgid "Roach"
-msgstr "Šváb"
+msgid "Kept as a colony"
+msgstr "Chov v kolonii"
 
-msgid "Cricket"
-msgstr "Cvrček"
+msgid "Bought in batches"
+msgstr "Nákup po várkách"
+
+msgid "About the feeder"
+msgstr "O krmném zvířeti"
+
+msgid "How it is kept"
+msgstr "Jak se chová"
+
+msgid "How it is bred"
+msgstr "Jak se množí"
+
+msgid "Before it is fed"
+msgstr "Než ho zkrmíš"
+
+msgid "Who it suits"
+msgstr "Pro koho se hodí"
 
 msgid "Rodents"
 msgstr "Hlodavci"
@@ -1027,6 +1042,14 @@ msgstr "Nejmenší hodnota nemůže být vyšší než největší."
 #, python-brace-format
 msgid "List at most {count} sources."
 msgstr "Uveď nejvýše {count} zdrojů."
+
+#, python-brace-format
+msgid "Write at most {count} lines."
+msgstr "Napiš nejvýš {count} řádků."
+
+#, python-brace-format
+msgid "Keep each line to at most {count} characters."
+msgstr "Každý řádek může mít nejvýš {count} znaků."
 
 msgid "Choose one of the offered ratings."
 msgstr "Vyber jedno z nabízených hodnocení."
@@ -1770,8 +1793,57 @@ msgstr "Opravdu krmný druh nenávratně smazat?"
 msgid "Take this feeder species away"
 msgstr "Smazat krmný druh"
 
+msgid "On this page"
+msgstr "Na této stránce"
+
+msgid "Tips"
+msgstr "Tipy"
+
+msgid "Watch out for"
+msgstr "Na co si dát pozor"
+
+msgid "What 100 g holds"
+msgstr "Co obsahuje 100 g"
+
 msgid "Sizes"
 msgstr "Velikosti"
+
+msgid "Colonies"
+msgstr "Kolonie"
+
+msgid "Who eats it"
+msgstr "Kdo ho jí"
+
+msgid "Where this came from"
+msgstr "Odkud to je"
+
+msgid "Per 100 g of dry matter, without the water."
+msgstr "Na 100 g sušiny, bez vody."
+
+msgid "Per 100 g as it is fed."
+msgstr "Na 100 g, jak se zkrmuje."
+
+msgid "Water"
+msgstr "Voda"
+
+msgid "Protein"
+msgstr "Bílkoviny"
+
+msgid "Fat"
+msgstr "Tuk"
+
+msgid "Calcium (Ca)"
+msgstr "Vápník (Ca)"
+
+msgid "Phosphorus (P)"
+msgstr "Fosfor (P)"
+
+msgid ""
+"The span between the sources that measured it; a figure only one source "
+"gave is left out."
+msgstr ""
+"Rozpětí mezi zdroji, které to měřily; hodnota, kterou uvedl jen jeden "
+"zdroj, tu chybí."
 
 msgid "In stock"
 msgstr "Na skladě"
@@ -1796,14 +1868,18 @@ msgstr "%(low)s až %(high)s dní"
 msgid "%(low)s days old and older"
 msgstr "od %(low)s dní"
 
+msgid ""
+"The ages decide which size a litter counts as; change them to how fast "
+"your own colony grows."
+msgstr ""
+"Podle věku se vrh počítá do velikostí; uprav ho podle toho, jak rychle "
+"roste tvoje vlastní kolonie."
+
 msgid "Open the stock"
 msgstr "Otevřít zásobu"
 
 msgid "No sizes are written down for this species yet."
 msgstr "U tohoto druhu zatím nejsou zapsané žádné velikosti."
-
-msgid "Colonies"
-msgstr "Kolonie"
 
 msgid "Add a colony"
 msgstr "Přidat kolonii"
@@ -1813,9 +1889,6 @@ msgstr "Ukončená"
 
 msgid "No colony keeps this species."
 msgstr "Tenhle druh nechová žádná kolonie."
-
-msgid "Who eats it"
-msgstr "Kdo ho jí"
 
 msgid "What the menus of the kept species say about its food group."
 msgstr "Co o jeho skupině potravy říkají jídelníčky chovaných druhů."
@@ -1835,6 +1908,9 @@ msgstr[1] ""
 msgstr[2] ""
 "%(count)s druhů zatím nemá jídelníček, a tak se jim nabízí všechno, tohle"
 " taky."
+
+msgid "Everything on this card was read in at least two of these."
+msgstr "Všechno na této kartě stojí nejméně na dvou z těchto zdrojů."
 
 msgid "Add a feeder species"
 msgstr "Přidat krmný druh"
@@ -1858,8 +1934,8 @@ msgstr "Latinský název"
 msgid "Code"
 msgstr "Kód"
 
-msgid "What it is"
-msgstr "Co to je"
+msgid "How its stock is counted"
+msgstr "Jak se počítá zásoba"
 
 msgid "Eaten as"
 msgstr "Skupina potravy"
@@ -1881,15 +1957,42 @@ msgstr ""
 "Způsob počítání zásoby se po vzniku nemění: každý pohyb i každý vrh se "
 "počítal podle pravidla, které platilo tehdy."
 
+msgid "The card"
+msgstr "Karta"
+
 msgid ""
-"The species kept as food: their sizes, what is in stock and which of your"
-" animals eat them."
+"Written in the language the panel is in. The other language is left "
+"exactly as it was."
+msgstr "Píše se v jazyce panelu. Druhý jazyk zůstane přesně tak, jak byl."
+
+msgid "One per line."
+msgstr "Každý na samostatný řádek."
+
+msgid "One source per line, written as a title, a vertical bar and a link."
+msgstr "Jeden zdroj na řádek, ve tvaru název, svislítko a odkaz."
+
+msgid "Sources"
+msgstr "Zdroje"
+
+msgid ""
+"The species kept as food: how they are kept and bred, what they hold, "
+"their sizes, what is in stock and which of your animals eat them."
 msgstr ""
-"Druhy chované jako krmivo: jejich velikosti, co je na skladě a která "
-"tvoje zvířata je jedí."
+"Druhy chované jako krmivo: jak se chovají a množí, co obsahují, jejich "
+"velikosti, co máš na skladě a která tvoje zvířata je jedí."
 
 msgid "The feeder species was taken away."
 msgstr "Krmný druh je smazaný."
+
+msgid "Not placed in a food group"
+msgstr "Bez skupiny potravy"
+
+#, python-format
+msgid "%(count)s in stock"
+msgid_plural "%(count)s in stock"
+msgstr[0] "%(count)s na skladě"
+msgstr[1] "%(count)s na skladě"
+msgstr[2] "%(count)s na skladě"
 
 #, python-format
 msgid "%(count)s animal in stock"
@@ -1919,9 +2022,6 @@ msgstr ""
 "Co který druh dostává z vápníku a vitaminů, a pod tím každá skupina "
 "potravy z jídelníčků: které druhy ji jedí a jak velkou část jejich "
 "potravy má tvořit. Obojí změníš na kartě druhu."
-
-msgid "On this page"
-msgstr "Na této stránce"
 
 msgid "Supplements"
 msgstr "Doplňky"
@@ -1992,6 +2092,9 @@ msgstr "Značka stojí před číslem každého zvířete, například PR-0001."
 
 msgid "Mark on the animals"
 msgstr "Značka zvířat"
+
+msgid "What it is"
+msgstr "Co to je"
 
 msgid "Defaults for a new animal"
 msgstr "Výchozí hodnoty pro nové zvíře"
@@ -2083,20 +2186,6 @@ msgstr "V příloze EU"
 
 msgid "The care sheet"
 msgstr "Chovatelská příručka"
-
-msgid ""
-"Written in the language the panel is in. The other language is left "
-"exactly as it was."
-msgstr "Píše se v jazyce panelu. Druhý jazyk zůstane přesně tak, jak byl."
-
-msgid "Where this came from"
-msgstr "Odkud to je"
-
-msgid "One source per line, written as a title, a vertical bar and a link."
-msgstr "Jeden zdroj na řádek, ve tvaru název, svislítko a odkaz."
-
-msgid "Sources"
-msgstr "Zdroje"
 
 msgid "Your own note"
 msgstr "Vlastní poznámka"
@@ -2568,9 +2657,6 @@ msgstr "Odpověď"
 
 msgid "How it is given"
 msgstr "Jak se podává"
-
-msgid "Watch out for"
-msgstr "Na co si dát pozor"
 
 msgid "Labels of places"
 msgstr "Štítky míst"
@@ -3079,6 +3165,23 @@ msgstr "Staré dávky"
 
 msgid "Feed this batch off before the fresher ones."
 msgstr "Zkrm tuto dávku dřív než ty čerstvější."
+
+msgid ""
+"No colony is kept yet. Add one, and its species shows here with a bar for"
+" every size."
+msgstr ""
+"Zatím nechováš žádnou kolonii. Přidej ji a její druh se tu objeví s "
+"pruhem pro každou velikost."
+
+#, python-format
+msgid ""
+"Only the feeders a colony keeps are shown. All of them, with how they are"
+" kept and bred, are in the <a href=\"%(link)s\">catalogue of feeder "
+"animals</a>."
+msgstr ""
+"Ukazují se jen krmná zvířata, která chováš v kolonii. Všechna, i s tím, "
+"jak se chovají a množí, najdeš v <a href=\"%(link)s\">katalogu krmných "
+"zvířat</a>."
 
 msgid "Change when to warn"
 msgstr "Změnit, kdy upozornit"
@@ -4461,6 +4564,12 @@ msgstr "Uhynulé zvíře se nenabízí."
 
 msgid "Photo:"
 msgstr "Foto:"
+
+msgid "The picture shows the adult."
+msgstr "Na fotce je dospělec."
+
+msgid "The picture shows a preserved specimen."
+msgstr "Na fotce je konzervovaný exemplář."
 
 msgid "Gone"
 msgstr "Pryč"

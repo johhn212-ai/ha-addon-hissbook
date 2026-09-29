@@ -202,7 +202,8 @@ def test_a_size_is_shown_by_its_name_on_the_timeline(build_client: ClientFactory
         card = client.get(f"/animals/{animal_id}")
 
     assert _feeds()[0]["feeder_item_id"] == int(item_id)
-    assert "1\u00d7 Natal multimammate mouse Pinky" in " ".join(card.text.split())
+    # The rodents are offered by name, so the first size is the mouse's.
+    assert "1\u00d7 Mouse Pinky" in " ".join(card.text.split())
 
 
 def test_the_timeline_of_a_tortoise_has_no_shed_filter(build_client: ClientFactory) -> None:

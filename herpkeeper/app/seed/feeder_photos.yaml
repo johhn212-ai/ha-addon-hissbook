@@ -1,0 +1,197 @@
+# One photograph per shipped feeder species, from iNaturalist research-grade
+# observations and museum collections found through GBIF.
+#
+# Only CC0 and CC BY 4.0, checked on each picture rather than on the record it
+# belongs to: GBIF's licence filter is the record's, and a CC0 record can
+# carry a CC BY-NC picture. The author and the licence are shown with the
+# picture. The pictures are in static/feeders, reduced to 800 pixels on the
+# longer side and saved as WebP; static/feeders/ATTRIBUTION.md lists the same
+# credits. shows says what is in the picture when it is not the feeder as it is
+# fed: the adult beetle of a larva, or a preserved specimen. The silkworm has no
+# picture: no free one of a live animal was found.
+
+mus_musculus:
+  file: mus_musculus.webp
+  author: Astrid Osborne
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/621405063
+  site: iNaturalist
+rattus_norvegicus:
+  file: rattus_norvegicus.webp
+  author: Charlie Farrell
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/643079577
+  site: iNaturalist
+mastomys_natalensis:
+  file: mastomys_natalensis.webp
+  author: Robert Taylor
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/15434986
+  site: iNaturalist
+oryctolagus_cuniculus:
+  file: oryctolagus_cuniculus.webp
+  author: Nart Barileva
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/605739065
+  site: iNaturalist
+acheta_domesticus:
+  file: acheta_domesticus.webp
+  author: Ellyne Geurts
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/420119486
+  site: iNaturalist
+gryllus_assimilis:
+  file: gryllus_assimilis.webp
+  author: steve b
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/610841920
+  site: iNaturalist
+gryllus_bimaculatus:
+  file: gryllus_bimaculatus.webp
+  author: Ina Siebert
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/631384335
+  site: iNaturalist
+gryllodes_sigillatus:
+  file: gryllodes_sigillatus.webp
+  author: Machadoc
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/627011106
+  site: iNaturalist
+locusta_migratoria:
+  file: locusta_migratoria.webp
+  author: george_vaughan
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/663155930
+  site: iNaturalist
+schistocerca_gregaria:
+  file: schistocerca_gregaria.webp
+  author: Jane Concannon
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/619815894
+  site: iNaturalist
+blaptica_dubia:
+  file: blaptica_dubia.webp
+  author: Analía Belaus
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/257179790
+  site: iNaturalist
+shelfordella_lateralis:
+  file: shelfordella_lateralis.webp
+  author: EJ Burns
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/663431333
+  site: iNaturalist
+nauphoeta_cinerea:
+  file: nauphoeta_cinerea.webp
+  author: rosshawkins
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/333557990
+  site: iNaturalist
+gromphadorhina_portentosa:
+  file: gromphadorhina_portentosa.webp
+  author: Светлана Царахова
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/383132099
+  site: iNaturalist
+tenebrio_molitor:
+  file: tenebrio_molitor.webp
+  author: Tyler Bishop
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/29097360
+  site: iNaturalist
+zophobas_morio:
+  file: zophobas_morio.webp
+  author: Jean-Paul Boerekamps
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/610647296
+  site: iNaturalist
+  shows: adult
+alphitobius_diaperinus:
+  file: alphitobius_diaperinus.webp
+  author: Fernando Sessegolo
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/221721737
+  site: iNaturalist
+  shows: adult
+galleria_mellonella:
+  file: galleria_mellonella.webp
+  author: Andra Waagmeester
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/159938803
+  site: iNaturalist
+hermetia_illucens:
+  file: hermetia_illucens.webp
+  author: Piotr
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/638188468
+  site: iNaturalist
+manduca_sexta:
+  file: manduca_sexta.webp
+  author: vrose96
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/717324815
+  site: iNaturalist
+drosophila_melanogaster:
+  file: drosophila_melanogaster.webp
+  author: Justin Williams
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/578641481
+  site: iNaturalist
+drosophila_hydei:
+  file: drosophila_hydei.webp
+  author: Gino Brignoli
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/622506243
+  site: iNaturalist
+folsomia_candida:
+  file: folsomia_candida.webp
+  author: The Trustees of the Natural History Museum, London
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.gbif.org/occurrence/2294903335
+  site: Natural History Museum, London
+  shows: preserved
+isopods:
+  file: isopods.webp
+  author: Ina Siebert
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/628186039
+  site: iNaturalist
+compost_worms:
+  file: compost_worms.webp
+  author: Quillipede
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/475258877
+  site: iNaturalist
+lumbricus_terrestris:
+  file: lumbricus_terrestris.webp
+  author: Alex Heyman
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/605451848
+  site: iNaturalist

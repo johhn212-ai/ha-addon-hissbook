@@ -2291,3 +2291,14 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .supplement-often { display: block; margin-top: 0.2rem; min-width: 8rem; }
 .supplement-fields { border: 1px solid var(--line); border-radius: var(--radius); margin: 0; padding: 0.75rem 1rem 1rem; display: grid; gap: 0.6rem; min-width: 0; }
 .supplement-fields legend { font-family: var(--display); font-weight: 700; padding: 0 0.3rem; }
+
+/* Feeder animals: the list in shelves by food group, the card's tips and
+   cautions as short lines. */
+.feeder-shelf { margin-top: calc(var(--gap) * 1.5); }
+.feeder-shelf > h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.feeder-lines { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
+.feeder-lines li { overflow-wrap: anywhere; }
+.feeder-cautions { border-left: 3px solid var(--amber); }
+.photo-shows { white-space: normal; }
+/* A count on a jump link: the link is a flex box, which drops the space. */
+.jump a .muted { margin-left: 0.35em; }

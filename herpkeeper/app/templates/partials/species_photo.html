@@ -1,14 +1,18 @@
-{# The credit a species' photograph carries wherever it is shown. The licences
-   the pictures are under ask for the author, the licence and the source; an
-   author who asked for a line of their own gets exactly that line. #}
+{# The credit a photograph carries wherever it is shown. The licences the
+   pictures are under ask for the author, the licence and the source; an
+   author who asked for a line of their own gets exactly that line. A feeder's
+   picture can show something other than the feeder as it is fed - the beetle
+   of a larva, a preserved specimen - and says so. #}
 {% macro credit(photo) %}
 {% if photo.credit_line %}
 {{ _("Photo:") }} <a href="{{ photo.source }}" rel="noreferrer noopener" target="_blank">{{ photo.credit_line }}</a>
 {% else %}
 {{ _("Photo:") }} <a href="{{ photo.source }}" rel="noreferrer noopener" target="_blank">{{ photo.author }}</a>,
 {% if photo.license_url %}<a href="{{ photo.license_url }}" rel="noreferrer noopener" target="_blank">{{ photo.license }}</a>{% else %}{{ photo.license }}{% endif %},
-Wikimedia Commons
+{{ photo.site or "Wikimedia Commons" }}
 {% endif %}
+{% if photo.shows == 'adult' %}<span class="photo-shows">· {{ _("The picture shows the adult.") }}</span>
+{% elif photo.shows == 'preserved' %}<span class="photo-shows">· {{ _("The picture shows a preserved specimen.") }}</span>{% endif %}
 {% endmacro %}
 
 {% macro figure(item, folder='species') %}

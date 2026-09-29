@@ -40,10 +40,11 @@ def _colony(session: Session, code: str, kind: ColonyKind, name: str) -> Colony:
     return colony
 
 
-def test_the_seed_brings_three_feeder_species_with_their_sizes(seeded_session: Session) -> None:
+def test_the_seed_brings_the_feeder_species_with_their_sizes(seeded_session: Session) -> None:
     found = feeders.species(seeded_session)
 
-    assert [one.code for one in found] == ["blaptica_dubia", "cricket", "mastomys_natalensis"]
+    assert {"blaptica_dubia", "cricket", "mastomys_natalensis"} <= {one.code for one in found}
+    assert len(found) == 28
     assert {one.kind for one in found} == {FeederKind.ROACH, FeederKind.CRICKET, FeederKind.RODENT}
     assert len(feeders.items_of(seeded_session, _feeder(seeded_session, "cricket").id)) == 3
 

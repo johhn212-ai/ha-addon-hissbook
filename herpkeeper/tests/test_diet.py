@@ -18,12 +18,21 @@ from sqlalchemy.orm import Session
 from app import diet
 from app import species as catalogue
 from app.db import session_scope
-from app.enums import DietRole, EventType, FeederKind, FoodGroup, PreyState, RecordSource
+from app.enums import (
+    ColonyKind,
+    DietRole,
+    EventType,
+    FeederKind,
+    FoodGroup,
+    PreyState,
+    RecordSource,
+)
 from app.events import REASON_COUNT, REASON_DIET, REASON_FEEDER, EventError, validate_payload
 from app.i18n import gettext
 from app.migrate import upgrade_to_head
 from app.models import (
     ClimateTarget,
+    Colony,
     FeederItem,
     FeederSpecies,
     HousingRule,
@@ -102,7 +111,13 @@ def test_a_ball_python_is_offered_rodents_and_only_the_rodent_feeders(
     menu = diet.menu_for(seeded_session, _species(seeded_session, "python_regius"))
 
     assert menu.groups == {FoodGroup.RODENT}
-    assert [choice.species.code for choice in menu.feeders] == ["mastomys_natalensis"]
+    # Nothing is kept yet, so every rodent is offered, and nothing else.
+    assert {choice.species.code for choice in menu.feeders} == {
+        "mastomys_natalensis",
+        "mus_musculus",
+        "oryctolagus_cuniculus",
+        "rattus_norvegicus",
+    }
     assert menu.prey
     assert not menu.insects
     assert menu.most == 20
@@ -117,7 +132,29 @@ def test_a_bearded_dragon_is_offered_insects_and_salad_staples_first(
     assert roles == sorted(roles, key=list(DietRole).index)
     assert menu.insects
     assert menu.most == 200
-    assert {choice.species.code for choice in menu.feeders} == {"blaptica_dubia", "cricket"}
+    offered = {choice.species.food_group for choice in menu.feeders}
+    assert offered <= menu.groups
+    assert {"blaptica_dubia", "cricket", "acheta_domesticus"} <= {
+        choice.species.code for choice in menu.feeders
+    }
+
+
+def test_once_a_feeder_is_kept_the_form_offers_what_is_kept(seeded_session: Session) -> None:
+    dubia = seeded_session.scalar(
+        select(FeederSpecies).where(FeederSpecies.code == "blaptica_dubia")
+    )
+    assert dubia is not None
+    seeded_session.add(
+        Colony(name="Roach bin", kind=ColonyKind.ROACH, species_id=dubia.id, active=True)
+    )
+    seeded_session.flush()
+
+    dragon = diet.menu_for(seeded_session, _species(seeded_session, "pogona_vitticeps"))
+    python = diet.menu_for(seeded_session, _species(seeded_session, "python_regius"))
+
+    assert [choice.species.code for choice in dragon.feeders] == ["blaptica_dubia"]
+    # A snake's rodents are not kept, so it is still offered all of them.
+    assert len(python.feeders) == 4
 
 
 def test_never_is_left_off_the_menu(seeded_session: Session) -> None:
@@ -134,8 +171,9 @@ def test_a_species_nobody_has_written_a_diet_for_is_offered_everything(
     assert menu.groups == set(FoodGroup)
     assert menu.default is None
     assert not menu.known
+    # Every feeder that has a size to name; the silkworm has none written down.
     assert len(menu.feeders) == seeded_session.scalar(
-        select(func.count()).select_from(FeederSpecies)
+        select(func.count(func.distinct(FeederItem.species_id)))
     )
 
 

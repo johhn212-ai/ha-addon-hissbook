@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 
+from app.enums import ColonyKind
 from app.feeders import SizeStock, SpeciesStock
 from app.models import FeederItem, FeederSpecies
 from tests.conftest import ClientFactory
-from tests.test_feeder_screens import ENGLISH, _size_id, _token
+from tests.test_feeder_screens import ENGLISH, _colony, _size_id, _token
 
 
 def _size(quantity: int, threshold: int = 0) -> SizeStock:
@@ -48,6 +49,7 @@ def test_the_stock_page_draws_the_bars_and_folds_the_thresholds_away(
 ) -> None:
     with build_client(ENGLISH) as client:
         item_id = _size_id("cricket", "adult")
+        _colony("cricket", ColonyKind.CRICKET_STORAGE, "Cricket box")
         client.post(
             "/feeders/threshold",
             data={"csrf_token": _token(client), "item_id": str(item_id), "min_stock": "50"},

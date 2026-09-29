@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.0.62
+
+**Česky**
+
+- **Katalog krmných zvířat.** Místo tří druhů jich je 28 a každý má
+  kartu, vyhledanou a ověřenou ve zdrojích:
+  - **hlodavci:** myš, mastomyš, potkan a králík,
+  - **cvrčci a sarančata:** cvrček domácí, banánový, dvouskvrnný
+    a krátkokřídlý a saranče stěhovavá a všežravá,
+  - **švábi:** argentinský (dubia), turkistánský, šedý a madagaskarský,
+  - **larvy:** moučný červ, zofobas, buffalo, zavíječ voskový, BSFL,
+    bourec morušový a hornworm,
+  - **drobotina:** obě octomilky, chvostoskok, stínky, kompostové žížaly
+    a žížala obecná.
+- **Co je na kartě.** Karta se čte jako chovatelský list:
+  - co je to za zvíře, jak se chová a množí, čím ho vykrmit, než ho
+    zkrmíš, a pro koho se hodí,
+  - tipy a na co si dát pozor, například že živý hlodavec umí hada
+    zranit nebo že zofobas kouše,
+  - co obsahuje 100 g: voda, bílkoviny, tuk, vápník, fosfor a Ca:P,
+  - velikosti s věkem, délkou a váhou.
+  Každý údaj stojí nejméně na dvou zdrojích, které od sebe neopisují,
+  a zdroje jsou pod kartou. Co uvedl jen jeden zdroj, na kartě není.
+- **Fotky.** 26 druhů má fotku z iNaturalist nebo z Natural History
+  Museum (přes GBIF) s licencí CC0 nebo CC BY a s autorem. Licenci jsem
+  ověřil u každé fotky zvlášť. U larev, kde je na fotce dospělý brouk,
+  a u chvostoskoka, kde jde o konzervovaný exemplář, to karta napíše.
+  Bourec morušový fotku nemá, protože jsem nenašel žádnou volnou fotku
+  živého zvířete.
+- **Seznam krmných zvířat** je rozdělený podle skupin potravy
+  (hlodavci, larvy a červi, cvrčci, švábi a sarančata) a má fotky.
+  Místo „Hlodavec / Šváb / Cvrček“ karta říká, jak se počítá zásoba:
+  odchov ve vrzích, chov v kolonii, nebo nákup po várkách.
+- **Změnit** na kartě teď upraví i texty karty, tipy, varování a zdroje,
+  a to v jazyce, ve kterém právě jsi.
+- **Přidat kolonii** z karty otevře formulář kolonie rovnou s tímto
+  druhem. Druhy jsou ve výběru seřazené podle jména.
+- **Zásoba krmiva** ukazuje jen druhy, které chováš v kolonii (a ty,
+  u kterých záznamy něco počítají). Ostatní najdeš v katalogu.
+- Mastomyš je dospělá od 55. dne, ne od 43. (pohlavní dospělost je
+  v 54–77 dnech). Velikosti myši a potkana na sebe navazují bez mezer,
+  takže každý den života vrhu patří právě do jedné velikosti.
+
+**English**
+
+- **A catalogue of feeder animals.** Three species became 28, each
+  with a card researched and checked against sources:
+  - **rodents:** the mouse, the mastomys, the rat and the rabbit,
+  - **crickets and locusts:** the house, Jamaican field, two-spotted
+    and banded crickets, and the migratory and desert locusts,
+  - **roaches:** dubia, red runner, lobster and Madagascar hissing,
+  - **larvae:** mealworm, superworm, buffalo worm, waxworm, black
+    soldier fly larva, silkworm and hornworm,
+  - **small feeders:** both fruit flies, springtails, woodlice, compost
+    worms and the nightcrawler.
+- **What a card holds.** A card reads like a care sheet:
+  - what the animal is, how it is kept and bred, how to feed it up
+    before it is fed on, and who it suits,
+  - tips and what to watch out for, such as a live rodent injuring a
+    snake or a superworm biting,
+  - what 100 g holds: water, protein, fat, calcium, phosphorus and Ca:P,
+  - the sizes with their age, length and weight.
+  Every figure rests on at least two sources that did not copy each
+  other, and the sources are listed below the card. What only one
+  source said is not on the card.
+- **Photographs.** 26 species have one, from iNaturalist or the Natural
+  History Museum (via GBIF), CC0 or CC BY, with the author. The licence
+  was checked on each picture. The card says so where a larva's picture
+  shows the adult beetle, and where the springtail's is a preserved
+  specimen. The silkworm has none: no free picture of a live one was
+  found.
+- **The list of feeder animals** is shelved by food group (rodents,
+  larvae and worms, crickets, roaches and locusts) and has
+  photographs. Instead of "Rodent / Roach / Cricket" a card says how
+  the stock is counted: bred in litters, kept as a colony, or bought
+  in batches.
+- **Change** on a card now edits the card texts, tips, cautions and
+  sources too, in the language you are in.
+- **Add a colony** on a card opens the colony form on that species.
+  The species are listed by name in the choice.
+- **The feeder stock** shows only the species a colony keeps (and any
+  whose records count to something). The rest are in the catalogue.
+- The mastomys is adult from day 55, not day 43 (puberty comes at
+  54-77 days). The mouse and rat sizes follow each other without gaps,
+  so every day of a litter's life belongs to exactly one size.
+
 ## 0.0.61
 
 **Česky**

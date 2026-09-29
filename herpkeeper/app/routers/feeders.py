@@ -51,7 +51,15 @@ def _user(request: Request) -> str | None:
 
 def _stock_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
     today = local_today()
-    blocks = service.stock(session, today)
+    # Some thirty feeder species are shipped; the stock shows the ones a colony
+    # keeps, and any other whose records count to something - a feed written
+    # against a size nobody keeps a colony of is a mismatch worth seeing.
+    kept = set(session.scalars(select(Colony.species_id)))
+    blocks = [
+        block
+        for block in service.stock(session, today)
+        if block.species.id in kept or any(size.quantity for size in block.sizes)
+    ]
     batch_warnings = [
         batch
         for block in blocks
@@ -189,9 +197,15 @@ async def new_colony(request: Request, session: SessionDep) -> Response:
     """
     offered = service.species(session)
     form = forms.ColonyForm(founded_at=local_today())
-    if offered:
-        form.species_id = offered[0].id
-        form.kind = service.KINDS_FOR[offered[0].kind][0]
+    # Opened from a feeder's card, the form starts on that feeder. Anything
+    # else in the address - a number that is no feeder, a word - is ignored.
+    wanted = request.query_params.get("species_id", "")
+    chosen = next((one for one in offered if wanted.isdigit() and one.id == int(wanted)), None)
+    if chosen is None and offered:
+        chosen = offered[0]
+    if chosen is not None:
+        form.species_id = chosen.id
+        form.kind = service.KINDS_FOR[chosen.kind][0]
     return _templates(request).TemplateResponse(
         request=request,
         name="feeders/colony_form.html",

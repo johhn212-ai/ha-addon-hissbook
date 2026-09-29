@@ -45,7 +45,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import ColonyKind, FeederKind, StockReason
-from app.i18n import local_today
+from app.i18n import collation_key, local_text, local_today
 from app.models import Colony, FeederItem, FeederSpecies, Litter, StockMovement
 from app.settings import get_settings
 
@@ -199,8 +199,16 @@ class Batch:
 
 
 def species(session: Session) -> list[FeederSpecies]:
-    """Return every feeder species, by the order of their codes."""
-    return list(session.scalars(select(FeederSpecies).order_by(FeederSpecies.code)))
+    """Return every feeder species, by name in the language being read.
+
+    Some thirty are shipped, and a list of that length is read by name: by
+    code, "Cricket" sat between the dubia and the mouse for no reason a
+    keeper could see.
+    """
+    return sorted(
+        session.scalars(select(FeederSpecies)),
+        key=lambda row: (collation_key(local_text(row.name_i18n)), row.code),
+    )
 
 
 def items_of(session: Session, species_id: int) -> list[FeederItem]:

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.61\n"
+"Project-Id-Version: HerpKeeper 0.0.62\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 10:36+0000\n"
+"POT-Creation-Date: 2026-09-29 11:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -702,13 +702,28 @@ msgstr ""
 msgid "Breeding this species"
 msgstr ""
 
-msgid "Rodent"
+msgid "Bred in litters"
 msgstr ""
 
-msgid "Roach"
+msgid "Kept as a colony"
 msgstr ""
 
-msgid "Cricket"
+msgid "Bought in batches"
+msgstr ""
+
+msgid "About the feeder"
+msgstr ""
+
+msgid "How it is kept"
+msgstr ""
+
+msgid "How it is bred"
+msgstr ""
+
+msgid "Before it is fed"
+msgstr ""
+
+msgid "Who it suits"
 msgstr ""
 
 msgid "Rodents"
@@ -1015,6 +1030,14 @@ msgstr ""
 
 #, python-brace-format
 msgid "List at most {count} sources."
+msgstr ""
+
+#, python-brace-format
+msgid "Write at most {count} lines."
+msgstr ""
+
+#, python-brace-format
+msgid "Keep each line to at most {count} characters."
 msgstr ""
 
 msgid "Choose one of the offered ratings."
@@ -1735,7 +1758,54 @@ msgstr ""
 msgid "Take this feeder species away"
 msgstr ""
 
+msgid "On this page"
+msgstr ""
+
+msgid "Tips"
+msgstr ""
+
+msgid "Watch out for"
+msgstr ""
+
+msgid "What 100 g holds"
+msgstr ""
+
 msgid "Sizes"
+msgstr ""
+
+msgid "Colonies"
+msgstr ""
+
+msgid "Who eats it"
+msgstr ""
+
+msgid "Where this came from"
+msgstr ""
+
+msgid "Per 100 g of dry matter, without the water."
+msgstr ""
+
+msgid "Per 100 g as it is fed."
+msgstr ""
+
+msgid "Water"
+msgstr ""
+
+msgid "Protein"
+msgstr ""
+
+msgid "Fat"
+msgstr ""
+
+msgid "Calcium (Ca)"
+msgstr ""
+
+msgid "Phosphorus (P)"
+msgstr ""
+
+msgid ""
+"The span between the sources that measured it; a figure only one source "
+"gave is left out."
 msgstr ""
 
 msgid "In stock"
@@ -1761,13 +1831,15 @@ msgstr ""
 msgid "%(low)s days old and older"
 msgstr ""
 
+msgid ""
+"The ages decide which size a litter counts as; change them to how fast "
+"your own colony grows."
+msgstr ""
+
 msgid "Open the stock"
 msgstr ""
 
 msgid "No sizes are written down for this species yet."
-msgstr ""
-
-msgid "Colonies"
 msgstr ""
 
 msgid "Add a colony"
@@ -1777,9 +1849,6 @@ msgid "Closed"
 msgstr ""
 
 msgid "No colony keeps this species."
-msgstr ""
-
-msgid "Who eats it"
 msgstr ""
 
 msgid "What the menus of the kept species say about its food group."
@@ -1793,6 +1862,9 @@ msgid "%(count)s species has no menu yet and is offered everything, this too."
 msgid_plural "%(count)s species have no menu yet and are offered everything, this too."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Everything on this card was read in at least two of these."
+msgstr ""
 
 msgid "Add a feeder species"
 msgstr ""
@@ -1814,7 +1886,7 @@ msgstr ""
 msgid "Code"
 msgstr ""
 
-msgid "What it is"
+msgid "How its stock is counted"
 msgstr ""
 
 msgid "Eaten as"
@@ -1832,13 +1904,39 @@ msgid ""
 "time."
 msgstr ""
 
+msgid "The card"
+msgstr ""
+
 msgid ""
-"The species kept as food: their sizes, what is in stock and which of your"
-" animals eat them."
+"Written in the language the panel is in. The other language is left "
+"exactly as it was."
+msgstr ""
+
+msgid "One per line."
+msgstr ""
+
+msgid "One source per line, written as a title, a vertical bar and a link."
+msgstr ""
+
+msgid "Sources"
+msgstr ""
+
+msgid ""
+"The species kept as food: how they are kept and bred, what they hold, "
+"their sizes, what is in stock and which of your animals eat them."
 msgstr ""
 
 msgid "The feeder species was taken away."
 msgstr ""
+
+msgid "Not placed in a food group"
+msgstr ""
+
+#, python-format
+msgid "%(count)s in stock"
+msgid_plural "%(count)s in stock"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%(count)s animal in stock"
@@ -1862,9 +1960,6 @@ msgid ""
 "What each species is given of calcium and vitamins, then every group of "
 "food a menu is written in, which species eat it and how much of their "
 "food it should be. Both are changed on the species' card."
-msgstr ""
-
-msgid "On this page"
 msgstr ""
 
 msgid "Supplements"
@@ -1923,6 +2018,9 @@ msgid "The mark goes in front of every animal's number, as in PR-0001."
 msgstr ""
 
 msgid "Mark on the animals"
+msgstr ""
+
+msgid "What it is"
 msgstr ""
 
 msgid "Defaults for a new animal"
@@ -2010,20 +2108,6 @@ msgid "In an EU annex"
 msgstr ""
 
 msgid "The care sheet"
-msgstr ""
-
-msgid ""
-"Written in the language the panel is in. The other language is left "
-"exactly as it was."
-msgstr ""
-
-msgid "Where this came from"
-msgstr ""
-
-msgid "One source per line, written as a title, a vertical bar and a link."
-msgstr ""
-
-msgid "Sources"
 msgstr ""
 
 msgid "Your own note"
@@ -2451,9 +2535,6 @@ msgid "Answer"
 msgstr ""
 
 msgid "How it is given"
-msgstr ""
-
-msgid "Watch out for"
 msgstr ""
 
 msgid "Labels of places"
@@ -2914,6 +2995,18 @@ msgid "Old batches"
 msgstr ""
 
 msgid "Feed this batch off before the fresher ones."
+msgstr ""
+
+msgid ""
+"No colony is kept yet. Add one, and its species shows here with a bar for"
+" every size."
+msgstr ""
+
+#, python-format
+msgid ""
+"Only the feeders a colony keeps are shown. All of them, with how they are"
+" kept and bred, are in the <a href=\"%(link)s\">catalogue of feeder "
+"animals</a>."
 msgstr ""
 
 msgid "Change when to warn"
@@ -4202,6 +4295,12 @@ msgid "A deceased animal is not offered."
 msgstr ""
 
 msgid "Photo:"
+msgstr ""
+
+msgid "The picture shows the adult."
+msgstr ""
+
+msgid "The picture shows a preserved specimen."
 msgstr ""
 
 msgid "Gone"

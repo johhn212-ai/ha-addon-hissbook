@@ -70,9 +70,21 @@ SPECIES_PLANT_FILE: Final[str] = "species_plant.yaml"
 SUPPLEMENT_FILE: Final[str] = "species_supplement.yaml"
 SPECIES_PHOTOS_FILE: Final[str] = "species_photos.yaml"
 PLANT_PHOTOS_FILE: Final[str] = "plant_photos.yaml"
+FEEDER_PHOTOS_FILE: Final[str] = "feeder_photos.yaml"
 # The pictures the photo seeds name, served as static files.
 PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "species"
 PLANT_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "plants"
+FEEDER_PHOTOS_DIR: Final[Path] = Path(__file__).parent / "static" / "feeders"
+# The sections of a feeder's card, in the order it reads them.
+FEEDER_CARE_SECTIONS: Final[tuple[str, ...]] = ("about", "keeping", "breeding", "gut_load", "suits")
+NUTRITION_RANGES: Final[tuple[str, ...]] = (
+    "moisture_pct",
+    "protein_pct",
+    "fat_pct",
+    "ca_mg",
+    "p_mg",
+)
+NUTRITION_BASES: Final[frozenset[str]] = frozenset({"as_fed", "dry_matter"})
 
 # What a dismissal can be of. A species takes everything the files say about it
 # with it - genes, housing, climate, diet - and a feeder species its sizes. A
@@ -483,6 +495,56 @@ def _apply_housing_rules(
     return added, updated
 
 
+def _feeder_care(code: str, row: dict[str, Any]) -> dict[str, dict[str, str]] | None:
+    care = row.get("care")
+    if not care:
+        return None
+    for language, sections in care.items():
+        unknown = set(sections) - set(FEEDER_CARE_SECTIONS)
+        if unknown:
+            message = f"The feeder seed gives {code} card sections it does not know: {unknown}"
+            raise SeedError(message)
+        if not all(isinstance(text, str) and text for text in sections.values()):
+            message = f"The feeder seed gives {code} an empty section in {language}"
+            raise SeedError(message)
+    return {language: dict(sections) for language, sections in care.items()}
+
+
+def _feeder_lines(code: str, row: dict[str, Any], key: str) -> dict[str, list[str]] | None:
+    lines = row.get(key)
+    if not lines:
+        return None
+    if not all(
+        isinstance(texts, list) and all(isinstance(text, str) and text for text in texts)
+        for texts in lines.values()
+    ):
+        message = f"The feeder seed gives {code} {key} that are not lists of lines"
+        raise SeedError(message)
+    return {language: list(texts) for language, texts in lines.items()}
+
+
+def _nutrition(code: str, row: dict[str, Any]) -> dict[str, Any] | None:
+    nutrition = row.get("nutrition")
+    if not nutrition:
+        return None
+    if nutrition.get("basis") not in NUTRITION_BASES:
+        message = f"The feeder seed gives {code} a nutrition basis it does not know"
+        raise SeedError(message)
+    for key in NUTRITION_RANGES:
+        span = nutrition.get(key)
+        if span is None:
+            continue
+        if not (
+            isinstance(span, list)
+            and len(span) == 2
+            and all(isinstance(value, int | float) for value in span)
+            and span[0] <= span[1]
+        ):
+            message = f"The feeder seed gives {code} a {key} that is not a range"
+            raise SeedError(message)
+    return dict(nutrition)
+
+
 def _apply_feeder_species(
     session: Session, rows: list[dict[str, Any]], dismissed: Dismissed
 ) -> tuple[int, int]:
@@ -496,6 +558,11 @@ def _apply_feeder_species(
             "name_i18n": row["name"],
             "latin": row.get("latin"),
             "food_group": FoodGroup(row["food_group"]) if row.get("food_group") else None,
+            "care_i18n": _feeder_care(row["code"], row),
+            "tips_i18n": _feeder_lines(row["code"], row, "tips"),
+            "cautions_i18n": _feeder_lines(row["code"], row, "cautions"),
+            "nutrition": _nutrition(row["code"], row),
+            "sources": row.get("sources"),
         }
         if species is None:
             session.add(FeederSpecies(code=row["code"], **_shipped(values)))
@@ -513,6 +580,32 @@ ITEM_FIELDS: Final[tuple[str, ...]] = (
     "age_to_days",
     "unit_weight_g",
 )
+
+
+def _span(where: str, raw: Any) -> tuple[float | None, float | None]:  # noqa: ANN401
+    if raw is None:
+        return None, None
+    if not (
+        isinstance(raw, list)
+        and len(raw) == 2
+        and all(isinstance(value, int | float) for value in raw)
+        and 0 <= raw[0] <= raw[1]
+    ):
+        message = f"The feeder item seed gives {where} a range it cannot read: {raw!r}"
+        raise SeedError(message)
+    return float(raw[0]), float(raw[1])
+
+
+def _spans(species_code: str, row: dict[str, Any]) -> dict[str, float | None]:
+    where = f"{species_code}/{row['size_code']}"
+    length_from, length_to = _span(where, row.get("length_mm"))
+    weight_from, weight_to = _span(where, row.get("weight_g"))
+    return {
+        "length_from_mm": length_from,
+        "length_to_mm": length_to,
+        "weight_from_g": weight_from,
+        "weight_to_g": weight_to,
+    }
 
 
 def _apply_feeder_items(
@@ -534,6 +627,7 @@ def _apply_feeder_items(
                 )
             )
             values: dict[str, Any] = {field: row.get(field) for field in ITEM_FIELDS}
+            values.update(_spans(species_code, row))
             values["name_i18n"] = row["name"]
             values["sort_order"] = int(row["sort_order"])
             if item is None:
@@ -908,7 +1002,12 @@ PHOTO_FIELDS: Final[tuple[str, ...]] = (
     "license_url",
     "source",
     "credit_line",
+    # Where the picture was found, when it is not Wikimedia Commons.
+    "site",
+    # What it shows, when it is not the animal as fed: "adult", "preserved".
+    "shows",
 )
+PHOTO_SHOWS: Final[frozenset[str]] = frozenset({"adult", "preserved"})
 PHOTO_REQUIRED: Final[tuple[str, ...]] = ("file", "author", "license", "source")
 
 
@@ -968,6 +1067,31 @@ def _apply_plant_photos(
     return updated
 
 
+def _apply_feeder_photos(
+    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed, photos: Path
+) -> int:
+    """Put the shipped picture and its credit on each shipped feeder species, as on a species."""
+    updated = 0
+    for code, row in (data or {}).items():
+        if (DISMISSED_FEEDER, code) in dismissed:
+            continue
+        feeder = session.scalar(select(FeederSpecies).where(FeederSpecies.code == code))
+        if feeder is None:
+            message = f"The feeder photo seed names an unknown feeder species: {code}"
+            raise SeedError(message)
+        if feeder.source is not RecordSource.BUILTIN:
+            continue
+        values = _photo_values(code, row, photos)
+        if values.get("shows") not in (None, *PHOTO_SHOWS):
+            message = f"The feeder photo seed says the picture of {code} shows {values['shows']!r}"
+            raise SeedError(message)
+        if feeder.photo != values:
+            feeder.photo = values
+            updated += 1
+    session.flush()
+    return updated
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing."""
     source = directory or SEED_DIR
@@ -1001,7 +1125,13 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     )
     photos_updated = _apply_species_photos(
         session, _read(SPECIES_PHOTOS_FILE, source), gone, PHOTOS_DIR
-    ) + _apply_plant_photos(session, _read(PLANT_PHOTOS_FILE, source), gone, PLANT_PHOTOS_DIR)
+    )
+    photos_updated += _apply_plant_photos(
+        session, _read(PLANT_PHOTOS_FILE, source), gone, PLANT_PHOTOS_DIR
+    )
+    photos_updated += _apply_feeder_photos(
+        session, _read(FEEDER_PHOTOS_FILE, source), gone, FEEDER_PHOTOS_DIR
+    )
 
     report = SeedReport(
         photos_updated=photos_updated,

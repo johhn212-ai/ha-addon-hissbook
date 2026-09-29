@@ -31,6 +31,7 @@ from app.enums import (
     UvbNeed,
 )
 from app.i18n import N_, gettext
+from app.seeding import FEEDER_CARE_SECTIONS
 
 # What a feeder kept in a box can be to the animal eating it. Greens and hay
 # are bought, not bred, and a colony of them is not a thing.
@@ -50,6 +51,9 @@ MAX_LATIN_LENGTH: Final[int] = 128
 MAX_NOTE_LENGTH: Final[int] = 2000
 MAX_SECTION_LENGTH: Final[int] = 4000
 MAX_SOURCES: Final[int] = 40
+# A feeder card's tips and cautions: short lines, and not a page of them.
+MAX_FEEDER_LINES: Final[int] = 12
+MAX_FEEDER_LINE_LENGTH: Final[int] = 400
 
 ERROR_REQUIRED: Final[str] = N_("This field is required.")
 ERROR_NOT_A_NUMBER: Final[str] = N_("Enter a whole number.")
@@ -65,6 +69,8 @@ ERROR_PREFIX_TAKEN: Final[str] = N_("Another species already marks its animals w
 ERROR_NAME_NEEDED: Final[str] = N_("Give the name in at least one language.")
 ERROR_ABOVE_MAXIMUM: Final[str] = N_("The smallest value cannot be above the largest.")
 ERROR_TOO_MANY_SOURCES: Final[str] = N_("List at most {count} sources.")
+ERROR_TOO_MANY_LINES: Final[str] = N_("Write at most {count} lines.")
+ERROR_LINE_TOO_LONG: Final[str] = N_("Keep each line to at most {count} characters.")
 
 # What a real animal can occupy. Wide on purpose: the smallest kept gecko and
 # the largest kept tortoise both have to fit, and a bound that refuses a real
@@ -320,6 +326,13 @@ class FeederSpeciesForm:
     # species whose diet nobody has written down, because it cannot be judged
     # against one that has.
     food_group: FoodGroup | None = None
+    # The card, in the language the form is read in: a text per section, and
+    # the tips and cautions one per line.
+    care: dict[str, str] = field(default_factory=dict)
+    tips_text: str = ""
+    cautions_text: str = ""
+    sources_text: str = ""
+    sources: list[dict[str, str]] = field(default_factory=list)
     errors: dict[str, str] = field(default_factory=dict)
 
     @property
@@ -335,6 +348,31 @@ class FeederSpeciesForm:
             for language, value in (("cs", self.name_cs), ("en", self.name_en))
             if value
         }
+
+    @property
+    def tips(self) -> list[str]:
+        """The tips, one per line, blank lines dropped."""
+        return _lines(self.tips_text)
+
+    @property
+    def cautions(self) -> list[str]:
+        """The cautions, one per line, blank lines dropped."""
+        return _lines(self.cautions_text)
+
+
+def _lines(text: str) -> list[str]:
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def _feeder_lines(data: FormData, key: str, errors: dict[str, str]) -> str:
+    """Read the tips or the cautions, refusing more or longer lines than a card holds."""
+    text = _text(data, key)
+    lines = _lines(text)
+    if len(lines) > MAX_FEEDER_LINES:
+        errors[key] = gettext(ERROR_TOO_MANY_LINES).format(count=MAX_FEEDER_LINES)
+    elif any(len(line) > MAX_FEEDER_LINE_LENGTH for line in lines):
+        errors[key] = gettext(ERROR_LINE_TOO_LONG).format(count=MAX_FEEDER_LINE_LENGTH)
+    return text
 
 
 def parse_feeder_species_form(data: FormData, *, require_kind: bool = True) -> FeederSpeciesForm:
@@ -370,6 +408,16 @@ def parse_feeder_species_form(data: FormData, *, require_kind: bool = True) -> F
         if group is None:
             errors["food_group"] = gettext(ERROR_NOT_A_CHOICE)
         form.food_group = group
+
+    form.care = {
+        name: _length(_text(data, f"care_{name}"), f"care_{name}", MAX_SECTION_LENGTH, errors)
+        for name in FEEDER_CARE_SECTIONS
+        if _text(data, f"care_{name}")
+    }
+    form.tips_text = _feeder_lines(data, "tips_text", errors)
+    form.cautions_text = _feeder_lines(data, "cautions_text", errors)
+    form.sources_text = _text(data, "sources_text")
+    form.sources = parse_sources(form.sources_text, errors)
     return form
 
 

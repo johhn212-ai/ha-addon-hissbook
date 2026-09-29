@@ -51,24 +51,28 @@ def _colony(code: str, kind: ColonyKind, name: str = "Bin one") -> int:
         return colony.id
 
 
-def test_the_stock_screen_lists_every_feeder_species(build_client: ClientFactory) -> None:
+def test_the_stock_screen_lists_the_feeders_a_colony_keeps(build_client: ClientFactory) -> None:
     with build_client(ENGLISH) as client:
+        empty = client.get("/feeders")
+        _colony("mastomys_natalensis", ColonyKind.RODENT_BREEDING)
         page = client.get("/feeders")
 
-    assert page.status_code == HTTPStatus.OK
+    assert empty.status_code == HTTPStatus.OK
+    assert "No colonies yet" in empty.text
+    assert 'href="/catalogue/feeders"' in empty.text
     assert "Natal multimammate mouse" in page.text
-    assert "Dubia roach" in page.text
     assert "Pinky" in page.text
-    assert "No colonies yet" in page.text
+    assert "Dubia roach" not in page.text
 
 
 def test_the_stock_screen_is_czech_when_asked_in_czech(build_client: ClientFactory) -> None:
     with build_client(CZECH) as client:
+        _colony("mastomys_natalensis", ColonyKind.RODENT_BREEDING)
         page = client.get("/feeders")
 
     assert "Krmivo" in page.text
     assert "Holátko" in page.text
-    assert "Mastomys" in page.text
+    assert "Mastomyš" in page.text
     assert "In stock" not in page.text
 
 
@@ -369,6 +373,7 @@ def test_the_low_stock_threshold_can_be_set_from_the_screen(
 ) -> None:
     with build_client(ENGLISH) as client:
         item_id = _size_id("cricket", "adult")
+        _colony("cricket", ColonyKind.CRICKET_STORAGE, "Cricket box")
 
         response = client.post(
             "/feeders/threshold",

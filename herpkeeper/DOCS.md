@@ -302,7 +302,8 @@ The options `palette`, `theme` and `density` set the look everyone sees. Each ke
 
 The catalogue is in five parts, with a row of tabs at the top of every list and card in it: **Kept species**, **Feeder animals**, **Plants**, **Substrates** and **Food and supplements**. On a phone the row scrolls sideways.
 
-- **Feeder animals** lists every species kept as food with what is in stock and how many colonies keep it. Its card has the sizes with their age in days or the weight of one, the warning threshold and the stock of each size now, the colonies, and which of the kept species eat its food group — as a staple, now and then, as a treat or never — as their menus say.
+- **Feeder animals** lists some thirty species kept as food, shelved by food group — rodents, larvae and worms, crickets, roaches and locusts — with a photograph, how the stock is counted (bred in litters, kept as a colony, bought in batches), what is in stock and how many colonies keep it. The mouse, the mastomys, the rat and the rabbit are there, and the house, Jamaican field, two-spotted and banded crickets, both locusts, four roaches, mealworms, superworms, buffalo worms, waxworms, black soldier fly larvae, silkworms, hornworms, both fruit flies, springtails, woodlice and three kinds of worm.
+- A feeder's card reads like a species' care sheet: what it is, how it is kept and bred, how it is fed before it is fed on, who it suits, tips and what to watch out for, and what 100 g of it holds — water, protein, fat, calcium, phosphorus and the Ca:P ratio — where two sources measured it. Its sizes have their age, length and weight, the warning threshold and the stock of each now; then the colonies, which of the kept species eat its food group as their menus say, and the sources. Every photograph carries its author, licence and where it came from, and says so when it shows the adult beetle of a larva or a preserved specimen. **Change** edits the texts, the tips, the cautions and the sources in the language you are in, and **Add a colony** on the card starts the colony form on that feeder.
 - **Substrates** lists every substrate with how many species rate it which way and whether its verdict holds for every species. Its card lists the species by rating, with the reason where one was written, the species nobody has rated it for, and the places it lies in now.
 - **Food and supplements** starts with a table of every species against calcium, vitamin D3, a multivitamin, thiamine and gut-loading: give, not needed, or depends (on UVB, mostly), with how often an adult gets it. Below it is one block per food group: which species eat it and how much of their food it should be, the feeder animals and the plants that belong to it, and the species with no menu yet, which the feed form offers everything.
 
@@ -324,7 +325,7 @@ The **Sale** panel on an animal's card takes a sale one step at a time. **Offer 
 
 ## Feeder stock
 
-**Feeders** shows a card per feeder species with a bar for every size. The bars of one species share a scale, so a glance down them compares the sizes; a mark on a bar is where you asked to be warned, and a size below it turns amber (red when the records count to less than nothing). The thresholds themselves are under **Change when to warn** on each card.
+**Feeders** shows a card per feeder species a colony keeps — the rest are in the catalogue — with a bar for every size. The bars of one species share a scale, so a glance down them compares the sizes; a mark on a bar is where you asked to be warned, and a size below it turns amber (red when the records count to less than nothing). The thresholds themselves are under **Change when to warn** on each card.
 
 ## Feed plan
 

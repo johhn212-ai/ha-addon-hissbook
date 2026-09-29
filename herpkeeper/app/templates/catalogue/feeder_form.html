@@ -50,7 +50,7 @@
         {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
       </label>
       <label class="field-row">
-        <span>{{ _("What it is") }}</span>
+        <span>{{ _("How its stock is counted") }}</span>
         {% if feeder %}
         <span class="static">{{ feeder_kind_label(feeder.kind) }}</span>
         {% else %}
@@ -77,6 +77,46 @@
     {% if feeder %}
     <p class="muted">{{ _("How its stock is counted cannot change once it exists: every movement and every litter written against it was counted by the rule it had at the time.") }}</p>
     {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("The card") }}</h2>
+      <span class="muted">{{ _("Written in the language the panel is in. The other language is left exactly as it was.") }}</span>
+    </div>
+    <div class="grid">
+      {% for name in feeder_sections %}
+      <label class="field-row">
+        <span>{{ feeder_care_section_label(name) }}</span>
+        <textarea class="field grow" name="care_{{ name }}" rows="3" maxlength="4000">{{ form.care.get(name, '') }}</textarea>
+        {% if form.errors.get('care_' ~ name) %}<span class="error">{{ form.errors.get('care_' ~ name) }}</span>{% endif %}
+      </label>
+      {% endfor %}
+      <label class="field-row">
+        <span>{{ _("Tips") }}</span>
+        <textarea class="field grow" name="tips_text" rows="4">{{ form.tips_text }}</textarea>
+        <span class="muted small">{{ _("One per line.") }}</span>
+        {% if form.errors.get('tips_text') %}<span class="error">{{ form.errors.get('tips_text') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Watch out for") }}</span>
+        <textarea class="field grow" name="cautions_text" rows="4">{{ form.cautions_text }}</textarea>
+        <span class="muted small">{{ _("One per line.") }}</span>
+        {% if form.errors.get('cautions_text') %}<span class="error">{{ form.errors.get('cautions_text') }}</span>{% endif %}
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Where this came from") }}</h2>
+      <span class="muted">{{ _("One source per line, written as a title, a vertical bar and a link.") }}</span>
+    </div>
+    <label class="field-row">
+      <span>{{ _("Sources") }}</span>
+      <textarea class="field grow" name="sources_text" rows="5">{{ form.sources_text }}</textarea>
+      {% if form.errors.get('sources_text') %}<span class="error">{{ form.errors.get('sources_text') }}</span>{% endif %}
+    </label>
     <div class="form-actions">
       <button class="button" type="submit">{{ _("Save") }}</button>
       <a class="button ghost" href="{% if feeder %}{{ path('catalogue_feeder', species_id=feeder.id) }}{% else %}{{ path('catalogue_feeders') }}{% endif %}">{{ _("Leave it") }}</a>
