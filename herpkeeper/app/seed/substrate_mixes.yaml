@@ -1,0 +1,267 @@
+# Recipes for the floor of an enclosure. Each share is the range the sources
+# give, as a percentage of the volume; the calculator starts from the middle
+# of each range. depth_cm is the layer the sources ask for. Every recipe was
+# read in at least two independent sources; a shop counts as one weak voice.
+#
+# A mix saved from the panel belongs to the keeper, and the seed leaves it
+# alone. One the keeper removes is not put back.
+
+- code: arid_soil_sand
+  name:
+    en: Arid soil–sand mix (desert/semi-arid)
+    cs: Suchá směs zemina + písek (poušť, polopoušť)
+  parts:
+  - component: topsoil
+    share: [30, 70]
+  - component: sand
+    share: [30, 50]
+  - component: clay
+    share: [0, 20]
+  depth_cm: [10, 15]
+  prepare:
+    en: Use plain topsoil without fertiliser, perlite or other additives and washed play sand (never calcium/vitamin
+      sand). Mix dry, wet it until it holds shape, pack it firmly and let the surface dry before the animal
+      goes in. Clay is optional – it helps burrows keep their shape.
+    cs: Vezmi obyčejnou zeminu bez hnojiv, perlitu a jiných přísad a praný dětský písek (nikdy kalciový
+      ani vitamínový). Promíchej nasucho, navlhči, až drží tvar, pořádně udusej a nech povrch vyschnout,
+      než tam zvíře pustíš. Jíl je volitelný – pomáhá, aby nory držely tvar.
+  suits:
+    en: Desert and semi-arid lizards – adult bearded dragons, leopard geckos.
+    cs: Pouštní a polopouštní ještěři – dospělé agamy vousaté, gekončíci noční.
+  avoid:
+    en: Calcium/vitamin sand, ground walnut shell, coco coir (holds too much moisture), wood chips/bark,
+      soil with fertiliser or perlite.
+    cs: Kalciový/vitamínový písek, drcené skořápky vlašských ořechů, kokosové vlákno (drží moc vlhkosti),
+      štěpku a kůru, zeminu s hnojivem nebo perlitem.
+  sources:
+  - title: ReptiFiles – Bearded Dragon Substrate
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-substrate-housing/
+  - title: ReptiFiles – Leopard Gecko Substrate
+    url: https://reptifiles.com/leopard-gecko-care/leopard-gecko-substrate/
+  - title: ExoPetGuides – Bearded Dragon Bioactive Setup
+    url: https://exopetguides.com/bearded-dragon/bearded-dragon-bioactive-setup-guide/
+  - title: BuildMyHabitat – Leopard Gecko Substrate Mix
+    url: https://www.buildmyhabitat.com/guides/leopard-gecko-substrate-mix
+  - title: Our Reptile Forum – Bearded Dragon Bioactive Substrate
+    url: https://ourreptileforum.com/community/threads/bearded-dragon-bioactive-substrate.27903/
+  - title: Zen Habitats – Leopard Gecko Substrate Guide (shop)
+    url: https://www.zenhabitats.com/blogs/reptile-care-sheets-resources/leopard-gecko-complete-substrate-guide
+  - title: Chewy – Best Substrate for Bearded Dragons (shop, vet-reviewed)
+    url: https://www.chewy.com/education/reptile-and-amphibian/general/best-substrate-for-bearded-dragons
+  - title: Reptiles Magazine – Bearded Dragon (R. Case)
+    url: https://reptilesmagazine.com/bearded-dragon-care-sheet/
+- code: tortoise_soil_sand
+  name:
+    en: Tortoise soil–sand mix (Mediterranean / arid tortoises)
+    cs: Želví směs zemina + písek (středomořské a aridní želvy)
+  parts:
+  - component: topsoil
+    share: [50, 60]
+  - component: sand
+    share: [40, 50]
+  depth_cm: [10, 15]
+  prepare:
+    en: Mix fertiliser-free topsoil/loam with play sand. Keep it slightly moist (mist it) so it doesn't
+      get dusty. Make it deep enough for the tortoise to bury itself completely.
+    cs: Smíchej zeminu bez hnojiv s dětským pískem. Udržuj ji mírně vlhkou (rosením), ať se nepráší. Vrstva
+      má být tak vysoká, aby se želva mohla celá zahrabat.
+  suits:
+    en: Mediterranean and other arid-habitat tortoises (Testudo hermanni, T. graeca, T. horsfieldii);
+      sulcata with a much deeper layer.
+    cs: Středomořské a další želvy ze suchých oblastí (Testudo hermanni, T. graeca, T. horsfieldii); želva
+      ostruhatá s mnohem vyšší vrstvou.
+  avoid:
+    en: Fertilised or chemically treated soil, soil with perlite.
+    cs: Zeminu s hnojivem, chemicky ošetřenou nebo s perlitem.
+  sources:
+  - title: The Tortoise Table – Indoor Housing
+    url: https://www.thetortoisetable.org.uk/tortoise-care/enclosures/indoor-housing/
+  - title: Tortoise Protection Group – Testudo graeca sheet
+    url: https://www.tortoise-protection-group.org.uk/site/files/TGGJuly08.pdf
+  - title: Tortoise Protection Group – Baby Tortoise Setup
+    url: https://www.tortoise-protection-group.org.uk/site/164.asp
+  - title: ReptiFiles – Sulcata Tortoise
+    url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+  - title: ReptiFiles – Russian Tortoise
+    url: https://reptifiles.com/russian-tortoise-care-sheet/
+  - title: Badgerland Reptile Rescue – Sulcata Care
+    url: https://badgerlandrescue.com/sulcata-tortoise-care-guide/
+  - title: TheTortoiseSpot – Leopard Tortoise
+    url: https://thetortoisespot.com/care-guides/leopard-tortoise/
+  - title: Big and Small Tortoise Rescue – Substrates
+    url: https://bigandsmalltortoise.org/main/substrates/
+- code: tropical_soil_coir_sand
+  name:
+    en: Tropical forest-floor mix (soil–coir–sand)
+    cs: Tropická lesní směs (zemina + kokos + písek)
+  parts:
+  - component: topsoil
+    share: [40, 40]
+  - component: coco_fibre
+    share: [40, 40]
+  - component: sand
+    share: [20, 20]
+  prepare:
+    en: Use plain topsoil without fertiliser or perlite. Rehydrate compressed coco fibre first, then mix
+      and keep it moist but not wet.
+    cs: Použij obyčejnou zeminu bez hnojiv a perlitu. Lisované kokosové vlákno nejdřív namoč, ať nabobtná,
+      pak promíchej a drž vlhké, ale ne mokré.
+  suits:
+    en: Humid set-ups for animals that live on the floor of tropical forests.
+    cs: Vlhká terária pro zvířata, která žijí na zemi tropických lesů.
+  avoid:
+    en: Pine and cedar shavings (aromatic oils).
+    cs: Hobliny z borovice a cedru (aromatické oleje).
+  sources:
+  - title: ReptiFiles – Boa Substrate
+    url: https://reptifiles.com/boa-constrictor-care/boa-constrictor-substrate/
+  - title: ReptiFiles – Ball Python Substrate
+    url: https://reptifiles.com/ball-python-care-guide/ball-python-substrate/
+  - title: ReptiFiles – Blue Tongue Skink Substrate
+    url: https://reptifiles.com/blue-tongue-skink-care/blue-tongue-skink-substrate/
+  - title: Big and Small Tortoise Rescue – Substrates
+    url: https://bigandsmalltortoise.org/main/substrates/
+  - title: Reptiles Magazine – Ball Python (K. McCurley)
+    url: https://reptilesmagazine.com/ball-python-care-sheet/
+  - title: Tortoise Resource Center – Hermann's Substrate
+    url: https://tortoiseresourcecenter.com/hermanns-tortoise-substrate/
+- code: soil_coir
+  name:
+    en: Soil–coir mix (humid, burrowable)
+    cs: Směs zemina + kokos (vlhká, dá se v ní hrabat)
+  parts:
+  - component: topsoil
+    share: [50, 60]
+  - component: coco_fibre
+    share: [40, 50]
+  depth_cm: [5, 10]
+  prepare:
+    en: The topsoil must be free of fertiliser and perlite. Rehydrate the coco fibre, mix, and keep moist
+      but not wet.
+    cs: Zemina musí být bez hnojiv a perlitu. Kokosové vlákno namoč, promíchej a drž vlhké, ale ne mokré.
+  drainage:
+    en: 'Optional in planted or humid vivaria: a layer of clay balls (LECA) or similar under fine mesh,
+      so the soil doesn''t sit in water.'
+    cs: 'Volitelně u osázených nebo vlhkých terárií: vrstva keramzitu (LECA) apod. pod jemnou síťkou,
+      aby substrát nestál ve vodě.'
+  suits:
+    en: Crested geckos, horned (pacman) frogs, terrestrial/burrowing tarantulas.
+    cs: Pagekoni řasnatí, rohatky (pacman žáby), zemní a hrabaví sklípkani.
+  avoid:
+    en: Bark or wood chips and gravel (can be swallowed and are poor for burrowing); soil with fertiliser
+      or perlite.
+    cs: Kůru, štěpku a štěrk (zvíře je může spolknout a špatně se v nich hrabe); zeminu s hnojivem nebo
+      perlitem.
+  sources:
+  - title: ReptiFiles – Crested Gecko Substrate
+    url: https://reptifiles.com/crested-gecko-care/crested-gecko-substrate-options/
+  - title: Reptiles Magazine – Crested Gecko (P. de Vosjoli)
+    url: https://reptilesmagazine.com/crested-gecko-care-sheet/
+  - title: Frog Forum – Pacman/Horned Frogs
+    url: https://www.frogforum.net/content.php/170-Pacman-Horned-Frogs-Ceratophrys-Care-Breeding
+  - title: Frogfather – Pacman/Horned Frog (shop)
+    url: https://frogfather.co.uk/pacman-horned-frog-care-sheet-ceratophrys-spp/
+  - title: InvertKeeping – Terrestrial Tarantula Enclosure
+    url: https://invertkeeping.com/terrestrial-tarantula-enclosure/
+  - title: Jamie's Tarantulas – T. albopilosus
+    url: https://jamiestarantulas.com/wordpress/2020/07/05/tliltocatl-albopilosus-brachypelma-albopilosum-curly-hair-tarantula-care-sheet/
+  - title: ReptiFiles – Bioactive Terrarium
+    url: https://reptifiles.com/how-to-build-bioactive-terrarium/
+  - title: Reptiles Magazine – White's Treefrog (J. Clare)
+    url: https://reptilesmagazine.com/whites-treefrog-enclosure-information-and-care/
+- code: abg
+  name:
+    en: ABG mix (Atlanta Botanical Garden)
+    cs: ABG směs (Atlanta Botanical Garden)
+  parts:
+  - component: tree_fern
+    share: [29, 33]
+  - component: orchid_bark
+    share: [17, 29]
+  - component: sphagnum
+    share: [14, 17]
+  - component: peat
+    share: [14, 17]
+  - component: charcoal
+    share: [14, 17]
+  depth_cm: [5, 8]
+  prepare:
+    en: Measure by volume. Use fine/milled components (milled sphagnum, the finest orchid bark, crushed
+      charcoal). Mix dry, then moisten until a squeezed handful releases only a few drops.
+    cs: Odměřuj podle objemu. Použij jemné nebo mleté složky (mletý rašeliník, nejjemnější orchidejovou
+      kůru, podrcené uhlí). Promíchej nasucho a pak navlhči tak, aby ze zmáčknuté hrsti ukáplo jen pár
+      kapek.
+  drainage:
+    en: Drainage layer of clay balls (LECA/Hydroton) or similar, roughly 5 cm or more, separated from
+      the mix by fine mesh (e.g. fibreglass window screen).
+    cs: Drenážní vrstva z keramzitu (LECA/Hydroton) apod., zhruba od 5 cm výš, oddělená od směsi jemnou
+      síťkou (třeba sklolaminátovou sítí proti hmyzu).
+  suits:
+    en: Planted tropical bioactive vivaria – dart frogs and other rainforest frogs, crested geckos and
+      similar.
+    cs: Osázená tropická bioaktivní terária – pralesničky a další pralesní žáby, pagekoni řasnatí a podobně.
+  sources:
+  - title: Terrarium Tribe – ABG Mix
+    url: https://terrariumtribe.com/abg-mix-recipe/
+  - title: Terrarium Haven – ABG Mix
+    url: https://terrariumhaven.com/substrate-and-layering/abg-mix-for-naturalistic-terrariums-atlanta-botanical-garden-substrate-recipe/
+  - title: Dart Den archive – Substrate Terminology and ABG
+    url: https://www.dartden.com/archive/index.php/thread-3537.html
+  - title: Gensou – ABG Mix Guide (shop)
+    url: https://gensou.sg/abg-mix-vivarium-substrate-recipe-guide/
+  - title: ReptiFiles – Bioactive Terrarium
+    url: https://reptifiles.com/how-to-build-bioactive-terrarium/
+  - title: ReptiFiles – Crested Gecko Substrate
+    url: https://reptifiles.com/crested-gecko-care/crested-gecko-substrate-options/
+  - title: Reptiles Magazine – White's Treefrog (J. Clare)
+    url: https://reptilesmagazine.com/whites-treefrog-enclosure-information-and-care/
+- code: millipede_forest
+  name:
+    en: Forest-floor detritus mix (millipedes)
+    cs: Lesní hrabanka pro mnohonožky
+  parts:
+  - component: topsoil
+    share: [30, 70]
+  - component: rotten_wood
+    share: [20, 30]
+  - component: leaf_litter
+    share: [0, 30]
+  - component: sphagnum
+    share: [0, 10]
+  depth_cm: [10, 30]
+  prepare:
+    en: 'Build a base of pesticide- and fertiliser-free topsoil or forest humus. Add crumbly white-rotted
+      hardwood (oak, beech, maple) and decaying hardwood leaves. Pasteurise anything collected outdoors
+      (oven or boiling water). Cover with a few cm of leaf litter and add a calcium source (crushed cuttlebone).
+      Keep the lower layers damp, never waterlogged. Rule of thumb: at least as deep as the millipede
+      is long.'
+    cs: 'Základ udělej z lesní hrabanky nebo zeminy bez pesticidů a hnojiv. Přidej drobivé, bíle trouchnivé
+      dřevo listnáčů (dub, buk, javor) a tlející listí listnáčů. Cokoli nasbíraného venku pasterizuj (v
+      troubě nebo spařením vroucí vodou). Navrch dej pár cm listí a přidej zdroj vápníku (drcenou sépiovou
+      kost). Spodní vrstvy drž vlhké, nikdy ne rozbahněné. Pravidlo: aspoň tak hluboko, jak je mnohonožka
+      dlouhá.'
+  suits:
+    en: Giant round-bodied millipedes (e.g. Archispirostreptus gigas) and other detritivores.
+    cs: Velké válcovité mnohonožky (např. Archispirostreptus gigas) a další rozkladači.
+  avoid:
+    en: Pine, cedar and other conifer wood (toxic resins); fresh green leaves and undecayed wood; coco
+      coir as the main base (disputed).
+    cs: Dřevo borovice, cedru a jiných jehličnanů (toxické pryskyřice); čerstvé zelené listí a netrouchnivé
+      dřevo; kokosové vlákno jako hlavní základ (sporné).
+  sources:
+  - title: Millipede Enthusiast's Database – Substrate and Food
+    url: https://sites.google.com/view/millipedeenthusiastdatabase/basic-millipede-husbandry_1/3-substrate-and-food
+  - title: InvertKeeping – Giant African Millipede
+    url: https://invertkeeping.com/giant-african-millipede-care/
+  - title: AES – Giant Millipede Caresheet
+    url: https://www.amentsoc.org/insects/caresheets/millipedes.html
+  - title: TheInsectNerd – Millipede Caresheet
+    url: https://www.theinsectnerd.co.uk/millipede-caresheet
+  - title: The Tye-Dyed Iguana – Giant Millipede (shop)
+    url: https://thetyedyediguana.com/blog/giant-millipede-care-the-gentle-giant-of-the-invertebrate-world/
+  - title: Boogie Down Bugs – A. gigas (shop)
+    url: https://boogiedownbugs.com/care-guides/archispirostreptus-gigas-care-guide
+  - title: The Defiant Forest – A. gigas (shop)
+    url: https://www.thedefiantforest.com/blogs/news/african-giant-black-millipede-species-and-care-guide-archispirostreptus-gigas
+  - title: Dubia.com – African Giant Millipede (shop)
+    url: https://dubiaroaches.com/blogs/invert-care/african-giant-millipede-care-sheet

@@ -311,6 +311,34 @@
     <h2>{{ _("What it can be kept on") }}</h2>
     <a class="link" href="{{ path('catalogue_ratings', species_id=species.id) }}">{{ _("Change the ratings") }}</a>
   </div>
+  <div class="bedding">
+    <div class="bedding-head">
+      <h3>{{ _("The layer") }}</h3>
+      <a class="link small" href="{{ path('catalogue_bedding', species_id=species.id) }}">{{ _("Change the layer") }}</a>
+    </div>
+    {% if layer %}
+    {% set bedding = layer.bedding %}
+    <p class="bedding-facts">
+      {% if layer.mix %}<a class="chip" href="{{ path('catalogue_mix', mix_id=layer.mix.id) }}">{{ local_text(layer.mix.name_i18n) }}</a>{% endif %}
+      {% if bedding.depth_min_cm is not none %}<span class="chip">{{ _("Layer %(depth)s cm", depth=plain_span(bedding.depth_min_cm, bedding.depth_max_cm)) }}</span>{% endif %}
+      {% if layer.mix %}<a class="link" href="{{ path('catalogue_mix', mix_id=layer.mix.id) }}?species={{ species.id }}#calculator">{{ _("How much to buy") }}</a>{% endif %}
+    </p>
+    {% if bedding.note_i18n %}<p class="notes">{{ local_text(bedding.note_i18n) }}</p>{% endif %}
+    {% if bedding.sources %}
+    <details class="bedding-sources">
+      <summary>{% trans count=bedding.sources|length %}{{ count }} source{% pluralize %}{{ count }} sources{% endtrans %}</summary>
+      <ul class="plain-list">
+        {% for source in bedding.sources %}
+        <li>{% if source.url %}<a href="{{ source.url }}" rel="noreferrer noopener" target="_blank">{{ source.title or source.url }}</a>{% else %}{{ source.title }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% else %}
+    <p class="muted">{{ _("Nothing is written down about the layer as a whole: no mix, no depth.") }}</p>
+    {% endif %}
+  </div>
+  <h3 class="bedding-ratings">{{ _("Single substrates") }}</h3>
   {% if substrate_verdicts %}
   <table class="table">
     <tbody>

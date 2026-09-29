@@ -1,5 +1,92 @@
 # Changelog
 
+## 0.0.63
+
+**Česky**
+
+- **Substráty s obrázkem.** Každý dodaný substrát má na kartě i v seznamu
+  vlastní kresbu materiálu zblízka: osikové a borové hobliny, kokosové
+  vlákno a štěpka, kůra, cypřišový mulč, písek, zeminová směs, rašeliník,
+  seno, papír, bioaktivní vrstva i holé dno. Na první pohled je vidět,
+  o co jde, i když název nic neřekne. Substrát, který si zapíšeš sám,
+  má místo kresby počáteční písmeno.
+- **Směsi substrátů.** Na stránce Substráty přibyla část **Směsi** se
+  šesti recepty na dno:
+  - suchá směs zemina + písek (s jílem) pro pouštní ještěry,
+  - želví směs zemina + písek,
+  - tropická směs zemina + kokos + písek,
+  - směs zemina + kokos pro pagekony, rohatky a sklípkany,
+  - ABG směs pro osázená tropická terária,
+  - lesní hrabanka pro mnohonožky.
+  Každý recept má podíly složek jako rozpětí, které uvádějí zdroje, výšku
+  vrstvy, jak směs připravit, drenáž, pro koho se hodí a co do ní
+  nedávat. Každá část receptu stojí aspoň na dvou zdrojích a zdroje jsou
+  pod kartou.
+- **Kalkulačka „Kolik čeho koupit“** na kartě směsi. Zadáš délku a šířku
+  dna (nebo vybereš místo, kde je rozměr dna zapsaný) a výšku vrstvy
+  a kalkulačka spočítá objem vrstvy v litrech a kolik litrů které
+  složky. Když zadáš velikost balení, spočítá i počet balení. Začíná
+  uprostřed rozpětí podílů. Vlastní podíl, který z rozpětí vybočí,
+  nebo výšku mimo zdroje označí, ale spočítá. Podíly, které nedávají
+  sto, přepočítá.
+- **Vrstva substrátu u druhu.** Karta druhu má v části „Na čem se dá
+  chovat“ novou vrstvu: směs, na které se druh chová, jak vysoká má
+  vrstva být, poznámku a zdroje. Vrstvu má 18 druhů, například agama
+  vousatá (suchá směs, 10–15 cm), želva ostruhatá (želví směs, 15–60 cm)
+  nebo axolotl (holé dno nebo jemný písek do 3 cm). Z karty druhu vede
+  odkaz rovnou do kalkulačky s výškou vrstvy pro ten druh. Hroznýš
+  královský, tilikva obrovská a želva nádherná vrstvu nemají, protože se k nim nenašel druhý
+  nezávislý zdroj.
+- **Vlastní směsi a úpravy.** Směs si můžeš přidat nebo upravit
+  (složky s rozpětím podílů, výška, texty, zdroje) a u druhu změnit
+  vrstvu. Upravený dodaný recept je tvůj a nová verze katalogu ho
+  nepřepíše. Smazaná dodaná směs nebo vrstva se nevrátí. Směs, kterou
+  má některý druh ve vrstvě, se smazat nedá.
+
+**English**
+
+- **Substrates with a picture.** Every shipped substrate has its own
+  close-up drawing of the material on its card and in the list: aspen
+  and pine shavings, coco fibre and chips, bark, cypress mulch, sand,
+  soil mix, sphagnum, hay, paper, a bioactive layer and a bare floor.
+  You can tell what it is at a glance, even when the name says nothing.
+  A substrate you write down yourself shows its initial instead.
+- **Substrate mixes.** The Substrates page has a new **Mixes** part with
+  six recipes for the floor:
+  - a dry topsoil and sand mix (with clay) for desert lizards,
+  - a tortoise topsoil and sand mix,
+  - a tropical topsoil, coir and sand mix,
+  - a topsoil and coir mix for crested geckos, horned frogs and
+    tarantulas,
+  - ABG mix for planted tropical vivaria,
+  - a forest-floor mix for millipedes.
+  Each recipe gives the share of each component as the range the sources
+  give, the depth of the layer, how to prepare it, the drainage, what it
+  suits and what to keep out of it. Every part of a recipe rests on at
+  least two sources, listed below the card.
+- **A "How much to buy" calculator** on the mix card. Give the floor's
+  length and width (or pick a place whose floor is on record) and the
+  depth of the layer, and it works out the volume of the layer in litres
+  and the litres of each component. Give a pack size and it counts the
+  packs too. It starts in the middle of each share's range. A share of
+  your own outside the range, or a depth outside the sources, is marked
+  but still worked out. Shares that do not add up to a hundred are
+  scaled to it.
+- **The layer of a species.** The species card has a new layer under
+  "What it can be kept on": the mix it is kept on, how deep the layer
+  should be, a note and the sources. 18 species have one, for example
+  the bearded dragon (the dry mix, 10–15 cm), the sulcata (the tortoise
+  mix, 15–60 cm) or the axolotl (a bare floor or fine sand up to 3 cm).
+  A link on the species card opens the calculator with that species'
+  depth. The common boa, the blue-tongued skink and the red-eared slider
+  have no layer: no second independent source was found for them.
+- **Your own mixes and changes.** You can add or change a mix
+  (components with their share ranges, depth, texts, sources) and change
+  the layer of a species. A shipped recipe you change is yours, and a
+  new edition of the catalogue leaves it alone. A shipped mix or layer
+  you remove stays removed. A mix that a species' layer names cannot be
+  removed.
+
 ## 0.0.62
 
 **Česky**

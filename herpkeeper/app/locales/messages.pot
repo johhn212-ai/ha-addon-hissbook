@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.62\n"
+"Project-Id-Version: HerpKeeper 0.0.63\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 11:07+0000\n"
+"POT-Creation-Date: 2026-09-29 15:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -841,6 +841,30 @@ msgid "Vet"
 msgstr ""
 
 msgid "Animals bought"
+msgstr ""
+
+msgid "A mix with this code already exists."
+msgstr ""
+
+msgid "Enter a share from 0 to 100."
+msgstr ""
+
+msgid "Give the lowest and the highest share, or leave both empty."
+msgstr ""
+
+msgid "Give at least one component a share."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The shares cannot add up to a hundred: the lowest together make {low} %, "
+"the highest {high} %."
+msgstr ""
+
+msgid "This place has no floor size written down."
+msgstr ""
+
+msgid "Give at least one component a share above zero."
 msgstr ""
 
 msgid "Normal"
@@ -1712,6 +1736,40 @@ msgstr ""
 msgid "Pair them"
 msgstr ""
 
+msgid "The layer"
+msgstr ""
+
+msgid "Kept species"
+msgstr ""
+
+msgid ""
+"The floor as a whole: the mix it is kept on, how deep, and a note. Leave "
+"everything empty to take the layer away."
+msgstr ""
+
+msgid ""
+"The texts are written in the language the panel is in. The other language"
+" is kept as it was."
+msgstr ""
+
+msgid "Mix"
+msgstr ""
+
+msgid "No mix"
+msgstr ""
+
+msgid "Layer depth (cm)"
+msgstr ""
+
+msgid "Shallowest layer (cm)"
+msgstr ""
+
+msgid "Deepest layer (cm)"
+msgstr ""
+
+msgid "Leave it"
+msgstr ""
+
 msgid "On the menu"
 msgstr ""
 
@@ -1735,9 +1793,6 @@ msgid "How often"
 msgstr ""
 
 msgid "Not on the menu"
-msgstr ""
-
-msgid "Leave it"
 msgstr ""
 
 msgid "Feeder animals"
@@ -2160,6 +2215,173 @@ msgstr ""
 msgid "No species yet. Write the first one down and the animals can follow."
 msgstr ""
 
+msgid "Mixes"
+msgstr ""
+
+#, python-format
+msgid "Layer %(depth)s cm"
+msgstr ""
+
+msgid "Take this mix away for good?"
+msgstr ""
+
+msgid "Take this mix away"
+msgstr ""
+
+msgid "Shares of the volume, as the range the sources give."
+msgstr ""
+
+msgid "How it is made"
+msgstr ""
+
+msgid "Keep out of it"
+msgstr ""
+
+msgid "How much to buy"
+msgstr ""
+
+msgid "Who is kept on it"
+msgstr ""
+
+msgid "Drainage"
+msgstr ""
+
+msgid "For"
+msgstr ""
+
+msgid "Take the floor from a place"
+msgstr ""
+
+msgid "Use its floor"
+msgstr ""
+
+msgid "Floor length (cm)"
+msgstr ""
+
+msgid "Floor width (cm)"
+msgstr ""
+
+#, python-format
+msgid "The sources: %(depth)s cm"
+msgstr ""
+
+msgid "Components"
+msgstr ""
+
+msgid "Component"
+msgstr ""
+
+#, python-format
+msgid "Share (%%)"
+msgstr ""
+
+msgid "One pack (litres)"
+msgstr ""
+
+msgid "Litres"
+msgstr ""
+
+msgid "Packs"
+msgstr ""
+
+#, python-format
+msgid "The sources: %(share)s %%"
+msgstr ""
+
+#, python-format
+msgid "Share of %(name)s (%%)"
+msgstr ""
+
+msgid "Outside the sources"
+msgstr ""
+
+#, python-format
+msgid "One pack of %(name)s (litres)"
+msgstr ""
+
+msgid "Work it out"
+msgstr ""
+
+msgid "Start again"
+msgstr ""
+
+#, python-format
+msgid "The layer: %(length)s × %(width)s × %(depth)s cm, that is"
+msgstr ""
+
+#, python-format
+msgid "%(litres)s litres"
+msgstr ""
+
+#, python-format
+msgid "The shares add up to %(total)s %%, so each was scaled to make a hundred."
+msgstr ""
+
+#, python-format
+msgid "The depth is outside what the sources give for this layer (%(depth)s cm)."
+msgstr ""
+
+msgid "Outside the sources' share:"
+msgstr ""
+
+msgid ""
+"The volume of the layer as it lies, with nothing added: how much a "
+"pressed brick of coir swells or damp soil settles differs from one "
+"product to the next."
+msgstr ""
+
+msgid "Work it out for it"
+msgstr ""
+
+msgid "No species' layer names this mix."
+msgstr ""
+
+msgid "Every part of the recipe was read in at least two of these."
+msgstr ""
+
+msgid "Add a mix"
+msgstr ""
+
+msgid ""
+"A recipe for the floor: each component with the lowest and the highest "
+"share of the volume, and how deep the layer is."
+msgstr ""
+
+msgid "The mix"
+msgstr ""
+
+msgid ""
+"The share of the volume each component takes, as a range. Leave both "
+"fields empty for a component that is not in the mix; for a fixed share "
+"write the same number twice. The lowest shares together must stay at or "
+"under a hundred and the highest at or above it."
+msgstr ""
+
+#, python-format
+msgid "Lowest share (%%)"
+msgstr ""
+
+#, python-format
+msgid "Highest share (%%)"
+msgstr ""
+
+#, python-format
+msgid "Lowest share of %(name)s (%%)"
+msgstr ""
+
+#, python-format
+msgid "Highest share of %(name)s (%%)"
+msgstr ""
+
+msgid "About the mix"
+msgstr ""
+
+msgid "What it suits"
+msgstr ""
+
+msgid "One per line, as: Title | https://..."
+msgstr ""
+
 msgid "Plants"
 msgstr ""
 
@@ -2274,9 +2496,6 @@ msgid "As for every species: %(rating)s"
 msgstr ""
 
 msgid "Not rated"
-msgstr ""
-
-msgid "Kept species"
 msgstr ""
 
 msgid "Take this species away for good?"
@@ -2423,6 +2642,15 @@ msgstr ""
 msgid "Change the ratings"
 msgstr ""
 
+msgid "Change the layer"
+msgstr ""
+
+msgid "Nothing is written down about the layer as a whole: no mix, no depth."
+msgstr ""
+
+msgid "Single substrates"
+msgstr ""
+
 msgid "for every species"
 msgstr ""
 
@@ -2454,6 +2682,10 @@ msgid "Every figure above was read in at least two of these."
 msgstr ""
 
 msgid "Substrates"
+msgstr ""
+
+#, python-format
+msgid "Drawing: %(name)s"
 msgstr ""
 
 #, python-format
@@ -2503,10 +2735,13 @@ msgstr ""
 
 msgid ""
 "What the floor of a box or terrarium can be covered with, how each "
-"species rates it and where it lies now."
+"species rates it and where it lies now, and the mixes a floor is made of."
 msgstr ""
 
 msgid "The substrate was taken away."
+msgstr ""
+
+msgid "The mix was taken away."
 msgstr ""
 
 msgid "Not rated for any species yet"
@@ -2522,13 +2757,22 @@ msgid "No substrate is written down yet."
 msgstr ""
 
 msgid ""
-"A topic with no answer is one nobody has written down. Not needed is an "
-"answer of its own."
+"Recipes for the floor: what goes in, in what share, how deep, and a "
+"calculator for how much to buy."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species kept on it"
+msgid_plural "%(count)s species kept on it"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No mix is written down yet."
 msgstr ""
 
 msgid ""
-"The texts are written in the language the panel is in. The other language"
-" is kept as it was."
+"A topic with no answer is one nobody has written down. Not needed is an "
+"answer of its own."
 msgstr ""
 
 msgid "Answer"
@@ -3030,9 +3274,6 @@ msgid "Pairing calculator"
 msgstr ""
 
 msgid "What a pairing can produce, and how likely each outcome is."
-msgstr ""
-
-msgid "Work it out"
 msgstr ""
 
 msgid "Those two are different species. Pick a pair of the same species."

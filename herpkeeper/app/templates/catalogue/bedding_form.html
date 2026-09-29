@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("The layer") }} · {{ local_text(species.name_i18n) }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Kept species") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("The layer") }}</h1>
+    <p class="subtitle">
+      <span class="latin">{{ species.latin }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post" action="{{ path('catalogue_bedding_save', species_id=species.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <p class="muted">{{ _("The floor as a whole: the mix it is kept on, how deep, and a note. Leave everything empty to take the layer away.") }}</p>
+    <p class="muted">{{ _("The texts are written in the language the panel is in. The other language is kept as it was.") }}</p>
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Mix") }}</span>
+        <select class="field" name="mix_id">
+          <option value="">{{ _("No mix") }}</option>
+          {% for mix in mixes %}
+          <option value="{{ mix.id }}" {% if form.mix_id == mix.id %}selected{% endif %}>{{ local_text(mix.name_i18n) }}</option>
+          {% endfor %}
+        </select>
+        {% if form.errors.get('mix_id') %}<span class="error">{{ form.errors.get('mix_id') }}</span>{% endif %}
+      </label>
+      <div class="field-row">
+        <span>{{ _("Layer depth (cm)") }}</span>
+        <span class="range-pair">
+          <input class="field narrow" type="text" inputmode="decimal" name="depth_min" maxlength="6" value="{{ form.depth_min_text }}" aria-label="{{ _('Shallowest layer (cm)') }}">
+          <span aria-hidden="true">–</span>
+          <input class="field narrow" type="text" inputmode="decimal" name="depth_max" maxlength="6" value="{{ form.depth_max_text }}" aria-label="{{ _('Deepest layer (cm)') }}">
+        </span>
+        {% if form.errors.get('depth_min') %}<span class="error">{{ form.errors.get('depth_min') }}</span>{% endif %}
+        {% if form.errors.get('depth_max') %}<span class="error">{{ form.errors.get('depth_max') }}</span>{% endif %}
+      </div>
+      <label class="field-row">
+        <span>{{ _("Note") }}</span>
+        <textarea class="field grow" name="note" rows="4" maxlength="1000">{{ form.note }}</textarea>
+        {% if form.errors.get('note') %}<span class="error">{{ form.errors.get('note') }}</span>{% endif %}
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{{ path('catalogue_species', species_id=species.id) }}#substrates">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

@@ -2216,37 +2216,11 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 
 .species-card-kept.attention { background: var(--amber); color: var(--surface); }
 
-/* Substrates carry no photograph, so their cards are text: the name, the
-   verdict for every species, and how many species rate it which way. */
-.substrate-cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--gap);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-}
-.substrate-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition: border-color 120ms ease, transform 120ms ease;
-}
-.substrate-card.never { border-color: color-mix(in srgb, var(--rose) 45%, var(--line)); }
-.substrate-card:has(.substrate-card-link:hover),
-.substrate-card:has(.substrate-card-link:focus-visible) { border-color: var(--jade); transform: translateY(-1px); }
-.substrate-card-link { display: grid; gap: 0.4rem; align-content: start; padding: 0.9rem 1rem; color: var(--fg); text-decoration: none; height: 100%; }
-.substrate-card-link:focus-visible { outline: 2px solid var(--jade); outline-offset: -2px; border-radius: var(--radius); }
-.substrate-card-link > * { overflow-wrap: anywhere; }
-.substrate-card-link .chip { justify-self: start; white-space: normal; }
+/* Substrates: a drawing of the material on each card, then the verdict for
+   every species and how many species rate it which way. */
 .substrate-counts { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: 0.85rem; color: var(--fg-muted); }
 .substrate-count.rating-recommended .uid { color: var(--jade); }
 .substrate-count.rating-never .uid { color: var(--rose); }
-@media (prefers-reduced-motion: reduce) {
-  .substrate-card { transition: none; }
-  .substrate-card:has(.substrate-card-link:hover),
-  .substrate-card:has(.substrate-card-link:focus-visible) { transform: none; }
-}
 
 .rated-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 #ratings .table th { vertical-align: top; padding-top: 0.7rem; }
@@ -2294,11 +2268,127 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 
 /* Feeder animals: the list in shelves by food group, the card's tips and
    cautions as short lines. */
-.feeder-shelf { margin-top: calc(var(--gap) * 1.5); }
-.feeder-shelf > h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.feeder-shelf,
+.catalogue-shelf { margin-top: calc(var(--gap) * 1.5); }
+.feeder-shelf > h2,
+.catalogue-shelf > h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.catalogue-shelf > p { margin: -0.4rem 0 0.9rem; }
 .feeder-lines { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
 .feeder-lines li { overflow-wrap: anywhere; }
 .feeder-cautions { border-left: 3px solid var(--amber); }
 .photo-shows { white-space: normal; }
 /* A count on a jump link: the link is a flex box, which drops the space. */
 .jump a .muted { margin-left: 0.35em; }
+
+/* Substrate mixes: the drawings, the recipe, the calculator and the layer a
+   species is kept on. A mix is drawn as bands, one per component, each as
+   thick as its share of the volume and filled with that component's drawing. */
+.species-card.never { border-color: color-mix(in srgb, var(--rose) 45%, var(--line)); }
+.species-card-photo.drawing { background: var(--raised); }
+.species-photo.drawing img { border-radius: var(--radius); display: block; }
+.mix-layers { display: flex; flex-direction: column; height: 100%; width: 100%; }
+.mix-layer {
+  position: relative;
+  flex: var(--share) 1 0;
+  min-height: 0.9rem;
+  background-color: var(--raised);
+  background-image: var(--picture, none);
+  background-size: 12rem auto;
+  background-position: center;
+}
+.mix-layer + .mix-layer { border-top: 2px solid color-mix(in srgb, var(--surface) 70%, transparent); }
+.mix-layer-label {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: rgb(20 25 27 / 0.72);
+  color: #f6f4ef;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+.mix-figure {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.mix-figure .mix-layer-label { font-size: 0.8rem; }
+.mix-recipe { font-size: 0.85rem; color: var(--fg-muted); overflow-wrap: anywhere; }
+.mix-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.mix-parts li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; }
+.mix-part-swatch { width: 2.5rem; height: 1.875rem; border-radius: var(--radius-small); object-fit: cover; display: block; border: 1px solid var(--line); }
+.mix-part-swatch.none { background: var(--raised); }
+.mix-part-name { overflow-wrap: anywhere; }
+.calc-place { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem 1rem; margin-bottom: 1rem; }
+.calc-place .field-row { flex: 1 1 16rem; }
+.calc-place select { max-width: 100%; }
+.calc-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.calc-sizes { align-items: start; }
+.calc-table td, .calc-table th { vertical-align: top; }
+.calc-table tbody th,
+.part-table tbody th {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9rem;
+  color: var(--fg);
+  padding-top: 0.7rem;
+}
+@media (max-width: 40rem) {
+  /* One component to a block: its name across, then the fields and the
+     results two to a row, each with its label, instead of a table that
+     scrolls sideways. */
+  .calc-table thead { display: none; }
+  .calc-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 0.8rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .calc-table tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
+  .calc-table tbody td { padding: 0; border: 0; display: grid; gap: 0.2rem; align-content: start; }
+  .calc-table tbody td::before { content: attr(data-label); font-size: 0.72rem; color: var(--fg-muted); font-family: var(--body); }
+  .calc-table .field.narrow { width: 100%; }
+  .calc-wrap { overflow-x: visible; }
+}
+.calc-table tbody th .muted { font-weight: 400; font-size: 0.78rem; color: var(--fg-muted); }
+.calc-table td .chip { margin-top: 0.3rem; display: inline-block; }
+.calc-result {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--jade);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 0.4rem;
+}
+.calc-result p { margin: 0; overflow-wrap: anywhere; }
+.calc-total strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.warning-text { color: var(--amber); }
+.range-pair { display: inline-flex; align-items: center; gap: 0.4rem; }
+.bedding {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.bedding-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+.bedding-head h3, .bedding-ratings { margin: 0; font-size: 1rem; }
+.bedding-ratings { margin-bottom: 0.5rem; }
+.bedding-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0; }
+.bedding-facts .chip { white-space: normal; }
+.bedding-sources summary { cursor: pointer; font-size: 0.85rem; color: var(--fg-muted); }
+.bedding-sources summary:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: var(--radius-small); }
+.bedding-sources ul { margin: 0.4rem 0 0; font-size: 0.85rem; }
+.bedding-sources a { overflow-wrap: anywhere; }

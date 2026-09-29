@@ -259,6 +259,9 @@ class Substrate(Reference, Base):
     name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
     default_rating: Mapped[SubstrateRating | None] = enum_column(SubstrateRating, nullable=True)
     note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # The drawing on its card, a file in static/substrates. One the keeper
+    # wrote down has none and the card shows its initial instead.
+    picture: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 class SpeciesSubstrate(Reference, Base):
@@ -279,6 +282,83 @@ class SpeciesSubstrate(Reference, Base):
     )
     rating: Mapped[SubstrateRating] = enum_column(SubstrateRating, nullable=False)
     note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class SubstrateComponent(Reference, Base):
+    """One thing a substrate mix is made of: topsoil, washed sand, coco fibre.
+
+    A component is not a substrate a species is rated on. Nobody keeps an
+    animal on charcoal alone, yet a planted vivarium mix is a sixth charcoal,
+    so the mixes name their parts from a list of their own.
+    """
+
+    __tablename__ = "substrate_component"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    picture: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class SubstrateMix(Reference, Base):
+    """A recipe for the floor: which components, in what share, how deep.
+
+    The shares are ranges, because that is what the sources give: one keeper's
+    desert mix is half sand, another's a third. The calculator starts from the
+    middle of each range and says when a keeper's own share leaves it.
+    """
+
+    __tablename__ = "substrate_mix"
+
+    code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    name_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    depth_min_cm: Mapped[float | None] = mapped_column(nullable=True)
+    depth_max_cm: Mapped[float | None] = mapped_column(nullable=True)
+    prepare_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    drainage_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    suits_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    avoid_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+
+
+class SubstrateMixPart(Base):
+    """One component of a mix and the share of the volume it takes."""
+
+    __tablename__ = "substrate_mix_part"
+    __table_args__ = (
+        UniqueConstraint("mix_id", "component_id", name="uq_substrate_mix_part_component"),
+    )
+
+    mix_id: Mapped[int] = mapped_column(ForeignKey("substrate_mix.id"), nullable=False, index=True)
+    component_id: Mapped[int] = mapped_column(
+        ForeignKey("substrate_component.id"), nullable=False, index=True
+    )
+    share_min_pct: Mapped[int] = mapped_column(Integer, nullable=False)
+    share_max_pct: Mapped[int] = mapped_column(Integer, nullable=False)
+    # The order the recipe lists them in: the base first.
+    position: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class SpeciesBedding(Reference, Base):
+    """What the floor of one species' enclosure is made of, and how deep.
+
+    One row per species, and only where the sources say something: the mix it
+    is kept on, the depth of the layer, or a note where the sources agree on
+    the kind of floor but not on a recipe. The ratings of single substrates
+    stay in `species_substrate`; this is the layer as a whole.
+    """
+
+    __tablename__ = "species_bedding"
+
+    species_id: Mapped[int] = mapped_column(
+        ForeignKey("species.id"), unique=True, nullable=False, index=True
+    )
+    mix_id: Mapped[int | None] = mapped_column(
+        ForeignKey("substrate_mix.id"), nullable=True, index=True
+    )
+    depth_min_cm: Mapped[float | None] = mapped_column(nullable=True)
+    depth_max_cm: Mapped[float | None] = mapped_column(nullable=True)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
 class Plant(Reference, Base):

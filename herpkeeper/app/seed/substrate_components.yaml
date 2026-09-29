@@ -1,0 +1,60 @@
+# What substrate mixes are made of. A component is not a substrate a species
+# is rated on: nobody keeps an animal on charcoal alone, but a planted
+# vivarium mix is a sixth charcoal. The pictures are drawings in
+# static/substrates.
+
+- code: topsoil
+  name:
+    en: Topsoil without fertiliser
+    cs: Zemina bez hnojiv
+  picture: topsoil.svg
+- code: sand
+  name:
+    en: Washed play sand
+    cs: Praný písek
+  picture: sand.svg
+- code: clay
+  name:
+    en: Clay
+    cs: Jíl
+  picture: clay.svg
+- code: coco_fibre
+  name:
+    en: Coconut fibre (coir)
+    cs: Kokosové vlákno
+  picture: coco_fibre.svg
+- code: tree_fern
+  name:
+    en: Tree fern fibre
+    cs: Vlákno stromové kapradiny
+  picture: tree_fern.svg
+- code: orchid_bark
+  name:
+    en: Fine orchid bark
+    cs: Jemná orchidejová kůra
+  picture: orchid_bark.svg
+- code: sphagnum
+  name:
+    en: Milled sphagnum moss
+    cs: Mletý rašeliník
+  picture: moss.svg
+- code: peat
+  name:
+    en: Peat
+    cs: Rašelina
+  picture: peat.svg
+- code: charcoal
+  name:
+    en: Horticultural charcoal
+    cs: Zahradnické dřevěné uhlí
+  picture: charcoal.svg
+- code: rotten_wood
+  name:
+    en: White-rotted hardwood
+    cs: Bíle trouchnivé listnaté dřevo
+  picture: rotten_wood.svg
+- code: leaf_litter
+  name:
+    en: Dead hardwood leaves
+    cs: Tlející listí listnáčů
+  picture: leaf_litter.svg

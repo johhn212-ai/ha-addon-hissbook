@@ -47,6 +47,7 @@ from app.models import (
     Gene,
     HousingRule,
     Species,
+    SpeciesBedding,
     SpeciesDiet,
     SpeciesPlant,
     SpeciesSubstrate,
@@ -217,6 +218,10 @@ def delete(session: Session, species: Species) -> bool:
         select(SpeciesSupplement).where(SpeciesSupplement.species_id == species.id)
     ):
         session.delete(advice)
+    for bedding in session.scalars(
+        select(SpeciesBedding).where(SpeciesBedding.species_id == species.id)
+    ):
+        session.delete(bedding)
     # The lines above name the species only by a column, with no relationship
     # for the unit of work to order by, so they go first in a flush of their own.
     session.flush()

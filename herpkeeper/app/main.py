@@ -34,6 +34,7 @@ from app.routers import housing as housing_router
 from app.routers import housing_wizard as housing_wizard_router
 from app.routers import look as look_router
 from app.routers import media as media_router
+from app.routers import mixes as mixes_router
 from app.routers import moves as moves_router
 from app.routers import places as places_router
 from app.routers import plants as plants_router
@@ -129,6 +130,7 @@ def create_app() -> FastAPI:
     # Before the catalogue: its /catalogue/{species_id} would otherwise answer
     # /catalogue/plants, and refuse it for not being a number.
     application.include_router(plants_router.router)
+    application.include_router(mixes_router.router)
     application.include_router(catalogue_router.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["system"])
