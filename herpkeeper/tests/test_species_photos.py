@@ -19,7 +19,13 @@ from app.seeding import PHOTOS_DIR, SeedError, load_seed
 from tests.conftest import ClientFactory
 
 ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
-FREE = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d)$")
+FREE = re.compile(r"^(CC0( 1\.0)?|Public domain|CC BY(-SA)? \d\.\d)$")
+# Where a shipped picture may come from: Wikimedia Commons for the first
+# species, iNaturalist research-grade observations found through GBIF for the
+# second wave.
+SOURCES = ("https://commons.wikimedia.org/wiki/File:", "https://www.inaturalist.org/photos/")
+# No picture under a free licence was found of the animal from its own range.
+NO_FREE_PHOTO = {"lampropeltis_triangulum_campbelli"}
 
 
 def _species(session: Session, code: str) -> Species:
@@ -36,11 +42,14 @@ def test_every_shipped_species_has_a_photograph_it_may_show(seeded_session: Sess
     assert shipped
     for species in shipped:
         photo = species.photo
+        if species.code in NO_FREE_PHOTO:
+            assert photo is None, species.code
+            continue
         assert photo is not None, species.code
         assert (PHOTOS_DIR / photo["file"]).is_file(), species.code
         assert FREE.match(photo["license"]), species.code
         assert photo["author"], species.code
-        assert photo["source"].startswith("https://commons.wikimedia.org/wiki/File:"), species.code
+        assert photo["source"].startswith(SOURCES), species.code
         if photo["license"] != "Public domain":
             assert photo["license_url"].startswith("https://creativecommons.org/"), species.code
 

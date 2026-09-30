@@ -275,3 +275,181 @@ trachemys_scripta_elegans:
   min_width_mm: 2000
   min_depth_mm: 1100
   weight_from_g: 1200
+
+# Added in catalogue 1.1.0: 24 more species, small mammals kept in a cage among them.
+heterodon_nasicus:
+- code: juvenile
+  name:
+    en: Hatchling / juvenile
+    cs: Mládě
+  weight_to_g: 60
+  min_width_mm: 500
+  min_depth_mm: 250
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  weight_from_g: 60
+  min_width_mm: 900
+  min_depth_mm: 450
+lampropeltis_triangulum_campbelli:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 800
+  min_depth_mm: 400
+epicrates_cenchria:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 1800
+  min_depth_mm: 900
+morelia_spilota:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 1500
+  min_depth_mm: 900
+antaresia_childreni:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 914
+  min_depth_mm: 457
+hemitheconyx_caudicinctus:
+- code: adult
+  name:
+    en: One adult
+    cs: Jeden dospělec
+  min_width_mm: 900
+  min_depth_mm: 450
+phelsuma_grandis:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 600
+  min_depth_mm: 500
+furcifer_pardalis:
+- code: adult
+  name:
+    en: Adult (male)
+    cs: Dospělec (samec)
+  min_width_mm: 600
+  min_depth_mm: 600
+varanus_acanthurus:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 1524
+  min_depth_mm: 762
+uromastyx_geyri:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 1220
+  min_depth_mm: 610
+sternotherus_odoratus:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 914
+  min_depth_mm: 457
+bombina_orientalis:
+- code: adult_group
+  name:
+    en: 2–3 adults
+    cs: 2–3 dospělci
+  min_width_mm: 600
+  min_depth_mm: 300
+dendrobates_tinctorius:
+- code: adult
+  name:
+    en: Pair of adults
+    cs: Pár dospělců
+  min_width_mm: 500
+  min_depth_mm: 500
+brachypelma_hamorii:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 300
+  min_depth_mm: 300
+caribena_versicolor:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 200
+  min_depth_mm: 200
+pandinus_imperator:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 508
+  min_depth_mm: 254
+lissachatina_fulica:
+- code: adult
+  name:
+    en: Adult (1–2 snails)
+    cs: Dospělec (1–2 šneci)
+  min_width_mm: 500
+  min_depth_mm: 300
+extatosoma_tiaratum:
+- code: adult
+  name:
+    en: Adult
+    cs: Dospělec
+  min_width_mm: 300
+  min_depth_mm: 300
+meriones_unguiculatus:
+- code: group
+  name:
+    en: Pair or group (2–5)
+    cs: Pár nebo skupina (2–5)
+  min_width_mm: 1000
+  min_depth_mm: 500
+mesocricetus_auratus:
+- code: any
+  name:
+    en: One hamster, any age
+    cs: Jeden křeček, jakýkoli věk
+  min_width_mm: 1000
+  min_depth_mm: 500
+octodon_degus:
+- code: pair
+  name:
+    en: Pair of adults
+    cs: Pár dospělých
+  min_width_mm: 900
+  min_depth_mm: 600
+chinchilla_lanigera:
+- code: pair
+  name:
+    en: Pair or trio, any age
+    cs: Pár nebo trojice, jakýkoli věk
+  min_width_mm: 900
+  min_depth_mm: 600
+cavia_porcellus:
+- code: pair
+  name:
+    en: Pair indoors without a separate run
+    cs: Pár doma bez samostatného výběhu
+  min_width_mm: 1830
+  min_depth_mm: 1220
+atelerix_albiventris:
+- code: adult
+  name:
+    en: One adult
+    cs: Jeden dospělý ježek
+  min_width_mm: 2000
+  min_depth_mm: 1000

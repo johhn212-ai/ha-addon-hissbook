@@ -154,7 +154,7 @@ def test_a_centipede_has_nothing_written_down(seeded_session: Session) -> None:
 def test_the_overview_lists_every_species_with_advice(seeded_session: Session) -> None:
     overview = supplements.matrix(seeded_session)
 
-    assert len(overview.rows) == 20
+    assert len(overview.rows) == 33
     assert overview.topics == list(SupplementTopic)
     dragon = next(row for row in overview.rows if row.species.code == "pogona_vitticeps")
     assert dragon.cells[SupplementTopic.CALCIUM].advice is SupplementAdvice.GIVE

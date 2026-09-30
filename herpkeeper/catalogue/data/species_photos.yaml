@@ -156,3 +156,168 @@ scolopendra_dehaani:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Scolopendra_dehaani_Vietnam_%E3%83%99%E3%83%88%E3%83%8A%E3%83%A0%E3%82%AA%E3%82%AA%E3%83%A0%E3%82%AB%E3%83%87_M_%E3%82%A4%E3%82%A8%E3%83%AD%E3%83%BC%E3%83%AC%E3%83%83%E3%82%B0_AD_W.jpg
   license_url: https://creativecommons.org/licenses/by-sa/4.0
+
+# Added in catalogue 1.1.0: from iNaturalist research-grade observations found
+# through GBIF, CC0 or CC BY 4.0 checked on each picture. The Pueblan milk snake
+# has none: no free picture from its range exists.
+heterodon_nasicus:
+  file: heterodon_nasicus.webp
+  author: "Dan Riley"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/562487889
+  site: iNaturalist
+epicrates_cenchria:
+  file: epicrates_cenchria.webp
+  author: "Paulo Mascaretti"
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/486879517
+  site: iNaturalist
+morelia_spilota:
+  file: morelia_spilota.webp
+  author: "elawrey"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/608054764
+  site: iNaturalist
+antaresia_childreni:
+  file: antaresia_childreni.webp
+  author: "Hugo Innes"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/362589834
+  site: iNaturalist
+sternotherus_odoratus:
+  file: sternotherus_odoratus.webp
+  author: "Michelle W. （鍾偉瑋）"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/616270109
+  site: iNaturalist
+hemitheconyx_caudicinctus:
+  file: hemitheconyx_caudicinctus.webp
+  author: "Lucky Okpanachi Atabo"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/209944714
+  site: iNaturalist
+phelsuma_grandis:
+  file: phelsuma_grandis.webp
+  author: "amantedarmanin"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/631432667
+  site: iNaturalist
+furcifer_pardalis:
+  file: furcifer_pardalis.webp
+  author: "amantedarmanin"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/636035643
+  site: iNaturalist
+varanus_acanthurus:
+  file: varanus_acanthurus.webp
+  author: "Hugo Innes"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/351535075
+  site: iNaturalist
+uromastyx_geyri:
+  file: uromastyx_geyri.webp
+  author: "Mourad Harzallah"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/612160040
+  site: iNaturalist
+dendrobates_tinctorius:
+  file: dendrobates_tinctorius.webp
+  author: "Guillaume Delaitre"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/257438308
+  site: iNaturalist
+bombina_orientalis:
+  file: bombina_orientalis.webp
+  author: "Svyatoslav Knyazev"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/657130214
+  site: iNaturalist
+brachypelma_hamorii:
+  file: brachypelma_hamorii.webp
+  author: "Alfonso Xavier Rolon Perez"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/639150810
+  site: iNaturalist
+caribena_versicolor:
+  file: caribena_versicolor.webp
+  author: "Matteo Bellucci"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/588278126
+  site: iNaturalist
+pandinus_imperator:
+  file: pandinus_imperator.webp
+  author: "Ryan van Huyssteen"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/539642635
+  site: iNaturalist
+lissachatina_fulica:
+  file: lissachatina_fulica.webp
+  author: "Gabriel"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/606000249
+  site: iNaturalist
+extatosoma_tiaratum:
+  file: extatosoma_tiaratum.webp
+  author: "Corin"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/616262358
+  site: iNaturalist
+atelerix_albiventris:
+  file: atelerix_albiventris.webp
+  author: "Maxim Shashkov"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/479641491
+  site: iNaturalist
+octodon_degus:
+  file: octodon_degus.webp
+  author: "Jordan Viveros"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/473466169
+  site: iNaturalist
+meriones_unguiculatus:
+  file: meriones_unguiculatus.webp
+  author: "Jan Ebr & Ivana Ebrová"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/381342620
+  site: iNaturalist
+mesocricetus_auratus:
+  file: mesocricetus_auratus.webp
+  author: "Egor Filippov"
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/206233953
+  site: iNaturalist
+chinchilla_lanigera:
+  file: chinchilla_lanigera.webp
+  author: "Jan Ebr & Ivana Ebrová"
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  source: https://www.inaturalist.org/photos/527827202
+  site: iNaturalist
+cavia_porcellus:
+  file: cavia_porcellus.webp
+  author: "Jesse Rorabaugh"
+  license: CC0 1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  source: https://www.inaturalist.org/photos/3581853
+  site: iNaturalist

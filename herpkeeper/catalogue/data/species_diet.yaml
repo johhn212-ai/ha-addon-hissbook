@@ -541,3 +541,408 @@ scolopendra_dehaani:
     cs: Myší holata nejvýše přibližně jednou měsíčně; v přírodě druh loví i drobné obratlovce.
     en: Pinky mice roughly once a month at most; the species does take small vertebrates in
       the wild.
+
+# Added in catalogue 1.1.0: 24 more species, small mammals kept in a cage among them.
+heterodon_nasicus:
+- group: rodent
+  role: staple
+  note:
+    cs: Rozmražené myši jsou v zajetí běžnou potravou.
+    en: Thawed mice are the usual captive food.
+- group: bird
+  role: occasional
+  note:
+    cs: Ptáci patří k přirozené potravě; občasné kuře nebo křepelka jídelníček zpestří.
+    en: Birds are part of the wild diet; a chick or quail now and then adds variety.
+- group: egg
+  role: occasional
+  note:
+    cs: V přírodě žere vejce plazů i ptáků; křepelčí vejce můžeš občas nabídnout.
+    en: Reptile and bird eggs are eaten in the wild; quail eggs can vary the menu.
+lampropeltis_triangulum_campbelli:
+- group: rodent
+  role: staple
+  note:
+    cs: Rozmražené myši přiměřené velikosti.
+    en: Thawed mice of suitable size.
+- group: bird
+  role: occasional
+  note:
+    cs: Ptáci patří k přirozené potravě; občasné kuře nebo křepelka jídelníček zpestří.
+    en: Birds are part of the wild diet; a chick or quail now and then adds variety.
+epicrates_cenchria:
+- group: rodent
+  role: staple
+  note:
+    cs: Rozmražené myši nebo potkani přiměřené velikosti.
+    en: Thawed mice or rats of suitable size.
+- group: bird
+  role: occasional
+  note:
+    cs: Občas kuřata nebo křepelky.
+    en: Chicks or quail now and then.
+morelia_spilota:
+- group: rodent
+  role: staple
+  note:
+    cs: Myši, s růstem hada potkani. Krm úplně rozmražené.
+    en: Mice, then rats as the snake grows. Feed fully thawed.
+- group: bird
+  role: occasional
+  note:
+    cs: Občas kuřata nebo křepelky.
+    en: Chicks or quail now and then.
+antaresia_childreni:
+- group: rodent
+  role: staple
+  note:
+    cs: Mláďatům holata, dospělcům dospělé myši (větším kusům malí potkani).
+    en: Pinkies for young snakes, adult mice for adults (small rats for larger ones).
+hemitheconyx_caudicinctus:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, švábi, sarančata; používají se i mouční červi.
+    en: Crickets, roaches, locusts; mealworms are also used.
+phelsuma_grandis:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, švábi, sarančata.
+    en: Crickets, roaches, locusts.
+- group: fruit
+  role: occasional
+  note:
+    cs: Zralé ovoce nebo hotová ovocná (nektarová) kaše pro gekony, zhruba jednou týdně.
+    en: Ripe fruit or a commercial fruit/nectar gecko diet, about once a week.
+furcifer_pardalis:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, švábi, sarančata.
+    en: Crickets, roaches, locusts.
+varanus_acanthurus:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, šváby, sarančata.
+    en: Crickets, roaches, locusts.
+- group: insect_soft
+  role: staple
+  note:
+    cs: Larvy bráněnky, housenky bource a lišaje.
+    en: Black soldier fly larvae, silkworms, hornworms.
+- group: rodent
+  role: occasional
+  note:
+    cs: Myšata jen občas.
+    en: Young mice only now and then.
+uromastyx_geyri:
+- group: greens
+  role: staple
+  note:
+    cs: Většinu potravy tvoří listová zelenina, např. listová kapusta a listy hořčice.
+    en: Leafy greens such as collard and mustard greens make up most of the diet.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Dýně, mrkev.
+    en: Squash, carrot.
+- group: seed
+  role: occasional
+  note:
+    cs: Suchá čočka, proso nebo drobný ptačí zob.
+    en: Dry lentils, millet or small bird seed.
+- group: fruit
+  role: treat
+- group: insect_hard
+  role: treat
+  note:
+    cs: Občas cvrček, moučný červ nebo zophobas, klidně ani to ne.
+    en: A cricket, mealworm or superworm now and then, or none at all.
+sternotherus_odoratus:
+- group: aquatic
+  role: staple
+  note:
+    cs: Vodní plži a jiní měkkýši, raci, vodní hmyz, malé ryby.
+    en: Snails and other molluscs, crayfish, aquatic insects, small fish.
+- group: insect_soft
+  role: staple
+  note:
+    cs: Žížaly a další červi.
+    en: Earthworms and other worms.
+- group: greens
+  role: occasional
+  note:
+    cs: Řasy a vodní rostliny v malém množství.
+    en: Algae and aquatic plants in small amounts.
+bombina_orientalis:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Živí cvrčci a šváby.
+    en: Live crickets and roaches.
+- group: insect_soft
+  role: staple
+  note:
+    cs: Žížaly a larvy bource (žížaly nejsou hmyz, ale patří do této skupiny).
+    en: Earthworms and silkworms (earthworms are not insects but fit this group).
+dendrobates_tinctorius:
+- group: insect_soft
+  role: staple
+  note:
+    cs: Octomilky a chvostoskoci.
+    en: Fruit flies and springtails.
+- group: insect_hard
+  role: occasional
+  note:
+    cs: Mikrocvrčci.
+    en: Pinhead (micro) crickets.
+brachypelma_hamorii:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, šváby, sarančata, potemníci; kořist menší než tělo pavouka.
+    en: Crickets, roaches, locusts, mealworms; prey smaller than the spider's body.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Zavíječi jsou uváděni jako vhodná potrava.
+    en: Waxworms are listed as acceptable food.
+caribena_versicolor:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci nebo šváby menší než tělo pavouka.
+    en: Crickets or roaches smaller than the spider's body.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Zavíječi jsou uváděni jako vhodná potrava.
+    en: Waxworms are listed as acceptable food.
+pandinus_imperator:
+- group: insect_hard
+  role: staple
+  note:
+    cs: Cvrčci, švábi a sarančata menší než štír.
+    en: Crickets, roaches and locusts smaller than the scorpion.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Mouční červy a larvy potemníka brazilského (Zophobas) dávej jen občas.
+    en: Mealworms and superworms (Zophobas) only now and then.
+lissachatina_fulica:
+- group: greens
+  role: staple
+  note:
+    cs: Salát, kapusta, pampeliška, řeřicha a podobná listová zelenina.
+    en: Lettuce, kale, dandelion, cress and similar leafy greens.
+- group: vegetable
+  role: staple
+  note:
+    cs: Okurka, mrkev, dýně a cuketa. Nic slaného, žádná cibule ani česnek.
+    en: Cucumber, carrot, squash and courgette. Nothing salty, and no onion or garlic.
+- group: fruit
+  role: occasional
+  note:
+    cs: Jablko, banán nebo meloun jen občas. Žádné citrusy.
+    en: Apple, banana or melon now and then. No citrus.
+extatosoma_tiaratum:
+- group: greens
+  role: staple
+  note:
+    cs: Čerstvé listy ostružiníku, maliníku, růže, dubu, hlohu nebo eukalyptu. Základem bývá ostružiník.
+    en: Fresh leaves of bramble, raspberry, rose, oak, hawthorn or eucalyptus. Bramble is the usual staple.
+meriones_unguiculatus:
+- group: pellet
+  role: staple
+  note:
+    cs: Granule pro pískomily jako základ krmení.
+    en: Gerbil pellets as the base food.
+- group: seed
+  role: treat
+  note:
+    cs: Semenné směsi a tučná semena jako slunečnice jen v malém množství. Veterináři spojují semennou
+      stravu s obezitou.
+    en: Seed mixes and fatty seeds such as sunflower only in small amounts. Vets link seed-based diets
+      to obesity.
+- group: hay
+  role: occasional
+  note:
+    cs: Nech ve výběhu trochu sena na vlákninu, hryzání a stavbu hnízda.
+    en: Keep a little hay in the enclosure for fibre, gnawing and nest building.
+- group: greens
+  role: occasional
+  note:
+    cs: Malé množství listové zeleniny, třeba kapusty nebo salátu.
+    en: Small amounts of leafy greens such as kale or lettuce.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Denně trochu, třeba mrkev, okurka nebo brokolice. Nikdy rebarboru.
+    en: A little every day, e.g. carrot, cucumber or broccoli. Never rhubarb.
+- group: fruit
+  role: treat
+  note:
+    cs: Jen občas malý kousek jablka nebo hrušky.
+    en: Only now and then, a small piece of apple or pear.
+- group: insect_soft
+  role: treat
+  note:
+    cs: Občas moučné červy jako bílkovinný pamlsek.
+    en: Mealworms now and then as a protein treat.
+mesocricetus_auratus:
+- group: pellet
+  role: staple
+  note:
+    cs: Hlavním krmivem jsou kompletní granule pro křečky.
+    en: A complete hamster pellet is the main food.
+- group: seed
+  role: occasional
+  note:
+    cs: Semenné směsi omez a nikdy je nedávej jako jediné krmivo.
+    en: Limit seed mixes and never feed them as the only food.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Trochu čerstvé zeleniny můžeš dávat denně.
+    en: A small amount of fresh vegetables can be given daily.
+- group: greens
+  role: occasional
+  note:
+    cs: Zelené krmení jen v malém množství.
+    en: Fresh greens in small quantities.
+- group: fruit
+  role: treat
+  note:
+    cs: Jen malé kousky jako pamlsek.
+    en: Only small pieces, as a treat.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Moučné červy jako zdroj živočišných bílkovin.
+    en: Mealworms as a source of animal protein.
+- group: egg
+  role: occasional
+  note:
+    cs: Malý kousek vařeného vejce.
+    en: A small piece of boiled egg.
+octodon_degus:
+- group: hay
+  role: staple
+  note:
+    cs: Luční seno musí být k dispozici pořád a tvořit většinu potravy.
+    en: Grass hay available at all times. It should make up most of the diet.
+- group: pellet
+  role: staple
+  note:
+    cs: Malá odměřená denní dávka granulí pro osmáky, případně pro morčata nebo činčily bez melasy.
+    en: A small measured daily portion of degu pellets, or guinea pig or chinchilla pellets without molasses.
+- group: greens
+  role: occasional
+  note:
+    cs: Listová zelenina, třeba pampeliškové listy nebo římský salát, v malém množství.
+    en: Leafy greens such as dandelion leaves or romaine lettuce, in small amounts.
+- group: vegetable
+  role: treat
+  note:
+    cs: Sladkou zeleninu jako mrkev nebo batáty jen výjimečně a po malých kouscích. Kukuřici, hrách a
+      brambory vynech.
+    en: Sweet vegetables such as carrot or sweet potato only as small, rare treats. Leave out corn, peas
+      and potatoes.
+- group: fruit
+  role: never
+  note:
+    cs: 'Žádné čerstvé ani sušené ovoce: má příliš cukru pro zvíře se sklonem k cukrovce.'
+    en: 'No fresh or dried fruit: too much sugar for an animal prone to diabetes.'
+- group: seed
+  role: never
+  note:
+    cs: Žádné směsi semen, oříšků nebo obilovin. Zvyšují riziko cukrovky a obezity.
+    en: No seed, nut or cereal mixes. They raise the risk of diabetes and obesity.
+chinchilla_lanigera:
+- group: hay
+  role: staple
+  note:
+    cs: Kvalitní seno musí mít pořád k dispozici; tvoří většinu potravy.
+    en: Good-quality hay available at all times; it makes up most of the diet.
+- group: pellet
+  role: staple
+  note:
+    cs: Malá denní dávka granulí pro činčily, zhruba polévková lžíce na zvíře.
+    en: A small daily portion of chinchilla pellets, about a tablespoon per animal.
+- group: seed
+  role: never
+  note:
+    cs: Oříšky a semena jsou příliš tučné.
+    en: Nuts and seeds are too high in fat.
+- group: vegetable
+  role: treat
+  note:
+    cs: Kořenovou zeleninu, třeba kolečko mrkve, dávej jen občas a málo.
+    en: Root vegetables, such as a slice of carrot, only occasionally and in small amounts.
+- group: fruit
+  role: treat
+  note:
+    cs: Sušené ovoce nebo rozinky jen výjimečně jako malý pamlsek.
+    en: Dried fruit or raisins only rarely, as a small treat.
+- group: greens
+  role: treat
+  note:
+    cs: Sušené bylinky, jitrocel nebo lístek pampelišky jako malé zpestření.
+    en: Dried herbs, plantain or a dandelion leaf as a small extra.
+cavia_porcellus:
+- group: hay
+  role: staple
+  note:
+    cs: Tvoří většinu potravy a musí být k dispozici pořád.
+    en: Most of the diet; available at all times.
+- group: pellet
+  role: staple
+  note:
+    cs: Malá denní dávka granulí pro morčata z travin.
+    en: A small daily portion of grass-based guinea pig pellets.
+- group: vegetable
+  role: staple
+  note:
+    cs: Čerstvá zelenina každý den, včetně druhů bohatých na vitamin C, třeba papriky; spolu s listovou
+      zeleninou zhruba hrnek na zvíře a den.
+    en: Fresh vegetables daily, including ones rich in vitamin C such as bell pepper; about a cup per
+      animal per day together with greens.
+- group: greens
+  role: staple
+  note:
+    cs: Listová zelenina a bylinky každý den; ledový salát ne.
+    en: Leafy greens and herbs daily; no iceberg lettuce.
+- group: fruit
+  role: treat
+  note:
+    cs: Jen malý občasný pamlsek.
+    en: Only a small, occasional treat.
+atelerix_albiventris:
+- group: pellet
+  role: staple
+  note:
+    cs: Odměřené dávky komerčního krmiva pro ježky nebo hmyzožravce, případně kvalitního nízkotučného
+      krmiva pro kočky.
+    en: Measured portions of a commercial hedgehog or insectivore diet, or a good low-fat cat food.
+- group: insect_soft
+  role: occasional
+  note:
+    cs: Dokrmené moučné červy několikrát týdně.
+    en: Gut-loaded mealworms a few times a week.
+- group: insect_hard
+  role: occasional
+  note:
+    cs: Dokrmení cvrčci několikrát týdně.
+    en: Gut-loaded crickets a few times a week.
+- group: vegetable
+  role: occasional
+  note:
+    cs: Zhruba lžička zeleniny, třeba vařené mrkve.
+    en: About a teaspoon of vegetables, e.g. cooked carrot.
+- group: fruit
+  role: occasional
+  note:
+    cs: Malé množství, spolu se zeleninou.
+    en: Small amounts, together with the vegetables.

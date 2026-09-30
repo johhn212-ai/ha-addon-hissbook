@@ -269,7 +269,9 @@ def test_a_rating_of_its_own_overrides_the_substrates(seeded_session: Session) -
     assert verdict.rating is SubstrateRating.USABLE
     assert not verdict.general
     line = seeded_session.scalar(
-        select(SpeciesSubstrate).where(SpeciesSubstrate.substrate_id == cedar.id)
+        select(SpeciesSubstrate).where(
+            SpeciesSubstrate.species_id == python.id, SpeciesSubstrate.substrate_id == cedar.id
+        )
     )
     assert line is not None
     assert line.source is RecordSource.OWN

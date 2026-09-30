@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 22:09+0000\n"
+"POT-Creation-Date: 2026-09-29 22:39+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -614,6 +614,9 @@ msgstr "Obojživelník"
 msgid "Invertebrate"
 msgstr "Bezobratlý"
 
+msgid "Small mammal"
+msgstr "Drobný savec"
+
 msgid "Active by day"
 msgstr "Aktivní ve dne"
 
@@ -764,6 +767,9 @@ msgstr "Květy"
 msgid "Hay and dry grass"
 msgstr "Seno a suchá tráva"
 
+msgid "Seeds and grain"
+msgstr "Semena a zrní"
+
 msgid "Prepared diet"
 msgstr "Hotové krmivo"
 
@@ -808,6 +814,9 @@ msgstr "Vitamin B1 (thiamin)"
 
 msgid "Gut-loading feeders"
 msgstr "Vykrmení krmného hmyzu"
+
+msgid "Vitamin C"
+msgstr "Vitamin C"
 
 msgid "Give"
 msgstr "Dávat"

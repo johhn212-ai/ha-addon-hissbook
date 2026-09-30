@@ -27,7 +27,7 @@ from app.db import get_engine, session_scope
 from app.enums import RecordSource, SupplementTopic
 from app.ingress import CSRF_COOKIE
 from app.migrate import build_config, upgrade_to_head
-from app.models import Species, SupplementProduct
+from app.models import Species, SpeciesSupplement, SupplementProduct
 from app.seeding import (
     PRODUCT_PICTURES_DIR,
     PRODUCTS_FILE,
@@ -123,7 +123,7 @@ def test_each_card_answers_the_topic_it_names(seeded_session: Session) -> None:
     assert topics["thiamine"] is SupplementTopic.THIAMINE
     assert topics["gut_load"] is SupplementTopic.GUT_LOAD
     assert topics["water_drops"] is None
-    assert topics["vitamin_c"] is None
+    assert topics["vitamin_c"] is SupplementTopic.VITAMIN_C
 
 
 def test_every_card_has_its_drawing(seeded_session: Session) -> None:
@@ -199,11 +199,26 @@ def test_a_card_lists_the_species_told_to_have_it(seeded_session: Session) -> No
 
 
 def test_a_card_with_no_topic_lists_nobody(seeded_session: Session) -> None:
-    card = cards.card_of(seeded_session, _product(seeded_session, "vitamin_c"))
+    card = cards.card_of(seeded_session, _product(seeded_session, "water_drops"))
 
     assert card.given == []
     assert card.others == []
+
+
+def test_the_vitamin_c_card_is_for_the_guinea_pig_alone(seeded_session: Session) -> None:
+    card = cards.card_of(seeded_session, _product(seeded_session, "vitamin_c"))
+
+    assert [given.species.code for given in card.given] == ["cavia_porcellus"]
     assert card.cautions("cs")
+    # The other small mammals make their own and are told nothing about it.
+    told = set(
+        seeded_session.scalars(
+            select(Species.code)
+            .join(SpeciesSupplement, SpeciesSupplement.species_id == Species.id)
+            .where(SpeciesSupplement.topic == SupplementTopic.VITAMIN_C)
+        )
+    )
+    assert told == {"cavia_porcellus"}
 
 
 # The seed

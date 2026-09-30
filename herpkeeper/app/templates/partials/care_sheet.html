@@ -33,7 +33,8 @@
   {{ fact(_("Ultraviolet"), uvb_label(species.uvb) if species.uvb else '') }}
   {{ fact(_("Ultraviolet index"), range_label(species.uvi_min_tenths, species.uvi_max_tenths) if species.uvi_min_tenths or species.uvi_max_tenths else '') }}
   {{ fact(_("Over winter"), brumation_label(species.brumation) if species.brumation else '') }}
-  {{ fact(_("Sheds its skin"), _("yes") if species.sheds else _("no")) }}
+  {# A mammal has fur, not a skin it sheds: the question is not asked of it. #}
+  {% if species.group.value != 'mammal' %}{{ fact(_("Sheds its skin"), _("yes") if species.sheds else _("no")) }}{% endif %}
 </dl>
 {% endmacro %}
 
