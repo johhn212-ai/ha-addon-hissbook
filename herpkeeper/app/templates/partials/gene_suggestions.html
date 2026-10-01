@@ -1,0 +1,18 @@
+{# The picker's suggestions for what was typed: each one a button that fills the row it was asked from. #}
+{% if suggestions %}
+<ul class="gene-suggest-list" role="listbox" aria-label="{{ _('Matching genes') }}">
+  {% for item in suggestions %}
+  <li role="presentation">
+    <button class="gene-suggest-option" type="button" role="option" aria-selected="false" tabindex="-1"
+            data-gene="{{ item.gene_id }}" data-line="{{ item.line_id or '' }}">
+      <strong>{{ item.gene_name }}</strong>
+      {% if item.line_name %}<span class="muted">({{ item.line_name }})</span>{% endif %}
+      {% if item.alias %}<span class="muted small">{{ _("sold as %(alias)s", alias=item.alias) }}</span>{% endif %}
+      {% if item.complex_name %}<span class="muted small">{{ _("%(complex)s complex", complex=item.complex_name) }}</span>{% endif %}
+    </button>
+  </li>
+  {% endfor %}
+</ul>
+{% elif query %}
+<p class="gene-suggest-none muted small" role="status">{{ _("No gene answers to that") }}</p>
+{% endif %}

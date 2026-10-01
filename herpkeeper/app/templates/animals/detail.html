@@ -185,7 +185,7 @@
       <tbody>
         {% for entry in carried %}
         <tr>
-          <td>{{ entry.gene.name }}</td>
+          <td><a href="{{ path('catalogue_gene', gene_id=entry.gene.id) }}">{{ entry.gene.name }}</a></td>
           <td>
             {% if entry.zygosity.value == 'poss_het' %}
             {{ entry.probability }}% {{ zygosity_label(entry.zygosity) }}

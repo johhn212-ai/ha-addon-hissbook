@@ -10,7 +10,7 @@
 # not know rather than guess at it.
 
 name: herpkeeper-catalogue
-version: 3.0.0
+version: 3.1.0
 format: 3
 license: Apache-2.0
 languages: [cs, en]

@@ -1,5 +1,15 @@
 {% macro gene_row(index, gene_id, zygosity, probability, line_id, line_verified) %}
 <div class="gene-row">
+  {# Shown by animals.js when it can ask for suggestions; without it the select alone works. #}
+  <div class="gene-search" data-gene-search hidden>
+    <label>
+      <span class="sr-only">{{ _("Find a gene by any of its names") }}</span>
+      <input class="field" type="search" autocomplete="off" spellcheck="false" maxlength="64"
+             data-gene-query role="combobox" aria-expanded="false" aria-autocomplete="list"
+             placeholder="{{ _('Find a gene: name, line or the name the seller used') }}">
+    </label>
+    <div class="gene-suggest" data-gene-suggest></div>
+  </div>
   <label>
     <span class="sr-only">{{ _("Gene") }}</span>
     <select class="field" name="gene_id">

@@ -175,6 +175,12 @@ def _catalogue_copy(tmp_path: Path, lines: str) -> Path:
     directory = tmp_path / "catalogue"
     shutil.copytree(SEED_DIR, directory)
     (directory / "gene_lines.yaml").write_text(lines, encoding="utf-8")
+    # The shipped lines are replaced, so the alias that names the Bell line
+    # (Bell Line DG) names none here.
+    genes = directory / "genes.yaml"
+    genes.write_text(
+        genes.read_text(encoding="utf-8").replace("    line: bell\n", "", 1), encoding="utf-8"
+    )
     return directory
 
 

@@ -325,6 +325,10 @@ The **Supplements** panel has a block per topic: what to do, how it is given, ho
 
 ## Genetics and lines
 
+**Genes** in the catalogue lists the species that have genes; a species' list finds a gene by its name, its abbreviation, a line or another name it is sold under (Black Axanthic finds Axanthic (TSK)). A gene's card says how it is inherited, its complex and the other alleles of it, the pairs the hobby names, what is reported for genotypes with it and how firmly, its lines and which of them are reported compatible, the other genes sold under the same name (the axanthics), who first produced it and when, its other names, your animals that carry it, and where all of it was read — with a link to its Morphpedia page. A gene that stands on one source says so. Where the genetics of the gene itself is disputed, as with Desert Ghost (one gene, or several), the card says so with the sources on each side.
+
+On an animal's form, the field above each gene finds a gene as you type, by any of those names; picking **Desert Ghost (Bell)** or **Bell Line DG** fills in the line too. Withdrawn genes are not offered.
+
 Some names cover more than one strain. Desert Ghost is sold as the Bell, Enhancer and NERD lines, and nobody has proved that every pair of them is one gene. On an animal's genes, **Line** says which one it is and **Line verified** says whether a DNA test or the breeder's paperwork backs it. The catalogue lists which pairs of lines breeders report as one gene; a pair that is not listed is treated as not known to be one.
 
 The calculator counts two lines that are not known to be one gene as two genes, so two visual animals of different lines give double hets and no visual. If a line is not recorded, the calculator counts the gene as one, as before, and says so. The same notes appear on a pair's page, and a pair with something in doubt is marked **!** in the season. Axanthic is different: VPI, TSK, MJ and Jolliff are four separate genes, and a pair that carries two of them is told so.

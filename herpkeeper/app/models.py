@@ -574,6 +574,46 @@ class Gene(Reference, Base):
     deprecated: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=text("0")
     )
+    # Where what the gene is, genetically, is itself in doubt (Desert Ghost:
+    # one gene or several), and where that was read. Empty when it is not.
+    dispute_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    dispute_sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+
+
+class GeneAlias(Reference, Base):
+    """Another name a gene is sold under: Black Axanthic for Axanthic (TSK).
+
+    The keeper types what the seller wrote, and the picker finds the gene by
+    it. `folded` is the name as it is compared - case, accents and punctuation
+    left out (app.catalogue_keys.fold) - and a live alias is unique by it
+    within its species, so an alias never means two genes. A withdrawn one
+    keeps its row and its key, and gives its name up. `line` is the line of
+    the gene an alias means, where it names one (Bell Line DG).
+    """
+
+    __tablename__ = "gene_alias"
+    __table_args__ = (
+        Index(
+            "uq_gene_alias_folded",
+            "species_id",
+            "folded",
+            unique=True,
+            sqlite_where=text("deprecated = 0"),
+        ),
+    )
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    gene_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
+    line_id: Mapped[int | None] = mapped_column(
+        ForeignKey("gene_line.id"), nullable=True, index=True
+    )
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    folded: Mapped[str] = mapped_column(String(64), nullable=False)
+    # Where the alias was read, each {"title", "url"}; none means the gene's own sources.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    deprecated: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
 
 
 class ComboWarning(Reference, Base):

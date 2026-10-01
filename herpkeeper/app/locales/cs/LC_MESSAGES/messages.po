@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-01 20:04+0000\n"
+"POT-Creation-Date: 2026-10-01 21:24+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -210,6 +210,23 @@ msgstr "Tato linie patří k jinému genu."
 
 msgid "Pick the line that is verified."
 msgstr "Vyber linii, která je ověřená."
+
+msgid "Recessive"
+msgstr "Recesivní"
+
+msgid "Incomplete dominant"
+msgstr "Neúplně dominantní"
+
+msgid "Dominant"
+msgstr "Dominantní"
+
+#, python-format
+msgid "Super %(gene)s"
+msgstr "Super %(gene)s"
+
+#, python-format
+msgid "%(gene)s (visual)"
+msgstr "%(gene)s (vizuál)"
 
 msgid "Reported lethal"
 msgstr "Hlášeno jako letální"
@@ -1649,6 +1666,9 @@ msgid ""
 "percentage."
 msgstr "Vyber gen a v jaké podobě ho zvíře nese. U možného hetu doplň procento."
 
+msgid "Every gene of the species"
+msgstr "Všechny geny druhu"
+
 msgid "Add another gene"
 msgstr "Přidat další gen"
 
@@ -2451,6 +2471,175 @@ msgstr "Chovatelská příručka"
 msgid "Your own note"
 msgstr "Vlastní poznámka"
 
+#, python-format
+msgid "%(complex)s complex"
+msgstr "Komplex %(complex)s"
+
+msgid "Withdrawn"
+msgstr "Stažený"
+
+msgid "Disputed genetics"
+msgstr "Sporná genetika"
+
+msgid "One source"
+msgstr "Jediný zdroj"
+
+msgid "Open in Morphpedia"
+msgstr "Otevřít v Morphpedii"
+
+msgid ""
+"This gene is withdrawn from the catalogue: it stays for the animals that "
+"already carry it, and is not offered for a new one."
+msgstr ""
+"Gen je z katalogu stažený: zůstává u zvířat, která ho už nesou, a novému "
+"se nenabízí."
+
+msgid "About the gene"
+msgstr "O genu"
+
+msgid "Inheritance"
+msgstr "Dědičnost"
+
+msgid "First produced by"
+msgstr "Poprvé vyprodukoval"
+
+msgid "not known"
+msgstr "neznámo"
+
+msgid "Year"
+msgstr "Rok"
+
+msgid "Also sold as"
+msgstr "Prodává se i jako"
+
+#, python-format
+msgid "the %(line)s line"
+msgstr "linie %(line)s"
+
+msgid "Disputed"
+msgstr "Sporné"
+
+msgid ""
+"Alleles of one locus: an animal carries at most two of them, and the "
+"calculator crosses them as one."
+msgstr ""
+"Alely jednoho lokusu: zvíře nese nejvýš dvě z nich a kalkulátor je kříží "
+"jako jeden lokus."
+
+#, python-format
+msgid "Any two of them, two copies of one included, are called %(name)s."
+msgstr "Libovolné dvě z nich, i dvě kopie jedné, se jmenují %(name)s."
+
+#, python-format
+msgid "Any two different ones of them are called %(name)s."
+msgstr "Libovolné dvě různé z nich se jmenují %(name)s."
+
+msgid "The other alleles"
+msgstr "Ostatní alely"
+
+msgid "Named pairs"
+msgstr "Pojmenované kombinace"
+
+msgid "Reported for genotypes with it"
+msgstr "Co se hlásí u genotypů s ním"
+
+msgid ""
+"What breeders and studies report, with how firmly and where it was read. "
+"The calculator marks these and removes nothing."
+msgstr ""
+"Co hlásí chovatelé a studie, s jistotou a s tím, kde se to psalo. "
+"Kalkulátor tyhle výsledky označí a nic neodebírá."
+
+msgid "Nothing is reported for genotypes with this gene."
+msgstr "U genotypů s tímto genem se nic nehlásí."
+
+msgid "Lines"
+msgstr "Linie"
+
+msgid ""
+"The gene is sold under one name but came out of several breeding "
+"projects. Two lines make a visual together only where they are reported "
+"to be the same locus."
+msgstr ""
+"Gen se prodává pod jedním jménem, ale vzešel z několika chovatelských "
+"projektů. Dvě linie spolu dají vizuál jen tam, kde se o nich hlásí, že "
+"jsou jeden lokus."
+
+msgid ""
+"A line says where an animal came from, not what it carries: see the "
+"disputed genetics above."
+msgstr "Linie říká, odkud zvíře pochází, ne co nese: viz spornou genetiku výš."
+
+msgid "Reported compatible with:"
+msgstr "Hlášená slučitelnost s:"
+
+msgid "Not known to be compatible with any other line."
+msgstr "O slučitelnosti s jinou linií se neví."
+
+#, python-format
+msgid "%(count)s source"
+msgid_plural "%(count)s sources"
+msgstr[0] "%(count)s zdroj"
+msgstr[1] "%(count)s zdroje"
+msgstr[2] "%(count)s zdrojů"
+
+msgid "Sold under the same name"
+msgstr "Prodává se pod stejným jménem"
+
+msgid ""
+"Each of these is a gene of its own: two animals of different ones make "
+"normal-looking double hets, not a visual."
+msgstr ""
+"Každý z nich je samostatný gen: dvě zvířata různých genů dají normálně "
+"vypadající dvojité hety, ne vizuál."
+
+msgid "Your animals with it"
+msgstr "Tvoje zvířata s tímto genem"
+
+msgid "None of your animals carries it."
+msgstr "Žádné tvoje zvíře ho nenese."
+
+msgid ""
+"Facts only: no text or picture of a source is copied. The source has the "
+"photos and the full story."
+msgstr ""
+"Jen fakta: žádný text ani obrázek zdroje se nekopíruje. Fotky a celý "
+"příběh najdeš ve zdroji."
+
+msgid ""
+"The genes the add-on knows, species by species: how each is inherited, "
+"its other names, what is reported for it and where that was read."
+msgstr ""
+"Geny, které doplněk zná, druh po druhu: jak se dědí, pod jakými jmény se "
+"prodávají, co se u nich hlásí a kde se to psalo."
+
+msgid "Pairing calculator"
+msgstr "Kalkulátor krytí"
+
+#, python-format
+msgid "%(count)s gene"
+msgid_plural "%(count)s genes"
+msgstr[0] "%(count)s gen"
+msgstr[1] "%(count)s geny"
+msgstr[2] "%(count)s genů"
+
+#, python-format
+msgid "%(count)s of your animals carries one"
+msgid_plural "%(count)s of your animals carry one"
+msgstr[0] "%(count)s tvoje zvíře nese aspoň jeden"
+msgstr[1] "%(count)s tvoje zvířata nesou aspoň jeden"
+msgstr[2] "%(count)s tvých zvířat nese aspoň jeden"
+
+msgid "No species has genes yet"
+msgstr "Zatím žádný druh nemá geny"
+
+msgid ""
+"Genes come with the catalogue. A species of your own has none until a "
+"catalogue brings them."
+msgstr ""
+"Geny přicházejí s katalogem. Vlastní druh je nemá, dokud mu je katalog "
+"nepřinese."
+
 msgid ""
 "What the add-on knows about the animals you keep, and about what you feed"
 " them."
@@ -2989,13 +3178,6 @@ msgstr "Chovné samice"
 msgid "What to buy:"
 msgstr "Co koupit:"
 
-#, python-format
-msgid "%(count)s source"
-msgid_plural "%(count)s sources"
-msgstr[0] "%(count)s zdroj"
-msgstr[1] "%(count)s zdroje"
-msgstr[2] "%(count)s zdrojů"
-
 msgid ""
 "A supplement that is not listed has not been written down for this "
 "species, which is not the same as not needed."
@@ -3054,6 +3236,39 @@ msgstr "Jedovaté rostliny, které nepatří do výběhu"
 
 msgid "Every figure above was read in at least two of these."
 msgstr "Každý údaj výše je z nejméně dvou z nich."
+
+#, python-format
+msgid "Genes: %(species)s"
+msgstr "Geny: %(species)s"
+
+msgid "Find a gene"
+msgstr "Najdi gen"
+
+msgid "Name, abbreviation, line or another name"
+msgstr "Jméno, zkratka, linie nebo jiné jméno"
+
+#, python-format
+msgid "%(count)s gene found"
+msgid_plural "%(count)s genes found"
+msgstr[0] "Nalezen %(count)s gen"
+msgstr[1] "Nalezeny %(count)s geny"
+msgstr[2] "Nalezeno %(count)s genů"
+
+msgid "Show every gene"
+msgstr "Ukázat všechny geny"
+
+#, python-format
+msgid "%(count)s of yours"
+msgid_plural "%(count)s of yours"
+msgstr[0] "%(count)s tvoje"
+msgstr[1] "%(count)s tvoje"
+msgstr[2] "%(count)s tvých"
+
+msgid "No gene answers to that"
+msgstr "Tomu neodpovídá žádný gen"
+
+msgid "Try part of the name, or the name the seller used."
+msgstr "Zkus část jména nebo jméno, které použil prodejce."
 
 msgid "Substrates"
 msgstr "Substráty"
@@ -3734,9 +3949,6 @@ msgid ""
 msgstr ""
 "Kolonie je jedna chovná skupina, jeden odchovný box nebo jeden box "
 "nakoupeného krmiva. Zásoba nad tím se počítá z toho, co k nim zapíšeš."
-
-msgid "Pairing calculator"
-msgstr "Kalkulátor krytí"
 
 msgid "What a pairing can produce, and how likely each outcome is."
 msgstr "Co může z krytí vzejít a s jakou pravděpodobností."
@@ -4896,6 +5108,12 @@ msgstr "Který vrh"
 msgid "not a particular litter"
 msgstr "nikoli konkrétní vrh"
 
+msgid "Find a gene by any of its names"
+msgstr "Najdi gen podle kteréhokoli jména"
+
+msgid "Find a gene: name, line or the name the seller used"
+msgstr "Najdi gen: jméno, linie nebo jméno od prodejce"
+
 msgid "— pick a gene —"
 msgstr "— vyber gen —"
 
@@ -4916,6 +5134,13 @@ msgstr "Linie ověřená (test nebo papíry)"
 
 msgid "Remove this gene"
 msgstr "Odebrat tento gen"
+
+msgid "Matching genes"
+msgstr "Odpovídající geny"
+
+#, python-format
+msgid "sold as %(alias)s"
+msgstr "prodává se jako %(alias)s"
 
 msgid "Reported for this genotype"
 msgstr "Hlášeno u tohoto genotypu"
@@ -5285,6 +5510,16 @@ msgstr "Označeno jako prodané bez záznamu o prodeji."
 
 msgid "A deceased animal is not offered."
 msgstr "Uhynulé zvíře se nenabízí."
+
+msgid ""
+"Only one source says so. Treat it as one breeder's voice until a second "
+"confirms it."
+msgstr ""
+"Říká to jen jeden zdroj. Ber to jako hlas jednoho chovatele, dokud to "
+"nepotvrdí druhý."
+
+msgid "No source is recorded."
+msgstr "Žádný zdroj není zapsaný."
 
 msgid "Photo:"
 msgstr "Foto:"

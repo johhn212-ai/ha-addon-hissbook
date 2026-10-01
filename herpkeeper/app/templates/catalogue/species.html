@@ -46,6 +46,9 @@
       </div>
       <div class="actions">
         <a class="button ghost" href="{{ path('catalogue_summary', species_id=species.id) }}">{{ _("On one sheet") }}</a>
+        {% if entry.genes %}
+        <a class="button ghost" href="{{ path('catalogue_species_genes', species_id=species.id) }}">{{ _("Genes") }} <span class="muted">{{ entry.genes }}</span></a>
+        {% endif %}
         <a class="button ghost" href="{{ path('catalogue_edit', species_id=species.id) }}">{{ _("Change this species") }}</a>
         {% if entry.removable %}
         <form method="post" action="{{ path('catalogue_delete', species_id=species.id) }}"
