@@ -90,7 +90,14 @@ The result is `dist/herpkeeper-catalogue-<version>.zip`, which holds:
 
 The zip is reproducible: the same catalogue always gives the same bytes.
 
-With `--previous <the previous bundle>` the build fails, naming them, when keys the previous edition published are missing.
+With `--previous <the previous bundle>` the build fails, naming the problem, when:
+
+- a key the previous edition published is missing;
+- the version went back, or `format` changed without a new MAJOR;
+- anything in the bundle changed (data, pictures, this README, the changelog, the way the JSON is written) while the version stayed the one the previous bundle carries;
+- the changelog has no section for the version.
+
+A bundle is named by its version, so one name must always mean one file. Every release does this against the bundle of the release before it (`scripts/previous-catalogue-bundle.sh`).
 
 ## Licence
 

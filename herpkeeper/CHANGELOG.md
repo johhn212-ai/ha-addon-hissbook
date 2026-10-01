@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.0.76
+
+**Česky**
+
+- **Release hlídá katalog proti předchozímu vydání.** Úloha `release` stáhne
+  balíček katalogu z releasu s nejvyšší verzí pod tagem a sestaví nový
+  s `--previous`. Release se zastaví a jmenuje důvod, když:
+  - zmizel klíč, který předchozí vydání zveřejnilo;
+  - verze katalogu šla dolů nebo se změnil formát bez nové MAJOR;
+  - se v balíčku cokoli změnilo pod stejnou verzí (data, obrázky, README,
+    CHANGELOG nebo zápis JSON);
+  - verze nemá oddíl v `catalogue/CHANGELOG.md`.
+
+  Jméno balíčku tak vždy znamená jeden soubor.
+- `scripts/build-catalogue-bundle.sh` bere volitelně cestu k předchozímu
+  balíčku. Nový `scripts/previous-catalogue-bundle.sh` ho najde a stáhne.
+- **Katalog 3.1.1:** jen README popisuje novou kontrolu. I to je změna souboru
+  v balíčku, takže potřebuje novou verzi.
+
+**English**
+
+- **A release checks the catalogue against the previous edition.** The
+  `release` job downloads the catalogue bundle of the release with the highest
+  version below the tag and builds the new one with `--previous`. The release
+  stops, naming the reason, when:
+  - a key the previous edition published is gone;
+  - the catalogue's version went back, or its format changed without a new
+    MAJOR;
+  - anything in the bundle changed under the same version (data, pictures,
+    README, changelog or the way the JSON is written);
+  - the version has no section in `catalogue/CHANGELOG.md`.
+
+  A bundle's name therefore always means one file.
+- `scripts/build-catalogue-bundle.sh` takes an optional path to the previous
+  bundle; the new `scripts/previous-catalogue-bundle.sh` finds and downloads
+  it.
+- **Catalogue 3.1.1:** only the README, describing the new check. That too is
+  a change to a file in the bundle, so it needs a new version.
+
 ## 0.0.75
 
 **Česky**
