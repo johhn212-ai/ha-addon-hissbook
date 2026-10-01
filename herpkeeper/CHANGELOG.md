@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.71
+
+**Česky**
+
+- **Balíček katalogu u každého vydání.** Při každém tagu `v*` GitHub nově
+  založí vydání (release) a přiloží k němu `herpkeeper-catalogue-<verze>.zip`:
+  katalog jako jeden JSON, původní YAML a obrázky, pro aplikace mimo doplněk.
+  Verze v názvu je verze katalogu, ne doplňku. Zip se sestavuje ve stejném
+  obrazu, v jakém běží doplněk, aby z téhož katalogu vyšel vždy tentýž
+  soubor; kontrolní součet SHA-256 je v textu vydání. Text vydání je
+  záznam změn doplňku.
+- Pro chovatele se nic nemění.
+
+**English**
+
+- **The catalogue bundle with every release.** Each tag `v*` now creates a
+  GitHub release and attaches `herpkeeper-catalogue-<version>.zip` to it:
+  the catalogue as one JSON file, the original YAML and the pictures, for
+  apps other than the add-on. The version in the name is the catalogue's,
+  not the add-on's. The zip is built in the same image the add-on runs in,
+  so the same catalogue always gives the same file; its SHA-256 is in the
+  release text. The release text is the add-on's changelog entry.
+- Nothing changes for the keeper.
+
 ## 0.0.70
 
 **Česky**

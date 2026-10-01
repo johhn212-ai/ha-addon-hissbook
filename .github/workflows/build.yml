@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
   IMAGE: ghcr.io/johhn212-ai/amd64-addon-herpkeeper
@@ -15,6 +14,11 @@ jobs:
   build:
     name: Build and publish the amd64 image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -52,3 +56,58 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.version=${{ steps.version.outputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}
+
+  release:
+    name: Release with the catalogue bundle
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Build the catalogue bundle
+        id: bundle
+        run: |
+          set -euo pipefail
+          bundle="$(bash scripts/build-catalogue-bundle.sh "${RUNNER_TEMP}/bundle")"
+          sha256="$(sha256sum "${bundle}" | cut -d' ' -f1)"
+          {
+            echo "path=${bundle}"
+            echo "sha256=${sha256}"
+          } >> "${GITHUB_OUTPUT}"
+          echo "\`${bundle##*/}\` sha256 \`${sha256}\`" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Write the release notes
+        env:
+          BUNDLE: ${{ steps.bundle.outputs.path }}
+          SHA256: ${{ steps.bundle.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2016  # the backticks are Markdown, not a substitution
+          {
+            bash scripts/changelog-section.sh "${VERSION}"
+            printf '\n---\n\n'
+            printf 'Balíček katalogu / Catalogue bundle: `%s`, SHA-256 `%s`\n' \
+              "${BUNDLE##*/}" "${SHA256}"
+          } > "${RUNNER_TEMP}/notes.md"
+
+      - name: Create the release, or add the bundle to the one that exists
+        env:
+          BUNDLE: ${{ steps.bundle.outputs.path }}
+        run: |
+          set -euo pipefail
+          if gh release view "${TAG}" > /dev/null 2>&1; then
+            gh release upload "${TAG}" "${BUNDLE}" --clobber
+          else
+            gh release create "${TAG}" "${BUNDLE}" \
+              --verify-tag \
+              --title "${TAG}" \
+              --notes-file "${RUNNER_TEMP}/notes.md"
+          fi

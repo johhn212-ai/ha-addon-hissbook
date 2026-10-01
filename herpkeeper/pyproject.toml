@@ -1,6 +1,6 @@
 [project]
 name = "herpkeeper"
-version = "0.0.70"
+version = "0.0.71"
 description = "Reptile collection, breeding and feeder colony records as a Home Assistant add-on"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
