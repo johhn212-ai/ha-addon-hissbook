@@ -1,5 +1,20 @@
 # Changelog of the catalogue
 
+## 3.1.1
+
+**Česky**
+
+- README popisuje, co sestavení s `--previous` odmítne a že každý release se
+  tak porovná s předchozím. Data se nemění. PATCH, protože se mění soubor
+  v balíčku a jméno balíčku musí vždy znamenat jeden soubor.
+
+**English**
+
+- The README says what a build with `--previous` refuses, and that every
+  release is compared with the one before it in this way. No data changes.
+  PATCH, because a file in the bundle changes, and a bundle's name must always
+  mean one file.
+
 ## 3.1.0
 
 **Česky**

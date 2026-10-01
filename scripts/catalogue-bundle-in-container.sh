@@ -10,15 +10,22 @@
 # deflate stream also depend on the zlib that wrote them, which is why the
 # build runs in the image the add-on itself ships in.
 #
-# Usage: catalogue-bundle-in-container.sh <uv-version>
+# With the path of the previous release's bundle, the first build is checked
+# against it (--previous) and refused when it may not follow it.
+#
+# Usage: catalogue-bundle-in-container.sh <uv-version> [<previous-bundle.zip>]
 # Prints the file name of the zip it wrote to /out, and nothing else, on stdout.
 set -euo pipefail
 
-if [[ "$#" -ne 1 ]]; then
-    echo "usage: $0 <uv-version>" >&2
+if [[ "$#" -lt 1 || "$#" -gt 2 ]]; then
+    echo "usage: $0 <uv-version> [<previous-bundle.zip>]" >&2
     exit 2
 fi
 uv_version="$1"
+against=()
+if [[ "$#" -eq 2 && -n "$2" ]]; then
+    against=(--previous "$2")
+fi
 
 export HOME=/tmp
 export PYTHONDONTWRITEBYTECODE=1
@@ -36,7 +43,8 @@ python -m pip install --quiet --disable-pip-version-check --no-warn-script-locat
 python -m uv sync --frozen --no-dev --quiet >&2
 
 work="$(mktemp -d)"
-first="$("${UV_PROJECT_ENVIRONMENT}/bin/python" -m app.catalogue_bundle --out "${work}/first")"
+first="$("${UV_PROJECT_ENVIRONMENT}/bin/python" -m app.catalogue_bundle --out "${work}/first" \
+    "${against[@]}")"
 second="$("${UV_PROJECT_ENVIRONMENT}/bin/python" -m app.catalogue_bundle --out "${work}/second")"
 
 if [[ "${first##*/}" != "${second##*/}" ]] || ! cmp --quiet "${first}" "${second}"; then

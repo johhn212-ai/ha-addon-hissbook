@@ -72,11 +72,25 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
 
-      - name: Build the catalogue bundle
-        id: bundle
+      - name: Fetch the catalogue bundle of the previous release
+        id: previous
         run: |
           set -euo pipefail
-          bundle="$(bash scripts/build-catalogue-bundle.sh "${RUNNER_TEMP}/bundle")"
+          previous="$(bash scripts/previous-catalogue-bundle.sh "${RUNNER_TEMP}/previous" "${TAG}")"
+          echo "path=${previous}" >> "${GITHUB_OUTPUT}"
+          if [[ -n "${previous}" ]]; then
+            echo "Compared with \`${previous##*/}\`" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - name: Build the catalogue bundle
+        id: bundle
+        env:
+          PREVIOUS: ${{ steps.previous.outputs.path }}
+        run: |
+          set -euo pipefail
+          # Refused when a key published before is gone, the version went back,
+          # or the catalogue changed under the version of the previous bundle.
+          bundle="$(bash scripts/build-catalogue-bundle.sh "${RUNNER_TEMP}/bundle" "${PREVIOUS}")"
           sha256="$(sha256sum "${bundle}" | cut -d' ' -f1)"
           {
             echo "path=${bundle}"

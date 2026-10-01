@@ -5,13 +5,25 @@
 # the add-on's own base image, taken from herpkeeper/Dockerfile together with
 # the uv version pinned there. Nothing is read from the host's Python.
 #
-# Usage: scripts/build-catalogue-bundle.sh <output-dir>
+# Given the bundle of the previous release, the build is refused when this
+# catalogue dropped one of its keys, went back in version, or changed without
+# a new version (app/catalogue_bundle.py, edition_problems).
+#
+# Usage: scripts/build-catalogue-bundle.sh <output-dir> [<previous-bundle.zip>]
 # Prints the path of the zip on stdout; progress and the checksum go to stderr.
 set -euo pipefail
 
-if [[ "$#" -ne 1 ]]; then
-    echo "usage: $0 <output-dir>" >&2
+if [[ "$#" -lt 1 || "$#" -gt 2 ]]; then
+    echo "usage: $0 <output-dir> [<previous-bundle.zip>]" >&2
     exit 2
+fi
+previous=()
+if [[ "$#" -eq 2 && -n "$2" ]]; then
+    if [[ ! -f "$2" ]]; then
+        echo "error: the previous bundle is not a file: $2" >&2
+        exit 2
+    fi
+    previous=(--volume "$(cd "$(dirname "$2")" && pwd)/$(basename "$2"):/previous.zip:ro")
 fi
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -39,8 +51,10 @@ name="$(docker run --rm \
     --volume "${repo_root}/herpkeeper:/src:ro" \
     --volume "${repo_root}/scripts:/scripts:ro" \
     --volume "${out}:/out" \
+    "${previous[@]}" \
     "${base_image}" \
-    bash /scripts/catalogue-bundle-in-container.sh "${uv_version}")"
+    bash /scripts/catalogue-bundle-in-container.sh "${uv_version}" \
+    "${previous[*]:+/previous.zip}")"
 
 if [[ ! "${name}" =~ ^herpkeeper-catalogue-[0-9]+\.[0-9]+\.[0-9]+\.zip$ ]]; then
     echo "error: unexpected bundle name: ${name}" >&2
