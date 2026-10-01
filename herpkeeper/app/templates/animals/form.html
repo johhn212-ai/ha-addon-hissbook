@@ -144,9 +144,10 @@
 
   <section class="panel">
     <h2>{{ _("Genetics") }}</h2>
-    <p class="muted">{{ _("Pick the gene and how the animal carries it. A possible het also needs a percentage.") }}</p>
+    <p class="muted">{{ _("Pick the gene and how the animal carries it. A possible het also needs a percentage.") }}
+      {% if form.species_id %}<a class="link" href="{{ path('catalogue_species_genes', species_id=form.species_id) }}" target="_blank" rel="noopener">{{ _("Every gene of the species") }}</a>{% endif %}</p>
 
-    <div class="gene-rows" data-gene-rows>
+    <div class="gene-rows" data-gene-rows{% if form.species_id %} data-suggest-url="{{ path('catalogue_gene_suggest', species_id=form.species_id) }}"{% endif %}>
       {% for entry in form.genes %}
       {{ widgets.gene_row(loop.index0, entry.gene_id, entry.zygosity.value, entry.probability, entry.line_id, entry.line_verified) }}
       {% endfor %}

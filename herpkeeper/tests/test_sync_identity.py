@@ -99,9 +99,9 @@ def test_a_new_table_nobody_placed_is_caught() -> None:
     metadata = MetaData()
     for table in Base.metadata.tables.values():
         table.to_metadata(metadata)
-    Table("gene_alias", metadata, Column("id", Integer, primary_key=True))
+    Table("gene_rumour", metadata, Column("id", Integer, primary_key=True))
 
-    assert unplaced(metadata.tables) == ["gene_alias"]
+    assert unplaced(metadata.tables) == ["gene_rumour"]
 
 
 def test_the_columns_follow_the_category_in_the_migrated_database(
@@ -795,9 +795,10 @@ def test_the_migration_keys_a_whole_catalogue_as_the_seed_does(seeded_database: 
     command.downgrade(build_config(engine), "0017")
     upgrade_to_head()
 
-    # The complexes and the reported issues came after 0017: the seed brings
-    # those (tests/test_gene_complexes.py), not this migration.
-    later = {"gene_complex", "combo_warning"}
+    # The complexes, the reported issues and the aliases came after 0017: the
+    # seed brings those (tests/test_gene_complexes.py, tests/test_gene_aliases.py),
+    # not this migration.
+    later = {"gene_complex", "combo_warning", "gene_alias"}
     with engine.connect() as connection:
         again = _identities(connection)
     assert {table: rows for table, rows in again.items() if table not in later} == {

@@ -45,6 +45,7 @@ A key is made of segments of lower-case letters and digits in words joined by un
 | `supplement_products` | `supplement_product` | `code` | `calcium_plain` |
 | `gene_complexes` | `gene_complex` | species . `code` | `python_regius.bel` |
 | `genes` | `gene` | species . `code` | `python_regius.desert_ghost` |
+| `genes`: aliases | `gene_alias` | species . gene . the alias folded | `python_regius.axanthic_tsk.black_axanthic` |
 | `combo_warnings` | `combo_warning` | species . `code` | `python_regius.super_spider` |
 | `gene_lines`: lines | `gene_line` | species . gene . `code` | `python_regius.desert_ghost.bell` |
 | `gene_lines`: compatible | `gene_line_compatible` | species . gene . both lines in alphabetical order | `python_regius.desert_ghost.bell.enhancer` |
@@ -57,6 +58,8 @@ A key is made of segments of lower-case letters and digits in words joined by un
 | `species_plant` | `species_plant` | species . `plant` | `testudo_hermanni.taraxacum_officinale` |
 | `species_supplement` | `species_supplement` | species . `topic` | `pogona_vitticeps.calcium` |
 | `species_bedding` | `species_bedding` | species | `python_regius` |
+
+**Aliases.** A gene lists the other names it is sold under in `aliases`: a plain alias as a string, one that says more as a mapping with a `name` and, where it applies, the `line` of the gene it means (`Bell Line DG` means the Bell line of Desert Ghost), its own `sources` and `deprecated`. An alias is keyed by its gene and its name *folded*: accents, case and anything that is not a letter or a digit left out, the words joined by underscores (`Oh F@#% Yeah` is `oh_f_yeah`). Within a species a live alias is unique whatever its case and is never the name or the abbreviation of a gene, its own included, so it can never mean two genes; the add-on refuses a catalogue in which one could. A withdrawn alias keeps its key and gives up its name. In `catalogue.json` every alias is a mapping with its `key`.
 
 The photo files only add a picture to a species, a plant or a feeder species, and have no keys of their own. Records refer to each other by code (a gene names its complex, a named combination and a reported issue their genes, a line its gene), never by name.
 

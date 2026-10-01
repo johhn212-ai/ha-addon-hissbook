@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.0.75
+
+**Česky**
+
+- **Karta genu** (Katalog → Geny): dědičnost, komplex a jeho ostatní alely,
+  pojmenované kombinace a hlášení u genotypů s jistotou a zdroji. Dál linie
+  a jejich slučitelnost, geny prodávané pod stejným jménem (axanthic), kdo gen
+  poprvé vyprodukoval a kdy, další jména a zdroje. Gen s jediným zdrojem to
+  má vidět. Karta ukáže i tvoje zvířata, která gen nesou, a odkaz do Morphpedie
+  (texty ani obrázky se nekopírují). Seznam genů druhu hledá ve jménu, zkratce,
+  linii i aliasu.
+- **Sporná genetika Desert Ghostu** je na kartě jako sporná: Eagle Reptiles
+  (DGa + DGb) proti RGI (DgC), se zdroji. Kalkulátor ho dál kříží jako jeden
+  recesivní gen.
+- **Aliasy:** gen najdeš i podle jména, pod kterým se prodává. Black Axanthic
+  je Axanthic (TSK), Axanthic (NERD) je Axanthic (VPI) a Bell Line DG je Desert
+  Ghost, linie Bell. Celkem 63 jmen. Samotné „NERD“ alias není, je to i linie
+  Desert Ghostu.
+- **Našeptávač ve formuláři zvířete:** nad každým genem je pole, které při psaní
+  nabízí geny podle jména, zkratky, linie i aliasu. Výběr linie nebo aliasu
+  s linií vyplní i linii. Stažené geny nenabízí. Bez JavaScriptu zůstává výběr
+  ze seznamu.
+- Gen na kartě zvířete odkazuje na svou kartu a karta druhu má odkaz na jeho
+  geny.
+- **Katalog 3.1.0:** aliasy jako záznamy s klíčem a nové pole genu `dispute`.
+  Alias, který by ukazoval na dva geny, katalog odmítne.
+- Schéma: migrace 0020 (tabulka `gene_alias`, u genu `dispute_i18n`
+  a `dispute_sources`). Jde vrátit.
+
+**English**
+
+- **A card for every gene** (Catalogue → Genes): its inheritance, its complex
+  and the other alleles of it, the pairs the hobby names, and what is reported
+  for genotypes with it, with how firmly and the sources. Then its lines and
+  which of them are compatible, the genes sold under the same name (the
+  axanthics), who first produced it and when, its other names and its sources.
+  A gene with a single source shows it. The card also lists your animals that
+  carry the gene and links to its Morphpedia page (no text or picture is
+  copied). A species' list of genes finds a gene by name, abbreviation, line
+  or alias.
+- **The disputed genetics of Desert Ghost** shows as disputed on its card:
+  Eagle Reptiles (DGa + DGb) against RGI (DgC), with sources. The calculator
+  still crosses it as one recessive gene.
+- **Aliases:** a gene is also found by the name it is sold under. Black
+  Axanthic is Axanthic (TSK), Axanthic (NERD) is Axanthic (VPI), and Bell Line
+  DG is Desert Ghost of the Bell line. 63 names in all. NERD alone is not an
+  alias, because it is also a line of Desert Ghost.
+- **Suggestions on the animal form:** above each gene is a field that offers
+  genes as you type, by name, abbreviation, line or alias. Picking a line, or
+  an alias that names one, fills in the line too. Withdrawn genes are not
+  offered. Without JavaScript the select works as before.
+- A gene on an animal's card links to its card, and a species' card links to
+  its genes.
+- **Catalogue 3.1.0:** aliases as keyed records and a new gene field,
+  `dispute`. A catalogue in which an alias could mean two genes is refused.
+- Schema: migration 0020 (the `gene_alias` table; `dispute_i18n` and
+  `dispute_sources` on a gene). It can be reverted.
+
 ## 0.0.74
 
 **Česky**

@@ -20,8 +20,19 @@
 # visual.
 #
 # `produced_by` and `produced_year` are who first produced the gene and when,
-# as Morphpedia gives it. `aliases` are the other names Morphpedia lists; the
-# add-on does not read them yet.
+# as Morphpedia gives it.
+#
+# `aliases` are the other names the gene is sold under, as Morphpedia lists
+# them unless an alias gives `sources` of its own. A plain alias is a string;
+# one that says more is a mapping with a `name`, and may name the `line` of
+# the gene it means (Bell Line DG), give its `sources` or be `deprecated`. An
+# alias is keyed by its gene and its folded name (python_regius.axanthic_tsk.
+# black_axanthic), is unique within its species whatever its case, and is never
+# the name or abbreviation of a gene: an alias that could mean two genes is
+# refused. NERD alone is not an alias: it is also a line of Desert Ghost.
+#
+# `dispute` says, with its sources, where the genetics of a gene itself is in
+# doubt (Desert Ghost: one gene, or several).
 #
 # Left out, because they are not one gene a calculator can cross: Normal,
 # Paradox (not inherited), Ringer and Ringer Mark (markings), Hybrid, Volta (a
@@ -100,7 +111,10 @@ python_regius:
   produced_by: TSK Inc.
   produced_year: 1999
   aliases:
-  - Black Axanthic
+  - name: Black Axanthic
+    sources:
+    - title: 'Morphpedia: Black Axanthic'
+      url: https://www.morphmarket.com/morphpedia/ball-pythons/black-axanthic/
   sources:
   - title: 'Morphpedia: Axanthic (TSK)'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-tsk/
@@ -111,6 +125,15 @@ python_regius:
   line_group: axanthic
   produced_by: Vida Preciosa International
   produced_year: 1997
+  aliases:
+  - name: Axanthic (NERD)
+    sources:
+    - title: 'Reptile Advisor: Axanthic Ball Python Morph Guide'
+      url: https://www.reptileadvisor.com/axanthic-ball-python/
+  - name: NERD Axanthic
+    sources:
+    - title: 'Reptile Advisor: Axanthic Ball Python Morph Guide'
+      url: https://www.reptileadvisor.com/axanthic-ball-python/
   sources:
   - title: 'Morphpedia: Axanthic (VPI)'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-vpi/
@@ -183,7 +206,32 @@ python_regius:
   produced_by: Reptile Industries
   produced_year: 2003
   aliases:
-  - Bell Line DG
+  - name: Bell Line DG
+    line: bell
+  dispute:
+    text:
+      en: >-
+        What Desert Ghost is genetically is disputed. Eagle Reptiles (2023, about 300
+        animals, not peer reviewed) report that a visual needs mutations in two genes on
+        different chromosomes (DGa and DGb) and at least one more. RGI's laboratory reports
+        that two copies of DgC make the visual and that DgA and DgB show nothing on their
+        own; animals that test for only A or B are sold as het Desert Ghost. The two claims
+        disagree in detail and neither is peer reviewed. The calculator crosses Desert Ghost
+        as one recessive gene.
+      cs: >-
+        Genetika Desert Ghostu je sporná. Eagle Reptiles (2023, asi 300 zvířat, bez
+        recenze) uvádějí, že vizuál potřebuje mutace ve dvou genech na různých chromozomech
+        (DGa a DGb) a aspoň ještě jeden další. Laboratoř RGI uvádí, že vizuál dělají dvě
+        kopie DgC a že DgA ani DgB samy nic neukazují; zvířata s testem jen na A nebo B se
+        prodávají jako het Desert Ghost. Obě tvrzení se v podrobnostech rozcházejí a ani
+        jedno není recenzované. Kalkulátor kříží Desert Ghost jako jeden recesivní gen.
+    sources:
+    - title: 'MorphMarket community: DGa, DGb and DGc still all being called Desert Ghost'
+      url: https://community.morphmarket.com/t/dga-dgb-and-dgc-still-all-being-called-desert-ghost/49903
+    - title: 'MorphMarket community: Decoding Desert Ghost (Reptile Genetics Weekly, ep. 10)'
+      url: https://community.morphmarket.com/t/decoding-desert-ghost-reptile-genetics-weekly-ep-10/39102
+    - title: 'Cold Blooded: Decoding Desert Ghost'
+      url: https://coldblooded.com/read-blog/12_decoding-desert-ghost.html
   sources:
   - title: 'Morphpedia: Desert Ghost'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/desert-ghost/
@@ -226,7 +274,6 @@ python_regius:
   produced_by: Ralph Davis Reptiles
   produced_year: 2001
   aliases:
-  - Lav
   - Lavender
   sources:
   - title: 'Morphpedia: Lavender Albino'
@@ -719,7 +766,6 @@ python_regius:
   produced_by: Greg Graziani
   produced_year: 2002
   aliases:
-  - Cinny
   - Cinnamon Pastel
   sources:
   - title: 'Morphpedia: Cinnamon'

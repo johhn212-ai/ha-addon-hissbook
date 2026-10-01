@@ -28,6 +28,7 @@ from app.routers import costs as costs_router
 from app.routers import data as data_router
 from app.routers import events as events_router
 from app.routers import feeders as feeders_router
+from app.routers import genes as genes_router
 from app.routers import genetics as genetics_router
 from app.routers import home as home_router
 from app.routers import housing as housing_router
@@ -130,6 +131,7 @@ def create_app() -> FastAPI:
     # Before the catalogue: its /catalogue/{species_id} would otherwise answer
     # /catalogue/plants, and refuse it for not being a number.
     application.include_router(plants_router.router)
+    application.include_router(genes_router.router)
     application.include_router(mixes_router.router)
     application.include_router(supplement_cards_router.router)
     application.include_router(summaries_router.router)

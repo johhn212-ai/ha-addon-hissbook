@@ -41,6 +41,7 @@ _CATALOG: Final[tuple[str, ...]] = (
     "feeder_item",
     "feeder_species",
     "gene",
+    "gene_alias",
     "gene_complex",
     "gene_line",
     "gene_line_compatible",

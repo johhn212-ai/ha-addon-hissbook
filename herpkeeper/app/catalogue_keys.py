@@ -20,6 +20,7 @@ has to write those down and nobody can write them wrong:
     combo_warning        python_regius.super_spider
     gene_line            python_regius.desert_ghost.bell
     gene_line_compatible python_regius.desert_ghost.bell.enhancer  (lines in order)
+    gene_alias           python_regius.axanthic_tsk.black_axanthic (the alias, folded)
     named_combo          python_regius.lesser.mojave               (genes in order)
     species_plant        testudo_hermanni.taraxacum_officinale
 
@@ -39,6 +40,7 @@ what records they hold, under which keys, and what is wrong with them.
 from __future__ import annotations
 
 import re
+import unicodedata
 import uuid
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
@@ -60,6 +62,7 @@ YEAR_ROUND: Final[str] = "year_round"
 
 DEPRECATED: Final[str] = "deprecated"
 REPLACED_BY: Final[str] = "replaced_by"
+ALIASES: Final[str] = "aliases"
 
 
 def join(*parts: str) -> str:
@@ -70,6 +73,36 @@ def join(*parts: str) -> str:
 def ordered(first: str, second: str) -> tuple[str, str]:
     """Return two codes in the order a key names them: alphabetical."""
     return (first, second) if first <= second else (second, first)
+
+
+def fold(text: str) -> str:
+    """Return a name as two spellings of it that mean the same compare.
+
+    Accents, case and anything that is not a letter or a digit make no
+    difference: "Black-Axanthic", "black axanthic" and "BLACK  AXANTHIC" all
+    fold to "black axanthic". What a keeper types is folded the same way
+    before it is compared with a name.
+    """
+    decomposed = unicodedata.normalize("NFKD", text)
+    plain = "".join(char for char in decomposed if not unicodedata.combining(char))
+    return " ".join(re.findall(r"[^\W_]+", plain.casefold()))
+
+
+def alias_code(name: str) -> str:
+    """Return the segment an alias is keyed by: the alias folded, words joined by underscores."""
+    return fold(name).replace(" ", "_")
+
+
+def alias_entries(value: Any) -> list[Any]:  # noqa: ANN401
+    """Return the aliases a gene gives, each as the mapping a reader can extend.
+
+    A file writes a plain alias as a string and one that says more - the line
+    it names, its sources, that it is withdrawn - as a mapping with a `name`.
+    Anything else is returned as it is, for the reader to refuse.
+    """
+    if not isinstance(value, list):
+        return []
+    return [{"name": entry} if isinstance(entry, str) else entry for entry in value]
 
 
 def sync_id_for(table: str, key: str) -> str:
@@ -284,8 +317,80 @@ def _complexes(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
                 reader.record("gene_complex", key, file, key, body)
 
 
+def _gene_aliases(
+    reader: _Reader,
+    file: str,
+    species: str,
+    gene: str,
+    body: Mapping[str, Any],
+) -> list[tuple[str, str, str, bool]]:
+    """Record the aliases of one gene; return each as (folded, name, where, withdrawn)."""
+    raw = body.get(ALIASES)
+    gene_key = join(species, gene)
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        reader.problem(file, gene_key, f"{ALIASES} is not a list")
+        return []
+    found: list[tuple[str, str, str, bool]] = []
+    for index, entry in enumerate(raw):
+        where = f"{gene_key}.{ALIASES}[{index}]"
+        mapping = {"name": entry} if isinstance(entry, str) else entry
+        name = mapping.get("name") if isinstance(mapping, Mapping) else None
+        if not isinstance(name, str) or not fold(name):
+            reader.problem(file, where, "an alias needs a name")
+            continue
+        code = alias_code(name)
+        if not CODE_PATTERN.match(code):
+            reader.problem(file, where, f"alias {name!r} does not fold to a valid key ({code!r})")
+            continue
+        if len(code) > MAX_CODE_LENGTH:
+            reader.problem(file, where, f"alias {name!r} is longer than {MAX_CODE_LENGTH}")
+            continue
+        key = join(gene_key, code)
+        reader.record("gene_alias", key, file, key, mapping)
+        line = mapping.get("line")
+        if line is not None:
+            checked = reader.segment(file, key, line, "line")
+            if checked is not None:
+                reader.link(file, key, "gene_line", join(gene_key, checked))
+        found.append((fold(name), name, key, mapping.get(DEPRECATED) is True))
+    return found
+
+
+def _check_aliases(
+    reader: _Reader,
+    file: str,
+    names: Mapping[str, str],
+    aliases: list[tuple[str, tuple[str, str, str, bool]]],
+) -> None:
+    """Refuse an alias that could mean two genes.
+
+    An alias is unique within its species whatever its case, and may not be
+    the name or the abbreviation of a gene - another gene's, which would make
+    it mean two, nor its own, which says nothing. A withdrawn alias gives up
+    its name, so a later edition may give it to another gene.
+    """
+    live: dict[str, str] = {}
+    for gene, (folded, name, where, withdrawn) in aliases:
+        owner = names.get(folded)
+        if owner == gene:
+            reader.problem(file, where, f"alias {name!r} repeats the gene's own name")
+            continue
+        if owner is not None:
+            reader.problem(file, where, f"alias {name!r} is the name of the gene {owner}")
+            continue
+        if withdrawn:
+            continue
+        other = live.setdefault(folded, gene)
+        if other != gene:
+            reader.problem(file, where, f"alias {name!r} names two genes: {other} and {gene}")
+
+
 def _genes(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
     for species, content in reader.grouped(file, data, "species"):
+        names: dict[str, str] = {}
+        aliases: list[tuple[str, tuple[str, str, str, bool]]] = []
         for index, body in reader.rows(file, species, content):
             code = reader.code(file, f"{species}[{index}] {body.get('name', '')}".strip(), body)
             if code is None:
@@ -296,6 +401,14 @@ def _genes(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
                 complex_code = reader.segment(file, key, body.get("complex"), "complex")
                 if complex_code is not None:
                     reader.link(file, key, "gene_complex", join(species, complex_code))
+            for field_name in ("name", "abbrev"):
+                value = body.get(field_name)
+                if isinstance(value, str) and fold(value):
+                    names.setdefault(fold(value), code)
+            aliases.extend(
+                (code, alias) for alias in _gene_aliases(reader, file, species, code, body)
+            )
+        _check_aliases(reader, file, names, aliases)
 
 
 def _warnings(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
@@ -539,7 +652,17 @@ def vanished(previous: Catalogue, current: Catalogue) -> list[str]:
 
 
 def with_keys(data: Mapping[str, Any]) -> None:
-    """Write each record's key into the record itself, for readers that cannot derive it."""
+    """Write each record's key into the record itself, for readers that cannot derive it.
+
+    A plain alias, written as a string, becomes a mapping with its name first,
+    so that it has somewhere to carry its key.
+    """
+    genes = data.get("genes.yaml")
+    if isinstance(genes, Mapping):
+        for rows in genes.values():
+            for body in rows if isinstance(rows, list) else []:
+                if isinstance(body, dict) and isinstance(body.get(ALIASES), list):
+                    body[ALIASES] = alias_entries(body[ALIASES])
     for rows in read(data).records.values():
         for record in rows.values():
             body = record.body
@@ -548,6 +671,7 @@ def with_keys(data: Mapping[str, Any]) -> None:
 
 
 __all__ = [
+    "ALIASES",
     "CODE_PATTERN",
     "DEPRECATED",
     "KEY_PATTERN",
@@ -559,6 +683,9 @@ __all__ = [
     "Catalogue",
     "Link",
     "Record",
+    "alias_code",
+    "alias_entries",
+    "fold",
     "is_key",
     "join",
     "new_sync_id",

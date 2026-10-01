@@ -1,5 +1,46 @@
 # Changelog of the catalogue
 
+## 3.1.0
+
+**Česky**
+
+- **Aliasy genů jsou záznamy s klíčem** (`gene_alias`, klíč druh . gen . složený
+  alias, např. `python_regius.axanthic_tsk.black_axanthic`). Alias je dál
+  řetězec v `aliases`. Kdo potřebuje víc, zapíše ho jako mapping s `name`
+  a volitelně `line` (linie genu, kterou alias myslí), `sources` a `deprecated`.
+  V rámci druhu je alias unikátní bez ohledu na velikost písmen a nesmí být
+  jménem ani zkratkou žádného genu. Katalog, ve kterém by alias ukazoval na dva
+  geny, se odmítne.
+- Nové aliasy: **Axanthic (NERD)** a **NERD Axanthic** u Axanthic (VPI) se
+  zdrojem. Samotné „NERD“ alias není, je to i linie Desert Ghostu. **Bell Line
+  DG** ukazuje na linii Bell. Black Axanthic má vlastní zdroj (Morphpedia).
+  Vypadly „Cinny“ a „Lav“: jsou to zkratky téhož genu.
+- Gen má nové pole **`dispute`** (text a zdroje), kde je sporná genetika genu
+  samotného. Zatím ho má **Desert Ghost**: Eagle Reptiles (DGa + DGb) proti RGI
+  (DgC).
+- Formát zůstává 3. Nová pole jsou volitelná a odkaz z aliasu na linii taky,
+  proto MINOR.
+
+**English**
+
+- **Gene aliases are keyed records** (`gene_alias`, keyed species . gene . the
+  alias folded, such as `python_regius.axanthic_tsk.black_axanthic`). An alias
+  is still a string in `aliases`. One that says more is a mapping with a
+  `name` and, optionally, `line` (the line of the gene it means), `sources`
+  and `deprecated`. Within a species an alias is unique whatever its case and
+  is never the name or abbreviation of a gene. A catalogue in which an alias
+  could mean two genes is refused.
+- New aliases: **Axanthic (NERD)** and **NERD Axanthic** for Axanthic (VPI),
+  with a source. NERD alone is not an alias, because it is also a line of
+  Desert Ghost. **Bell Line DG** names the Bell line. Black Axanthic has a
+  source of its own (Morphpedia). "Cinny" and "Lav" are gone: they are the
+  abbreviations of the same gene.
+- A gene has a new field, **`dispute`** (text and sources), for where the
+  genetics of the gene itself is in doubt. **Desert Ghost** has it: Eagle
+  Reptiles (DGa + DGb) against RGI (DgC).
+- The format stays 3. The new fields are optional, and so is the link from an
+  alias to a line, hence MINOR.
+
 ## 3.0.0
 
 **Česky**

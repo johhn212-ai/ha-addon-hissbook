@@ -44,6 +44,7 @@ CZECH = {"HERPKEEPER_LANGUAGE": "cs"}
 
 PARTS = (
     "/catalogue",
+    "/catalogue/genes",
     "/catalogue/feeders",
     "/catalogue/plants",
     "/catalogue/substrates",
@@ -126,18 +127,29 @@ def test_a_card_marks_its_part_but_not_as_this_page(build_client: ClientFactory)
         substrate = client.get(f"/catalogue/substrates/{_substrate_id('cedar')}")
         species = client.get(f"/catalogue/{_species_id('python_regius')}")
         plants = client.get("/catalogue/plants/1")
+        gene = client.get("/catalogue/genes/1")
+        genes = client.get(f"/catalogue/{_species_id('python_regius')}/genes")
 
     assert dict(_tabs(feeder))["/catalogue/feeders"] == "true"
     assert dict(_tabs(substrate))["/catalogue/substrates"] == "true"
     assert dict(_tabs(species))["/catalogue"] == "true"
     assert dict(_tabs(plants))["/catalogue/plants"] == "true"
+    assert dict(_tabs(gene))["/catalogue/genes"] == "true"
+    assert dict(_tabs(genes))["/catalogue/genes"] == "true"
 
 
 def test_the_tabs_speak_czech(build_client: ClientFactory) -> None:
     with build_client(CZECH) as client:
         page = client.get("/catalogue")
 
-    for words in ("Chované druhy", "Krmná zvířata", "Rostliny", "Substráty", "Potrava a doplňky"):
+    for words in (
+        "Chované druhy",
+        "Geny",
+        "Krmná zvířata",
+        "Rostliny",
+        "Substráty",
+        "Potrava a doplňky",
+    ):
         assert words in page.text
 
 

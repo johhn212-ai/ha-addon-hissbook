@@ -13,7 +13,17 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.catalogue_keys import DEPRECATED, join, ordered, problems, summary, sync_id_for
+from app.catalogue_keys import (
+    DEPRECATED,
+    alias_code,
+    alias_entries,
+    fold,
+    join,
+    ordered,
+    problems,
+    summary,
+    sync_id_for,
+)
 from app.catalogue_source import ASSETS_DIR, DATA_DIR, CatalogueError, manifest
 from app.enums import (
     PLANT_GROUPS,
@@ -47,6 +57,7 @@ from app.models import (
     FeederItem,
     FeederSpecies,
     Gene,
+    GeneAlias,
     GeneComplex,
     GeneLine,
     GeneLineCompatible,
@@ -251,6 +262,8 @@ class SeedReport:
     gene_lines_updated: int = 0
     line_pairs_added: int = 0
     line_pairs_updated: int = 0
+    aliases_added: int = 0
+    aliases_updated: int = 0
     rules_added: int = 0
     rules_updated: int = 0
     feeder_species_added: int = 0
@@ -319,6 +332,8 @@ class SeedReport:
             or self.gene_lines_updated
             or self.line_pairs_added
             or self.line_pairs_updated
+            or self.aliases_added
+            or self.aliases_updated
             or self.rules_added
             or self.rules_updated
             or self.feeder_species_added
@@ -572,6 +587,7 @@ def _apply_genes(
                 "produced_year": row.get("produced_year"),
                 "sources": row.get("sources"),
                 "deprecated": bool(row.get(DEPRECATED, False)),
+                **_dispute(row.get("dispute")),
             }
             gene = shipped.get(Gene, key)
             if gene is None:
@@ -581,6 +597,68 @@ def _apply_genes(
                 added += 1
                 continue
             updated += int(_apply(gene, values))
+    session.flush()
+    return added, updated
+
+
+def _dispute(value: Any) -> dict[str, Any]:  # noqa: ANN401
+    """Return what a gene's `dispute` says as the two columns that hold it."""
+    if not isinstance(value, dict):
+        return {"dispute_i18n": None, "dispute_sources": None}
+    return {"dispute_i18n": value.get("text"), "dispute_sources": value.get("sources")}
+
+
+def _apply_gene_aliases(
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
+) -> tuple[int, int]:
+    """Apply the other names of the genes, after the genes and their lines.
+
+    An alias whose name a row written here already answers to (a keeper's own
+    alias) waits, as any shipped row does whose place is held.
+    """
+    added = updated = 0
+    for species_code, rows in data.items():
+        species = _species_for(shipped, species_code, dismissed, "gene alias")
+        if species is None:
+            continue
+        for row in rows:
+            gene = shipped.get(Gene, join(species_code, row["code"]))
+            if gene is None:
+                continue
+            for entry in alias_entries(row.get("aliases")):
+                key = join(species_code, row["code"], alias_code(entry["name"]))
+                line_id: int | None = None
+                if entry.get("line") is not None:
+                    line = shipped.get(GeneLine, join(species_code, row["code"], entry["line"]))
+                    if line is None:
+                        continue
+                    line_id = line.id
+                deprecated = bool(entry.get(DEPRECATED, False))
+                values = {
+                    "gene_id": gene.id,
+                    "line_id": line_id,
+                    "name": entry["name"],
+                    "folded": fold(entry["name"]),
+                    "sources": entry.get("sources"),
+                    "deprecated": deprecated,
+                }
+                alias = shipped.get(GeneAlias, key)
+                if alias is None:
+                    if not deprecated and shipped.held(
+                        GeneAlias,
+                        key,
+                        GeneAlias.species_id == species.id,
+                        GeneAlias.folded == values["folded"],
+                        GeneAlias.deprecated.is_(False),
+                    ):
+                        continue
+                    shipped.add(GeneAlias(species_id=species.id, **_shipped(values)), key)
+                    added += 1
+                    continue
+                updated += int(_apply(alias, values))
     session.flush()
     return added, updated
 
@@ -1851,6 +1929,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     lines_added, lines_updated, pairs_added, pairs_updated = _apply_gene_lines(
         session, shipped, _read(GENE_LINES_FILE, source), gone
     )
+    # Last, because an alias may name a line.
+    aliases_added, aliases_updated = _apply_gene_aliases(
+        session, shipped, _read(GENES_FILE, source), gone
+    )
 
     report = SeedReport(
         photos_updated=photos_updated,
@@ -1888,6 +1970,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         gene_lines_updated=lines_updated,
         line_pairs_added=pairs_added,
         line_pairs_updated=pairs_updated,
+        aliases_added=aliases_added,
+        aliases_updated=aliases_updated,
         rules_added=rules_added,
         rules_updated=rules_updated,
         feeder_species_added=feeders_added,
@@ -1913,6 +1997,8 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "gene_lines_updated": lines_updated,
                 "line_pairs_added": pairs_added,
                 "line_pairs_updated": pairs_updated,
+                "aliases_added": aliases_added,
+                "aliases_updated": aliases_updated,
                 "rules_added": rules_added,
                 "rules_updated": rules_updated,
                 "feeder_species_added": feeders_added,

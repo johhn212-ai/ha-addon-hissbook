@@ -22,6 +22,7 @@ from app.enums import (
     SubstrateRating,
     SupplementKind,
 )
+from app.gene_cards import inheritance_label
 from app.genotype_issues import issue_confidence_label, issue_kind_label, issue_sex_label
 from app.i18n import (
     DEFAULT_LANGUAGE,
@@ -185,6 +186,7 @@ def build_templates() -> Jinja2Templates:
         issue_kind_label=issue_kind_label,
         issue_confidence_label=issue_confidence_label,
         issue_sex_label=issue_sex_label,
+        inheritance_label=inheritance_label,
         tenths=tenths,
         range_label=range_label,
         plain_span=plain_span,

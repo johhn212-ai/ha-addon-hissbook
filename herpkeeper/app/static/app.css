@@ -1163,6 +1163,46 @@ body {
 }
 
 .gene-row .error { grid-column: 1 / -1; }
+/* The search over the names of a gene takes the whole width of its row. */
+.gene-search { grid-column: 1 / -1; position: relative; }
+.gene-search .field { width: 100%; }
+.gene-suggest-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  display: grid;
+  gap: 0.1rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+.gene-suggest-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gene-suggest-option:hover,
+.gene-suggest-option[aria-selected="true"] { background: color-mix(in srgb, var(--sand) 16%, transparent); }
+.gene-suggest-option:focus-visible { outline: 2px solid var(--jade); outline-offset: -2px; }
+.gene-suggest-none { margin: 0.3rem 0 0; }
 /* The buttons stand clear of the hint above them rather than touching it. */
 .form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
@@ -2630,3 +2670,31 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .issue:has(.issue-fertility) { border-left-color: var(--sky); }
 .outcome-issues { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .outcome-issues .chip { white-space: normal; max-width: 100%; }
+
+/* Genes of the catalogue (T44c): the list of a species and the card of one gene. */
+.gene-species { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+.gene-species li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.gene-species li:last-child { border-bottom: 0; }
+.gene-species-link { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; color: var(--fg); text-decoration: none; min-height: 44px; align-content: center; }
+.gene-species-link:hover strong { text-decoration: underline; }
+.gene-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 1.25rem; }
+.gene-item { display: grid; gap: 0.2rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.gene-item-name { font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+.gene-item-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.gene-item-tags .chip { white-space: normal; max-width: 100%; }
+.gene-item-aliases { overflow-wrap: anywhere; }
+.gene-item.withdrawn .gene-item-name { color: var(--fg-muted); text-decoration: line-through; }
+.chip.mine { background: color-mix(in srgb, var(--jade) 16%, transparent); color: var(--jade); }
+.gene-facts { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.alias-list, .chip-list { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; }
+.alias-list li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem; max-width: 100%; }
+.alias-list .chip, .chip-list .chip { white-space: normal; max-width: 100%; text-decoration: none; }
+.alias-list a { overflow-wrap: anywhere; }
+.panel.dispute { border-left: 3px solid var(--rust); }
+.source-list { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; }
+.source-list a { overflow-wrap: anywhere; }
+.single-source { margin: 0.4rem 0 0; color: var(--sky); font-size: 0.85rem; }
+.line-entries { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.line-entry { display: grid; gap: 0.3rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.line-entry:last-child { border-bottom: 0; }
+.line-entry p { margin: 0; }

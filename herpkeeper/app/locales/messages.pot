@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.74\n"
+"Project-Id-Version: HerpKeeper 0.0.75\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-01 20:04+0000\n"
+"POT-Creation-Date: 2026-10-01 21:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -208,6 +208,23 @@ msgid "This line belongs to another gene."
 msgstr ""
 
 msgid "Pick the line that is verified."
+msgstr ""
+
+msgid "Recessive"
+msgstr ""
+
+msgid "Incomplete dominant"
+msgstr ""
+
+msgid "Dominant"
+msgstr ""
+
+#, python-format
+msgid "Super %(gene)s"
+msgstr ""
+
+#, python-format
+msgid "%(gene)s (visual)"
 msgstr ""
 
 msgid "Reported lethal"
@@ -1597,6 +1614,9 @@ msgid ""
 "percentage."
 msgstr ""
 
+msgid "Every gene of the species"
+msgstr ""
+
 msgid "Add another gene"
 msgstr ""
 
@@ -2338,6 +2358,155 @@ msgstr ""
 msgid "Your own note"
 msgstr ""
 
+#, python-format
+msgid "%(complex)s complex"
+msgstr ""
+
+msgid "Withdrawn"
+msgstr ""
+
+msgid "Disputed genetics"
+msgstr ""
+
+msgid "One source"
+msgstr ""
+
+msgid "Open in Morphpedia"
+msgstr ""
+
+msgid ""
+"This gene is withdrawn from the catalogue: it stays for the animals that "
+"already carry it, and is not offered for a new one."
+msgstr ""
+
+msgid "About the gene"
+msgstr ""
+
+msgid "Inheritance"
+msgstr ""
+
+msgid "First produced by"
+msgstr ""
+
+msgid "not known"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Also sold as"
+msgstr ""
+
+#, python-format
+msgid "the %(line)s line"
+msgstr ""
+
+msgid "Disputed"
+msgstr ""
+
+msgid ""
+"Alleles of one locus: an animal carries at most two of them, and the "
+"calculator crosses them as one."
+msgstr ""
+
+#, python-format
+msgid "Any two of them, two copies of one included, are called %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Any two different ones of them are called %(name)s."
+msgstr ""
+
+msgid "The other alleles"
+msgstr ""
+
+msgid "Named pairs"
+msgstr ""
+
+msgid "Reported for genotypes with it"
+msgstr ""
+
+msgid ""
+"What breeders and studies report, with how firmly and where it was read. "
+"The calculator marks these and removes nothing."
+msgstr ""
+
+msgid "Nothing is reported for genotypes with this gene."
+msgstr ""
+
+msgid "Lines"
+msgstr ""
+
+msgid ""
+"The gene is sold under one name but came out of several breeding "
+"projects. Two lines make a visual together only where they are reported "
+"to be the same locus."
+msgstr ""
+
+msgid ""
+"A line says where an animal came from, not what it carries: see the "
+"disputed genetics above."
+msgstr ""
+
+msgid "Reported compatible with:"
+msgstr ""
+
+msgid "Not known to be compatible with any other line."
+msgstr ""
+
+#, python-format
+msgid "%(count)s source"
+msgid_plural "%(count)s sources"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Sold under the same name"
+msgstr ""
+
+msgid ""
+"Each of these is a gene of its own: two animals of different ones make "
+"normal-looking double hets, not a visual."
+msgstr ""
+
+msgid "Your animals with it"
+msgstr ""
+
+msgid "None of your animals carries it."
+msgstr ""
+
+msgid ""
+"Facts only: no text or picture of a source is copied. The source has the "
+"photos and the full story."
+msgstr ""
+
+msgid ""
+"The genes the add-on knows, species by species: how each is inherited, "
+"its other names, what is reported for it and where that was read."
+msgstr ""
+
+msgid "Pairing calculator"
+msgstr ""
+
+#, python-format
+msgid "%(count)s gene"
+msgid_plural "%(count)s genes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s of your animals carries one"
+msgid_plural "%(count)s of your animals carry one"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No species has genes yet"
+msgstr ""
+
+msgid ""
+"Genes come with the catalogue. A species of your own has none until a "
+"catalogue brings them."
+msgstr ""
+
 msgid ""
 "What the add-on knows about the animals you keep, and about what you feed"
 " them."
@@ -2835,12 +3004,6 @@ msgstr ""
 msgid "What to buy:"
 msgstr ""
 
-#, python-format
-msgid "%(count)s source"
-msgid_plural "%(count)s sources"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid ""
 "A supplement that is not listed has not been written down for this "
 "species, which is not the same as not needed."
@@ -2889,6 +3052,37 @@ msgid "Poisonous plants to keep out of a pen"
 msgstr ""
 
 msgid "Every figure above was read in at least two of these."
+msgstr ""
+
+#, python-format
+msgid "Genes: %(species)s"
+msgstr ""
+
+msgid "Find a gene"
+msgstr ""
+
+msgid "Name, abbreviation, line or another name"
+msgstr ""
+
+#, python-format
+msgid "%(count)s gene found"
+msgid_plural "%(count)s genes found"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show every gene"
+msgstr ""
+
+#, python-format
+msgid "%(count)s of yours"
+msgid_plural "%(count)s of yours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No gene answers to that"
+msgstr ""
+
+msgid "Try part of the name, or the name the seller used."
 msgstr ""
 
 msgid "Substrates"
@@ -3499,9 +3693,6 @@ msgstr ""
 msgid ""
 "A colony is one breeding group, one grow-out box or one bin of bought "
 "food. The stock above is counted from what you write down against them."
-msgstr ""
-
-msgid "Pairing calculator"
 msgstr ""
 
 msgid "What a pairing can produce, and how likely each outcome is."
@@ -4580,6 +4771,12 @@ msgstr ""
 msgid "not a particular litter"
 msgstr ""
 
+msgid "Find a gene by any of its names"
+msgstr ""
+
+msgid "Find a gene: name, line or the name the seller used"
+msgstr ""
+
 msgid "— pick a gene —"
 msgstr ""
 
@@ -4599,6 +4796,13 @@ msgid "Line verified (test or paperwork)"
 msgstr ""
 
 msgid "Remove this gene"
+msgstr ""
+
+msgid "Matching genes"
+msgstr ""
+
+#, python-format
+msgid "sold as %(alias)s"
 msgstr ""
 
 msgid "Reported for this genotype"
@@ -4947,6 +5151,14 @@ msgid "Marked as sold without a sale on record."
 msgstr ""
 
 msgid "A deceased animal is not offered."
+msgstr ""
+
+msgid ""
+"Only one source says so. Treat it as one breeder's voice until a second "
+"confirms it."
+msgstr ""
+
+msgid "No source is recorded."
 msgstr ""
 
 msgid "Photo:"

@@ -5,6 +5,7 @@
 {% macro catalogue_tabs(current) %}
 {% set catalogue_parts = [
   ("species", path('catalogue_list'), _("Kept species"), "catalogue"),
+  ("genes", path('catalogue_genes'), _("Genes"), "genetics"),
   ("feeders", path('catalogue_feeders'), _("Feeder animals"), "feeders"),
   ("plants", path('catalogue_plants'), _("Plants"), "plants"),
   ("substrates", path('catalogue_substrates'), _("Substrates"), "substrate"),

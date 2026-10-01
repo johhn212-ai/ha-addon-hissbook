@@ -1,0 +1,16 @@
+{# Where something was read: (title, link) pairs, a title alone where there is no link.
+   One source is one voice, and the list says so where it matters. #}
+{% macro source_list(sources, single_warning=false) %}
+{% if sources %}
+<ul class="source-list">
+  {% for title, url in sources %}
+  <li>{% if url %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ title }}</a>{% else %}{{ title }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% if single_warning and sources|length == 1 %}
+<p class="single-source">{{ _("Only one source says so. Treat it as one breeder's voice until a second confirms it.") }}</p>
+{% endif %}
+{% else %}
+<p class="muted">{{ _("No source is recorded.") }}</p>
+{% endif %}
+{% endmacro %}

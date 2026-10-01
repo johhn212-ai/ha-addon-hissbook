@@ -148,6 +148,8 @@ def test_a_climate_range_the_wrong_way_round_is_refused(
         "housing_rules.yaml",
         "feeder_species.yaml",
         "feeder_items.yaml",
+        # The alias Bell Line DG in genes.yaml names a line of this file.
+        "gene_lines.yaml",
     ):
         (tmp_path / name).write_text(
             (SEED_DIR / name).read_text(encoding="utf-8"), encoding="utf-8"
