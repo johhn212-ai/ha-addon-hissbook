@@ -110,10 +110,12 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 | `species_substrate` | `species_id`, `substrate_id`, `rating` (`recommended`/`usable`/`never`), `note_i18n`, `source`, `customised`; unikátní (`species_id`, `substrate_id`). Přebíjí hodnocení podkladu pro všechny druhy. Podklad bez hodnocení není nevhodný, jen neohodnocený. |
 | `plant` | `code` (unikátní), `latin`, `name_i18n`, `food_group` (`greens`/`vegetable`/`fruit`/`flower`/`hay`), `parts_i18n`, `toxic`, `note_i18n`, `sources` (název + odkaz), `photo` (jako u `species`, obrázek v `static/plants`), `source`, `customised`. `toxic` = škodí všemu, co ji sní (seznam pro kontrolu výběhu), na rozdíl od rostliny, která je jen špatnou potravou pro některý druh. |
 | `species_plant` | `species_id`, `plant_id`, `verdict` (`freely`/`moderation`/`sparingly`/`never`), `note_i18n`, `source`, `customised`; unikátní (`species_id`, `plant_id`). Škála říká, jak moc lze věřit rostlině; jak velký díl stravy tvoří její skupina, říká jídelníček. Formulář krmení našeptává jen rostliny s hodnocením kromě `never` ve skupinách, které jídelníček nabízí; druh bez jakéhokoli hodnocení dostane všechny nejedovaté. |
-| `gene` | `species_id`, `name` (seed ho drží podle katalogu, gen se hledá podle klíče), `abbrev`, `inheritance` (`recessive`/`incdom`/`dom`), `complex` (null = samostatný lokus), `line_group` (volitelné; jméno z chovatelské hantýrky, které pod sebe sdružuje geny a linie, např. `desert_ghost`, `axanthic`), `wobble`, `super_wobble`, `warning_i18n` |
+| `gene_complex` | `species_id`, `name`, `locus` (gen genomu podle studie: `TYR`, `EDNRB2`, `TYRP1`; volitelné), `pair_name` (jméno libovolných dvou alel komplexu, např. BEL; volitelné), `pair_includes_super` (platí i pro dvě kopie jednoho genu), `note_i18n`, `sources`, `source`, `customised`; unikátní (`species_id`, `name`). Alelický komplex: jeden lokus, zvíře nese nejvýš dvě jeho alely. |
+| `gene` | `species_id`, `name` (seed ho drží podle katalogu, gen se hledá podle klíče), `abbrev`, `inheritance` (`recessive`/`incdom`/`dom`), `complex_id` (→ `gene_complex`; null = samostatný lokus), `line_group` (volitelné; jméno z chovatelské hantýrky, které pod sebe sdružuje geny a linie, např. `desert_ghost`, `axanthic`), `produced_by`, `produced_year` (kdo a kdy gen poprvé vyprodukoval), `sources` (jeden zdroj = jeden hlas, gen se dodává i tak), `deprecated` (stažený gen: zůstává kvůli zvířatům, výběr ho nenabízí) |
+| `combo_warning` | `species_id`, `kind` (`lethal`/`defect`/`wobble`/`fertility`/`note`), `gene_a_id` + `zygosity_a`, volitelně `gene_b_id` + `zygosity_b` (`single`/`super`/`visual`/`any`; CHECK: obojí, nebo nic), `sex` (`M`/`F`, jen když se týká jednoho pohlaví), `text_i18n`, `confidence` (`high`/`medium`/`low`), `sources`, `source`, `customised`. Co se hlásí u genotypu (Super Spider, Spider × Champagne, samice Desert). Nic neodebírá, jen označuje. |
 | `gene_line` | `gene_id`, `name`, `note_i18n`, `sources`, `source`, `customised`; unikátní (`gene_id`, `name`). Linie existuje jen u genu, pod jehož jménem se prodává víc kmenů (Desert Ghost: Bell, Enhancer, NERD…). Axanthic má VPI, TSK, MJ a Jolliff jako samostatné geny, ne linie. |
 | `gene_line_compatible` | `line_a_id` < `line_b_id` (CHECK), `confidence` (`high`/`medium`/`low`), `sources`, `source`, `customised`; unikátní dvojice. Dvojice linií, o které zdroje říkají, že jsou jeden lokus. Dvojice, která tu není, je „neznámo, že jsou slučitelné“, tedy neslučitelná. Důkaz patří dvojici, ne linii. |
-| `named_combo` | `gene_a_id`, `gene_b_id`, `name` (např. Lesser+Mojave → BEL, YB+YB → Ivory, YB+Gravel → Highway) |
+| `named_combo` | `gene_a_id`, `gene_b_id` (menší id první), `name`, `sources` (např. Lesser+Mojave → BEL, YB+YB → Ivory, YB+Gravel → Highway, Albino+Candy → Candino). Pojmenovaná dvojice přebíjí `pair_name` komplexu. |
 | `animal` | `uid` (unikátní, `PR-0001`), `species_id`, `name`, `sex` (`M`/`F`/`U`), `hatch_date`, `hatch_precision` (`day`/`month`/`year`/`unknown`), `origin` (`own`/`bought`), `breeder`, `purchase_price`, `sire_id`, `dam_id`, `clutch_id`, `status` (`breeding`/`holdback`/`juvenile`/`for_sale`/`reserved`/`sold`/`deceased`), `enclosure_id`, `notes` |
 | `animal_gene` | `id`, unikátní (`animal_id`, `gene_id`), `zygosity` (`single`/`super`/`visual`/`het`/`poss_het`), `probability` (100, nebo 1–99 u `poss_het`), `line_id` (volitelné, linie genu), `line_verified` (ověřeno testem DNA nebo papíry od chovatele, jinak 0) |
 | `room` | `name`, `note` |
@@ -171,11 +173,10 @@ Seed (YAML, editovatelný, názvy v `en` + `cs`): 45 druhů (hadi, ještěři, �
 
 Krmné druhy: mastomys *Mastomys natalensis* (pinky / fuzzy / hopper / weaned / adult, výchozí věkové hranice 0–6, 7–13, 14–21, 22–42, 43+ dní – upravit podle praxe), šváb *Blaptica dubia* (S / M / L / adult), cvrček (druh nastavitelný; small / medium / adult).
 
-Geny krajty královské:
-- recesivní: Desert Ghost, Clown, Cryptic (komplex clown), Piebald, Hypo, Albino, Lavender Albino, Ultramel, Axanthic (VPI), Axanthic (TSK) – každá linie axanthicu samostatný lokus
-- neúplně dominantní: Pastel, Lesser/Mojave/Butter/Russo (komplex BEL), Enchi/Cinnamon/Black Pastel (komplex 8ball), GHI, Orange Dream, Redstripe, Copper, Mahogany, Yellow Belly/Gravel (komplex superstripe), Black Head/Spotnose/Chocolate (komplex spider), Sable (spider, `super_wobble`)
-- dominantní: Pinstripe, Confusion, Spider (spider, `wobble`), Champagne (spider, `wobble`)
-- jen s varováním: Woma, HGW, Powerball (`wobble`), Desert (`warning_i18n`: problémy s plodností samic)
+Geny krajty královské (katalog 3.0.0): 217 genů z Morphpedie (MorphMarket); dědičnost podle Morphpedie, druhý zdroj World of Ball Pythons, kde uvádí stejnou dědičnost. Vynechané: Normal, Paradox, Ringer, Ringer Mark, Hybrid, Volta (lokalita), RECO (vázaný na pohlaví), Dinker (neprokázaný), polygenní Brown Back, Fader, Genetic Black Back, Genetic Reduced; Black Axanthic (= Axanthic (TSK)), Enhancer (linie Desert Ghostu), High Intensity OD (linie Orange Dream). Powerball je stažený (`deprecated`, `replaced_by: python_regius.spotnose`): je to Super Spotnose.
+- Komplexy: BEL (Lesser, Butter, Mojave, Russo, Phantom, Mystic, Mocha, Bamboo, Honey, Special, Het Daddy, Chino; `pair_name` BEL i pro supery), 8 Ball (Black Pastel, Cinnamon, Enchi, Het Red Axanthic, Huffman, Jolt, Razor), Super Stripe/EDNRB2 (Yellow Belly, Gravel, Asphalt, Spark, Specter), Spider (Spider, Champagne, Woma, Hidden Gene Woma, Sable, Spotnose, Black Head, Chocolate, Cypress, Wookie, Bongo, Saar, Shadow), Fire/BlkEL (Fire, Vanilla, Disco, Flame, Lemonback, Sulfur, Creed), Albino/TYR (Albino, Candy), Clown (Clown, Cryptic, Migraine), Mahogany (Mahogany, Cinder), Ultramel/TYRP1 (Ultramel, Monarch), Monsoon (Monsoon, Moray). Člen jen podle domněnky (Static, Confusion, Copper, Stranger, Patternless, Zip Belly) zůstává na vlastním lokusu; Scaleless Head a Microscale zvlášť, protože je chovatelé hlásí jako různé geny.
+- Axanthic: VPI, TSK, MJ, Jolliff, GCR – každá linie samostatný lokus (`line_group: axanthic`).
+- Hlášení u genotypů (`combo_warning`, 30): letální (Super Spider, Super Champagne, Spider × Champagne, Super HGW, Spider × Sable), vady (8 Ball a jeho supery, oči Super Lesser/Butter a Lesser/Butter Piebald, Caramel Albino, Scaleless, Black Belly), wobble (Spider, Champagne, Woma, HGW, Champagne × HGW, Super Sable, Super Spotnose), plodnost (samice Desert, samice Caramel Albino), poznámky.
 
 ### Příprava na synchronizaci
 
@@ -185,7 +186,7 @@ Každá tabulka je v `app/sync_registry.py` zařazená do jedné ze tří katego
 
 | Kategorie | Identita | Tabulky |
 |---|---|---|
-| `CATALOG` | `catalog_key` (nullable, unikátní) + `sync_id` | druhy, geny, linie a jejich dvojice, kombinace, pravidla ustájení, krmná zvířata a velikosti, cílové klima (cíle místa jsou chovatelovy, bez klíče), jídelníček, podklady, složky, směsi a jejich díly, vrstva, rostliny a hodnocení, doplňky a karty doplňků |
+| `CATALOG` | `catalog_key` (nullable, unikátní) + `sync_id` | druhy, komplexy, geny, linie a jejich dvojice, kombinace, hlášení u genotypů, pravidla ustájení, krmná zvířata a velikosti, cílové klima (cíle místa jsou chovatelovy, bez klíče), jídelníček, podklady, složky, směsi a jejich díly, vrstva, rostliny a hodnocení, doplňky a karty doplňků |
 | `SYNCED` | `sync_id` | vše, co chovatel zapisuje: zvířata a jejich geny, události, umístění, páry, snůšky, prodeje, dokumenty, připomínky, výdaje, kolonie, vrhy, pohyby zásob, ustájení (místnosti, skříně, přihrádky, racky, sloupce, boxy, okruhy, modely boxů, šablony), údržba a `seed_dismissal` |
 | `LOCAL_ONLY` | žádná navíc | `backup_run`, `sent_notice`, `entity_binding` (entity HA platí jen v jedné instalaci) |
 
@@ -199,7 +200,7 @@ Každá tabulka je v `app/sync_registry.py` zařazená do jedné ze tří katego
 
 Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky a kresby) je samostatný celek v `herpkeeper/catalogue/` s vlastní verzí, aby ho mohly použít i další aplikace (web, mobil) bez add-onu. Leží uvnitř složky add-onu, protože Home Assistant staví add-on jen z ní.
 
-- **Manifest** `catalogue.yaml`: `name`, `version` (SemVer nezávislý na add-onu: MAJOR = změna formátu, kterou starší čtenář nepřečte; MINOR = nové druhy, karty nebo pole; PATCH = opravy údajů), `format` (rozvržení souborů, teď 2: záznamy mají klíče a odkazují na sebe kódy), `license` (Apache-2.0; fotky mají vlastní licence v `ATTRIBUTION.md`), `languages`, `data` (všechny datové soubory v pořadí, v jakém se čtou), `assets` (složky obrázků podle druhu).
+- **Manifest** `catalogue.yaml`: `name`, `version` (SemVer nezávislý na add-onu: MAJOR = změna formátu, kterou starší čtenář nepřečte; MINOR = nové druhy, karty nebo pole; PATCH = opravy údajů), `format` (rozvržení souborů, teď 3: záznamy mají klíče a odkazují na sebe kódy, gen odkazuje na svůj komplex), `license` (Apache-2.0; fotky mají vlastní licence v `ATTRIBUTION.md`), `languages`, `data` (všechny datové soubory v pořadí, v jakém se čtou), `assets` (složky obrázků podle druhu).
 - **Kontrola:** add-on odmítne neznámý formát, soubor uvedený v manifestu, který chybí, i soubor v `data/`, který v manifestu není (`app/catalogue_source.py`). Před zápisem zkontroluje i klíče: chybějící, neplatný nebo zdvojený klíč, odkaz na neexistující klíč a `replaced_by`, který nikam nevede; chyba jmenuje soubor a záznam. Seed se pak nespustí vůbec.
 - **Klíče a pořadí:** seed páruje řádky podle `catalog_key`; na pořadí souborů ani záznamů nezáleží a přejmenování (např. genu) změní jen jméno řádku.
 - **Obrázky** se servírují přímo ze složky katalogu na `/catalogue-assets/<druh>/<soubor>` (šablony přes `catalogue_asset()`).
@@ -226,7 +227,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 12. Krmení odečítá zásobu automaticky; přehled ukazuje zásoby, nízké stavy (`min_stock`) a nesoulad (záporná zásoba) s výzvou k inventuře.
 
 **Fáze 2**
-13. Genetický kalkulátor (samec × samice z evidence): výsledky podle pravděpodobnosti, název morfu, 100% hety a „X% poss het“, varování wobble / super_wobble / `warning_i18n`.
+13. Genetický kalkulátor (samec × samice z evidence): výsledky podle pravděpodobnosti, název morfu, 100% hety a „X% poss het“; u každého výsledku štítky hlášení (`combo_warning`), pod tabulkou každé hlášení jednou s podílem snůšky, jistotou a zdroji; nad tabulkou hlášení o plodnosti rodičů (samice Desert). Nic se neodebírá.
 14. Entity HA u boxů a na přehledu, jen čtení: teplota, vlhkost, stav světla, UVB a topení (cache 60 s, timeout 5 s).
 15. Připomínky přes `notify_service`: krmení podle intervalu druhu, vážení, údržba (včetně výměny UVB), blížící se líhnutí (3 dny před oknem), nízká zásoba krmiva a nesoulad, stará dávka cvrčků, vlastní připomínky chovatele. Vypočtené odcházejí jednou notifikací v `notify_time`, vlastní ve svůj čas; každá věc jednou (`sent_notice`, `notified_at`). Obrazovka Připomínky, zkušební notifikace, vlastní připomínky na přehledu.
 16. Publikace entit do HA (§8).
@@ -242,17 +243,26 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 
 ## 7. Genetické jádro (fáze 2)
 
-- Lokus = `complex`, jinak samotný gen. Každý rodič má na lokusu dvě alely (divoká nebo konkrétní gen).
-- Zygotnost → alely: `visual`/`super` = 2× gen; `single`/`het` = gen + divoká; `poss_het` p % = směs (p: het, 1−p: divoká/divoká).
+- Lokus = komplex genu (`complex_id`), jinak samotný gen. Každý rodič má na lokusu dvě alely (divoká nebo konkrétní gen).
+- Zygotnost → alely: `visual`/`super` = 2× gen; `single`/`het` = gen + divoká; `poss_het` p % = směs (p: het, 1−p: divoká/divoká). Zvíře nese na komplexu nejvýš dvě kopie (formulář).
 - Potomek: pro každý lokus 4 kombinace × 0,25, lokusy nezávislé (kartézský součin, násobení).
-- Pojmenování: viditelné geny (single/super/pojmenovaná kombinace) → vizuální recesivy → `het X` (100 %) → `X% poss het Y`, kde X = P(het | nevizuál), zaokrouhleno na celé %.
+- Dvě různé recesivní alely jednoho komplexu jsou vizuál (Albino + Candy = Candino) a zapisují se jako het každé z nich; nevizuální potomci nesou každou alelu se svou pravděpodobností (33% poss het Albino 33% poss het Candy).
+- Pojmenování: viditelné geny (single/super/pojmenovaná kombinace/jméno komplexu) → vizuální recesivy → `het X` (100 %) → `X% poss het Y`, kde X = P(het | nevizuál), zaokrouhleno dolů na celé %. Dvě kopie na lokusu: pojmenovaná dvojice (`named_combo`) → `pair_name` komplexu (u dvou kopií jednoho genu jen s `pair_includes_super`) → „Super X“, případně oba názvy. Každá část abecedně, aby název vypadal stejně v každé instalaci.
 - Linie: pokud mají oba rodiče tentýž gen se zapsanou linií a dvojice linií není v `gene_line_compatible`, počítá se každá linie jako vlastní lokus (`gene:<id>|line:<id>`, název „Desert Ghost (Bell)“), takže dvě vizuální zvířata různých linií dají dvojité hety a žádný vizuál. Nezapsaná linie lokus nerozdělí (optimistický výpočet) a kalkulátor i stránka páru to řeknou varováním; stejně tak neověřená linie.
+- Hlášení u genotypů (`app/genotype_issues.py`): výsledek odpovídá hlášení, když nese požadované kopie (`single` = 1 kopie dominantního nebo neúplně dominantního genu, `super` = 2, `visual` = 2 kopie recesivu nebo složený vizuál komplexu, `any` = gen se projevuje); možný het není kopie. Výsledky se neodebírají ani nepřepočítávají, jen označí. Hlášení s pohlavím se u zvířete známého pohlaví ukáže jen tomu pohlaví, u výsledku křížení s pohlavím v popisu.
 - Výsledky se stejným názvem se sčítají, výstup má součet 100 % ± 0,01.
 - Povinné testy (pytest), mimo jiné:
   - Pastel DG × Pastel DG het Pied → 25 % Super Pastel DG, 50 % Pastel DG, 25 % DG, vše 50% poss het Piebald.
   - Lesser Pinstripe Clown × GHI DG het Clown → 50 % Clown (vše het DG), 50 % het Clown het DG; Lesser, Pinstripe, GHI každý 50 %.
   - Lesser × Mojave → 25 % BEL.
   - het × het → 25 % vizuál, nevizuálové 66% poss het.
+  - Spider Woma × normál → 50 % Spider, 50 % Woma (žádný Spider Woma, žádný normál).
+  - Lesser × Phantom → 25 % BEL (pravidlo komplexu); Mojave × Mystic → 25 % Mystic Potion (dvojice přebíjí pravidlo).
+  - Spider × Spider → 50 % Spider, 25 % Super Spider označený „hlášeno jako letální“ (25 % snůšky), 25 % normál; nic se neodebírá.
+  - Yellow Belly × Gravel → 25 % Highway; Black Pastel × Cinnamon → 25 % 8 Ball s vadou.
+  - Albino het × Candy het → 25 % Candino.
+  - Lesser het Pied × het Pied → Lesser Piebald s vadou (jistota střední), Lesser poss het Pied bez hlášení.
+  - Samice Desert v páru → hlášení o plodnosti u páru i v kalkulátoru; samec Desert nic.
 
 ## 8. Integrace s Home Assistantem
 
@@ -276,7 +286,8 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 
 - Globální handler: přeložená chybová stránka nebo HTMX fragment, plný traceback jen do logu.
 - Formuláře: chyby validace vrací formulář s hláškami u polí, nic se neuloží.
-- Genetika: `het`/`visual`/`poss_het` jen u recesivních genů, `single`/`super` jen u neúplně dominantních a dominantních; `poss_het` vyžaduje 1–99 %.
+- Genetika: `het`/`visual`/`poss_het` jen u recesivních genů, `single`/`super` jen u neúplně dominantních a dominantních; `poss_het` vyžaduje 1–99 %. Na jednom komplexu nejvýš dvě kopie (`super`/`visual` = 2, `single`/`het` = 1). Stažený gen (`deprecated`) výběr nenabízí, zvíře, které ho má, ho drží.
+- Hlášení u genotypů pár ani výsledek neodmítnou: pár se samicí, u které se hlásí neplodnost, se po založení otevře na detailu a na přehledu sezóny má „!“.
 - Linie: `line_id` musí patřit ke genu řádku; `line_verified` bez linie se odmítne. Pár s neznámou, neověřenou nebo neslučitelnou linií otevře po založení detail páru s výčtem pochybností; na přehledu sezóny je u něj „!“. Dva různé axanthické geny (VPI, TSK, MJ, Jolliff) u rodičů vypíšou informaci, že jde o různé lokusy.
 - Průvodce líhnutím: počet mláďat ≤ oplozená vejce; snůška s 0 oplozenými se uzavře bez mláďat.
 - Souběžná úprava zvířete ze dvou telefonů: nesouhlas `version` → 409 a výzva k obnovení.

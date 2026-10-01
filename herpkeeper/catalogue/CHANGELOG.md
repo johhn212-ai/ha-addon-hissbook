@@ -1,5 +1,50 @@
 # Changelog of the catalogue
 
+## 3.0.0
+
+**Česky**
+
+- **217 genů krajty královské** z Morphpedie (MorphMarket), u každého dědičnost,
+  původce, rok, aliasy a zdroje; kde World of Ball Pythons uvádí stejnou
+  dědičnost, má gen dva zdroje. Fakta, žádné texty ani obrázky zdrojů.
+- **Nový soubor `gene_complexes.yaml`:** alelické komplexy (BEL, 8 Ball, Super
+  Stripe, Spider, Fire, Albino, Clown, Mahogany, Ultramel, Monsoon) s lokusem,
+  názvem libovolné dvojice alel, poznámkou a zdroji. **Gen odkazuje na komplex
+  kódem** (`complex: bel`), a proto je to verze MAJOR a formát 3: starší čtenář
+  bral komplex jako volný text.
+- **Nový soubor `combo_warnings.yaml`:** co se hlásí u genotypů (letální, vada,
+  wobble, plodnost, poznámka), jeden nebo dva geny s počtem kopií, případně
+  pohlaví, jistota a zdroje. Pole `wobble`, `super_wobble` a `warning` u genu
+  zmizela.
+- Gen má nová pole `produced_by`, `produced_year`, `aliases` (zatím jen data)
+  a `sources`. Pojmenovaná kombinace má `sources`.
+- Opravy: Spider, Champagne a Woma jsou neúplně dominantní a Woma, Hidden Gene
+  Woma patří do spider komplexu; Powerball je stažený (`deprecated`,
+  `replaced_by: python_regius.spotnose`), je to Super Spotnose; Cinnamon
+  s Black Pastelem je 8 Ball.
+
+**English**
+
+- **217 ball python genes** from Morphpedia (MorphMarket), each with its
+  inheritance, producer, year, aliases and sources; where World of Ball
+  Pythons gives the same inheritance, the gene has two sources. Facts only, no
+  text or pictures of the sources.
+- **A new file, `gene_complexes.yaml`:** the allelic complexes (BEL, 8 Ball,
+  Super Stripe, Spider, Fire, Albino, Clown, Mahogany, Ultramel, Monsoon) with
+  their locus, the name of any two alleles, a note and sources. **A gene names
+  its complex by code** (`complex: bel`), which is why this is a MAJOR version
+  and format 3: an older reader took the complex as free text.
+- **A new file, `combo_warnings.yaml`:** what is reported about genotypes
+  (lethal, defect, wobble, fertility, note), one or two genes with the copies
+  they need, a sex where it matters, confidence and sources. The `wobble`,
+  `super_wobble` and `warning` fields of a gene are gone.
+- A gene has the new fields `produced_by`, `produced_year`, `aliases` (data
+  only for now) and `sources`. A named combination has `sources`.
+- Corrections: Spider, Champagne and Woma are incomplete dominant, and Woma and
+  Hidden Gene Woma belong to the spider complex; Powerball is withdrawn
+  (`deprecated`, `replaced_by: python_regius.spotnose`), as it is Super
+  Spotnose; Cinnamon with Black Pastel is the 8 Ball.
+
 ## 2.0.0
 
 **Česky**

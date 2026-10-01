@@ -4,9 +4,9 @@
     <span class="sr-only">{{ _("Gene") }}</span>
     <select class="field" name="gene_id">
       <option value="">{{ _("— pick a gene —") }}</option>
-      {% for gene in genes %}
+      {% for gene in genes if not gene.deprecated or gene.id == gene_id %}
       <option value="{{ gene.id }}" data-grouped="{{ 1 if gene.line_group else 0 }}" {% if gene.id == gene_id %}selected{% endif %}>
-        {{ gene.name }}{% if gene.complex %} ({{ gene.complex }}){% endif %}
+        {{ gene.name }}{% if gene.complex_id in complex_names %} ({{ complex_names[gene.complex_id] }}){% endif %}
       </option>
       {% endfor %}
     </select>

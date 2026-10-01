@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.72\n"
+"Project-Id-Version: HerpKeeper 0.0.74\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-01 15:53+0000\n"
+"POT-Creation-Date: 2026-10-01 20:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -208,6 +208,36 @@ msgid "This line belongs to another gene."
 msgstr ""
 
 msgid "Pick the line that is verified."
+msgstr ""
+
+msgid "Reported lethal"
+msgstr ""
+
+msgid "Defect"
+msgstr ""
+
+msgid "Wobble"
+msgstr ""
+
+msgid "Fertility"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "well backed"
+msgstr ""
+
+msgid "reported by breeders"
+msgstr ""
+
+msgid "a single report"
+msgstr ""
+
+msgid "Females only"
+msgstr ""
+
+msgid "Males only"
 msgstr ""
 
 #, python-brace-format
@@ -480,9 +510,6 @@ msgstr ""
 msgid "UVB changed"
 msgstr ""
 
-msgid "Note"
-msgstr ""
-
 msgid "live"
 msgstr ""
 
@@ -532,12 +559,6 @@ msgid "Ovulation"
 msgstr ""
 
 msgid "Pre-lay shed"
-msgstr ""
-
-msgid "This gene is linked to a neurological wobble."
-msgstr ""
-
-msgid "The super form of this gene is linked to a neurological wobble."
 msgstr ""
 
 msgid "Photo"
@@ -1848,6 +1869,9 @@ msgid "Pairings"
 msgstr ""
 
 msgid "The lines of this pair are in doubt"
+msgstr ""
+
+msgid "Something is reported about a parent of this pair"
 msgstr ""
 
 msgid "Nothing is paired for this season yet."
@@ -4575,6 +4599,30 @@ msgid "Line verified (test or paperwork)"
 msgstr ""
 
 msgid "Remove this gene"
+msgstr ""
+
+msgid "Reported for this genotype"
+msgstr ""
+
+msgid "Reported for outcomes of this pairing"
+msgstr ""
+
+msgid ""
+"Nothing is taken out of the table: these are what breeders and studies "
+"report, with how firmly and where it was read."
+msgstr ""
+
+#, python-format
+msgid "%(percent)s %% of the clutch"
+msgstr ""
+
+msgid "The parents"
+msgstr ""
+
+msgid "The female"
+msgstr ""
+
+msgid "The male"
 msgstr ""
 
 msgid "Lines of the genes"

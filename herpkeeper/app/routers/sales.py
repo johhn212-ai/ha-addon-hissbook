@@ -9,7 +9,6 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import RedirectResponse, Response
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
@@ -17,8 +16,8 @@ from app import animals as service
 from app import certificate, pedigree, sales
 from app.db import get_db_session
 from app.i18n import gettext
-from app.models import Animal, NamedCombo, Species
-from app.morphs import combo_lookup, compose_morph_name
+from app.models import Animal, Species
+from app.morphs import compose_morph_name, load_naming
 from app.settings import get_settings
 
 router = APIRouter(prefix="/animals/{animal_id}/sale", tags=["sales"])
@@ -111,11 +110,11 @@ async def certificate_pdf(request: Request, session: SessionDep, animal_id: int)
     if species is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     carried = service.carried_genes(session, [animal.id])[animal.id]
-    combos = combo_lookup(list(session.scalars(select(NamedCombo))))
+    naming = load_naming(session)
     data = certificate.CertificateData(
         animal=animal,
         species=species,
-        morph=compose_morph_name(carried, combos),
+        morph=compose_morph_name(carried, naming),
         carried=carried,
         lineage=pedigree.of(session, animal),
         breeder=get_settings().breeder_name.strip(),

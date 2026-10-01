@@ -3,6 +3,7 @@
 {% import "partials/weight_chart.html" as figure with context %}
 {% import "partials/media.html" as files with context %}
 {% import "partials/pedigree.html" as lineage with context %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
 {% import "partials/sale.html" as selling with context %}
 {% from "partials/icons.html" import icon %}
 {% import "partials/species_photo.html" as photo with context %}
@@ -184,12 +185,7 @@
       <tbody>
         {% for entry in carried %}
         <tr>
-          <td>
-            {{ entry.gene.name }}
-            {% if entry.gene.wobble or entry.gene.super_wobble or entry.gene.warning_i18n %}
-            <span class="warn" title="{{ gene_warning(entry.gene) }}">!</span>
-            {% endif %}
-          </td>
+          <td>{{ entry.gene.name }}</td>
           <td>
             {% if entry.zygosity.value == 'poss_het' %}
             {{ entry.probability }}% {{ zygosity_label(entry.zygosity) }}
@@ -197,7 +193,7 @@
             {{ zygosity_label(entry.zygosity) }}
             {% endif %}
           </td>
-          <td class="muted">{{ entry.gene.complex or '—' }}</td>
+          <td class="muted">{{ complex_names.get(entry.gene.complex_id, '—') }}</td>
           <td class="muted">
             {% if entry.line %}{{ entry.line.name }}{% elif entry.gene.line_group %}{{ _("not recorded") }}{% else %}—{% endif %}
             {% if entry.gene.line_group %}
@@ -208,6 +204,7 @@
         {% endfor %}
       </tbody>
     </table>
+    {{ issues_macros.issue_list(issues) }}
     {% else %}
     <p class="muted">{{ _("No gene is recorded for this animal.") }}</p>
     {% endif %}

@@ -2610,3 +2610,23 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
   /* Without its ground a chip is a word; a thin ring keeps it a label. */
   .summary-sheet .chip { border: 0.5pt solid currentColor; }
 }
+
+/* What the hobby reports about a genotype (T44b). */
+.issue-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.issue { border-left: 3px solid var(--line); padding: 0.2rem 0 0.2rem 0.7rem; }
+.issue p { margin: 0.25rem 0; }
+.issue-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.issue-sources summary { cursor: pointer; font-size: 0.8rem; color: var(--fg-muted); }
+.issue-sources ul { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.8rem; }
+.issue-sources a { overflow-wrap: anywhere; }
+.chip.issue-lethal { background: color-mix(in srgb, var(--rust) 22%, transparent); color: var(--rust); }
+.chip.issue-defect { background: color-mix(in srgb, var(--rose) 18%, transparent); color: var(--rose); }
+.chip.issue-wobble { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
+.chip.issue-fertility { background: color-mix(in srgb, var(--sky) 18%, transparent); color: var(--sky); }
+.chip.issue-note { background: color-mix(in srgb, var(--line) 40%, transparent); }
+.issue:has(.issue-lethal) { border-left-color: var(--rust); }
+.issue:has(.issue-defect) { border-left-color: var(--rose); }
+.issue:has(.issue-wobble) { border-left-color: var(--amber); }
+.issue:has(.issue-fertility) { border-left-color: var(--sky); }
+.outcome-issues { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.outcome-issues .chip { white-space: normal; max-width: 100%; }

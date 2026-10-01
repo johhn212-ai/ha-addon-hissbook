@@ -3,14 +3,15 @@
 What is known about the animals people keep at home, the food they are given and what they live on. The catalogue is kept apart from the HerpKeeper add-on and has its own version, so any app can use it: the add-on, a web app or a phone app.
 
 - **Species** that people keep: snakes, lizards, turtles and tortoises, amphibians and invertebrates. Each has a care sheet in Czech and English, target warmth and humidity, floor space by size, a menu by food group, substrates and supplements, its legal listing and the sources behind every figure.
-- **Genes, named combinations and lines of a gene** for the morphs of the species that have them: which strains of Desert Ghost are one locus, and how firmly the hobby backs it.
+- **Genes, allelic complexes, named combinations and lines of a gene** for the morphs of the species that have them: which genes are alleles of one locus, which strains of Desert Ghost are one locus, and how firmly the hobby backs it.
+- **What is reported about genotypes**: lethal, defects, wobble and fertility, each with how firmly it is backed and where it was read.
 - **Feeder animals** with their sizes, how they are kept, bred and gut-loaded, and what 100 g of them holds.
 - **Plants**, each rated for the species that eat them.
 - **Substrates and substrate mixes** with the share of every component and the depth of the layer.
 - **Supplement cards**: a tub of calcium, a D3 powder or a cuttlebone as it is bought.
 - **Pictures**: photographs and drawings, with their authors and licences.
 
-Every husbandry figure rests on at least two independent sources. A shop counts as one weak voice, and two pages from the same publisher count as one. A legal listing rests on one primary source or official database, such as EUR-Lex or Species+. A figure no one could check twice is left empty rather than guessed.
+Every husbandry figure rests on at least two independent sources. The genes of a species are the exception: every gene the hobby sells is listed, because a keeper may own it, and its `sources` say whether one publisher or two stand behind it. A shop counts as one weak voice, and two pages from the same publisher count as one. A legal listing rests on one primary source or official database, such as EUR-Lex or Species+. A figure no one could check twice is left empty rather than guessed.
 
 ## Layout
 
@@ -42,7 +43,9 @@ A key is made of segments of lower-case letters and digits in words joined by un
 | `substrate_mixes` | `substrate_mix` | `code` | `arid_soil_sand` |
 | `substrate_mixes`: parts | `substrate_mix_part` | mix . `component` | `arid_soil_sand.topsoil` |
 | `supplement_products` | `supplement_product` | `code` | `calcium_plain` |
+| `gene_complexes` | `gene_complex` | species . `code` | `python_regius.bel` |
 | `genes` | `gene` | species . `code` | `python_regius.desert_ghost` |
+| `combo_warnings` | `combo_warning` | species . `code` | `python_regius.super_spider` |
 | `gene_lines`: lines | `gene_line` | species . gene . `code` | `python_regius.desert_ghost.bell` |
 | `gene_lines`: compatible | `gene_line_compatible` | species . gene . both lines in alphabetical order | `python_regius.desert_ghost.bell.enhancer` |
 | `named_combos` | `named_combo` | species . both genes in alphabetical order | `python_regius.lesser.mojave` |
@@ -55,7 +58,7 @@ A key is made of segments of lower-case letters and digits in words joined by un
 | `species_supplement` | `species_supplement` | species . `topic` | `pogona_vitticeps.calcium` |
 | `species_bedding` | `species_bedding` | species | `python_regius` |
 
-The photo files only add a picture to a species, a plant or a feeder species, and have no keys of their own. Records refer to each other by code (a named combination names its genes, a line its gene), never by name.
+The photo files only add a picture to a species, a plant or a feeder species, and have no keys of their own. Records refer to each other by code (a gene names its complex, a named combination and a reported issue their genes, a line its gene), never by name.
 
 The add-on checks the keys before it loads anything, and refuses a catalogue in which a key is missing, malformed or given twice, a record refers to one that is not there, or `replaced_by` names an unknown key. Each problem names the file and the record.
 
@@ -89,3 +92,5 @@ With `--previous <the previous bundle>` the build fails, naming them, when keys 
 ## Licence
 
 The data and the drawings are under the Apache License 2.0, like the rest of the repository. Each photograph keeps its own licence (CC0, CC BY or CC BY-SA), listed with its author in the `ATTRIBUTION.md` of its folder. Use it as that licence asks.
+
+The genes, complexes, named combinations and reported issues are facts gathered from public references - chiefly Morphpedia by MorphMarket and World of Ball Pythons, with the breeders' lists and papers each record names - and every record links the pages it was read in. No text or picture of those pages is copied.

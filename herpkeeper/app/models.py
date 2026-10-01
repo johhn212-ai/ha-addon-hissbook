@@ -46,8 +46,10 @@ from app.enums import (
     Experience,
     FeederKind,
     FoodGroup,
+    GenotypeIssue,
     HatchPrecision,
     Inheritance,
+    IssueZygosity,
     MaintenanceAction,
     MaintenanceKind,
     Origin,
@@ -515,6 +517,33 @@ class SeedDismissal(SyncIdentity, Base):
     key: Mapped[str] = mapped_column(String(160), nullable=False)
 
 
+class GeneComplex(Reference, Base):
+    """Genes that are alleles of one another: one locus, two places on it.
+
+    An animal carries at most two genes of a complex, and the calculator
+    crosses them as one locus, so Spider Woma with a normal gives Spider or
+    Woma and never both or neither. `pair_name` is the name the hobby gives any
+    two alleles of the complex (Lesser with Mojave, Mojave with Russo: BEL),
+    with or without two copies of one gene; a named combination of the very
+    pair still wins.
+    """
+
+    __tablename__ = "gene_complex"
+    __table_args__ = (UniqueConstraint("species_id", "name", name="uq_gene_complex_name"),)
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    # The gene of the genome where a paper places it (TYR, EDNRB2), if one does.
+    locus: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    pair_name: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    pair_includes_super: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # The sources it was read in, each {"title", "url"}.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+
+
 class Gene(Reference, Base):
     """One gene of one species."""
 
@@ -525,15 +554,60 @@ class Gene(Reference, Base):
     name: Mapped[str] = mapped_column(String(64), nullable=False)
     abbrev: Mapped[str | None] = mapped_column(String(16), nullable=True)
     inheritance: Mapped[Inheritance] = enum_column(Inheritance, nullable=False)
-    complex: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    # The complex the gene is an allele of; none means a locus of its own.
+    complex_id: Mapped[int | None] = mapped_column(
+        ForeignKey("gene_complex.id"), nullable=True, index=True
+    )
     # The hobby name several genes or lines go by, so that the lines of one
     # name can be told apart: every axanthic gene says "axanthic", and Desert
     # Ghost says it too because one gene covers several lines. A gene with no
     # group is one whose origin makes no difference to a pairing.
     line_group: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
-    wobble: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    super_wobble: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    warning_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # Who first produced it and when, as the sources give it.
+    produced_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    produced_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # The sources it was read in, each {"title", "url"}. One source is one
+    # voice; the gene is still shipped, and a screen can say so.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+    # Withdrawn from the catalogue: kept for the animals that name it, never
+    # offered for a new one.
+    deprecated: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
+
+
+class ComboWarning(Reference, Base):
+    """What the hobby reports about one genotype: a gene, or two genes together.
+
+    Super Spider, Spider with Champagne, a female Desert. The calculator marks
+    the outcomes it matches and removes none: what is reported, how firmly and
+    where is the keeper's to weigh. `sex` narrows a warning that only concerns
+    one sex, such as the infertility of Desert females.
+    """
+
+    __tablename__ = "combo_warning"
+    __table_args__ = (
+        CheckConstraint(
+            "(gene_b_id IS NULL) = (zygosity_b IS NULL)", name="ck_combo_warning_second_gene"
+        ),
+        CheckConstraint("sex IS NULL OR sex IN ('M', 'F')", name="ck_combo_warning_sex"),
+    )
+
+    species_id: Mapped[int] = mapped_column(ForeignKey("species.id"), nullable=False, index=True)
+    kind: Mapped[GenotypeIssue] = enum_column(GenotypeIssue, nullable=False)
+    gene_a_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
+    zygosity_a: Mapped[IssueZygosity] = enum_column(IssueZygosity, nullable=False)
+    gene_b_id: Mapped[int | None] = mapped_column(ForeignKey("gene.id"), nullable=True, index=True)
+    zygosity_b: Mapped[IssueZygosity | None] = enum_column(IssueZygosity, nullable=True)
+    sex: Mapped[Sex | None] = enum_column(Sex, nullable=True)
+    text_i18n: Mapped[dict[str, str]] = mapped_column(JSON, nullable=False)
+    confidence: Mapped[Confidence] = enum_column(
+        Confidence,
+        nullable=False,
+        default=Confidence.MEDIUM,
+        server_default=Confidence.MEDIUM.value,
+    )
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
 class GeneLine(Reference, Base):
@@ -592,6 +666,8 @@ class NamedCombo(Reference, Base):
     gene_a_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
     gene_b_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(64), nullable=False)
+    # The sources the name was read in, each {"title", "url"}.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
 class Room(SyncIdentity, Base):

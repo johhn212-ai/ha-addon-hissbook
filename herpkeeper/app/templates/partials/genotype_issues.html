@@ -1,0 +1,82 @@
+{# What the hobby reports about a genotype: shown with how firmly it is backed and where it was read, never hidden. #}
+{% macro kind_chip(issue) %}
+<span class="chip small issue-{{ issue.kind.value }}">{{ issue_kind_label(issue.kind) }}</span>
+{% endmacro %}
+
+{% macro sources(issue) %}
+{% if issue.sources %}
+<details class="issue-sources">
+  <summary>{% trans count=issue.sources|length %}{{ count }} source{% pluralize %}{{ count }} sources{% endtrans %}</summary>
+  <ul>
+    {% for title, url in issue.sources %}
+    <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ title }}</a></li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+{% endmacro %}
+
+{% macro issue_item(issue) %}
+<li class="issue">
+  <div class="issue-head">
+    {{ kind_chip(issue) }}
+    {% if issue.sex %}<span class="chip small">{{ issue_sex_label(issue.sex) }}</span>{% endif %}
+    <span class="muted small">{{ issue_confidence_label(issue.confidence) }}</span>
+  </div>
+  <p>{{ issue.text }}</p>
+  {{ sources(issue) }}
+</li>
+{% endmacro %}
+
+{# The issues of one animal's own genotype. #}
+{% macro issue_list(issues) %}
+{% if issues %}
+<section class="issues" aria-label="{{ _('Reported for this genotype') }}">
+  <h3>{{ _("Reported for this genotype") }}</h3>
+  <ul class="issue-list">
+    {% for issue in issues %}{{ issue_item(issue) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endmacro %}
+
+{# Across a clutch: each issue once, with the share of the clutch it is reported for. #}
+{% macro clutch_issues(shares) %}
+{% if shares %}
+<section class="panel issues" aria-label="{{ _('Reported for outcomes of this pairing') }}">
+  <h2>{{ _("Reported for outcomes of this pairing") }}</h2>
+  <p class="muted">{{ _("Nothing is taken out of the table: these are what breeders and studies report, with how firmly and where it was read.") }}</p>
+  <ul class="issue-list">
+    {% for share in shares %}
+    <li class="issue">
+      <div class="issue-head">
+        {{ kind_chip(share.issue) }}
+        {% if share.issue.sex %}<span class="chip small">{{ issue_sex_label(share.issue.sex) }}</span>{% endif %}
+        <span class="uid">{{ _("%(percent)s %% of the clutch", percent="%.2f"|format(share.percent)) }}</span>
+        <span class="muted small">{{ issue_confidence_label(share.issue.confidence) }}</span>
+      </div>
+      <p>{{ share.issue.text }}</p>
+      {{ sources(share.issue) }}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endmacro %}
+
+{# What is reported about the parents themselves, such as a female Desert. #}
+{% macro parent_issues(items) %}
+{% if items %}
+<section class="stack line-warnings" aria-label="{{ _('The parents') }}">
+  {% for sex, issue in items %}
+  <div class="inline-error" role="alert">
+    <span>
+      <strong>{% if sex.value == 'F' %}{{ _("The female") }}{% else %}{{ _("The male") }}{% endif %}:</strong>
+      {{ issue.text }}
+      <span class="muted">({{ issue_confidence_label(issue.confidence) }})</span>
+    </span>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}

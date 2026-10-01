@@ -30,9 +30,10 @@ from app.digits import is_whole
 from app.enums import AnimalStatus, HatchPrecision, Origin, SaleChannel, Sex, Zygosity
 from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
+from app.genotype_issues import issues_for, load_issues
 from app.i18n import local_today
-from app.models import Animal, Enclosure, Event, Gene, GeneLine, NamedCombo, Species
-from app.morphs import combo_lookup, compose_morph_name
+from app.models import Animal, Enclosure, Event, Gene, GeneLine, Species
+from app.morphs import complex_names, compose_morph_name, load_naming
 from app.species import sorted_by_name
 
 router = APIRouter(prefix="/animals", tags=["animals"])
@@ -97,12 +98,16 @@ def _reference_data(session: Session) -> dict[str, Any]:
         "origins": list(Origin),
         "precisions": list(HatchPrecision),
         "zygosities": list(Zygosity),
+        "complex_names": complex_names(session),
     }
 
 
 def _genes_for(session: Session, species_id: int) -> list[Gene]:
+    """Return the genes of a species by name; the picker hides the withdrawn ones it can."""
     return list(
-        session.scalars(select(Gene).where(Gene.species_id == species_id).order_by(Gene.id))
+        session.scalars(
+            select(Gene).where(Gene.species_id == species_id).order_by(Gene.name, Gene.id)
+        )
     )
 
 
@@ -274,7 +279,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     if animal is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     carried = service.carried_genes(session, [animal.id])[animal.id]
-    combos = combo_lookup(list(session.scalars(select(NamedCombo))))
+    naming = load_naming(session)
     logged = _just_logged(request, session, animal.id)
     # Asked once per screen. Reading the gallery without it would stat every
     # file against a share that may be asleep.
@@ -283,7 +288,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     species = session.get(Species, animal.species_id)
     recent = list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS)))
     menu = diet.menu_for(session, species) if species is not None else None
-    morph = compose_morph_name(carried, combos)
+    morph = compose_morph_name(carried, naming)
     sale = sales.sale_of(session, animal)
     context = {
         "animal": animal,
@@ -304,6 +309,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "enclosure": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
         "carried": carried,
         "morph": morph,
+        "issues": issues_for(carried, load_issues(session), animal.sex),
+        "complex_names": complex_names(session),
         "sire": session.get(Animal, animal.sire_id) if animal.sire_id else None,
         "dam": session.get(Animal, animal.dam_id) if animal.dam_id else None,
         "pedigree": pedigree.of(session, animal),

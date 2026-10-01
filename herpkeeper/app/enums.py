@@ -24,6 +24,35 @@ class Zygosity(StrEnum):
     POSSIBLE_HET = "poss_het"
 
 
+class GenotypeIssue(StrEnum):
+    """What the hobby reports about a genotype.
+
+    Nothing of it removes an outcome from a cross: a keeper is told what is
+    reported, how firmly and where, and decides. `lethal` means reported as not
+    hatching or not surviving, which the sources rarely prove.
+    """
+
+    LETHAL = "lethal"
+    DEFECT = "defect"
+    WOBBLE = "wobble"
+    FERTILITY = "fertility"
+    NOTE = "note"
+
+
+class IssueZygosity(StrEnum):
+    """Which copies of a gene a reported issue needs.
+
+    `single` is one copy of a dominant or incomplete dominant gene, `super`
+    two of them, `visual` two copies of a recessive, and `any` whatever makes
+    the gene show.
+    """
+
+    SINGLE = "single"
+    SUPER = "super"
+    VISUAL = "visual"
+    ANY = "any"
+
+
 class Confidence(StrEnum):
     """How firmly a shipped statement of the hobby is backed.
 

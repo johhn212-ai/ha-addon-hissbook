@@ -33,9 +33,10 @@ CATALOGUE_DIR: Final[Path] = Path(__file__).resolve().parent.parent / "catalogue
 MANIFEST_FILE: Final[str] = "catalogue.yaml"
 DATA_DIR: Final[Path] = CATALOGUE_DIR / "data"
 ASSETS_DIR: Final[Path] = CATALOGUE_DIR / "assets"
-# The layouts of the catalogue this code can read. Format 2 names every record
-# by a key and refers to other records by theirs.
-FORMATS: Final[frozenset[int]] = frozenset({2})
+# The layouts of the catalogue this code can read. Format 2 named every record
+# by a key and referred to other records by theirs; format 3 makes a gene's
+# complex a record of its own that the gene refers to.
+FORMATS: Final[frozenset[int]] = frozenset({3})
 ASSET_KINDS: Final[tuple[str, ...]] = ("species", "plants", "feeders", "substrates", "supplements")
 VERSION_PATTERN: Final[re.Pattern[str]] = re.compile(r"^\d+\.\d+\.\d+$")
 

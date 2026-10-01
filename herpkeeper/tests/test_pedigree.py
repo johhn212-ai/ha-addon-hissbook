@@ -173,9 +173,9 @@ def test_the_chart_is_read_one_generation_at_a_time(seeded_session: Session) -> 
     finally:
         event.remove(bind, "before_cursor_execute", count)
 
-    # A query per generation, then the named combinations and the genes of all
-    # fourteen ancestors at once.
-    assert len(selects) <= pedigree.GENERATIONS + 2
+    # A query per generation, then the named combinations, the names of the
+    # complexes and the genes of all fourteen ancestors at once.
+    assert len(selects) <= pedigree.GENERATIONS + 3
 
 
 def _kept_family() -> tuple[int, int, int]:

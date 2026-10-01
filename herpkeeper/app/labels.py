@@ -47,8 +47,7 @@ from app.enums import (
     UvbNeed,
     Zygosity,
 )
-from app.i18n import DEFAULT_LANGUAGE, N_, get_language, gettext
-from app.models import Gene
+from app.i18n import N_, gettext
 
 _STATUS: Final[dict[AnimalStatus, str]] = {
     AnimalStatus.BREEDING: N_("Breeding"),
@@ -327,26 +326,6 @@ def pairing_status_label(status: PairingStatus) -> str:
 def pairing_event_label(kind: PairingEventType) -> str:
     """Return the translated name of a milestone seen during a pairing."""
     return gettext(_PAIRING_EVENT[kind])
-
-
-WOBBLE_WARNING: Final[str] = N_("This gene is linked to a neurological wobble.")
-SUPER_WOBBLE_WARNING: Final[str] = N_(
-    "The super form of this gene is linked to a neurological wobble."
-)
-
-
-def gene_warning(gene: Gene) -> str:
-    """Return everything worth warning about for one gene, as one line."""
-    parts: list[str] = []
-    if gene.warning_i18n:
-        own = gene.warning_i18n.get(get_language()) or gene.warning_i18n.get(DEFAULT_LANGUAGE)
-        if own:
-            parts.append(own)
-    if gene.wobble:
-        parts.append(gettext(WOBBLE_WARNING))
-    if gene.super_wobble:
-        parts.append(gettext(SUPER_WOBBLE_WARNING))
-    return " ".join(parts)
 
 
 _DOCUMENT_KIND: Final[dict[DocumentKind, str]] = {

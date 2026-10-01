@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/breeding.html" as breed with context %}
 {% import "partials/line_warnings.html" as lines %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
 
 {% block title %}{{ _("Pairing") }} · HerpKeeper{% endblock %}
 
@@ -33,6 +34,7 @@
 
 {{ breed.failure(failed) }}
 
+{{ issues_macros.parent_issues(parent_notes) }}
 {{ lines.line_warnings(line_notes) }}
 
 <div class="columns">

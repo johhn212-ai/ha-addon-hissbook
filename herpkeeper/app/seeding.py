@@ -13,7 +13,7 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.catalogue_keys import join, ordered, problems, summary, sync_id_for
+from app.catalogue_keys import DEPRECATED, join, ordered, problems, summary, sync_id_for
 from app.catalogue_source import ASSETS_DIR, DATA_DIR, CatalogueError, manifest
 from app.enums import (
     PLANT_GROUPS,
@@ -27,10 +27,13 @@ from app.enums import (
     Experience,
     FeederKind,
     FoodGroup,
+    GenotypeIssue,
     Inheritance,
+    IssueZygosity,
     PlantVerdict,
     RecordSource,
     Season,
+    Sex,
     SpeciesGroup,
     SubstrateRating,
     SupplementAdvice,
@@ -40,9 +43,11 @@ from app.enums import (
 from app.models import (
     CatalogIdentity,
     ClimateTarget,
+    ComboWarning,
     FeederItem,
     FeederSpecies,
     Gene,
+    GeneComplex,
     GeneLine,
     GeneLineCompatible,
     HousingRule,
@@ -69,8 +74,10 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 # app/catalogue_source.py) so that other apps can take it without the add-on.
 SEED_DIR: Final[Path] = DATA_DIR
 SPECIES_FILE: Final[str] = "species.yaml"
+COMPLEXES_FILE: Final[str] = "gene_complexes.yaml"
 GENES_FILE: Final[str] = "genes.yaml"
 NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
+WARNINGS_FILE: Final[str] = "combo_warnings.yaml"
 GENE_LINES_FILE: Final[str] = "gene_lines.yaml"
 HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
 FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
@@ -233,9 +240,13 @@ class SeedReport:
 
     species_added: int = 0
     species_updated: int = 0
+    complexes_added: int = 0
+    complexes_updated: int = 0
     genes_added: int = 0
     genes_updated: int = 0
     combos_added: int = 0
+    warnings_added: int = 0
+    warnings_updated: int = 0
     gene_lines_added: int = 0
     gene_lines_updated: int = 0
     line_pairs_added: int = 0
@@ -297,9 +308,13 @@ class SeedReport:
             or self.climate_targets_added
             or self.species_added
             or self.species_updated
+            or self.complexes_added
+            or self.complexes_updated
             or self.genes_added
             or self.genes_updated
             or self.combos_added
+            or self.warnings_added
+            or self.warnings_updated
             or self.gene_lines_added
             or self.gene_lines_updated
             or self.line_pairs_added
@@ -486,6 +501,45 @@ def _apply_species(
     return added, updated
 
 
+def _apply_complexes(
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
+) -> tuple[int, int]:
+    """Apply the allelic complexes, before the genes that name them."""
+    added = updated = 0
+    for species_code, rows in data.items():
+        species = _species_for(shipped, species_code, dismissed, "gene complex")
+        if species is None:
+            continue
+        for row in rows:
+            key = join(species_code, row["code"])
+            values = {
+                "name": row["name"],
+                "locus": row.get("locus"),
+                "pair_name": row.get("pair_name"),
+                "pair_includes_super": bool(row.get("pair_includes_super", False)),
+                "note_i18n": row.get("note"),
+                "sources": row.get("sources"),
+            }
+            found = shipped.get(GeneComplex, key)
+            if found is None:
+                if shipped.held(
+                    GeneComplex,
+                    key,
+                    GeneComplex.species_id == species.id,
+                    GeneComplex.name == row["name"],
+                ):
+                    continue
+                shipped.add(GeneComplex(species_id=species.id, **_shipped(values)), key)
+                added += 1
+                continue
+            updated += int(_apply(found, values))
+    session.flush()
+    return added, updated
+
+
 def _apply_genes(
     session: Session,
     shipped: _Shipped,
@@ -499,15 +553,25 @@ def _apply_genes(
             continue
         for row in rows:
             key = join(species_code, row["code"])
+            complex_id: int | None = None
+            if row.get("complex") is not None:
+                found = shipped.get(GeneComplex, join(species_code, row["complex"]))
+                # A complex the run did not add, because a row written here
+                # holds its place: the gene waits with it, rather than being
+                # put on a locus of its own and crossed wrong.
+                if found is None:
+                    continue
+                complex_id = found.id
             values = {
                 "name": row["name"],
                 "abbrev": row.get("abbrev"),
                 "inheritance": Inheritance(row["inheritance"]),
-                "complex": row.get("complex"),
+                "complex_id": complex_id,
                 "line_group": row.get("line_group"),
-                "wobble": bool(row.get("wobble", False)),
-                "super_wobble": bool(row.get("super_wobble", False)),
-                "warning_i18n": row.get("warning"),
+                "produced_by": row.get("produced_by"),
+                "produced_year": row.get("produced_year"),
+                "sources": row.get("sources"),
+                "deprecated": bool(row.get(DEPRECATED, False)),
             }
             gene = shipped.get(Gene, key)
             if gene is None:
@@ -542,7 +606,7 @@ def _apply_named_combos(
                 # its place; the files themselves were checked before.
                 continue
             low, high = sorted((gene_a.id, gene_b.id))
-            values = {"name": row["name"]}
+            values = {"name": row["name"], "sources": row.get("sources")}
             combo = shipped.get(NamedCombo, key)
             if combo is None:
                 if shipped.held(
@@ -555,6 +619,55 @@ def _apply_named_combos(
                 _apply(combo, values)
     session.flush()
     return added
+
+
+def _issue_part(
+    species_code: str, shipped: _Shipped, part: dict[str, Any], key: str
+) -> tuple[Gene | None, IssueZygosity | None]:
+    gene = shipped.get(Gene, join(species_code, part["gene"]))
+    zygosity = _enum(IssueZygosity, part.get("zygosity", "any"), key, "zygosity")
+    return gene, zygosity
+
+
+def _apply_warnings(
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
+) -> tuple[int, int]:
+    """Apply what the hobby reports about genotypes: a gene, or two genes together."""
+    added = updated = 0
+    for species_code, rows in data.items():
+        species = _species_for(shipped, species_code, dismissed, "genotype warning")
+        if species is None:
+            continue
+        for row in rows:
+            key = join(species_code, row["code"])
+            parts = [_issue_part(species_code, shipped, part, key) for part in row["genes"]]
+            if any(gene is None for gene, _ in parts):
+                continue
+            (gene_a, zygosity_a), *rest = parts
+            gene_b, zygosity_b = rest[0] if rest else (None, None)
+            assert gene_a is not None  # noqa: S101 - narrowed by the check above
+            values = {
+                "kind": _enum(GenotypeIssue, row["kind"], key, "kind"),
+                "gene_a_id": gene_a.id,
+                "zygosity_a": zygosity_a,
+                "gene_b_id": gene_b.id if gene_b is not None else None,
+                "zygosity_b": zygosity_b,
+                "sex": _enum(Sex, row.get("sex"), key, "sex"),
+                "text_i18n": row["text"],
+                "confidence": _enum(Confidence, row.get("confidence", "medium"), key, "confidence"),
+                "sources": row.get("sources"),
+            }
+            warning = shipped.get(ComboWarning, key)
+            if warning is None:
+                shipped.add(ComboWarning(species_id=species.id, **_shipped(values)), key)
+                added += 1
+                continue
+            updated += int(_apply(warning, values))
+    session.flush()
+    return added, updated
 
 
 def _apply_gene_lines(
@@ -1684,8 +1797,14 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     species_added, species_updated = _apply_species(
         session, shipped, _read(SPECIES_FILE, source), gone
     )
+    complexes_added, complexes_updated = _apply_complexes(
+        session, shipped, _read(COMPLEXES_FILE, source), gone
+    )
     genes_added, genes_updated = _apply_genes(session, shipped, _read(GENES_FILE, source), gone)
     combos_added = _apply_named_combos(session, shipped, _read(NAMED_COMBOS_FILE, source), gone)
+    warnings_added, warnings_updated = _apply_warnings(
+        session, shipped, _read(WARNINGS_FILE, source), gone
+    )
     rules_added, rules_updated = _apply_housing_rules(
         session, shipped, _read(HOUSING_RULES_FILE, source), gone
     )
@@ -1758,9 +1877,13 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         climate_targets_added=climate_added,
         species_added=species_added,
         species_updated=species_updated,
+        complexes_added=complexes_added,
+        complexes_updated=complexes_updated,
         genes_added=genes_added,
         genes_updated=genes_updated,
         combos_added=combos_added,
+        warnings_added=warnings_added,
+        warnings_updated=warnings_updated,
         gene_lines_added=lines_added,
         gene_lines_updated=lines_updated,
         line_pairs_added=pairs_added,
@@ -1779,9 +1902,13 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "catalogue_version": edition,
                 "species_added": species_added,
                 "species_updated": species_updated,
+                "complexes_added": complexes_added,
+                "complexes_updated": complexes_updated,
                 "genes_added": genes_added,
                 "genes_updated": genes_updated,
                 "combos_added": combos_added,
+                "warnings_added": warnings_added,
+                "warnings_updated": warnings_updated,
                 "gene_lines_added": lines_added,
                 "gene_lines_updated": lines_updated,
                 "line_pairs_added": pairs_added,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-01 15:53+0000\n"
+"POT-Creation-Date: 2026-10-01 20:04+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -210,6 +210,36 @@ msgstr "Tato linie patří k jinému genu."
 
 msgid "Pick the line that is verified."
 msgstr "Vyber linii, která je ověřená."
+
+msgid "Reported lethal"
+msgstr "Hlášeno jako letální"
+
+msgid "Defect"
+msgstr "Vada"
+
+msgid "Wobble"
+msgstr "Wobble"
+
+msgid "Fertility"
+msgstr "Plodnost"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "well backed"
+msgstr "dobře podložené"
+
+msgid "reported by breeders"
+msgstr "hlásí chovatelé"
+
+msgid "a single report"
+msgstr "jediné hlášení"
+
+msgid "Females only"
+msgstr "Jen samice"
+
+msgid "Males only"
+msgstr "Jen samci"
 
 #, python-brace-format
 msgid ""
@@ -485,9 +515,6 @@ msgstr "Zdraví"
 msgid "UVB changed"
 msgstr "Výměna UVB"
 
-msgid "Note"
-msgstr "Poznámka"
-
 msgid "live"
 msgstr "živá"
 
@@ -538,12 +565,6 @@ msgstr "Ovulace"
 
 msgid "Pre-lay shed"
 msgstr "Svlek před snůškou"
-
-msgid "This gene is linked to a neurological wobble."
-msgstr "U tohoto genu se popisuje neurologický wobble."
-
-msgid "The super form of this gene is linked to a neurological wobble."
-msgstr "U super formy tohoto genu se popisuje neurologický wobble."
 
 msgid "Photo"
 msgstr "Fotka"
@@ -1910,6 +1931,9 @@ msgstr "Páry"
 
 msgid "The lines of this pair are in doubt"
 msgstr "Linie tohoto páru jsou sporné"
+
+msgid "Something is reported about a parent of this pair"
+msgstr "U rodiče tohoto páru je něco hlášeno"
 
 msgid "Nothing is paired for this season yet."
 msgstr "Pro tuhle sezónu zatím není spárované nic."
@@ -4892,6 +4916,32 @@ msgstr "Linie ověřená (test nebo papíry)"
 
 msgid "Remove this gene"
 msgstr "Odebrat tento gen"
+
+msgid "Reported for this genotype"
+msgstr "Hlášeno u tohoto genotypu"
+
+msgid "Reported for outcomes of this pairing"
+msgstr "Hlášeno u výsledků tohoto páru"
+
+msgid ""
+"Nothing is taken out of the table: these are what breeders and studies "
+"report, with how firmly and where it was read."
+msgstr ""
+"Z tabulky se nic neodebírá: tohle hlásí chovatelé a studie, s tím, jak "
+"pevně je to podložené a kde se to dá přečíst."
+
+#, python-format
+msgid "%(percent)s %% of the clutch"
+msgstr "%(percent)s %% snůšky"
+
+msgid "The parents"
+msgstr "Rodiče"
+
+msgid "The female"
+msgstr "Samice"
+
+msgid "The male"
+msgstr "Samec"
 
 msgid "Lines of the genes"
 msgstr "Linie genů"

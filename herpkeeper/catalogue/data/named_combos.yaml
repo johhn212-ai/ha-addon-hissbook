@@ -1,35 +1,330 @@
 # Gene pairs the hobby knows under a name of their own. A pair with the same gene
-# twice is the super form of that gene. Supers that are not viable, such as
-# super Spider and super Champagne, are deliberately absent; the calculator
-# will need its own handling for those rather than a name.
+# twice is the super form of that gene. Two genes of one complex that have no
+# name here take the complex's `pair_name`, if it has one.
+#
+# Nothing is left out for being reported as not viable: what is reported about
+# a genotype is in combo_warnings.yaml and is shown, not hidden.
 #
 # Genes are named by their codes in genes.yaml.
 python_regius:
-  - genes: [lesser, mojave]
-    name: BEL
-  - genes: [lesser, butter]
-    name: BEL
-  - genes: [lesser, russo]
-    name: BEL
-  - genes: [mojave, butter]
-    name: BEL
-  - genes: [mojave, russo]
-    name: BEL
-  - genes: [butter, russo]
-    name: BEL
-  - genes: [lesser, lesser]
-    name: Super Lesser
-  - genes: [mojave, mojave]
-    name: Super Mojave
-  - genes: [yellow_belly, yellow_belly]
-    name: Ivory
-  - genes: [yellow_belly, gravel]
-    name: Highway
-  - genes: [gravel, gravel]
-    name: Super Gravel
-  - genes: [cinnamon, black_pastel]
-    name: Super Cinnamon
-  - genes: [enchi, enchi]
-    name: Super Enchi
-  - genes: [pastel, pastel]
-    name: Super Pastel
+- genes:
+  - albino
+  - candy
+  name: Candino
+  sources:
+  - title: 'World of Ball Pythons: Candino'
+    url: https://worldofballpythons.com/en/morphs/candino
+  - title: >-
+      Kinova Reptiles / Ball Street Journal: Understanding Allelic Genes in Ball Pythons (2016,
+      W. Von Hagen)
+    url: https://kinovareptiles.com/2016/04/19/understanding-allelic-genes-in-ball-pythons/
+- genes:
+  - yellow_belly
+  - asphalt
+  name: Freeway
+  sources:
+  - title: 'World of Ball Pythons: Freeway'
+    url: https://worldofballpythons.com/en/morphs/freeway
+- genes:
+  - bamboo
+  - phantom
+  name: Phanboo
+  sources:
+  - title: 'World of Ball Pythons: Phanboo (aka Bamboo Phantom)'
+    url: https://worldofballpythons.com/en/morphs/phanboo
+- genes:
+  - bamboo
+  - special
+  name: Bamboo Crystal
+  sources:
+  - title: 'World of Ball Pythons: Bamboo Crystal'
+    url: https://worldofballpythons.com/en/morphs/bamboo-crystal
+- genes:
+  - cinnamon
+  - black_pastel
+  name: 8 Ball
+  sources:
+  - title: 'Morphpedia: Cinnamon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+  - title: 'World of Ball Pythons: Black Pastel Cinnamon'
+    url: https://worldofballpythons.com/en/morphs/black-pastel-cinnamon
+- genes:
+  - black_pastel
+  - huffman
+  name: Black Pearl
+  sources:
+  - title: 'World of Ball Pythons: Black pearl'
+    url: https://worldofballpythons.com/en/morphs/black-pearl
+- genes:
+  - black_pastel
+  - jolt
+  name: Whiplash
+  sources:
+  - title: 'Morphpedia: Jolt'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jolt/
+  - title: 'World of Ball Pythons: Whiplash'
+    url: https://worldofballpythons.com/en/morphs/whiplash
+- genes:
+  - black_pastel
+  - razor
+  name: Black Razor
+  sources:
+  - title: 'Morphpedia: Razor'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/razor/
+- genes:
+  - lesser
+  - butter
+  name: BEL
+- genes:
+  - mojave
+  - butter
+  name: BEL
+- genes:
+  - butter
+  - russo
+  name: BEL
+- genes:
+  - champagne
+  - spider
+  name: Champagne Spider
+  sources:
+  - title: 'World of Ball Pythons: Champagne Spider'
+    url: https://worldofballpythons.com/en/morphs/champagne-spider
+- genes:
+  - cinnamon
+  - cinnamon
+  name: Super Cinnamon
+  sources:
+  - title: 'Morphpedia: Cinnamon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+- genes:
+  - cinnamon
+  - huffman
+  name: Siren
+  sources:
+  - title: 'Morphpedia: Huffman'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/huffman/
+  - title: 'Morphpedia: Cinnamon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+- genes:
+  - clown
+  - cryptic
+  name: Crypton
+  sources:
+  - title: 'World of Ball Pythons: Crypton'
+    url: https://worldofballpythons.com/en/morphs/crypton
+- genes:
+  - enchi
+  - enchi
+  name: Super Enchi
+- genes:
+  - fire
+  - fire
+  name: Black Eyed Leucistic
+  sources:
+  - title: 'Ralph Davis Reptiles matrix: Black Eyed Lucy'
+    url: https://www.ralphdavisreptiles.com/matrix/traits/lucy_black_eye.asp
+  - title: 'Northwest Reptiles: Fire (2015)'
+    url: https://www.nwreptiles.com/fire/
+  - title: 'World of Ball Pythons: Super Fire'
+    url: https://worldofballpythons.com/en/morphs/super-fire
+- genes:
+  - fire
+  - vanilla
+  name: Vanilla Cream
+  sources:
+  - title: 'Morphpedia: Vanilla'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/vanilla/
+  - title: >-
+      Kinova Reptiles / Ball Street Journal: Understanding Allelic Genes in Ball Pythons (2016,
+      W. Von Hagen)
+    url: https://kinovareptiles.com/2016/04/19/understanding-allelic-genes-in-ball-pythons/
+- genes:
+  - flame
+  - vanilla
+  name: Amoretti
+  sources:
+  - title: 'Morphpedia: Vanilla'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/vanilla/
+  - title: 'Morphpedia: Flame'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/flame/
+- genes:
+  - gravel
+  - gravel
+  name: Super Gravel
+- genes:
+  - gravel
+  - spark
+  name: Bypass
+  sources:
+  - title: 'World of Ball Pythons: Bypass'
+    url: https://worldofballpythons.com/en/morphs/bypass
+- genes:
+  - yellow_belly
+  - gravel
+  name: Highway
+  sources:
+  - title: 'World of Ball Pythons: Highway'
+    url: https://worldofballpythons.com/en/morphs/highway
+- genes:
+  - lemonback
+  - lemonback
+  name: Super Lemonback
+  sources:
+  - title: 'Morphpedia: Lemonback'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lemonback/
+- genes:
+  - lesser
+  - lesser
+  name: Super Lesser
+  sources:
+  - title: 'Northwest Reptiles: Blue Eyed Leucistics (2012, mod. 2015)'
+    url: https://www.nwreptiles.com/blue-eyed-leucistics/
+- genes:
+  - lesser
+  - mojave
+  name: BEL
+  sources:
+  - title: 'Northwest Reptiles: Blue Eyed Leucistics (2012, mod. 2015)'
+    url: https://www.nwreptiles.com/blue-eyed-leucistics/
+  - title: 'More Reptiles: Blue Eyed Leucistic Ball Python (2023)'
+    url: https://www.morereptiles.com/blue-eyed-leucistic-ball-python/
+- genes:
+  - lesser
+  - russo
+  name: BEL
+- genes:
+  - mahogany
+  - mahogany
+  name: Suma
+  sources:
+  - title: 'World of Ball Pythons: Suma'
+    url: https://worldofballpythons.com/en/morphs/suma
+- genes:
+  - mocha
+  - phantom
+  name: Leche
+  sources:
+  - title: 'Morphpedia: Mocha'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mocha/
+  - title: 'World of Ball Pythons: Leche (aka Mocha Phantom)'
+    url: https://worldofballpythons.com/en/morphs/leche
+- genes:
+  - mocha
+  - russo
+  name: Cassandra
+  sources:
+  - title: 'World of Ball Pythons: Cassandra (aka Mocha Russo)'
+    url: https://worldofballpythons.com/en/morphs/cassandra
+- genes:
+  - mojave
+  - mojave
+  name: Super Mojave
+  sources:
+  - title: 'Northwest Reptiles: Blue Eyed Leucistics (2012, mod. 2015)'
+    url: https://www.nwreptiles.com/blue-eyed-leucistics/
+  - title: 'World of Ball Pythons: Mojave'
+    url: https://worldofballpythons.com/en/morphs/mojave
+- genes:
+  - mojave
+  - mystic
+  name: Mystic Potion
+  sources:
+  - title: 'Morphpedia: Mystic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mystic/
+  - title: 'World of Ball Pythons: Mojave Mystic aka Mystic Potion'
+    url: https://worldofballpythons.com/en/morphs/mojave-mystic
+  - title: 'Northwest Reptiles: Blue Eyed Leucistics (2012, mod. 2015)'
+    url: https://www.nwreptiles.com/blue-eyed-leucistics/
+- genes:
+  - mojave
+  - phantom
+  name: Purple Passion
+  sources:
+  - title: 'World of Ball Pythons: Purple Passion (aka Mojave Phantom)'
+    url: https://worldofballpythons.com/en/morphs/purple-passion
+- genes:
+  - mojave
+  - russo
+  name: BEL
+- genes:
+  - mojave
+  - special
+  name: Crystal
+  sources:
+  - title: 'World of Ball Pythons: Crystal (aka Mojave Special)'
+    url: https://worldofballpythons.com/en/morphs/crystal
+- genes:
+  - mystic
+  - russo
+  name: Invisiball
+  sources:
+  - title: 'Morphpedia: Mystic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mystic/
+- genes:
+  - mystic
+  - special
+  name: Mystic Crystal
+  sources:
+  - title: 'Morphpedia: Mystic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mystic/
+- genes:
+  - pastel
+  - pastel
+  name: Super Pastel
+- genes:
+  - phantom
+  - russo
+  name: Opal Diamond
+  sources:
+  - title: 'World of Ball Pythons: Opal Diamond (aka Phantom Russo)'
+    url: https://worldofballpythons.com/en/morphs/opal-diamond
+- genes:
+  - phantom
+  - special
+  name: Crystal Phantom
+  sources:
+  - title: 'World of Ball Pythons: Crystal Phantom (aka Phantom Special)'
+    url: https://worldofballpythons.com/en/morphs/crystal-phantom
+- genes:
+  - razor
+  - razor
+  name: Super Razor
+  sources:
+  - title: 'Morphpedia: Razor'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/razor/
+- genes:
+  - russo
+  - special
+  name: The Diamond
+  sources:
+  - title: 'World of Ball Pythons: The Diamond (aka Russo Special)'
+    url: https://worldofballpythons.com/en/morphs/the-diamond
+- genes:
+  - yellow_belly
+  - spark
+  name: Puma
+  sources:
+  - title: 'World of Ball Pythons: Puma'
+    url: https://worldofballpythons.com/en/morphs/puma
+- genes:
+  - yellow_belly
+  - specter
+  name: Super Stripe
+  sources:
+  - title: 'World of Ball Pythons: Super stripe'
+    url: https://worldofballpythons.com/en/morphs/super-stripe
+- genes:
+  - spotnose
+  - spotnose
+  name: Powerball
+  sources:
+  - title: 'World of Ball Pythons: Power Ball'
+    url: https://worldofballpythons.com/en/morphs/power-ball
+- genes:
+  - yellow_belly
+  - yellow_belly
+  name: Ivory
+  sources:
+  - title: 'World of Ball Pythons: Ivory'
+    url: https://worldofballpythons.com/en/morphs/ivory

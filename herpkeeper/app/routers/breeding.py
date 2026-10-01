@@ -18,6 +18,7 @@ from app import breeding as service
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import PairingEventType, PairingStatus, Sex
+from app.genotype_issues import Issue, load_issues, parent_issues
 from app.i18n import local_today
 from app.lines import LineRules, LineWarning, load_rules, pairing_warnings
 from app.models import Animal, Clutch, Enclosure, Pairing, PairingEvent, Species
@@ -84,6 +85,21 @@ def _line_notes(session: Session, pairings: list[Pairing]) -> dict[int, list[Lin
     }
 
 
+def _parent_notes(session: Session, pairings: list[Pairing]) -> dict[int, list[tuple[Sex, Issue]]]:
+    """Return what is reported about each pairing's parents, such as a female Desert."""
+    if not pairings:
+        return {}
+    ids = sorted({one for pairing in pairings for one in (pairing.male_id, pairing.female_id)})
+    carried = animal_service.carried_genes(session, ids)
+    issues = load_issues(session)
+    return {
+        pairing.id: parent_issues(
+            carried.get(pairing.female_id, []), carried.get(pairing.male_id, []), issues
+        )
+        for pairing in pairings
+    }
+
+
 def _back(request: Request, **params: object) -> RedirectResponse:
     target = request.url_for("breeding_season").path
     query = "&".join(f"{key}={value}" for key, value in params.items() if value not in (None, ""))
@@ -115,6 +131,7 @@ async def season(request: Request, session: SessionDep) -> Response:
         "seasons": seasons,
         "pairings": pairings,
         "line_notes": _line_notes(session, pairings),
+        "parent_notes": _parent_notes(session, pairings),
         "animals": animals,
         "clutches": clutches,
         "countdowns": {clutch.id: service.countdown(clutch, today) for clutch in clutches},
@@ -146,9 +163,10 @@ async def pair(request: Request, session: SessionDep) -> Response:
     except service.BreedingError as error:
         return _back(request, season=chosen, failed=error.reason)
     session.commit()
-    if any(item.is_warning for item in _line_notes(session, [created])[created.id]):
-        # A pairing the lines put in doubt opens on what is in doubt, because
-        # the season screen would bury it in a row of a table.
+    in_doubt = any(item.is_warning for item in _line_notes(session, [created])[created.id])
+    if in_doubt or _parent_notes(session, [created])[created.id]:
+        # A pairing the lines or a parent put in doubt opens on what is in
+        # doubt, because the season screen would bury it in a row of a table.
         return _to_pairing(request, created.id)
     return _back(request, season=chosen)
 
@@ -182,6 +200,7 @@ async def pairing_detail(request: Request, session: SessionDep, pairing_id: int)
         "statuses": list(PairingStatus),
         "incubators": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
         "line_notes": _line_notes(session, [pairing])[pairing.id],
+        "parent_notes": _parent_notes(session, [pairing])[pairing.id],
         "failed": request.query_params.get("failed"),
         "today": today,
     }

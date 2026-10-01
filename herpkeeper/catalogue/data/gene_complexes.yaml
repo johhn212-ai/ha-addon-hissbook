@@ -1,0 +1,277 @@
+# Allelic complexes: genes that are alleles of one another at one locus. An
+# animal carries at most two of them, and the calculator crosses them as one
+# locus, so Spider Woma with a normal gives Spider or Woma, never both or
+# neither.
+#
+# A member is listed where two independent publishers place it in the complex,
+# or where its own page does and nothing contradicts it (each complex's note
+# says which). Genes only suspected to belong (Static and Confusion with Acid,
+# Copper and Stranger with Mahogany, Patternless with Genetic Stripe, Zip Belly
+# with Microscale) are kept on loci of their own, and Scaleless Head and
+# Microscale are kept apart because breeders report them as different genes.
+#
+# `locus` is the gene of the genome a paper places the complex on. `pair_name`
+# is what the hobby calls any two alleles of the complex, with two copies of
+# one gene when `pair_includes_super` is true; a named combination of the very
+# pair (named_combos.yaml) wins over it.
+#
+# `code` is the complex's key within its species; genes name it by its code.
+python_regius:
+- code: bel
+  name: BEL
+  pair_name: BEL
+  pair_includes_super: true
+  note:
+    en: >-
+      Any two of these alleles, or two copies of one, make a Blue Eyed Leucistic. Pairs with Phantom,
+      Mystic or Special are technically BEL too, but the hobby sells them under names of their
+      own and they are not pure white. Butter is reported as the same allele as Lesser from another
+      wild-caught bloodline. Chino is listed here by World of Ball Pythons only.
+    cs: >-
+      Libovolné dvě z těchto alel, nebo dvě kopie jedné, dají Blue Eyed Leucistic. Dvojice s Phantomem,
+      Mysticem nebo Specialem jsou technicky také BEL, ale prodávají se pod vlastními jmény a
+      nejsou čistě bílé. Butter se uvádí jako tatáž alela jako Lesser z jiné divoké linie. Chino
+      sem řadí jen World of Ball Pythons.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'World of Ball Pythons: Lesser'
+    url: https://worldofballpythons.com/en/morphs/lesser
+  - title: 'Northwest Reptiles: Blue Eyed Leucistics (2012, mod. 2015)'
+    url: https://www.nwreptiles.com/blue-eyed-leucistics/
+  - title: 'More Reptiles: Blue Eyed Leucistic Ball Python (2023)'
+    url: https://www.morereptiles.com/blue-eyed-leucistic-ball-python/
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: 'World of Ball Pythons: Butter'
+    url: https://worldofballpythons.com/en/morphs/butter
+  - title: 'World of Ball Pythons: Mojave'
+    url: https://worldofballpythons.com/en/morphs/mojave
+  - title: 'Morphpedia: Mystic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mystic/
+- code: eight_ball
+  name: 8 Ball
+  note:
+    en: >-
+      Cinnamon with Black Pastel is the 8 Ball. The supers and the 8 Ball are reported with duckbill
+      faces and kinks.
+    cs: >-
+      Cinnamon s Black Pastelem je 8 Ball. U superů a 8 Ballu se hlásí kachní obličej a zalomená
+      páteř.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: >-
+      Kinova Reptiles / Ball Street Journal: Understanding Allelic Genes in Ball Pythons (2016,
+      W. Von Hagen)
+    url: https://kinovareptiles.com/2016/04/19/understanding-allelic-genes-in-ball-pythons/
+  - title: 'World of Ball Pythons: Black Pastel Cinnamon (allelic combo)'
+    url: https://worldofballpythons.com/en/morphs/black-pastel-cinnamon
+  - title: 'Morphpedia: Cinnamon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+  - title: 'Morphpedia: Huffman (Related Traits)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/huffman/
+  - title: 'World of Ball Pythons: Black Pearl (allelic combo)'
+    url: https://worldofballpythons.com/en/morphs/black-pearl
+  - title: 'Morphpedia: Jolt'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jolt/
+- code: superstripe
+  name: Super Stripe
+  locus: EDNRB2
+  note:
+    en: >-
+      Five alleles of EDNRB2 (Dao et al. 2023). Compound heterozygotes look between their parents,
+      often with a stripe along the back.
+    cs: >-
+      Pět alel genu EDNRB2 (Dao et al. 2023). Složení heterozygoti vypadají mezi rodiči, často
+      s pruhem po hřbetě.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: >-
+      Dao et al. 2023, G3 13(7):jkad063 'Stripes and loss of color in ball pythons ... endothelin
+      signaling'
+    url: https://academic.oup.com/g3journal/article/13/7/jkad063/7164426
+  - title: Dao et al. 2023 full text (PMC10320763)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10320763/
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: 'World of Ball Pythons: Highway'
+    url: https://worldofballpythons.com/en/morphs/highway
+  - title: 'World of Ball Pythons: Bypass (allelic combo)'
+    url: https://worldofballpythons.com/en/morphs/bypass
+  - title: 'Morphpedia: Asphalt'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/asphalt/
+  - title: 'World of Ball Pythons: Freeway'
+    url: https://worldofballpythons.com/en/morphs/freeway
+- code: spider
+  name: Spider
+  note:
+    en: >-
+      Spider, Champagne, Woma and Hidden Gene Woma are linked to a neurological wobble, and several
+      combinations of two alleles are reported as not viable. Shadow is listed here by Morphpedia
+      only. Saar is reported by a DNA test as identical to Chocolate.
+    cs: >-
+      Spider, Champagne, Woma a Hidden Gene Woma jsou spojené s neurologickým wobblem a několik
+      kombinací dvou alel se hlásí jako neživotaschopné. Shadow sem řadí jen Morphpedia. Saar
+      je podle testu DNA totožný s Chocolate.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: >-
+      Kinova Reptiles / Ball Street Journal: Understanding Allelic Genes in Ball Pythons (2016,
+      W. Von Hagen)
+    url: https://kinovareptiles.com/2016/04/19/understanding-allelic-genes-in-ball-pythons/
+  - title: 'World of Ball Pythons: Champagne Spider (allelic combo)'
+    url: https://worldofballpythons.com/en/morphs/champagne-spider
+  - title: 'World of Ball Pythons: Black Head'
+    url: https://worldofballpythons.com/en/morphs/black-head
+  - title: 'Morphpedia: Shadow (Related Traits list incl. Bongo)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/shadow/
+  - title: 'Morphpedia: Saar'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/saar/
+  - title: 'World of Ball Pythons: Saar'
+    url: https://worldofballpythons.com/en/morphs/saar
+- code: blkel
+  name: Fire (BlkEL)
+  note:
+    en: >-
+      Fire with Fire makes the Black Eyed Leucistic. Vanilla and Disco are reported not to make
+      a BEL with Fire, so the complex has no single name for a pair. Creed is listed here by Morphpedia
+      only.
+    cs: >-
+      Fire s Fire dá Black Eyed Leucistic. Vanilla a Disco podle hlášení s Firem BEL nedají, takže
+      komplex nemá jedno jméno pro dvojici. Creed sem řadí jen Morphpedia.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'Morphpedia: Vanilla (Related Traits)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/vanilla/
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: 'Belgian Designer Morphs: Fire complex'
+    url: https://www.belgiandesignermorphs.com/our-collection/fire-complex/
+  - title: >-
+      Kinova Reptiles / Ball Street Journal: Understanding Allelic Genes in Ball Pythons (2016,
+      W. Von Hagen)
+    url: https://kinovareptiles.com/2016/04/19/understanding-allelic-genes-in-ball-pythons/
+  - title: 'Morphpedia: Flame'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/flame/
+  - title: 'Morphpedia: Lemonback'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lemonback/
+- code: albino
+  name: Albino
+  locus: TYR
+  note:
+    en: >-
+      Alleles of TYR (Brown et al. 2022). Albino with Candy is the Candino, a visual albino. Candy
+      and Toffee are the same allele.
+    cs: >-
+      Alely genu TYR (Brown et al. 2022). Albino s Candy je Candino, vizuální albín. Candy a Toffee
+      jsou tatáž alela.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: >-
+      Brown et al. 2022 'A community-science approach identifies genetic variants associated with
+      three color morphs in ball pythons' (PMC9581371)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9581371/
+  - title: 'World of Ball Pythons: Albino'
+    url: https://worldofballpythons.com/en/morphs/albino
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: 'World of Ball Pythons: Candy'
+    url: https://worldofballpythons.com/en/morphs/candy
+  - title: >-
+      Kinova Reptiles / Ball Street Journal: Understanding Allelic Genes in Ball Pythons (2016,
+      W. Von Hagen)
+    url: https://kinovareptiles.com/2016/04/19/understanding-allelic-genes-in-ball-pythons/
+  - title: 'World of Ball Pythons: Candino'
+    url: https://worldofballpythons.com/en/morphs/candino
+- code: clown
+  name: Clown
+  note:
+    en: >-
+      Clown with Cryptic is the Crypton, a visual. Migraine is listed by World of Ball Pythons
+      as a line of Cryptic.
+    cs: >-
+      Clown s Cryptic je Crypton, vizuální zvíře. Migraine vede World of Ball Pythons jako linii
+      Cryptic.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: 'World of Ball Pythons: Crypton (allelic combo)'
+    url: https://worldofballpythons.com/en/morphs/crypton
+  - title: 'World of Ball Pythons: Amon (allelic combo)'
+    url: https://worldofballpythons.com/en/morphs/amon
+  - title: 'World of Ball Pythons: Migraine (''Migraine is a line of Cryptic'')'
+    url: https://worldofballpythons.com/en/morphs/migraine
+- code: mahogany
+  name: Mahogany
+  note:
+    en: >-
+      Mahogany and Cinder are alleles. Copper and Stranger are only suspected to belong here and
+      are kept apart.
+    cs: >-
+      Mahogany a Cinder jsou alely. Copper a Stranger sem patří jen podle domněnek, a proto vedené
+      zvlášť.
+  sources:
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+- code: ultramel
+  name: Ultramel
+  locus: TYRP1
+  note:
+    en: >-
+      Ultramel is TYRP1 (Brown et al. 2022). Morphpedia lists Monarch as a line of Ultramel; World
+      of Ball Pythons says Caramel Albino is a different gene from Monarch.
+    cs: >-
+      Ultramel je TYRP1 (Brown et al. 2022). Morphpedia vede Monarch jako linii Ultramelu; podle
+      World of Ball Pythons je Caramel Albino jiný gen než Monarch.
+  sources:
+  - title: >-
+      Brown et al. 2022 'A community-science approach identifies genetic variants associated with
+      three color morphs in ball pythons' (PMC9581371)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9581371/
+  - title: >-
+      MorphMarket Community: Allelic Morphs aka Complexes (Ball Pythons) (first post, last updated
+      2022-09-17)
+    url: https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113
+  - title: 'Morphpedia: Monarch'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/monarch/
+  - title: 'SphereSnakes: Ball Python Allelic Morphs (Medium, 2024-02-24)'
+    url: https://medium.com/@spheresnakes/sphere-ball-python-allelic-moprhs-d5c0a9e1f273
+  - title: 'Morphpedia: Monarch'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/monarch/
+- code: monsoon
+  name: Monsoon
+  note:
+    en: World of Ball Pythons lists Moray as a line of Monsoon, tested with the Monsoon test.
+    cs: World of Ball Pythons vede Moray jako linii Monsoonu, testuje se testem na Monsoon.
+  sources:
+  - title: 'World of Ball Pythons: Moray'
+    url: https://www.worldofballpythons.com/morphs/moray/

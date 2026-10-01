@@ -22,6 +22,7 @@ from app.enums import (
     SubstrateRating,
     SupplementKind,
 )
+from app.genotype_issues import issue_confidence_label, issue_kind_label, issue_sex_label
 from app.i18n import (
     DEFAULT_LANGUAGE,
     format_date,
@@ -53,7 +54,6 @@ from app.labels import (
     feeder_care_section_label,
     feeder_kind_label,
     food_group_label,
-    gene_warning,
     length_measure_label,
     maintenance_action_label,
     maintenance_kind_label,
@@ -182,7 +182,9 @@ def build_templates() -> Jinja2Templates:
         paper_kinds=[kind for kind in DocumentKind if kind is not DocumentKind.PHOTO],
         full_edge_px=FULL_EDGE_PX,
         max_upload_mb=MAX_BYTES // (1024 * 1024),
-        gene_warning=gene_warning,
+        issue_kind_label=issue_kind_label,
+        issue_confidence_label=issue_confidence_label,
+        issue_sex_label=issue_sex_label,
         tenths=tenths,
         range_label=range_label,
         plain_span=plain_span,

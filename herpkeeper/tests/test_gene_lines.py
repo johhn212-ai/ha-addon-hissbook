@@ -41,7 +41,13 @@ from app.seeding import SEED_DIR, SeedError, load_seed
 from tests.conftest import ClientFactory
 
 PRECISION = 0.01
-AXANTHICS = {"Axanthic (VPI)", "Axanthic (TSK)", "Axanthic (MJ)", "Axanthic (Jolliff)"}
+AXANTHICS = {
+    "Axanthic (VPI)",
+    "Axanthic (TSK)",
+    "Axanthic (MJ)",
+    "Axanthic (Jolliff)",
+    "Axanthic (GCR)",
+}
 
 
 def _gene(session: Session, name: str) -> Gene:
@@ -134,7 +140,7 @@ def test_every_axanthic_is_a_gene_of_its_own_under_one_name(seeded_session: Sess
 
     assert {gene.name for gene in genes} == AXANTHICS
     for gene in genes:
-        assert gene.complex is None
+        assert gene.complex_id is None
         assert gene.inheritance.value == "recessive"
     # Black Axanthic is the TSK gene (Morphpedia, RGI 2024), not one more.
     assert seeded_session.scalar(select(Gene).where(Gene.name.like("%Black Axanthic%"))) is None
@@ -308,9 +314,9 @@ def test_the_schema_goes_back_to_before_the_lines_and_forward_again(
         )
         connection.execute(
             text(
-                "INSERT INTO gene (id, species_id, name, inheritance, wobble, super_wobble,"
+                "INSERT INTO gene (id, species_id, name, inheritance,"
                 " line_group, created_at, updated_at, source, customised, sync_id)"
-                " VALUES (1, 1, 'G', 'recessive', 0, 0, 'g', :now, :now, 'own', 0, 'g-1')"
+                " VALUES (1, 1, 'G', 'recessive', 'g', :now, :now, 'own', 0, 'g-1')"
             ),
             {"now": now},
         )
@@ -619,7 +625,7 @@ def test_two_axanthic_lines_already_cross_as_two_genes(seeded_session: Session) 
         )
     )
 
-    assert result == {"het Axanthic (VPI) het Axanthic (TSK)": pytest.approx(100, abs=PRECISION)}
+    assert result == {"het Axanthic (TSK) het Axanthic (VPI)": pytest.approx(100, abs=PRECISION)}
 
 
 # The form and the screens
