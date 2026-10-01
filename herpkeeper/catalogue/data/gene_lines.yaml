@@ -14,9 +14,13 @@
 # disagree on whether it is one gene or several (DgC alone, or DGa and DGb
 # together), and neither claim is peer reviewed. A line says where an animal
 # came from, not what it carries.
+#
+# A line has a code of its own, its key within its gene; the gene and the lines
+# of a pair are named by their codes.
 python_regius:
   lines:
-    - gene: Desert Ghost
+    - gene: desert_ghost
+      code: bell
       name: Bell
       note:
         en: The original line, produced by Reptile Industries (Mark and Kim Bell) in 2003.
@@ -24,7 +28,8 @@ python_regius:
       sources:
         - title: "Morphpedia: Desert Ghost"
           url: https://www.morphmarket.com/morphpedia/ball-pythons/desert-ghost/
-    - gene: Desert Ghost
+    - gene: desert_ghost
+      code: enhancer
       name: Enhancer
       note:
         en: >-
@@ -38,7 +43,8 @@ python_regius:
       sources:
         - title: "Morphpedia: Enhancer"
           url: https://www.morphmarket.com/morphpedia/ball-pythons/enhancer/
-    - gene: Desert Ghost
+    - gene: desert_ghost
+      code: nerd
       name: NERD
       note:
         en: Known as the NERD line. The sources read give no year or producer.
@@ -47,22 +53,22 @@ python_regius:
         - title: "MorphMarket community: NERD line Desert Ghost"
           url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143
   compatible:
-    - gene: Desert Ghost
-      lines: [Bell, Enhancer]
+    - gene: desert_ghost
+      lines: [bell, enhancer]
       confidence: medium
       sources:
         - title: "Morphpedia: Enhancer"
           url: https://www.morphmarket.com/morphpedia/ball-pythons/enhancer/
         - title: "MorphMarket community: NERD line Desert Ghost"
           url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143
-    - gene: Desert Ghost
-      lines: [Bell, NERD]
+    - gene: desert_ghost
+      lines: [bell, nerd]
       confidence: low
       sources:
         - title: "MorphMarket community: NERD line Desert Ghost"
           url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143
-    - gene: Desert Ghost
-      lines: [Enhancer, NERD]
+    - gene: desert_ghost
+      lines: [enhancer, nerd]
       confidence: low
       sources:
         - title: "MorphMarket community: NERD line Desert Ghost"

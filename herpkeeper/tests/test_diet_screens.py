@@ -263,7 +263,7 @@ def test_a_line_taken_off_in_the_editor_is_remembered(build_client: ClientFactor
 
     with session_scope() as session:
         keys = {row.key for row in session.scalars(select(SeedDismissal))}
-    assert keys == {"pantherophis_guttatus:bird", "pantherophis_guttatus:egg"}
+    assert keys == {"pantherophis_guttatus.bird", "pantherophis_guttatus.egg"}
 
 
 def test_a_note_without_a_verdict_is_sent_back(build_client: ClientFactory) -> None:

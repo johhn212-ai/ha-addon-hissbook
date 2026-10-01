@@ -53,7 +53,7 @@ from app.models import (
     SpeciesSubstrate,
     SpeciesSupplement,
 )
-from app.seeding import DISMISSED_FEEDER, DISMISSED_SPECIES, FEEDER_CARE_SECTIONS, dismiss
+from app.seeding import FEEDER_CARE_SECTIONS, dismiss
 
 # The order the care sheet reads in: what it is, where it lives, what it needs,
 # what it eats, what it stands on, how it is handled, what goes wrong, and how
@@ -225,8 +225,7 @@ def delete(session: Session, species: Species) -> bool:
     # The lines above name the species only by a column, with no relationship
     # for the unit of work to order by, so they go first in a flush of their own.
     session.flush()
-    if species.source is RecordSource.BUILTIN:
-        dismiss(session, DISMISSED_SPECIES, species.code)
+    dismiss(session, species)
     session.delete(species)
     session.flush()
     return True
@@ -243,8 +242,7 @@ def delete_feeder(session: Session, species: FeederSpecies) -> bool:
         return False
     for item in session.scalars(select(FeederItem).where(FeederItem.species_id == species.id)):
         session.delete(item)
-    if species.source is RecordSource.BUILTIN:
-        dismiss(session, DISMISSED_FEEDER, species.code)
+    dismiss(session, species)
     session.delete(species)
     session.flush()
     return True

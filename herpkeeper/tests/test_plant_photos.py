@@ -74,7 +74,13 @@ def test_the_seed_refuses_a_photograph_for_a_plant_it_does_not_know(
     row = {"file": "rosa_spp.webp", "author": "A", "license": "CC0", "source": "x"}
 
     try:
-        seeding._apply_plant_photos(seeded_session, {"no_such_plant": row}, set(), PLANT_PHOTOS_DIR)
+        seeding._apply_plant_photos(
+            seeded_session,
+            seeding._Shipped(seeded_session),
+            {"no_such_plant": row},
+            set(),
+            PLANT_PHOTOS_DIR,
+        )
     except SeedError:
         return
     raise AssertionError("an unknown plant was given a photograph")

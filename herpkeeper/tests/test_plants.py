@@ -272,7 +272,7 @@ def test_changing_one_verdict_leaves_the_rest_to_the_seed(isolated_database: Pat
     assert found["rosa_spp"] is PlantVerdict.NEVER
     assert "brassica_oleracea_sabellica" not in found
     assert found["taraxacum_officinale"] is PlantVerdict.FREELY
-    assert dismissed == {"pogona_vitticeps:brassica_oleracea_sabellica"}
+    assert dismissed == {"pogona_vitticeps.brassica_oleracea_sabellica"}
     assert rose_line is not None
     assert rose_line.customised
 

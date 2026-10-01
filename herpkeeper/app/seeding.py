@@ -13,6 +13,7 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.catalogue_keys import join, ordered, problems, summary, sync_id_for
 from app.catalogue_source import ASSETS_DIR, DATA_DIR, CatalogueError, manifest
 from app.enums import (
     PLANT_GROUPS,
@@ -37,6 +38,7 @@ from app.enums import (
     UvbNeed,
 )
 from app.models import (
+    CatalogIdentity,
     ClimateTarget,
     FeederItem,
     FeederSpecies,
@@ -107,9 +109,10 @@ NUTRITION_RANGES: Final[tuple[str, ...]] = (
 )
 NUTRITION_BASES: Final[frozenset[str]] = frozenset({"as_fed", "dry_matter"})
 
-# What a dismissal can be of. A species takes everything the files say about it
-# with it - genes, housing, climate, diet - and a feeder species its sizes. A
-# substrate or a plant takes every species' verdict on it.
+# What a dismissal can be of: the table the row was taken from, and its key.
+# A species takes everything the files say about it with it - genes, housing,
+# climate, diet - and a feeder species its sizes. A substrate or a plant takes
+# every species' verdict on it.
 DISMISSED_SPECIES: Final[str] = "species"
 DISMISSED_FEEDER: Final[str] = "feeder_species"
 DISMISSED_DIET: Final[str] = "species_diet"
@@ -129,28 +132,16 @@ class SeedError(RuntimeError):
     """The shipped reference data could not be applied."""
 
 
-def diet_key(species_code: str, group: FoodGroup) -> str:
-    """Spell a diet line the way a dismissal of it is stored."""
-    return f"{species_code}:{group.value}"
+def dismiss(session: Session, row: CatalogIdentity) -> None:
+    """Remember that the keeper took a shipped row away, so it stays away.
 
-
-def substrate_key(species_code: str, substrate_code: str) -> str:
-    """Spell a species' verdict on a substrate the way a dismissal of it is stored."""
-    return f"{species_code}:{substrate_code}"
-
-
-def plant_key(species_code: str, plant_code: str) -> str:
-    """Spell a species' verdict on a plant the way a dismissal of it is stored."""
-    return f"{species_code}:{plant_code}"
-
-
-def supplement_key(species_code: str, topic: SupplementTopic) -> str:
-    """Spell a species' advice on a supplement the way a dismissal of it is stored."""
-    return f"{species_code}:{topic.value}"
-
-
-def dismiss(session: Session, kind: str, key: str) -> None:
-    """Remember that the keeper took a shipped row away, so it stays away."""
+    The row is remembered by its table and its catalogue key. A row the keeper
+    wrote has no key and nothing to come back from, so it leaves nothing.
+    """
+    key = row.catalog_key
+    if key is None:
+        return
+    kind = row.__tablename__
     present = session.scalar(
         select(SeedDismissal.id).where(SeedDismissal.kind == kind, SeedDismissal.key == key)
     )
@@ -163,7 +154,64 @@ def _dismissed(session: Session) -> Dismissed:
     return {(row.kind, row.key) for row in session.scalars(select(SeedDismissal))}
 
 
-def _species_for(session: Session, code: str, dismissed: Dismissed, what: str) -> Species | None:
+class _Shipped:
+    """The rows of the catalogue, by their keys, read once per run of the seed.
+
+    The seed finds a shipped row by its key and by nothing else: not by its
+    name, which an edition of the catalogue may correct, and not by its place
+    in a file, which means nothing. Each table is read once, the first time it
+    is asked for, and the rows the run adds join it as they are added.
+    """
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+        self._tables: dict[type[CatalogIdentity], dict[str, CatalogIdentity]] = {}
+
+    def _rows(self, model: type[CatalogIdentity]) -> dict[str, CatalogIdentity]:
+        rows = self._tables.get(model)
+        if rows is None:
+            rows = {
+                str(row.catalog_key): row
+                for row in self._session.scalars(
+                    select(model).where(model.catalog_key.is_not(None))
+                )
+            }
+            self._tables[model] = rows
+        return rows
+
+    def get[Row: CatalogIdentity](self, model: type[Row], key: str) -> Row | None:
+        """Return the row of a table that has a key, or None."""
+        row = self._rows(model).get(key)
+        return row if isinstance(row, model) else None
+
+    def add[Row: CatalogIdentity](self, row: Row, key: str) -> Row:
+        """Add a new shipped row under its key, with the sync identity the key gives it."""
+        row.catalog_key = key
+        row.sync_id = sync_id_for(row.__tablename__, key)
+        self._session.add(row)
+        self._rows(type(row))[key] = row
+        return row
+
+    def held(self, model: type[CatalogIdentity], key: str, *where: Any) -> bool:  # noqa: ANN401
+        """Whether a row written here already takes the place a new shipped row would.
+
+        A keeper may have written a species, a diet line or a substrate of their
+        own under a code a later edition of the catalogue ships. Theirs stays,
+        and the shipped one waits - with everything that hangs on it - for the
+        reason a shipped species waits for a prefix the keeper's own holds.
+        """
+        holder = self._session.scalar(select(model.id).where(*where).limit(1))
+        if holder is None:
+            return False
+        _LOGGER.warning(
+            "The shipped %s %s is not added: a row written here holds its place",
+            model.__tablename__,
+            key,
+        )
+        return True
+
+
+def _species_for(shipped: _Shipped, code: str, dismissed: Dismissed, what: str) -> Species | None:
     """Return the species a seed file names, or None if the keeper took it away.
 
     A dismissed species is skipped whole, even when the keeper has since written
@@ -172,7 +220,7 @@ def _species_for(session: Session, code: str, dismissed: Dismissed, what: str) -
     """
     if (DISMISSED_SPECIES, code) in dismissed:
         return None
-    species = session.scalar(select(Species).where(Species.code == code))
+    species = shipped.get(Species, code)
     if species is None:
         message = f"The {what} seed names an unknown species: {code}"
         raise SeedError(message)
@@ -400,15 +448,19 @@ def _species_values(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def _apply_species(
-    session: Session, rows: list[dict[str, Any]], dismissed: Dismissed
+    session: Session, shipped: _Shipped, rows: list[dict[str, Any]], dismissed: Dismissed
 ) -> tuple[int, int]:
     added = updated = 0
     for row in rows:
-        if (DISMISSED_SPECIES, row["code"]) in dismissed:
+        code = row["code"]
+        if (DISMISSED_SPECIES, code) in dismissed:
             continue
-        species = session.scalar(select(Species).where(Species.code == row["code"]))
+        species = shipped.get(Species, code)
         values = _species_values(row)
         if species is None:
+            if shipped.held(Species, code, Species.code == code):
+                dismissed.add((DISMISSED_SPECIES, code))
+                continue
             holder = session.scalar(
                 select(Species.code).where(Species.uid_prefix == values["uid_prefix"])
             )
@@ -420,13 +472,13 @@ def _apply_species(
                 # the prefix. Refusing to start over it would be worse.
                 _LOGGER.warning(
                     "The shipped species %s wants the prefix %s, which %s already has",
-                    row["code"],
+                    code,
                     values["uid_prefix"],
                     holder,
                 )
-                dismissed.add((DISMISSED_SPECIES, row["code"]))
+                dismissed.add((DISMISSED_SPECIES, code))
                 continue
-            session.add(Species(code=row["code"], **_shipped(values)))
+            shipped.add(Species(code=code, **_shipped(values)), code)
             added += 1
             continue
         updated += int(_apply(species, values))
@@ -435,18 +487,20 @@ def _apply_species(
 
 
 def _apply_genes(
-    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     added = updated = 0
     for species_code, rows in data.items():
-        species = _species_for(session, species_code, dismissed, "gene")
+        species = _species_for(shipped, species_code, dismissed, "gene")
         if species is None:
             continue
         for row in rows:
-            gene = session.scalar(
-                select(Gene).where(Gene.species_id == species.id, Gene.name == row["name"])
-            )
+            key = join(species_code, row["code"])
             values = {
+                "name": row["name"],
                 "abbrev": row.get("abbrev"),
                 "inheritance": Inheritance(row["inheritance"]),
                 "complex": row.get("complex"),
@@ -455,8 +509,11 @@ def _apply_genes(
                 "super_wobble": bool(row.get("super_wobble", False)),
                 "warning_i18n": row.get("warning"),
             }
+            gene = shipped.get(Gene, key)
             if gene is None:
-                session.add(Gene(species_id=species.id, name=row["name"], **_shipped(values)))
+                if shipped.held(Gene, key, Gene.species_id == species.id, Gene.name == row["name"]):
+                    continue
+                shipped.add(Gene(species_id=species.id, **_shipped(values)), key)
                 added += 1
                 continue
             updated += int(_apply(gene, values))
@@ -465,100 +522,99 @@ def _apply_genes(
 
 
 def _apply_named_combos(
-    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
 ) -> int:
     added = 0
     for species_code, rows in data.items():
-        species = _species_for(session, species_code, dismissed, "named combo")
+        species = _species_for(shipped, species_code, dismissed, "named combo")
         if species is None:
             continue
-        genes = {
-            gene.name: gene
-            for gene in session.scalars(select(Gene).where(Gene.species_id == species.id))
-        }
         for row in rows:
-            first, second = row["genes"]
-            if first not in genes or second not in genes:
-                message = f"The named combo {row['name']} names an unknown gene"
-                raise SeedError(message)
-            gene_a, gene_b = sorted((genes[first].id, genes[second].id))
-            existing = session.scalar(
-                select(NamedCombo).where(
-                    NamedCombo.gene_a_id == gene_a, NamedCombo.gene_b_id == gene_b
-                )
-            )
-            if existing is None:
-                session.add(
-                    NamedCombo(
-                        gene_a_id=gene_a, gene_b_id=gene_b, **_shipped({"name": row["name"]})
-                    )
-                )
+            first, second = ordered(*row["genes"])
+            key = join(species_code, first, second)
+            gene_a = shipped.get(Gene, join(species_code, first))
+            gene_b = shipped.get(Gene, join(species_code, second))
+            if gene_a is None or gene_b is None:
+                # A gene the run did not add, because a row written here holds
+                # its place; the files themselves were checked before.
+                continue
+            low, high = sorted((gene_a.id, gene_b.id))
+            values = {"name": row["name"]}
+            combo = shipped.get(NamedCombo, key)
+            if combo is None:
+                if shipped.held(
+                    NamedCombo, key, NamedCombo.gene_a_id == low, NamedCombo.gene_b_id == high
+                ):
+                    continue
+                shipped.add(NamedCombo(gene_a_id=low, gene_b_id=high, **_shipped(values)), key)
                 added += 1
             else:
-                _apply(existing, {"name": row["name"]})
+                _apply(combo, values)
     session.flush()
     return added
 
 
 def _apply_gene_lines(
-    session: Session, data: dict[str, dict[str, list[dict[str, Any]]]], dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, dict[str, list[dict[str, Any]]]],
+    dismissed: Dismissed,
 ) -> tuple[int, int, int, int]:
     """Apply the lines of the genes and the pairs of them that are one locus."""
     lines_added = lines_updated = pairs_added = pairs_updated = 0
     for species_code, parts in data.items():
-        species = _species_for(session, species_code, dismissed, "gene line")
+        species = _species_for(shipped, species_code, dismissed, "gene line")
         if species is None:
             continue
-        genes = {
-            gene.name: gene
-            for gene in session.scalars(select(Gene).where(Gene.species_id == species.id))
-        }
-        lines: dict[tuple[str, str], GeneLine] = {}
         for row in parts.get("lines", []):
-            gene = genes.get(row["gene"])
+            gene = shipped.get(Gene, join(species_code, row["gene"]))
             if gene is None:
-                message = f"The line {row['name']} names an unknown gene {row['gene']}"
-                raise SeedError(message)
-            values = {"note_i18n": row.get("note"), "sources": row.get("sources")}
-            line = session.scalar(
-                select(GeneLine).where(GeneLine.gene_id == gene.id, GeneLine.name == row["name"])
-            )
+                continue
+            key = join(species_code, row["gene"], row["code"])
+            values = {
+                "name": row["name"],
+                "note_i18n": row.get("note"),
+                "sources": row.get("sources"),
+            }
+            line = shipped.get(GeneLine, key)
             if line is None:
-                line = GeneLine(gene_id=gene.id, name=row["name"], **_shipped(values))
-                session.add(line)
+                if shipped.held(
+                    GeneLine, key, GeneLine.gene_id == gene.id, GeneLine.name == row["name"]
+                ):
+                    continue
+                shipped.add(GeneLine(gene_id=gene.id, **_shipped(values)), key)
                 lines_added += 1
             else:
                 lines_updated += int(_apply(line, values))
-            lines[(row["gene"], row["name"])] = line
         session.flush()
 
         for row in parts.get("compatible", []):
-            names = row["lines"]
-            if len(names) != 2 or names[0] == names[1]:
-                message = f"A compatible pair of {row['gene']} lines must name two different lines"
-                raise SeedError(message)
-            try:
-                first, second = (lines[(row["gene"], name)] for name in names)
-            except KeyError as error:
-                message = (
-                    f"A compatible pair names a line {error.args[0][1]} that {row['gene']} lacks"
-                )
-                raise SeedError(message) from error
-            line_a, line_b = sorted((first.id, second.id))
+            first, second = ordered(*row["lines"])
+            key = join(species_code, row["gene"], first, second)
+            line_x = shipped.get(GeneLine, join(species_code, row["gene"], first))
+            line_y = shipped.get(GeneLine, join(species_code, row["gene"], second))
+            if line_x is None or line_y is None:
+                continue
+            line_a, line_b = sorted((line_x.id, line_y.id))
             values = {
-                "confidence": _enum(
-                    Confidence, row.get("confidence", "medium"), row["gene"], "confidence"
-                ),
+                "confidence": _enum(Confidence, row.get("confidence", "medium"), key, "confidence"),
                 "sources": row.get("sources"),
             }
-            pair = session.scalar(
-                select(GeneLineCompatible).where(
-                    GeneLineCompatible.line_a_id == line_a, GeneLineCompatible.line_b_id == line_b
-                )
-            )
+            pair = shipped.get(GeneLineCompatible, key)
             if pair is None:
-                session.add(
-                    GeneLineCompatible(line_a_id=line_a, line_b_id=line_b, **_shipped(values))
+                if shipped.held(
+                    GeneLineCompatible,
+                    key,
+                    GeneLineCompatible.line_a_id == line_a,
+                    GeneLineCompatible.line_b_id == line_b,
+                ):
+                    continue
+                shipped.add(
+                    GeneLineCompatible(line_a_id=line_a, line_b_id=line_b, **_shipped(values)),
+                    key,
                 )
                 pairs_added += 1
             else:
@@ -584,25 +640,32 @@ RULE_FIELDS: Final[tuple[str, ...]] = (
 
 
 def _apply_housing_rules(
-    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     added = updated = 0
     for species_code, rows in data.items():
-        species = _species_for(session, species_code, dismissed, "housing rule")
+        species = _species_for(shipped, species_code, dismissed, "housing rule")
         if species is None:
             continue
         for row in rows:
-            rule = session.scalar(
-                select(HousingRule).where(
-                    HousingRule.species_id == species.id, HousingRule.code == row["code"]
-                )
-            )
+            key = join(species_code, row["code"])
+            rule = shipped.get(HousingRule, key)
             values: dict[str, Any] = {field: row.get(field) for field in RULE_FIELDS}
             values["name_i18n"] = row["name"]
             values["strict"] = bool(row.get("strict", False))
             if rule is None:
-                session.add(
-                    HousingRule(species_id=species.id, code=row["code"], **_shipped(values))
+                if shipped.held(
+                    HousingRule,
+                    key,
+                    HousingRule.species_id == species.id,
+                    HousingRule.code == row["code"],
+                ):
+                    continue
+                shipped.add(
+                    HousingRule(species_id=species.id, code=row["code"], **_shipped(values)), key
                 )
                 added += 1
                 continue
@@ -662,13 +725,14 @@ def _nutrition(code: str, row: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _apply_feeder_species(
-    session: Session, rows: list[dict[str, Any]], dismissed: Dismissed
+    session: Session, shipped: _Shipped, rows: list[dict[str, Any]], dismissed: Dismissed
 ) -> tuple[int, int]:
     added = updated = 0
     for row in rows:
-        if (DISMISSED_FEEDER, row["code"]) in dismissed:
+        code = row["code"]
+        if (DISMISSED_FEEDER, code) in dismissed:
             continue
-        species = session.scalar(select(FeederSpecies).where(FeederSpecies.code == row["code"]))
+        species = shipped.get(FeederSpecies, code)
         values = {
             "kind": FeederKind(row["kind"]),
             "name_i18n": row["name"],
@@ -681,7 +745,10 @@ def _apply_feeder_species(
             "sources": row.get("sources"),
         }
         if species is None:
-            session.add(FeederSpecies(code=row["code"], **_shipped(values)))
+            if shipped.held(FeederSpecies, code, FeederSpecies.code == code):
+                dismissed.add((DISMISSED_FEEDER, code))
+                continue
+            shipped.add(FeederSpecies(code=code, **_shipped(values)), code)
             added += 1
             continue
         updated += int(_apply(species, values))
@@ -725,39 +792,46 @@ def _spans(species_code: str, row: dict[str, Any]) -> dict[str, float | None]:
 
 
 def _apply_feeder_items(
-    session: Session, data: dict[str, list[dict[str, Any]]], dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]],
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     added = updated = 0
     for species_code, rows in data.items():
         if (DISMISSED_FEEDER, species_code) in dismissed:
             continue
-        species = session.scalar(select(FeederSpecies).where(FeederSpecies.code == species_code))
+        species = shipped.get(FeederSpecies, species_code)
         if species is None:
             message = f"The feeder item seed names an unknown feeder species: {species_code}"
             raise SeedError(message)
         for row in rows:
-            item = session.scalar(
-                select(FeederItem).where(
-                    FeederItem.species_id == species.id,
-                    FeederItem.size_code == row["size_code"],
-                )
-            )
+            key = join(species_code, row["size_code"])
+            item = shipped.get(FeederItem, key)
             values: dict[str, Any] = {field: row.get(field) for field in ITEM_FIELDS}
             values.update(_spans(species_code, row))
             values["name_i18n"] = row["name"]
             values["sort_order"] = int(row["sort_order"])
             if item is None:
+                if shipped.held(
+                    FeederItem,
+                    key,
+                    FeederItem.species_id == species.id,
+                    FeederItem.size_code == row["size_code"],
+                ):
+                    continue
                 # min_stock is the keeper's threshold, not ours: the seed sets it
                 # once and never touches it again, or every restart would undo
                 # the number they typed in. Since 0.0.26 that is true of every
                 # column here, and `theirs` is where it is decided.
-                session.add(
+                shipped.add(
                     FeederItem(
                         species_id=species.id,
                         size_code=row["size_code"],
                         min_stock=int(row.get("min_stock", 0)),
                         **_shipped(values),
-                    )
+                    ),
+                    key,
                 )
                 added += 1
                 continue
@@ -782,7 +856,10 @@ def _climate_values(code: str, row: dict[str, Any]) -> dict[str, int | None]:
 
 
 def _apply_climate_targets(
-    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]] | None,
+    dismissed: Dismissed,
 ) -> int:
     """Add the targets a species is missing, and never touch one that is there.
 
@@ -795,7 +872,7 @@ def _apply_climate_targets(
     """
     added = 0
     for species_code, rows in (data or {}).items():
-        species = _species_for(session, species_code, dismissed, "climate")
+        species = _species_for(shipped, species_code, dismissed, "climate")
         if species is None:
             continue
         for row in rows:
@@ -806,24 +883,31 @@ def _apply_climate_targets(
                 message = f"The climate seed gives {species_code} a target it cannot read: {row}"
                 raise SeedError(message) from error
             values = _climate_values(species_code, row)
-            present = session.scalar(
-                select(ClimateTarget).where(
-                    ClimateTarget.species_id == species.id,
-                    ClimateTarget.enclosure_id.is_(None),
-                    ClimateTarget.role == role,
-                    ClimateTarget.season == season,
-                )
-            )
-            if present is not None:
+            key = join(species_code, role.value, season.value)
+            if shipped.get(ClimateTarget, key) is not None:
                 continue
-            session.add(ClimateTarget(species_id=species.id, role=role, season=season, **values))
+            if shipped.held(
+                ClimateTarget,
+                key,
+                ClimateTarget.species_id == species.id,
+                ClimateTarget.enclosure_id.is_(None),
+                ClimateTarget.role == role,
+                ClimateTarget.season == season,
+            ):
+                continue
+            shipped.add(
+                ClimateTarget(species_id=species.id, role=role, season=season, **values), key
+            )
             added += 1
     session.flush()
     return added
 
 
 def _apply_species_diet(
-    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]] | None,
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     """Write each species' verdict on each group of food.
 
@@ -833,10 +917,9 @@ def _apply_species_diet(
     """
     added = updated = 0
     for species_code, rows in (data or {}).items():
-        species = _species_for(session, species_code, dismissed, "diet")
+        species = _species_for(shipped, species_code, dismissed, "diet")
         if species is None:
             continue
-        seen: set[FoodGroup] = set()
         for row in rows:
             try:
                 group = FoodGroup(row["group"])
@@ -844,21 +927,21 @@ def _apply_species_diet(
             except (KeyError, ValueError) as error:
                 message = f"The diet seed gives {species_code} a line it cannot read: {row}"
                 raise SeedError(message) from error
-            if group in seen:
-                message = f"The diet seed gives {species_code} two verdicts on {group.value}"
-                raise SeedError(message)
-            seen.add(group)
-            if (DISMISSED_DIET, diet_key(species_code, group)) in dismissed:
+            key = join(species_code, group.value)
+            if (DISMISSED_DIET, key) in dismissed:
                 continue
             values = {"role": role, "note_i18n": row.get("note")}
-            line = session.scalar(
-                select(SpeciesDiet).where(
-                    SpeciesDiet.species_id == species.id, SpeciesDiet.food_group == group
-                )
-            )
+            line = shipped.get(SpeciesDiet, key)
             if line is None:
-                session.add(
-                    SpeciesDiet(species_id=species.id, food_group=group, **_shipped(values))
+                if shipped.held(
+                    SpeciesDiet,
+                    key,
+                    SpeciesDiet.species_id == species.id,
+                    SpeciesDiet.food_group == group,
+                ):
+                    continue
+                shipped.add(
+                    SpeciesDiet(species_id=species.id, food_group=group, **_shipped(values)), key
                 )
                 added += 1
                 continue
@@ -889,7 +972,11 @@ def _picture(value: Any, where: str, pictures: Path) -> str | None:  # noqa: ANN
 
 
 def _apply_substrates(
-    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed, pictures: Path
+    session: Session,
+    shipped: _Shipped,
+    rows: list[dict[str, Any]] | None,
+    dismissed: Dismissed,
+    pictures: Path,
 ) -> tuple[int, int]:
     """Write the substrate catalogue, leaving what the keeper owns alone.
 
@@ -907,9 +994,12 @@ def _apply_substrates(
             "note_i18n": row.get("note"),
         }
         picture = _picture(row.get("picture"), code, pictures)
-        substrate = session.scalar(select(Substrate).where(Substrate.code == code))
+        substrate = shipped.get(Substrate, code)
         if substrate is None:
-            session.add(Substrate(code=code, picture=picture, **_shipped(values)))
+            if shipped.held(Substrate, code, Substrate.code == code):
+                dismissed.add((DISMISSED_SUBSTRATE, code))
+                continue
+            shipped.add(Substrate(code=code, picture=picture, **_shipped(values)), code)
             added += 1
             continue
         changed = _apply(substrate, values)
@@ -922,7 +1012,7 @@ def _apply_substrates(
 
 
 def _apply_components(
-    session: Session, rows: list[dict[str, Any]] | None, pictures: Path
+    session: Session, shipped: _Shipped, rows: list[dict[str, Any]] | None, pictures: Path
 ) -> tuple[int, int]:
     """Write what the mixes are made of."""
     added = updated = 0
@@ -932,11 +1022,11 @@ def _apply_components(
             "name_i18n": row["name"],
             "picture": _picture(row.get("picture"), code, pictures),
         }
-        component = session.scalar(
-            select(SubstrateComponent).where(SubstrateComponent.code == code)
-        )
+        component = shipped.get(SubstrateComponent, code)
         if component is None:
-            session.add(SubstrateComponent(code=code, **_shipped(values)))
+            if shipped.held(SubstrateComponent, code, SubstrateComponent.code == code):
+                continue
+            shipped.add(SubstrateComponent(code=code, **_shipped(values)), code)
             added += 1
             continue
         updated += int(_apply(component, values))
@@ -973,7 +1063,7 @@ def _depth(value: Any, where: str) -> tuple[float | None, float | None]:  # noqa
 type Recipe = list[tuple[str, int, int]]
 
 
-def _recipe(session: Session, code: str, rows: Any) -> Recipe:  # noqa: ANN401
+def _recipe(shipped: _Shipped, code: str, rows: Any) -> Recipe:  # noqa: ANN401
     """Return a mix's parts as (component, lowest share, highest share), in order.
 
     The ranges have to leave room for a mix that adds up to a hundred: the
@@ -987,12 +1077,7 @@ def _recipe(session: Session, code: str, rows: Any) -> Recipe:  # noqa: ANN401
             message = f"The mix seed names {component} twice in {code}"
             raise SeedError(message)
         seen.add(component)
-        if (
-            session.scalar(
-                select(SubstrateComponent.id).where(SubstrateComponent.code == component)
-            )
-            is None
-        ):
+        if shipped.get(SubstrateComponent, component) is None:
             message = f"The mix seed names an unknown component in {code}: {component}"
             raise SeedError(message)
         try:
@@ -1026,8 +1111,15 @@ def recipe_of(session: Session, mix: SubstrateMix) -> Recipe:
     return [(code, low, high) for code, low, high in rows]
 
 
-def write_recipe(session: Session, mix: SubstrateMix, recipe: Recipe) -> None:
-    """Replace a mix's parts with the ones given, in their order."""
+def write_recipe(
+    session: Session, mix: SubstrateMix, recipe: Recipe, *, shipped: bool = False
+) -> None:
+    """Replace a mix's parts with the ones given, in their order.
+
+    The parts of a shipped mix, written by the seed, are keyed by the mix and
+    the component, so they have the same identity in every install; the parts
+    a keeper writes are theirs and have none.
+    """
     for part in session.scalars(select(SubstrateMixPart).where(SubstrateMixPart.mix_id == mix.id)):
         session.delete(part)
     session.flush()
@@ -1038,15 +1130,17 @@ def write_recipe(session: Session, mix: SubstrateMix, recipe: Recipe) -> None:
         if component is None:  # pragma: no cover - checked before
             message = f"Unknown component {code}"
             raise SeedError(message)
-        session.add(
-            SubstrateMixPart(
-                mix_id=mix.id,
-                component_id=component.id,
-                share_min_pct=low,
-                share_max_pct=high,
-                position=position,
-            )
+        part = SubstrateMixPart(
+            mix_id=mix.id,
+            component_id=component.id,
+            share_min_pct=low,
+            share_max_pct=high,
+            position=position,
         )
+        if shipped and mix.catalog_key is not None:
+            part.catalog_key = join(mix.catalog_key, code)
+            part.sync_id = sync_id_for(SubstrateMixPart.__tablename__, part.catalog_key)
+        session.add(part)
     session.flush()
 
 
@@ -1054,7 +1148,7 @@ MIX_TEXTS: Final[tuple[str, ...]] = ("prepare", "drainage", "suits", "avoid")
 
 
 def _apply_mixes(
-    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed
+    session: Session, shipped: _Shipped, rows: list[dict[str, Any]] | None, dismissed: Dismissed
 ) -> tuple[int, int]:
     """Write the recipes, leaving a mix the keeper made their own alone, parts and all."""
     added = updated = 0
@@ -1070,20 +1164,22 @@ def _apply_mixes(
             "sources": _sources(row.get("sources"), f"the mix {code}"),
         }
         values.update({f"{name}_i18n": row.get(name) for name in MIX_TEXTS})
-        recipe = _recipe(session, code, row.get("parts"))
-        mix = session.scalar(select(SubstrateMix).where(SubstrateMix.code == code))
+        recipe = _recipe(shipped, code, row.get("parts"))
+        mix = shipped.get(SubstrateMix, code)
         if mix is None:
-            mix = SubstrateMix(code=code, **_shipped(values))
-            session.add(mix)
+            if shipped.held(SubstrateMix, code, SubstrateMix.code == code):
+                dismissed.add((DISMISSED_MIX, code))
+                continue
+            mix = shipped.add(SubstrateMix(code=code, **_shipped(values)), code)
             session.flush()
-            write_recipe(session, mix, recipe)
+            write_recipe(session, mix, recipe, shipped=True)
             added += 1
             continue
         if theirs(mix):
             continue
         changed = _apply(mix, values)
         if recipe_of(session, mix) != recipe:
-            write_recipe(session, mix, recipe)
+            write_recipe(session, mix, recipe, shipped=True)
             changed = True
         updated += int(changed)
     session.flush()
@@ -1120,7 +1216,11 @@ def _cautions(value: Any, where: str) -> dict[str, list[str]] | None:  # noqa: A
 
 
 def _apply_products(
-    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed, pictures: Path
+    session: Session,
+    shipped: _Shipped,
+    rows: list[dict[str, Any]] | None,
+    dismissed: Dismissed,
+    pictures: Path,
 ) -> tuple[int, int]:
     """Write the supplement cards, leaving a card the keeper made their own alone.
 
@@ -1153,9 +1253,12 @@ def _apply_products(
             raise SeedError(message)
         values.update({f"{name}_i18n": _both(row.get(name), where) for name in PRODUCT_TEXTS})
         picture = _picture(row.get("picture"), code, pictures)
-        product = session.scalar(select(SupplementProduct).where(SupplementProduct.code == code))
+        product = shipped.get(SupplementProduct, code)
         if product is None:
-            session.add(SupplementProduct(code=code, picture=picture, **_shipped(values)))
+            if shipped.held(SupplementProduct, code, SupplementProduct.code == code):
+                dismissed.add((DISMISSED_PRODUCT, code))
+                continue
+            shipped.add(SupplementProduct(code=code, picture=picture, **_shipped(values)), code)
             added += 1
             continue
         changed = _apply(product, values)
@@ -1168,21 +1271,25 @@ def _apply_products(
 
 
 def _apply_species_bedding(
-    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, dict[str, Any]] | None,
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     """Write each species' layer: the mix, its depth and the note."""
     added = updated = 0
     for species_code, row in (data or {}).items():
-        species = _species_for(session, species_code, dismissed, "species bedding")
+        species = _species_for(shipped, species_code, dismissed, "species bedding")
         if species is None or (DISMISSED_BEDDING, species_code) in dismissed:
             continue
         mix_id: int | None = None
         mix_code = row.get("mix")
         if mix_code is not None and (DISMISSED_MIX, mix_code) not in dismissed:
-            mix_id = session.scalar(select(SubstrateMix.id).where(SubstrateMix.code == mix_code))
-            if mix_id is None:
+            mix = shipped.get(SubstrateMix, mix_code)
+            if mix is None:
                 message = f"The bedding seed names an unknown mix for {species_code}: {mix_code}"
                 raise SeedError(message)
+            mix_id = mix.id
         low, high = _depth(row.get("depth_cm"), species_code)
         values = {
             "mix_id": mix_id,
@@ -1194,9 +1301,11 @@ def _apply_species_bedding(
         if mix_id is None and low is None and not values["note_i18n"]:
             message = f"The bedding seed says nothing about {species_code}"
             raise SeedError(message)
-        line = session.scalar(select(SpeciesBedding).where(SpeciesBedding.species_id == species.id))
+        line = shipped.get(SpeciesBedding, species_code)
         if line is None:
-            session.add(SpeciesBedding(species_id=species.id, **_shipped(values)))
+            if shipped.held(SpeciesBedding, species_code, SpeciesBedding.species_id == species.id):
+                continue
+            shipped.add(SpeciesBedding(species_id=species.id, **_shipped(values)), species_code)
             added += 1
             continue
         updated += int(_apply(line, values))
@@ -1205,27 +1314,26 @@ def _apply_species_bedding(
 
 
 def _apply_species_substrates(
-    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]] | None,
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     """Write each species' verdict on each substrate, like its diet."""
     added = updated = 0
     for species_code, rows in (data or {}).items():
-        species = _species_for(session, species_code, dismissed, "species substrate")
+        species = _species_for(shipped, species_code, dismissed, "species substrate")
         if species is None:
             continue
-        seen: set[str] = set()
         for row in rows:
             code = row["substrate"]
-            if code in seen:
-                message = f"The species substrate seed rates {code} twice for {species_code}"
-                raise SeedError(message)
-            seen.add(code)
+            key = join(species_code, code)
             if (DISMISSED_SUBSTRATE, code) in dismissed or (
                 DISMISSED_SPECIES_SUBSTRATE,
-                substrate_key(species_code, code),
+                key,
             ) in dismissed:
                 continue
-            substrate = session.scalar(select(Substrate).where(Substrate.code == code))
+            substrate = shipped.get(Substrate, code)
             if substrate is None:
                 message = f"The species substrate seed names an unknown substrate: {code}"
                 raise SeedError(message)
@@ -1236,17 +1344,20 @@ def _apply_species_substrates(
             if values["rating"] is None:
                 message = f"The species substrate seed gives {species_code}/{code} no rating"
                 raise SeedError(message)
-            line = session.scalar(
-                select(SpeciesSubstrate).where(
+            line = shipped.get(SpeciesSubstrate, key)
+            if line is None:
+                if shipped.held(
+                    SpeciesSubstrate,
+                    key,
                     SpeciesSubstrate.species_id == species.id,
                     SpeciesSubstrate.substrate_id == substrate.id,
-                )
-            )
-            if line is None:
-                session.add(
+                ):
+                    continue
+                shipped.add(
                     SpeciesSubstrate(
                         species_id=species.id, substrate_id=substrate.id, **_shipped(values)
-                    )
+                    ),
+                    key,
                 )
                 added += 1
                 continue
@@ -1285,7 +1396,7 @@ def _plant_values(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def _apply_plants(
-    session: Session, rows: list[dict[str, Any]] | None, dismissed: Dismissed
+    session: Session, shipped: _Shipped, rows: list[dict[str, Any]] | None, dismissed: Dismissed
 ) -> tuple[int, int]:
     """Write the plant catalogue, leaving what the keeper owns alone."""
     added = updated = 0
@@ -1294,9 +1405,12 @@ def _apply_plants(
         if (DISMISSED_PLANT, code) in dismissed:
             continue
         values = _plant_values(row)
-        plant = session.scalar(select(Plant).where(Plant.code == code))
+        plant = shipped.get(Plant, code)
         if plant is None:
-            session.add(Plant(code=code, **_shipped(values)))
+            if shipped.held(Plant, code, Plant.code == code):
+                dismissed.add((DISMISSED_PLANT, code))
+                continue
+            shipped.add(Plant(code=code, **_shipped(values)), code)
             added += 1
             continue
         updated += int(_apply(plant, values))
@@ -1305,27 +1419,26 @@ def _apply_plants(
 
 
 def _apply_species_plants(
-    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]] | None,
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     """Write each species' verdict on each plant, like its substrates."""
     added = updated = 0
     for species_code, rows in (data or {}).items():
-        species = _species_for(session, species_code, dismissed, "species plant")
+        species = _species_for(shipped, species_code, dismissed, "species plant")
         if species is None:
             continue
-        seen: set[str] = set()
         for row in rows:
             code = row["plant"]
-            if code in seen:
-                message = f"The species plant seed rates {code} twice for {species_code}"
-                raise SeedError(message)
-            seen.add(code)
+            key = join(species_code, code)
             if (DISMISSED_PLANT, code) in dismissed or (
                 DISMISSED_SPECIES_PLANT,
-                plant_key(species_code, code),
+                key,
             ) in dismissed:
                 continue
-            plant = session.scalar(select(Plant).where(Plant.code == code))
+            plant = shipped.get(Plant, code)
             if plant is None:
                 message = f"The species plant seed names an unknown plant: {code}"
                 raise SeedError(message)
@@ -1333,14 +1446,18 @@ def _apply_species_plants(
                 "verdict": _verdict(row.get("verdict"), f"{species_code}/{code}"),
                 "note_i18n": row.get("note"),
             }
-            line = session.scalar(
-                select(SpeciesPlant).where(
-                    SpeciesPlant.species_id == species.id, SpeciesPlant.plant_id == plant.id
-                )
-            )
+            line = shipped.get(SpeciesPlant, key)
             if line is None:
-                session.add(
-                    SpeciesPlant(species_id=species.id, plant_id=plant.id, **_shipped(values))
+                if shipped.held(
+                    SpeciesPlant,
+                    key,
+                    SpeciesPlant.species_id == species.id,
+                    SpeciesPlant.plant_id == plant.id,
+                ):
+                    continue
+                shipped.add(
+                    SpeciesPlant(species_id=species.id, plant_id=plant.id, **_shipped(values)),
+                    key,
                 )
                 added += 1
                 continue
@@ -1373,15 +1490,17 @@ def _supplement_values(species_code: str, row: dict[str, Any]) -> dict[str, Any]
 
 
 def _apply_species_supplements(
-    session: Session, data: dict[str, list[dict[str, Any]]] | None, dismissed: Dismissed
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, list[dict[str, Any]]] | None,
+    dismissed: Dismissed,
 ) -> tuple[int, int]:
     """Write each species' advice on each supplement, like its diet."""
     added = updated = 0
     for species_code, rows in (data or {}).items():
-        species = _species_for(session, species_code, dismissed, "supplement")
+        species = _species_for(shipped, species_code, dismissed, "supplement")
         if species is None:
             continue
-        seen: set[SupplementTopic] = set()
         for row in rows:
             try:
                 topic = SupplementTopic(row["topic"])
@@ -1390,21 +1509,21 @@ def _apply_species_supplements(
                     f"The supplement seed gives {species_code} a topic it does not know: {row}"
                 )
                 raise SeedError(message) from error
-            if topic in seen:
-                message = f"The supplement seed advises {species_code} twice on {topic.value}"
-                raise SeedError(message)
-            seen.add(topic)
-            if (DISMISSED_SUPPLEMENT, supplement_key(species_code, topic)) in dismissed:
+            key = join(species_code, topic.value)
+            if (DISMISSED_SUPPLEMENT, key) in dismissed:
                 continue
             values = _supplement_values(species_code, row)
-            line = session.scalar(
-                select(SpeciesSupplement).where(
-                    SpeciesSupplement.species_id == species.id, SpeciesSupplement.topic == topic
-                )
-            )
+            line = shipped.get(SpeciesSupplement, key)
             if line is None:
-                session.add(
-                    SpeciesSupplement(species_id=species.id, topic=topic, **_shipped(values))
+                if shipped.held(
+                    SpeciesSupplement,
+                    key,
+                    SpeciesSupplement.species_id == species.id,
+                    SpeciesSupplement.topic == topic,
+                ):
+                    continue
+                shipped.add(
+                    SpeciesSupplement(species_id=species.id, topic=topic, **_shipped(values)), key
                 )
                 added += 1
                 continue
@@ -1443,7 +1562,11 @@ def _photo_values(code: str, row: dict[str, Any], photos: Path) -> dict[str, str
 
 
 def _apply_species_photos(
-    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed, photos: Path
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, dict[str, Any]] | None,
+    dismissed: Dismissed,
+    photos: Path,
 ) -> int:
     """Put the shipped picture and its credit on each shipped species.
 
@@ -1453,7 +1576,7 @@ def _apply_species_photos(
     """
     updated = 0
     for code, row in (data or {}).items():
-        species = _species_for(session, code, dismissed, "species photo")
+        species = _species_for(shipped, code, dismissed, "species photo")
         if species is None or species.source is not RecordSource.BUILTIN:
             continue
         values = _photo_values(code, row, photos)
@@ -1465,14 +1588,18 @@ def _apply_species_photos(
 
 
 def _apply_plant_photos(
-    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed, photos: Path
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, dict[str, Any]] | None,
+    dismissed: Dismissed,
+    photos: Path,
 ) -> int:
     """Put the shipped picture and its credit on each shipped plant, as on a species."""
     updated = 0
     for code, row in (data or {}).items():
         if (DISMISSED_PLANT, code) in dismissed:
             continue
-        plant = session.scalar(select(Plant).where(Plant.code == code))
+        plant = shipped.get(Plant, code)
         if plant is None:
             message = f"The plant photo seed names an unknown plant: {code}"
             raise SeedError(message)
@@ -1487,14 +1614,18 @@ def _apply_plant_photos(
 
 
 def _apply_feeder_photos(
-    session: Session, data: dict[str, dict[str, Any]] | None, dismissed: Dismissed, photos: Path
+    session: Session,
+    shipped: _Shipped,
+    data: dict[str, dict[str, Any]] | None,
+    dismissed: Dismissed,
+    photos: Path,
 ) -> int:
     """Put the shipped picture and its credit on each shipped feeder species, as on a species."""
     updated = 0
     for code, row in (data or {}).items():
         if (DISMISSED_FEEDER, code) in dismissed:
             continue
-        feeder = session.scalar(select(FeederSpecies).where(FeederSpecies.code == code))
+        feeder = shipped.get(FeederSpecies, code)
         if feeder is None:
             message = f"The feeder photo seed names an unknown feeder species: {code}"
             raise SeedError(message)
@@ -1511,11 +1642,30 @@ def _apply_feeder_photos(
     return updated
 
 
+def _check(directory: Path, names: list[str]) -> None:
+    """Refuse a catalogue whose keys are missing, malformed, repeated or dangling.
+
+    Read before anything is written, so a broken edition changes nothing. A
+    file the list names but the folder lacks is left to the reader, which says
+    so in its own words.
+    """
+    data: dict[str, Any] = {}
+    for name in names:
+        path = directory / name
+        if path.is_file():
+            data[name] = _parsed(str(path), path.stat().st_mtime_ns)
+    found = problems(data)
+    if found:
+        raise SeedError(summary(found))
+
+
 def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     """Apply the shipped reference data; running it twice changes nothing.
 
     The shipped catalogue is checked against its manifest first: a folder that
     does not hold what the manifest lists is refused before anything is written.
+    Then its keys are checked, and every row is found by its key: the order of
+    the files and of the records in them means nothing.
     """
     if directory is None:
         try:
@@ -1523,58 +1673,64 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         except CatalogueError as error:
             raise SeedError(str(error)) from error
         edition = catalogue.version
+        names = list(catalogue.data)
     else:
         edition = "local"
+        names = sorted(path.name for path in directory.glob("*.yaml"))
     source = directory or SEED_DIR
+    _check(source, names)
     gone = _dismissed(session)
-    species_added, species_updated = _apply_species(session, _read(SPECIES_FILE, source), gone)
-    genes_added, genes_updated = _apply_genes(session, _read(GENES_FILE, source), gone)
-    combos_added = _apply_named_combos(session, _read(NAMED_COMBOS_FILE, source), gone)
+    shipped = _Shipped(session)
+    species_added, species_updated = _apply_species(
+        session, shipped, _read(SPECIES_FILE, source), gone
+    )
+    genes_added, genes_updated = _apply_genes(session, shipped, _read(GENES_FILE, source), gone)
+    combos_added = _apply_named_combos(session, shipped, _read(NAMED_COMBOS_FILE, source), gone)
     rules_added, rules_updated = _apply_housing_rules(
-        session, _read(HOUSING_RULES_FILE, source), gone
+        session, shipped, _read(HOUSING_RULES_FILE, source), gone
     )
     feeders_added, feeders_updated = _apply_feeder_species(
-        session, _read(FEEDER_SPECIES_FILE, source), gone
+        session, shipped, _read(FEEDER_SPECIES_FILE, source), gone
     )
     items_added, items_updated = _apply_feeder_items(
-        session, _read(FEEDER_ITEMS_FILE, source), gone
+        session, shipped, _read(FEEDER_ITEMS_FILE, source), gone
     )
-    climate_added = _apply_climate_targets(session, _read(CLIMATE_FILE, source), gone)
-    diet_added, diet_updated = _apply_species_diet(session, _read(DIET_FILE, source), gone)
+    climate_added = _apply_climate_targets(session, shipped, _read(CLIMATE_FILE, source), gone)
+    diet_added, diet_updated = _apply_species_diet(session, shipped, _read(DIET_FILE, source), gone)
     substrates_added, substrates_updated = _apply_substrates(
-        session, _read(SUBSTRATES_FILE, source), gone, PICTURES_DIR
+        session, shipped, _read(SUBSTRATES_FILE, source), gone, PICTURES_DIR
     )
     components_added, components_updated = _apply_components(
-        session, _read(COMPONENTS_FILE, source), PICTURES_DIR
+        session, shipped, _read(COMPONENTS_FILE, source), PICTURES_DIR
     )
-    mixes_added, mixes_updated = _apply_mixes(session, _read(MIXES_FILE, source), gone)
+    mixes_added, mixes_updated = _apply_mixes(session, shipped, _read(MIXES_FILE, source), gone)
     bedding_added, bedding_updated = _apply_species_bedding(
-        session, _read(BEDDING_FILE, source), gone
+        session, shipped, _read(BEDDING_FILE, source), gone
     )
     products_added, products_updated = _apply_products(
-        session, _read(PRODUCTS_FILE, source), gone, PRODUCT_PICTURES_DIR
+        session, shipped, _read(PRODUCTS_FILE, source), gone, PRODUCT_PICTURES_DIR
     )
     ratings_added, ratings_updated = _apply_species_substrates(
-        session, _read(SPECIES_SUBSTRATE_FILE, source), gone
+        session, shipped, _read(SPECIES_SUBSTRATE_FILE, source), gone
     )
-    plants_added, plants_updated = _apply_plants(session, _read(PLANTS_FILE, source), gone)
+    plants_added, plants_updated = _apply_plants(session, shipped, _read(PLANTS_FILE, source), gone)
     verdicts_added, verdicts_updated = _apply_species_plants(
-        session, _read(SPECIES_PLANT_FILE, source), gone
+        session, shipped, _read(SPECIES_PLANT_FILE, source), gone
     )
     supplements_added, supplements_updated = _apply_species_supplements(
-        session, _read(SUPPLEMENT_FILE, source), gone
+        session, shipped, _read(SUPPLEMENT_FILE, source), gone
     )
     photos_updated = _apply_species_photos(
-        session, _read(SPECIES_PHOTOS_FILE, source), gone, PHOTOS_DIR
+        session, shipped, _read(SPECIES_PHOTOS_FILE, source), gone, PHOTOS_DIR
     )
     photos_updated += _apply_plant_photos(
-        session, _read(PLANT_PHOTOS_FILE, source), gone, PLANT_PHOTOS_DIR
+        session, shipped, _read(PLANT_PHOTOS_FILE, source), gone, PLANT_PHOTOS_DIR
     )
     photos_updated += _apply_feeder_photos(
-        session, _read(FEEDER_PHOTOS_FILE, source), gone, FEEDER_PHOTOS_DIR
+        session, shipped, _read(FEEDER_PHOTOS_FILE, source), gone, FEEDER_PHOTOS_DIR
     )
     lines_added, lines_updated, pairs_added, pairs_updated = _apply_gene_lines(
-        session, _read(GENE_LINES_FILE, source), gone
+        session, shipped, _read(GENE_LINES_FILE, source), gone
     )
 
     report = SeedReport(

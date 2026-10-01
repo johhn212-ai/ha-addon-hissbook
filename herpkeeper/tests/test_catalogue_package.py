@@ -94,9 +94,9 @@ def test_the_seed_reads_its_data_and_pictures_from_the_catalogue() -> None:
 
 def test_a_format_the_add_on_does_not_know_is_refused(tmp_path: Path) -> None:
     root = _copy(tmp_path)
-    _rewrite(root, format=2)
+    _rewrite(root, format=1)
 
-    with pytest.raises(CatalogueError, match="format 2"):
+    with pytest.raises(CatalogueError, match="format 1"):
         read_manifest(root)
 
 
@@ -179,7 +179,9 @@ def test_the_bundle_carries_the_whole_catalogue(tmp_path: Path) -> None:
     assert document["manifest"]["version"] == manifest.version
     assert document["manifest"]["data"] == [Path(name).stem for name in manifest.data]
     species = yaml.safe_load((DATA_DIR / "species.yaml").read_text(encoding="utf-8"))
-    assert document["data"]["species"] == json.loads(json.dumps(species, default=str))
+    # Each record as the file has it, and its key besides.
+    keyed = [{**row, "key": row["code"]} for row in species]
+    assert document["data"]["species"] == json.loads(json.dumps(keyed, default=str))
 
 
 def test_the_same_catalogue_gives_the_same_bundle(tmp_path: Path) -> None:

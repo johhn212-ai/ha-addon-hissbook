@@ -24,10 +24,10 @@ from typing import Any, Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.enums import RecordSource, SpeciesGroup, SupplementAdvice, SupplementTopic
+from app.enums import SpeciesGroup, SupplementAdvice, SupplementTopic
 from app.i18n import N_, collation_key, gettext, local_text
 from app.models import Species, SpeciesSupplement, SupplementProduct
-from app.seeding import DISMISSED_PRODUCT, PRODUCT_TEXTS, dismiss
+from app.seeding import PRODUCT_TEXTS, dismiss
 from app.species_forms import (
     CODE_PATTERN,
     ERROR_CODE_SHAPE,
@@ -149,8 +149,7 @@ def card_of(session: Session, product: SupplementProduct) -> Card:
 
 def delete(session: Session, product: SupplementProduct) -> None:
     """Take a card away; a shipped one is remembered as taken away."""
-    if product.source is RecordSource.BUILTIN:
-        dismiss(session, DISMISSED_PRODUCT, product.code)
+    dismiss(session, product)
     session.delete(product)
     session.flush()
 

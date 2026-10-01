@@ -7,124 +7,158 @@
 # genes are sold under one name (the axanthics, each a locus of its own), a
 # pairing is checked for whether the two animals are of lines that can make a
 # visual.
+#
+# `code` is the gene's key within its species and never changes once shipped;
+# the name may be corrected freely. Other files name a gene by its code.
 python_regius:
   # Recessive
-  - name: Desert Ghost
+  - code: desert_ghost
+    name: Desert Ghost
     abbrev: DG
     inheritance: recessive
     line_group: desert_ghost
-  - name: Clown
+  - code: clown
+    name: Clown
     abbrev: Clown
     inheritance: recessive
     complex: clown
-  - name: Cryptic
+  - code: cryptic
+    name: Cryptic
     abbrev: Cryptic
     inheritance: recessive
     complex: clown
-  - name: Piebald
+  - code: piebald
+    name: Piebald
     abbrev: Pied
     inheritance: recessive
-  - name: Hypo
+  - code: hypo
+    name: Hypo
     abbrev: Hypo
     inheritance: recessive
-  - name: Albino
+  - code: albino
+    name: Albino
     abbrev: Albino
     inheritance: recessive
-  - name: Lavender Albino
+  - code: lavender_albino
+    name: Lavender Albino
     abbrev: Lav
     inheritance: recessive
-  - name: Ultramel
+  - code: ultramel
+    name: Ultramel
     abbrev: Ultramel
     inheritance: recessive
-  - name: Axanthic (VPI)
+  - code: axanthic_vpi
+    name: Axanthic (VPI)
     abbrev: Ax VPI
     inheritance: recessive
     line_group: axanthic
-  - name: Axanthic (TSK)
+  - code: axanthic_tsk
+    name: Axanthic (TSK)
     abbrev: Ax TSK
     inheritance: recessive
     line_group: axanthic
 
   # Incomplete dominant
-  - name: Pastel
+  - code: pastel
+    name: Pastel
     abbrev: Pastel
     inheritance: incdom
-  - name: Lesser
+  - code: lesser
+    name: Lesser
     abbrev: Lesser
     inheritance: incdom
     complex: bel
-  - name: Mojave
+  - code: mojave
+    name: Mojave
     abbrev: Mojave
     inheritance: incdom
     complex: bel
-  - name: Butter
+  - code: butter
+    name: Butter
     abbrev: Butter
     inheritance: incdom
     complex: bel
-  - name: Russo
+  - code: russo
+    name: Russo
     abbrev: Russo
     inheritance: incdom
     complex: bel
-  - name: Enchi
+  - code: enchi
+    name: Enchi
     abbrev: Enchi
     inheritance: incdom
     complex: 8ball
-  - name: Cinnamon
+  - code: cinnamon
+    name: Cinnamon
     abbrev: Cinny
     inheritance: incdom
     complex: 8ball
-  - name: Black Pastel
+  - code: black_pastel
+    name: Black Pastel
     abbrev: BP
     inheritance: incdom
     complex: 8ball
-  - name: GHI
+  - code: ghi
+    name: GHI
     abbrev: GHI
     inheritance: incdom
-  - name: Orange Dream
+  - code: orange_dream
+    name: Orange Dream
     abbrev: OD
     inheritance: incdom
-  - name: Redstripe
+  - code: redstripe
+    name: Redstripe
     abbrev: Redstripe
     inheritance: incdom
-  - name: Copper
+  - code: copper
+    name: Copper
     abbrev: Copper
     inheritance: incdom
-  - name: Mahogany
+  - code: mahogany
+    name: Mahogany
     abbrev: Mahogany
     inheritance: incdom
-  - name: Yellow Belly
+  - code: yellow_belly
+    name: Yellow Belly
     abbrev: YB
     inheritance: incdom
     complex: superstripe
-  - name: Gravel
+  - code: gravel
+    name: Gravel
     abbrev: Gravel
     inheritance: incdom
     complex: superstripe
-  - name: Black Head
+  - code: black_head
+    name: Black Head
     abbrev: BH
     inheritance: incdom
     complex: spider
-  - name: Spotnose
+  - code: spotnose
+    name: Spotnose
     abbrev: Spotnose
     inheritance: incdom
     complex: spider
-  - name: Chocolate
+  - code: chocolate
+    name: Chocolate
     abbrev: Choc
     inheritance: incdom
     complex: spider
-  - name: Sable
+  - code: sable
+    name: Sable
     abbrev: Sable
     inheritance: incdom
     complex: spider
     super_wobble: true
-  - name: Hidden Gene Woma
+  - code: hidden_gene_woma
+    name: Hidden Gene Woma
     abbrev: HGW
     inheritance: incdom
     complex: woma
     warning:
       en: Neurological wobble is reported in this complex, more often in combinations.
       cs: U tohoto komplexu se popisuje neurologický wobble, častěji v kombinacích.
-  - name: Powerball
+  - code: powerball
+    name: Powerball
     abbrev: Powerball
     inheritance: incdom
     complex: woma
@@ -134,43 +168,51 @@ python_regius:
       cs: U tohoto komplexu se popisuje neurologický wobble, častěji v kombinacích.
 
   # Dominant
-  - name: Pinstripe
+  - code: pinstripe
+    name: Pinstripe
     abbrev: Pinstripe
     inheritance: dom
-  - name: Confusion
+  - code: confusion
+    name: Confusion
     abbrev: Confusion
     inheritance: dom
-  - name: Spider
+  - code: spider
+    name: Spider
     abbrev: Spider
     inheritance: dom
     complex: spider
     wobble: true
-  - name: Champagne
+  - code: champagne
+    name: Champagne
     abbrev: Champagne
     inheritance: dom
     complex: spider
     wobble: true
-  - name: Woma
+  - code: woma
+    name: Woma
     abbrev: Woma
     inheritance: dom
     complex: woma
     warning:
       en: Neurological wobble is reported in this complex, more often in combinations.
       cs: U tohoto komplexu se popisuje neurologický wobble, častěji v kombinacích.
-  - name: Desert
+  - code: desert
+    name: Desert
     abbrev: Desert
     inheritance: dom
     warning:
       en: Females of this morph are widely reported to be infertile; do not breed them.
       cs: Samice tohoto morfu bývají neplodné, nedoporučuje se je zapouštět.
 
-  # Recessive, added in catalogue 1.2.0. Appended, so that the genes already
-  # in a keeper's database keep the order they were seeded in.
-  - name: Axanthic (MJ)
+  # Recessive, added in catalogue 1.2.0. Where a gene stands in the file means
+  # nothing: the seed finds it by its code (catalogue 2.0.0).
+  - code: axanthic_mj
+    name: Axanthic (MJ)
     abbrev: Ax MJ
     inheritance: recessive
     line_group: axanthic
-  - name: Axanthic (Jolliff)
+  - code: axanthic_jolliff
+    name: Axanthic (Jolliff)
     abbrev: Ax Jolliff
     inheritance: recessive
     line_group: axanthic

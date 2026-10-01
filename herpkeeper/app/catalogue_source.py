@@ -10,6 +10,10 @@ The manifest says what the folder holds. It is checked when it is read: a
 format this code does not know, a data file the manifest names that is not
 there, or one that is there but not named, is refused rather than half read.
 A catalogue that loads half its files is worse than one that does not load.
+
+The data is checked as well, for its keys (app/catalogue_keys.py): every
+record has one, spelled as a key may be and given once, and every key a record
+names belongs to a record that is there.
 """
 
 from __future__ import annotations
@@ -22,13 +26,16 @@ from typing import Any, Final
 
 import yaml
 
+from app import catalogue_keys
+
 # The folder beside app/, both in the repository and in the image.
 CATALOGUE_DIR: Final[Path] = Path(__file__).resolve().parent.parent / "catalogue"
 MANIFEST_FILE: Final[str] = "catalogue.yaml"
 DATA_DIR: Final[Path] = CATALOGUE_DIR / "data"
 ASSETS_DIR: Final[Path] = CATALOGUE_DIR / "assets"
-# The layouts of the catalogue this code can read.
-FORMATS: Final[frozenset[int]] = frozenset({1})
+# The layouts of the catalogue this code can read. Format 2 names every record
+# by a key and refers to other records by theirs.
+FORMATS: Final[frozenset[int]] = frozenset({2})
 ASSET_KINDS: Final[tuple[str, ...]] = ("species", "plants", "feeders", "substrates", "supplements")
 VERSION_PATTERN: Final[re.Pattern[str]] = re.compile(r"^\d+\.\d+\.\d+$")
 
@@ -129,6 +136,31 @@ def read_manifest(root: Path = CATALOGUE_DIR) -> Manifest:
     )
 
 
+def read_data(found: Manifest, root: Path = CATALOGUE_DIR) -> dict[str, Any]:
+    """Return every data file the manifest lists, parsed, by file name."""
+    data: dict[str, Any] = {}
+    for name in found.data:
+        path = root / "data" / name
+        try:
+            data[name] = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError) as error:
+            message = f"The catalogue data cannot be read: {path}"
+            raise CatalogueError(message) from error
+    return data
+
+
+def validate(root: Path = CATALOGUE_DIR) -> catalogue_keys.Catalogue:
+    """Read a catalogue and refuse it if a key is missing, malformed, repeated or dangling.
+
+    Each problem names the file and the record, so whoever edits the files can
+    find it; all of them are reported at once.
+    """
+    found = catalogue_keys.read(read_data(read_manifest(root), root))
+    if found.problems:
+        raise CatalogueError(catalogue_keys.summary(found.problems))
+    return found
+
+
 @functools.cache
 def manifest() -> Manifest:
     """Return the manifest of the catalogue the add-on ships, read once."""
@@ -150,6 +182,8 @@ __all__ = [
     "CatalogueError",
     "Manifest",
     "manifest",
+    "read_data",
     "read_manifest",
+    "validate",
     "version",
 ]

@@ -56,7 +56,7 @@ from app.models import (
     SpeciesDiet,
     StockMovement,
 )
-from app.seeding import DISMISSED_DIET, diet_key, dismiss
+from app.seeding import dismiss
 
 ROLES: Final[tuple[DietRole, ...]] = tuple(DietRole)
 GROUPS: Final[tuple[FoodGroup, ...]] = tuple(FoodGroup)
@@ -433,8 +433,7 @@ def save_diet(session: Session, species: Species, form: DietForm, language: str)
         if entry.role is None:
             if line is None:
                 continue
-            if line.source is RecordSource.BUILTIN:
-                dismiss(session, DISMISSED_DIET, diet_key(species.code, entry.group))
+            dismiss(session, line)
             session.delete(line)
             changed += 1
             continue

@@ -264,7 +264,7 @@ def _first(rows: list[dict[str, Any]]) -> dict[str, Any]:
         (
             MIXES_FILE,
             lambda rows: _first(rows)["parts"][0].update(component="gravel"),
-            "unknown component",
+            "unknown substrate_component gravel",
         ),
         (MIXES_FILE, lambda rows: _first(rows)["parts"][0].update(share=[80, 90]), "cannot add up"),
         (
@@ -277,14 +277,22 @@ def _first(rows: list[dict[str, Any]]) -> dict[str, Any]:
             lambda rows: _first(rows).update(parts=_first(rows)["parts"][:1]),
             "fewer than two components",
         ),
-        (MIXES_FILE, lambda rows: _first(rows)["parts"].append(_first(rows)["parts"][0]), "twice"),
+        (
+            MIXES_FILE,
+            lambda rows: _first(rows)["parts"].append(_first(rows)["parts"][0]),
+            "duplicate substrate_mix_part key",
+        ),
         (
             MIXES_FILE,
             lambda rows: _first(rows).update(depth_cm=[15, 10]),
             "depth that makes no sense",
         ),
         (MIXES_FILE, lambda rows: _first(rows).update(depth_cm=["deep", 10]), "not two numbers"),
-        (BEDDING_FILE, lambda rows: rows["pogona_vitticeps"].update(mix="beach"), "unknown mix"),
+        (
+            BEDDING_FILE,
+            lambda rows: rows["pogona_vitticeps"].update(mix="beach"),
+            "unknown substrate_mix beach",
+        ),
         (
             BEDDING_FILE,
             lambda rows: rows["pogona_vitticeps"].update(sources=[]),

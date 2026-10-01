@@ -2,32 +2,34 @@
 # twice is the super form of that gene. Supers that are not viable, such as
 # super Spider and super Champagne, are deliberately absent; the calculator
 # will need its own handling for those rather than a name.
+#
+# Genes are named by their codes in genes.yaml.
 python_regius:
-  - genes: [Lesser, Mojave]
+  - genes: [lesser, mojave]
     name: BEL
-  - genes: [Lesser, Butter]
+  - genes: [lesser, butter]
     name: BEL
-  - genes: [Lesser, Russo]
+  - genes: [lesser, russo]
     name: BEL
-  - genes: [Mojave, Butter]
+  - genes: [mojave, butter]
     name: BEL
-  - genes: [Mojave, Russo]
+  - genes: [mojave, russo]
     name: BEL
-  - genes: [Butter, Russo]
+  - genes: [butter, russo]
     name: BEL
-  - genes: [Lesser, Lesser]
+  - genes: [lesser, lesser]
     name: Super Lesser
-  - genes: [Mojave, Mojave]
+  - genes: [mojave, mojave]
     name: Super Mojave
-  - genes: [Yellow Belly, Yellow Belly]
+  - genes: [yellow_belly, yellow_belly]
     name: Ivory
-  - genes: [Yellow Belly, Gravel]
+  - genes: [yellow_belly, gravel]
     name: Highway
-  - genes: [Gravel, Gravel]
+  - genes: [gravel, gravel]
     name: Super Gravel
-  - genes: [Cinnamon, Black Pastel]
+  - genes: [cinnamon, black_pastel]
     name: Super Cinnamon
-  - genes: [Enchi, Enchi]
+  - genes: [enchi, enchi]
     name: Super Enchi
-  - genes: [Pastel, Pastel]
+  - genes: [pastel, pastel]
     name: Super Pastel
