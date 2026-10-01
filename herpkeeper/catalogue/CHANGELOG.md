@@ -1,5 +1,28 @@
 # Changelog of the catalogue
 
+## 3.1.2
+
+**Česky**
+
+- Druhý zdroj (World of Ball Pythons, stejná dědičnost) pro **Desert Ghost,
+  Cinnamon, Enchi a Trick**. Jednozdrojových genů je 86.
+- Znovu ověřené rozdíly: World of Ball Pythons uvádí jinou dědičnost u 11 genů
+  (Acid, Cafe, Calico, KRG, Leopard, Nyala, Red Gene, Redhead, Shrapnel,
+  Stranger, Web) a zůstává hodnota Morphpedie. U Enchi a Trick se shodují,
+  dřívější rozpor byl omyl. U většiny ostatních jednozdrojových genů má World
+  of Ball Pythons dědičnost „N/A“ nebo stránku nemá.
+
+**English**
+
+- A second source (World of Ball Pythons, the same inheritance) for **Desert
+  Ghost, Cinnamon, Enchi and Trick**. 86 genes now stand on one source.
+- The differences, checked again: World of Ball Pythons gives another
+  inheritance for 11 genes (Acid, Cafe, Calico, KRG, Leopard, Nyala, Red Gene,
+  Redhead, Shrapnel, Stranger, Web), and Morphpedia's value stays. For Enchi
+  and Trick they agree; the earlier disagreement was a mistake. For most other
+  single-source genes, World of Ball Pythons gives the inheritance as "N/A" or
+  has no page.
+
 ## 3.1.1
 
 **Česky**
