@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.0.72
+
+**Česky**
+
+- **Linie genu: Desert Ghost a axanthic.** Pod jedním jménem se prodává víc
+  kmenů. U genu zvířete je nově políčko **Linie** (Bell, Enhancer, NERD) a
+  **Linie ověřená** (test DNA nebo papíry od chovatele). Katalog 1.2.0 zná,
+  které dvojice linií chovatelé uvádějí jako jeden gen; dvojice, která
+  v katalogu není, se bere jako neznámo, že jsou slučitelné.
+- **Kalkulátor.** Dvě linie, o nichž není známo, že jsou jeden gen, počítá
+  jako dva geny: dvě vizuální zvířata různých linií dají dvojité hety a žádný
+  vizuál. Nezapsaná linie lokus nerozdělí, výpočet zůstává jako dřív a
+  kalkulátor k tomu napíše varování. Totéž je vidět na stránce páru; pár,
+  u něhož je něco sporné, se po založení otevře na výčtu pochybností a na
+  přehledu sezóny má „!“.
+- **Axanthic.** VPI, TSK, MJ a Jolliff jsou čtyři samostatné geny (přibyly MJ
+  a Jolliff). Když rodiče nesou dva různé, pár se o tom dozví.
+- Poctivě k důkazům: genetika Desert Ghost je mezi chovateli sporná a žádná
+  dvojice linií není prokázaná testem; kalkulátor proto při nezapsané nebo
+  neověřené linii varuje, místo aby tvrdil jistotu.
+- Schéma: migrace 0017 (`gene_line`, `gene_line_compatible`,
+  `gene.line_group`, `animal_gene.line_id` a `line_verified`). Data zvířat
+  zůstávají, zpět jde migrace vrátit.
+
+**English**
+
+- **Lines of a gene: Desert Ghost and axanthic.** One name is sold for more
+  than one strain. An animal's gene now has a **Line** (Bell, Enhancer,
+  NERD) and **Line verified** (a DNA test or the breeder's paperwork). The
+  1.2.0 catalogue knows which pairs of lines breeders report as one gene; a
+  pair that is not in the catalogue is taken as not known to be compatible.
+- **The calculator.** Two lines that are not known to be one gene are
+  counted as two genes: two visual animals of different lines give double
+  hets and no visual. A line that is not recorded does not split the locus,
+  so the result stays as before, and the calculator says so in a warning.
+  The same shows on a pair's page; a pair with something in doubt opens on
+  the list of what is in doubt after it is created and is marked "!" in the
+  season.
+- **Axanthic.** VPI, TSK, MJ and Jolliff are four separate genes (MJ and
+  Jolliff are new). When the parents carry two different ones, the pair is
+  told so.
+- Honest about the evidence: the genetics of Desert Ghost is disputed among
+  breeders and no pair of lines is proved by a test, so the calculator
+  warns about an unrecorded or unverified line instead of claiming certainty.
+- Schema: migration 0017 (`gene_line`, `gene_line_compatible`,
+  `gene.line_group`, `animal_gene.line_id` and `line_verified`). Animal data
+  stays, and the migration can be taken back.
+
 ## 0.0.71
 
 **Česky**

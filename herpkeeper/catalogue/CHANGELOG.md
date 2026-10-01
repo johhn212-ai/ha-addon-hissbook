@@ -1,5 +1,21 @@
 # Changelog of the catalogue
 
+## 1.2.0
+
+**Česky**
+
+- **Linie genu.** Nový soubor `gene_lines.yaml`: linie Desert Ghostu (Bell, Enhancer, NERD) a dvojice linií, které jsou podle chovatelů slučitelné, každá s mírou jistoty a se zdroji. Dvojice, která v souboru není, se bere za neslučitelnou, dokud ji někdo nedokáže.
+- Gen má nové pole `line_group`: společný název, pod kterým se prodává víc genů nebo linií. Mají ho Desert Ghost a všechny axanthicy.
+- **Dva nové geny:** Axanthic (MJ) a Axanthic (Jolliff). Každá linie axanthicu je gen na vlastním lokusu, křížení dvou linií dává jen dvojité hety. Black Axanthic není linie navíc: podle Morphpedie (RGI, 2024) je to týž gen jako TSK.
+- Sahara je samostatný recesiv, ne linie Desert Ghostu; jeho vztah k DG je sporný, a proto tu není.
+
+**English**
+
+- **Lines of a gene.** A new file, `gene_lines.yaml`: the lines of Desert Ghost (Bell, Enhancer, NERD) and the pairs of lines that breeders report as compatible, each with how firmly it is backed and where it was read. A pair that is not in the file is taken as incompatible until somebody proves otherwise.
+- A gene has a new field, `line_group`: the name several genes or lines are sold under. Desert Ghost and every axanthic have it.
+- **Two new genes:** Axanthic (MJ) and Axanthic (Jolliff). Each axanthic line is a gene on a locus of its own, and crossing two lines gives only double hets. Black Axanthic is not an extra line: according to Morphpedia (RGI, 2024) it is the same gene as TSK.
+- Sahara is a recessive of its own, not a line of Desert Ghost; its relation to DG is disputed, which is why it is not here.
+
 ## 1.1.0
 
 **Česky**

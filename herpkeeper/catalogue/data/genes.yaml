@@ -1,11 +1,18 @@
 # Ball python genes. `complex` groups genes that sit on the same locus, so the
 # calculator treats them as alleles of one another. Genes without a complex are
 # on a locus of their own.
+#
+# `line_group` is the hobby name that several genes or lines go by. Where one
+# gene covers several lines (Desert Ghost, see gene_lines.yaml) or several
+# genes are sold under one name (the axanthics, each a locus of its own), a
+# pairing is checked for whether the two animals are of lines that can make a
+# visual.
 python_regius:
   # Recessive
   - name: Desert Ghost
     abbrev: DG
     inheritance: recessive
+    line_group: desert_ghost
   - name: Clown
     abbrev: Clown
     inheritance: recessive
@@ -32,9 +39,11 @@ python_regius:
   - name: Axanthic (VPI)
     abbrev: Ax VPI
     inheritance: recessive
+    line_group: axanthic
   - name: Axanthic (TSK)
     abbrev: Ax TSK
     inheritance: recessive
+    line_group: axanthic
 
   # Incomplete dominant
   - name: Pastel
@@ -154,3 +163,14 @@ python_regius:
     warning:
       en: Females of this morph are widely reported to be infertile; do not breed them.
       cs: Samice tohoto morfu bývají neplodné, nedoporučuje se je zapouštět.
+
+  # Recessive, added in catalogue 1.2.0. Appended, so that the genes already
+  # in a keeper's database keep the order they were seeded in.
+  - name: Axanthic (MJ)
+    abbrev: Ax MJ
+    inheritance: recessive
+    line_group: axanthic
+  - name: Axanthic (Jolliff)
+    abbrev: Ax Jolliff
+    inheritance: recessive
+    line_group: axanthic

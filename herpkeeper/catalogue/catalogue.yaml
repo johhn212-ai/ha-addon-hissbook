@@ -10,7 +10,7 @@
 # not know rather than guess at it.
 
 name: herpkeeper-catalogue
-version: 1.1.0
+version: 1.2.0
 format: 1
 license: Apache-2.0
 languages: [cs, en]
@@ -37,6 +37,7 @@ data:
   - species_photos.yaml
   - plant_photos.yaml
   - feeder_photos.yaml
+  - gene_lines.yaml
 # The pictures the data names, by kind. Each folder lists its authors and
 # licences in its own ATTRIBUTION.md (drawings: README.md).
 assets:

@@ -1,0 +1,69 @@
+# Lines of a gene, and which of them are the same locus.
+#
+# The hobby sells Desert Ghost as one gene, although it came out of several
+# breeding projects. Whether a Bell animal and an NERD animal can make a visual
+# between them is not a matter of looks, and nobody has measured it: this is
+# what breeders report, with how firmly and where it was read. A pair of lines
+# that is not listed is not known to be compatible.
+#
+# The axanthics are not here. Each of their lines is a gene of its own (see
+# genes.yaml), which is the same thing said the other way round: they are known
+# to be different loci.
+#
+# What this does not settle is what Desert Ghost is. Breeders and a laboratory
+# disagree on whether it is one gene or several (DgC alone, or DGa and DGb
+# together), and neither claim is peer reviewed. A line says where an animal
+# came from, not what it carries.
+python_regius:
+  lines:
+    - gene: Desert Ghost
+      name: Bell
+      note:
+        en: The original line, produced by Reptile Industries (Mark and Kim Bell) in 2003.
+        cs: Původní linie, kterou v roce 2003 vyprodukoval Reptile Industries (Mark a Kim Bell).
+      sources:
+        - title: "Morphpedia: Desert Ghost"
+          url: https://www.morphmarket.com/morphpedia/ball-pythons/desert-ghost/
+    - gene: Desert Ghost
+      name: Enhancer
+      note:
+        en: >-
+          Produced by Selectively Bred Serpents and RegiusCo in 2004. Sold as a strain of its
+          own, because it looks and ages differently; its breeders crossed it with Desert Ghost
+          in 2012 to show the two are compatible.
+        cs: >-
+          Vyprodukovali ji Selectively Bred Serpents a RegiusCo v roce 2004. Prodává se jako
+          vlastní kmen, protože vypadá a stárne jinak; její původci ji v roce 2012 zkřížili
+          s Desert Ghostem, aby ukázali, že jsou kompatibilní.
+      sources:
+        - title: "Morphpedia: Enhancer"
+          url: https://www.morphmarket.com/morphpedia/ball-pythons/enhancer/
+    - gene: Desert Ghost
+      name: NERD
+      note:
+        en: Known as the NERD line. The sources read give no year or producer.
+        cs: Známá jako linie NERD. Přečtené zdroje neuvádějí rok ani původce.
+      sources:
+        - title: "MorphMarket community: NERD line Desert Ghost"
+          url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143
+  compatible:
+    - gene: Desert Ghost
+      lines: [Bell, Enhancer]
+      confidence: medium
+      sources:
+        - title: "Morphpedia: Enhancer"
+          url: https://www.morphmarket.com/morphpedia/ball-pythons/enhancer/
+        - title: "MorphMarket community: NERD line Desert Ghost"
+          url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143
+    - gene: Desert Ghost
+      lines: [Bell, NERD]
+      confidence: low
+      sources:
+        - title: "MorphMarket community: NERD line Desert Ghost"
+          url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143
+    - gene: Desert Ghost
+      lines: [Enhancer, NERD]
+      confidence: low
+      sources:
+        - title: "MorphMarket community: NERD line Desert Ghost"
+          url: https://community.morphmarket.com/t/nerd-line-desert-ghost/8143

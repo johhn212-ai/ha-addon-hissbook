@@ -1125,6 +1125,8 @@ body {
 }
 
 .inline-error.ok { border-left-color: var(--jade); }
+.inline-error.note { border-left-color: var(--sky); }
+.line-warnings { margin: 0 0 1rem; }
 
 .error { color: var(--rose); font-size: 0.8rem; font-style: normal; }
 
@@ -1155,7 +1157,7 @@ body {
 
 .gene-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 6rem auto;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 6rem minmax(0, 1fr) minmax(0, 1fr) auto;
   gap: 0.5rem;
   align-items: center;
 }

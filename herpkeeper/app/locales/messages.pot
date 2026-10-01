@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.69\n"
+"Project-Id-Version: HerpKeeper 0.0.72\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 22:39+0000\n"
+"POT-Creation-Date: 2026-10-01 15:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -199,6 +199,15 @@ msgid "An animal carries at most two genes of one complex."
 msgstr ""
 
 msgid "This gene belongs to another species."
+msgstr ""
+
+msgid "This line does not exist."
+msgstr ""
+
+msgid "This line belongs to another gene."
+msgstr ""
+
+msgid "Pick the line that is verified."
 msgstr ""
 
 #, python-brace-format
@@ -852,6 +861,75 @@ msgstr ""
 msgid "Animals bought"
 msgstr ""
 
+#, python-brace-format
+msgid ""
+"The female's {gene} is of the {female_line} line, the male's of the "
+"{male_line} line. Those lines are not known to be one gene, so no visual "
+"{gene} will hatch, only double hets. The calculator counts them as two "
+"genes."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The line of {gene} is not recorded for either parent. Lines of {gene} are"
+" not all one gene: if the two differ, no visual {gene} will hatch, only "
+"double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The line of the female's {gene} is not recorded. Lines of {gene} are not "
+"all one gene: if hers differs from the male's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The line of the male's {gene} is not recorded. Lines of {gene} are not "
+"all one gene: if his differs from the female's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Neither parent's {gene} is verified, by a DNA test or the breeder's "
+"paperwork. If the lines turn out to differ, no visual {gene} will hatch, "
+"only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The female's {gene} is not verified, by a DNA test or the breeder's "
+"paperwork. If her line differs from the male's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The male's {gene} is not verified, by a DNA test or the breeder's "
+"paperwork. If his line differs from the female's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The female carries {female_genes}, the male {male_genes}. Those are "
+"different lines sold under one name, each a gene of its own, so no visual"
+" will hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Breeders report the {first} and {second} lines of {gene} as compatible, "
+"but no test has proved it."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"One breeder reports the {first} and {second} lines of {gene} as "
+"compatible, and nobody else has confirmed it."
+msgstr ""
+
 msgid "A mix with this code already exists."
 msgstr ""
 
@@ -1445,6 +1523,18 @@ msgstr ""
 msgid "Complex"
 msgstr ""
 
+msgid "Line"
+msgstr ""
+
+msgid "not recorded"
+msgstr ""
+
+msgid "verified"
+msgstr ""
+
+msgid "not verified"
+msgstr ""
+
 msgid "Details"
 msgstr ""
 
@@ -1755,6 +1845,9 @@ msgid "Incubating"
 msgstr ""
 
 msgid "Pairings"
+msgstr ""
+
+msgid "The lines of this pair are in doubt"
 msgstr ""
 
 msgid "Nothing is paired for this season yet."
@@ -4469,7 +4562,22 @@ msgstr ""
 msgid "Probability in percent"
 msgstr ""
 
+msgid "— line unknown —"
+msgstr ""
+
+msgid "Line verified"
+msgstr ""
+
+msgid "Line not verified"
+msgstr ""
+
+msgid "Line verified (test or paperwork)"
+msgstr ""
+
 msgid "Remove this gene"
+msgstr ""
+
+msgid "Lines of the genes"
 msgstr ""
 
 msgid "File"

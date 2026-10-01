@@ -148,9 +148,9 @@
 
     <div class="gene-rows" data-gene-rows>
       {% for entry in form.genes %}
-      {{ widgets.gene_row(loop.index0, entry.gene_id, entry.zygosity.value, entry.probability) }}
+      {{ widgets.gene_row(loop.index0, entry.gene_id, entry.zygosity.value, entry.probability, entry.line_id, entry.line_verified) }}
       {% endfor %}
-      {{ widgets.gene_row(form.genes|length, none, none, none) }}
+      {{ widgets.gene_row(form.genes|length, none, none, none, none, false) }}
     </div>
 
     <button class="button ghost" type="button" data-add-gene>{{ _("Add another gene") }}</button>
@@ -163,7 +163,7 @@
 </form>
 
 <template data-gene-template>
-  {{ widgets.gene_row('__index__', none, none, none) }}
+  {{ widgets.gene_row('__index__', none, none, none, none, false) }}
 </template>
 
 <script src="{{ static('animals.js') }}" defer></script>

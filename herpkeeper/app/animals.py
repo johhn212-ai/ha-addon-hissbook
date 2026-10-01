@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.enums import AnimalStatus, Sex
 from app.forms import AnimalForm
-from app.models import Animal, AnimalGene, Enclosure, Gene, NamedCombo, Species
+from app.models import Animal, AnimalGene, Enclosure, Gene, GeneLine, NamedCombo, Species
 from app.morphs import CarriedGene, combo_lookup, compose_morph_name
 
 UID_PATTERN: Final[re.Pattern[str]] = re.compile(r"^(?P<prefix>[A-Z]+)-(?P<number>\d+)$")
@@ -75,13 +75,14 @@ def carried_genes(session: Session, animal_ids: list[int]) -> dict[int, list[Car
     if not animal_ids:
         return {}
     statement = (
-        select(AnimalGene, Gene)
+        select(AnimalGene, Gene, GeneLine)
         .join(Gene, Gene.id == AnimalGene.gene_id)
+        .outerjoin(GeneLine, GeneLine.id == AnimalGene.line_id)
         .where(AnimalGene.animal_id.in_(animal_ids))
     )
     carried: dict[int, list[CarriedGene]] = {animal_id: [] for animal_id in animal_ids}
-    for animal_gene, gene in session.execute(statement):
-        carried[animal_gene.animal_id].append(CarriedGene.of(gene, animal_gene))
+    for animal_gene, gene, line in session.execute(statement):
+        carried[animal_gene.animal_id].append(CarriedGene.of(gene, animal_gene, line))
     return carried
 
 
@@ -165,6 +166,8 @@ def _replace_genes(session: Session, animal: Animal, form: AnimalForm) -> None:
                 gene_id=entry.gene_id,
                 zygosity=entry.zygosity,
                 probability=entry.probability,
+                line_id=entry.line_id,
+                line_verified=entry.line_verified,
             )
         )
 

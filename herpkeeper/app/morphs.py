@@ -8,7 +8,7 @@ from typing import Final
 
 from app.enums import Inheritance, Zygosity
 from app.i18n import N_, gettext
-from app.models import AnimalGene, Gene, NamedCombo
+from app.models import AnimalGene, Gene, GeneLine, NamedCombo
 
 NORMAL: Final[str] = N_("Normal")
 SUPER_PREFIX: Final[str] = N_("Super {gene}")
@@ -23,16 +23,37 @@ DOMINANT_INHERITANCE: Final[frozenset[Inheritance]] = frozenset(
 
 @dataclass(frozen=True)
 class CarriedGene:
-    """One gene an animal carries, with how it carries it."""
+    """One gene an animal carries, with how it carries it.
+
+    `line` is the strain of the gene the animal is, where the keeper knows it,
+    and `line_verified` whether that is on paper or from a test rather than
+    from a price list. `label` stands in for the gene's name in an outcome of a
+    cross where one gene has been split into its lines, so that two kinds of
+    het Desert Ghost can be told apart.
+    """
 
     gene: Gene
     zygosity: Zygosity
     probability: int | None = None
+    line: GeneLine | None = None
+    line_verified: bool = False
+    label: str | None = None
 
     @classmethod
-    def of(cls, gene: Gene, animal_gene: AnimalGene) -> CarriedGene:
+    def of(cls, gene: Gene, animal_gene: AnimalGene, line: GeneLine | None = None) -> CarriedGene:
         """Build an entry from the stored rows."""
-        return cls(gene=gene, zygosity=animal_gene.zygosity, probability=animal_gene.probability)
+        return cls(
+            gene=gene,
+            zygosity=animal_gene.zygosity,
+            probability=animal_gene.probability,
+            line=line,
+            line_verified=animal_gene.line_verified,
+        )
+
+    @property
+    def name(self) -> str:
+        """The name to print: the label of a split locus, otherwise the gene's own."""
+        return self.label or self.gene.name
 
 
 def locus_of(gene: Gene) -> str:
@@ -72,16 +93,16 @@ def _recessive_parts(carried: list[CarriedGene]) -> tuple[list[str], list[str], 
     visuals: list[str] = []
     hets: list[str] = []
     possible: list[str] = []
-    for entry in sorted(carried, key=lambda item: item.gene.id):
+    for entry in sorted(carried, key=lambda item: (item.gene.id, item.name)):
         if entry.gene.inheritance is not Inheritance.RECESSIVE:
             continue
         if entry.zygosity is Zygosity.VISUAL:
-            visuals.append(entry.gene.name)
+            visuals.append(entry.name)
         elif entry.zygosity is Zygosity.HET:
-            hets.append(gettext(HET_PREFIX).format(gene=entry.gene.name))
+            hets.append(gettext(HET_PREFIX).format(gene=entry.name))
         elif entry.zygosity is Zygosity.POSSIBLE_HET:
             possible.append(
-                gettext(POSSIBLE_HET).format(percent=entry.probability, gene=entry.gene.name)
+                gettext(POSSIBLE_HET).format(percent=entry.probability, gene=entry.name)
             )
     return visuals, hets, possible
 

@@ -22,10 +22,12 @@ from dataclasses import dataclass, field
 from itertools import product
 from typing import Final
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import Inheritance, Zygosity
-from app.models import Gene, NamedCombo
+from app.lines import NO_RULES, LineRules, load_rules, split_genes
+from app.models import Gene, GeneLine, NamedCombo
 from app.morphs import CarriedGene, combo_lookup, compose_morph_name, locus_of
 
 # The wild form of a locus: not a gene, so it is given an identifier no gene has.
@@ -50,6 +52,8 @@ class Locus:
 
     key: str
     genes: dict[int, Gene] = field(default_factory=dict)
+    # Set where a gene has been split into its lines: this locus is that line's.
+    line: GeneLine | None = None
 
     @property
     def recessive(self) -> bool:
@@ -71,7 +75,16 @@ class Outcome:
         return self.probability * 100
 
 
-def _parent_alleles(carried: list[CarriedGene]) -> dict[str, dict[Alleles, float]]:
+def _locus_key(entry: CarriedGene, split: frozenset[int]) -> str:
+    """Return the locus an entry sits on, which is its line's when the gene is split."""
+    if entry.gene.id in split and entry.line is not None:
+        return f"{locus_of(entry.gene)}|line:{entry.line.id}"
+    return locus_of(entry.gene)
+
+
+def _parent_alleles(
+    carried: list[CarriedGene], split: frozenset[int]
+) -> dict[str, dict[Alleles, float]]:
     """Return, for each locus, what the parent can be holding and how likely.
 
     A possible het is the only reason a parent is not simply one genotype: it
@@ -80,7 +93,7 @@ def _parent_alleles(carried: list[CarriedGene]) -> dict[str, dict[Alleles, float
     """
     by_locus: dict[str, list[CarriedGene]] = defaultdict(list)
     for entry in carried:
-        by_locus[locus_of(entry.gene)].append(entry)
+        by_locus[_locus_key(entry, split)].append(entry)
 
     alleles: dict[str, dict[Alleles, float]] = {}
     for key, entries in by_locus.items():
@@ -194,6 +207,11 @@ def _percent(chance: float) -> int:
     return int(chance * 100 + 1e-9)
 
 
+def _label(locus: Locus, gene: Gene) -> str | None:
+    """Name a gene of a split locus by its line, so the two loci read differently."""
+    return f"{gene.name} ({locus.line.name})" if locus.line is not None else None
+
+
 def _carried_for(locus: Locus, branch: Branch) -> list[CarriedGene]:
     """Turn one branch into the genes an animal of that outcome carries."""
     first, second = branch.alleles
@@ -201,13 +219,15 @@ def _carried_for(locus: Locus, branch: Branch) -> list[CarriedGene]:
 
     if not genes:
         if branch.het_gene is not None and branch.het_chance > 0:
+            label = _label(locus, branch.het_gene)
             if branch.het_chance >= 1:
-                return [CarriedGene(gene=branch.het_gene, zygosity=Zygosity.HET)]
+                return [CarriedGene(gene=branch.het_gene, zygosity=Zygosity.HET, label=label)]
             return [
                 CarriedGene(
                     gene=branch.het_gene,
                     zygosity=Zygosity.POSSIBLE_HET,
                     probability=_percent(branch.het_chance),
+                    label=label,
                 )
             ]
         return []
@@ -215,18 +235,22 @@ def _carried_for(locus: Locus, branch: Branch) -> list[CarriedGene]:
     if locus.recessive:
         # Two copies of one gene is one visual animal, not the gene said twice.
         seen: dict[int, Gene] = {gene.id: gene for gene in genes}
-        return [CarriedGene(gene=gene, zygosity=Zygosity.VISUAL) for gene in seen.values()]
+        return [
+            CarriedGene(gene=gene, zygosity=Zygosity.VISUAL, label=_label(locus, gene))
+            for gene in seen.values()
+        ]
 
     if first == second:
         return [CarriedGene(gene=genes[0], zygosity=Zygosity.SUPER)]
     return [CarriedGene(gene=gene, zygosity=Zygosity.SINGLE) for gene in genes]
 
 
-def _loci(carried: list[CarriedGene]) -> dict[str, Locus]:
+def _loci(carried: list[CarriedGene], split: frozenset[int]) -> dict[str, Locus]:
     loci: dict[str, Locus] = {}
     for entry in carried:
-        key = locus_of(entry.gene)
-        locus = loci.setdefault(key, Locus(key=key))
+        key = _locus_key(entry, split)
+        line = entry.line if key != locus_of(entry.gene) else None
+        locus = loci.setdefault(key, Locus(key=key, line=line))
         locus.genes[entry.gene.id] = entry.gene
     return loci
 
@@ -239,15 +263,20 @@ def cross(
     mother: list[CarriedGene],
     father: list[CarriedGene],
     combos: dict[tuple[int, int], str],
+    rules: LineRules = NO_RULES,
 ) -> list[Outcome]:
     """Return what the pairing can produce, most likely first.
 
     Outcomes that read the same are added together, so one line is one thing a
-    keeper will see, and the percentages sum to a hundred.
+    keeper will see, and the percentages sum to a hundred. A gene both parents
+    carry in lines that are known and not one locus is crossed as two genes,
+    one per line: the clutch is double hets, and a table that promised a visual
+    would be the most expensive mistake this module can make.
     """
-    loci = _loci([*mother, *father])
-    mother_alleles = _parent_alleles(mother)
-    father_alleles = _parent_alleles(father)
+    split = split_genes(mother, father, rules)
+    loci = _loci([*mother, *father], split)
+    mother_alleles = _parent_alleles(mother, split)
+    father_alleles = _parent_alleles(father, split)
 
     per_locus: list[list[Branch]] = []
     keys: list[str] = []
@@ -298,11 +327,12 @@ def cross_animals(
     session: Session,
     mother: list[CarriedGene],
     father: list[CarriedGene],
+    rules: LineRules | None = None,
 ) -> list[Outcome]:
-    """Cross two animals, looking the named combinations up as it goes."""
+    """Cross two animals, looking the named combinations and the known lines up as it goes."""
 
-    combos = combo_lookup(list(session.scalars(__import__("sqlalchemy").select(NamedCombo))))
-    return cross(mother, father, combos)
+    combos = combo_lookup(list(session.scalars(select(NamedCombo))))
+    return cross(mother, father, combos, rules if rules is not None else load_rules(session))
 
 
 __all__ = ["MAX_OUTCOMES", "Outcome", "TooManyOutcomesError", "cross", "cross_animals"]

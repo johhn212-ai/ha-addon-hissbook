@@ -74,7 +74,12 @@
             {{ animals[pairing.male_id].name or animals[pairing.male_id].uid if pairing.male_id in animals else '—' }}
           </a></td>
           <td>{{ animals[pairing.female_id].name or animals[pairing.female_id].uid if pairing.female_id in animals else '—' }}</td>
-          <td><span class="chip">{{ pairing_status_label(pairing.status) }}</span></td>
+          <td>
+            <span class="chip">{{ pairing_status_label(pairing.status) }}</span>
+            {% if line_notes[pairing.id] | selectattr('is_warning') | list %}
+            <a class="warn" href="{{ path('breeding_pairing', pairing_id=pairing.id) }}" title="{{ _('The lines of this pair are in doubt') }}" aria-label="{{ _('The lines of this pair are in doubt') }}">!</a>
+            {% endif %}
+          </td>
         </tr>
         {% endfor %}
       </tbody>

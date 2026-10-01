@@ -31,7 +31,7 @@ from app.enums import AnimalStatus, HatchPrecision, Origin, SaleChannel, Sex, Zy
 from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.i18n import local_today
-from app.models import Animal, Enclosure, Event, Gene, NamedCombo, Species
+from app.models import Animal, Enclosure, Event, Gene, GeneLine, NamedCombo, Species
 from app.morphs import combo_lookup, compose_morph_name
 from app.species import sorted_by_name
 
@@ -106,6 +106,18 @@ def _genes_for(session: Session, species_id: int) -> list[Gene]:
     )
 
 
+def _lines_for(session: Session, genes: list[Gene]) -> list[GeneLine]:
+    """Return the lines of the given genes, grouped by gene."""
+    if not genes:
+        return []
+    statement = (
+        select(GeneLine)
+        .where(GeneLine.gene_id.in_([gene.id for gene in genes]))
+        .order_by(GeneLine.gene_id, GeneLine.id)
+    )
+    return list(session.scalars(statement))
+
+
 def _parents_for(session: Session, species_id: int) -> dict[str, list[Animal]]:
     statement = (
         select(Animal)
@@ -171,6 +183,8 @@ def _form_from_animal(session: Session, animal: Animal) -> AnimalForm:
                 gene_id=entry.gene.id,
                 zygosity=entry.zygosity,
                 probability=entry.probability,
+                line_id=entry.line.id if entry.line is not None else None,
+                line_verified=entry.line_verified,
             )
             for entry in carried
         ],
@@ -210,7 +224,8 @@ async def new_animal(request: Request, session: SessionDep) -> Response:
     context = {
         "form": form,
         "animal": None,
-        "genes": _genes_for(session, species_id),
+        "genes": (genes := _genes_for(session, species_id)),
+        "lines": _lines_for(session, genes),
         **_parents_for(session, species_id),
         **_reference_data(session),
     }
@@ -225,13 +240,15 @@ async def create_animal(request: Request, session: SessionDep) -> Response:
     data = await request.form()
     form = parse_animal_form(data, local_today())
     genes = {gene.id: gene for gene in _genes_for(session, form.species_id)}
-    validate_genes(form, genes)
+    lines = _lines_for(session, list(genes.values()))
+    validate_genes(form, genes, {line.id: line for line in lines})
 
     if not form.valid:
         context = {
             "form": form,
             "animal": None,
             "genes": list(genes.values()),
+            "lines": lines,
             **_parents_for(session, form.species_id),
             **_reference_data(session),
         }
@@ -335,7 +352,8 @@ async def edit_animal(request: Request, session: SessionDep, animal_id: int) -> 
     context = {
         "form": form,
         "animal": animal,
-        "genes": _genes_for(session, animal.species_id),
+        "genes": (genes := _genes_for(session, animal.species_id)),
+        "lines": _lines_for(session, genes),
         **_parents_for(session, animal.species_id),
         **_reference_data(session),
     }
@@ -354,7 +372,8 @@ async def update_animal(request: Request, session: SessionDep, animal_id: int) -
     data = await request.form()
     form = parse_animal_form(data, local_today())
     genes = {gene.id: gene for gene in _genes_for(session, form.species_id)}
-    validate_genes(form, genes)
+    lines = _lines_for(session, list(genes.values()))
+    validate_genes(form, genes, {line.id: line for line in lines})
 
     if form.version is not None and form.version != animal.version:
         raise HTTPException(status_code=HTTPStatus.CONFLICT)
@@ -364,6 +383,7 @@ async def update_animal(request: Request, session: SessionDep, animal_id: int) -
             "form": form,
             "animal": animal,
             "genes": list(genes.values()),
+            "lines": lines,
             **_parents_for(session, form.species_id),
             **_reference_data(session),
         }
