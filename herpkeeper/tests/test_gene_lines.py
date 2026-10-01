@@ -22,10 +22,11 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app import lines
 from app.db import get_engine, session_scope
 from app.enums import Confidence, RecordSource, Sex, Zygosity
 from app.genetics import cross
-from app.i18n import set_language
+from app.i18n import gettext, set_language
 from app.ingress import CSRF_COOKIE
 from app.lines import (
     NO_RULES,
@@ -837,3 +838,20 @@ def test_a_pairing_with_nothing_in_doubt_goes_back_to_the_season(
     assert response.headers["location"].startswith("/breeding")
     assert "/breeding/pairings/" not in response.headers["location"]
     assert "The lines of this pair are in doubt" not in season.text
+
+
+@pytest.mark.parametrize(
+    ("who", "expected"),
+    [
+        (lines.BOTH, "U žádného z rodičů není linie Desert Ghost ověřená"),
+        (lines.FEMALE, "Linie Desert Ghost u samice není ověřená"),
+        (lines.MALE, "Linie Desert Ghost u samce není ověřená"),
+    ],
+)
+def test_an_unverified_line_reads_as_czech(who: str, expected: str) -> None:
+    """The line is what is unverified, and Czech says so in the line's gender."""
+    set_language("cs")
+
+    said = gettext(lines._UNVERIFIED[who]).format(gene="Desert Ghost")
+
+    assert said.startswith(expected)

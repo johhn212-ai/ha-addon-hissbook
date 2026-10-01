@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.77
+
+**Česky**
+
+- Oprava češtiny u varování neověřené linie (z T44a). Místo „Desert Ghost
+  samice není ověřený“ teď stojí „Linie Desert Ghost u samice není ověřená
+  testem DNA ani papíry od chovatele“. Stejně je opravené varování u samce
+  i u obou rodičů.
+
+**English**
+
+- The Czech wording of the unverified-line warnings (from T44a) is corrected.
+  It now says that the line is what is not verified, in the line's gender.
+  The male's and the both-parents warnings are fixed the same way.
+
 ## 0.0.76
 
 **Česky**
