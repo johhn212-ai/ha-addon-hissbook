@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -12,10 +13,12 @@ from sqlalchemy.exc import IntegrityError, StatementError
 from sqlalchemy.orm import Session
 from sqlalchemy.orm.exc import StaleDataError
 
-from app.db import get_engine, session_scope
+from app.db import get_engine, reset_engine, session_scope
 from app.enums import AnimalStatus, EnclosureKind, EventType, Sex
 from app.migrate import current_revision, head_revision, upgrade_to_head
 from app.models import Animal, Enclosure, Event, Expense, Species
+from app.settings import get_settings
+from tests.conftest import ClientFactory
 
 EXPECTED_PRAGMAS = {
     "journal_mode": "wal",
@@ -53,6 +56,56 @@ def test_migration_is_idempotent(isolated_database: Path) -> None:
     upgrade_to_head()
 
     assert current_revision(get_engine()) == revision
+
+
+def _contents(path: Path) -> tuple[str, dict[str, int]]:
+    """Return a database file's revision and the number of rows in each table."""
+    with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as connection:
+        names = [
+            row[0]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+            )
+        ]
+        counts = {
+            # The names come from sqlite_master, not from outside.
+            name: connection.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0]  # noqa: S608
+            for name in names
+        }
+        (revision,) = connection.execute("SELECT version_num FROM alembic_version").fetchone()
+    return revision, counts
+
+
+def test_the_first_start_leaves_what_the_tests_start_from(
+    build_client_from_empty: ClientFactory, isolated_database: Path, template_database: Path
+) -> None:
+    """The add-on's own start brings an empty file to head and seeds it.
+
+    Most tests start from a template made once per run, and only that start
+    shows the template is the database a keeper actually gets.
+    """
+    with build_client_from_empty() as client:
+        assert client.get("/health").status_code == 200
+    reset_engine()
+
+    revision, rows = _contents(isolated_database)
+    assert rows["species"] > 0
+    assert (revision, rows) == _contents(template_database)
+
+
+def test_each_test_reaches_its_own_file(
+    isolated_database: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The tests share one engine; a new connection opens the file now configured."""
+    upgrade_to_head()
+    other = tmp_path / "other.db"
+    monkeypatch.setenv("HERPKEEPER_DATABASE_PATH", str(other))
+    get_settings.cache_clear()
+    reset_engine()
+
+    assert current_revision(get_engine()) is None
+    assert other.exists()
+    assert current_revision(get_engine()) is None
 
 
 def test_money_survives_the_round_trip(seeded_session: Session) -> None:

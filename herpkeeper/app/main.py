@@ -8,16 +8,14 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Final
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
 
-from app import __version__, overview, reminders, scheduler, substrates
+from app import __version__, scheduler
 from app.catalogue_source import ASSETS_DIR
 from app.db import session_scope
 from app.errors import register_error_handlers
-from app.i18n import load_catalogues, local_today
+from app.i18n import load_catalogues
 from app.ingress import CsrfMiddleware, IngressMiddleware
 from app.logging_setup import configure_logging
 from app.migrate import upgrade_to_head
@@ -31,6 +29,7 @@ from app.routers import data as data_router
 from app.routers import events as events_router
 from app.routers import feeders as feeders_router
 from app.routers import genetics as genetics_router
+from app.routers import home as home_router
 from app.routers import housing as housing_router
 from app.routers import housing_wizard as housing_wizard_router
 from app.routers import look as look_router
@@ -57,13 +56,6 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 # went out as octet-stream.
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("font/woff2", ".woff2")
-
-
-class HealthResponse(BaseModel):
-    """Body returned by the health endpoint."""
-
-    status: str
-    version: str
 
 
 @asynccontextmanager
@@ -143,27 +135,7 @@ def create_app() -> FastAPI:
     application.include_router(summaries_router.router)
     application.include_router(catalogue_router.router)
 
-    @application.get("/health", response_model=HealthResponse, tags=["system"])
-    async def health() -> HealthResponse:
-        """Report that the process is up; used by Docker and Home Assistant."""
-        return HealthResponse(status="ok", version=__version__)
-
-    @application.get("/", response_class=HTMLResponse, name="index", include_in_schema=False)
-    async def index(request: Request) -> HTMLResponse:
-        """Serve the overview: what needs doing, what is wrong, what is safe."""
-        with session_scope() as session:
-            context = {
-                "view": overview.build(session),
-                "fed": overview.just_fed(session, request.query_params.get("logged")),
-                "fed_undone": bool(request.query_params.get("undone")),
-                "fed_failure": request.query_params.get("reason")
-                if request.query_params.get("failed")
-                else None,
-                "today": local_today(),
-                "substrate_by_id": substrates.by_id(session),
-                "own_due": reminders.own_due(session),
-            }
-        return templates.TemplateResponse(request=request, name="index.html", context=context)
+    application.include_router(home_router.router)
 
     return application
 

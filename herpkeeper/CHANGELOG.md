@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.70
+
+**Česky**
+
+- **Když panel nevidí člověk, který není správce.** Home Assistant si
+  panel zaregistruje jednou a drží ho takový, jaký byl. Komu po
+  instalaci nebo aktualizaci HerpKeeper v bočním panelu chybí, tomu
+  pomůže na stránce doplňku vypnout a zapnout **Zobrazit v postranním
+  panelu** a restartovat Home Assistant Core. Postup je v dokumentaci.
+- Jinak se pro chovatele nic nemění. Testy doplňku doběhnou zhruba za
+  třetinu času a s desetinou paměti, takže další vydání půjdou rychleji.
+
+**English**
+
+- **When someone who is not an administrator cannot see the panel.**
+  Home Assistant registers the panel once and keeps it as it was. If
+  HerpKeeper is missing from someone's sidebar after an install or an
+  update, turn **Show in sidebar** off and on again on the add-on's page
+  and restart Home Assistant Core. The documentation says so.
+- Nothing else changes for the keeper. The add-on's tests run in about
+  a third of the time and a tenth of the memory, so the next releases
+  come sooner.
+
 ## 0.0.69
 
 **Česky**
