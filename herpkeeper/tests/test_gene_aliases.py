@@ -366,7 +366,8 @@ def test_the_card_of_desert_ghost_says_its_genetics_is_disputed(
     assert "Reptile Industries" in text_
     assert "2003" in text_
     assert "https://www.morphmarket.com/morphpedia/ball-pythons/desert-ghost/" in text_
-    assert "One source" in text_
+    assert "https://www.worldofballpythons.com/morphs/desert-ghost/" in text_
+    assert "One source" not in text_
 
 
 def test_the_card_of_spider_shows_its_complex_pairs_and_issues(
@@ -392,6 +393,7 @@ def test_the_card_of_an_axanthic_names_the_other_axanthics(build_client: ClientF
         page = client.get(f"/catalogue/genes/{gene_id}")
 
     assert "Black Axanthic" in page.text
+    assert "One source" in page.text
     assert "Sold under the same name" in page.text
     assert "Axanthic (VPI)" in page.text
     assert "https://www.morphmarket.com/morphpedia/ball-pythons/black-axanthic/" in page.text

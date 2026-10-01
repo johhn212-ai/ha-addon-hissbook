@@ -7,8 +7,12 @@
 # `inheritance` is the one Morphpedia gives. `sources` lists Morphpedia and,
 # where World of Ball Pythons gives the same inheritance, that page too: a gene
 # with one source is one voice, shipped because a keeper may own it, and a
-# screen can say so. The two disagree on thirteen genes, nearly all of them
-# incomplete dominant against dominant, and Morphpedia's is kept.
+# screen can say so. The two disagree on eleven genes (Acid, Cafe, Calico,
+# KRG, Leopard, Nyala, Red Gene, Redhead, Shrapnel, Stranger, Web), all of
+# them incomplete dominant against dominant, and Morphpedia's is kept. For
+# most of the other single-source genes World of Ball Pythons has a page that
+# gives no inheritance (Genetics: N/A), or no page at all (checked October
+# 2026); their second source has to come from elsewhere.
 #
 # `complex` names the allelic complex in gene_complexes.yaml the gene is an
 # allele of; a gene without one sits on a locus of its own.
@@ -235,6 +239,8 @@ python_regius:
   sources:
   - title: 'Morphpedia: Desert Ghost'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/desert-ghost/
+  - title: 'World of Ball Pythons: Desert Ghost'
+    url: https://www.worldofballpythons.com/morphs/desert-ghost/
 - code: genetic_stripe
   name: Genetic Stripe
   inheritance: recessive
@@ -770,6 +776,8 @@ python_regius:
   sources:
   - title: 'Morphpedia: Cinnamon'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+  - title: 'World of Ball Pythons: Cinnamon'
+    url: https://www.worldofballpythons.com/morphs/cinnamon/
 - code: circle
   name: Circle
   inheritance: incdom
@@ -890,6 +898,8 @@ python_regius:
   sources:
   - title: 'Morphpedia: Enchi'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/enchi/
+  - title: 'World of Ball Pythons: Enchi'
+    url: https://www.worldofballpythons.com/morphs/enchi/
 - code: epic
   name: Epic
   inheritance: incdom
@@ -1831,6 +1841,8 @@ python_regius:
   sources:
   - title: 'Morphpedia: Trick'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/trick/
+  - title: 'World of Ball Pythons: Trick'
+    url: https://www.worldofballpythons.com/morphs/trick/
 - code: trident
   name: Trident
   inheritance: incdom

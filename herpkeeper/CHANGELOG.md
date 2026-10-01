@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.78
+
+**Česky**
+
+- **Katalog 3.1.2:** Desert Ghost, Cinnamon, Enchi a Trick mají druhý zdroj
+  (World of Ball Pythons), takže na jejich kartě už nesvítí „Jediný zdroj“.
+  Jednozdrojových genů je 86.
+
+**English**
+
+- **Catalogue 3.1.2:** Desert Ghost, Cinnamon, Enchi and Trick have a second
+  source (World of Ball Pythons), so their cards no longer say "One source".
+  86 genes stand on one source.
+
 ## 0.0.77
 
 **Česky**
