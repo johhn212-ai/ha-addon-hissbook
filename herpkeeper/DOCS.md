@@ -12,6 +12,8 @@ Home Assistant measures and controls the enclosures (temperature, humidity, ligh
 
 Every Home Assistant user sees **HerpKeeper** in the sidebar, not only the administrators: a family collection is fed, weighed and cleaned by the whole household. Everyone can do everything in the panel. What each person records carries their name — a feeding, a weighing or a shed on the animal's timeline, a stock movement on the colony — so you can always see who wrote what.
 
+Home Assistant registers the panel once and keeps it as it was registered. If an account that is not an administrator does not see HerpKeeper after you installed or updated the add-on, turn **Show in sidebar** off and on again on the add-on's page, then restart Home Assistant Core. Sign in to that account again afterwards.
+
 Bringing an export back is accepted only into an installation that holds no records of its own, so nobody can overwrite the collection that way. Removing an animal takes it off the list but keeps its records. If a Home Assistant account should not see the panel at all (a guest or a wall tablet), hide it in that account's own sidebar settings; that hides it, it does not lock it.
 
 ## Getting around

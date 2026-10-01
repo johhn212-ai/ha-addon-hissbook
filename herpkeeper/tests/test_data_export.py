@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import shutil
 import zipfile
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
@@ -23,9 +24,7 @@ from app.catalogue_source import version as catalogue_version
 from app.db import create_database_engine, session_scope
 from app.enums import EventType, ReminderKind, SaleChannel, Sex
 from app.ingress import CSRF_COOKIE
-from app.migrate import upgrade_to_head
 from app.models import Animal, Event, Reminder, Sale, Species
-from app.seeding import load_seed
 from tests.conftest import ClientFactory
 
 ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
@@ -109,14 +108,11 @@ def _export(session: Session) -> bytes:
 
 
 @pytest.fixture
-def empty_install(tmp_path: Path) -> Iterator[Engine]:
+def empty_install(tmp_path: Path, template_database: Path) -> Iterator[Engine]:
     """A second database, migrated and seeded like a fresh install."""
-    engine = create_database_engine(tmp_path / "fresh.db")
-    upgrade_to_head(engine)
-    factory = sessionmaker(bind=engine, expire_on_commit=False)
-    with factory() as session:
-        load_seed(session)
-        session.commit()
+    path = tmp_path / "fresh.db"
+    shutil.copyfile(template_database, path)
+    engine = create_database_engine(path)
     yield engine
     engine.dispose()
 
