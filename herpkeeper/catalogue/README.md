@@ -22,7 +22,44 @@ assets/<kind>/     pictures named by the data; each folder credits its authors i
 CHANGELOG.md       what changed between versions, in Czech and English
 ```
 
-Texts that a keeper reads are given in both languages as `{"cs": …, "en": …}`. Codes (`python_regius`, `soil_sand`, `calcium`) never change once shipped, because apps find rows by them.
+Texts that a keeper reads are given in both languages as `{"cs": …, "en": …}`.
+
+## Keys
+
+Every record has a key, and apps find records by it: not by the name, which may be corrected, and not by the position in a file, which means nothing. The order of the files' records carries no meaning at all.
+
+**The rule: a key is never taken back.** Once published, a key is never changed, never given to another record and never removed. A record that is withdrawn stays in its file with `deprecated: true`, and with `replaced_by: <key>` where another record takes its place. The name and every other field may change freely.
+
+A key is made of segments of lower-case letters and digits in words joined by underscores (`python_regius`, `soil_sand`), at most 48 characters each; a key of several segments joins them with dots, at most 96 characters in all. A record with a `code` of its own is keyed by it. Every other record is keyed by what it joins, which nobody writes down:
+
+| File | Table | Key | Example |
+|---|---|---|---|
+| `species` | `species` | `code` | `python_regius` |
+| `feeder_species` | `feeder_species` | `code` | `mus_musculus` |
+| `plants` | `plant` | `code` | `taraxacum_officinale` |
+| `substrates` | `substrate` | `code` | `aspen` |
+| `substrate_components` | `substrate_component` | `code` | `topsoil` |
+| `substrate_mixes` | `substrate_mix` | `code` | `arid_soil_sand` |
+| `substrate_mixes`: parts | `substrate_mix_part` | mix . `component` | `arid_soil_sand.topsoil` |
+| `supplement_products` | `supplement_product` | `code` | `calcium_plain` |
+| `genes` | `gene` | species . `code` | `python_regius.desert_ghost` |
+| `gene_lines`: lines | `gene_line` | species . gene . `code` | `python_regius.desert_ghost.bell` |
+| `gene_lines`: compatible | `gene_line_compatible` | species . gene . both lines in alphabetical order | `python_regius.desert_ghost.bell.enhancer` |
+| `named_combos` | `named_combo` | species . both genes in alphabetical order | `python_regius.lesser.mojave` |
+| `housing_rules` | `housing_rule` | species . `code` | `python_regius.hatchling` |
+| `feeder_items` | `feeder_item` | feeder species . `size_code` | `mus_musculus.pinky` |
+| `climate_targets` | `climate_target` | species . `role` . `season` (`year_round` when not given) | `python_regius.temp_warm.year_round` |
+| `species_diet` | `species_diet` | species . `group` | `python_regius.rodent` |
+| `species_substrate` | `species_substrate` | species . `substrate` | `python_regius.aspen` |
+| `species_plant` | `species_plant` | species . `plant` | `testudo_hermanni.taraxacum_officinale` |
+| `species_supplement` | `species_supplement` | species . `topic` | `pogona_vitticeps.calcium` |
+| `species_bedding` | `species_bedding` | species | `python_regius` |
+
+The photo files only add a picture to a species, a plant or a feeder species, and have no keys of their own. Records refer to each other by code (a named combination names its genes, a line its gene), never by name.
+
+The add-on checks the keys before it loads anything, and refuses a catalogue in which a key is missing, malformed or given twice, a record refers to one that is not there, or `replaced_by` names an unknown key. Each problem names the file and the record.
+
+**Sync identity.** Every row an app stores from the catalogue gets the identity `uuid5(6f1c2a7e-4b8d-5e93-a1f0-3c7d9e2b5a14, "<table>:<key>")`, with the table as named above. It is therefore the same in every install and every app that follows the rule. A row the keeper wrote has no key and a random identity.
 
 ## Versions
 
@@ -42,10 +79,12 @@ python -m app.catalogue_bundle --out dist
 
 The result is `dist/herpkeeper-catalogue-<version>.zip`, which holds:
 
-- `catalogue.json`: the manifest and every data file already parsed, as `{"manifest": {…}, "data": {"species": […], …}}`;
+- `catalogue.json`: the manifest and every data file already parsed, as `{"manifest": {…}, "data": {"species": […], …}}`, each record with its `key`;
 - the YAML files, the pictures, this README and the changelog.
 
 The zip is reproducible: the same catalogue always gives the same bytes.
+
+With `--previous <the previous bundle>` the build fails, naming them, when keys the previous edition published are missing.
 
 ## Licence
 

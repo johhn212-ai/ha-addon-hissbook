@@ -113,6 +113,7 @@ def test_a_species_the_keeper_wrote_gets_no_photograph(seeded_session: Session) 
 
     seeding._apply_species_photos(
         seeded_session,
+        seeding._Shipped(seeded_session),
         {
             "python_regius": {
                 "file": "python_regius.webp",
@@ -140,7 +141,13 @@ def test_a_photograph_the_seed_cannot_stand_behind_is_refused(
     seeded_session: Session, row: dict[str, str]
 ) -> None:
     with pytest.raises(SeedError):
-        seeding._apply_species_photos(seeded_session, {"python_regius": row}, set(), PHOTOS_DIR)
+        seeding._apply_species_photos(
+            seeded_session,
+            seeding._Shipped(seeded_session),
+            {"python_regius": row},
+            set(),
+            PHOTOS_DIR,
+        )
 
 
 def test_the_catalogue_shows_each_species_with_its_picture(build_client: ClientFactory) -> None:

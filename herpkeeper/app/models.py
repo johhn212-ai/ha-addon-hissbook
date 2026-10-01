@@ -23,6 +23,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+from app.catalogue_keys import MAX_KEY_LENGTH, SYNC_ID_LENGTH, new_sync_id
 from app.columns import Money, UtcDateTime
 from app.enums import (
     Activity,
@@ -125,7 +126,41 @@ class Base(DeclarativeBase):
     )
 
 
-class Reference:
+class SyncIdentity:
+    """The identity a row keeps wherever a copy of it goes.
+
+    The integer `id` is this database's own number for the row and every link
+    between tables uses it, but a second device numbers its rows from one as
+    well, so two collections could never be put together by it. `sync_id` is a
+    random UUID given when the row is written, the same in a backup, an export
+    and any device the row is ever copied to. It never changes and is never
+    shown: a keeper sees names and codes, and a URL carries the `id`.
+
+    The default is set by SQLAlchemy rather than by the database, so it covers
+    the ORM and a Core `insert()` alike; a statement written out as text gets
+    no default and is refused by NOT NULL instead of storing a row without one.
+    """
+
+    sync_id: Mapped[str] = mapped_column(
+        String(SYNC_ID_LENGTH), nullable=False, unique=True, index=True, default=new_sync_id
+    )
+
+
+class CatalogIdentity(SyncIdentity):
+    """The key a row of the shipped catalogue is found by, besides its sync identity.
+
+    `catalog_key` is the key of the record in the catalogue files (see
+    app/catalogue_keys.py): the seed finds the row by it, whatever its name or
+    its place in the file. A row the keeper wrote has none. A row that has one
+    has the sync identity derived from it, the same in every install.
+    """
+
+    catalog_key: Mapped[str | None] = mapped_column(
+        String(MAX_KEY_LENGTH), nullable=True, unique=True, index=True
+    )
+
+
+class Reference(CatalogIdentity):
     """What every table of shipped reference data carries.
 
     The add-on ships species, genes, housing rules and feeder sizes, and the
@@ -321,7 +356,7 @@ class SubstrateMix(Reference, Base):
     sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
-class SubstrateMixPart(Base):
+class SubstrateMixPart(CatalogIdentity, Base):
     """One component of a mix and the share of the volume it takes."""
 
     __tablename__ = "substrate_mix_part"
@@ -462,7 +497,7 @@ class SupplementProduct(Reference, Base):
     sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
-class SeedDismissal(Base):
+class SeedDismissal(SyncIdentity, Base):
     """A shipped row the keeper took away, so the next start does not put it back.
 
     The seed adds whatever the files name and the database lacks, which is how
@@ -559,7 +594,7 @@ class NamedCombo(Reference, Base):
     name: Mapped[str] = mapped_column(String(64), nullable=False)
 
 
-class Room(Base):
+class Room(SyncIdentity, Base):
     """A room the housing stands in.
 
     A room exists so a reading that is true for everything in it — the ambient
@@ -573,7 +608,7 @@ class Room(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Cabinet(Base):
+class Cabinet(SyncIdentity, Base):
     """A cabinet, measured in millimetres so it can be drawn as it stands.
 
     Two of three cabinets in a keeper's flat are not racks: they mix a
@@ -604,7 +639,7 @@ class Cabinet(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Compartment(Base):
+class Compartment(SyncIdentity, Base):
     """One opening in a cabinet, placed and sized in millimetres.
 
     The origin is the inner bottom left corner of the cabinet and y grows
@@ -638,7 +673,7 @@ class Compartment(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Rack(Base):
+class Rack(SyncIdentity, Base):
     """A grid of boxes: so many shelves, and columns that may differ.
 
     Every position in the grid is an enclosure of its own, so a box can be
@@ -683,7 +718,7 @@ class Rack(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class RackColumn(Base):
+class RackColumn(SyncIdentity, Base):
     """One column of a rack, with its own width and its own box model.
 
     A rack of three columns of one tub and a fourth of a narrower one is the
@@ -711,7 +746,7 @@ class RackColumn(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Enclosure(Base):
+class Enclosure(SyncIdentity, Base):
     """A box, terrarium, incubator or feeder bin.
 
     A box in a rack carries its rack and its place in the grid; everything
@@ -790,11 +825,11 @@ class EntityBinding(Base):
     label: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
-class BoxModel(Base):
+class BoxModel(SyncIdentity, Base):
     """A tub or box a keeper can buy, so its size is looked up rather than typed.
 
-    Reference data, applied from YAML like the species and the genes, and a
-    keeper may add their own.
+    Written by the keeper, by hand or with a housing document. The catalogue
+    ships none, so the row is the keeper's like a rack is.
     """
 
     __tablename__ = "box_model"
@@ -808,7 +843,7 @@ class BoxModel(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class HousingTemplate(Base):
+class HousingTemplate(SyncIdentity, Base):
     """A rack or a cabinet somebody has already worked out, ready to build from.
 
     The shape is kept as a document rather than as tables of its own, because a
@@ -834,7 +869,7 @@ class HousingTemplate(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Circuit(Base):
+class Circuit(SyncIdentity, Base):
     """One electrical circuit, with what protects it.
 
     A keeper who wires their own cabinets knows the breaker, the bimetal and the
@@ -866,7 +901,7 @@ class Circuit(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class ClimateTarget(Base):
+class ClimateTarget(CatalogIdentity, Base):
     """What a place is supposed to read, so "out of range" is a fact.
 
     A target belongs either to a species, as the default for everything of it,
@@ -950,7 +985,7 @@ class HousingRule(Reference, Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Placement(Base):
+class Placement(SyncIdentity, Base):
     """Where an animal was, and since when.
 
     Animal.enclosure_id is only the current answer. When mites turn up in a box
@@ -973,7 +1008,7 @@ class Placement(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class MaintenanceItem(Base):
+class MaintenanceItem(SyncIdentity, Base):
     """A part that wears out, and how often it wants looking at.
 
     A UVB tube still lights long after it has stopped emitting, which is exactly
@@ -1006,7 +1041,7 @@ class MaintenanceItem(Base):
     substrate_id: Mapped[int | None] = mapped_column(ForeignKey("substrate.id"), nullable=True)
 
 
-class MaintenanceLog(Base):
+class MaintenanceLog(SyncIdentity, Base):
     """What was done to a part, and when."""
 
     __tablename__ = "maintenance_log"
@@ -1018,7 +1053,7 @@ class MaintenanceLog(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Animal(Base):
+class Animal(SyncIdentity, Base):
     """One kept animal."""
 
     __tablename__ = "animal"
@@ -1052,7 +1087,7 @@ class Animal(Base):
     __mapper_args__ = {"version_id_col": version}  # noqa: RUF012
 
 
-class AnimalGene(Base):
+class AnimalGene(SyncIdentity, Base):
     """What an animal carries at one locus."""
 
     __tablename__ = "animal_gene"
@@ -1078,7 +1113,7 @@ class AnimalGene(Base):
     )
 
 
-class Event(Base):
+class Event(SyncIdentity, Base):
     """Something recorded about one animal or one enclosure."""
 
     __tablename__ = "event"
@@ -1099,7 +1134,7 @@ class Event(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Pairing(Base):
+class Pairing(SyncIdentity, Base):
     """A male and a female put together for one season."""
 
     __tablename__ = "pairing"
@@ -1114,7 +1149,7 @@ class Pairing(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class PairingEvent(Base):
+class PairingEvent(SyncIdentity, Base):
     """A milestone observed during a pairing."""
 
     __tablename__ = "pairing_event"
@@ -1125,7 +1160,7 @@ class PairingEvent(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Clutch(Base):
+class Clutch(SyncIdentity, Base):
     """Eggs laid by one female."""
 
     __tablename__ = "clutch"
@@ -1150,7 +1185,7 @@ class Clutch(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Sale(Base):
+class Sale(SyncIdentity, Base):
     """The commercial side of one animal leaving the collection."""
 
     __tablename__ = "sale"
@@ -1167,7 +1202,7 @@ class Sale(Base):
     sold_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
 
 
-class Document(Base):
+class Document(SyncIdentity, Base):
     """A photo or a document belonging to an animal."""
 
     __tablename__ = "document"
@@ -1180,7 +1215,7 @@ class Document(Base):
     size: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
-class Reminder(Base):
+class Reminder(SyncIdentity, Base):
     """Something the keeper wrote down to be done, once or on a cycle.
 
     About one animal, one place, or nothing in particular - the vet on
@@ -1224,7 +1259,7 @@ class SentNotice(Base):
     sent_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False)
 
 
-class Expense(Base):
+class Expense(SyncIdentity, Base):
     """Money spent on the collection."""
 
     __tablename__ = "expense"
@@ -1304,7 +1339,7 @@ class FeederItem(Reference, Base):
     weight_to_g: Mapped[float | None] = mapped_column(nullable=True)
 
 
-class Colony(Base):
+class Colony(SyncIdentity, Base):
     """A feeder breeding group, grow-out box or storage bin."""
 
     __tablename__ = "colony"
@@ -1319,7 +1354,7 @@ class Colony(Base):
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
 
 
-class Litter(Base):
+class Litter(SyncIdentity, Base):
     """One rodent litter, which ages into the size classes."""
 
     __tablename__ = "litter"
@@ -1330,7 +1365,7 @@ class Litter(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class StockMovement(Base):
+class StockMovement(SyncIdentity, Base):
     """One change to the feeder stock; the stock is the sum of these."""
 
     __tablename__ = "stock_movement"
@@ -1376,6 +1411,7 @@ __all__ = [
     "Base",
     "BoxModel",
     "Cabinet",
+    "CatalogIdentity",
     "Circuit",
     "ClimateTarget",
     "Clutch",
@@ -1413,4 +1449,5 @@ __all__ = [
     "SpeciesSubstrate",
     "StockMovement",
     "Substrate",
+    "SyncIdentity",
 ]

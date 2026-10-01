@@ -248,7 +248,7 @@ def test_changing_one_rating_leaves_the_rest_to_the_seed(isolated_database: Path
     assert found["moss"].rating is SubstrateRating.RECOMMENDED
     assert "aspen" not in found
     assert found["coco_chips"].rating is SubstrateRating.RECOMMENDED
-    assert dismissed == {"python_regius:aspen"}
+    assert dismissed == {"python_regius.aspen"}
 
 
 def test_a_rating_of_its_own_overrides_the_substrates(seeded_session: Session) -> None:

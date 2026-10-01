@@ -33,7 +33,7 @@ from app.diet import ERROR_NOTE_TOO_LONG, ERROR_NOTE_WITHOUT_ROLE, MAX_NOTE
 from app.enums import PLANT_GROUPS, FoodGroup, PlantVerdict, RecordSource
 from app.i18n import N_, collation_key, gettext, local_text
 from app.models import Plant, Species, SpeciesPlant
-from app.seeding import DISMISSED_PLANT, DISMISSED_SPECIES_PLANT, dismiss, plant_key
+from app.seeding import dismiss
 from app.species_forms import (
     CODE_PATTERN,
     ERROR_CODE_SHAPE,
@@ -224,8 +224,7 @@ def delete(session: Session, plant: Plant) -> None:
     """
     for line in session.scalars(select(SpeciesPlant).where(SpeciesPlant.plant_id == plant.id)):
         session.delete(line)
-    if plant.source is RecordSource.BUILTIN:
-        dismiss(session, DISMISSED_PLANT, plant.code)
+    dismiss(session, plant)
     session.flush()
     session.delete(plant)
     session.flush()
@@ -421,8 +420,7 @@ def save_verdicts(session: Session, species: Species, form: VerdictsForm, langua
         if entry.verdict is None:
             if line is None:
                 continue
-            if line.source is RecordSource.BUILTIN:
-                dismiss(session, DISMISSED_SPECIES_PLANT, plant_key(species.code, entry.plant.code))
+            dismiss(session, line)
             session.delete(line)
             changed += 1
             continue

@@ -34,7 +34,7 @@ from sqlalchemy.orm import Session
 from app.enums import RecordSource, SupplementAdvice, SupplementTopic
 from app.i18n import N_, collation_key, gettext, local_text
 from app.models import Species, SpeciesSupplement
-from app.seeding import DISMISSED_SUPPLEMENT, dismiss, supplement_key
+from app.seeding import dismiss
 
 TOPICS: Final[tuple[SupplementTopic, ...]] = tuple(SupplementTopic)
 ADVICES: Final[tuple[SupplementAdvice, ...]] = tuple(SupplementAdvice)
@@ -194,8 +194,7 @@ def save(session: Session, species: Species, form: SupplementForm, language: str
         if entry.advice is None:
             if line is None:
                 continue
-            if line.source is RecordSource.BUILTIN:
-                dismiss(session, DISMISSED_SUPPLEMENT, supplement_key(species.code, entry.topic))
+            dismiss(session, line)
             session.delete(line)
             changed += 1
             continue

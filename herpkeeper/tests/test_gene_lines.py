@@ -176,25 +176,29 @@ def _catalogue_copy(tmp_path: Path, lines: str) -> Path:
     ("lines", "message"),
     [
         (
-            "python_regius:\n  lines:\n    - gene: Nonexistent\n      name: X\n",
+            "python_regius:\n  lines:\n    - gene: nonexistent\n      code: x\n      name: X\n",
             "unknown gene",
         ),
         (
-            "python_regius:\n  lines:\n    - gene: Desert Ghost\n      name: A\n"
-            "  compatible:\n    - gene: Desert Ghost\n      lines: [A, A]\n",
+            "python_regius:\n  lines:\n    - gene: desert_ghost\n      code: a\n      name: A\n"
+            "  compatible:\n    - gene: desert_ghost\n      lines: [a, a]\n",
             "two different lines",
         ),
         (
-            "python_regius:\n  lines:\n    - gene: Desert Ghost\n      name: A\n"
-            "  compatible:\n    - gene: Desert Ghost\n      lines: [A, Missing]\n",
-            "lacks",
+            "python_regius:\n  lines:\n    - gene: desert_ghost\n      code: a\n      name: A\n"
+            "  compatible:\n    - gene: desert_ghost\n      lines: [a, missing]\n",
+            "unknown gene_line python_regius.desert_ghost.missing",
         ),
         (
-            "python_regius:\n  lines:\n    - gene: Desert Ghost\n      name: A\n"
-            "    - gene: Desert Ghost\n      name: B\n"
-            "  compatible:\n    - gene: Desert Ghost\n      lines: [A, B]\n"
+            "python_regius:\n  lines:\n    - gene: desert_ghost\n      code: a\n      name: A\n"
+            "    - gene: desert_ghost\n      code: b\n      name: B\n"
+            "  compatible:\n    - gene: desert_ghost\n      lines: [a, b]\n"
             "      confidence: certain\n",
             "confidence",
+        ),
+        (
+            "python_regius:\n  lines:\n    - gene: desert_ghost\n      name: A\n",
+            "no code",
         ),
     ],
 )
@@ -297,38 +301,39 @@ def test_the_schema_goes_back_to_before_the_lines_and_forward_again(
         connection.execute(
             text(
                 "INSERT INTO species (id, code, name_i18n, latin, uid_prefix,"
-                " feed_interval_juvenile_days, feed_interval_adult_days, created_at, updated_at)"
-                " VALUES (1, 'x', :name, 'X', 'X', 7, 14, :now, :now)"
+                " feed_interval_juvenile_days, feed_interval_adult_days, created_at, updated_at,"
+                " sync_id) VALUES (1, 'x', :name, 'X', 'X', 7, 14, :now, :now, 's-1')"
             ),
             {"name": json.dumps({"en": "X"}), "now": now},
         )
         connection.execute(
             text(
                 "INSERT INTO gene (id, species_id, name, inheritance, wobble, super_wobble,"
-                " line_group, created_at, updated_at, source, customised)"
-                " VALUES (1, 1, 'G', 'recessive', 0, 0, 'g', :now, :now, 'own', 0)"
+                " line_group, created_at, updated_at, source, customised, sync_id)"
+                " VALUES (1, 1, 'G', 'recessive', 0, 0, 'g', :now, :now, 'own', 0, 'g-1')"
             ),
             {"now": now},
         )
         connection.execute(
             text(
                 "INSERT INTO gene_line (id, gene_id, name, source, customised, created_at,"
-                " updated_at) VALUES (1, 1, 'A', 'own', 0, :now, :now)"
+                " updated_at, sync_id) VALUES (1, 1, 'A', 'own', 0, :now, :now, 'l-1')"
             ),
             {"now": now},
         )
         connection.execute(
             text(
                 "INSERT INTO animal (id, uid, species_id, sex, hatch_precision, origin, status,"
-                " version, created_at, updated_at)"
-                " VALUES (1, 'X-0001', 1, 'F', 'unknown', 'own', 'breeding', 1, :now, :now)"
+                " version, created_at, updated_at, sync_id)"
+                " VALUES (1, 'X-0001', 1, 'F', 'unknown', 'own', 'breeding', 1, :now, :now, 'a-1')"
             ),
             {"now": now},
         )
         connection.execute(
             text(
                 "INSERT INTO animal_gene (animal_id, gene_id, zygosity, line_id, line_verified,"
-                " created_at, updated_at) VALUES (1, 1, 'visual', 1, 1, :now, :now)"
+                " created_at, updated_at, sync_id)"
+                " VALUES (1, 1, 'visual', 1, 1, :now, :now, 'ag-1')"
             ),
             {"now": now},
         )

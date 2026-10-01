@@ -34,10 +34,7 @@ from app.enums import MaintenanceKind, RecordSource, SubstrateRating
 from app.i18n import N_, collation_key, gettext, local_text
 from app.models import Animal, MaintenanceItem, Species, SpeciesSubstrate, Substrate
 from app.seeding import (
-    DISMISSED_SPECIES_SUBSTRATE,
-    DISMISSED_SUBSTRATE,
     dismiss,
-    substrate_key,
 )
 from app.species_forms import (
     CODE_PATTERN,
@@ -242,8 +239,7 @@ def delete(session: Session, substrate: Substrate) -> bool:
         select(SpeciesSubstrate).where(SpeciesSubstrate.substrate_id == substrate.id)
     ):
         session.delete(line)
-    if substrate.source is RecordSource.BUILTIN:
-        dismiss(session, DISMISSED_SUBSTRATE, substrate.code)
+    dismiss(session, substrate)
     session.flush()
     session.delete(substrate)
     session.flush()
@@ -407,12 +403,7 @@ def save_ratings(session: Session, species: Species, form: RatingsForm, language
         if entry.rating is None:
             if line is None:
                 continue
-            if line.source is RecordSource.BUILTIN:
-                dismiss(
-                    session,
-                    DISMISSED_SPECIES_SUBSTRATE,
-                    substrate_key(species.code, entry.substrate.code),
-                )
+            dismiss(session, line)
             session.delete(line)
             changed += 1
             continue

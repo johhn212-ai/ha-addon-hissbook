@@ -265,16 +265,16 @@ def test_a_rule_can_be_written_with_no_factors_at_all(isolated_database: Path) -
         connection.execute(
             text(
                 "INSERT INTO species (id, code, name_i18n, latin, uid_prefix,"
-                " feed_interval_juvenile_days, feed_interval_adult_days, created_at, updated_at)"
-                " VALUES (1, 'x', :name, 'X', 'X', 7, 14, :now, :now)"
+                " feed_interval_juvenile_days, feed_interval_adult_days, created_at, updated_at,"
+                " sync_id) VALUES (1, 'x', :name, 'X', 'X', 7, 14, :now, :now, 's-1')"
             ),
             {"name": json.dumps({"en": "X"}), "now": "2026-01-01 00:00:00"},
         )
         connection.execute(
             text(
                 "INSERT INTO housing_rule (species_id, code, name_i18n, weight_from_g,"
-                " min_width_mm, min_depth_mm, strict, created_at, updated_at)"
-                " VALUES (1, 'band', :name, 1500, 1200, 600, 0, :now, :now)"
+                " min_width_mm, min_depth_mm, strict, created_at, updated_at, sync_id)"
+                " VALUES (1, 'band', :name, 1500, 1200, 600, 0, :now, :now, 'r-1')"
             ),
             {"name": json.dumps({"en": "Adult"}), "now": "2026-01-01 00:00:00"},
         )

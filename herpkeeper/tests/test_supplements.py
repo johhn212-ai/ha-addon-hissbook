@@ -218,7 +218,7 @@ TWO_SOURCES = [
                     {"topic": "calcium", "advice": "not_needed", "sources": TWO_SOURCES},
                 ]
             },
-            "twice on calcium",
+            "duplicate species_supplement key .*calcium",
         ),
         (
             {"no_such_species": [{"topic": "calcium", "advice": "give", "sources": TWO_SOURCES}]},
@@ -303,7 +303,7 @@ def test_a_line_taken_off_stays_off(isolated_database: Path) -> None:
         keys = {row.key for row in session.scalars(select(SeedDismissal))}
 
     assert SupplementTopic.GUT_LOAD not in topics
-    assert "ranoidea_caerulea:gut_load" in keys
+    assert "ranoidea_caerulea.gut_load" in keys
     assert report.supplements_added == 0
 
 
@@ -419,9 +419,9 @@ def test_the_supplements_can_be_changed_from_the_card(build_client: ClientFactor
         "en": "Three times a week.",
     }
     assert keys == {
-        "tiliqua_scincoides:d3",
-        "tiliqua_scincoides:multivit",
-        "tiliqua_scincoides:gut_load",
+        "tiliqua_scincoides.d3",
+        "tiliqua_scincoides.multivit",
+        "tiliqua_scincoides.gut_load",
     }
 
 

@@ -1,5 +1,23 @@
 # Changelog of the catalogue
 
+## 2.0.0
+
+**Česky**
+
+- **Každý záznam má klíč**, podle kterého ho aplikace najdou: ne podle jména, které se může opravit, a ne podle místa v souboru. Na pořadí záznamů v souborech nezáleží. Pravidla a tabulka klíčů jsou v README.
+- **Formát 2.** Geny a linie genu mají nové povinné pole `code` (`desert_ghost`, `bell`). Pojmenované kombinace a linie odkazují na geny a linie kódem, ne jménem (`genes: [lesser, mojave]`, `gene: desert_ghost`, `lines: [bell, enhancer]`). Starší čtenář, který hledá gen podle jména, tenhle katalog nepřečte, a proto je to verze MAJOR, i když žádný údaj neubyl.
+- **Klíč se neruší.** Stažený záznam zůstane v souboru s `deprecated: true` a případně `replaced_by: <klíč>`.
+- `catalogue.json` v balíčku nese u každého záznamu vypočtený `key`. Sestavení s `--previous <předchozí balíček>` selže, když chybí klíč, který předchozí vydání zveřejnilo.
+- Údaje se nezměnily.
+
+**English**
+
+- **Every record has a key** that apps find it by: not by its name, which may be corrected, and not by its place in a file. The order of the records in the files means nothing. The rules and the table of keys are in the README.
+- **Format 2.** Genes and lines of a gene have a new required field, `code` (`desert_ghost`, `bell`). Named combinations and lines refer to genes and lines by code, not by name (`genes: [lesser, mojave]`, `gene: desert_ghost`, `lines: [bell, enhancer]`). A reader that looks a gene up by its name cannot read this catalogue, which is why this is a MAJOR version although nothing was taken out.
+- **A key is never taken back.** A withdrawn record stays in its file with `deprecated: true` and, where something replaces it, `replaced_by: <key>`.
+- `catalogue.json` in the bundle carries each record's `key`. A build with `--previous <the previous bundle>` fails when a key the previous edition published is missing.
+- The data itself is unchanged.
+
 ## 1.2.0
 
 **Česky**

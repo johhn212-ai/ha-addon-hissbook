@@ -42,8 +42,6 @@ from app.models import (
 )
 from app.placement import floor_of
 from app.seeding import (
-    DISMISSED_BEDDING,
-    DISMISSED_MIX,
     MAX_DEPTH_CM,
     MIX_TEXTS,
     dismiss,
@@ -288,8 +286,7 @@ def delete(session: Session, mix: SubstrateMix) -> bool:
         return False
     for part in session.scalars(select(SubstrateMixPart).where(SubstrateMixPart.mix_id == mix.id)):
         session.delete(part)
-    if mix.source is RecordSource.BUILTIN:
-        dismiss(session, DISMISSED_MIX, mix.code)
+    dismiss(session, mix)
     session.flush()
     session.delete(mix)
     session.flush()
@@ -782,8 +779,7 @@ def save_bedding(session: Session, species: Species, form: BeddingForm, language
     if form.empty:
         if bedding is None:
             return False
-        if bedding.source is RecordSource.BUILTIN:
-            dismiss(session, DISMISSED_BEDDING, species.code)
+        dismiss(session, bedding)
         session.delete(bedding)
         session.flush()
         return True

@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.0.73
+
+**Česky**
+
+- **Příprava na synchronizaci s webem a mobilem.** Nic se zatím nesynchronizuje
+  a na obrazovkách se nic nemění. Každý záznam, který jednou poputuje mezi
+  zařízeními, ale dostal identitu, která platí i mimo tuhle databázi:
+  - Řádky katalogu mají **klíč** (`python_regius.desert_ghost`), stejný
+    v každé instalaci. Seed podle něj řádky hledá. Pořadí v souborech katalogu
+    nehraje roli a přejmenování genu nebo linie v katalogu už nevytvoří
+    duplikát.
+  - Všechno, co zapíšeš ty, i řádky katalogu mají **`sync_id`** (UUID). Nemění
+    se, přežije zálohu, export i jeho návrat a nikde ho neuvidíš.
+- Každá tabulka je zařazená jako katalog, synchronizovaná, nebo jen místní.
+  Test hlídá, aby žádná nová nezůstala nezařazená.
+- **Katalog 2.0.0** (formát 2): geny a linie mají kód a odkazuje se na ně
+  kódem, ne jménem. Údaje se nezměnily. Katalog s chybějícím, zdvojeným nebo
+  chybně zapsaným klíčem nebo s odkazem nikam se nenačte a chyba jmenuje
+  soubor i záznam.
+- Opakovaný seed při startu je asi osmkrát rychlejší, protože každou tabulku
+  katalogu přečte jednou.
+- Schéma: migrace 0018 doplní klíče a `sync_id` stávajícím řádkům, data
+  zůstávají. Migrace teď běží s vypnutou kontrolou cizích klíčů a na konci
+  `foreign_key_check` odmítne jakoukoli vazbu, která nikam nevede. Zpět jde
+  migrace vrátit.
+
+**English**
+
+- **Groundwork for syncing with a web and a phone app.** Nothing is synced yet
+  and no screen changes. Every record that will one day travel between devices
+  now has an identity that holds beyond this database:
+  - Catalogue rows have a **key** (`python_regius.desert_ghost`), the same in
+    every install. The seed finds rows by it. The order of the catalogue files
+    no longer matters, and renaming a gene or a line in the catalogue no
+    longer makes a duplicate.
+  - Everything you record, and the catalogue's rows, have a **`sync_id`** (a
+    UUID). It never changes, survives a backup, an export and bringing it
+    back, and is never shown.
+- Every table is placed as catalogue, synced or local only, and a test makes
+  sure no new table is left unplaced.
+- **Catalogue 2.0.0** (format 2): genes and lines have a code and are referred
+  to by it, not by name. The data itself is unchanged. A catalogue with a key
+  that is missing, repeated, malformed or pointing nowhere is not loaded, and
+  the error names the file and the record.
+- Seeding again at start is about eight times faster: each catalogue table is
+  read once.
+- Schema: migration 0018 gives existing rows their keys and sync ids, and
+  keeps the data. Migrations now run with foreign keys unchecked and finish
+  with `foreign_key_check`, which refuses any link that leads nowhere. The
+  migration can be undone.
+
 ## 0.0.72
 
 **Česky**
