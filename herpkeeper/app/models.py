@@ -33,6 +33,7 @@ from app.enums import (
     CitesAppendix,
     ColonyKind,
     CompartmentKind,
+    Confidence,
     DietRole,
     DocumentKind,
     EnclosureKind,
@@ -490,9 +491,61 @@ class Gene(Reference, Base):
     abbrev: Mapped[str | None] = mapped_column(String(16), nullable=True)
     inheritance: Mapped[Inheritance] = enum_column(Inheritance, nullable=False)
     complex: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    # The hobby name several genes or lines go by, so that the lines of one
+    # name can be told apart: every axanthic gene says "axanthic", and Desert
+    # Ghost says it too because one gene covers several lines. A gene with no
+    # group is one whose origin makes no difference to a pairing.
+    line_group: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
     wobble: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     super_wobble: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     warning_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class GeneLine(Reference, Base):
+    """A line of one gene: a strain a breeder built, such as the Bell line of Desert Ghost.
+
+    The hobby sells a gene under one name although it came out of several
+    breeding projects, and whether two animals of that name can produce a
+    visual depends on whether their lines are the same gene. A line is
+    recorded for the genes where that is in doubt.
+    """
+
+    __tablename__ = "gene_line"
+    __table_args__ = (UniqueConstraint("gene_id", "name", name="uq_gene_line_name"),)
+
+    gene_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    note_i18n: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    # The sources the line was read in, each {"title", "url"}.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
+
+
+class GeneLineCompatible(Reference, Base):
+    """Two lines of one gene that are known to be the same locus.
+
+    Stored once, the smaller identifier first. A pair that is not here is not
+    known to be compatible, which for a keeper deciding on a purchase is the
+    same as incompatible until somebody proves otherwise.
+    """
+
+    __tablename__ = "gene_line_compatible"
+    __table_args__ = (
+        UniqueConstraint("line_a_id", "line_b_id", name="uq_gene_line_compatible_pair"),
+        CheckConstraint("line_a_id < line_b_id", name="ck_gene_line_compatible_order"),
+    )
+
+    line_a_id: Mapped[int] = mapped_column(ForeignKey("gene_line.id"), nullable=False, index=True)
+    line_b_id: Mapped[int] = mapped_column(ForeignKey("gene_line.id"), nullable=False, index=True)
+    # How firmly the hobby backs it: a pair crossed and hatched, a statement
+    # several breeders agree on, or one breeder's report.
+    confidence: Mapped[Confidence] = enum_column(
+        Confidence,
+        nullable=False,
+        default=Confidence.MEDIUM,
+        server_default=Confidence.MEDIUM.value,
+    )
+    # The sources it was read in, each {"title", "url"}.
+    sources: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
 
 
 class NamedCombo(Reference, Base):
@@ -1015,6 +1068,14 @@ class AnimalGene(Base):
     gene_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False, index=True)
     zygosity: Mapped[Zygosity] = enum_column(Zygosity, nullable=False)
     probability: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Which line of the gene the animal is, where the gene has lines, and
+    # whether the keeper has it on paper or from a test rather than from a price list.
+    line_id: Mapped[int | None] = mapped_column(
+        ForeignKey("gene_line.id"), nullable=True, index=True
+    )
+    line_verified: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
 
 
 class Event(Base):

@@ -13,11 +13,13 @@ from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
 from starlette.exceptions import HTTPException
 
+from app import animals as animal_service
 from app import breeding as service
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import PairingEventType, PairingStatus, Sex
 from app.i18n import local_today
+from app.lines import LineRules, LineWarning, load_rules, pairing_warnings
 from app.models import Animal, Clutch, Enclosure, Pairing, PairingEvent, Species
 
 router = APIRouter(prefix="/breeding", tags=["breeding"])
@@ -67,6 +69,21 @@ def _living(session: Session, sex: Sex) -> list[Animal]:
     )
 
 
+def _line_notes(session: Session, pairings: list[Pairing]) -> dict[int, list[LineWarning]]:
+    """Return what the lines of each pairing's two animals give cause to say."""
+    if not pairings:
+        return {}
+    ids = sorted({one for pairing in pairings for one in (pairing.male_id, pairing.female_id)})
+    carried = animal_service.carried_genes(session, ids)
+    rules: LineRules = load_rules(session)
+    return {
+        pairing.id: pairing_warnings(
+            carried.get(pairing.female_id, []), carried.get(pairing.male_id, []), rules
+        )
+        for pairing in pairings
+    }
+
+
 def _back(request: Request, **params: object) -> RedirectResponse:
     target = request.url_for("breeding_season").path
     query = "&".join(f"{key}={value}" for key, value in params.items() if value not in (None, ""))
@@ -97,6 +114,7 @@ async def season(request: Request, session: SessionDep) -> Response:
         "season": chosen,
         "seasons": seasons,
         "pairings": pairings,
+        "line_notes": _line_notes(session, pairings),
         "animals": animals,
         "clutches": clutches,
         "countdowns": {clutch.id: service.countdown(clutch, today) for clutch in clutches},
@@ -122,12 +140,16 @@ async def pair(request: Request, session: SessionDep) -> Response:
     if male is None or female is None:
         return _back(request, season=chosen, failed="missing")
     try:
-        service.create_pairing(
+        created = service.create_pairing(
             session, male, female, season=chosen, note=str(form.get("note") or "")
         )
     except service.BreedingError as error:
         return _back(request, season=chosen, failed=error.reason)
     session.commit()
+    if any(item.is_warning for item in _line_notes(session, [created])[created.id]):
+        # A pairing the lines put in doubt opens on what is in doubt, because
+        # the season screen would bury it in a row of a table.
+        return _to_pairing(request, created.id)
     return _back(request, season=chosen)
 
 
@@ -159,6 +181,7 @@ async def pairing_detail(request: Request, session: SessionDep, pairing_id: int)
         "kinds": list(PairingEventType),
         "statuses": list(PairingStatus),
         "incubators": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
+        "line_notes": _line_notes(session, [pairing])[pairing.id],
         "failed": request.query_params.get("failed"),
         "today": today,
     }

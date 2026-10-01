@@ -323,6 +323,12 @@ A species' own page reads as a care sheet. Its photograph sits beside the figure
 
 The **Supplements** panel has a block per topic: what to do, how it is given, how often for young animals, adults and breeding females, what to watch out for, and the sources that line was read in — at least two for every shipped line. A topic that is missing is one nobody has written down, which is not the same as not needed. **Change the supplements** edits them; a line you change becomes yours and keeps its sources, marked as your change, and a line you take off stays off after an update.
 
+## Genetics and lines
+
+Some names cover more than one strain. Desert Ghost is sold as the Bell, Enhancer and NERD lines, and nobody has proved that every pair of them is one gene. On an animal's genes, **Line** says which one it is and **Line verified** says whether a DNA test or the breeder's paperwork backs it. The catalogue lists which pairs of lines breeders report as one gene; a pair that is not listed is treated as not known to be one.
+
+The calculator counts two lines that are not known to be one gene as two genes, so two visual animals of different lines give double hets and no visual. If a line is not recorded, the calculator counts the gene as one, as before, and says so. The same notes appear on a pair's page, and a pair with something in doubt is marked **!** in the season. Axanthic is different: VPI, TSK, MJ and Jolliff are four separate genes, and a pair that carries two of them is told so.
+
 ## Selling an animal
 
 The **Sale** panel on an animal's card takes a sale one step at a time. **Offer for sale** with an asking price and where it is offered sets the status to for sale and writes an advert from the records — species, morph, sex, when it hatched, its last weight, how its last five feeds went, its parents, the price in your currency and its code — ready to copy. **Reserve** holds it for a buyer, with a contact and a deposit if you took one. **Record the sale** closes it with the price paid and the day, which cannot be before the animal's last move; the animal leaves its place, and the move is written down as a sale. Once the sale is closed, **Forget the buyer** clears the buyer's name and contact for good; the price, the day and the channel stay. **Take off sale** returns an offered animal to the collection as a holdback.

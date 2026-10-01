@@ -110,10 +110,12 @@ Bez `--proxy-headers`: Supervisor posílá v `X-Forwarded-For` adresu prohlíže
 | `species_substrate` | `species_id`, `substrate_id`, `rating` (`recommended`/`usable`/`never`), `note_i18n`, `source`, `customised`; unikátní (`species_id`, `substrate_id`). Přebíjí hodnocení podkladu pro všechny druhy. Podklad bez hodnocení není nevhodný, jen neohodnocený. |
 | `plant` | `code` (unikátní), `latin`, `name_i18n`, `food_group` (`greens`/`vegetable`/`fruit`/`flower`/`hay`), `parts_i18n`, `toxic`, `note_i18n`, `sources` (název + odkaz), `photo` (jako u `species`, obrázek v `static/plants`), `source`, `customised`. `toxic` = škodí všemu, co ji sní (seznam pro kontrolu výběhu), na rozdíl od rostliny, která je jen špatnou potravou pro některý druh. |
 | `species_plant` | `species_id`, `plant_id`, `verdict` (`freely`/`moderation`/`sparingly`/`never`), `note_i18n`, `source`, `customised`; unikátní (`species_id`, `plant_id`). Škála říká, jak moc lze věřit rostlině; jak velký díl stravy tvoří její skupina, říká jídelníček. Formulář krmení našeptává jen rostliny s hodnocením kromě `never` ve skupinách, které jídelníček nabízí; druh bez jakéhokoli hodnocení dostane všechny nejedovaté. |
-| `gene` | `species_id`, `name`, `abbrev`, `inheritance` (`recessive`/`incdom`/`dom`), `complex` (null = samostatný lokus), `wobble`, `super_wobble`, `warning_i18n` |
+| `gene` | `species_id`, `name`, `abbrev`, `inheritance` (`recessive`/`incdom`/`dom`), `complex` (null = samostatný lokus), `line_group` (volitelné; jméno z chovatelské hantýrky, které pod sebe sdružuje geny a linie, např. `desert_ghost`, `axanthic`), `wobble`, `super_wobble`, `warning_i18n` |
+| `gene_line` | `gene_id`, `name`, `note_i18n`, `sources`, `source`, `customised`; unikátní (`gene_id`, `name`). Linie existuje jen u genu, pod jehož jménem se prodává víc kmenů (Desert Ghost: Bell, Enhancer, NERD…). Axanthic má VPI, TSK, MJ a Jolliff jako samostatné geny, ne linie. |
+| `gene_line_compatible` | `line_a_id` < `line_b_id` (CHECK), `confidence` (`high`/`medium`/`low`), `sources`, `source`, `customised`; unikátní dvojice. Dvojice linií, o které zdroje říkají, že jsou jeden lokus. Dvojice, která tu není, je „neznámo, že jsou slučitelné“, tedy neslučitelná. Důkaz patří dvojici, ne linii. |
 | `named_combo` | `gene_a_id`, `gene_b_id`, `name` (např. Lesser+Mojave → BEL, YB+YB → Ivory, YB+Gravel → Highway) |
 | `animal` | `uid` (unikátní, `PR-0001`), `species_id`, `name`, `sex` (`M`/`F`/`U`), `hatch_date`, `hatch_precision` (`day`/`month`/`year`/`unknown`), `origin` (`own`/`bought`), `breeder`, `purchase_price`, `sire_id`, `dam_id`, `clutch_id`, `status` (`breeding`/`holdback`/`juvenile`/`for_sale`/`reserved`/`sold`/`deceased`), `enclosure_id`, `notes` |
-| `animal_gene` | PK (`animal_id`, `gene_id`), `zygosity` (`single`/`super`/`visual`/`het`/`poss_het`), `probability` (100, nebo 1–99 u `poss_het`) |
+| `animal_gene` | PK (`animal_id`, `gene_id`), `zygosity` (`single`/`super`/`visual`/`het`/`poss_het`), `probability` (100, nebo 1–99 u `poss_het`), `line_id` (volitelné, linie genu), `line_verified` (ověřeno testem DNA nebo papíry od chovatele, jinak 0) |
 | `room` | `name`, `note` |
 | `cabinet` | `room_id`, `name`, `label`, vnější `width_mm`, `height_mm`, `depth_front_mm`, `panel_mm` (bočnice), `plinth_mm` (sokl), `location`, `notes` |
 | `compartment` | `cabinet_id`, `level`, `column` (pořadí zleva), `kind` (`terrarium`/`rack`/`incubator`/`technical`/`storage`/`wardrobe`/`drawers`/`appliance`/`empty`), `label`, `x_mm`, `y_mm` (světlá výška dna nad podlahou), `width_mm`, `height_mm`, právě jedno z `rack_id` / `enclosure_id` nebo žádné |
@@ -225,6 +227,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - Zygotnost → alely: `visual`/`super` = 2× gen; `single`/`het` = gen + divoká; `poss_het` p % = směs (p: het, 1−p: divoká/divoká).
 - Potomek: pro každý lokus 4 kombinace × 0,25, lokusy nezávislé (kartézský součin, násobení).
 - Pojmenování: viditelné geny (single/super/pojmenovaná kombinace) → vizuální recesivy → `het X` (100 %) → `X% poss het Y`, kde X = P(het | nevizuál), zaokrouhleno na celé %.
+- Linie: pokud mají oba rodiče tentýž gen se zapsanou linií a dvojice linií není v `gene_line_compatible`, počítá se každá linie jako vlastní lokus (`gene:<id>|line:<id>`, název „Desert Ghost (Bell)“), takže dvě vizuální zvířata různých linií dají dvojité hety a žádný vizuál. Nezapsaná linie lokus nerozdělí (optimistický výpočet) a kalkulátor i stránka páru to řeknou varováním; stejně tak neověřená linie.
 - Výsledky se stejným názvem se sčítají, výstup má součet 100 % ± 0,01.
 - Povinné testy (pytest), mimo jiné:
   - Pastel DG × Pastel DG het Pied → 25 % Super Pastel DG, 50 % Pastel DG, 25 % DG, vše 50% poss het Piebald.
@@ -254,6 +257,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - Globální handler: přeložená chybová stránka nebo HTMX fragment, plný traceback jen do logu.
 - Formuláře: chyby validace vrací formulář s hláškami u polí, nic se neuloží.
 - Genetika: `het`/`visual`/`poss_het` jen u recesivních genů, `single`/`super` jen u neúplně dominantních a dominantních; `poss_het` vyžaduje 1–99 %.
+- Linie: `line_id` musí patřit ke genu řádku; `line_verified` bez linie se odmítne. Pár s neznámou, neověřenou nebo neslučitelnou linií otevře po založení detail páru s výčtem pochybností; na přehledu sezóny je u něj „!“. Dva různé axanthické geny (VPI, TSK, MJ, Jolliff) u rodičů vypíšou informaci, že jde o různé lokusy.
 - Průvodce líhnutím: počet mláďat ≤ oplozená vejce; snůška s 0 oplozenými se uzavře bez mláďat.
 - Souběžná úprava zvířete ze dvou telefonů: nesouhlas `version` → 409 a výzva k obnovení.
 - Mazání zvířete jen soft delete; události a potomci zůstávají.

@@ -1,0 +1,13 @@
+{# What a pairing's lines give cause to say: warnings first, then notes that explain a result. #}
+{% macro line_warnings(items) %}
+{% if items %}
+<section class="stack line-warnings" aria-label="{{ _('Lines of the genes') }}">
+  {% for item in items if item.is_warning %}
+  <div class="inline-error" role="alert"><span>{{ item.text }}</span></div>
+  {% endfor %}
+  {% for item in items if not item.is_warning %}
+  <div class="inline-error note"><span>{{ item.text }}</span></div>
+  {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}

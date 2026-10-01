@@ -1,11 +1,11 @@
-{% macro gene_row(index, gene_id, zygosity, probability) %}
+{% macro gene_row(index, gene_id, zygosity, probability, line_id, line_verified) %}
 <div class="gene-row">
   <label>
     <span class="sr-only">{{ _("Gene") }}</span>
     <select class="field" name="gene_id">
       <option value="">{{ _("— pick a gene —") }}</option>
       {% for gene in genes %}
-      <option value="{{ gene.id }}" {% if gene.id == gene_id %}selected{% endif %}>
+      <option value="{{ gene.id }}" data-grouped="{{ 1 if gene.line_group else 0 }}" {% if gene.id == gene_id %}selected{% endif %}>
         {{ gene.name }}{% if gene.complex %} ({{ gene.complex }}){% endif %}
       </option>
       {% endfor %}
@@ -24,9 +24,33 @@
     <input class="field narrow" type="number" name="probability" min="1" max="99" placeholder="%"
            value="{{ probability if probability is not none else '' }}">
   </label>
+  <label data-line-cell>
+    <span class="sr-only">{{ _("Line") }}</span>
+    <select class="field" name="line_id">
+      <option value="">{{ _("— line unknown —") }}</option>
+      {% for gene in genes %}
+      {% set own = lines|selectattr('gene_id', 'equalto', gene.id)|list %}
+      {% if own %}
+      <optgroup label="{{ gene.name }}" data-gene="{{ gene.id }}">
+        {% for line in own %}
+        <option value="{{ line.id }}" {% if line.id == line_id %}selected{% endif %}>{{ line.name }}</option>
+        {% endfor %}
+      </optgroup>
+      {% endif %}
+      {% endfor %}
+    </select>
+  </label>
+  <label data-verified-cell>
+    <span class="sr-only">{{ _("Line verified") }}</span>
+    <select class="field" name="line_verified">
+      <option value="0" {% if not line_verified %}selected{% endif %}>{{ _("Line not verified") }}</option>
+      <option value="1" {% if line_verified %}selected{% endif %}>{{ _("Line verified (test or paperwork)") }}</option>
+    </select>
+  </label>
   <button class="button ghost icon" type="button" data-remove-gene aria-label="{{ _('Remove this gene') }}">×</button>
   {% if form.errors.get('gene_id.' ~ index) %}<em class="error">{{ form.errors['gene_id.' ~ index] }}</em>{% endif %}
   {% if form.errors.get('zygosity.' ~ index) %}<em class="error">{{ form.errors['zygosity.' ~ index] }}</em>{% endif %}
   {% if form.errors.get('probability.' ~ index) %}<em class="error">{{ form.errors['probability.' ~ index] }}</em>{% endif %}
+  {% if form.errors.get('line_id.' ~ index) %}<em class="error">{{ form.errors['line_id.' ~ index] }}</em>{% endif %}
 </div>
 {% endmacro %}

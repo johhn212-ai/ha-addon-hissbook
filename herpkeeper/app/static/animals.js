@@ -9,10 +9,46 @@
     return;
   }
 
+  // A line is only offered for a gene that has lines, and "verified" only for
+  // a gene whose line matters. Without the script every control shows and the
+  // server checks what was sent.
+  function syncLines(row) {
+    const geneSelect = row.querySelector("select[name=gene_id]");
+    const lineCell = row.querySelector("[data-line-cell]");
+    const verifiedCell = row.querySelector("[data-verified-cell]");
+    if (!geneSelect || !lineCell || !verifiedCell) {
+      return;
+    }
+    const geneId = geneSelect.value;
+    const lineSelect = lineCell.querySelector("select");
+    let any = false;
+    lineSelect.querySelectorAll("optgroup").forEach(function (group) {
+      const match = group.dataset.gene === geneId;
+      group.hidden = !match;
+      group.disabled = !match;
+      any = any || match;
+    });
+    const chosen = lineSelect.selectedOptions[0];
+    if (chosen && chosen.parentElement.disabled) {
+      lineSelect.value = "";
+    }
+    lineCell.hidden = !any;
+    const option = geneSelect.selectedOptions[0];
+    verifiedCell.hidden = !(option && option.dataset.grouped === "1");
+  }
+
   function appendRow() {
     const fragment = template.content.cloneNode(true);
     rows.appendChild(fragment);
+    syncLines(rows.lastElementChild);
   }
+
+  rows.querySelectorAll(".gene-row").forEach(syncLines);
+  rows.addEventListener("change", function (event) {
+    if (event.target.matches("select[name=gene_id]")) {
+      syncLines(event.target.closest(".gene-row"));
+    }
+  });
 
   addButton.addEventListener("click", appendRow);
 
@@ -26,8 +62,9 @@
       row.remove();
     } else if (row) {
       row.querySelectorAll("select, input").forEach(function (field) {
-        field.value = "";
+        field.value = field.name === "line_verified" ? "0" : "";
       });
+      syncLines(row);
     }
   });
 

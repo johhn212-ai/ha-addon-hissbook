@@ -19,6 +19,7 @@ from app.enums import (
     Activity,
     Brumation,
     CitesAppendix,
+    Confidence,
     DietRole,
     EntityRole,
     EuAnnex,
@@ -40,6 +41,8 @@ from app.models import (
     FeederItem,
     FeederSpecies,
     Gene,
+    GeneLine,
+    GeneLineCompatible,
     HousingRule,
     NamedCombo,
     Plant,
@@ -66,6 +69,7 @@ SEED_DIR: Final[Path] = DATA_DIR
 SPECIES_FILE: Final[str] = "species.yaml"
 GENES_FILE: Final[str] = "genes.yaml"
 NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
+GENE_LINES_FILE: Final[str] = "gene_lines.yaml"
 HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
 FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
 FEEDER_ITEMS_FILE: Final[str] = "feeder_items.yaml"
@@ -184,6 +188,10 @@ class SeedReport:
     genes_added: int = 0
     genes_updated: int = 0
     combos_added: int = 0
+    gene_lines_added: int = 0
+    gene_lines_updated: int = 0
+    line_pairs_added: int = 0
+    line_pairs_updated: int = 0
     rules_added: int = 0
     rules_updated: int = 0
     feeder_species_added: int = 0
@@ -244,6 +252,10 @@ class SeedReport:
             or self.genes_added
             or self.genes_updated
             or self.combos_added
+            or self.gene_lines_added
+            or self.gene_lines_updated
+            or self.line_pairs_added
+            or self.line_pairs_updated
             or self.rules_added
             or self.rules_updated
             or self.feeder_species_added
@@ -438,6 +450,7 @@ def _apply_genes(
                 "abbrev": row.get("abbrev"),
                 "inheritance": Inheritance(row["inheritance"]),
                 "complex": row.get("complex"),
+                "line_group": row.get("line_group"),
                 "wobble": bool(row.get("wobble", False)),
                 "super_wobble": bool(row.get("super_wobble", False)),
                 "warning_i18n": row.get("warning"),
@@ -485,6 +498,73 @@ def _apply_named_combos(
                 _apply(existing, {"name": row["name"]})
     session.flush()
     return added
+
+
+def _apply_gene_lines(
+    session: Session, data: dict[str, dict[str, list[dict[str, Any]]]], dismissed: Dismissed
+) -> tuple[int, int, int, int]:
+    """Apply the lines of the genes and the pairs of them that are one locus."""
+    lines_added = lines_updated = pairs_added = pairs_updated = 0
+    for species_code, parts in data.items():
+        species = _species_for(session, species_code, dismissed, "gene line")
+        if species is None:
+            continue
+        genes = {
+            gene.name: gene
+            for gene in session.scalars(select(Gene).where(Gene.species_id == species.id))
+        }
+        lines: dict[tuple[str, str], GeneLine] = {}
+        for row in parts.get("lines", []):
+            gene = genes.get(row["gene"])
+            if gene is None:
+                message = f"The line {row['name']} names an unknown gene {row['gene']}"
+                raise SeedError(message)
+            values = {"note_i18n": row.get("note"), "sources": row.get("sources")}
+            line = session.scalar(
+                select(GeneLine).where(GeneLine.gene_id == gene.id, GeneLine.name == row["name"])
+            )
+            if line is None:
+                line = GeneLine(gene_id=gene.id, name=row["name"], **_shipped(values))
+                session.add(line)
+                lines_added += 1
+            else:
+                lines_updated += int(_apply(line, values))
+            lines[(row["gene"], row["name"])] = line
+        session.flush()
+
+        for row in parts.get("compatible", []):
+            names = row["lines"]
+            if len(names) != 2 or names[0] == names[1]:
+                message = f"A compatible pair of {row['gene']} lines must name two different lines"
+                raise SeedError(message)
+            try:
+                first, second = (lines[(row["gene"], name)] for name in names)
+            except KeyError as error:
+                message = (
+                    f"A compatible pair names a line {error.args[0][1]} that {row['gene']} lacks"
+                )
+                raise SeedError(message) from error
+            line_a, line_b = sorted((first.id, second.id))
+            values = {
+                "confidence": _enum(
+                    Confidence, row.get("confidence", "medium"), row["gene"], "confidence"
+                ),
+                "sources": row.get("sources"),
+            }
+            pair = session.scalar(
+                select(GeneLineCompatible).where(
+                    GeneLineCompatible.line_a_id == line_a, GeneLineCompatible.line_b_id == line_b
+                )
+            )
+            if pair is None:
+                session.add(
+                    GeneLineCompatible(line_a_id=line_a, line_b_id=line_b, **_shipped(values))
+                )
+                pairs_added += 1
+            else:
+                pairs_updated += int(_apply(pair, values))
+    session.flush()
+    return lines_added, lines_updated, pairs_added, pairs_updated
 
 
 # Written out rather than taken from the row, so a key the seed file does not
@@ -1493,6 +1573,9 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     photos_updated += _apply_feeder_photos(
         session, _read(FEEDER_PHOTOS_FILE, source), gone, FEEDER_PHOTOS_DIR
     )
+    lines_added, lines_updated, pairs_added, pairs_updated = _apply_gene_lines(
+        session, _read(GENE_LINES_FILE, source), gone
+    )
 
     report = SeedReport(
         photos_updated=photos_updated,
@@ -1522,6 +1605,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
         genes_added=genes_added,
         genes_updated=genes_updated,
         combos_added=combos_added,
+        gene_lines_added=lines_added,
+        gene_lines_updated=lines_updated,
+        line_pairs_added=pairs_added,
+        line_pairs_updated=pairs_updated,
         rules_added=rules_added,
         rules_updated=rules_updated,
         feeder_species_added=feeders_added,
@@ -1539,6 +1626,10 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
                 "genes_added": genes_added,
                 "genes_updated": genes_updated,
                 "combos_added": combos_added,
+                "gene_lines_added": lines_added,
+                "gene_lines_updated": lines_updated,
+                "line_pairs_added": pairs_added,
+                "line_pairs_updated": pairs_updated,
                 "rules_added": rules_added,
                 "rules_updated": rules_updated,
                 "feeder_species_added": feeders_added,

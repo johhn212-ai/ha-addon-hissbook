@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-29 22:39+0000\n"
+"POT-Creation-Date: 2026-10-01 15:53+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -201,6 +201,15 @@ msgstr "Zvíře nese nejvýše dva geny jednoho komplexu."
 
 msgid "This gene belongs to another species."
 msgstr "Tento gen patří jinému druhu."
+
+msgid "This line does not exist."
+msgstr "Tato linie neexistuje."
+
+msgid "This line belongs to another gene."
+msgstr "Tato linie patří k jinému genu."
+
+msgid "Pick the line that is verified."
+msgstr "Vyber linii, která je ověřená."
 
 #, python-brace-format
 msgid ""
@@ -857,6 +866,103 @@ msgstr "Veterinář"
 msgid "Animals bought"
 msgstr "Nákup zvířat"
 
+#, python-brace-format
+msgid ""
+"The female's {gene} is of the {female_line} line, the male's of the "
+"{male_line} line. Those lines are not known to be one gene, so no visual "
+"{gene} will hatch, only double hets. The calculator counts them as two "
+"genes."
+msgstr ""
+"{gene} samice je linie {female_line}, {gene} samce linie {male_line}. O "
+"těchto liniích není známo, že jsou jeden gen, proto se nevylíhne žádný "
+"vizuál {gene}, jen dvojití heti. Kalkulátor je počítá jako dva geny."
+
+#, python-brace-format
+msgid ""
+"The line of {gene} is not recorded for either parent. Lines of {gene} are"
+" not all one gene: if the two differ, no visual {gene} will hatch, only "
+"double hets."
+msgstr ""
+"Pro {gene} není u žádného z rodičů zapsaná linie. Linie {gene} nejsou "
+"všechny jeden gen: pokud se obě liší, nevylíhne se žádný vizuál {gene}, "
+"jen dvojití heti."
+
+#, python-brace-format
+msgid ""
+"The line of the female's {gene} is not recorded. Lines of {gene} are not "
+"all one gene: if hers differs from the male's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+"Linie {gene} samice není zapsaná. Linie {gene} nejsou všechny jeden gen: "
+"pokud se její liší od samcovy, nevylíhne se žádný vizuál {gene}, jen "
+"dvojití heti."
+
+#, python-brace-format
+msgid ""
+"The line of the male's {gene} is not recorded. Lines of {gene} are not "
+"all one gene: if his differs from the female's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+"Linie {gene} samce není zapsaná. Linie {gene} nejsou všechny jeden gen: "
+"pokud se jeho liší od samičiny, nevylíhne se žádný vizuál {gene}, jen "
+"dvojití heti."
+
+#, python-brace-format
+msgid ""
+"Neither parent's {gene} is verified, by a DNA test or the breeder's "
+"paperwork. If the lines turn out to differ, no visual {gene} will hatch, "
+"only double hets."
+msgstr ""
+"{gene} není ověřený u žádného z rodičů, ani testem DNA, ani papíry od "
+"chovatele. Pokud se linie ukážou jako různé, nevylíhne se žádný vizuál "
+"{gene}, jen dvojití heti."
+
+#, python-brace-format
+msgid ""
+"The female's {gene} is not verified, by a DNA test or the breeder's "
+"paperwork. If her line differs from the male's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+"{gene} samice není ověřený, ani testem DNA, ani papíry od chovatele. "
+"Pokud se její linie liší od samcovy, nevylíhne se žádný vizuál {gene}, "
+"jen dvojití heti."
+
+#, python-brace-format
+msgid ""
+"The male's {gene} is not verified, by a DNA test or the breeder's "
+"paperwork. If his line differs from the female's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+"{gene} samce není ověřený, ani testem DNA, ani papíry od chovatele. Pokud"
+" se jeho linie liší od samičiny, nevylíhne se žádný vizuál {gene}, jen "
+"dvojití heti."
+
+#, python-brace-format
+msgid ""
+"The female carries {female_genes}, the male {male_genes}. Those are "
+"different lines sold under one name, each a gene of its own, so no visual"
+" will hatch, only double hets."
+msgstr ""
+"Samice nese {female_genes}, samec {male_genes}. Jsou to různé linie "
+"prodávané pod jedním jménem, každá je samostatný gen, proto se nevylíhne "
+"žádný vizuál, jen dvojití heti."
+
+#, python-brace-format
+msgid ""
+"Breeders report the {first} and {second} lines of {gene} as compatible, "
+"but no test has proved it."
+msgstr ""
+"Chovatelé uvádějí linie {first} a {second} genu {gene} jako slučitelné, "
+"žádný test to ale neprokázal."
+
+#, python-brace-format
+msgid ""
+"One breeder reports the {first} and {second} lines of {gene} as "
+"compatible, and nobody else has confirmed it."
+msgstr ""
+"Jeden chovatel uvádí linie {first} a {second} genu {gene} jako "
+"slučitelné, nikdo jiný to nepotvrdil."
+
 msgid "A mix with this code already exists."
 msgstr "Směs s tímto kódem už existuje."
 
@@ -1469,6 +1575,18 @@ msgstr "Forma"
 msgid "Complex"
 msgstr "Komplex"
 
+msgid "Line"
+msgstr "Linie"
+
+msgid "not recorded"
+msgstr "nezapsaná"
+
+msgid "verified"
+msgstr "ověřená"
+
+msgid "not verified"
+msgstr "neověřená"
+
 msgid "Details"
 msgstr "Údaje"
 
@@ -1789,6 +1907,9 @@ msgstr "V inkubaci"
 
 msgid "Pairings"
 msgstr "Páry"
+
+msgid "The lines of this pair are in doubt"
+msgstr "Linie tohoto páru jsou sporné"
 
 msgid "Nothing is paired for this season yet."
 msgstr "Pro tuhle sezónu zatím není spárované nic."
@@ -4757,8 +4878,23 @@ msgstr "— vyber gen —"
 msgid "Probability in percent"
 msgstr "Pravděpodobnost v procentech"
 
+msgid "— line unknown —"
+msgstr "— linie neznámá —"
+
+msgid "Line verified"
+msgstr "Linie ověřená"
+
+msgid "Line not verified"
+msgstr "Linie neověřená"
+
+msgid "Line verified (test or paperwork)"
+msgstr "Linie ověřená (test nebo papíry)"
+
 msgid "Remove this gene"
 msgstr "Odebrat tento gen"
+
+msgid "Lines of the genes"
+msgstr "Linie genů"
 
 msgid "File"
 msgstr "Soubor"

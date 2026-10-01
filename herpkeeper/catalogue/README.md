@@ -3,7 +3,7 @@
 What is known about the animals people keep at home, the food they are given and what they live on. The catalogue is kept apart from the HerpKeeper add-on and has its own version, so any app can use it: the add-on, a web app or a phone app.
 
 - **Species** that people keep: snakes, lizards, turtles and tortoises, amphibians and invertebrates. Each has a care sheet in Czech and English, target warmth and humidity, floor space by size, a menu by food group, substrates and supplements, its legal listing and the sources behind every figure.
-- **Genes and named combinations** for the morphs of the species that have them.
+- **Genes, named combinations and lines of a gene** for the morphs of the species that have them: which strains of Desert Ghost are one locus, and how firmly the hobby backs it.
 - **Feeder animals** with their sizes, how they are kept, bred and gut-loaded, and what 100 g of them holds.
 - **Plants**, each rated for the species that eat them.
 - **Substrates and substrate mixes** with the share of every component and the depth of the layer.

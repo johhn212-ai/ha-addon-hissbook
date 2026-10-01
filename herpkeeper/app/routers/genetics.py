@@ -15,6 +15,7 @@ from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import Sex
 from app.genetics import Outcome, TooManyOutcomesError, cross_animals
+from app.lines import LineWarning, load_rules, pairing_warnings
 from app.models import Animal, Species
 
 router = APIRouter(prefix="/genetics", tags=["genetics"])
@@ -47,6 +48,7 @@ async def calculator(request: Request, session: SessionDep) -> Response:
     dam = session.get(Animal, dam_id) if dam_id else None
 
     outcomes: list[Outcome] = []
+    line_notes: list[LineWarning] = []
     too_many = False
     mismatch = False
     if sire is not None and dam is not None:
@@ -54,8 +56,10 @@ async def calculator(request: Request, session: SessionDep) -> Response:
             mismatch = True
         else:
             carried = animal_service.carried_genes(session, [sire.id, dam.id])
+            rules = load_rules(session)
+            line_notes = pairing_warnings(carried[dam.id], carried[sire.id], rules)
             try:
-                outcomes = cross_animals(session, carried[dam.id], carried[sire.id])
+                outcomes = cross_animals(session, carried[dam.id], carried[sire.id], rules)
             except TooManyOutcomesError:
                 too_many = True
 
@@ -65,6 +69,7 @@ async def calculator(request: Request, session: SessionDep) -> Response:
         "sire": sire,
         "dam": dam,
         "outcomes": outcomes,
+        "line_notes": line_notes,
         "too_many": too_many,
         "mismatch": mismatch,
         "species": {item.id: item for item in session.scalars(select(Species))},

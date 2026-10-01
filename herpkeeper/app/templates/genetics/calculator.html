@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/line_warnings.html" as lines %}
 
 {% block title %}{{ _("Pairing calculator") }} · HerpKeeper{% endblock %}
 
@@ -45,6 +46,7 @@
   <span>{{ _("That pairing has more distinct outcomes than a table can usefully show. Narrow it down by picking parents with fewer genes.") }}</span>
 </div>
 {% elif outcomes %}
+{{ lines.line_warnings(line_notes) }}
 <section class="panel">
   <div class="panel-head">
     <h2>

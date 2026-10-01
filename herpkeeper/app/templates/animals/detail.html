@@ -178,6 +178,7 @@
           <th>{{ _("Gene") }}</th>
           <th>{{ _("Carried as") }}</th>
           <th>{{ _("Complex") }}</th>
+          <th>{{ _("Line") }}</th>
         </tr>
       </thead>
       <tbody>
@@ -197,6 +198,12 @@
             {% endif %}
           </td>
           <td class="muted">{{ entry.gene.complex or '—' }}</td>
+          <td class="muted">
+            {% if entry.line %}{{ entry.line.name }}{% elif entry.gene.line_group %}{{ _("not recorded") }}{% else %}—{% endif %}
+            {% if entry.gene.line_group %}
+            <span class="chip small {{ '' if entry.line_verified else 'warn-low' }}">{% if entry.line_verified %}{{ _("verified") }}{% else %}{{ _("not verified") }}{% endif %}</span>
+            {% endif %}
+          </td>
         </tr>
         {% endfor %}
       </tbody>

@@ -24,6 +24,20 @@ class Zygosity(StrEnum):
     POSSIBLE_HET = "poss_het"
 
 
+class Confidence(StrEnum):
+    """How firmly a shipped statement of the hobby is backed.
+
+    A line of Desert Ghost or a pair of axanthic lines is written down by
+    breeders, not measured by a laboratory, and the three levels say which
+    kind of evidence the statement stands on: crosses a breeder proved, a
+    statement several breeders agree on, or a single report.
+    """
+
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+
+
 class SpeciesGroup(StrEnum):
     """What kind of animal a kept species is.
 

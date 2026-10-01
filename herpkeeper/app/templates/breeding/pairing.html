@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "partials/breeding.html" as breed with context %}
+{% import "partials/line_warnings.html" as lines %}
 
 {% block title %}{{ _("Pairing") }} · HerpKeeper{% endblock %}
 
@@ -31,6 +32,8 @@
 </div>
 
 {{ breed.failure(failed) }}
+
+{{ lines.line_warnings(line_notes) }}
 
 <div class="columns">
   <div class="stack">

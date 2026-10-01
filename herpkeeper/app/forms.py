@@ -11,7 +11,7 @@ from starlette.datastructures import FormData
 
 from app.enums import AnimalStatus, HatchPrecision, Inheritance, Origin, Sex, Zygosity
 from app.i18n import N_, gettext
-from app.models import Gene
+from app.models import Gene, GeneLine
 
 MAX_PROBABILITY: Final[int] = 99
 MIN_PROBABILITY: Final[int] = 1
@@ -34,6 +34,9 @@ ERROR_PROBABILITY_RANGE: Final[str] = N_("A possible het needs a probability bet
 ERROR_PROBABILITY_UNUSED: Final[str] = N_("A probability belongs only to a possible het.")
 ERROR_LOCUS_FULL: Final[str] = N_("An animal carries at most two genes of one complex.")
 ERROR_SPECIES_MISMATCH: Final[str] = N_("This gene belongs to another species.")
+ERROR_UNKNOWN_LINE: Final[str] = N_("This line does not exist.")
+ERROR_LINE_OF_OTHER_GENE: Final[str] = N_("This line belongs to another gene.")
+ERROR_LINE_MISSING: Final[str] = N_("Pick the line that is verified.")
 
 
 @dataclass
@@ -43,6 +46,8 @@ class GeneEntry:
     gene_id: int
     zygosity: Zygosity
     probability: int | None = None
+    line_id: int | None = None
+    line_verified: bool = False
 
 
 @dataclass
@@ -106,6 +111,8 @@ def _parse_genes(data: FormData, errors: dict[str, str]) -> list[GeneEntry]:
     gene_ids = data.getlist("gene_id")
     zygosities = data.getlist("zygosity")
     probabilities = data.getlist("probability")
+    line_ids = data.getlist("line_id")
+    verified = data.getlist("line_verified")
     entries: list[GeneEntry] = []
 
     for index, raw_id in enumerate(gene_ids):
@@ -134,7 +141,25 @@ def _parse_genes(data: FormData, errors: dict[str, str]) -> list[GeneEntry]:
                 errors[f"probability.{index}"] = gettext(ERROR_NOT_A_NUMBER)
                 continue
 
-        entries.append(GeneEntry(gene_id=gene_id, zygosity=zygosity, probability=probability))
+        line_id: int | None = None
+        raw_line = str(line_ids[index]).strip() if index < len(line_ids) else ""
+        if raw_line:
+            try:
+                line_id = int(raw_line)
+            except ValueError:
+                errors[f"line_id.{index}"] = gettext(ERROR_NOT_A_NUMBER)
+                continue
+        is_verified = str(verified[index]).strip() == "1" if index < len(verified) else False
+
+        entries.append(
+            GeneEntry(
+                gene_id=gene_id,
+                zygosity=zygosity,
+                probability=probability,
+                line_id=line_id,
+                line_verified=is_verified,
+            )
+        )
     return entries
 
 
@@ -192,8 +217,16 @@ def parse_animal_form(data: FormData, today: date) -> AnimalForm:
     return form
 
 
-def validate_genes(form: AnimalForm, genes: dict[int, Gene]) -> None:
-    """Check every gene row against what that gene can actually be carried as."""
+def validate_genes(
+    form: AnimalForm, genes: dict[int, Gene], lines: dict[int, GeneLine] | None = None
+) -> None:
+    """Check every gene row against what that gene can actually be carried as.
+
+    `lines` are the lines of the species' genes by identifier; a row's line has to be
+    one of its own gene's.
+    """
+    known_lines = lines or {}
+    lined_genes = {line.gene_id for line in known_lines.values()}
     seen: set[int] = set()
     per_locus: dict[str, int] = {}
 
@@ -221,6 +254,18 @@ def validate_genes(form: AnimalForm, genes: dict[int, Gene]) -> None:
             continue
         if not recessive and recessive_zygosity:
             form.errors[f"zygosity.{index}"] = gettext(ERROR_DOMINANT_ONLY)
+            continue
+
+        if entry.line_id is not None:
+            line = known_lines.get(entry.line_id)
+            if line is None:
+                form.errors[f"line_id.{index}"] = gettext(ERROR_UNKNOWN_LINE)
+                continue
+            if line.gene_id != gene.id:
+                form.errors[f"line_id.{index}"] = gettext(ERROR_LINE_OF_OTHER_GENE)
+                continue
+        elif entry.line_verified and gene.id in lined_genes:
+            form.errors[f"line_id.{index}"] = gettext(ERROR_LINE_MISSING)
             continue
 
         if entry.zygosity is Zygosity.POSSIBLE_HET:
