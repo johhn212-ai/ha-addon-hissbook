@@ -15,7 +15,9 @@ by the keys of what they join, in the order this module spells out, so nobody
 has to write those down and nobody can write them wrong:
 
     species              python_regius
+    gene_complex         python_regius.bel
     gene                 python_regius.desert_ghost
+    combo_warning        python_regius.super_spider
     gene_line            python_regius.desert_ghost.bell
     gene_line_compatible python_regius.desert_ghost.bell.enhancer  (lines in order)
     named_combo          python_regius.lesser.mojave               (genes in order)
@@ -273,13 +275,46 @@ def _species(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
     reader.listed(file, data, "species")
 
 
-def _genes(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
+def _complexes(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
     for species, content in reader.grouped(file, data, "species"):
         for index, body in reader.rows(file, species, content):
             code = reader.code(file, f"{species}[{index}] {body.get('name', '')}".strip(), body)
             if code is not None:
                 key = join(species, code)
-                reader.record("gene", key, file, key, body)
+                reader.record("gene_complex", key, file, key, body)
+
+
+def _genes(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
+    for species, content in reader.grouped(file, data, "species"):
+        for index, body in reader.rows(file, species, content):
+            code = reader.code(file, f"{species}[{index}] {body.get('name', '')}".strip(), body)
+            if code is None:
+                continue
+            key = join(species, code)
+            reader.record("gene", key, file, key, body)
+            if body.get("complex") is not None:
+                complex_code = reader.segment(file, key, body.get("complex"), "complex")
+                if complex_code is not None:
+                    reader.link(file, key, "gene_complex", join(species, complex_code))
+
+
+def _warnings(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
+    for species, content in reader.grouped(file, data, "species"):
+        for index, body in reader.rows(file, species, content):
+            code = reader.code(file, f"{species}[{index}]", body)
+            if code is None:
+                continue
+            key = join(species, code)
+            genes = body.get("genes")
+            if not isinstance(genes, list) or not 1 <= len(genes) <= 2:
+                reader.problem(file, key, "must name one or two genes")
+                continue
+            reader.record("combo_warning", key, file, key, body)
+            for part in genes:
+                gene = part.get("gene") if isinstance(part, Mapping) else None
+                checked = reader.segment(file, key, gene, "gene")
+                if checked is not None:
+                    reader.link(file, key, "gene", join(species, checked))
 
 
 def _named_combos(reader: _Reader, file: str, data: Any) -> None:  # noqa: ANN401
@@ -368,10 +403,14 @@ def _read_file(reader: _Reader, name: str, data: Any) -> None:  # noqa: ANN401
     match name:
         case "species.yaml":
             _species(reader, name, data)
+        case "gene_complexes.yaml":
+            _complexes(reader, name, data)
         case "genes.yaml":
             _genes(reader, name, data)
         case "named_combos.yaml":
             _named_combos(reader, name, data)
+        case "combo_warnings.yaml":
+            _warnings(reader, name, data)
         case "gene_lines.yaml":
             _gene_lines(reader, name, data)
         case "housing_rules.yaml":

@@ -9,9 +9,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db import session_scope
-from app.enums import Inheritance
+from app.enums import GenotypeIssue, Inheritance, IssueZygosity, Sex
 from app.migrate import upgrade_to_head
-from app.models import Gene, NamedCombo, Species
+from app.models import ComboWarning, Gene, GeneComplex, NamedCombo, Species
 from app.seeding import SeedError, load_seed
 
 
@@ -56,7 +56,8 @@ def test_species_carry_both_languages(seeded_session: Session) -> None:
         ("Lesser", Inheritance.INCOMPLETE_DOMINANT, "bel"),
         ("Yellow Belly", Inheritance.INCOMPLETE_DOMINANT, "superstripe"),
         ("Pinstripe", Inheritance.DOMINANT, None),
-        ("Spider", Inheritance.DOMINANT, "spider"),
+        # An incomplete dominant allele of its complex, as Morphpedia has it.
+        ("Spider", Inheritance.INCOMPLETE_DOMINANT, "spider"),
     ],
 )
 def test_genes_have_the_expected_shape(
@@ -66,26 +67,46 @@ def test_genes_have_the_expected_shape(
 
     assert gene is not None
     assert gene.inheritance == inheritance
-    assert gene.complex == complex_name
+    if complex_name is None:
+        assert gene.complex_id is None
+    else:
+        found = seeded_session.get(GeneComplex, gene.complex_id)
+        assert found is not None
+        assert found.catalog_key == f"python_regius.{complex_name}"
+
+
+def _issues(session: Session, name: str) -> list[ComboWarning]:
+    gene = session.scalar(select(Gene).where(Gene.name == name))
+    assert gene is not None
+    return list(
+        session.scalars(
+            select(ComboWarning).where(
+                ComboWarning.gene_a_id == gene.id, ComboWarning.gene_b_id.is_(None)
+            )
+        )
+    )
 
 
 def test_wobble_genes_are_marked(seeded_session: Session) -> None:
-    spider = seeded_session.scalar(select(Gene).where(Gene.name == "Spider"))
-    sable = seeded_session.scalar(select(Gene).where(Gene.name == "Sable"))
+    spider = _issues(seeded_session, "Spider")
+    sable = _issues(seeded_session, "Sable")
 
-    assert spider is not None
-    assert spider.wobble
-    assert sable is not None
-    assert sable.super_wobble
+    assert [(row.kind, row.zygosity_a) for row in spider if row.kind is GenotypeIssue.WOBBLE] == [
+        (GenotypeIssue.WOBBLE, IssueZygosity.ANY)
+    ]
+    assert (GenotypeIssue.WOBBLE, IssueZygosity.SUPER) in {
+        (row.kind, row.zygosity_a) for row in sable
+    }
 
 
-def test_desert_carries_a_translated_warning(seeded_session: Session) -> None:
-    desert = seeded_session.scalar(select(Gene).where(Gene.name == "Desert"))
+def test_desert_carries_a_translated_warning_for_females(seeded_session: Session) -> None:
+    (desert,) = _issues(seeded_session, "Desert")
 
-    assert desert is not None
-    assert desert.warning_i18n is not None
-    assert "infertile" in desert.warning_i18n["en"]
-    assert "neplodné" in desert.warning_i18n["cs"]
+    assert desert.kind is GenotypeIssue.FERTILITY
+    assert desert.sex is Sex.FEMALE
+    assert "fertility" in desert.text_i18n["en"]
+    assert "plodností" in desert.text_i18n["cs"]
+    assert len(desert.sources or []) >= 2
 
 
 def test_named_combos_point_at_real_genes(seeded_session: Session) -> None:

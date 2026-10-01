@@ -10,16 +10,18 @@
 # not know rather than guess at it.
 
 name: herpkeeper-catalogue
-version: 2.0.0
-format: 2
+version: 3.0.0
+format: 3
 license: Apache-2.0
 languages: [cs, en]
 # Every data file, in the order a reader applies them: a species before what
 # refers to it.
 data:
   - species.yaml
+  - gene_complexes.yaml
   - genes.yaml
   - named_combos.yaml
+  - combo_warnings.yaml
   - housing_rules.yaml
   - feeder_species.yaml
   - feeder_items.yaml

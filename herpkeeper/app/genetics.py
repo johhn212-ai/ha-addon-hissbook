@@ -22,13 +22,12 @@ from dataclasses import dataclass, field
 from itertools import product
 from typing import Final
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.enums import Inheritance, Zygosity
 from app.lines import NO_RULES, LineRules, load_rules, split_genes
-from app.models import Gene, GeneLine, NamedCombo
-from app.morphs import CarriedGene, combo_lookup, compose_morph_name, locus_of
+from app.models import Gene, GeneLine
+from app.morphs import CarriedGene, Naming, compose_morph_name, load_naming, locus_of
 
 # The wild form of a locus: not a gene, so it is given an identifier no gene has.
 WILD: Final[int] = 0
@@ -150,10 +149,9 @@ class Branch:
 
     alleles: Alleles
     probability: float
-    # For a recessive locus that is not visual: the chance the animal carries
-    # one copy, given that it is not visual.
-    het_gene: Gene | None = None
-    het_chance: float = 0.0
+    # For a recessive locus that is not visual: each gene the animal may carry
+    # one copy of, with the chance that it does, given that it is not visual.
+    hets: tuple[tuple[Gene, float], ...] = ()
 
 
 def _branches(locus: Locus, distribution: dict[Alleles, float]) -> list[Branch]:
@@ -181,19 +179,19 @@ def _branches(locus: Locus, distribution: dict[Alleles, float]) -> list[Branch]:
     if not_visual <= 0:
         return branches
 
-    carrier = sum(chance for alleles, chance in hidden.items() if alleles != (WILD, WILD))
-    gene = None
-    if carrier > 0:
-        carried_id = next(allele for alleles in hidden for allele in alleles if allele != WILD)
-        gene = locus.genes.get(carried_id)
-    branches.append(
-        Branch(
-            alleles=(WILD, WILD),
-            probability=not_visual,
-            het_gene=gene,
-            het_chance=carrier / not_visual if carrier else 0.0,
-        )
+    # A complex of recessives (Albino and Candy) hides one gene or the other,
+    # never both, so each is its own chance and they are not added together.
+    carried: dict[int, float] = defaultdict(float)
+    for alleles, chance in hidden.items():
+        for allele in alleles:
+            if allele != WILD:
+                carried[allele] += chance
+    hets = tuple(
+        (locus.genes[gene_id], chance / not_visual)
+        for gene_id, chance in sorted(carried.items())
+        if gene_id in locus.genes
     )
+    branches.append(Branch(alleles=(WILD, WILD), probability=not_visual, hets=hets))
     return branches
 
 
@@ -218,27 +216,31 @@ def _carried_for(locus: Locus, branch: Branch) -> list[CarriedGene]:
     genes = [locus.genes[allele] for allele in (first, second) if allele != WILD]
 
     if not genes:
-        if branch.het_gene is not None and branch.het_chance > 0:
-            label = _label(locus, branch.het_gene)
-            if branch.het_chance >= 1:
-                return [CarriedGene(gene=branch.het_gene, zygosity=Zygosity.HET, label=label)]
-            return [
-                CarriedGene(
-                    gene=branch.het_gene,
-                    zygosity=Zygosity.POSSIBLE_HET,
-                    probability=_percent(branch.het_chance),
-                    label=label,
+        found: list[CarriedGene] = []
+        for gene, chance in branch.hets:
+            label = _label(locus, gene)
+            if chance >= 1 - 1e-9:
+                found.append(CarriedGene(gene=gene, zygosity=Zygosity.HET, label=label))
+            elif _percent(chance) > 0:
+                found.append(
+                    CarriedGene(
+                        gene=gene,
+                        zygosity=Zygosity.POSSIBLE_HET,
+                        probability=_percent(chance),
+                        label=label,
+                    )
                 )
-            ]
-        return []
+        return found
 
     if locus.recessive:
-        # Two copies of one gene is one visual animal, not the gene said twice.
-        seen: dict[int, Gene] = {gene.id: gene for gene in genes}
-        return [
-            CarriedGene(gene=gene, zygosity=Zygosity.VISUAL, label=_label(locus, gene))
-            for gene in seen.values()
-        ]
+        if first != second:
+            # Two alleles of one recessive complex: a visual compound, written
+            # as a het of each, which is how a keeper records a Candino too.
+            return [
+                CarriedGene(gene=gene, zygosity=Zygosity.HET, label=_label(locus, gene))
+                for gene in genes
+            ]
+        return [CarriedGene(gene=genes[0], zygosity=Zygosity.VISUAL, label=_label(locus, genes[0]))]
 
     if first == second:
         return [CarriedGene(gene=genes[0], zygosity=Zygosity.SUPER)]
@@ -262,7 +264,7 @@ class TooManyOutcomesError(Exception):
 def cross(
     mother: list[CarriedGene],
     father: list[CarriedGene],
-    combos: dict[tuple[int, int], str],
+    naming: Naming,
     rules: LineRules = NO_RULES,
 ) -> list[Outcome]:
     """Return what the pairing can produce, most likely first.
@@ -291,7 +293,7 @@ def cross(
             keys.append(key)
 
     if not per_locus:
-        return [Outcome(name=compose_morph_name([], combos), probability=1.0, carried=[])]
+        return [Outcome(name=compose_morph_name([], naming), probability=1.0, carried=[])]
 
     total = 1
     for branches in per_locus:
@@ -308,7 +310,7 @@ def cross(
             carried.extend(_carried_for(loci[key], branch))
         if chance <= 0:
             continue
-        name = compose_morph_name(carried, combos)
+        name = compose_morph_name(carried, naming)
         previous = grouped.get(name)
         if previous is None:
             grouped[name] = (chance, carried)
@@ -329,10 +331,10 @@ def cross_animals(
     father: list[CarriedGene],
     rules: LineRules | None = None,
 ) -> list[Outcome]:
-    """Cross two animals, looking the named combinations and the known lines up as it goes."""
-
-    combos = combo_lookup(list(session.scalars(select(NamedCombo))))
-    return cross(mother, father, combos, rules if rules is not None else load_rules(session))
+    """Cross two animals, looking the names and the known lines up as it goes."""
+    return cross(
+        mother, father, load_naming(session), rules if rules is not None else load_rules(session)
+    )
 
 
 __all__ = ["MAX_OUTCOMES", "Outcome", "TooManyOutcomesError", "cross", "cross_animals"]

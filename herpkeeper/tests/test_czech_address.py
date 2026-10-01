@@ -37,6 +37,8 @@ NOT_FORMAL = frozenset(
         "dospěte",
         "neroste",
         "phosphate",
+        # A gene of the ball python, named in English.
+        "chocolate",
     }
 )
 

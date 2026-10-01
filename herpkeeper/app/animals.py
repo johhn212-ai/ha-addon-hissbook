@@ -12,8 +12,8 @@ from sqlalchemy.orm import Session
 
 from app.enums import AnimalStatus, Sex
 from app.forms import AnimalForm
-from app.models import Animal, AnimalGene, Enclosure, Gene, GeneLine, NamedCombo, Species
-from app.morphs import CarriedGene, combo_lookup, compose_morph_name
+from app.models import Animal, AnimalGene, Enclosure, Gene, GeneLine, Species
+from app.morphs import CarriedGene, compose_morph_name, load_naming
 
 UID_PATTERN: Final[re.Pattern[str]] = re.compile(r"^(?P<prefix>[A-Z]+)-(?P<number>\d+)$")
 UID_DIGITS: Final[int] = 4
@@ -88,9 +88,9 @@ def carried_genes(session: Session, animal_ids: list[int]) -> dict[int, list[Car
 
 def morph_names(session: Session, animal_ids: list[int]) -> dict[int, str]:
     """Return the readable morph name of each of the given animals."""
-    combos = combo_lookup(list(session.scalars(select(NamedCombo))))
+    naming = load_naming(session)
     return {
-        animal_id: compose_morph_name(entries, combos)
+        animal_id: compose_morph_name(entries, naming)
         for animal_id, entries in carried_genes(session, animal_ids).items()
     }
 

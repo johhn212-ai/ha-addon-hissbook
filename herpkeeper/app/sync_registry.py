@@ -37,9 +37,11 @@ class SyncCategory(StrEnum):
 
 _CATALOG: Final[tuple[str, ...]] = (
     "climate_target",
+    "combo_warning",
     "feeder_item",
     "feeder_species",
     "gene",
+    "gene_complex",
     "gene_line",
     "gene_line_compatible",
     "housing_rule",

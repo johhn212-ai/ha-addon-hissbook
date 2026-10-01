@@ -512,9 +512,12 @@ def test_every_record_in_the_bundle_carries_its_key(tmp_path: Path) -> None:
         document = json.loads(archive.read(catalogue_bundle.JSON_NAME))
     data = document["data"]
 
-    assert document["manifest"]["format"] == 2
+    assert document["manifest"]["format"] == 3
     assert all(row["key"] == row["code"] for row in data["species"])
-    assert data["genes"]["python_regius"][0]["key"] == "python_regius.desert_ghost"
+    genes = {row["code"]: row for row in data["genes"]["python_regius"]}
+    assert genes["desert_ghost"]["key"] == "python_regius.desert_ghost"
+    assert data["gene_complexes"]["python_regius"][0]["key"].startswith("python_regius.")
+    assert all("key" in row for row in data["combo_warnings"]["python_regius"])
     assert [row["key"] for row in data["gene_lines"]["python_regius"]["compatible"]] == [
         "python_regius.desert_ghost.bell.enhancer",
         "python_regius.desert_ghost.bell.nerd",
@@ -792,8 +795,14 @@ def test_the_migration_keys_a_whole_catalogue_as_the_seed_does(seeded_database: 
     command.downgrade(build_config(engine), "0017")
     upgrade_to_head()
 
+    # The complexes and the reported issues came after 0017: the seed brings
+    # those (tests/test_gene_complexes.py), not this migration.
+    later = {"gene_complex", "combo_warning"}
     with engine.connect() as connection:
-        assert _identities(connection) == seeded
+        again = _identities(connection)
+    assert {table: rows for table, rows in again.items() if table not in later} == {
+        table: rows for table, rows in seeded.items() if table not in later
+    }
 
 
 def test_the_identities_go_back_and_come_again(isolated_database: Path) -> None:

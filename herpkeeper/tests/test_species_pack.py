@@ -141,8 +141,10 @@ def test_a_climate_range_the_wrong_way_round_is_refused(
 ) -> None:
     for name in (
         "species.yaml",
+        "gene_complexes.yaml",
         "genes.yaml",
         "named_combos.yaml",
+        "combo_warnings.yaml",
         "housing_rules.yaml",
         "feeder_species.yaml",
         "feeder_items.yaml",

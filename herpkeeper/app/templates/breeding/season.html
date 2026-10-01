@@ -78,6 +78,8 @@
             <span class="chip">{{ pairing_status_label(pairing.status) }}</span>
             {% if line_notes[pairing.id] | selectattr('is_warning') | list %}
             <a class="warn" href="{{ path('breeding_pairing', pairing_id=pairing.id) }}" title="{{ _('The lines of this pair are in doubt') }}" aria-label="{{ _('The lines of this pair are in doubt') }}">!</a>
+            {% elif parent_notes[pairing.id] %}
+            <a class="warn" href="{{ path('breeding_pairing', pairing_id=pairing.id) }}" title="{{ _('Something is reported about a parent of this pair') }}" aria-label="{{ _('Something is reported about a parent of this pair') }}">!</a>
             {% endif %}
           </td>
         </tr>

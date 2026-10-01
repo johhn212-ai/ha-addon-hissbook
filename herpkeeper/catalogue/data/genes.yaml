@@ -1,6 +1,17 @@
-# Ball python genes. `complex` groups genes that sit on the same locus, so the
-# calculator treats them as alleles of one another. Genes without a complex are
-# on a locus of their own.
+# Ball python genes, one record per gene the hobby sells, from the Morphpedia
+# list of traits (MorphMarket), each checked against World of Ball Pythons.
+#
+# `code` is the gene's key within its species and never changes once shipped;
+# the name may be corrected freely. Other files name a gene by its code.
+#
+# `inheritance` is the one Morphpedia gives. `sources` lists Morphpedia and,
+# where World of Ball Pythons gives the same inheritance, that page too: a gene
+# with one source is one voice, shipped because a keeper may own it, and a
+# screen can say so. The two disagree on thirteen genes, nearly all of them
+# incomplete dominant against dominant, and Morphpedia's is kept.
+#
+# `complex` names the allelic complex in gene_complexes.yaml the gene is an
+# allele of; a gene without one sits on a locus of its own.
 #
 # `line_group` is the hobby name that several genes or lines go by. Where one
 # gene covers several lines (Desert Ghost, see gene_lines.yaml) or several
@@ -8,211 +19,2139 @@
 # pairing is checked for whether the two animals are of lines that can make a
 # visual.
 #
-# `code` is the gene's key within its species and never changes once shipped;
-# the name may be corrected freely. Other files name a gene by its code.
+# `produced_by` and `produced_year` are who first produced the gene and when,
+# as Morphpedia gives it. `aliases` are the other names Morphpedia lists; the
+# add-on does not read them yet.
+#
+# Left out, because they are not one gene a calculator can cross: Normal,
+# Paradox (not inherited), Ringer and Ringer Mark (markings), Hybrid, Volta (a
+# locality), RECO (sex-linked), Dinker (not proven), the polygenic Brown Back,
+# Fader, Genetic Black Back and Genetic Reduced, Black Axanthic (the same gene
+# as Axanthic (TSK)), Enhancer (a line of Desert Ghost) and High Intensity OD
+# (a line of Orange Dream).
+#
+# Facts only: no text or pictures of the source pages are copied.
 python_regius:
-  # Recessive
-  - code: desert_ghost
-    name: Desert Ghost
-    abbrev: DG
-    inheritance: recessive
-    line_group: desert_ghost
-  - code: clown
-    name: Clown
-    abbrev: Clown
-    inheritance: recessive
-    complex: clown
-  - code: cryptic
-    name: Cryptic
-    abbrev: Cryptic
-    inheritance: recessive
-    complex: clown
-  - code: piebald
-    name: Piebald
-    abbrev: Pied
-    inheritance: recessive
-  - code: hypo
-    name: Hypo
-    abbrev: Hypo
-    inheritance: recessive
-  - code: albino
-    name: Albino
-    abbrev: Albino
-    inheritance: recessive
-  - code: lavender_albino
-    name: Lavender Albino
-    abbrev: Lav
-    inheritance: recessive
-  - code: ultramel
-    name: Ultramel
-    abbrev: Ultramel
-    inheritance: recessive
-  - code: axanthic_vpi
-    name: Axanthic (VPI)
-    abbrev: Ax VPI
-    inheritance: recessive
-    line_group: axanthic
-  - code: axanthic_tsk
-    name: Axanthic (TSK)
-    abbrev: Ax TSK
-    inheritance: recessive
-    line_group: axanthic
-
-  # Incomplete dominant
-  - code: pastel
-    name: Pastel
-    abbrev: Pastel
-    inheritance: incdom
-  - code: lesser
-    name: Lesser
-    abbrev: Lesser
-    inheritance: incdom
-    complex: bel
-  - code: mojave
-    name: Mojave
-    abbrev: Mojave
-    inheritance: incdom
-    complex: bel
-  - code: butter
-    name: Butter
-    abbrev: Butter
-    inheritance: incdom
-    complex: bel
-  - code: russo
-    name: Russo
-    abbrev: Russo
-    inheritance: incdom
-    complex: bel
-  - code: enchi
-    name: Enchi
-    abbrev: Enchi
-    inheritance: incdom
-    complex: 8ball
-  - code: cinnamon
-    name: Cinnamon
-    abbrev: Cinny
-    inheritance: incdom
-    complex: 8ball
-  - code: black_pastel
-    name: Black Pastel
-    abbrev: BP
-    inheritance: incdom
-    complex: 8ball
-  - code: ghi
-    name: GHI
-    abbrev: GHI
-    inheritance: incdom
-  - code: orange_dream
-    name: Orange Dream
-    abbrev: OD
-    inheritance: incdom
-  - code: redstripe
-    name: Redstripe
-    abbrev: Redstripe
-    inheritance: incdom
-  - code: copper
-    name: Copper
-    abbrev: Copper
-    inheritance: incdom
-  - code: mahogany
-    name: Mahogany
-    abbrev: Mahogany
-    inheritance: incdom
-  - code: yellow_belly
-    name: Yellow Belly
-    abbrev: YB
-    inheritance: incdom
-    complex: superstripe
-  - code: gravel
-    name: Gravel
-    abbrev: Gravel
-    inheritance: incdom
-    complex: superstripe
-  - code: black_head
-    name: Black Head
-    abbrev: BH
-    inheritance: incdom
-    complex: spider
-  - code: spotnose
-    name: Spotnose
-    abbrev: Spotnose
-    inheritance: incdom
-    complex: spider
-  - code: chocolate
-    name: Chocolate
-    abbrev: Choc
-    inheritance: incdom
-    complex: spider
-  - code: sable
-    name: Sable
-    abbrev: Sable
-    inheritance: incdom
-    complex: spider
-    super_wobble: true
-  - code: hidden_gene_woma
-    name: Hidden Gene Woma
-    abbrev: HGW
-    inheritance: incdom
-    complex: woma
-    warning:
-      en: Neurological wobble is reported in this complex, more often in combinations.
-      cs: U tohoto komplexu se popisuje neurologický wobble, častěji v kombinacích.
-  - code: powerball
-    name: Powerball
-    abbrev: Powerball
-    inheritance: incdom
-    complex: woma
-    wobble: true
-    warning:
-      en: Neurological wobble is reported in this complex, more often in combinations.
-      cs: U tohoto komplexu se popisuje neurologický wobble, častěji v kombinacích.
-
-  # Dominant
-  - code: pinstripe
-    name: Pinstripe
-    abbrev: Pinstripe
-    inheritance: dom
-  - code: confusion
-    name: Confusion
-    abbrev: Confusion
-    inheritance: dom
-  - code: spider
-    name: Spider
-    abbrev: Spider
-    inheritance: dom
-    complex: spider
-    wobble: true
-  - code: champagne
-    name: Champagne
-    abbrev: Champagne
-    inheritance: dom
-    complex: spider
-    wobble: true
-  - code: woma
-    name: Woma
-    abbrev: Woma
-    inheritance: dom
-    complex: woma
-    warning:
-      en: Neurological wobble is reported in this complex, more often in combinations.
-      cs: U tohoto komplexu se popisuje neurologický wobble, častěji v kombinacích.
-  - code: desert
-    name: Desert
-    abbrev: Desert
-    inheritance: dom
-    warning:
-      en: Females of this morph are widely reported to be infertile; do not breed them.
-      cs: Samice tohoto morfu bývají neplodné, nedoporučuje se je zapouštět.
-
-  # Recessive, added in catalogue 1.2.0. Where a gene stands in the file means
-  # nothing: the seed finds it by its code (catalogue 2.0.0).
-  - code: axanthic_mj
-    name: Axanthic (MJ)
-    abbrev: Ax MJ
-    inheritance: recessive
-    line_group: axanthic
-  - code: axanthic_jolliff
-    name: Axanthic (Jolliff)
-    abbrev: Ax Jolliff
-    inheritance: recessive
-    line_group: axanthic
+- code: 210_hypo
+  name: 210 Hypo
+  inheritance: recessive
+  produced_by: Ron Tremper
+  aliases:
+  - Hollywood
+  sources:
+  - title: 'Morphpedia: 210 Hypo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/210-hypo/
+- code: albino
+  name: Albino
+  abbrev: Albino
+  inheritance: recessive
+  complex: albino
+  produced_by: Bob Clark Reptiles
+  produced_year: 1992
+  aliases:
+  - Amelanistic
+  sources:
+  - title: 'Morphpedia: Albino'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/albino/
+  - title: 'World of Ball Pythons: Albino (Amelanistic, Tyrosinase (t-) Albino)'
+    url: https://www.worldofballpythons.com/morphs/albino/
+- code: atomic
+  name: Atomic
+  inheritance: recessive
+  produced_by: Wilbanks Captive Bred Reptiles
+  produced_year: 2011
+  sources:
+  - title: 'Morphpedia: Atomic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/atomic/
+- code: axanthic_gcr
+  name: Axanthic (GCR)
+  inheritance: recessive
+  line_group: axanthic
+  produced_by: Gateway City Reptiles
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Axanthic (GCR)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-gcr/
+- code: axanthic_jolliff
+  name: Axanthic (Jolliff)
+  abbrev: Ax Jolliff
+  inheritance: recessive
+  line_group: axanthic
+  produced_by: Michael Jolliff
+  produced_year: 1997
+  sources:
+  - title: 'Morphpedia: Axanthic (Jolliff)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-jolliff/
+- code: axanthic_mj
+  name: Axanthic (MJ)
+  abbrev: Ax MJ
+  inheritance: recessive
+  line_group: axanthic
+  produced_by: Markus Jayne Ball Pythons
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Axanthic (MJ)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-mj/
+- code: axanthic_tsk
+  name: Axanthic (TSK)
+  abbrev: Ax TSK
+  inheritance: recessive
+  line_group: axanthic
+  produced_by: TSK Inc.
+  produced_year: 1999
+  aliases:
+  - Black Axanthic
+  sources:
+  - title: 'Morphpedia: Axanthic (TSK)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-tsk/
+- code: axanthic_vpi
+  name: Axanthic (VPI)
+  abbrev: Ax VPI
+  inheritance: recessive
+  line_group: axanthic
+  produced_by: Vida Preciosa International
+  produced_year: 1997
+  sources:
+  - title: 'Morphpedia: Axanthic (VPI)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/axanthic-vpi/
+- code: bengal
+  name: Bengal
+  inheritance: recessive
+  sources:
+  - title: 'Morphpedia: Bengal'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/bengal/
+- code: black_lace
+  name: Black Lace
+  inheritance: recessive
+  sources:
+  - title: 'Morphpedia: Black Lace'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/black-lace/
+  - title: 'World of Ball Pythons: Black Lace'
+    url: https://www.worldofballpythons.com/morphs/black-lace/
+- code: candy
+  name: Candy
+  inheritance: recessive
+  complex: albino
+  produced_by: Outback Reptiles
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Candy'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/candy/
+  - title: 'World of Ball Pythons: Candy'
+    url: https://www.worldofballpythons.com/morphs/candy/
+- code: caramel_albino
+  name: Caramel Albino
+  inheritance: recessive
+  produced_by: NERD
+  produced_year: 1996
+  aliases:
+  - Tyrosinase-positive (T+) Albino
+  sources:
+  - title: 'Morphpedia: Caramel Albino'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/caramel-albino/
+  - title: 'World of Ball Pythons: Caramel Albino'
+    url: https://www.worldofballpythons.com/morphs/caramel-albino/
+- code: clown
+  name: Clown
+  abbrev: Clown
+  inheritance: recessive
+  complex: clown
+  produced_by: Vida Preciosa International
+  produced_year: 1999
+  sources:
+  - title: 'Morphpedia: Clown'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/clown/
+  - title: 'World of Ball Pythons: The Clown'
+    url: https://www.worldofballpythons.com/morphs/clown/
+- code: cryptic
+  name: Cryptic
+  abbrev: Cryptic
+  inheritance: recessive
+  complex: clown
+  aliases:
+  - Gizmo
+  sources:
+  - title: 'Morphpedia: Cryptic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cryptic/
+  - title: 'World of Ball Pythons: Cryptic'
+    url: https://www.worldofballpythons.com/morphs/cryptic/
+- code: desert_ghost
+  name: Desert Ghost
+  abbrev: DG
+  inheritance: recessive
+  line_group: desert_ghost
+  produced_by: Reptile Industries
+  produced_year: 2003
+  aliases:
+  - Bell Line DG
+  sources:
+  - title: 'Morphpedia: Desert Ghost'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/desert-ghost/
+- code: genetic_stripe
+  name: Genetic Stripe
+  inheritance: recessive
+  produced_by: Bob Clark Reptiles
+  produced_year: 1999
+  sources:
+  - title: 'Morphpedia: Genetic Stripe'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/genetic-stripe/
+  - title: 'World of Ball Pythons: Genetic Stripe'
+    url: https://www.worldofballpythons.com/morphs/genetic-stripe/
+- code: ghost_vesper
+  name: Ghost (Vesper)
+  inheritance: recessive
+  produced_by: Vesper Ball Pythons
+  aliases:
+  - Hypo (Vesper)
+  sources:
+  - title: 'Morphpedia: Ghost (Vesper)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ghost-vesper/
+- code: hypo
+  name: Hypo
+  abbrev: Hypo
+  inheritance: recessive
+  produced_by: NERD
+  produced_year: 1994
+  aliases:
+  - Hypomelanistic
+  sources:
+  - title: 'Morphpedia: Hypo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/hypo/
+  - title: 'World of Ball Pythons: Hypo'
+    url: https://www.worldofballpythons.com/morphs/hypo/
+- code: lavender_albino
+  name: Lavender Albino
+  abbrev: Lav
+  inheritance: recessive
+  produced_by: Ralph Davis Reptiles
+  produced_year: 2001
+  aliases:
+  - Lav
+  - Lavender
+  sources:
+  - title: 'Morphpedia: Lavender Albino'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lavender-albino/
+  - title: 'World of Ball Pythons: Lavender Albino'
+    url: https://www.worldofballpythons.com/morphs/lavender-albino/
+- code: maple
+  name: Maple
+  inheritance: recessive
+  produced_by: Corey Woods
+  produced_year: 2019
+  sources:
+  - title: 'Morphpedia: Maple'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/maple/
+- code: metal_flake
+  name: Metal Flake
+  inheritance: recessive
+  produced_by: Dan Wolfe
+  produced_year: 2004
+  aliases:
+  - MF
+  sources:
+  - title: 'Morphpedia: Metal Flake'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/metal-flake/
+- code: migraine
+  name: Migraine
+  inheritance: recessive
+  complex: clown
+  produced_by: Chris Jones
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Migraine'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/migraine/
+  - title: 'World of Ball Pythons: Migraine'
+    url: https://www.worldofballpythons.com/morphs/migraine/
+- code: monarch
+  name: Monarch
+  inheritance: recessive
+  complex: ultramel
+  produced_by: MonarchBall
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Monarch'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/monarch/
+  - title: 'World of Ball Pythons: Monarch'
+    url: https://www.worldofballpythons.com/morphs/monarch/
+- code: monsoon
+  name: Monsoon
+  inheritance: recessive
+  complex: monsoon
+  produced_by: Dave Green
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Monsoon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/monsoon/
+  - title: 'World of Ball Pythons: Monsoon'
+    url: https://www.worldofballpythons.com/morphs/monsoon/
+- code: moray
+  name: Moray
+  inheritance: recessive
+  complex: monsoon
+  produced_by: IRES Reptiles
+  produced_year: 2017
+  sources:
+  - title: 'Morphpedia: Moray'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/moray/
+  - title: 'World of Ball Pythons: Moray'
+    url: https://www.worldofballpythons.com/morphs/moray/
+- code: orange_crush
+  name: Orange Crush
+  inheritance: recessive
+  produced_by: Wilbanks Captive Bred Reptiles
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Orange Crush'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/orange-crush/
+- code: orange_ghost
+  name: Orange Ghost
+  inheritance: recessive
+  sources:
+  - title: 'Morphpedia: Orange Ghost'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/orange-ghost/
+  - title: 'World of Ball Pythons: Orange Ghost'
+    url: https://www.worldofballpythons.com/morphs/orange-ghost/
+- code: paint
+  name: Paint
+  inheritance: recessive
+  produced_by: Charles Glaspie
+  produced_year: 2008
+  aliases:
+  - Sentinel
+  sources:
+  - title: 'Morphpedia: Paint'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/paint/
+  - title: 'World of Ball Pythons: Paint'
+    url: https://www.worldofballpythons.com/morphs/paint/
+- code: patternless
+  name: Patternless
+  inheritance: recessive
+  produced_by: Ralph Davis Reptiles
+  produced_year: 2002
+  sources:
+  - title: 'Morphpedia: Patternless'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/patternless/
+  - title: 'World of Ball Pythons: Patternless'
+    url: https://www.worldofballpythons.com/morphs/patternless/
+- code: piebald
+  name: Piebald
+  abbrev: Pied
+  inheritance: recessive
+  produced_by: Peter Kahl Reptiles
+  produced_year: 1997
+  sources:
+  - title: 'Morphpedia: Piebald'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/piebald/
+  - title: 'World of Ball Pythons: Piebald'
+    url: https://www.worldofballpythons.com/morphs/piebald/
+- code: puzzle
+  name: Puzzle
+  inheritance: recessive
+  produced_by: Exotics by Nature Co.
+  produced_year: 2011
+  sources:
+  - title: 'Morphpedia: Puzzle'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/puzzle/
+  - title: 'World of Ball Pythons: Puzzle'
+    url: https://www.worldofballpythons.com/morphs/puzzle/
+- code: rainbow
+  name: Rainbow
+  inheritance: recessive
+  produced_by: Herman van Hellem
+  produced_year: 2015
+  sources:
+  - title: 'Morphpedia: Rainbow'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/rainbow/
+  - title: 'World of Ball Pythons: Rainbow'
+    url: https://www.worldofballpythons.com/morphs/rainbow/
+- code: sahara
+  name: Sahara
+  inheritance: recessive
+  produced_by: EB Noah
+  sources:
+  - title: 'Morphpedia: Sahara'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sahara/
+  - title: 'World of Ball Pythons: Sahara'
+    url: https://www.worldofballpythons.com/morphs/sahara/
+- code: sandstorm
+  name: Sandstorm
+  inheritance: recessive
+  produced_by: D & Jo's Pythons
+  produced_year: 2019
+  sources:
+  - title: 'Morphpedia: Sandstorm'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sandstorm/
+- code: sunset
+  name: Sunset
+  inheritance: recessive
+  produced_by: BHB Reptiles
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Sunset'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sunset/
+  - title: 'World of Ball Pythons: Sunset'
+    url: https://www.worldofballpythons.com/morphs/sunset/
+- code: tornado
+  name: Tornado
+  inheritance: recessive
+  produced_by: D & Jo's Pythons
+  produced_year: 2019
+  sources:
+  - title: 'Morphpedia: Tornado'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/tornado/
+- code: tri_stripe
+  name: Tri-stripe
+  inheritance: recessive
+  produced_by: TSK Inc (The Snake Keeper Inc.)
+  sources:
+  - title: 'Morphpedia: Tri-stripe'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/tri-stripe/
+  - title: 'World of Ball Pythons: Tri-Stripe'
+    url: https://www.worldofballpythons.com/morphs/tri-stripe/
+- code: ultramel
+  name: Ultramel
+  abbrev: Ultramel
+  inheritance: recessive
+  complex: ultramel
+  produced_by: Reptile Industries
+  produced_year: 1995
+  aliases:
+  - Crider
+  sources:
+  - title: 'Morphpedia: Ultramel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ultramel/
+  - title: 'World of Ball Pythons: Ultramel'
+    url: https://www.worldofballpythons.com/morphs/ultramel/
+- code: whitewash
+  name: Whitewash
+  inheritance: recessive
+  produced_by: Nuyten Reptiles
+  produced_year: 2008
+  aliases:
+  - WW
+  sources:
+  - title: 'Morphpedia: Whitewash'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/whitewash/
+- code: zebra
+  name: Zebra
+  inheritance: recessive
+  produced_by: Adam Chesla and Steve Roussis
+  produced_year: 2015
+  sources:
+  - title: 'Morphpedia: Zebra'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/zebra/
+  - title: 'World of Ball Pythons: Zebra'
+    url: https://www.worldofballpythons.com/morphs/zebra/
+- code: acid
+  name: Acid
+  inheritance: incdom
+  produced_by: Josh Jensen
+  produced_year: 2014
+  sources:
+  - title: 'Morphpedia: Acid'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/acid/
+- code: ajax
+  name: Ajax
+  inheritance: incdom
+  produced_by: Major League Reptiles
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Ajax'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ajax/
+- code: alloy
+  name: Alloy
+  inheritance: incdom
+  produced_by: Sloan Reptiles
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Alloy'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/alloy/
+- code: ambush
+  name: Ambush
+  inheritance: incdom
+  produced_by: Snakenstein Reptiles and LLC
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Ambush'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ambush/
+  - title: 'World of Ball Pythons: Ambush'
+    url: https://www.worldofballpythons.com/morphs/ambush/
+- code: arcane
+  name: Arcane
+  inheritance: incdom
+  produced_by: Robert Noa
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Arcane'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/arcane/
+  - title: 'World of Ball Pythons: Arcane (Arcan)'
+    url: https://www.worldofballpythons.com/morphs/arcane/
+- code: arid
+  name: Arid
+  inheritance: incdom
+  produced_by: The Florida Reptile Ranch
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Arid'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/arid/
+- code: arroyo
+  name: Arroyo
+  inheritance: incdom
+  produced_by: Dan Wolfe
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Arroyo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/arroyo/
+  - title: 'World of Ball Pythons: Arroyo'
+    url: https://www.worldofballpythons.com/morphs/arroyo/
+- code: asphalt
+  name: Asphalt
+  inheritance: incdom
+  complex: superstripe
+  produced_by: Todd Constable
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Asphalt'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/asphalt/
+  - title: 'World of Ball Pythons: Asphalt'
+    url: https://www.worldofballpythons.com/morphs/asphalt/
+- code: astro
+  name: Astro
+  inheritance: incdom
+  produced_by: The Seventh Serpent
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Astro'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/astro/
+- code: bald
+  name: Bald
+  inheritance: incdom
+  produced_by: NERD
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Bald'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/bald/
+- code: bambino
+  name: Bambino
+  inheritance: incdom
+  produced_by: Reptilepit Intl Ltd
+  produced_year: 2019
+  sources:
+  - title: 'Morphpedia: Bambino'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/bambino/
+  - title: 'World of Ball Pythons: Bambino'
+    url: https://www.worldofballpythons.com/morphs/bambino/
+- code: bamboo
+  name: Bamboo
+  inheritance: incdom
+  complex: bel
+  produced_by: EB Noah
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Bamboo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/bamboo/
+  - title: 'World of Ball Pythons: Bamboo'
+    url: https://www.worldofballpythons.com/morphs/bamboo/
+- code: banana
+  name: Banana
+  inheritance: incdom
+  produced_by: NERD
+  produced_year: 2003
+  aliases:
+  - Whitesmoke
+  sources:
+  - title: 'Morphpedia: Banana'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/banana/
+- code: bang
+  name: Bang
+  inheritance: incdom
+  produced_by: Sterling Nelson
+  produced_year: 2014
+  aliases:
+  - Tangerine Nightmare
+  - Orange Bang
+  sources:
+  - title: 'Morphpedia: Bang'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/bang/
+  - title: 'World of Ball Pythons: Bang (Bng)'
+    url: https://www.worldofballpythons.com/morphs/bang/
+- code: black_head
+  name: Black Head
+  abbrev: BH
+  inheritance: incdom
+  complex: spider
+  produced_by: Ralph Davis Reptiles
+  produced_year: 2002
+  sources:
+  - title: 'Morphpedia: Black Head'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/black-head/
+  - title: 'World of Ball Pythons: Black Head'
+    url: https://www.worldofballpythons.com/morphs/black-head/
+- code: black_pastel
+  name: Black Pastel
+  abbrev: BP
+  inheritance: incdom
+  complex: eight_ball
+  produced_by: Gulf Coast Reptiles
+  produced_year: 2002
+  sources:
+  - title: 'Morphpedia: Black Pastel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/black-pastel/
+  - title: 'World of Ball Pythons: Black Pastel'
+    url: https://www.worldofballpythons.com/morphs/black-pastel/
+- code: blade
+  name: Blade
+  inheritance: incdom
+  produced_by: Markus Jayne Ball Pythons
+  produced_year: 2002
+  sources:
+  - title: 'Morphpedia: Blade'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/blade/
+  - title: 'World of Ball Pythons: Blade'
+    url: https://www.worldofballpythons.com/morphs/blade/
+- code: bongo
+  name: Bongo
+  inheritance: incdom
+  complex: spider
+  produced_by: EB Noah
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Bongo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/bongo/
+  - title: 'World of Ball Pythons: Bongo'
+    url: https://www.worldofballpythons.com/morphs/bongo/
+- code: butter
+  name: Butter
+  abbrev: Butter
+  inheritance: incdom
+  complex: bel
+  produced_by: Reptile Industries
+  produced_year: 2001
+  sources:
+  - title: 'Morphpedia: Butter'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/butter/
+  - title: 'World of Ball Pythons: Butter'
+    url: https://www.worldofballpythons.com/morphs/butter/
+- code: cafe
+  name: Cafe
+  inheritance: incdom
+  produced_by: NorthWest Reptiles
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Cafe'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cafe/
+- code: calico
+  name: Calico
+  inheritance: incdom
+  produced_by: NERD
+  produced_year: 2002
+  aliases:
+  - White-Sided
+  sources:
+  - title: 'Morphpedia: Calico'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/calico/
+- code: carbon
+  name: Carbon
+  inheritance: incdom
+  produced_by: Image Reptiles
+  sources:
+  - title: 'Morphpedia: Carbon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/carbon/
+- code: carnivore
+  name: Carnivore
+  inheritance: incdom
+  produced_by: Barry Summerhayes
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Carnivore'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/carnivore/
+- code: champagne
+  name: Champagne
+  abbrev: Champagne
+  inheritance: incdom
+  complex: spider
+  produced_by: EB Noah
+  produced_year: 2005
+  sources:
+  - title: 'Morphpedia: Champagne'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/champagne/
+  - title: 'World of Ball Pythons: Champagne'
+    url: https://www.worldofballpythons.com/morphs/champagne/
+- code: chino
+  name: Chino
+  inheritance: incdom
+  complex: bel
+  produced_by: David Baldachino
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Chino'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/chino/
+  - title: 'World of Ball Pythons: Chino'
+    url: https://www.worldofballpythons.com/morphs/chino/
+- code: chocolate
+  name: Chocolate
+  abbrev: Choc
+  inheritance: incdom
+  complex: spider
+  produced_by: BHB Reptiles
+  produced_year: 1999
+  sources:
+  - title: 'Morphpedia: Chocolate'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/chocolate/
+  - title: 'World of Ball Pythons: Chocolate'
+    url: https://www.worldofballpythons.com/morphs/chocolate/
+- code: cinder
+  name: Cinder
+  inheritance: incdom
+  complex: mahogany
+  produced_by: Outback Reptiles
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Cinder'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinder/
+  - title: 'World of Ball Pythons: Cinder'
+    url: https://www.worldofballpythons.com/morphs/cinder/
+- code: cinnamon
+  name: Cinnamon
+  abbrev: Cinny
+  inheritance: incdom
+  complex: eight_ball
+  produced_by: Greg Graziani
+  produced_year: 2002
+  aliases:
+  - Cinny
+  - Cinnamon Pastel
+  sources:
+  - title: 'Morphpedia: Cinnamon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+- code: circle
+  name: Circle
+  inheritance: incdom
+  produced_by: M&S Reptilien
+  sources:
+  - title: 'Morphpedia: Circle'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/circle/
+  - title: 'World of Ball Pythons: Circle'
+    url: https://www.worldofballpythons.com/morphs/circle/
+- code: citron
+  name: Citron
+  inheritance: incdom
+  produced_by: Major League Reptiles
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Citron'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/citron/
+- code: coffee
+  name: Coffee
+  inheritance: incdom
+  produced_by: NERD
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Coffee'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/coffee/
+- code: copper
+  name: Copper
+  abbrev: Copper
+  inheritance: incdom
+  sources:
+  - title: 'Morphpedia: Copper'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/copper/
+  - title: 'World of Ball Pythons: Copper'
+    url: https://www.worldofballpythons.com/morphs/copper/
+- code: creed
+  name: Creed
+  inheritance: incdom
+  complex: blkel
+  produced_by: Uche Udobi
+  sources:
+  - title: 'Morphpedia: Creed'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/creed/
+- code: cypress
+  name: Cypress
+  inheritance: incdom
+  complex: spider
+  produced_by: Outback Reptiles
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Cypress'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cypress/
+  - title: 'World of Ball Pythons: Cypress'
+    url: https://www.worldofballpythons.com/morphs/cypress/
+- code: dark_angel
+  name: Dark Angel
+  inheritance: incdom
+  produced_by: Reptilepit Intl Ltd
+  produced_year: 2017
+  sources:
+  - title: 'Morphpedia: Dark Angel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/dark-angel/
+- code: dark_viking
+  name: Dark Viking
+  inheritance: incdom
+  produced_by: Rolf Reptiles
+  produced_year: 2013
+  aliases:
+  - DV
+  sources:
+  - title: 'Morphpedia: Dark Viking'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/dark-viking/
+  - title: 'World of Ball Pythons: Dark Viking'
+    url: https://www.worldofballpythons.com/morphs/dark-viking/
+- code: diesel
+  name: Diesel
+  inheritance: incdom
+  produced_by: Pythonica
+  sources:
+  - title: 'Morphpedia: Diesel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/diesel/
+- code: disco
+  name: Disco
+  inheritance: incdom
+  complex: blkel
+  produced_by: Ted Thompson
+  produced_year: 2004
+  sources:
+  - title: 'Morphpedia: Disco'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/disco/
+  - title: 'World of Ball Pythons: Disco'
+    url: https://www.worldofballpythons.com/morphs/disco/
+- code: dot
+  name: Dot
+  inheritance: incdom
+  produced_by: Benfis Exotics
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Dot'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/dot/
+  - title: 'World of Ball Pythons: Dot'
+    url: https://www.worldofballpythons.com/morphs/dot/
+- code: emg
+  name: EMG
+  inheritance: incdom
+  produced_by: NERD
+  aliases:
+  - Evil Morph God
+  sources:
+  - title: 'Morphpedia: EMG'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/emg/
+- code: enchi
+  name: Enchi
+  abbrev: Enchi
+  inheritance: incdom
+  complex: eight_ball
+  produced_by: Sweball
+  produced_year: 2002
+  sources:
+  - title: 'Morphpedia: Enchi'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/enchi/
+- code: epic
+  name: Epic
+  inheritance: incdom
+  produced_by: Tom Baker
+  sources:
+  - title: 'Morphpedia: Epic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/epic/
+- code: exo_lbb
+  name: Exo-lbb
+  inheritance: incdom
+  produced_by: Exocrawlers
+  produced_year: 2006
+  aliases:
+  - Exocrawlers Lace Black Back
+  sources:
+  - title: 'Morphpedia: Exo-lbb'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/exo-lbb/
+- code: fire
+  name: Fire
+  inheritance: incdom
+  complex: blkel
+  aliases:
+  - Het Black-eyed Leucistic
+  sources:
+  - title: 'Morphpedia: Fire'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/fire/
+  - title: 'World of Ball Pythons: Fire'
+    url: https://www.worldofballpythons.com/morphs/fire/
+- code: flame
+  name: Flame
+  inheritance: incdom
+  complex: blkel
+  produced_by: Amir Soleymani
+  sources:
+  - title: 'Morphpedia: Flame'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/flame/
+- code: fnr_vanilla
+  name: FNR Vanilla
+  inheritance: incdom
+  produced_by: Freek Nuyt
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: FNR Vanilla'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/fnr-vanilla/
+- code: furrow
+  name: Furrow
+  inheritance: incdom
+  produced_by: Ball Python Morphs. Co. Za
+  produced_year: 2014
+  sources:
+  - title: 'Morphpedia: Furrow'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/furrow/
+- code: fusion
+  name: Fusion
+  inheritance: incdom
+  produced_by: The Florida Reptile Ranch
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Fusion'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/fusion/
+  - title: 'World of Ball Pythons: Fusion'
+    url: https://www.worldofballpythons.com/morphs/fusion/
+- code: gaia
+  name: Gaia
+  inheritance: incdom
+  produced_by: Dwayne Swinton
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Gaia'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/gaia/
+- code: gallium
+  name: Gallium
+  inheritance: incdom
+  produced_by: Sloan Reptiles
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Gallium'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/gallium/
+  - title: 'World of Ball Pythons: Gallium (also listed as Galium)'
+    url: https://www.worldofballpythons.com/morphs/gallium/
+- code: genex
+  name: GeneX
+  inheritance: incdom
+  produced_by: Justin Kobylka
+  produced_year: 2015
+  sources:
+  - title: 'Morphpedia: GeneX'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/genex/
+  - title: 'World of Ball Pythons: Genex'
+    url: https://www.worldofballpythons.com/morphs/genex/
+- code: ghi
+  name: GHI
+  abbrev: GHI
+  inheritance: incdom
+  produced_by: Matt Lerer
+  produced_year: 2007
+  sources:
+  - title: 'Morphpedia: GHI'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ghi/
+  - title: 'World of Ball Pythons: Ghi'
+    url: https://www.worldofballpythons.com/morphs/ghi/
+- code: glossy
+  name: Glossy
+  inheritance: incdom
+  produced_by: Andre Mondin
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Glossy'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/glossy/
+- code: gobi
+  name: Gobi
+  inheritance: incdom
+  produced_by: Burger Balls
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Gobi'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/gobi/
+  - title: 'World of Ball Pythons: Gobi'
+    url: https://www.worldofballpythons.com/morphs/gobi/
+- code: granite
+  name: Granite
+  inheritance: incdom
+  produced_by: Ralph Davis Reptiles
+  produced_year: 2003
+  sources:
+  - title: 'Morphpedia: Granite'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/granite/
+  - title: 'World of Ball Pythons: Granite'
+    url: https://www.worldofballpythons.com/morphs/granite/
+- code: gravel
+  name: Gravel
+  abbrev: Gravel
+  inheritance: incdom
+  complex: superstripe
+  produced_by: The Animal Company
+  produced_year: 2006
+  sources:
+  - title: 'Morphpedia: Gravel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/gravel/
+  - title: 'World of Ball Pythons: Gravel'
+    url: https://www.worldofballpythons.com/morphs/gravel/
+- code: grim
+  name: Grim
+  inheritance: incdom
+  produced_by: Tropical Hut
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Grim'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/grim/
+  - title: 'World of Ball Pythons: Grim (Grm)'
+    url: https://www.worldofballpythons.com/morphs/grim/
+- code: het_daddy
+  name: Het Daddy
+  inheritance: incdom
+  complex: bel
+  produced_by: Ralph Davis Reptiles
+  sources:
+  - title: 'Morphpedia: Het Daddy'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/het-daddy/
+  - title: 'World of Ball Pythons: Het Daddy'
+    url: https://www.worldofballpythons.com/morphs/het-daddy/
+- code: het_red_axanthic
+  name: Het Red Axanthic
+  inheritance: incdom
+  complex: eight_ball
+  produced_by: Corey Woods Reptile
+  produced_year: 2001
+  aliases:
+  - Green Pastel
+  sources:
+  - title: 'Morphpedia: Het Red Axanthic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/het-red-axanthic/
+  - title: 'World of Ball Pythons: Het Red Axanthic'
+    url: https://www.worldofballpythons.com/morphs/het-red-axanthic/
+- code: hidden_gene_woma
+  name: Hidden Gene Woma
+  abbrev: HGW
+  inheritance: incdom
+  complex: spider
+  sources:
+  - title: 'Morphpedia: Hidden Gene Woma'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/hidden-gene-woma/
+  - title: 'World of Ball Pythons: Hidden Gene Woma'
+    url: https://www.worldofballpythons.com/morphs/hidden-gene-woma/
+- code: hieroglyphic
+  name: Hieroglyphic
+  inheritance: incdom
+  produced_by: Kicks Balls
+  sources:
+  - title: 'Morphpedia: Hieroglyphic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/hieroglyphic/
+- code: high_orange_gene
+  name: High Orange Gene
+  inheritance: incdom
+  produced_by: Top Snake
+  produced_year: 2021
+  aliases:
+  - HOG
+  sources:
+  - title: 'Morphpedia: High Orange Gene'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/high-orange-gene/
+- code: honey
+  name: Honey
+  inheritance: incdom
+  complex: bel
+  produced_by: Outback Reptiles
+  sources:
+  - title: 'Morphpedia: Honey'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/honey/
+  - title: 'World of Ball Pythons: Honey (Hone)'
+    url: https://www.worldofballpythons.com/morphs/honey/
+- code: huffman
+  name: Huffman
+  inheritance: incdom
+  complex: eight_ball
+  sources:
+  - title: 'Morphpedia: Huffman'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/huffman/
+  - title: 'World of Ball Pythons: Huffman'
+    url: https://www.worldofballpythons.com/morphs/huffman/
+- code: hydra
+  name: Hydra
+  inheritance: incdom
+  produced_by: Renick Reptiles Inc
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Hydra'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/hydra/
+- code: jaguar
+  name: Jaguar
+  inheritance: incdom
+  produced_by: NERD
+  aliases:
+  - Jag
+  sources:
+  - title: 'Morphpedia: Jaguar'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jaguar/
+  - title: 'World of Ball Pythons: Jaguar (Jag)'
+    url: https://www.worldofballpythons.com/morphs/jaguar/
+- code: java
+  name: Java
+  inheritance: incdom
+  produced_by: Markus Jayne Ball Pythons
+  produced_year: 2011
+  sources:
+  - title: 'Morphpedia: Java'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/java/
+  - title: 'World of Ball Pythons: Java (Jav)'
+    url: https://www.worldofballpythons.com/morphs/java/
+- code: jedi
+  name: Jedi
+  inheritance: incdom
+  produced_by: John Berry
+  produced_year: 2006
+  sources:
+  - title: 'Morphpedia: Jedi'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jedi/
+  - title: 'World of Ball Pythons: Jedi'
+    url: https://www.worldofballpythons.com/morphs/jedi/
+- code: jolliff_tiger
+  name: Jolliff Tiger
+  inheritance: incdom
+  produced_by: The Rat Trap LLC
+  aliases:
+  - Tiger
+  sources:
+  - title: 'Morphpedia: Jolliff Tiger'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jolliff-tiger/
+- code: jolt
+  name: Jolt
+  inheritance: incdom
+  complex: eight_ball
+  produced_by: Outback Reptiles
+  sources:
+  - title: 'Morphpedia: Jolt'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jolt/
+  - title: 'World of Ball Pythons: Jolt'
+    url: https://www.worldofballpythons.com/morphs/jolt/
+- code: jungle_woma
+  name: Jungle Woma
+  inheritance: incdom
+  produced_by: KSC Exotics and ECRExchange
+  produced_year: 2005
+  sources:
+  - title: 'Morphpedia: Jungle Woma'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/jungle-woma/
+  - title: 'World of Ball Pythons: Jungle Woma'
+    url: https://www.worldofballpythons.com/morphs/jungle-woma/
+- code: kosmos
+  name: Kosmos
+  inheritance: incdom
+  produced_by: REPTIZON s.r.o.
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Kosmos'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/kosmos/
+  - title: 'World of Ball Pythons: Kosmos'
+    url: https://www.worldofballpythons.com/morphs/kosmos/
+- code: krg
+  name: KRG
+  inheritance: incdom
+  produced_by: Cypress Creek Reptiles
+  produced_year: 2013
+  aliases:
+  - Kalabash Reduction Gene
+  sources:
+  - title: 'Morphpedia: Kalabash Reduction Gene (KRG)'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/krg/
+- code: lace
+  name: Lace
+  inheritance: incdom
+  produced_by: CV Exotics inc
+  produced_year: 2002
+  aliases:
+  - Black Velvet
+  - Het White Lace
+  sources:
+  - title: 'Morphpedia: Lace'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lace/
+  - title: 'World of Ball Pythons: Lace Black Velvet'
+    url: https://www.worldofballpythons.com/morphs/lace/
+- code: lc_black_magic
+  name: LC Black Magic
+  inheritance: incdom
+  produced_by: Farb Koepys
+  produced_year: 2010
+  aliases:
+  - LC
+  - Black Magic
+  - LCBM
+  sources:
+  - title: 'Morphpedia: LC Black Magic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lc-black-magic/
+  - title: 'World of Ball Pythons: LC Black Magic'
+    url: https://www.worldofballpythons.com/morphs/lc-black-magic/
+- code: lemonback
+  name: Lemonback
+  inheritance: incdom
+  complex: blkel
+  produced_by: Pro Exotics
+  produced_year: 2008
+  aliases:
+  - Brite
+  - Lucifer
+  - Mota
+  - Sauce
+  sources:
+  - title: 'Morphpedia: Lemonback'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lemonback/
+- code: lesser
+  name: Lesser
+  abbrev: Lesser
+  inheritance: incdom
+  complex: bel
+  produced_by: Ralph Davis Reptiles
+  produced_year: 2001
+  sources:
+  - title: 'Morphpedia: Lesser'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/lesser/
+  - title: 'World of Ball Pythons: Lesser'
+    url: https://www.worldofballpythons.com/morphs/lesser/
+- code: mahogany
+  name: Mahogany
+  abbrev: Mahogany
+  inheritance: incdom
+  complex: mahogany
+  produced_by: Amir Soleymani
+  produced_year: 2005
+  sources:
+  - title: 'Morphpedia: Mahogany'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mahogany/
+  - title: 'World of Ball Pythons: Mahogany'
+    url: https://www.worldofballpythons.com/morphs/mahogany/
+- code: mario
+  name: Mario
+  inheritance: incdom
+  produced_by: Sabala Serpents and Mike Wonka
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Mario'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mario/
+  - title: 'World of Ball Pythons: Mario'
+    url: https://www.worldofballpythons.com/morphs/mario/
+- code: marvel
+  name: Marvel
+  inheritance: incdom
+  sources:
+  - title: 'Morphpedia: Marvel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/marvel/
+- code: mckenzie
+  name: Mckenzie
+  inheritance: incdom
+  sources:
+  - title: 'Morphpedia: Mckenzie'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mckenzie/
+  - title: 'World of Ball Pythons: Mckenzie'
+    url: https://www.worldofballpythons.com/morphs/mckenzie/
+- code: melt
+  name: Melt
+  inheritance: incdom
+  sources:
+  - title: 'Morphpedia: Melt'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/melt/
+- code: microscale
+  name: Microscale
+  inheritance: incdom
+  aliases:
+  - Micro
+  sources:
+  - title: 'Morphpedia: Microscale'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/microscale/
+  - title: 'World of Ball Pythons: Microscale'
+    url: https://www.worldofballpythons.com/morphs/microscale/
+- code: mocha
+  name: Mocha
+  inheritance: incdom
+  complex: bel
+  produced_by: Amir Soleymani
+  aliases:
+  - Latte
+  sources:
+  - title: 'Morphpedia: Mocha'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mocha/
+  - title: 'World of Ball Pythons: Mocha'
+    url: https://www.worldofballpythons.com/morphs/mocha/
+- code: mojave
+  name: Mojave
+  abbrev: Mojave
+  inheritance: incdom
+  complex: bel
+  produced_by: TSK Inc.
+  produced_year: 2000
+  sources:
+  - title: 'Morphpedia: Mojave'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mojave/
+  - title: 'World of Ball Pythons: Mojave'
+    url: https://www.worldofballpythons.com/morphs/mojave/
+- code: mosaic
+  name: Mosaic
+  inheritance: incdom
+  produced_by: Bradford Cole Herpteculture Inc
+  produced_year: 2015
+  sources:
+  - title: 'Morphpedia: Mosaic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mosaic/
+  - title: 'World of Ball Pythons: Mosaic'
+    url: https://www.worldofballpythons.com/morphs/mosaic/
+- code: motley
+  name: Motley
+  inheritance: incdom
+  sources:
+  - title: 'Morphpedia: Motley'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/motley/
+- code: mystic
+  name: Mystic
+  inheritance: incdom
+  complex: bel
+  produced_by: Anthony McCain
+  produced_year: 2005
+  aliases:
+  - Suspected Phantom
+  sources:
+  - title: 'Morphpedia: Mystic'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mystic/
+  - title: 'World of Ball Pythons: Mystic'
+    url: https://www.worldofballpythons.com/morphs/mystic/
+- code: nanny
+  name: Nanny
+  inheritance: incdom
+  produced_by: Herps Etc Reptiles
+  produced_year: 2011
+  sources:
+  - title: 'Morphpedia: Nanny'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/nanny/
+  - title: 'World of Ball Pythons: Nanny'
+    url: https://www.worldofballpythons.com/morphs/nanny/
+- code: nico
+  name: Nico
+  inheritance: incdom
+  produced_by: DNJ Pythons
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Nico'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/nico/
+- code: nr_mandarin
+  name: Nr Mandarin
+  inheritance: incdom
+  produced_by: Nuyten Reptiles
+  aliases:
+  - Nuyten Reptiles Mandarin
+  sources:
+  - title: 'Morphpedia: Nr Mandarin'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/nr-mandarin/
+  - title: 'World of Ball Pythons: Nr Mandarin'
+    url: https://www.worldofballpythons.com/morphs/nr-mandarin/
+- code: nyala
+  name: Nyala
+  inheritance: incdom
+  produced_by: Ball Python Morphs co za
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Nyala'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/nyala/
+- code: odium
+  name: Odium
+  inheritance: incdom
+  produced_by: NERD
+  sources:
+  - title: 'Morphpedia: Odium'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/odium/
+- code: ofy
+  name: OFY
+  inheritance: incdom
+  produced_by: Dark Cloud Reptiles
+  produced_year: 2009
+  aliases:
+  - Oh F@#% Yeah
+  sources:
+  - title: 'Morphpedia: OFY'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ofy/
+- code: orange_dream
+  name: Orange Dream
+  abbrev: OD
+  inheritance: incdom
+  produced_by: Ozzy Boids LLC
+  produced_year: 2004
+  sources:
+  - title: 'Morphpedia: Orange Dream'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/orange-dream/
+  - title: 'World of Ball Pythons: Orange Dream'
+    url: https://www.worldofballpythons.com/morphs/orange-dream/
+- code: orbit
+  name: Orbit
+  inheritance: incdom
+  produced_by: PR-Snakes
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Orbit'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/orbit/
+  - title: 'World of Ball Pythons: Orbit'
+    url: https://www.worldofballpythons.com/morphs/orbit/
+- code: panther
+  name: Panther
+  inheritance: incdom
+  produced_by: Freek Nuyt
+  produced_year: 2004
+  aliases:
+  - Panther TII
+  sources:
+  - title: 'Morphpedia: Panther'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/panther/
+- code: pastel
+  name: Pastel
+  abbrev: Pastel
+  inheritance: incdom
+  produced_by: Greg Graziani and NERD
+  produced_year: 1994
+  sources:
+  - title: 'Morphpedia: Pastel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/pastel/
+  - title: 'World of Ball Pythons: Pastel Pastel Jungle'
+    url: https://www.worldofballpythons.com/morphs/pastel/
+- code: peach
+  name: Peach
+  inheritance: incdom
+  produced_by: J. Kobylka Reptiles
+  produced_year: 2007
+  sources:
+  - title: 'Morphpedia: Peach'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/peach/
+  - title: 'World of Ball Pythons: Peach'
+    url: https://www.worldofballpythons.com/morphs/peach/
+- code: phantom
+  name: Phantom
+  inheritance: incdom
+  complex: bel
+  produced_by: Ralph Davis Reptiles
+  produced_year: 2005
+  sources:
+  - title: 'Morphpedia: Phantom'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/phantom/
+  - title: 'World of Ball Pythons: Phantom'
+    url: https://www.worldofballpythons.com/morphs/phantom/
+- code: phenomenon
+  name: Phenomenon
+  inheritance: incdom
+  produced_by: Carson Phelps
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Phenomenon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/phenomenon/
+- code: pixel
+  name: Pixel
+  inheritance: incdom
+  produced_by: J. Kobylka Reptiles
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Pixel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/pixel/
+  - title: 'World of Ball Pythons: Pixel'
+    url: https://www.worldofballpythons.com/morphs/pixel/
+- code: quake
+  name: Quake
+  inheritance: incdom
+  produced_by: Wolfe Exotics
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Quake'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/quake/
+  - title: 'World of Ball Pythons: Quake'
+    url: https://www.worldofballpythons.com/morphs/quake/
+- code: rain
+  name: Rain
+  inheritance: incdom
+  produced_by: Ralph Davis Reptiles
+  sources:
+  - title: 'Morphpedia: Rain'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/rain/
+- code: rar
+  name: RAR
+  inheritance: incdom
+  produced_by: Designer Ball Pythons
+  produced_year: 2017
+  aliases:
+  - Rare Amelanistic Recessive
+  sources:
+  - title: 'Morphpedia: RAR'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/rar/
+- code: raven
+  name: Raven
+  inheritance: incdom
+  produced_by: Ben Cole
+  produced_year: 2011
+  sources:
+  - title: 'Morphpedia: Raven'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/raven/
+  - title: 'World of Ball Pythons: Raven'
+    url: https://www.worldofballpythons.com/morphs/raven/
+- code: razor
+  name: Razor
+  inheritance: incdom
+  complex: eight_ball
+  sources:
+  - title: 'Morphpedia: Razor'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/razor/
+  - title: 'World of Ball Pythons: Razor'
+    url: https://www.worldofballpythons.com/morphs/razor/
+- code: reaper
+  name: Reaper
+  inheritance: incdom
+  produced_by: Bill Buchman
+  produced_year: 2009
+  aliases:
+  - Buchman line Granite
+  sources:
+  - title: 'Morphpedia: Reaper'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/reaper/
+  - title: 'World of Ball Pythons: Reaper'
+    url: https://www.worldofballpythons.com/morphs/reaper/
+- code: red_gene
+  name: Red Gene
+  inheritance: incdom
+  produced_by: Ralph Davis Reptiles, Austrian Reptiles, ReticBalls
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Red Gene'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/red-gene/
+- code: redstripe
+  name: Redstripe
+  abbrev: Redstripe
+  inheritance: incdom
+  produced_by: Outback Reptiles
+  aliases:
+  - Red Stripe
+  sources:
+  - title: 'Morphpedia: Red Stripe'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/red-stripe/
+  - title: 'World of Ball Pythons: Red Stripe'
+    url: https://www.worldofballpythons.com/morphs/red-stripe/
+- code: rhino
+  name: Rhino
+  inheritance: incdom
+  produced_by: Balls2U
+  produced_year: 2017
+  sources:
+  - title: 'Morphpedia: Rhino'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/rhino/
+- code: russo
+  name: Russo
+  abbrev: Russo
+  inheritance: incdom
+  complex: bel
+  produced_year: 1998
+  aliases:
+  - Het White Diamond
+  sources:
+  - title: 'Morphpedia: Russo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/russo/
+  - title: 'World of Ball Pythons: Russo'
+    url: https://www.worldofballpythons.com/morphs/russo/
+- code: saar
+  name: Saar
+  inheritance: incdom
+  complex: spider
+  produced_by: Frank Kraus
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Saar'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/saar/
+  - title: 'World of Ball Pythons: Saar'
+    url: https://www.worldofballpythons.com/morphs/saar/
+- code: sable
+  name: Sable
+  abbrev: Sable
+  inheritance: incdom
+  complex: spider
+  produced_year: 2002
+  sources:
+  - title: 'Morphpedia: Sable'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sable/
+  - title: 'World of Ball Pythons: Sable'
+    url: https://www.worldofballpythons.com/morphs/sable/
+- code: sandblast
+  name: Sandblast
+  inheritance: incdom
+  produced_by: Brandon Osborne
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Sandblast'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sandblast/
+- code: sapphire
+  name: Sapphire
+  inheritance: incdom
+  produced_by: Matthew Thompson
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Sapphire'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sapphire/
+  - title: 'World of Ball Pythons: Sapphire'
+    url: https://www.worldofballpythons.com/morphs/sapphire/
+- code: satin
+  name: Satin
+  inheritance: incdom
+  produced_by: Mike Jones Reptiles
+  sources:
+  - title: 'Morphpedia: Satin'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/satin/
+  - title: 'World of Ball Pythons: Satin (Satn)'
+    url: https://www.worldofballpythons.com/morphs/satin/
+- code: scaleless_head
+  name: Scaleless Head
+  inheritance: incdom
+  produced_by: BHB Reptiles
+  produced_year: 2010
+  aliases:
+  - Het Scaleless
+  - Scaleless Het
+  sources:
+  - title: 'Morphpedia: Scaleless Head'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/scaleless-head/
+  - title: 'World of Ball Pythons: Scaleless Head'
+    url: https://www.worldofballpythons.com/morphs/scaleless-head/
+- code: scrambler
+  name: Scrambler
+  inheritance: incdom
+  produced_by: Markus Jayne Ball Pythons
+  produced_year: 2014
+  sources:
+  - title: 'Morphpedia: Scrambler'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/scrambler/
+  - title: 'World of Ball Pythons: Scrambler'
+    url: https://www.worldofballpythons.com/morphs/scrambler/
+- code: shadow
+  name: Shadow
+  inheritance: incdom
+  complex: spider
+  produced_by: Southern Star Reptiles
+  produced_year: 2014
+  sources:
+  - title: 'Morphpedia: Shadow'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/shadow/
+- code: sherg
+  name: Sherg
+  inheritance: incdom
+  produced_by: BADD Reptiles
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Sherg'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sherg/
+- code: shrapnel
+  name: Shrapnel
+  inheritance: incdom
+  produced_by: Chad Hulker
+  sources:
+  - title: 'Morphpedia: Shrapnel'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/shrapnel/
+- code: shredder
+  name: Shredder
+  inheritance: incdom
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Shredder'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/shredder/
+  - title: 'World of Ball Pythons: Shredder'
+    url: https://www.worldofballpythons.com/morphs/shredder/
+- code: smuggler
+  name: Smuggler
+  inheritance: incdom
+  produced_by: America's Finest Balls
+  produced_year: 2014
+  sources:
+  - title: 'Morphpedia: Smuggler'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/smuggler/
+- code: spark
+  name: Spark
+  inheritance: incdom
+  complex: superstripe
+  produced_by: Amir Soleymani
+  sources:
+  - title: 'Morphpedia: Spark'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/spark/
+  - title: 'World of Ball Pythons: Spark'
+    url: https://www.worldofballpythons.com/morphs/spark/
+- code: special
+  name: Special
+  inheritance: incdom
+  complex: bel
+  produced_by: Tom Baker Reptiles
+  sources:
+  - title: 'Morphpedia: Special'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/special/
+  - title: 'World of Ball Pythons: Special'
+    url: https://www.worldofballpythons.com/morphs/special/
+- code: specter
+  name: Specter
+  inheritance: incdom
+  complex: superstripe
+  sources:
+  - title: 'Morphpedia: Specter'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/specter/
+  - title: 'World of Ball Pythons: Specter'
+    url: https://www.worldofballpythons.com/morphs/specter/
+- code: spider
+  name: Spider
+  abbrev: Spider
+  inheritance: incdom
+  complex: spider
+  produced_by: NERD
+  produced_year: 1999
+  sources:
+  - title: 'Morphpedia: Spider'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/spider/
+  - title: 'World of Ball Pythons: Spider'
+    url: https://www.worldofballpythons.com/morphs/spider/
+- code: splatter
+  name: Splatter
+  inheritance: incdom
+  produced_by: Chris Jones
+  sources:
+  - title: 'Morphpedia: Splatter'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/splatter/
+  - title: 'World of Ball Pythons: Splatter'
+    url: https://www.worldofballpythons.com/morphs/splatter/
+- code: spotnose
+  name: Spotnose
+  abbrev: Spotnose
+  inheritance: incdom
+  complex: spider
+  produced_by: Vida Preciosa International
+  produced_year: 2001
+  sources:
+  - title: 'Morphpedia: Spotnose'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/spotnose/
+  - title: 'World of Ball Pythons: Spotnose'
+    url: https://www.worldofballpythons.com/morphs/spotnose/
+- code: stranger
+  name: Stranger
+  inheritance: incdom
+  produced_by: IRES Reptiles
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Stranger'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/stranger/
+- code: striker
+  name: Striker
+  inheritance: incdom
+  produced_by: Ball Python Morphs co za
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Striker'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/striker/
+  - title: 'World of Ball Pythons: Striker'
+    url: https://www.worldofballpythons.com/morphs/striker/
+- code: sulfur
+  name: Sulfur
+  inheritance: incdom
+  complex: blkel
+  sources:
+  - title: 'Morphpedia: Sulfur'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sulfur/
+  - title: 'World of Ball Pythons: Sulfur'
+    url: https://www.worldofballpythons.com/morphs/sulfur/
+- code: surge
+  name: Surge
+  inheritance: incdom
+  produced_by: Kicks Balls
+  sources:
+  - title: 'Morphpedia: Surge'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/surge/
+- code: taronja
+  name: Taronja
+  inheritance: incdom
+  produced_by: Freek Nuyt
+  sources:
+  - title: 'Morphpedia: Taronja'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/taronja/
+  - title: 'World of Ball Pythons: Taronja'
+    url: https://www.worldofballpythons.com/morphs/taronja/
+- code: the_darkling
+  name: The Darkling
+  inheritance: incdom
+  produced_by: Hognose UK
+  produced_year: 2014
+  aliases:
+  - Darkling
+  sources:
+  - title: 'Morphpedia: The Darkling'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/the-darkling/
+  - title: 'World of Ball Pythons: The Darkling'
+    url: https://www.worldofballpythons.com/morphs/the-darkling/
+- code: trick
+  name: Trick
+  inheritance: incdom
+  produced_by: Gary Liesen
+  produced_year: 2006
+  aliases:
+  - Hurricane
+  - Blitz
+  sources:
+  - title: 'Morphpedia: Trick'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/trick/
+- code: trident
+  name: Trident
+  inheritance: incdom
+  produced_by: Amir Soleymani
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Trident'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/trident/
+  - title: 'World of Ball Pythons: Trident'
+    url: https://www.worldofballpythons.com/morphs/trident/
+- code: trojan
+  name: Trojan
+  inheritance: incdom
+  produced_by: Major League Reptile
+  sources:
+  - title: 'Morphpedia: Trojan'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/trojan/
+  - title: 'World of Ball Pythons: Trojan (Trojn)'
+    url: https://www.worldofballpythons.com/morphs/trojan/
+- code: twister
+  name: Twister
+  inheritance: incdom
+  sources:
+  - title: 'Morphpedia: Twister'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/twister/
+  - title: 'World of Ball Pythons: Twister'
+    url: https://www.worldofballpythons.com/morphs/twister/
+- code: vanilla
+  name: Vanilla
+  inheritance: incdom
+  complex: blkel
+  produced_by: Gulf Coast Reptiles
+  aliases:
+  - Thunder
+  sources:
+  - title: 'Morphpedia: Vanilla'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/vanilla/
+  - title: 'World of Ball Pythons: Vanilla'
+    url: https://www.worldofballpythons.com/morphs/vanilla/
+- code: vudoo
+  name: Vudoo
+  inheritance: incdom
+  produced_by: Bobs balls - Bob Vu
+  produced_year: 2018
+  sources:
+  - title: 'Morphpedia: Vudoo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/vudoo/
+  - title: 'World of Ball Pythons: Vudoo'
+    url: https://www.worldofballpythons.com/morphs/vudoo/
+- code: web
+  name: Web
+  inheritance: incdom
+  produced_by: The Florida Reptile Ranch
+  sources:
+  - title: 'Morphpedia: Web'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/web/
+- code: woma
+  name: Woma
+  abbrev: Woma
+  inheritance: incdom
+  complex: spider
+  produced_by: NERD
+  produced_year: 2000
+  sources:
+  - title: 'Morphpedia: Woma'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/woma/
+  - title: 'World of Ball Pythons: Woma'
+    url: https://www.worldofballpythons.com/morphs/woma/
+- code: wookie
+  name: Wookie
+  inheritance: incdom
+  complex: spider
+  produced_by: The Herp Vault
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: Wookie'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/wookie/
+  - title: 'World of Ball Pythons: Wookie'
+    url: https://www.worldofballpythons.com/morphs/wookie/
+- code: wrecking_ball
+  name: Wrecking Ball
+  inheritance: incdom
+  produced_by: Wreck Room Snakes
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Wrecking Ball'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/wrecking-ball/
+- code: x_treme_gene
+  name: X-treme Gene
+  inheritance: incdom
+  produced_by: Ken Macek Reptiles
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: X-treme Gene'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/x-treme-gene/
+  - title: 'World of Ball Pythons: X-treme Gene'
+    url: https://www.worldofballpythons.com/morphs/x-treme-gene/
+- code: x_tremist
+  name: X-tremist
+  inheritance: incdom
+  produced_by: Ken Macek Reptiles
+  produced_year: 2013
+  sources:
+  - title: 'Morphpedia: X-tremist'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/x-tremist/
+- code: yellow_belly
+  name: Yellow Belly
+  abbrev: YB
+  inheritance: incdom
+  complex: superstripe
+  produced_by: Amir Soleymani
+  produced_year: 1999
+  aliases:
+  - Bling Yellow Belly
+  sources:
+  - title: 'Morphpedia: Yellow Belly'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/yellow-belly/
+  - title: 'World of Ball Pythons: Yellow Belly'
+    url: https://www.worldofballpythons.com/morphs/yellow-belly/
+- code: zuwadi
+  name: Zuwadi
+  inheritance: incdom
+  produced_by: Visionary Exotics
+  produced_year: 2016
+  sources:
+  - title: 'Morphpedia: Zuwadi'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/zuwadi/
+  - title: 'World of Ball Pythons: Zuwadi'
+    url: https://www.worldofballpythons.com/morphs/zuwadi/
+- code: adder
+  name: Adder
+  inheritance: dom
+  produced_by: Colin Thomas
+  produced_year: 2006
+  sources:
+  - title: 'Morphpedia: Adder'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/adder/
+- code: ahi
+  name: AHI
+  inheritance: dom
+  produced_by: Yellow Belly Ball
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: AHI'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ahi/
+- code: ashen
+  name: Ashen
+  inheritance: dom
+  produced_by: Green Swamp Herpetological LLC
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Ashen'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/ashen/
+- code: black_belly
+  name: Black Belly
+  inheritance: dom
+  produced_by: Outback Reptiles
+  sources:
+  - title: 'Morphpedia: Black Belly'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/black-belly/
+  - title: 'World of Ball Pythons: Black Belly'
+    url: https://www.worldofballpythons.com/morphs/black-belly/
+- code: confusion
+  name: Confusion
+  abbrev: Confusion
+  inheritance: dom
+  produced_year: 2012
+  sources:
+  - title: 'Morphpedia: Confusion'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/confusion/
+  - title: 'World of Ball Pythons: Confusion'
+    url: https://www.worldofballpythons.com/morphs/confusion/
+- code: congo
+  name: Congo
+  inheritance: dom
+  sources:
+  - title: 'Morphpedia: Congo'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/congo/
+- code: desert
+  name: Desert
+  abbrev: Desert
+  inheritance: dom
+  produced_by: Stan Chiras and Peter Kahl
+  sources:
+  - title: 'Morphpedia: Desert'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/desert/
+  - title: 'World of Ball Pythons: Desert'
+    url: https://www.worldofballpythons.com/morphs/desert/
+- code: eramosa
+  name: Eramosa
+  inheritance: dom
+  produced_by: Corey Woods
+  produced_year: 2008
+  aliases:
+  - Mutation X
+  sources:
+  - title: 'Morphpedia: Eramosa'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/eramosa/
+- code: frost
+  name: Frost
+  inheritance: dom
+  produced_by: X-ITE Ball Pythons
+  produced_year: 2011
+  aliases:
+  - Flash gene
+  - Bright gene
+  sources:
+  - title: 'Morphpedia: Frost'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/frost/
+- code: gold_blush
+  name: Gold Blush
+  inheritance: dom
+  sources:
+  - title: 'Morphpedia: Gold Blush'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/gold-blush/
+- code: harlequin
+  name: Harlequin
+  inheritance: dom
+  sources:
+  - title: 'Morphpedia: Harlequin'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/harlequin/
+  - title: 'World of Ball Pythons: Harlequin'
+    url: https://www.worldofballpythons.com/morphs/harlequin/
+- code: joppa
+  name: Joppa
+  inheritance: dom
+  produced_by: Renick Reptiles Inc
+  produced_year: 2009
+  sources:
+  - title: 'Morphpedia: Joppa'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/joppa/
+  - title: 'World of Ball Pythons: Joppa'
+    url: https://www.worldofballpythons.com/morphs/joppa/
+- code: josie
+  name: Josie
+  inheritance: dom
+  produced_by: Joe Ellis Reptiles
+  produced_year: 2008
+  aliases:
+  - Josie Balls
+  sources:
+  - title: 'Morphpedia: Josie'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/josie/
+- code: leopard
+  name: Leopard
+  inheritance: dom
+  produced_by: Peter Kahl Reptiles
+  produced_year: 2005
+  aliases:
+  - Leopard Ball
+  sources:
+  - title: 'Morphpedia: Leopard'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/leopard/
+- code: mordor
+  name: Mordor
+  inheritance: dom
+  produced_by: Vesper Ball Pythons
+  sources:
+  - title: 'Morphpedia: Mordor'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/mordor/
+- code: nova
+  name: Nova
+  inheritance: dom
+  produced_by: Wolfe Exotics
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Nova'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/nova/
+  - title: 'World of Ball Pythons: Nova'
+    url: https://www.worldofballpythons.com/morphs/nova/
+- code: oriole
+  name: Oriole
+  inheritance: dom
+  produced_by: Uintah Reptile
+  produced_year: 2014
+  aliases:
+  - Banshee
+  sources:
+  - title: 'Morphpedia: Oriole'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/oriole/
+- code: pinstripe
+  name: Pinstripe
+  abbrev: Pinstripe
+  inheritance: dom
+  produced_by: BHB Reptiles
+  produced_year: 2001
+  sources:
+  - title: 'Morphpedia: Pinstripe'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/pinstripe/
+  - title: 'World of Ball Pythons: Pinstripe'
+    url: https://www.worldofballpythons.com/morphs/pinstripe/
+- code: redhead
+  name: Redhead
+  inheritance: dom
+  produced_by: Nick Valdez
+  produced_year: 2013
+  aliases:
+  - Envy
+  sources:
+  - title: 'Morphpedia: Redhead'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/redhead/
+- code: shatter
+  name: Shatter
+  inheritance: dom
+  sources:
+  - title: 'Morphpedia: Shatter'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/shatter/
+- code: splash
+  name: Splash
+  inheritance: dom
+  produced_by: Karsten Kampke
+  produced_year: 2007
+  sources:
+  - title: 'Morphpedia: Splash'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/splash/
+- code: static
+  name: Static
+  inheritance: dom
+  produced_by: Kicks Balls
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Static'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/static/
+  - title: 'World of Ball Pythons: Static (Statc)'
+    url: https://www.worldofballpythons.com/morphs/static/
+- code: sunrise
+  name: Sunrise
+  inheritance: dom
+  produced_by: Lutz Hopfe
+  produced_year: 2010
+  sources:
+  - title: 'Morphpedia: Sunrise'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/sunrise/
+- code: typhoon
+  name: Typhoon
+  inheritance: dom
+  produced_by: Tim Bailey
+  produced_year: 2008
+  sources:
+  - title: 'Morphpedia: Typhoon'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/typhoon/
+- code: vesper
+  name: Vesper
+  inheritance: dom
+  produced_by: Vesper Ball Pythons
+  produced_year: 1995
+  sources:
+  - title: 'Morphpedia: Vesper'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/vesper/
+- code: zip_belly
+  name: Zip Belly
+  inheritance: dom
+  produced_by: D & Jo's Pythons
+  produced_year: 2017
+  aliases:
+  - ZB
+  sources:
+  - title: 'Morphpedia: Zip Belly'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/zip-belly/
+- code: powerball
+  name: Powerball
+  abbrev: Powerball
+  inheritance: incdom
+  deprecated: true
+  replaced_by: python_regius.spotnose
+  sources:
+  - title: 'World of Ball Pythons: Power Ball'
+    url: https://worldofballpythons.com/en/morphs/power-ball
+  - title: 'Morphpedia: Spotnose'
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/spotnose/

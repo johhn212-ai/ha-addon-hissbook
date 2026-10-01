@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "partials/line_warnings.html" as lines %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
 
 {% block title %}{{ _("Pairing calculator") }} · HerpKeeper{% endblock %}
 
@@ -46,6 +47,7 @@
   <span>{{ _("That pairing has more distinct outcomes than a table can usefully show. Narrow it down by picking parents with fewer genes.") }}</span>
 </div>
 {% elif outcomes %}
+{{ issues_macros.parent_issues(parent_issues) }}
 {{ lines.line_warnings(line_notes) }}
 <section class="panel">
   <div class="panel-head">
@@ -63,15 +65,16 @@
       </tr>
     </thead>
     <tbody>
-      {% for outcome in outcomes %}
+      {% for outcome, found in rows %}
       <tr>
         <td class="uid chance">{{ "%.2f"|format(outcome.percent) }} %</td>
         <td>{{ outcome.name }}</td>
-        <td class="muted">
-          {% for entry in outcome.carried %}
-          {% set warning = gene_warning(entry.gene) %}
-          {% if warning %}<span class="warn" title="{{ warning }}">!</span> {{ entry.gene.name }}{% endif %}
+        <td>
+          <span class="outcome-issues">
+          {% for kind, said in found %}
+          <span class="chip small issue-{{ kind.value }}" title="{{ said }}">{{ issue_kind_label(kind) }}</span>
           {% endfor %}
+          </span>
         </td>
       </tr>
       {% endfor %}
@@ -79,6 +82,7 @@
   </table>
   <p class="muted">{{ _("Percentages are per egg, not per clutch. A quarter does not mean one in four hatchlings will be it.") }}</p>
 </section>
+{{ issues_macros.clutch_issues(shares) }}
 {% elif sire or dam %}
 <div class="empty">
   <p class="empty-title">{{ _("Pick both parents") }}</p>

@@ -1,5 +1,94 @@
 # Changelog
 
+## 0.0.74
+
+**Česky**
+
+- **Genetika krajty královské v plné šíři: 217 genů** z Morphpedie, u každého
+  dědičnost, kdo ho poprvé vyprodukoval a kdy, a zdroje. Kde dědičnost
+  potvrzuje i World of Ball Pythons, má gen dva zdroje; 90 genů má zatím jen
+  jeden a je to u nich vidět ve zdrojích. Vynechané jsou věci, které nejsou
+  jeden gen (Normal, Paradox, polygenní linie, lokalita Volta, pohlavně vázaný
+  RECO), a duplicity (Black Axanthic = Axanthic (TSK), Enhancer je linie Desert
+  Ghostu).
+- **Alelické komplexy jako záznamy katalogu:** BEL, 8 Ball, Super Stripe
+  (EDNRB2), Spider, Fire (BlkEL), Albino (TYR), Clown, Mahogany, Ultramel
+  (TYRP1) a Monsoon. Kalkulátor kříží alely jednoho komplexu jako jeden lokus:
+  Spider Woma × normál dá 50 % Spider a 50 % Woma, nikdy oboje ani nic.
+  Libovolné dvě alely BEL dají **BEL** (Lesser × Phantom), pojmenovaná dvojice
+  vyhrává (Mojave × Mystic = Mystic Potion). Dvě recesivní alely jednoho
+  komplexu jsou vizuál (Albino × Candy = Candino).
+- **Opravy:** Spider, Champagne a Woma jsou neúplně dominantní alely spider
+  komplexu, Woma a Hidden Gene Woma do něj patří. **Powerball není gen**, je to
+  Super Spotnose: gen je stažený a zvíře zapsané jako Powerball se migrací
+  zapíše jako Super Spotnose. Cinnamon s Black Pastelem je **8 Ball**, ne Super
+  Cinnamon. 45 pojmenovaných kombinací se zdroji.
+- **Co se hlásí u genotypů (30 záznamů):** hlášeno jako letální (Super Spider,
+  Super Champagne, Spider × Champagne, Pearl, Spider × Sable), vady (8 Ball
+  a jeho supery, oči Super Lesser a Lesser Piebald…), wobble, plodnost (samice
+  Desert, Caramel Albino) a poznámky. Každý záznam má jistotu a zdroje.
+  **Kalkulátor nic neodebírá:** výsledky označí, pod tabulkou vypíše, kolik
+  procent snůšky se kterého hlášení týká, s textem a odkazy. Samice Desert se
+  ukáže už na páru i v kalkulátoru; pár s ní se po založení otevře na detailu
+  a na přehledu sezóny má „!“.
+- Karta zvířete ukáže, co se hlásí u jeho genotypu. Výběr genu je abecedně
+  a stažené geny nenabízí. Název morfu má v každé části abecední pořadí, takže
+  vypadá stejně v každé instalaci.
+- Formulář zvířete hlídá nejvýš dvě kopie na komplex i u recesivů (vizuál
+  a het dvou alel téhož komplexu se odmítne).
+- **Katalog 3.0.0** (formát 3): nové soubory `gene_complexes.yaml`
+  a `combo_warnings.yaml`, gen odkazuje na komplex kódem. Sloupce `wobble`,
+  `super_wobble` a `warning` u genu nahradily hlášení u genotypů.
+- Schéma: migrace 0019 (tabulky `gene_complex` a `combo_warning`, u genu
+  `complex_id`, původce, rok, zdroje a stažení, u kombinace zdroje). Komplexy
+  z textového sloupce převede na záznamy, varování vlastních genů zachová
+  a jde vrátit.
+
+**English**
+
+- **Ball python genetics in full: 217 genes** from Morphpedia, each with its
+  inheritance, who first produced it and when, and its sources. Where World of
+  Ball Pythons gives the same inheritance, the gene has two sources; 90 genes
+  have only one so far, and their sources show it. Left out are things that
+  are not one gene (Normal, Paradox, polygenic lines, the Volta locality, the
+  sex-linked RECO) and duplicates (Black Axanthic is Axanthic (TSK), Enhancer
+  is a line of Desert Ghost).
+- **Allelic complexes as catalogue records:** BEL, 8 Ball, Super Stripe
+  (EDNRB2), Spider, Fire (BlkEL), Albino (TYR), Clown, Mahogany, Ultramel
+  (TYRP1) and Monsoon. The calculator crosses the alleles of one complex as one
+  locus: Spider Woma by a normal gives 50 % Spider and 50 % Woma, never both or
+  neither. Any two BEL alleles make a **BEL** (Lesser by Phantom), and a named
+  pair wins (Mojave by Mystic is a Mystic Potion). Two recessive alleles of one
+  complex are a visual (Albino by Candy is a Candino).
+- **Corrections:** Spider, Champagne and Woma are incomplete dominant alleles
+  of the spider complex, and Woma and Hidden Gene Woma belong to it.
+  **Powerball is not a gene**, it is Super Spotnose: the gene is withdrawn and
+  an animal recorded as Powerball is recorded as Super Spotnose by the
+  migration. Cinnamon with Black Pastel is the **8 Ball**, not Super Cinnamon.
+  45 named combinations with their sources.
+- **What is reported about genotypes (30 records):** reported lethal (Super
+  Spider, Super Champagne, Spider by Champagne, Pearl, Spider by Sable),
+  defects (the 8 Ball and its supers, the eyes of Super Lesser and Lesser
+  Piebald…), wobble, fertility (Desert and Caramel Albino females) and notes.
+  Each has its confidence and sources. **The calculator removes nothing:** it
+  marks the outcomes and, below the table, lists what share of the clutch each
+  report concerns, with its text and links. A Desert female is flagged on the
+  pairing and in the calculator; a pairing with one opens on its detail when
+  created and has a "!" on the season screen.
+- The animal page shows what is reported for its genotype. The gene picker is
+  alphabetical and does not offer withdrawn genes. Each part of a morph name
+  is in alphabetical order, so it reads the same in every install.
+- The animal form allows at most two copies per complex for recessives too (a
+  visual and a het of two alleles of one complex are refused).
+- **Catalogue 3.0.0** (format 3): new files `gene_complexes.yaml` and
+  `combo_warnings.yaml`, and a gene names its complex by code. The `wobble`,
+  `super_wobble` and `warning` fields of a gene are replaced by the reports on
+  genotypes.
+- Schema: migration 0019 (tables `gene_complex` and `combo_warning`; on a gene
+  `complex_id`, producer, year, sources and withdrawal; on a combination its
+  sources). It turns the free-text complexes into records, keeps the warnings
+  of your own genes, and can be undone.
+
 ## 0.0.73
 
 **Česky**

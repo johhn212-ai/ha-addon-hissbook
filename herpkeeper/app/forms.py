@@ -228,7 +228,7 @@ def validate_genes(
     known_lines = lines or {}
     lined_genes = {line.gene_id for line in known_lines.values()}
     seen: set[int] = set()
-    per_locus: dict[str, int] = {}
+    per_locus: dict[int, int] = {}
 
     for index, entry in enumerate(form.genes):
         gene = genes.get(entry.gene_id)
@@ -278,8 +278,10 @@ def validate_genes(
             form.errors[f"probability.{index}"] = gettext(ERROR_PROBABILITY_UNUSED)
             continue
 
-        if gene.complex and entry.zygosity in {Zygosity.SINGLE, Zygosity.SUPER}:
-            weight = 2 if entry.zygosity is Zygosity.SUPER else 1
-            per_locus[gene.complex] = per_locus.get(gene.complex, 0) + weight
-            if per_locus[gene.complex] > 2:
+        if gene.complex_id is not None and entry.zygosity is not Zygosity.POSSIBLE_HET:
+            # Two places on a locus: a super or a visual fills both, a single
+            # or a het one. Lesser with Mojave is a BEL; with Phantom too, no.
+            weight = 2 if entry.zygosity in {Zygosity.SUPER, Zygosity.VISUAL} else 1
+            per_locus[gene.complex_id] = per_locus.get(gene.complex_id, 0) + weight
+            if per_locus[gene.complex_id] > 2:
                 form.errors[f"gene_id.{index}"] = gettext(ERROR_LOCUS_FULL)

@@ -1,0 +1,684 @@
+# What breeders and studies report about genotypes: lethal (reported as not
+# hatching or not surviving), defect, wobble, fertility, or a note. A warning
+# names one gene or two, each with the copies it needs: `single` (one copy of
+# a dominant or incomplete dominant gene), `super` (two copies of one), `visual`
+# (two copies of a recessive) or `any`. `sex` narrows a warning that concerns
+# only females (F) or males (M).
+#
+# The calculator removes nothing: an outcome a warning matches is marked with
+# the text, how firmly it is backed and where it was read, and the keeper
+# decides. `confidence` is high where studies or broad agreement back it,
+# medium where two independent publishers report it, low for one report.
+#
+# `code` is the warning's key within its species.
+python_regius:
+- code: super_spider
+  kind: lethal
+  genes:
+  - gene: spider
+    zygosity: super
+  confidence: medium
+  text:
+    en: >-
+      No proven Super Spider (homozygous Spider) has been produced; it is widely reported as homozygous
+      lethal, although some breeders say there is no concrete proof either way.
+    cs: >-
+      Žádný prokázaný Super Spider (homozygot Spider) dosud nevznikl; obecně se uvádí, že je v
+      homozygotní formě letální, i když podle některých chovatelů pro to chybí jasný důkaz.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: OWAL Reptiles - Super Spider
+    url: https://www.owalreptiles.com/superspider.php
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: Reptiles and Research - The Science Behind Why Spider Ball Pythons Wobble
+    url: >-
+      https://reptilesandresearch.org/articles/the-science-behind-why-spider-ball-pythons-wobble-whats-really-going-on
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: Fauna Classifieds forum - Morphs with Genetic Health Issues (2016)
+    url: https://faunaclassifieds.com/forums/threads/morphs-with-genetic-health-issues.564894/
+- code: spider_champagne
+  kind: lethal
+  genes:
+  - gene: spider
+    zygosity: single
+  - gene: champagne
+    zygosity: single
+  confidence: high
+  text:
+    en: >-
+      Spider x Champagne combinations are reported to fail to hatch or to die shortly after hatching.
+    cs: Kombinace Spider × Champagne se podle hlášení nevylíhne nebo krátce po vylíhnutí uhyne.
+  sources:
+  - title: World of Ball Pythons - Champagne Spider
+    url: https://www.worldofballpythons.com/morphs/champagne-spider/
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: super_champagne
+  kind: lethal
+  genes:
+  - gene: champagne
+    zygosity: super
+  confidence: medium
+  text:
+    en: Super Champagne is reported as lethal; the few reported hatchlings did not thrive.
+    cs: Super Champagne se uvádí jako letální; těch pár hlášených mláďat neprospívalo.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: Fauna Classifieds forum - Morphs with Genetic Health Issues (2016)
+    url: https://faunaclassifieds.com/forums/threads/morphs-with-genetic-health-issues.564894/
+- code: super_hidden_gene_woma
+  kind: lethal
+  genes:
+  - gene: hidden_gene_woma
+    zygosity: super
+  confidence: medium
+  text:
+    en: >-
+      Super Hidden Gene Woma (Pearl) is reported as lethal; hatchlings that survive show a severe
+      wobble and do not thrive for long, with one reported exception.
+    cs: >-
+      Super Hidden Gene Woma (Pearl) se uvádí jako letální; mláďata, která přežijí, mají silný
+      wobble a dlouho neprospívají, je hlášena jedna výjimka.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+  - title: World of Ball Pythons - Pearl (Super Hidden Gene Woma)
+    url: https://worldofballpythons.com/en/morphs/pearl
+- code: spider_sable
+  kind: lethal
+  genes:
+  - gene: spider
+    zygosity: single
+  - gene: sable
+    zygosity: single
+  confidence: medium
+  text:
+    en: >-
+      Spider x Sable combinations are reported as difficult to hatch, with severe wobble and short
+      survival after hatching.
+    cs: >-
+      Kombinace Spider × Sable se podle hlášení špatně líhne, má silný wobble a po vylíhnutí přežívá
+      krátce.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: spider_wobble
+  kind: wobble
+  genes:
+  - gene: spider
+    zygosity: any
+  confidence: high
+  text:
+    en: >-
+      Spider is linked to wobble syndrome (head tremors, loss of balance, poor strike accuracy)
+      of varying severity; studies found inner-ear (sacculus and semicircular canal) malformations
+      in Spider ball pythons.
+    cs: >-
+      Spider je spojený s wobble syndromem (třes hlavy, ztráta rovnováhy, nepřesný úder) různé
+      síly; studie u nich našly vady vnitřního ucha (sacculus a polokruhovité kanálky).
+  sources:
+  - title: >-
+      Rose MP, Williams DL (2014) Neurological dysfunction in a ball python (Python regius) colour
+      morph and implications for welfare. J Exot Pet Med 23(3):234-239
+    url: https://www.sciencedirect.com/science/article/abs/pii/S1557506314000962
+  - title: >-
+      Starck JM, Schrenk F, Schroeder S, Pees M (2022) Malformations of the sacculus and the semicircular
+      canals in spider morph pythons. PLOS ONE
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0262788
+  - title: >-
+      Schrenk F et al. (2022) Comparative assessment of CT and MRI of spider morph and wild type
+      ball pythons for evaluation of the morphological correlate of wobble syndrome. J Comp Pathol
+    url: https://www.sciencedirect.com/science/article/abs/pii/S0021997522000676
+  - title: >-
+      D'Cruze N et al. (2020) Dropping the Ball? The Welfare of Ball Pythons Traded in the EU
+      and North America. Animals 10(3):413
+    url: https://doi.org/10.3390/ani10030413
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: World of Ball Pythons - Spider
+    url: https://www.worldofballpythons.com/morphs/spider/
+- code: champagne_wobble
+  kind: wobble
+  genes:
+  - gene: champagne
+    zygosity: any
+  confidence: medium
+  text:
+    en: >-
+      Champagne is reported to cause a neurological wobble, generally described as milder than
+      in Spider.
+    cs: U Champagne se uvádí neurologický wobble, obvykle mírnější než u Spidera.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: woma_wobble
+  kind: wobble
+  genes:
+  - gene: woma
+    zygosity: any
+  confidence: medium
+  text:
+    en: Woma is reported to cause a neurological wobble, generally milder than in Spider.
+    cs: U Womy se uvádí neurologický wobble, obvykle mírnější než u Spidera.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: hidden_gene_woma_wobble
+  kind: wobble
+  genes:
+  - gene: hidden_gene_woma
+    zygosity: any
+  confidence: medium
+  text:
+    en: Hidden Gene Woma is reported to cause a neurological wobble.
+    cs: U Hidden Gene Womy se uvádí neurologický wobble.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+- code: champagne_hidden_gene_woma
+  kind: wobble
+  genes:
+  - gene: champagne
+    zygosity: single
+  - gene: hidden_gene_woma
+    zygosity: single
+  confidence: medium
+  text:
+    en: >-
+      Champagne x Hidden Gene Woma combinations are reported to have a severe wobble; some sources
+      list the combination as lethal.
+    cs: >-
+      Kombinace Champagne × Hidden Gene Woma má podle hlášení silný wobble; některé zdroje ji
+      vedou jako letální.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: super_sable_wobble
+  kind: wobble
+  genes:
+  - gene: sable
+    zygosity: super
+  confidence: medium
+  text:
+    en: Super Sable is reported to show a neurological wobble, in some cases severe.
+    cs: U Super Sable se uvádí neurologický wobble, někdy silný.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+  - title: Fauna Classifieds forum - Morphs with Genetic Health Issues (2016)
+    url: https://faunaclassifieds.com/forums/threads/morphs-with-genetic-health-issues.564894/
+- code: super_spotnose_wobble
+  kind: wobble
+  genes:
+  - gene: spotnose
+    zygosity: super
+  confidence: medium
+  text:
+    en: Super Spotnose (Powerball) is reported to always show a wobble to varying degrees.
+    cs: Super Spotnose (Powerball) má podle hlášení wobble vždy, v různé síle.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: super_cinnamon
+  kind: defect
+  genes:
+  - gene: cinnamon
+    zygosity: super
+  confidence: high
+  text:
+    en: >-
+      Super Cinnamon is reported to often have a deformed, shortened face (duckbill) and an increased
+      rate of spinal kinks; bulging eyes are also reported.
+    cs: >-
+      Super Cinnamon má podle hlášení často zdeformovaný, zkrácený obličej (kachní zobák) a častěji
+      zalomenou páteř; uvádějí se i vypoulené oči.
+  sources:
+  - title: Morphpedia - Cinnamon
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/cinnamon/
+  - title: MorphMarket Community - 8-Ball Complex Birth Defects
+    url: https://community.morphmarket.com/t/8-ball-complex-birth-defects/27708
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: super_black_pastel
+  kind: defect
+  genes:
+  - gene: black_pastel
+    zygosity: super
+  confidence: high
+  text:
+    en: >-
+      Super Black Pastel is reported to often have a duckbill face and an increased rate of spinal
+      kinks; bulging eyes are also reported.
+    cs: >-
+      Super Black Pastel má podle hlášení často kachní obličej a častěji zalomenou páteř; uvádějí
+      se i vypoulené oči.
+  sources:
+  - title: MorphMarket Community - 8-Ball Complex Birth Defects
+    url: https://community.morphmarket.com/t/8-ball-complex-birth-defects/27708
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+- code: cinnamon_black_pastel
+  kind: defect
+  genes:
+  - gene: cinnamon
+    zygosity: single
+  - gene: black_pastel
+    zygosity: single
+  confidence: medium
+  text:
+    en: >-
+      Cinnamon x Black Pastel (8 Ball) is reported to show duckbill faces and spinal kinks like
+      the supers.
+    cs: >-
+      Cinnamon × Black Pastel (8 Ball) má podle hlášení stejně jako supery kachní obličej a zalomenou
+      páteř.
+  sources:
+  - title: MorphMarket Community - 8-Ball Complex Birth Defects
+    url: https://community.morphmarket.com/t/8-ball-complex-birth-defects/27708
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: Fauna Classifieds forum - Morphs with Genetic Health Issues (2016)
+    url: https://faunaclassifieds.com/forums/threads/morphs-with-genetic-health-issues.564894/
+- code: super_lesser_eyes
+  kind: defect
+  genes:
+  - gene: lesser
+    zygosity: super
+  confidence: medium
+  text:
+    en: >-
+      Super Lesser (Blue Eyed Leucistic) is reported to sometimes have protruding (bug) eyes,
+      mostly cosmetic but with higher injury risk.
+    cs: >-
+      Super Lesser (Blue Eyed Leucistic) má podle hlášení někdy vypoulené oči; je to hlavně vzhled,
+      ale s vyšším rizikem poranění.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: super_butter_eyes
+  kind: defect
+  genes:
+  - gene: butter
+    zygosity: super
+  confidence: medium
+  text:
+    en: >-
+      Super Butter (Blue Eyed Leucistic) is reported to sometimes have protruding (bug) or small/mismatched
+      eyes.
+    cs: >-
+      Super Butter (Blue Eyed Leucistic) má podle hlášení někdy vypoulené, nebo naopak malé či
+      nestejné oči.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+- code: lesser_piebald_eyes
+  kind: defect
+  genes:
+  - gene: lesser
+    zygosity: single
+  - gene: piebald
+    zygosity: visual
+  confidence: medium
+  text:
+    en: >-
+      Lesser Piebald is reported to often have small or mismatched eyes (microphthalmia); no functional
+      impact is generally reported.
+    cs: >-
+      Lesser Piebald má podle hlášení často malé nebo nestejné oči (mikroftalmie); vliv na funkci
+      se obvykle neuvádí.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: butter_piebald_eyes
+  kind: defect
+  genes:
+  - gene: butter
+    zygosity: single
+  - gene: piebald
+    zygosity: visual
+  confidence: medium
+  text:
+    en: Butter Piebald is reported to often have small or mismatched eyes (microphthalmia).
+    cs: Butter Piebald má podle hlášení často malé nebo nestejné oči (mikroftalmie).
+  sources:
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: super_lesser_piebald_eyes
+  kind: defect
+  genes:
+  - gene: lesser
+    zygosity: super
+  - gene: piebald
+    zygosity: visual
+  confidence: low
+  text:
+    en: >-
+      Blue Eyed Leucistic (super Lesser) combined with visual Piebald is reported to have small
+      eyes.
+    cs: Blue Eyed Leucistic (Super Lesser) s vizuálním Piebaldem má podle hlášení malé oči.
+  sources:
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: super_lesser_albino_eyes
+  kind: defect
+  genes:
+  - gene: lesser
+    zygosity: super
+  - gene: albino
+    zygosity: visual
+  confidence: low
+  text:
+    en: Super Lesser combined with visual Albino is reported to have small eyes.
+    cs: Super Lesser s vizuálním Albinem má podle hlášení malé oči.
+  sources:
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: caramel_albino_kinks
+  kind: defect
+  genes:
+  - gene: caramel_albino
+    zygosity: visual
+  confidence: medium
+  text:
+    en: Caramel Albinos are reported to have a higher rate of spinal kinks.
+    cs: Caramel Albino má podle hlášení častěji zalomenou páteř.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+  - title: Fauna Classifieds forum - Morphs with Genetic Health Issues (2016)
+    url: https://faunaclassifieds.com/forums/threads/morphs-with-genetic-health-issues.564894/
+- code: scaleless_skin
+  kind: defect
+  genes:
+  - gene: scaleless_head
+    zygosity: super
+  confidence: medium
+  text:
+    en: >-
+      The homozygous form (Scaleless) lacks scales and is reported to have fragile skin, a higher
+      injury risk and abnormal shedding.
+    cs: >-
+      Homozygotní forma (Scaleless) nemá šupiny a má podle hlášení křehkou kůži, vyšší riziko
+      poranění a potíže se svlékáním.
+  sources:
+  - title: Morphpedia - Scaleless Head
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/scaleless-head/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: black_belly_issues
+  kind: defect
+  genes:
+  - gene: black_belly
+    zygosity: any
+  confidence: low
+  text:
+    en: >-
+      Black Belly is described as a problematic morph with poor growth, poor breeding and not
+      uncommon facial/cranial malformations.
+    cs: >-
+      Black Belly se popisuje jako problematický morf: špatně roste, špatně se množí a nejsou
+      výjimkou vady obličeje a lebky.
+  sources:
+  - title: Morphpedia - Black Belly
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/black-belly/
+- code: desert_female_fertility
+  kind: fertility
+  genes:
+  - gene: desert
+    zygosity: any
+  sex: F
+  confidence: high
+  text:
+    en: >-
+      Desert females are reported to have fertility problems (slugs, egg binding) and generally
+      cannot be bred successfully; Desert males breed normally.
+    cs: >-
+      Samice Desert mají podle hlášení potíže s plodností (neoplozená vejce, zadržení vajec) a
+      obvykle se nedají úspěšně množit; samci se množí normálně.
+  sources:
+  - title: Morphpedia - Desert
+    url: https://www.morphmarket.com/morphpedia/ball-pythons/desert/
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+  - title: PDA Pythons (Tumblr, 2016) - Ball Python Morphs With Known Issues
+    url: https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues
+  - title: Fauna Classifieds forum - Morphs with Genetic Health Issues (2016)
+    url: https://faunaclassifieds.com/forums/threads/morphs-with-genetic-health-issues.564894/
+- code: caramel_albino_female_fertility
+  kind: fertility
+  genes:
+  - gene: caramel_albino
+    zygosity: visual
+  sex: F
+  confidence: medium
+  text:
+    en: >-
+      Caramel Albino females are anecdotally reported to have reduced fertility (more slugs, lower
+      egg viability).
+    cs: >-
+      Samice Caramel Albino mají podle anekdotických hlášení nižší plodnost (víc neoplozených
+      vajec, nižší líhnivost).
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: >-
+      QUEN Qualzucht-Datenbank - Reptilien und Amphibien, Tabelle 1: Tierschutzrelevante Zuchtformen
+    url: >-
+      https://qualzucht-datenbank.eu/reptilien-amphibien-weitere-informationen-reptilien-amphibienzucht/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: black_head_spider
+  kind: note
+  genes:
+  - gene: black_head
+    zygosity: single
+  - gene: spider
+    zygosity: single
+  confidence: medium
+  text:
+    en: >-
+      Black Head is reported to mask or reduce the visible Spider wobble in Black Head Spider
+      combinations; offspring that inherit Spider without Black Head still wobble.
+    cs: >-
+      Black Head podle hlášení u kombinace Black Head Spider zakryje nebo zmírní viditelný wobble
+      Spidera; potomci, kteří zdědí Spidera bez Black Head, wobble mají.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: World of Ball Pythons - Black Head
+    url: https://www.worldofballpythons.com/morphs/black-head/
+- code: banana_sex_linked
+  kind: note
+  genes:
+  - gene: banana
+    zygosity: any
+  sex: M
+  confidence: medium
+  text:
+    en: >-
+      Banana/Coral Glow is sex-linked; many Banana males sire visual offspring of mostly one sex
+      ("male makers"/"female makers"), with occasional crossover exceptions.
+    cs: >-
+      Banana (Coral Glow) je vázaná na pohlaví; mnoho samců Banana dává vizuální potomky převážně
+      jednoho pohlaví („male makers“ a „female makers“), s občasnými výjimkami.
+  sources:
+  - title: OWAL Reptiles - Morph Issues
+    url: https://owalreptiles.com/issues.php
+  - title: Northwest Reptiles - Ball Python Genetic Behaviors and Morph Breeding Oddities (2020)
+    url: https://www.nwreptiles.com/ball-python-genetic-behaviors-and-morph-breeding-oddities/
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: champagne_sable
+  kind: note
+  genes:
+  - gene: champagne
+    zygosity: single
+  - gene: sable
+    zygosity: single
+  confidence: low
+  text:
+    en: Champagne Sable combinations were reported to have failure-to-thrive issues.
+    cs: U kombinace Champagne Sable se hlásí neprospívání.
+  sources:
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+- code: super_ghi_wrinkly
+  kind: note
+  genes:
+  - gene: ghi
+    zygosity: super
+  confidence: low
+  text:
+    en: Super GHI hatchlings are reported to look wrinkly.
+    cs: Mláďata Super GHI podle hlášení vypadají vrásčitě.
+  sources:
+  - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
+    url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114

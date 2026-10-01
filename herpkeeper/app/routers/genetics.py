@@ -13,8 +13,17 @@ from sqlalchemy.orm import Session
 from app import animals as animal_service
 from app.db import get_db_session
 from app.digits import is_whole
-from app.enums import Sex
+from app.enums import GenotypeIssue, Sex
 from app.genetics import Outcome, TooManyOutcomesError, cross_animals
+from app.genotype_issues import (
+    Issue,
+    IssueShare,
+    by_kind,
+    clutch_issues,
+    issues_for,
+    load_issues,
+    parent_issues,
+)
 from app.lines import LineWarning, load_rules, pairing_warnings
 from app.models import Animal, Species
 
@@ -48,6 +57,9 @@ async def calculator(request: Request, session: SessionDep) -> Response:
     dam = session.get(Animal, dam_id) if dam_id else None
 
     outcomes: list[Outcome] = []
+    rows: list[tuple[Outcome, list[tuple[GenotypeIssue, str]]]] = []
+    shares: list[IssueShare] = []
+    parents: list[tuple[Sex, Issue]] = []
     line_notes: list[LineWarning] = []
     too_many = False
     mismatch = False
@@ -58,10 +70,15 @@ async def calculator(request: Request, session: SessionDep) -> Response:
             carried = animal_service.carried_genes(session, [sire.id, dam.id])
             rules = load_rules(session)
             line_notes = pairing_warnings(carried[dam.id], carried[sire.id], rules)
+            issues = load_issues(session)
+            parents = parent_issues(carried[dam.id], carried[sire.id], issues)
             try:
                 outcomes = cross_animals(session, carried[dam.id], carried[sire.id], rules)
             except TooManyOutcomesError:
                 too_many = True
+            found = [(outcome, issues_for(outcome.carried, issues)) for outcome in outcomes]
+            shares = clutch_issues((outcome.probability, marks) for outcome, marks in found)
+            rows = [(outcome, by_kind(marks)) for outcome, marks in found]
 
     context = {
         "sires": _living(session, Sex.MALE),
@@ -69,6 +86,9 @@ async def calculator(request: Request, session: SessionDep) -> Response:
         "sire": sire,
         "dam": dam,
         "outcomes": outcomes,
+        "rows": rows,
+        "shares": shares,
+        "parent_issues": parents,
         "line_notes": line_notes,
         "too_many": too_many,
         "mismatch": mismatch,
