@@ -63,7 +63,7 @@ ha-addon-herpkeeper/
 │   │   └── README.md / CHANGELOG.md
 │   └── tests/
 ├── docker-compose.dev.yml
-└── .github/workflows/build.yml  # build amd64 image → GHCR při tagu v*
+└── .github/workflows/build.yml  # při tagu v*: image amd64 → GHCR, release s balíčkem katalogu
 ```
 
 ## 3. Add-on konfigurace (`herpkeeper/config.yaml`)
@@ -182,7 +182,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - **Manifest** `catalogue.yaml`: `name`, `version` (SemVer nezávislý na add-onu: MAJOR = změna formátu, kterou starší čtenář nepřečte; MINOR = nové druhy, karty nebo pole; PATCH = opravy údajů), `format` (rozvržení souborů, teď 1), `license` (Apache-2.0; fotky mají vlastní licence v `ATTRIBUTION.md`), `languages`, `data` (všechny datové soubory v pořadí, v jakém se čtou), `assets` (složky obrázků podle druhu).
 - **Kontrola:** add-on odmítne neznámý formát, soubor uvedený v manifestu, který chybí, i soubor v `data/`, který v manifestu není (`app/catalogue_source.py`). Seed se pak nespustí vůbec.
 - **Obrázky** se servírují přímo ze složky katalogu na `/catalogue-assets/<druh>/<soubor>` (šablony přes `catalogue_asset()`).
-- **Balíček pro jiné aplikace:** `python -m app.catalogue_bundle --out <složka>` vytvoří `herpkeeper-catalogue-<verze>.zip` s `catalogue.json` (manifest a všechna data jako JSON), původními YAML, obrázky, README a CHANGELOG. Zip je reprodukovatelný: stejný katalog dá bajtově stejný soubor.
+- **Balíček pro jiné aplikace:** `python -m app.catalogue_bundle --out <složka>` vytvoří `herpkeeper-catalogue-<verze>.zip` s `catalogue.json` (manifest a všechna data jako JSON), původními YAML, obrázky, README a CHANGELOG. Zip je reprodukovatelný: stejný katalog dá bajtově stejný soubor. Bajty deflate proudu ale závisí i na zlib, takže to platí pro jedno prostředí: CI i `scripts/build-catalogue-bundle.sh` ho sestavují v základním image z `herpkeeper/Dockerfile` (Python i verze `uv` se berou odtamtud) a sestavení dvakrát musí dát shodné bajty. K releasu tagu `v*` se přikládá jako `herpkeeper-catalogue-<verze katalogu>.zip`, SHA-256 je v textu releasu.
 - Verze katalogu je vidět na stránce Katalog a v Tvých datech a zapisuje se do logu seedu.
 
 ## 6. Funkce a obrazovky
@@ -277,7 +277,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - Testy (`tests/conftest.py`): databáze se migruje a naseeduje jednou za běh (šablona) a každý test dostane kopii; testy migrací a seedu začínají z prázdného souboru, první start appky nad prázdným souborem musí dát totéž co šablona. Celý běh má jeden engine (produkční `create_database_engine`, soubor se volí při připojení podle nastavení testu), protože SQLAlchemy si z každého enginu nechává dialekt na celý proces. Endpointy jsou modulové funkce, ne closures v `create_app`: FastAPI drží každý endpoint v cache celý proces, a s closure i šablony aplikace.
 - Větve: práce přes větve `t01-…` a PR do `main`, commit zprávy anglicky. Ochrana `main` se zapne až po zveřejnění (u soukromého repa na GitHub Free není k dispozici), do té doby platí konvence.
 - Kontrola tajemství: `pre-commit` s hooky `gitleaks`, `ruff` a `ruff-format`; stejné kontroly běží v CI na každém PR.
-- CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný.
+- CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný. Až image projde, druhá úloha (`release`, jediná s právem zápisu do obsahu) sestaví balíček katalogu (§5a) a založí release tagu s textem z `herpkeeper/CHANGELOG.md`; release, který už existuje, jen dostane balíček (`--clobber`).
 - Nasazení v HA po zveřejnění: *Settings → Apps → Install app → ⋮ → Repositories* (česky *Nastavení → Aplikace → Nainstalovat aplikaci → ⋮ → Úložiště*, kde „Úložiště“ je překlad slova Repositories) → `https://github.com/johhn212-ai/ha-addon-herpkeeper` → instalace → volby → start. Během soukromé fáze viz §14.
 
 ## 12. Příprava na straně NAS a HA (ručně)
