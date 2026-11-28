@@ -19,7 +19,7 @@ OPTIONS_FILE = Path("/data/options.json")
 # How the panel looks. The options set these for everyone; a keeper can pick
 # their own on the Look page, see app/look.py.
 Theme = Literal["auto", "light", "dark"]
-Palette = Literal["terarium", "velin"]
+Palette = Literal["terarium", "velin", "jarvis"]
 Density = Literal["comfortable", "compact"]
 
 
@@ -43,7 +43,8 @@ class Settings(BaseSettings):
     # Home Assistant's own theme follows too.
     theme: Theme = "auto"
     # Terárium is the warm palette with Space Grotesk headings, Velín the
-    # cooler, darker one with Sora; compact sets a little smaller type.
+    # cooler, darker one with Sora, Jarvis the dark cyan of the household's
+    # Home Assistant dashboards (always dark); compact sets a little smaller type.
     palette: Palette = "terarium"
     density: Density = "comfortable"
     timezone: str = ""
@@ -84,6 +85,15 @@ class Settings(BaseSettings):
     # Whether the add-on tells Home Assistant what the collection needs, as
     # entities: through MQTT discovery with a broker, the REST API without.
     ha_entities: bool = True
+    # Where the way back to Home Assistant leads: a path of the Home Assistant
+    # frontend such as /jarvis-mobil. Empty is "/", which Home Assistant itself
+    # turns into the default dashboard of whoever is signed in, so every
+    # household member lands on their own.
+    # A path on Home Assistant's own origin and nothing else: "//host" would be
+    # another site, so the first segment must start with a letter, digit or dash.
+    dashboard_path: str = Field(
+        default="", pattern=r"^(/([A-Za-z0-9_-][A-Za-z0-9_./-]*)?)?$", max_length=128
+    )
 
     dev_mode: bool = False
     log_level: str = "INFO"

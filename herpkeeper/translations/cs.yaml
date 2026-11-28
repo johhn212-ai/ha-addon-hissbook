@@ -7,7 +7,7 @@ configuration:
     description: Světlý nebo tmavý. „auto“ se řídí telefonem nebo počítačem. Každý uživatel si může vybrat vlastní v Další → Vzhled.
   palette:
     name: Paleta
-    description: Terárium je teplé s pískovými akcenty, Velín chladnější a tmavší se zelenými. Každý uživatel si může vybrat vlastní v Další → Vzhled.
+    description: Terárium je teplé s pískovými akcenty, Velín chladnější a tmavší se zelenými, Jarvis vždy tmavý s azurovými akcenty jako dashboardy Home Assistantu. Každý uživatel si může vybrat vlastní v Další → Vzhled.
   density:
     name: Hustota
     description: Kompaktní se vejde víc na obrazovku s trochu menším písmem. Každý uživatel si může vybrat vlastní v Další → Vzhled.
@@ -50,3 +50,6 @@ configuration:
   ha_entities:
     name: Entity v Home Assistantu
     description: Posílat do Home Assistantu, co sbírka potřebuje (krmení na řadě, zásoba krmiva, nízká zásoba, stáří dávky cvrčků, příští líhnutí, poslední záloha), jako entity zařízení HerpKeeper. S MQTT brokerem přes něj, jinak přes REST API.
+  dashboard_path:
+    name: Zpět do Home Assistantu
+    description: Kam vede cesta zpět z panelu, cesta Home Assistantu, např. /jarvis-mobil. Prázdné = výchozí dashboard přihlášeného uživatele.

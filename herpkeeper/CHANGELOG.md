@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.79
+
+**Česky**
+
+- **Paleta Jarvis:** třetí paleta vzhledu, vždy tmavá, s azurovými akcenty,
+  skleněnými kartami s azurovým okrajem a nadpisy v kapitálkách, jako
+  dashboardy Home Assistantu v motivu Jarvis. Volí se v možnostech doplňku
+  (`palette: jarvis`) nebo každý sám v Další → Vzhled.
+- **Zpět na dashboard:** otevřený z Home Assistantu má panel na každé stránce
+  vlevo nahoře tlačítko zpět a přehled začíná dlaždicí Home Assistant.
+  Přepnou na dashboard bez nového načítání Home Assistantu. Kam vedou, určuje
+  nová volba `dashboard_path`; prázdná = výchozí dashboard přihlášeného.
+
+**English**
+
+- **Jarvis palette:** a third palette, always dark, with cyan accents, glass
+  cards with a cyan rim and headings in capitals, like dashboards in the
+  Jarvis Home Assistant theme. Chosen in the add-on's options
+  (`palette: jarvis`) or by each keeper under More → Look.
+- **Back to the dashboard:** opened from Home Assistant, every page has a way
+  back at the top left and the overview starts with a Home Assistant tile.
+  They switch to the dashboard without reloading Home Assistant. The new
+  option `dashboard_path` says where; empty = the signed-in user's default.
+
 ## 0.0.78
 
 **Česky**
