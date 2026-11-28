@@ -1,5 +1,21 @@
 # Changelog of the catalogue
 
+## 3.3.0
+
+**Česky**
+
+- Nová velikost **Mix velikostí** (`mix`) u cvrčka domácího, banánového,
+  dvouskvrnného, krátkokřídlého a obecného cvrčka. U cvrčka domácího a obecného
+  ≈ 1500 ks/l – odhad mezi středními a dospělými, chovatelé počet u mixu
+  neuvádějí.
+
+**English**
+
+- A new **Mixed sizes** size (`mix`) for the house, Jamaican field, two-spotted,
+  banded and generic cricket. The house and generic cricket mix is ≈ 1500 a
+  litre, a guess between the medium and the adult figure; breeders do not
+  state one.
+
 ## 3.2.0
 
 **Česky**

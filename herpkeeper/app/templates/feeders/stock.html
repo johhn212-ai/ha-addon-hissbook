@@ -89,6 +89,8 @@
         <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
         {% elif size.low %}
         <span class="chip small warn-low">{{ _("Running low") }}</span>
+        {% elif size.covered %}
+        <span class="chip small" title="{{ _('Under the threshold, but the mix holds enough to make it up.') }}">{{ _("Covered by the mix") }}</span>
         {% endif %}
       </span>
       <span class="level" style="--fill: {{ size.share(scale) }}; --mark: {{ size.mark(scale) }}" aria-hidden="true">

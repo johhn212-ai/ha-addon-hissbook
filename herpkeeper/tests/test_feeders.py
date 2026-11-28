@@ -46,7 +46,8 @@ def test_the_seed_brings_the_feeder_species_with_their_sizes(seeded_session: Ses
     assert {"blaptica_dubia", "cricket", "mastomys_natalensis"} <= {one.code for one in found}
     assert len(found) == 28
     assert {one.kind for one in found} == {FeederKind.ROACH, FeederKind.CRICKET, FeederKind.RODENT}
-    assert len(feeders.items_of(seeded_session, _feeder(seeded_session, "cricket").id)) == 3
+    cricket = feeders.items_of(seeded_session, _feeder(seeded_session, "cricket").id)
+    assert [item.size_code for item in cricket] == ["small", "medium", "adult", "mix"]
 
 
 def test_the_sizes_come_back_in_the_order_they_are_kept_in(seeded_session: Session) -> None:

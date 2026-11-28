@@ -60,6 +60,9 @@ ERROR_NAME_TAKEN: Final[str] = N_("A colony of this name already exists.")
 ERROR_UNKNOWN_SIZE: Final[str] = N_("This size does not belong to the species of this colony.")
 ERROR_UNKNOWN_LITTER: Final[str] = N_("This litter belongs to another colony.")
 ERROR_NOT_A_LOSS: Final[str] = N_("Pick whether the animals died or were culled.")
+ERROR_NO_MIX: Final[str] = N_("This species has no box of mixed sizes.")
+ERROR_SORT_INTO_MIX: Final[str] = N_("Pick the size the animals were sorted into, not the mix.")
+ERROR_MIX_TOO_SMALL: Final[str] = N_("The mix holds only {count} by the records.")
 ERROR_COLONY_HAS_HISTORY: Final[str] = N_(
     "Something has already been written against this colony, so it can only be closed."
 )
@@ -324,6 +327,17 @@ def parse_count_form(data: FormData, today: date) -> MovementForm:
     return form
 
 
+def parse_sort_form(data: FormData, today: date) -> MovementForm:
+    """Turn the form for sorting the mixed box into a typed form.
+
+    The size is where the animals go; the amount is what was sorted into it,
+    by count or by the litre of that size.
+    """
+    form = _common_movement(data, today, allow_zero=False)
+    form.reason = StockReason.TRANSFER
+    return form
+
+
 def parse_loss_form(data: FormData, today: date) -> MovementForm:
     """Turn the loss form into a typed form, keeping death and culling apart."""
     form = _common_movement(data, today, allow_zero=False)
@@ -420,5 +434,6 @@ __all__ = [
     "parse_loss_form",
     "parse_per_litre_form",
     "parse_purchase_form",
+    "parse_sort_form",
     "parse_threshold_form",
 ]

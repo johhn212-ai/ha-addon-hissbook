@@ -474,6 +474,54 @@ async def purchase(request: Request, session: SessionDep, colony_id: int) -> Res
     return _done(request, colony, "purchase")
 
 
+@router.post("/{colony_id}/sort", name="feeders_sort")
+async def sort_mix(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Move animals sorted out of the mixed box into the size they were sorted into."""
+    colony = _colony_or_404(session, colony_id)
+    feeder = session.get(FeederSpecies, colony.species_id)
+    if feeder is None or feeder.kind is FeederKind.RODENT:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    data = await request.form()
+    form = forms.parse_sort_form(data, local_today())
+    items = service.items_of(session, feeder.id)
+    mix = next((item for item in items if service.is_mix(item)), None)
+    target = _size_of(session, colony, form.item_id) if form.item_id else None
+    if mix is None:
+        form.errors["item_id"] = gettext(forms.ERROR_NO_MIX)
+    elif target is None:
+        form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    elif service.is_mix(target):
+        form.errors["item_id"] = gettext(forms.ERROR_SORT_INTO_MIX)
+    else:
+        # The volume is of what was sorted out, so it is the target's litre
+        # that turns it into a count; the same count leaves the mix.
+        form.resolve_litres(target.per_litre)
+    if form.valid and mix is not None:
+        stock = service.stock_of(session, feeder, items)
+        held = next((size.quantity for size in stock.sizes if size.item.id == mix.id), 0)
+        if form.count > held:
+            form.errors["count"] = gettext(forms.ERROR_MIX_TOO_SMALL).format(count=max(held, 0))
+    if not form.valid or mix is None or target is None:
+        return _refused(request, session, colony, "sort", form.errors)
+
+    service.sort_mix(
+        session,
+        colony,
+        mix,
+        target,
+        form.count,
+        ts=service.at_midday(form.day or local_today()),
+        volume_ml=form.volume_ml,
+        user=_user(request),
+        note=form.note,
+    )
+    session.commit()
+    _LOGGER.info(
+        "Sorted %s out of the mix into item %s in colony %s", form.count, target.id, colony.id
+    )
+    return _done(request, colony, "sorted")
+
+
 @router.post("/{colony_id}/loss", name="feeders_loss")
 async def loss(request: Request, session: SessionDep, colony_id: int) -> Response:
     """Write down animals that died or were culled."""

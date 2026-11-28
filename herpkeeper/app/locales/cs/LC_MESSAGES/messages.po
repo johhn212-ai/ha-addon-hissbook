@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 22:10+0000\n"
+"POT-Creation-Date: 2026-11-28 22:47+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -195,6 +195,16 @@ msgstr "Tento vrh patří jiné kolonii."
 
 msgid "Pick whether the animals died or were culled."
 msgstr "Vyber, jestli zvířata uhynula, nebo byla utracena."
+
+msgid "This species has no box of mixed sizes."
+msgstr "Tento druh nemá velikost Mix."
+
+msgid "Pick the size the animals were sorted into, not the mix."
+msgstr "Vyber velikost, do které se třídilo, ne mix."
+
+#, python-brace-format
+msgid "The mix holds only {count} by the records."
+msgstr "V mixu je podle záznamů jen {count} ks."
 
 msgid ""
 "Something has already been written against this colony, so it can only be"
@@ -3744,6 +3754,12 @@ msgstr "Velikost"
 msgid "≈ %(count)s l"
 msgstr "≈ %(count)s l"
 
+msgid "Under the threshold, but the mix holds enough to make it up."
+msgstr "Pod prahem, ale mix chybějící kusy pokryje."
+
+msgid "Covered by the mix"
+msgstr "Kryje mix"
+
 msgid "Litters"
 msgstr "Vrhy"
 
@@ -3820,6 +3836,25 @@ msgstr "Kdy"
 
 msgid "Write the harvest down"
 msgstr "Zapsat sklizeň"
+
+msgid "Sort the mix"
+msgstr "Roztřídit mix"
+
+msgid "In the mix"
+msgstr "V mixu"
+
+msgid ""
+"Sieved part of the mix into one size? Write down what went into it; the "
+"same count leaves the mix."
+msgstr ""
+"Přebral jsi část mixu do jedné velikosti? Zapiš, kolik do ní přibylo – "
+"stejný počet ubude z mixu."
+
+msgid "Sorted into it"
+msgstr "Přebráno do ní"
+
+msgid "Write the sorting down"
+msgstr "Zapsat roztřídění"
 
 msgid "Count what is there"
 msgstr "Přepočítat, co tam je"

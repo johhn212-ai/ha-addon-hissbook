@@ -74,6 +74,11 @@ BY_HAND: Final[frozenset[StockReason]] = frozenset(
 # Losses: the same movement with a different word for it on the screen.
 LOSSES: Final[tuple[StockReason, ...]] = (StockReason.DEATH, StockReason.CULL)
 
+# The size code of a box of mixed sizes. It is a size of its own because what
+# is in it cannot honestly be split; a size that runs short can draw on it
+# (see `stock_of`), and sorting it moves animals into the real sizes.
+MIX_SIZE: Final[str] = "mix"
+
 # A litre of the smallest hatchlings is some twenty thousand animals; a figure
 # far past that is a slipped keypress, not a smaller cricket.
 MAX_PER_LITRE: Final[int] = 100_000
@@ -130,11 +135,29 @@ class SizeStock:
 
     item: FeederItem
     quantity: int
+    # What the species' mixed box sets aside for this size when it is below
+    # its threshold. Zero for the mix itself and for a species without one.
+    backup: int = 0
+
+    @property
+    def below(self) -> bool:
+        """Whether the size on its own is under the threshold the keeper set."""
+        return self.item.min_stock > 0 and 0 <= self.quantity < self.item.min_stock
 
     @property
     def low(self) -> bool:
-        """Whether the stock has fallen to the threshold the keeper set."""
-        return self.item.min_stock > 0 and 0 <= self.quantity < self.item.min_stock
+        """Whether the stock is under the threshold even with the mix counted in."""
+        return self.below and self.quantity + self.backup < self.item.min_stock
+
+    @property
+    def covered(self) -> bool:
+        """Whether the size is under its threshold but the mix makes up the rest."""
+        return self.below and not self.low
+
+    @property
+    def mix(self) -> bool:
+        """Whether this is the box of mixed sizes."""
+        return is_mix(self.item)
 
     @property
     def negative(self) -> bool:
@@ -203,6 +226,11 @@ class SpeciesStock:
         """Whether any size counts to less than none."""
         return any(size.negative for size in self.sizes)
 
+    @property
+    def mix(self) -> SizeStock | None:
+        """The box of mixed sizes, if the species has one."""
+        return next((size for size in self.sizes if size.mix), None)
+
 
 @dataclass(frozen=True)
 class Batch:
@@ -236,6 +264,43 @@ class Batch:
         if self.movement.volume_ml is None:
             return None
         return (Decimal(self.movement.volume_ml) / 1000).quantize(LITRE_STEP)
+
+
+def is_mix(item: FeederItem) -> bool:
+    """Whether a size is the box of mixed sizes."""
+    return item.size_code == MIX_SIZE
+
+
+def _backups(
+    feeder: FeederSpecies, sizes: list[FeederItem], quantities: dict[int, int]
+) -> dict[int, int]:
+    """Share the mixed box out among the sizes that are under their threshold.
+
+    Each animal in the mix is counted once: the smallest short size takes what it
+    lacks first, then the next, until the mix is spent. Which size the mix would
+    really have fed is not known; smallest first is the order a keeper sorts a
+    box in, the small ones being the ones that grow out of their size soonest.
+    A rodent has no mix - a litter is one age.
+    """
+    if feeder.kind is FeederKind.RODENT:
+        return {}
+    mix = next((item for item in sizes if is_mix(item)), None)
+    if mix is None:
+        return {}
+    left = max(quantities.get(mix.id, 0), 0)
+    shares: dict[int, int] = {}
+    for item in sizes:
+        if left <= 0:
+            break
+        if is_mix(item) or item.min_stock <= 0:
+            continue
+        have = quantities.get(item.id, 0)
+        if have < 0 or have >= item.min_stock:
+            continue
+        share = min(item.min_stock - have, left)
+        shares[item.id] = share
+        left -= share
+    return shares
 
 
 def species(session: Session) -> list[FeederSpecies]:
@@ -436,9 +501,17 @@ def stock_of(
         quantities = _rodent_quantities(session, feeder.id, sizes, day)
     else:
         quantities = _movement_quantities(session, sizes)
+    backups = _backups(feeder, sizes, quantities)
     return SpeciesStock(
         species=feeder,
-        sizes=[SizeStock(item=item, quantity=quantities.get(item.id, 0)) for item in sizes],
+        sizes=[
+            SizeStock(
+                item=item,
+                quantity=quantities.get(item.id, 0),
+                backup=backups.get(item.id, 0),
+            )
+            for item in sizes
+        ],
     )
 
 
@@ -572,6 +645,50 @@ def add_litter(
     return litter
 
 
+def sort_mix(
+    session: Session,
+    colony: Colony,
+    mix: FeederItem,
+    target: FeederItem,
+    count: int,
+    *,
+    ts: datetime | None = None,
+    volume_ml: int | None = None,
+    user: str | None = None,
+    note: str | None = None,
+) -> tuple[StockMovement, StockMovement]:
+    """Move animals sorted out of the mixed box into a size of their own.
+
+    Two movements, out of the mix and into the size, so the species' total does
+    not change and the history says where each came from. What was sorted is
+    no longer in a purchase of its size, so it carries no batch age; it belongs
+    to the mix's purchases until it is sorted, and to nothing dated after.
+    """
+    moment = ts or datetime.now(UTC)
+    taken = record(
+        session,
+        colony,
+        mix,
+        -count,
+        StockReason.TRANSFER,
+        ts=moment,
+        user=user,
+        note=note,
+    )
+    added = record(
+        session,
+        colony,
+        target,
+        count,
+        StockReason.TRANSFER,
+        ts=moment,
+        volume_ml=volume_ml,
+        user=user,
+        note=note,
+    )
+    return taken, added
+
+
 def count_size(
     session: Session,
     colony: Colony,
@@ -653,6 +770,7 @@ __all__ = [
     "LITRE_STEP",
     "LOSSES",
     "MAX_PER_LITRE",
+    "MIX_SIZE",
     "THRESHOLD_HEADROOM",
     "Batch",
     "LitterStock",
@@ -667,6 +785,7 @@ __all__ = [
     "count_size",
     "delete_colony",
     "has_history",
+    "is_mix",
     "items_of",
     "litres_for",
     "litters_of",
@@ -675,6 +794,7 @@ __all__ = [
     "pieces_for",
     "record",
     "size_for_age",
+    "sort_mix",
     "species",
     "stock",
     "stock_of",

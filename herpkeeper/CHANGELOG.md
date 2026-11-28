@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.0.84
+
+**Česky**
+
+- **Mix velikostí:** cvrčci mají velikost *Mix*, takže 1 l mixu se zapíše
+  jako jeden řádek (u cvrčka domácího ≈ 1500 ks/l, upravitelné v Kusů v litru).
+- **Mix jako záloha:** velikost pod prahem si dobere z mixu, co jí chybí.
+  Každý kus mixu se počítá jen jednou, od nejmenší velikosti. Když mix
+  schodek pokryje, ukáže se „Kryje mix“ místo „Dochází“ a Home Assistant
+  ani připomínky nehlásí nízký stav.
+- **Roztřídit mix:** na kartě kolonie se zapíše, kolik se z mixu přebralo do
+  jedné velikosti (kusy nebo litry té velikosti). Stejný počet odejde z mixu.
+
+**English**
+
+- **Mixed sizes:** crickets have a *Mixed sizes* size, so a litre of a mix is
+  one line (≈ 1500 a litre for the house cricket, to be corrected under Pieces
+  in a litre).
+- **The mix as a backup:** a size under its threshold draws what it lacks from
+  the mix, each animal counted once, smallest size first. Where the mix makes
+  up the rest, the size reads "Covered by the mix" instead of "Running low",
+  and neither Home Assistant nor the reminders report it.
+- **Sorting the mix:** the colony card writes down how many were sorted out of
+  the mix into one size, by count or by that size's litre; the same count
+  leaves the mix.
+
 ## 0.0.83
 
 **Česky**

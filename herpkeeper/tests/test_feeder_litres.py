@@ -62,6 +62,8 @@ def test_the_seed_gives_house_crickets_a_litre(seeded_session: Session) -> None:
     assert litres[("acheta_domesticus", "medium")] == 2000
     assert litres[("cricket", "adult")] == 1000
     assert litres[("gryllus_assimilis", "medium")] is None
+    assert litres[("acheta_domesticus", "mix")] == 1500
+    assert litres[("gryllus_assimilis", "mix")] is None
 
 
 def test_pieces_and_litres_convert_both_ways() -> None:
@@ -286,3 +288,145 @@ def test_pieces_stay_the_default_when_no_unit_is_sent() -> None:
     assert form.count == 40
     assert form.litres is None
     assert form.volume_ml is None
+
+
+def _buy(client: httpx2.Client, colony_id: int, size: str, count: str, unit: str = "pcs") -> None:
+    item_id, _ = _item("acheta_domesticus", size)
+    client.post(
+        f"/feeders/{colony_id}/purchase",
+        data={
+            "csrf_token": _token(client, f"/feeders/{colony_id}"),
+            "item_id": str(item_id),
+            "unit": unit,
+            "count": count,
+        },
+        follow_redirects=False,
+    )
+
+
+def _threshold(size: str, value: int) -> None:
+    with session_scope() as session:
+        item = session.scalar(
+            select(FeederItem)
+            .join(FeederSpecies, FeederSpecies.id == FeederItem.species_id)
+            .where(FeederSpecies.code == "acheta_domesticus", FeederItem.size_code == size)
+        )
+        assert item is not None
+        item.min_stock = value
+
+
+def _sizes() -> dict[str, feeders.SizeStock]:
+    with session_scope() as session:
+        species = session.scalar(
+            select(FeederSpecies).where(FeederSpecies.code == "acheta_domesticus")
+        )
+        assert species is not None
+        block = feeders.stock_of(session, species)
+        return {size.item.size_code: size for size in block.sizes}
+
+
+def test_a_mix_bought_by_the_litre_is_its_own_size(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("acheta_domesticus")
+        _buy(client, colony_id, "mix", "1", "l")
+        card = client.get(f"/feeders/{colony_id}")
+
+    sizes = _sizes()
+    assert sizes["mix"].quantity == 1500
+    assert sizes["mix"].mix
+    assert sizes["large"].quantity == 0
+    assert "Sort the mix" in card.text
+
+
+def test_the_mix_makes_up_short_sizes_counting_each_animal_once(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("acheta_domesticus")
+        _buy(client, colony_id, "mix", "150")
+        _buy(client, colony_id, "medium", "50")
+        _buy(client, colony_id, "large", "50")
+        _threshold("medium", 150)
+        _threshold("large", 150)
+        stock = client.get("/feeders")
+
+    sizes = _sizes()
+    # Medium is smaller, so it takes the 100 it lacks first; large gets the 50 left.
+    assert sizes["medium"].backup == 100
+    assert sizes["medium"].covered
+    assert not sizes["medium"].low
+    assert sizes["large"].backup == 50
+    assert sizes["large"].low
+    assert "Covered by the mix" in stock.text
+
+
+def test_a_species_without_a_mix_warns_as_before(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("acheta_domesticus")
+        _buy(client, colony_id, "large", "50")
+        _threshold("large", 100)
+
+    sizes = _sizes()
+    assert sizes["large"].backup == 0
+    assert sizes["large"].low
+
+
+def test_sorting_the_mix_moves_the_count_into_a_size(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("acheta_domesticus")
+        _buy(client, colony_id, "mix", "1", "l")
+        large_id, _ = _item("acheta_domesticus", "large")
+        response = client.post(
+            f"/feeders/{colony_id}/sort",
+            data={
+                "csrf_token": _token(client, f"/feeders/{colony_id}"),
+                "item_id": str(large_id),
+                "unit": "l",
+                "count": "0,3",
+            },
+            follow_redirects=False,
+        )
+
+    assert response.status_code == HTTPStatus.SEE_OTHER
+    sizes = _sizes()
+    assert sizes["large"].quantity == 300
+    assert sizes["mix"].quantity == 1200
+    with session_scope() as session:
+        moved = list(
+            session.scalars(
+                select(StockMovement).where(StockMovement.reason == StockReason.TRANSFER)
+            )
+        )
+        assert sorted(row.delta for row in moved) == [-300, 300]
+
+
+def test_sorting_more_than_the_mix_holds_or_into_the_mix_is_refused(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        colony_id = _colony("acheta_domesticus")
+        _buy(client, colony_id, "mix", "100")
+        token = _token(client, f"/feeders/{colony_id}")
+        large_id, _ = _item("acheta_domesticus", "large")
+        mix_id, _ = _item("acheta_domesticus", "mix")
+        too_many = client.post(
+            f"/feeders/{colony_id}/sort",
+            data={"csrf_token": token, "item_id": str(large_id), "count": "101"},
+            follow_redirects=False,
+        )
+        into_mix = client.post(
+            f"/feeders/{colony_id}/sort",
+            data={"csrf_token": token, "item_id": str(mix_id), "count": "10"},
+            follow_redirects=False,
+        )
+
+    assert too_many.status_code == HTTPStatus.BAD_REQUEST
+    assert "only 100" in too_many.text
+    assert into_mix.status_code == HTTPStatus.BAD_REQUEST
+    with session_scope() as session:
+        assert (
+            session.scalar(
+                select(StockMovement).where(StockMovement.reason == StockReason.TRANSFER)
+            )
+            is None
+        )

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.83\n"
+"Project-Id-Version: HerpKeeper 0.0.84\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 22:10+0000\n"
+"POT-Creation-Date: 2026-11-28 22:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -191,6 +191,16 @@ msgid "This litter belongs to another colony."
 msgstr ""
 
 msgid "Pick whether the animals died or were culled."
+msgstr ""
+
+msgid "This species has no box of mixed sizes."
+msgstr ""
+
+msgid "Pick the size the animals were sorted into, not the mix."
+msgstr ""
+
+#, python-brace-format
+msgid "The mix holds only {count} by the records."
 msgstr ""
 
 msgid ""
@@ -3507,6 +3517,12 @@ msgstr ""
 msgid "≈ %(count)s l"
 msgstr ""
 
+msgid "Under the threshold, but the mix holds enough to make it up."
+msgstr ""
+
+msgid "Covered by the mix"
+msgstr ""
+
 msgid "Litters"
 msgstr ""
 
@@ -3581,6 +3597,23 @@ msgid "When"
 msgstr ""
 
 msgid "Write the harvest down"
+msgstr ""
+
+msgid "Sort the mix"
+msgstr ""
+
+msgid "In the mix"
+msgstr ""
+
+msgid ""
+"Sieved part of the mix into one size? Write down what went into it; the "
+"same count leaves the mix."
+msgstr ""
+
+msgid "Sorted into it"
+msgstr ""
+
+msgid "Write the sorting down"
 msgstr ""
 
 msgid "Count what is there"

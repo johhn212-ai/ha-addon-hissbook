@@ -61,7 +61,8 @@
           <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
           {% if size.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(size.litres)) }}</span>{% endif %}
           {% if size.negative %}<span class="chip small warn-high">{{ _("Less than nothing") }}</span>
-          {% elif size.low %}<span class="chip small warn-low">{{ _("Running low") }}</span>{% endif %}
+          {% elif size.low %}<span class="chip small warn-low">{{ _("Running low") }}</span>
+          {% elif size.covered %}<span class="chip small" title="{{ _('Under the threshold, but the mix holds enough to make it up.') }}">{{ _("Covered by the mix") }}</span>{% endif %}
         </td>
       </tr>
       {% endfor %}
@@ -223,6 +224,33 @@
     </label>
     <button class="button add" type="submit">{{ _("Write the harvest down") }}</button>
   </form>
+</section>
+{% endif %}
+
+{% if stock.mix and feeder.kind.value != 'rodent' %}
+{% set sortable = items | rejectattr('size_code', 'equalto', 'mix') | list %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Sort the mix") }}</h2>
+    <span class="muted">
+      {{ _("In the mix") }}: <span class="uid">{{ stock.mix.quantity }}</span>
+      {% if stock.mix.litres is not none %}{{ _("≈ %(count)s l", count=format_decimal(stock.mix.litres)) }}{% endif %}
+    </span>
+  </div>
+  <p class="muted">{{ _("Sieved part of the mix into one size? Write down what went into it; the same count leaves the mix.") }}</p>
+  {% if sortable %}
+  <form class="form grid" method="post" action="{{ path('feeders_sort', colony_id=colony.id) }}" data-litre-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ feeders.measured_size_field(sortable, errors, failed_form, 'sort') }}
+    {{ feeders.amount_field(sortable, errors, failed_form, 'sort', _("Sorted into it")) }}
+    <label class="field-row">
+      <span>{{ _("When") }}</span>
+      <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      {{ feeders.field_error(errors, failed_form, 'sort', 'day') }}
+    </label>
+    <button class="button add" type="submit">{{ _("Write the sorting down") }}</button>
+  </form>
+  {% endif %}
 </section>
 {% endif %}
 
