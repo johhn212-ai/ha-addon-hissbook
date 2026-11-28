@@ -286,7 +286,7 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 |---|---|
 | `language` | `auto`, `cs` or `en` |
 | `theme` | `auto` (follows the device), `light` or `dark` |
-| `palette` | `terarium` (warm) or `velin` (cooler, darker) |
+| `palette` | `terarium` (warm), `velin` (cooler, darker) or `jarvis` (always dark, cyan, like the Jarvis Home Assistant theme) |
 | `density` | `comfortable` or `compact` |
 | `timezone` | Empty = Home Assistant time zone |
 | `currency` | ISO 4217 code, e.g. `CZK`, `EUR` |
@@ -301,10 +301,13 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `cricket_max_age_days` | Warning threshold for stored cricket batches |
 | `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
 | `ha_entities` | Publish the collection's needs as entities in Home Assistant, default on |
+| `dashboard_path` | Where **Back to the dashboard** leads, a Home Assistant path such as `/jarvis-mobil`; empty = the default dashboard of whoever is signed in |
 
 ## Look
 
-The options `palette`, `theme` and `density` set the look everyone sees. Each keeper can pick their own under **More → Look** (in the side menu on a wide screen): the palette — **Terárium**, warm with sandy accents and Space Grotesk headings, or **Velín**, cooler and darker with green accents and Sora headings — light, dark or automatic by the device, and comfortable or compact. The choice is kept in that browser only, in a cookie, so the phone by the racks can be dark and compact while the computer upstairs is not; **Use the add-on's options** forgets it. Every combination keeps text readable against its ground (4.5:1 or better).
+The options `palette`, `theme` and `density` set the look everyone sees. Each keeper can pick their own under **More → Look** (in the side menu on a wide screen): the palette — **Terárium**, warm with sandy accents and Space Grotesk headings, **Velín**, cooler and darker with green accents and Sora headings, or **Jarvis**, always dark with cyan accents, glass cards and headings in capitals, to match dashboards in the Jarvis Home Assistant theme — light, dark or automatic by the device, and comfortable or compact. The choice is kept in that browser only, in a cookie, so the phone by the racks can be dark and compact while the computer upstairs is not; **Use the add-on's options** forgets it. Every combination keeps text readable against its ground (4.5:1 or better).
+
+Opened from Home Assistant, every page has a **Back to the dashboard** button at the left of the top bar, and the overview starts with a **Home Assistant** tile. Both switch the Home Assistant frontend around the panel to the dashboard without reloading it; the option `dashboard_path` chooses which one.
 
 ## Catalogue
 

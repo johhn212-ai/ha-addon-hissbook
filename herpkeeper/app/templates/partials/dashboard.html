@@ -1,3 +1,4 @@
+{% from "partials/icons.html" import icon %}
 {# The strip at the top of the overview: one tile for each thing a keeper
    checks every day, each a link to where it is dealt with. A tile says how
    things stand by its colour as well as in words: done, needs a look, wrong.
@@ -23,6 +24,15 @@
 {% macro strip(view) %}
 {% set round = view.round %}
 <nav class="dash-strip" aria-label="{{ _('At a glance') }}">
+  {% if home_dashboard %}
+  {# The first tile leads back to Home Assistant's dashboard, the way the
+     dashboard's own tile led here. #}
+  <a class="dash-tile is-home" href="{{ home_dashboard }}" target="_top" data-ha-home>
+    <span class="dash-label">Home Assistant</span>
+    <span class="dash-figure dash-icon">{{ icon("dashboard", 30) }}</span>
+    <span class="dash-note">{{ _("Back to the dashboard") }}</span>
+  </a>
+  {% endif %}
   {% set feed_state = 'ok' if round.total == 0 else ('alert' if view.late else ('ok' if round.left == 0 else 'warn')) %}
   {% call tile('#feed', feed_state, _("Fed today")) %}
   <span class="dash-body">

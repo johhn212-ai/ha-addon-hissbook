@@ -58,6 +58,9 @@ PALETTES = {
         ':root[data-palette="velin"] {',
         ':root[data-palette="velin"][data-theme="dark"] {',
     ],
+    # Always dark: the one block wins over the dark blocks in either theme.
+    ("jarvis", "light"): [":root {", ':root[data-palette="jarvis"] {'],
+    ("jarvis", "dark"): [":root {", ':root[data-theme="dark"] {', ':root[data-palette="jarvis"] {'],
 }
 
 
@@ -192,3 +195,15 @@ def test_an_empty_time_zone_option_means_home_assistants_zone(
 def test_a_size_with_nothing_left_still_shows_its_warning_on_the_bar() -> None:
     assert ".is-low .level {" in STYLESHEET
     assert ".is-negative .level {" in STYLESHEET
+
+
+def test_jarvis_stays_dark_after_every_dark_block() -> None:
+    """Jarvis wins in either theme only because it comes after the dark blocks."""
+    jarvis = STYLESHEET.index(':root[data-palette="jarvis"] {')
+    for dark in (
+        ':root:not([data-theme="light"]) {',
+        ':root[data-theme="dark"] {',
+        ':root[data-palette="velin"][data-theme="dark"] {',
+    ):
+        assert STYLESHEET.index(dark) < jarvis, dark
+    assert _declarations(':root[data-palette="jarvis"] {')["color-scheme"] == "dark"

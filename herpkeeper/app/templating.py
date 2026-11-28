@@ -35,6 +35,7 @@ from app.i18n import (
     local_text,
     ngettext,
 )
+from app.ingress import INGRESS_PATH_HEADER
 from app.labels import (
     activity_label,
     brumation_label,
@@ -82,10 +83,22 @@ from app.labels import (
 from app.look import for_request as look_for
 from app.media import FULL_EDGE_PX, MAX_BYTES
 from app.navigation import section_for, tab_for
+from app.settings import get_settings
 from app.units import millimetres, plain_span, range_label, tenths
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
 STATIC_DIR: Final[Path] = Path(__file__).parent / "static"
+
+
+def home_dashboard(request: Request) -> str | None:
+    """Return the Home Assistant path the way back leads to, or None outside Home Assistant.
+
+    Only a page served through ingress sits inside the Home Assistant frontend;
+    opened on its own (development, a direct port) there is nothing to go back to.
+    """
+    if not request.headers.get(INGRESS_PATH_HEADER):
+        return None
+    return get_settings().dashboard_path or "/"
 
 
 def _request_context(request: Request) -> dict[str, Any]:
@@ -121,6 +134,8 @@ def _request_context(request: Request) -> dict[str, Any]:
         # Palette, theme and density: the options', or this browser's own.
         "look": look_for(request),
         "user": state.get("user") or "",
+        # The way back to Home Assistant's dashboard; None outside ingress.
+        "home_dashboard": home_dashboard(request),
         "csrf_token": state.get("csrf_token", ""),
         "version": __version__,
         "path": path,

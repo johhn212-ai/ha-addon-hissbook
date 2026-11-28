@@ -367,6 +367,93 @@
   --figure-ink: rgba(231, 236, 233, 0.55);
 }
 
+/* Jarvis: the household's Home Assistant dashboards (theme "Jarvis"), so the
+   panel opened from a dashboard tile looks like the dashboard around it. It
+   is always dark, whatever the theme says, as the dashboards are: one block,
+   later than every dark block above and as specific, so it wins in either
+   theme. Paper still gets the light tokens from the print block at the end. */
+:root[data-palette="jarvis"] {
+  color-scheme: dark;
+  --display: "Sora", "Segoe UI Variable Display", system-ui, sans-serif;
+  --radius: 18px;
+  --radius-small: 12px;
+  --bg: #0a0e16;
+  --surface: #141a27;
+  --raised: #1b2333;
+  --line: #1f3a4a;
+  --fg: #e6f7ff;
+  --fg-muted: #8fb6c4;
+  --sand: #00e5ff;
+  --sand-solid: #00e5ff;
+  --sand-ink: #04121a;
+  --amber: #ffb300;
+  --jade: #69e0a5;
+  --sky: #82b1ff;
+  --rust: #ff8a65;
+  --rose: #ff8a9a;
+  --figure-ink: rgba(230, 247, 255, 0.55);
+}
+
+/* The rest of the dashboard's look: its background, cards with a cyan rim and
+   a glass ground, headings in capitals with a glow. Screen only. */
+@media screen {
+  :root[data-palette="jarvis"] body {
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #0e2230 0%, rgba(14, 34, 48, 0) 55%),
+      radial-gradient(1000px 500px at 100% 0%, #1a1326 0%, rgba(26, 19, 38, 0) 50%),
+      linear-gradient(180deg, #070a10 0%, #0a0e16 100%) #0a0e16;
+    background-attachment: fixed;
+  }
+  :root[data-palette="jarvis"] :is(.panel, .card, .tile, .dash-tile, .look-option) {
+    background: linear-gradient(160deg, rgba(22, 28, 42, 0.88), rgba(9, 13, 21, 0.92));
+    border-color: rgba(0, 229, 255, 0.18);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(0, 229, 255, 0.06);
+  }
+  :root[data-palette="jarvis"] .dash-tile { border-top-color: var(--state); }
+  :root[data-palette="jarvis"] :is(.tile, .dash-tile, .card-link):hover { border-color: rgba(0, 229, 255, 0.45); }
+  :root[data-palette="jarvis"] .dash-tile:hover { border-top-color: var(--state); }
+  :root[data-palette="jarvis"] .look-option:has(input:checked) { border-color: var(--sand); box-shadow: inset 0 0 0 1px var(--sand), 0 0 12px rgba(0, 229, 255, 0.15); }
+  :root[data-palette="jarvis"] .sidenav {
+    background: #070a10;
+    border-right-color: rgba(0, 229, 255, 0.12);
+  }
+  :root[data-palette="jarvis"] .topbar {
+    background: rgba(10, 14, 22, 0.85);
+    border-bottom-color: rgba(0, 229, 255, 0.12);
+    backdrop-filter: blur(10px);
+  }
+  :root[data-palette="jarvis"] .tabbar {
+    background: rgba(7, 10, 16, 0.94);
+    border-top-color: rgba(0, 229, 255, 0.12);
+    backdrop-filter: blur(10px);
+  }
+  :root[data-palette="jarvis"] :is(.sidenav-link[aria-current], .tab[aria-current]) { color: var(--sand); }
+  :root[data-palette="jarvis"] .sidenav-link[aria-current] { background: rgba(0, 229, 255, 0.1); }
+  :root[data-palette="jarvis"] .brand-mark { background: var(--sand); color: var(--sand-ink); box-shadow: 0 0 10px rgba(0, 229, 255, 0.35); }
+  :root[data-palette="jarvis"] h1 { letter-spacing: 1px; text-shadow: 0 0 10px rgba(0, 229, 255, 0.25); }
+  :root[data-palette="jarvis"] :is(.panel > h2, .panel-head h2) {
+    color: var(--sand);
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+  }
+  :root[data-palette="jarvis"] .button:not(.ghost) { box-shadow: 0 0 12px rgba(0, 229, 255, 0.25); }
+  :root[data-palette="jarvis"] :is(.find-box, .icon-button) { background: rgba(255, 255, 255, 0.06); border-color: rgba(0, 229, 255, 0.18); }
+  :root[data-palette="jarvis"] .find-box:focus-within { border-color: var(--sand); outline-color: var(--sand); }
+  /* The way back, picked out the way a link to another dashboard is. */
+  :root[data-palette="jarvis"] .ha-home { color: var(--sand); }
+}
+
+/* Its chips: the dark ones, whatever the theme (they are set per theme below). */
+:root[data-palette="jarvis"] .status-breeding { --chip-bg: rgba(78, 158, 133, 0.18); --chip-fg: #7fd3b6; }
+:root[data-palette="jarvis"] .status-holdback { --chip-bg: rgba(92, 156, 214, 0.18); --chip-fg: #92c2ec; }
+:root[data-palette="jarvis"] .status-juvenile { --chip-bg: rgba(130, 118, 200, 0.2); --chip-fg: #b8a7e8; }
+:root[data-palette="jarvis"] .status-for_sale { --chip-bg: rgba(217, 162, 75, 0.2); --chip-fg: #efc27c; }
+:root[data-palette="jarvis"] .status-reserved { --chip-bg: rgba(210, 115, 74, 0.2); --chip-fg: #efa079; }
+:root[data-palette="jarvis"] .status-sold { --chip-bg: rgba(154, 167, 163, 0.18); --chip-fg: #c3ccc9; }
+:root[data-palette="jarvis"] .status-deceased { --chip-bg: rgba(201, 85, 106, 0.18); --chip-fg: #ee9aa9; }
+
 /* Compact: a little smaller type and tighter spacing, for a big collection
    on a small screen. Everything sized in rem follows the root size. */
 :root[data-density="compact"] {
@@ -736,6 +823,9 @@ body {
 .dash-tile.is-warn { --state: var(--amber); }
 .dash-tile.is-alert { --state: var(--rust); }
 .dash-tile.is-quiet { --state: var(--line); }
+/* Back to Home Assistant: the accent, and a drawing where the others have a number. */
+.dash-tile.is-home { --state: var(--sand); }
+.dash-icon { display: inline-flex; color: var(--sand); }
 
 .dash-label {
   color: var(--fg-muted);
@@ -2334,6 +2424,9 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .look-sample-velin { font-family: "Sora", system-ui, sans-serif; }
 .look-sample-velin .look-sample-light { background: #edf1f0; color: #0f6b53; }
 .look-sample-velin .look-sample-dark { background: #0e1315; color: #6fd1ae; }
+.look-sample-jarvis { font-family: "Sora", system-ui, sans-serif; }
+.look-sample-jarvis .look-sample-light { background: #141a27; color: #00e5ff; }
+.look-sample-jarvis .look-sample-dark { background: #0a0e16; color: #00e5ff; text-shadow: 0 0 6px rgba(0, 229, 255, 0.5); }
 .look-source { margin-top: var(--gap); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .look-source .lead { margin: 0; }
 

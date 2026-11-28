@@ -61,6 +61,12 @@
 </nav>
 <div class="page">
   <header class="topbar">
+    {% if home_dashboard %}
+    {# Back to Home Assistant's own dashboard, on every page and on a phone too:
+       the panel is opened from a dashboard tile and has no other way out there. #}
+    <a class="icon-button ha-home" href="{{ home_dashboard }}" target="_top" data-ha-home
+       aria-label="{{ _('Back to the dashboard') }}" title="{{ _('Back to the dashboard') }}">{{ icon("dashboard") }}</a>
+    {% endif %}
     <a class="brand brand-compact" href="{{ path('index') }}">
       <span class="brand-mark">{{ icon("animals", 18) }}</span>
       <span class="brand-name">HerpKeeper</span>
@@ -90,5 +96,6 @@
   <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="{{ 'page' if path('feeders_stock') == here else 'true' }}"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
   <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span>{% if shell_badges and shell_badges.total %}{{ nav_badge(shell_badges.total, dot=true) }}{% endif %}</a>
 </nav>
+{% if home_dashboard %}<script src="{{ static('shell.js') }}" defer></script>{% endif %}
 </body>
 </html>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-01 22:31+0000\n"
+"POT-Creation-Date: 2026-11-28 13:51+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1298,6 +1298,9 @@ msgstr "Hlavní nabídka"
 
 msgid "Signed in as"
 msgstr "Přihlášen jako"
+
+msgid "Back to the dashboard"
+msgstr "Zpět na dashboard"
 
 msgid "Find"
 msgstr "Najít"
@@ -5673,6 +5676,9 @@ msgstr "Teplá, s pískovými akcenty a nadpisy v písmu Space Grotesk"
 msgid "Cooler and darker, with green accents and Sora headings"
 msgstr "Chladnější a tmavší, se zelenými akcenty a nadpisy v písmu Sora"
 
+msgid "Always dark, with cyan accents, like the Home Assistant dashboards"
+msgstr "Vždy tmavá, s azurovými akcenty, jako dashboardy Home Assistantu"
+
 msgid "Automatic"
 msgstr "Automaticky"
 
@@ -5826,4 +5832,3 @@ msgid ""
 msgstr ""
 "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak "
 "často je potřeba se o ně postarat."
-
