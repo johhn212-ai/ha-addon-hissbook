@@ -8,6 +8,7 @@ import yaml
 from sqlalchemy import select
 from starlette.types import Message, Receive
 
+from app import __version__
 from app.db import session_scope
 from app.enums import EventType
 from app.ingress import CSRF_COOKIE, MAX_TOKEN_SCAN, _read_head, _resume
@@ -40,14 +41,14 @@ def test_links_carry_the_ingress_prefix(build_client: ClientFactory) -> None:
 
     assert response.status_code == 200
     assert f'href="{INGRESS_PREFIX}/"' in response.text
-    assert f'href="{INGRESS_PREFIX}/static/app.css"' in response.text
+    assert f'href="{INGRESS_PREFIX}/static/app.css?v={__version__}"' in response.text
 
 
 def test_links_have_no_prefix_without_the_header(build_client: ClientFactory) -> None:
     with build_client() as client:
         response = client.get("/")
 
-    assert 'href="/static/app.css"' in response.text
+    assert f'href="/static/app.css?v={__version__}"' in response.text
 
 
 def test_display_name_identifies_the_caller(build_client: ClientFactory) -> None:
@@ -182,3 +183,16 @@ def test_each_member_of_the_household_is_named_on_what_they_record(
     assert written == {EventType.SHED: "Jana", EventType.NOTE: "Honza"}
     assert "Jana" in timeline.text
     assert "Honza" in timeline.text
+
+
+def test_a_stylesheet_or_script_is_fetched_again_after_an_update(
+    build_client: ClientFactory,
+) -> None:
+    """The Home Assistant app keeps what it fetched; a new version must be a new address."""
+    with build_client() as client:
+        html = client.get("/").text
+        versioned = client.get(f"/static/app.css?v={__version__}")
+
+    assert f'href="/static/app.css?v={__version__}"' in html
+    assert 'href="/static/app.css"' not in html
+    assert versioned.status_code == 200

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.80
+
+**Česky**
+
+- Adresy stylů a skriptů nesou číslo verze. Prohlížeč ani aplikace Home
+  Assistant v telefonu už po aktualizaci nekreslí nové stránky se starým
+  stylem a není potřeba mazat mezipaměť uživatelského rozhraní.
+
+**English**
+
+- Stylesheet and script addresses carry the version, so neither a browser nor
+  the Home Assistant phone app draws new pages with an old stylesheet after an
+  update, and the frontend cache no longer needs resetting.
+
 ## 0.0.79
 
 **Česky**

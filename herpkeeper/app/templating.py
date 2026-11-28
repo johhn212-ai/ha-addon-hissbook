@@ -109,7 +109,11 @@ def _request_context(request: Request) -> dict[str, Any]:
         return request.url_for(name, **params).path
 
     def static(filename: str) -> str:
-        return request.url_for("static", path=filename).path
+        # The version in the address: a browser, and above all the Home
+        # Assistant app on a phone, keeps a stylesheet or a script it has once
+        # fetched, and after an update would draw the new pages with the old
+        # one. A new version is a new address, so it is fetched again.
+        return f"{request.url_for('static', path=filename).path}?v={__version__}"
 
     def catalogue_asset(filename: str) -> str:
         return request.url_for("catalogue_asset", path=filename).path
