@@ -177,6 +177,29 @@ async def set_threshold(request: Request, session: SessionDep) -> Response:
     return RedirectResponse(f"{target}?threshold=1", status_code=HTTPStatus.SEE_OTHER)
 
 
+@router.post("/per-litre", name="feeders_per_litre")
+async def set_per_litre(request: Request, session: SessionDep) -> Response:
+    """Set roughly how many of one size fill a litre, or clear it."""
+    data = await request.form()
+    item_id, value, errors = forms.parse_per_litre_form(data)
+    item = session.get(FeederItem, item_id) if item_id else None
+    if item is None:
+        errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    if errors:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="feeders/stock.html",
+            context=_stock_context(session, errors=errors),
+            status_code=HTTPStatus.BAD_REQUEST,
+        )
+    if item is not None:
+        item.per_litre = value
+        session.commit()
+        _LOGGER.info("Count per litre for feeder item %s set to %s", item.id, value)
+    target = request.url_for("feeders_stock").path
+    return RedirectResponse(f"{target}?per_litre=1", status_code=HTTPStatus.SEE_OTHER)
+
+
 def _colony_form_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: ANN401
     return {
         "species_list": service.species(session),
@@ -397,6 +420,8 @@ async def harvest(request: Request, session: SessionDep, colony_id: int) -> Resp
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    else:
+        form.resolve_litres(item.per_litre)
     if not form.valid or item is None:
         return _refused(request, session, colony, "harvest", form.errors)
 
@@ -407,6 +432,7 @@ async def harvest(request: Request, session: SessionDep, colony_id: int) -> Resp
         form.count,
         StockReason.HARVEST,
         ts=service.at_midday(form.day or local_today()),
+        volume_ml=form.volume_ml,
         user=_user(request),
         note=form.note,
     )
@@ -424,6 +450,8 @@ async def purchase(request: Request, session: SessionDep, colony_id: int) -> Res
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    else:
+        form.resolve_litres(item.per_litre)
     if not form.valid or item is None:
         return _refused(request, session, colony, "purchase", form.errors)
 
@@ -435,6 +463,8 @@ async def purchase(request: Request, session: SessionDep, colony_id: int) -> Res
         StockReason.PURCHASE,
         ts=service.at_midday(form.day or local_today()),
         unit_price=form.unit_price,
+        price_total=form.price_total,
+        volume_ml=form.volume_ml,
         supplier=form.supplier,
         user=_user(request),
         note=form.note,
@@ -453,6 +483,8 @@ async def loss(request: Request, session: SessionDep, colony_id: int) -> Respons
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    else:
+        form.resolve_litres(item.per_litre)
     litter = _litter_of(session, colony, form.litter_id) if form.litter_id is not None else None
     if form.litter_id is not None and litter is None:
         form.errors["litter_id"] = gettext(forms.ERROR_UNKNOWN_LITTER)
@@ -467,6 +499,7 @@ async def loss(request: Request, session: SessionDep, colony_id: int) -> Respons
         form.reason,
         litter=litter,
         ts=service.at_midday(form.day or local_today()),
+        volume_ml=form.volume_ml,
         user=_user(request),
         note=form.note,
     )
@@ -485,6 +518,8 @@ async def count(request: Request, session: SessionDep, colony_id: int) -> Respon
     item = _size_of(session, colony, form.item_id) if form.item_id else None
     if item is None:
         form.errors.setdefault("item_id", gettext(forms.ERROR_UNKNOWN_SIZE))
+    else:
+        form.resolve_litres(item.per_litre, allow_zero=True)
     litter = _litter_of(session, colony, form.litter_id) if form.litter_id is not None else None
     if form.litter_id is not None and litter is None:
         form.errors["litter_id"] = gettext(forms.ERROR_UNKNOWN_LITTER)

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.82\n"
+"Project-Id-Version: HerpKeeper 0.0.83\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 20:00+0000\n"
+"POT-Creation-Date: 2026-11-28 22:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -140,6 +140,33 @@ msgstr ""
 
 #, python-brace-format
 msgid "Enter a count of zero or more, at most {count}."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a volume above zero, at most {count} litres."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a volume of zero or more, at most {count} litres."
+msgstr ""
+
+msgid "Enter a volume in litres, such as 0.5."
+msgstr ""
+
+msgid ""
+"This size has no count per litre yet. Set it on the stock screen, or "
+"enter pieces."
+msgstr ""
+
+msgid "This volume comes to less than one animal of this size."
+msgstr ""
+
+#, python-brace-format
+msgid "This volume comes to more than {count} animals."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a count per litre between 1 and {count}, or leave it empty."
 msgstr ""
 
 msgid "Enter a price of zero or more."
@@ -3476,6 +3503,10 @@ msgstr ""
 msgid "Prey size"
 msgstr ""
 
+#, python-format
+msgid "≈ %(count)s l"
+msgstr ""
+
 msgid "Litters"
 msgstr ""
 
@@ -3516,6 +3547,10 @@ msgid "Bought on"
 msgstr ""
 
 #, python-format
+msgid "of %(volume)s l (≈ %(count)s pcs)"
+msgstr ""
+
+#, python-format
 msgid "%(count)s day old"
 msgid_plural "%(count)s days old"
 msgstr[0] ""
@@ -3524,7 +3559,10 @@ msgstr[1] ""
 msgid "No batch has anything left in it."
 msgstr ""
 
-msgid "Price each"
+msgid "How much"
+msgstr ""
+
+msgid "Paid in total"
 msgstr ""
 
 msgid "Supplier"
@@ -3569,6 +3607,14 @@ msgid "Write the loss down"
 msgstr ""
 
 msgid "What has been written here"
+msgstr ""
+
+#, python-format
+msgid "%(count)s l"
+msgstr ""
+
+#, python-format
+msgid "%(price)s each"
 msgstr ""
 
 msgid "Nothing has been written against this colony yet."
@@ -3682,6 +3728,17 @@ msgid ""
 msgstr ""
 
 msgid "Change when to warn"
+msgstr ""
+
+msgid "Pieces in a litre"
+msgstr ""
+
+msgid ""
+"Roughly how many of each size fill a litre, so a purchase or a count can "
+"be entered in litres. Correct it to your supplier's litre."
+msgstr ""
+
+msgid "pieces in 1 l"
 msgstr ""
 
 msgid "This species has no sizes yet."
@@ -4831,6 +4888,32 @@ msgid "Which litter"
 msgstr ""
 
 msgid "not a particular litter"
+msgstr ""
+
+#, python-format
+msgid "1 l ≈ %(count)s pcs"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "bought by the litre"
+msgstr ""
+
+msgid "litres"
+msgstr ""
+
+msgid "bought by the piece"
+msgstr ""
+
+msgid "pieces"
+msgstr ""
+
+#, python-format
+msgid "≈ %(count)s pcs"
+msgstr ""
+
+msgid "this size has no count per litre"
 msgstr ""
 
 msgid "Find a gene by any of its names"

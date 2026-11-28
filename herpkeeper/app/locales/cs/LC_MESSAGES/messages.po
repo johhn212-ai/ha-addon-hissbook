@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 20:00+0000\n"
+"POT-Creation-Date: 2026-11-28 22:10+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -142,6 +142,35 @@ msgstr "Zadej počet od 1 do {count}."
 #, python-brace-format
 msgid "Enter a count of zero or more, at most {count}."
 msgstr "Zadej počet od nuly do {count}."
+
+#, python-brace-format
+msgid "Enter a volume above zero, at most {count} litres."
+msgstr "Zadej objem větší než nula, nejvýš {count} l."
+
+#, python-brace-format
+msgid "Enter a volume of zero or more, at most {count} litres."
+msgstr "Zadej objem od nuly, nejvýš {count} l."
+
+msgid "Enter a volume in litres, such as 0.5."
+msgstr "Zadej objem v litrech, např. 0,5."
+
+msgid ""
+"This size has no count per litre yet. Set it on the stock screen, or "
+"enter pieces."
+msgstr ""
+"U této velikosti zatím není zadáno, kolik kusů je v litru. Nastav to na "
+"stránce zásob, nebo zadej kusy."
+
+msgid "This volume comes to less than one animal of this size."
+msgstr "Tento objem vychází na méně než jeden kus této velikosti."
+
+#, python-brace-format
+msgid "This volume comes to more than {count} animals."
+msgstr "Tento objem vychází na více než {count} kusů."
+
+#, python-brace-format
+msgid "Enter a count per litre between 1 and {count}, or leave it empty."
+msgstr "Zadej počet kusů v litru od 1 do {count}, nebo pole nech prázdné."
 
 msgid "Enter a price of zero or more."
 msgstr "Zadej cenu nula nebo vyšší."
@@ -3711,6 +3740,10 @@ msgstr "Sečteno přes všechny kolonie tohoto druhu."
 msgid "Prey size"
 msgstr "Velikost"
 
+#, python-format
+msgid "≈ %(count)s l"
+msgstr "≈ %(count)s l"
+
 msgid "Litters"
 msgstr "Vrhy"
 
@@ -3751,6 +3784,10 @@ msgid "Bought on"
 msgstr "Nakoupeno"
 
 #, python-format
+msgid "of %(volume)s l (≈ %(count)s pcs)"
+msgstr "z %(volume)s l (≈ %(count)s ks)"
+
+#, python-format
 msgid "%(count)s day old"
 msgid_plural "%(count)s days old"
 msgstr[0] "stará %(count)s den"
@@ -3760,8 +3797,11 @@ msgstr[2] "stará %(count)s dní"
 msgid "No batch has anything left in it."
 msgstr "V žádné dávce už nic nezbývá."
 
-msgid "Price each"
-msgstr "Cena za kus"
+msgid "How much"
+msgstr "Kolik"
+
+msgid "Paid in total"
+msgstr "Zaplaceno celkem"
 
 msgid "Supplier"
 msgstr "Dodavatel"
@@ -3806,6 +3846,14 @@ msgstr "Zapsat úbytek"
 
 msgid "What has been written here"
 msgstr "Co se tu zapsalo"
+
+#, python-format
+msgid "%(count)s l"
+msgstr "%(count)s l"
+
+#, python-format
+msgid "%(price)s each"
+msgstr "%(price)s/ks"
 
 msgid "Nothing has been written against this colony yet."
 msgstr "K této kolonii se ještě nic nezapsalo."
@@ -3936,6 +3984,19 @@ msgstr ""
 
 msgid "Change when to warn"
 msgstr "Změnit, kdy upozornit"
+
+msgid "Pieces in a litre"
+msgstr "Kusů v litru"
+
+msgid ""
+"Roughly how many of each size fill a litre, so a purchase or a count can "
+"be entered in litres. Correct it to your supplier's litre."
+msgstr ""
+"Přibližně kolik kusů dané velikosti je v 1 l – podle toho jde nákup i "
+"inventura zadat v litrech. Uprav podle litru svého dodavatele."
+
+msgid "pieces in 1 l"
+msgstr "kusů v 1 l"
 
 msgid "This species has no sizes yet."
 msgstr "Tento druh ještě nemá žádné velikosti."
@@ -5171,6 +5232,32 @@ msgstr "Který vrh"
 
 msgid "not a particular litter"
 msgstr "nikoli konkrétní vrh"
+
+#, python-format
+msgid "1 l ≈ %(count)s pcs"
+msgstr "1 l ≈ %(count)s ks"
+
+msgid "Unit"
+msgstr "Jednotka"
+
+msgid "bought by the litre"
+msgstr "koupeno na litry"
+
+msgid "litres"
+msgstr "litry"
+
+msgid "bought by the piece"
+msgstr "koupeno na kusy"
+
+msgid "pieces"
+msgstr "kusy"
+
+#, python-format
+msgid "≈ %(count)s pcs"
+msgstr "≈ %(count)s ks"
+
+msgid "this size has no count per litre"
+msgstr "u této velikosti chybí počet kusů v litru"
 
 msgid "Find a gene by any of its names"
 msgstr "Najdi gen podle kteréhokoli jména"

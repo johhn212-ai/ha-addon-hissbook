@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.0.83
+
+**Česky**
+
+- **Krmný hmyz na litry:** nákup, sklizeň, inventura i úhyn jdou zadat
+  v litrech – u formuláře je volba *koupeno na litry / koupeno na kusy*.
+  Při litrech se hned ukáže odhad počtu kusů a uloží se přepočtený počet
+  i zadaný objem. Sklad, dávky a staré dávky ukazují vedle kusů i ≈ litry.
+- **Kusů v litru:** na stránce zásob (Kusů v litru) jde u každé velikosti
+  hmyzu nastavit, kolik kusů je v 1 l u tvého dodavatele. Katalog dodává
+  výchozí hodnoty pro cvrčka domácího: dospělí ≈ 1000, střední ≈ 2000,
+  malí ≈ 5000, mikro ≈ 15 000 ks/l.
+- **Cena celkem:** nákup se zapisuje cenou za celou dávku. Cena za kus se
+  ukládala na dvě desetinná místa, takže litr za 395 Kč by se v nákladech
+  zaokrouhlil na 400 Kč.
+
+**English**
+
+- **Feeders by the litre:** purchases, harvests, counts and losses can be
+  entered in litres, with a *bought by the litre / bought by the piece* choice
+  on the form. A volume shows its estimated count at once, and both the count
+  and the volume entered are stored. The stock, the batches and the old-batch
+  warning show ≈ litres next to the count.
+- **Pieces in a litre:** each insect size can be given how many fill a litre
+  at your supplier, on the stock screen. The catalogue ships figures for the
+  house cricket: adults ≈ 1000, mediums ≈ 2000, smalls ≈ 5000, hatchlings
+  ≈ 15,000 a litre.
+- **Total price:** a purchase is written down with what the whole batch cost.
+  A price each was kept to two decimal places, so a litre at 395 came back in
+  the costs as 400.
+
 ## 0.0.82
 
 **Česky**

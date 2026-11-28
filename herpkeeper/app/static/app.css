@@ -1245,6 +1245,8 @@ body {
 
 .field-row { display: grid; gap: 0.25rem; }
 .field-row > span { font-size: 0.78rem; color: var(--fg-muted); }
+.litre-amount { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.litre-amount .field { width: auto; }
 .static { padding: 0.5rem 0; }
 
 .gene-rows { display: grid; gap: 0.5rem; margin: 0.75rem 0; }

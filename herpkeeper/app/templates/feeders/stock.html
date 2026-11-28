@@ -40,6 +40,7 @@
       <span class="what">
         <span class="chip small warn-high">{% trans count=batch.age_days %}{{ count }} day old{% pluralize %}{{ count }} days old{% endtrans %}</span>
         {{ local_text(batch.item.name_i18n) }} · <span class="uid">{{ batch.remaining }}</span>
+        {% if batch.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(batch.litres)) }}</span>{% endif %}
       </span>
       <span class="note">{{ _("Feed this batch off before the fresher ones.") }}</span>
     </li>
@@ -83,6 +84,7 @@
       </span>
       <span class="stock-count">
         <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
+        {% if size.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(size.litres)) }}</span>{% endif %}
         {% if size.negative %}
         <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
         {% elif size.low %}
@@ -112,6 +114,24 @@
     </form>
     {% endfor %}
   </details>
+  {% if block.species.kind.value != 'rodent' %}
+  <details class="more">
+    <summary>{{ _("Pieces in a litre") }}</summary>
+    <p class="muted">{{ _("Roughly how many of each size fill a litre, so a purchase or a count can be entered in litres. Correct it to your supplier's litre.") }}</p>
+    {% for size in block.sizes %}
+    <form class="tap-row" method="post" action="{{ path('feeders_per_litre') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="item_id" value="{{ size.item.id }}">
+      <label class="field">
+        <span>{{ local_text(size.item.name_i18n) }} · {{ _("pieces in 1 l") }}</span>
+        <input type="number" name="per_litre" min="1" max="100000" step="1" inputmode="numeric"
+               value="{{ size.item.per_litre if size.item.per_litre is not none else '' }}">
+      </label>
+      <button class="button ghost" type="submit">{{ _("Save") }}</button>
+    </form>
+    {% endfor %}
+  </details>
+  {% endif %}
   {% else %}
   <p class="muted">{{ _("This species has no sizes yet.") }}</p>
   {% endif %}

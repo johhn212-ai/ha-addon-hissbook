@@ -12,6 +12,14 @@
 # unit_weight_g is a rough guide used when a feed is judged against the weight
 # of the animal. min_stock is the count below which the panel calls the stock
 # low; zero means nothing is ever called low.
+#
+# per_litre is roughly how many of a size fill a litre, for the feeders that are
+# bought by volume. The house cricket figures follow what Czech breeders state
+# on their litre packs: adults 2-2.5 cm about 1000 a litre (acheta.cz,
+# farmabusanovice.cz, palacjesteru.hys.cz), mediums about 2000 (palacjesteru:
+# 1800-2000; farmabusanovice: 1250 in half a litre), smalls 4000-7000 and
+# hatchlings 12000-20000. A keeper corrects it to their own supplier; the seed
+# fills it only where nothing is set.
 
 mus_musculus:
 - size_code: pinky
@@ -282,6 +290,7 @@ oryctolagus_cuniculus:
 acheta_domesticus:
 - size_code: micro
   sort_order: 1
+  per_litre: 15000
   age_from_days: 0
   min_stock: 0
   name:
@@ -289,6 +298,7 @@ acheta_domesticus:
     cs: Mikro (čerstvě vylíhlý)
 - size_code: small
   sort_order: 2
+  per_litre: 5000
   min_stock: 0
   length_mm:
   - 5.0
@@ -298,6 +308,7 @@ acheta_domesticus:
     cs: Malý
 - size_code: medium
   sort_order: 3
+  per_litre: 2000
   min_stock: 0
   length_mm:
   - 10.0
@@ -307,6 +318,7 @@ acheta_domesticus:
     cs: Střední
 - size_code: large
   sort_order: 4
+  per_litre: 1000
   age_from_days: 42
   min_stock: 0
   length_mm:
@@ -363,6 +375,7 @@ gryllodes_sigillatus:
 cricket:
 - size_code: small
   sort_order: 1
+  per_litre: 5000
   unit_weight_g: 0.05
   min_stock: 0
   name:
@@ -370,6 +383,7 @@ cricket:
     cs: Malý cvrček
 - size_code: medium
   sort_order: 2
+  per_litre: 2000
   unit_weight_g: 0.15
   min_stock: 0
   name:
@@ -377,6 +391,7 @@ cricket:
     cs: Střední cvrček
 - size_code: adult
   sort_order: 3
+  per_litre: 1000
   unit_weight_g: 0.5
   min_stock: 0
   name:

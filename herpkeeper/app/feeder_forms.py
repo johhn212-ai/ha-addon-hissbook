@@ -11,12 +11,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Final
 
 from starlette.datastructures import FormData
 
 from app.enums import ColonyKind, StockReason
+from app.feeders import MAX_PER_LITRE, pieces_for
 from app.i18n import N_, gettext
 
 MAX_NAME_LENGTH: Final[int] = 64
@@ -24,6 +25,11 @@ MAX_SUPPLIER_LENGTH: Final[int] = 128
 MAX_NOTE_LENGTH: Final[int] = 500
 MAX_COUNT: Final[int] = 100_000
 MAX_THRESHOLD: Final[int] = 100_000
+# Fifty litres of crickets is a wholesale delivery; past that it is a typo.
+MAX_LITRES: Final[Decimal] = Decimal(50)
+# The two ways an amount is entered: counted, or measured by the litre.
+UNIT_PIECES: Final[str] = "pcs"
+UNIT_LITRES: Final[str] = "l"
 # A date typed in by hand is bounded so a slipped year cannot land a litter in
 # the last century or a batch of crickets in the next one.
 EARLIEST: Final[date] = date(2000, 1, 1)
@@ -35,6 +41,17 @@ ERROR_NOT_A_CHOICE: Final[str] = N_("Pick one of the offered values.")
 ERROR_TOO_LONG: Final[str] = N_("Use at most {count} characters.")
 ERROR_COUNT_RANGE: Final[str] = N_("Enter a count between 1 and {count}.")
 ERROR_COUNT_OR_ZERO: Final[str] = N_("Enter a count of zero or more, at most {count}.")
+ERROR_LITRES_RANGE: Final[str] = N_("Enter a volume above zero, at most {count} litres.")
+ERROR_LITRES_OR_ZERO: Final[str] = N_("Enter a volume of zero or more, at most {count} litres.")
+ERROR_NOT_A_VOLUME: Final[str] = N_("Enter a volume in litres, such as 0.5.")
+ERROR_NO_LITRE: Final[str] = N_(
+    "This size has no count per litre yet. Set it on the stock screen, or enter pieces."
+)
+ERROR_LITRES_TOO_FEW: Final[str] = N_("This volume comes to less than one animal of this size.")
+ERROR_LITRES_TOO_MANY: Final[str] = N_("This volume comes to more than {count} animals.")
+ERROR_PER_LITRE: Final[str] = N_(
+    "Enter a count per litre between 1 and {count}, or leave it empty."
+)
 ERROR_PRICE: Final[str] = N_("Enter a price of zero or more.")
 ERROR_FUTURE_DATE: Final[str] = N_("The date cannot be in the future.")
 ERROR_TOO_EARLY: Final[str] = N_("The date is too far in the past to be right.")
@@ -199,10 +216,15 @@ class MovementForm:
 
     item_id: int = 0
     count: int = 0
+    # Set when the amount was entered by the litre: `count` is then still zero
+    # until `resolve_litres` has worked it out from the size's litre, which the
+    # parser cannot see.
+    litres: Decimal | None = None
     day: date | None = None
     reason: StockReason = StockReason.HARVEST
     litter_id: int | None = None
     unit_price: Decimal | None = None
+    price_total: Decimal | None = None
     supplier: str | None = None
     note: str | None = None
     errors: dict[str, str] = field(default_factory=dict)
@@ -211,6 +233,57 @@ class MovementForm:
     def valid(self) -> bool:
         """Whether the form can be saved."""
         return not self.errors
+
+    @property
+    def volume_ml(self) -> int | None:
+        """The volume entered, in whole millilitres, or None for a count."""
+        if self.litres is None:
+            return None
+        return int((self.litres * 1000).to_integral_value(rounding=ROUND_HALF_UP))
+
+    def resolve_litres(self, per_litre: int | None, *, allow_zero: bool = False) -> None:
+        """Turn a volume into the count it is reckoned at, for a size of this litre.
+
+        Called once the size is known. A size nobody has given a litre to has
+        no answer, and the form says so rather than guessing.
+        """
+        if self.litres is None or "count" in self.errors:
+            return
+        if not per_litre:
+            self.errors["count"] = gettext(ERROR_NO_LITRE)
+            return
+        pieces = pieces_for(self.litres, per_litre)
+        if pieces > MAX_COUNT:
+            self.errors["count"] = gettext(ERROR_LITRES_TOO_MANY).format(count=MAX_COUNT)
+            return
+        if pieces < 1 and not (allow_zero and self.litres == 0):
+            self.errors["count"] = gettext(ERROR_LITRES_TOO_FEW)
+            return
+        self.count = pieces
+
+
+def _litres(
+    data: FormData, key: str, errors: dict[str, str], *, allow_zero: bool
+) -> Decimal | None:
+    """Read a volume in litres, a comma or a full stop as the separator."""
+    raw = _text(data, key)
+    if raw is None:
+        errors[key] = gettext(ERROR_REQUIRED)
+        return None
+    try:
+        value = Decimal(raw.replace(",", "."))
+    except InvalidOperation:
+        errors[key] = gettext(ERROR_NOT_A_VOLUME)
+        return None
+    if not value.is_finite():
+        errors[key] = gettext(ERROR_NOT_A_VOLUME)
+        return None
+    floor_ok = value >= 0 if allow_zero else value > 0
+    if not floor_ok or value > MAX_LITRES:
+        template = ERROR_LITRES_OR_ZERO if allow_zero else ERROR_LITRES_RANGE
+        errors[key] = gettext(template).format(count=MAX_LITRES)
+        return None
+    return value
 
 
 def _common_movement(data: FormData, today: date, *, allow_zero: bool) -> MovementForm:
@@ -221,7 +294,16 @@ def _common_movement(data: FormData, today: date, *, allow_zero: bool) -> Moveme
         errors.setdefault("item_id", gettext(ERROR_REQUIRED))
     else:
         form.item_id = item_id
-    form.count = _count(data, "count", errors, allow_zero=allow_zero)
+    # The same field takes either: a count of animals, or a volume when the
+    # keeper picked litres. A form that never says which is a count, as it
+    # always was.
+    unit = _text(data, "unit") or UNIT_PIECES
+    if unit == UNIT_LITRES:
+        form.litres = _litres(data, "count", errors, allow_zero=allow_zero)
+    elif unit == UNIT_PIECES:
+        form.count = _count(data, "count", errors, allow_zero=allow_zero)
+    else:
+        errors["unit"] = gettext(ERROR_NOT_A_CHOICE)
     form.day = _day(data, "day", today, errors)
     form.litter_id = _integer(data, "litter_id", errors)
     form.note = _note(data, "note", errors)
@@ -269,18 +351,37 @@ def parse_purchase_form(data: FormData, today: date) -> MovementForm:
     else:
         form.supplier = supplier
 
-    raw_price = _text(data, "unit_price")
-    if raw_price:
-        try:
-            price = Decimal(raw_price.replace(",", "."))
-        except InvalidOperation:
-            form.errors["unit_price"] = gettext(ERROR_NOT_A_NUMBER)
-        else:
-            if price < 0:
-                form.errors["unit_price"] = gettext(ERROR_PRICE)
-            else:
-                form.unit_price = price
+    form.unit_price = _price(data, "unit_price", form.errors)
+    form.price_total = _price(data, "price_total", form.errors)
     return form
+
+
+def _price(data: FormData, key: str, errors: dict[str, str]) -> Decimal | None:
+    """Read an amount of money, empty meaning not given."""
+    raw = _text(data, key)
+    if not raw:
+        return None
+    try:
+        price = Decimal(raw.replace(",", ".").replace(" ", ""))
+    except InvalidOperation:
+        errors[key] = gettext(ERROR_NOT_A_NUMBER)
+        return None
+    if not price.is_finite() or price < 0:
+        errors[key] = gettext(ERROR_PRICE)
+        return None
+    return price
+
+
+def parse_per_litre_form(data: FormData) -> tuple[int, int | None, dict[str, str]]:
+    """Read the size and how many of it fill a litre; empty clears the figure."""
+    errors: dict[str, str] = {}
+    item_id = _integer(data, "item_id", errors) or 0
+    if not item_id:
+        errors.setdefault("item_id", gettext(ERROR_REQUIRED))
+    value = _integer(data, "per_litre", errors)
+    if value is not None and not (1 <= value <= MAX_PER_LITRE):
+        errors["per_litre"] = gettext(ERROR_PER_LITRE).format(count=MAX_PER_LITRE)
+    return item_id, value, errors
 
 
 def parse_threshold_form(data: FormData) -> tuple[int, int, dict[str, str]]:
@@ -304,8 +405,11 @@ __all__ = [
     "ERROR_UNKNOWN_LITTER",
     "ERROR_UNKNOWN_SIZE",
     "MAX_COUNT",
+    "MAX_LITRES",
     "MAX_NAME_LENGTH",
     "MAX_NOTE_LENGTH",
+    "UNIT_LITRES",
+    "UNIT_PIECES",
     "ColonyForm",
     "LitterForm",
     "MovementForm",
@@ -314,6 +418,7 @@ __all__ = [
     "parse_harvest_form",
     "parse_litter_form",
     "parse_loss_form",
+    "parse_per_litre_form",
     "parse_purchase_form",
     "parse_threshold_form",
 ]

@@ -1,5 +1,22 @@
 # Changelog of the catalogue
 
+## 3.2.0
+
+**Česky**
+
+- Nové pole `per_litre` u velikostí krmného hmyzu: přibližný počet kusů v 1 l.
+  Vyplněno pro cvrčka domácího a obecného cvrčka (dospělí ≈ 1000, střední
+  ≈ 2000, malí ≈ 5000, mikro ≈ 15 000 ks/l) podle údajů českých chovatelů na
+  litrových baleních (acheta.cz, farmabusanovice.cz, palacjesteru.hys.cz).
+
+**English**
+
+- A new `per_litre` field on feeder sizes: roughly how many fill one litre.
+  Given for the house cricket and the generic cricket (adults ≈ 1000, mediums
+  ≈ 2000, smalls ≈ 5000, hatchlings ≈ 15,000 a litre), as Czech breeders state
+  them on their litre packs (acheta.cz, farmabusanovice.cz,
+  palacjesteru.hys.cz).
+
 ## 3.1.2
 
 **Česky**

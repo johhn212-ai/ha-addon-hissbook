@@ -59,6 +59,7 @@
         <td>{{ local_text(size.item.name_i18n) }}</td>
         <td>
           <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
+          {% if size.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(size.litres)) }}</span>{% endif %}
           {% if size.negative %}<span class="chip small warn-high">{{ _("Less than nothing") }}</span>
           {% elif size.low %}<span class="chip small warn-low">{{ _("Running low") }}</span>{% endif %}
         </td>
@@ -154,7 +155,14 @@
           {% if batch.movement.supplier %}<span class="muted">{{ batch.movement.supplier }}</span>{% endif %}
         </td>
         <td>{{ local_text(batch.item.name_i18n) }}</td>
-        <td><span class="uid">{{ batch.remaining }}</span> <span class="muted">{{ _("of %(born)s", born=batch.movement.delta) }}</span></td>
+        <td>
+          <span class="uid">{{ batch.remaining }}</span>
+          {% if batch.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(batch.litres)) }}</span>{% endif %}
+          <span class="muted">
+            {% if batch.bought_litres is not none %}{{ _("of %(volume)s l (≈ %(count)s pcs)", volume=format_decimal(batch.bought_litres), count=batch.movement.delta) }}
+            {% else %}{{ _("of %(born)s", born=batch.movement.delta) }}{% endif %}
+          </span>
+        </td>
         <td>
           {% if batch.stale %}
           <span class="chip small warn-high">{% trans count=batch.age_days %}{{ count }} day old{% pluralize %}{{ count }} days old{% endtrans %}</span>
@@ -170,23 +178,19 @@
   <p class="muted">{{ _("No batch has anything left in it.") }}</p>
   {% endif %}
 
-  <form class="form grid" method="post" action="{{ path('feeders_purchase', colony_id=colony.id) }}">
+  <form class="form grid" method="post" action="{{ path('feeders_purchase', colony_id=colony.id) }}" data-litre-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    {{ feeders.size_field(items, errors, failed_form, 'purchase') }}
-    <label class="field-row">
-      <span>{{ _("How many") }}</span>
-      <input class="field narrow" type="number" name="count" min="1" step="1" required>
-      {{ feeders.field_error(errors, failed_form, 'purchase', 'count') }}
-    </label>
+    {{ feeders.measured_size_field(items, errors, failed_form, 'purchase') }}
+    {{ feeders.amount_field(items, errors, failed_form, 'purchase', _("How much")) }}
     <label class="field-row">
       <span>{{ _("Bought on") }}</span>
       <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
       {{ feeders.field_error(errors, failed_form, 'purchase', 'day') }}
     </label>
     <label class="field-row">
-      <span>{{ _("Price each") }}</span>
-      <input class="field narrow" type="text" name="unit_price" inputmode="decimal">
-      {{ feeders.field_error(errors, failed_form, 'purchase', 'unit_price') }}
+      <span>{{ _("Paid in total") }}</span>
+      <input class="field narrow" type="text" name="price_total" inputmode="decimal">
+      {{ feeders.field_error(errors, failed_form, 'purchase', 'price_total') }}
     </label>
     <label class="field-row">
       <span>{{ _("Supplier") }}</span>
@@ -204,14 +208,10 @@
     <h2>{{ _("Harvest") }}</h2>
     <span class="muted">{{ _("What was sieved out of the bin and is ready to feed with.") }}</span>
   </div>
-  <form class="form grid" method="post" action="{{ path('feeders_harvest', colony_id=colony.id) }}">
+  <form class="form grid" method="post" action="{{ path('feeders_harvest', colony_id=colony.id) }}" data-litre-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    {{ feeders.size_field(items, errors, failed_form, 'harvest') }}
-    <label class="field-row">
-      <span>{{ _("How many") }}</span>
-      <input class="field narrow" type="number" name="count" min="1" step="1" required>
-      {{ feeders.field_error(errors, failed_form, 'harvest', 'count') }}
-    </label>
+    {{ feeders.measured_size_field(items, errors, failed_form, 'harvest') }}
+    {{ feeders.amount_field(items, errors, failed_form, 'harvest', _("How much")) }}
     <label class="field-row">
       <span>{{ _("When") }}</span>
       <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
@@ -231,15 +231,11 @@
     <h2>{{ _("Count what is there") }}</h2>
     <span class="muted">{{ _("The difference between your count and the records is what gets written down.") }}</span>
   </div>
-  <form class="form grid" method="post" action="{{ path('feeders_count', colony_id=colony.id) }}">
+  <form class="form grid" method="post" action="{{ path('feeders_count', colony_id=colony.id) }}" data-litre-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    {{ feeders.size_field(items, errors, failed_form, 'count') }}
+    {{ feeders.measured_size_field(items, errors, failed_form, 'count') }}
     {% if litters %}{{ feeders.litter_field(litters, errors, failed_form, 'count') }}{% endif %}
-    <label class="field-row">
-      <span>{{ _("Counted") }}</span>
-      <input class="field narrow" type="number" name="count" min="0" step="1" required>
-      {{ feeders.field_error(errors, failed_form, 'count', 'count') }}
-    </label>
+    {{ feeders.amount_field(items, errors, failed_form, 'count', _("Counted"), allow_zero=true) }}
     <label class="field-row">
       <span>{{ _("When") }}</span>
       <input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
@@ -254,15 +250,11 @@
     <h2>{{ _("Losses") }}</h2>
     <span class="muted">{{ _("What died and what was put down, kept apart on purpose.") }}</span>
   </div>
-  <form class="form grid" method="post" action="{{ path('feeders_loss', colony_id=colony.id) }}">
+  <form class="form grid" method="post" action="{{ path('feeders_loss', colony_id=colony.id) }}" data-litre-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    {{ feeders.size_field(items, errors, failed_form, 'loss') }}
+    {{ feeders.measured_size_field(items, errors, failed_form, 'loss') }}
     {% if litters %}{{ feeders.litter_field(litters, errors, failed_form, 'loss') }}{% endif %}
-    <label class="field-row">
-      <span>{{ _("How many") }}</span>
-      <input class="field narrow" type="number" name="count" min="1" step="1" required>
-      {{ feeders.field_error(errors, failed_form, 'loss', 'count') }}
-    </label>
+    {{ feeders.amount_field(items, errors, failed_form, 'loss', _("How many"), prefer_litres=false) }}
     <label class="field-row">
       <span>{{ _("What happened") }}</span>
       <select class="field" name="reason">
@@ -292,7 +284,9 @@
         {% set item = items_by_id.get(movement.feeder_item_id) %}
         {% if item %}{{ local_text(item.name_i18n) }}{% endif %}
         <span class="chip small">{{ stock_reason_label(movement.reason) }}</span>
-        {% if movement.unit_price is not none %}<span class="muted">{{ format_money(movement.unit_price) }}</span>{% endif %}
+        {% if movement.volume_ml is not none %}<span class="muted">{{ _("%(count)s l", count=format_decimal(movement.volume_ml / 1000)) }}</span>{% endif %}
+        {% if movement.price_total is not none %}<span class="muted">{{ format_money(movement.price_total) }}</span>
+        {% elif movement.unit_price is not none %}<span class="muted">{{ _("%(price)s each", price=format_money(movement.unit_price)) }}</span>{% endif %}
       </span>
       {% if movement.note %}<span class="note">{{ movement.note }}</span>{% endif %}
       {% if movement.user %}<span class="by">{{ movement.user }}</span>{% endif %}
@@ -303,4 +297,6 @@
   <p class="muted">{{ _("Nothing has been written against this colony yet.") }}</p>
   {% endif %}
 </section>
+
+<script src="{{ static('feeders.js') }}" defer></script>
 {% endblock %}

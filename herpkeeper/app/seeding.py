@@ -50,6 +50,7 @@ from app.enums import (
     SupplementTopic,
     UvbNeed,
 )
+from app.feeders import MAX_PER_LITRE
 from app.models import (
     CatalogIdentity,
     ClimateTarget,
@@ -982,6 +983,16 @@ def _spans(species_code: str, row: dict[str, Any]) -> dict[str, float | None]:
     }
 
 
+def _per_litre(where: str, row: dict[str, Any]) -> int | None:
+    raw = row.get("per_litre")
+    if raw is None:
+        return None
+    if not isinstance(raw, int) or isinstance(raw, bool) or not 1 <= raw <= MAX_PER_LITRE:
+        message = f"The feeder item seed gives {where} a count per litre it cannot read: {raw!r}"
+        raise SeedError(message)
+    return raw
+
+
 def _apply_feeder_items(
     session: Session,
     shipped: _Shipped,
@@ -1020,13 +1031,24 @@ def _apply_feeder_items(
                         species_id=species.id,
                         size_code=row["size_code"],
                         min_stock=int(row.get("min_stock", 0)),
+                        per_litre=_per_litre(key, row),
                         **_shipped(values),
                     ),
                     key,
                 )
                 added += 1
                 continue
-            updated += int(_apply(item, values))
+            changed = _apply(item, values)
+            # How many fill a litre is the keeper's to correct, like the
+            # threshold: their supplier's litre is the one that counts. The
+            # seed fills it only where nothing is set, which is how the sizes
+            # shipped before the column existed get their figure.
+            if item.per_litre is None:
+                seeded = _per_litre(key, row)
+                if seeded is not None:
+                    item.per_litre = seeded
+                    changed = True
+            updated += int(changed)
     session.flush()
     return added, updated
 

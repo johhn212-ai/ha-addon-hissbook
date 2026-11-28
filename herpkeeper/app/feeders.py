@@ -37,7 +37,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from math import ceil
 from typing import Final
 
@@ -73,6 +73,25 @@ BY_HAND: Final[frozenset[StockReason]] = frozenset(
 
 # Losses: the same movement with a different word for it on the screen.
 LOSSES: Final[tuple[StockReason, ...]] = (StockReason.DEATH, StockReason.CULL)
+
+# A litre of the smallest hatchlings is some twenty thousand animals; a figure
+# far past that is a slipped keypress, not a smaller cricket.
+MAX_PER_LITRE: Final[int] = 100_000
+# A litre is shown to the hundredth: ten millilitres of adult crickets is about
+# ten of them, as fine as anyone judges a box by eye.
+LITRE_STEP: Final[Decimal] = Decimal("0.01")
+
+
+def pieces_for(litres: Decimal, per_litre: int) -> int:
+    """Return how many animals a volume is reckoned at, rounded to a whole one."""
+    return int((litres * per_litre).to_integral_value(rounding=ROUND_HALF_UP))
+
+
+def litres_for(count: int, per_litre: int | None) -> Decimal | None:
+    """Return the volume a count is reckoned at, or None for a size not measured so."""
+    if not per_litre or per_litre <= 0:
+        return None
+    return (Decimal(count) / per_litre).quantize(LITRE_STEP, rounding=ROUND_HALF_UP)
 
 
 def at_midday(day: date) -> datetime:
@@ -121,6 +140,13 @@ class SizeStock:
     def negative(self) -> bool:
         """Whether the records say there is less than none, which cannot be."""
         return self.quantity < 0
+
+    @property
+    def litres(self) -> Decimal | None:
+        """Roughly how much of a litre the stock fills, for a size kept by volume."""
+        if self.quantity <= 0:
+            return None
+        return litres_for(self.quantity, self.item.per_litre)
 
     def share(self, scale: int) -> float:
         """How much of the bar the stock fills, from 0 to 1, on a species' scale."""
@@ -196,6 +222,20 @@ class Batch:
     def stale(self) -> bool:
         """Whether what is left of it has been in the box too long."""
         return not self.spent and self.age_days > get_settings().cricket_max_age_days
+
+    @property
+    def litres(self) -> Decimal | None:
+        """Roughly how much of a litre is left of it, for a size kept by volume."""
+        if self.spent:
+            return None
+        return litres_for(self.remaining, self.item.per_litre)
+
+    @property
+    def bought_litres(self) -> Decimal | None:
+        """The volume bought, as written down, or None for a batch bought by count."""
+        if self.movement.volume_ml is None:
+            return None
+        return (Decimal(self.movement.volume_ml) / 1000).quantize(LITRE_STEP)
 
 
 def species(session: Session) -> list[FeederSpecies]:
@@ -480,6 +520,8 @@ def record(
     litter: Litter | None = None,
     ts: datetime | None = None,
     unit_price: Decimal | None = None,
+    price_total: Decimal | None = None,
+    volume_ml: int | None = None,
     supplier: str | None = None,
     user: str | None = None,
     note: str | None = None,
@@ -494,6 +536,8 @@ def record(
         reason=reason,
         ts=ts or datetime.now(UTC),
         unit_price=unit_price,
+        price_total=price_total,
+        volume_ml=volume_ml,
         supplier=(supplier or None),
         user=(user or None),
         note=(note or None),
@@ -606,7 +650,9 @@ def count_litter(
 __all__ = [
     "BY_HAND",
     "KINDS_FOR",
+    "LITRE_STEP",
     "LOSSES",
+    "MAX_PER_LITRE",
     "THRESHOLD_HEADROOM",
     "Batch",
     "LitterStock",
@@ -622,9 +668,11 @@ __all__ = [
     "delete_colony",
     "has_history",
     "items_of",
+    "litres_for",
     "litters_of",
     "movements_of",
     "oldest_live_batch",
+    "pieces_for",
     "record",
     "size_for_age",
     "species",

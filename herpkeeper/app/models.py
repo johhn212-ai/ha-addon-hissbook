@@ -1453,6 +1453,12 @@ class FeederItem(Reference, Base):
     length_to_mm: Mapped[float | None] = mapped_column(nullable=True)
     weight_from_g: Mapped[float | None] = mapped_column(nullable=True)
     weight_to_g: Mapped[float | None] = mapped_column(nullable=True)
+    # Roughly how many of this size fill a litre. Crickets are bought and
+    # judged by the litre, not counted one by one; with this set, a form can
+    # take "half a litre" and the stock can say how much of a box is left.
+    # The stock itself stays a count, because a feed takes three crickets,
+    # not a fraction of a litre. None means the size is only ever counted.
+    per_litre: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class Colony(SyncIdentity, Base):
@@ -1497,6 +1503,15 @@ class StockMovement(SyncIdentity, Base):
     ts: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, default=_now, index=True)
     event_id: Mapped[int | None] = mapped_column(ForeignKey("event.id"), nullable=True)
     unit_price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    # What the whole batch cost. A litre of crickets at 395 is 0.395 a cricket,
+    # which two decimal places cannot hold: stored as a price each it would come
+    # back as 400 for the litre. A total is kept as it was paid; the price each
+    # stays for batches written down that way.
+    price_total: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    # The volume the keeper wrote down, in millilitres, when the movement was
+    # entered by the litre. The delta is the count it was worked out to; this
+    # keeps what was actually bought, whatever a litre is reckoned at later.
+    volume_ml: Mapped[int | None] = mapped_column(Integer, nullable=True)
     supplier: Mapped[str | None] = mapped_column(String(128), nullable=True)
     user: Mapped[str | None] = mapped_column(String(128), nullable=True)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)

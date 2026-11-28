@@ -25,7 +25,7 @@ from datetime import UTC, date, datetime, time
 from decimal import Decimal
 from typing import Any, Final
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.enums import ExpenseCategory, StockReason
@@ -219,6 +219,19 @@ class Ledger:
         return self.revenue - self.costs
 
 
+def purchase_cost(moved: StockMovement) -> Decimal | None:
+    """Return what a bought batch cost, or None when no price was written down.
+
+    The total, where there is one, is what was paid; a price each times the
+    count is the older way, kept for batches entered by the piece.
+    """
+    if moved.price_total is not None:
+        return moved.price_total.quantize(Decimal("0.01"))
+    if moved.unit_price is not None:
+        return (moved.unit_price * abs(moved.delta)).quantize(Decimal("0.01"))
+    return None
+
+
 def ledger(session: Session, season: Season) -> Ledger:
     """Return a season's expenses, feeder purchases and sales."""
     begin, finish = season.instants()
@@ -234,20 +247,21 @@ def ledger(session: Session, season: Season) -> Ledger:
         select(StockMovement)
         .where(
             StockMovement.reason == StockReason.PURCHASE,
-            StockMovement.unit_price.is_not(None),
+            or_(StockMovement.unit_price.is_not(None), StockMovement.price_total.is_not(None)),
             StockMovement.ts >= begin,
             StockMovement.ts < finish,
         )
         .order_by(StockMovement.ts.desc(), StockMovement.id.desc())
     )
     for moved in moves:
-        if moved.unit_price is None:
+        cost = purchase_cost(moved)
+        if cost is None:
             continue
         book.purchases.append(
             FeedPurchase(
                 moved=moved,
                 item=session.get(FeederItem, moved.feeder_item_id),
-                cost=(moved.unit_price * abs(moved.delta)).quantize(Decimal("0.01")),
+                cost=cost,
             )
         )
     closed = session.scalars(
@@ -290,6 +304,7 @@ __all__ = [
     "ledger",
     "parse_season",
     "previous",
+    "purchase_cost",
     "remove_expense",
     "season_of",
     "seasons_on_record",

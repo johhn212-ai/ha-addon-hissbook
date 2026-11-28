@@ -36,3 +36,52 @@
   {{ field_error(errors, failed_form, which, 'litter_id') }}
 </label>
 {% endmacro %}
+
+
+{# The size select with each size's litre on it, so feeders.js can show what a
+   volume comes to; the same figure is in the option's text for a browser
+   without scripts. #}
+{% macro measured_size_field(items, errors, failed_form, which) %}
+<label class="field-row">
+  <span>{{ _("Prey size") }}</span>
+  <select class="field" name="item_id" required data-litre-size>
+    {% for item in items %}
+    <option value="{{ item.id }}"{% if item.per_litre %} data-per-litre="{{ item.per_litre }}"{% endif %}>
+      {{ local_text(item.name_i18n) }}{% if item.per_litre %} · {{ _("1 l ≈ %(count)s pcs", count=format_decimal(item.per_litre)) }}{% endif %}
+    </option>
+    {% endfor %}
+  </select>
+  {{ field_error(errors, failed_form, which, 'item_id') }}
+</label>
+{% endmacro %}
+
+
+{# How much: litres or pieces, picked next to the number. Offered only when a
+   size of the species has a litre; otherwise the field is a plain count. The
+   line under it says what the other unit comes to. #}
+{% macro amount_field(items, errors, failed_form, which, label, allow_zero=false, prefer_litres=true) %}
+{% set measured = items | selectattr('per_litre') | list %}
+<div class="field-row" data-litre-amount>
+  <span>{{ label }}</span>
+  {% if measured %}
+  {% set litres_first = prefer_litres %}
+  <div class="litre-amount">
+    <input class="field narrow" type="number" name="count" inputmode="decimal"
+           min="0" step="{{ 'any' if litres_first else '1' }}" required
+           aria-label="{{ label }}" data-litre-input>
+    <select class="field narrow" name="unit" aria-label="{{ _('Unit') }}" data-litre-unit>
+      <option value="l"{% if litres_first %} selected{% endif %}>{{ _("bought by the litre") if which == 'purchase' else _("litres") }}</option>
+      <option value="pcs"{% if not litres_first %} selected{% endif %}>{{ _("bought by the piece") if which == 'purchase' else _("pieces") }}</option>
+    </select>
+  </div>
+  <output class="muted" data-litre-estimate aria-live="polite"
+          data-pieces-template="{{ _('≈ %(count)s pcs', count='{count}') }}"
+          data-litres-template="{{ _('≈ %(count)s l', count='{count}') }}"
+          data-missing="{{ _('this size has no count per litre') }}"></output>
+  {% else %}
+  <input class="field narrow" type="number" name="count" min="{{ 0 if allow_zero else 1 }}" step="1" required aria-label="{{ label }}">
+  {% endif %}
+  {{ field_error(errors, failed_form, which, 'count') }}
+  {{ field_error(errors, failed_form, which, 'unit') }}
+</div>
+{% endmacro %}
