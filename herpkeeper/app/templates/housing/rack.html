@@ -48,7 +48,7 @@
       <a class="slot {% if slot.occupied %}taken{% endif %}" href="{{ path('housing_enclosure', enclosure_id=slot.enclosure.id) }}">
         <span class="slot-code">{{ slot.code }}</span>
         {% if slot.animal %}
-        <span class="slot-name">{{ slot.animal.name or slot.animal.uid }}</span>
+        <span class="slot-name">{{ slot.names }}</span>
         {% else %}
         <span class="slot-name muted">{{ _("free") }}</span>
         {% endif %}

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.81
+
+**Česky**
+
+- **Víc zvířat v jednom místě:** terárium, želvárium i box v racku ukazují
+  všechny obyvatele, ne jen prvního. Karta místa vypíše každé zvíře zvlášť
+  (s vlastní kontrolou velikosti místa), přehled skříně, výkres i rack
+  vypíšou jména oddělená čárkou.
+
+**English**
+
+- **Several animals in one place:** a terrarium, a tortoise table or a rack box
+  shows everyone living there, not only the first. The place card lists each
+  animal with its own size check; the cabinet overview, the drawings and the
+  rack join the names with commas.
+
 ## 0.0.80
 
 **Česky**

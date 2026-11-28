@@ -153,8 +153,8 @@ def box_rect(
     """Return one rack box as a rectangle."""
     if slot.occupied and slot.animal is not None:
         css = "s-box-warn" if warn else "s-box"
-        label = slot.animal.name or slot.code
-        title = f"{slot.code} · {slot.animal.uid}"
+        label = slot.names or slot.code
+        title = f"{slot.code} · " + ", ".join(animal.uid for animal in slot.residents)
     else:
         css = "s-box-free"
         label = slot.code
@@ -191,7 +191,7 @@ def compartment_rect(
     if rect.rack is not None:
         sub = f"{len(rect.boxes)} / {rect.occupied}"
     elif rect.animal is not None:
-        sub = rect.animal.name or rect.animal.uid
+        sub = rect.names
     if not lettered:
         label = None
         sub = None
@@ -279,6 +279,7 @@ def rack_drawing(view: RackView, enclosure_href: str | None = None) -> Drawing:
                 code=slot.code,
                 enclosure=slot.enclosure,
                 animal=slot.animal,
+                animals=slot.animals,
                 definition=slot.definition,
                 x_mm=offsets[slot.column],
                 y_mm=(slot.shelf - 1) * view.rack.shelf_pitch_mm,

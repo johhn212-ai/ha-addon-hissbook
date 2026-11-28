@@ -206,6 +206,20 @@ class CompartmentRect:
     animal: Animal | None = None
     boxes: list[BoxSlot] = field(default_factory=list)
     reserve_mm: int = 0
+    # Everyone living in the enclosure, ``animal`` being the first of them.
+    animals: tuple[Animal, ...] = ()
+
+    @property
+    def residents(self) -> tuple[Animal, ...]:
+        """Everyone living in this compartment's enclosure, in order of their codes."""
+        if self.animals:
+            return self.animals
+        return (self.animal,) if self.animal is not None else ()
+
+    @property
+    def names(self) -> str:
+        """The names of everyone living here, joined for a label."""
+        return ", ".join(animal.name or animal.uid for animal in self.residents)
 
     @property
     def holds_animals(self) -> bool:
@@ -286,6 +300,7 @@ def elevation(session: Session, cabinet: Cabinet) -> CabinetElevation:
 
         boxes: list[BoxSlot] = []
         animal: Animal | None = None
+        animals: tuple[Animal, ...] = ()
         reserve = 0
         if rack is not None:
             view = rack_view(session, rack)
@@ -299,6 +314,7 @@ def elevation(session: Session, cabinet: Cabinet) -> CabinetElevation:
                             code=slot.code,
                             enclosure=slot.enclosure,
                             animal=slot.animal,
+                            animals=slot.animals,
                             definition=slot.definition,
                             x_mm=absolute_x + slot.x_mm,
                             y_mm=absolute_y + slot.y_mm,
@@ -307,11 +323,14 @@ def elevation(session: Session, cabinet: Cabinet) -> CabinetElevation:
                         )
                     )
         elif enclosure is not None:
-            animal = session.scalar(
-                select(Animal).where(
-                    Animal.enclosure_id == enclosure.id, Animal.deleted_at.is_(None)
+            animals = tuple(
+                session.scalars(
+                    select(Animal)
+                    .where(Animal.enclosure_id == enclosure.id, Animal.deleted_at.is_(None))
+                    .order_by(Animal.uid)
                 )
             )
+            animal = animals[0] if animals else None
 
         rects.append(
             CompartmentRect(
@@ -323,6 +342,7 @@ def elevation(session: Session, cabinet: Cabinet) -> CabinetElevation:
                 enclosure=enclosure,
                 rack=rack,
                 animal=animal,
+                animals=animals,
                 boxes=boxes,
                 reserve_mm=reserve,
             )

@@ -217,11 +217,26 @@ class BoxSlot:
     y_mm: int = 0
     width_mm: int = 0
     height_mm: int = 0
+    # Everyone living in the box, ``animal`` being the first of them. A tub
+    # holding a pair or a group of juveniles is ordinary, so the view keeps all.
+    animals: tuple[Animal, ...] = ()
 
     @property
     def occupied(self) -> bool:
         """Whether an animal lives in this position."""
         return self.animal is not None
+
+    @property
+    def residents(self) -> tuple[Animal, ...]:
+        """Everyone living in this position, in order of their codes."""
+        if self.animals:
+            return self.animals
+        return (self.animal,) if self.animal is not None else ()
+
+    @property
+    def names(self) -> str:
+        """The names of everyone living here, joined for a label."""
+        return ", ".join(animal.name or animal.uid for animal in self.residents)
 
 
 @dataclass(frozen=True)
@@ -270,6 +285,14 @@ def column_offsets_mm(rack: Rack, columns: list[RackColumn]) -> dict[int, int]:
     return offsets
 
 
+def _first(occupants: dict[int, list[Animal]], enclosure: Enclosure | None) -> Animal | None:
+    """Return the first animal living in a box, or nobody."""
+    if enclosure is None:
+        return None
+    living = occupants.get(enclosure.id)
+    return living[0] if living else None
+
+
 def rack_view(session: Session, rack: Rack) -> RackView:
     """Return the rack with its boxes, their occupants and their geometry."""
     columns = load_columns(session, rack)
@@ -277,15 +300,19 @@ def rack_view(session: Session, rack: Rack) -> RackView:
         (enclosure.shelf, enclosure.column): enclosure
         for enclosure in session.scalars(select(Enclosure).where(Enclosure.rack_id == rack.id))
     }
-    occupants: dict[int, Animal] = {}
+    occupants: dict[int, list[Animal]] = {}
     if boxes:
-        statement = select(Animal).where(
-            Animal.enclosure_id.in_([enclosure.id for enclosure in boxes.values()]),
-            Animal.deleted_at.is_(None),
+        statement = (
+            select(Animal)
+            .where(
+                Animal.enclosure_id.in_([enclosure.id for enclosure in boxes.values()]),
+                Animal.deleted_at.is_(None),
+            )
+            .order_by(Animal.uid)
         )
         for animal in session.scalars(statement):
             if animal.enclosure_id is not None:
-                occupants[animal.enclosure_id] = animal
+                occupants.setdefault(animal.enclosure_id, []).append(animal)
 
     offsets = column_offsets_mm(rack, columns)
     by_index = {column.index: column for column in columns}
@@ -307,7 +334,8 @@ def rack_view(session: Session, rack: Rack) -> RackView:
                         else position_code(rack, columns, shelf, column.index)
                     ),
                     enclosure=enclosure,
-                    animal=occupants.get(enclosure.id) if enclosure else None,
+                    animal=_first(occupants, enclosure),
+                    animals=tuple(occupants.get(enclosure.id, ())) if enclosure else (),
                     definition=definition,
                     x_mm=offsets[column.index],
                     y_mm=(shelf - 1) * rack.shelf_pitch_mm,

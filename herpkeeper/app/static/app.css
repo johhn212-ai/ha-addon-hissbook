@@ -1187,6 +1187,10 @@ body {
 
 .occupant-name { font-family: var(--display); font-size: 1.05rem; font-weight: 700; }
 
+/* A terrarium can hold several animals; keep their cards apart. */
+.occupant + .occupant,
+.inline-error + .occupant { margin-top: 0.5rem; }
+
 .morph { font-family: var(--display); margin: 0 0 1rem; font-size: 1.05rem; font-weight: 700; }
 
 .warn {

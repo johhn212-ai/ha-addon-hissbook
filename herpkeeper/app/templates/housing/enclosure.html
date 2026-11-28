@@ -32,9 +32,13 @@
 
 <div class="columns">
   <div class="stack">
-    {% if animal %}
+    {% if residents %}
     <section class="panel">
       <h2>{{ _("Who lives here") }}</h2>
+      {% for resident in residents %}
+      {% set animal = resident.animal %}
+      {% set species = resident.species %}
+      {% set fit = resident.fit %}
       <a class="occupant" href="{{ path('animals_detail', animal_id=animal.id) }}">
         <span class="occupant-name">{{ animal.name or animal.uid }}</span>
         <span class="uid">{{ animal.uid }}</span>
@@ -49,6 +53,7 @@
         <a class="button ghost" href="{{ path('placement_form', animal_id=animal.id) }}">{{ _("Move") }}</a>
       </div>
       {% endif %}
+      {% endfor %}
     </section>
     {% else %}
     <section class="panel">

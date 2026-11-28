@@ -21,7 +21,6 @@ from app.housing import elevation
 from app.i18n import local_today
 from app.importing import HousingDocumentError, apply_housing_file, apply_housing_text
 from app.models import (
-    Animal,
     Cabinet,
     Circuit,
     ClimateTarget,
@@ -200,14 +199,15 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
 
 @router.get("/enclosures/{enclosure_id}", response_class=HTMLResponse, name="housing_enclosure")
 async def housing_enclosure(request: Request, session: SessionDep, enclosure_id: int) -> Response:
-    """Show one box or terrarium: its occupant, its readings and its upkeep."""
+    """Show one box or terrarium: who lives there, its readings and its upkeep."""
     enclosure = session.get(Enclosure, enclosure_id)
     if enclosure is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
 
-    animal = session.scalar(
-        select(Animal).where(Animal.enclosure_id == enclosure.id, Animal.deleted_at.is_(None))
-    )
+    # A terrarium often holds more than one animal: a pair of dragons, two
+    # tortoises, a clutch of juveniles. Everyone living there is listed.
+    animals = placement.occupants(session, enclosure.id)
+    animal = animals[0] if animals else None
     rack = session.get(Rack, enclosure.rack_id) if enclosure.rack_id else None
     compartment = session.scalar(
         select(Compartment).where(Compartment.enclosure_id == enclosure.id)
@@ -249,12 +249,27 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
             floor_width = column.box_width_mm
             floor_depth = column.box_depth_mm
 
+    species_by_id = {
+        species.id: species
+        for species in (session.get(Species, sid) for sid in {a.species_id for a in animals})
+        if species is not None
+    }
+    residents = [
+        {
+            "animal": resident,
+            "species": species_by_id.get(resident.species_id),
+            "fit": placement.judge(session, resident, enclosure),
+        }
+        for resident in animals
+    ]
+
     context = {
         "enclosure": enclosure,
         "floor_area_cm2": area_cm2(floor_width, floor_depth),
         "animal": animal,
-        "fit": placement.judge(session, animal, enclosure) if animal is not None else None,
-        "species": session.get(Species, animal.species_id) if animal is not None else None,
+        "residents": residents,
+        "fit": residents[0]["fit"] if residents else None,
+        "species": species_by_id.get(animal.species_id) if animal is not None else None,
         "rack": rack,
         "cabinet": cabinet,
         "compartment": compartment,

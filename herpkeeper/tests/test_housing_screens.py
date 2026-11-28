@@ -169,6 +169,64 @@ def test_a_box_names_the_animal_that_lives_in_it(build_client: ClientFactory) ->
     assert "1287 cm²" in response.text
 
 
+def _occupy_many(place_code: str, names: list[str]) -> int:
+    """Put several animals into one place and return that place's id."""
+    with session_scope() as session:
+        place = session.scalar(select(Enclosure).where(Enclosure.name == place_code))
+        species = session.scalar(select(Species).order_by(Species.id))
+        assert place is not None
+        assert species is not None
+        for index, name in enumerate(names, start=1):
+            session.add(
+                Animal(
+                    uid=f"PV-90{index:02d}",
+                    name=name,
+                    species_id=species.id,
+                    enclosure_id=place.id,
+                )
+            )
+        return place.id
+
+
+def test_a_terrarium_lists_everyone_who_lives_in_it(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        _build_housing()
+        terrarium_id = _occupy_many("TA", ["Hvězdička", "Kája"])
+
+        response = client.get(f"/housing/enclosures/{terrarium_id}")
+
+    assert response.status_code == HTTPStatus.OK
+    assert response.text.count('class="occupant"') == 2
+    assert "Hvězdička" in response.text
+    assert "Kája" in response.text
+    assert "PV-9001" in response.text
+    assert "PV-9002" in response.text
+
+
+def test_a_cabinet_names_everyone_in_a_terrarium(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        _build_housing()
+        _occupy_many("TA", ["Kulík", "Kulička"])
+        cabinet_id, _rack_id, _terrarium_id = _ids()
+
+        response = client.get(f"/housing/cabinets/{cabinet_id}")
+
+    assert response.status_code == HTTPStatus.OK
+    assert "Kulík, Kulička" in response.text
+
+
+def test_a_rack_box_names_everyone_in_it(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        _build_housing()
+        _occupy_many("RA-1A", ["Mládě A", "Mládě B"])
+        _cabinet_id, rack_id, _terrarium_id = _ids()
+
+        response = client.get(f"/housing/racks/{rack_id}")
+
+    assert response.status_code == HTTPStatus.OK
+    assert "Mládě A, Mládě B" in response.text
+
+
 def test_an_empty_box_says_so(build_client: ClientFactory) -> None:
     with build_client(env=ENGLISH) as client:
         _build_housing()
