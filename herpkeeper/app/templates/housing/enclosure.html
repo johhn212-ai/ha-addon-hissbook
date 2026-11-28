@@ -65,6 +65,12 @@
     <section class="panel">
       <h2>{{ _("Readings") }}</h2>
       {% if readings %}
+      {% set phase = readings[0].phase %}
+      {% if phase == 'day' %}
+      <p class="muted">{{ _("The light is on, so the day range applies.") }}</p>
+      {% elif phase == 'night' %}
+      <p class="muted">{{ _("The light is off, so the night range applies.") }}</p>
+      {% endif %}
       <table class="table">
         <thead>
           <tr>

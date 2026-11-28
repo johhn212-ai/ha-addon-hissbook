@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.0.82
+
+**Česky**
+
+- **Den a noc podle světla:** když je k místu přiřazené světlo, měření se
+  porovnává s denním pásmem, dokud světlo svítí, a s nočním, když je zhasnuté.
+  Večer po zhasnutí tak HerpKeeper upozorní na teplotu, která by ve dne prošla.
+  Bez světla (nebo když ho Home Assistant nezná) platí dál celý rozsah den + noc.
+- **Úprava okruhů:** nová stránka Umístění → Okruhy. Okruh jde přejmenovat,
+  přesunout ke skříni nebo racku, změnit příkon, jistič, bimetal, tepelnou
+  pojistku a poznámku, přidat i odebrat. Popis umístění okruhy jen přidává,
+  takže změny zapojení šly dřív zapsat jen ručně do databáze.
+
+**English**
+
+- **Day and night by the light:** when a light is attached to a place, readings
+  are judged against the day range while it is on and the night range while it
+  is off. Without a light, or one Home Assistant cannot read, the whole day and
+  night range still applies.
+- **Editing circuits:** a new Housing → Circuits page changes a circuit's code,
+  label, kind, cabinet or rack, rated power, breaker, bimetal, thermal fuse and
+  notes, and adds or removes circuits. The housing description only adds, so
+  rewiring could not be recorded before.
+
 ## 0.0.81
 
 **Česky**

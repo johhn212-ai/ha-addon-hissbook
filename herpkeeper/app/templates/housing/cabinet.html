@@ -73,7 +73,10 @@
 
     {% if circuits %}
     <section class="panel">
-      <h2>{{ _("Circuits") }}</h2>
+      <div class="panel-head">
+        <h2>{{ _("Circuits") }}</h2>
+        <a class="link" href="{{ path('circuits_list') }}">{{ _("Change") }}</a>
+      </div>
       <dl class="facts">
         {% for circuit in circuits %}
         <div>
@@ -83,6 +86,7 @@
             {% if circuit.rated_w %}· {{ circuit.rated_w }} W{% endif %}
             {% if circuit.breaker %}· {{ _("breaker") }} {{ circuit.breaker }}{% endif %}
             {% if circuit.bimetal_tenths_c %}· {{ _("bimetal") }} {{ tenths(circuit.bimetal_tenths_c) }} °C{% endif %}
+            {% if circuit.notes %}<span class="muted">· {{ circuit.notes }}</span>{% endif %}
           </dd>
         </div>
         {% endfor %}

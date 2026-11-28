@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Circuits") }} · HerpKeeper{% endblock %}
+
+{% macro circuit_fields(circuit=none) %}
+<label class="field-row">
+  <span>{{ _("Code") }}</span>
+  <input class="field" type="text" name="name" maxlength="32" required value="{{ circuit.name if circuit else '' }}">
+</label>
+<label class="field-row">
+  <span>{{ _("Label") }}</span>
+  <input class="field" type="text" name="label" maxlength="64" value="{{ (circuit.label or '') if circuit else '' }}">
+</label>
+<label class="field-row">
+  <span>{{ _("What it feeds") }}</span>
+  <select class="field" name="kind">
+    {% for kind in kinds %}
+    <option value="{{ kind.value }}" {% if circuit and kind == circuit.kind %}selected{% endif %}>{{ circuit_kind_label(kind) }}</option>
+    {% endfor %}
+  </select>
+</label>
+<label class="field-row">
+  <span>{{ _("Where") }}</span>
+  <select class="field" name="where">
+    <option value="">—</option>
+    {% for cabinet in cabinets %}
+    <option value="cabinet:{{ cabinet.id }}" {% if circuit and circuit.cabinet_id == cabinet.id %}selected{% endif %}>{{ cabinet.label or cabinet.name }}</option>
+    {% endfor %}
+    {% for rack in racks %}
+    <option value="rack:{{ rack.id }}" {% if circuit and circuit.rack_id == rack.id %}selected{% endif %}>{{ rack.label or rack.name }}</option>
+    {% endfor %}
+  </select>
+</label>
+<label class="field-row">
+  <span>{{ _("Rated power in W") }}</span>
+  <input class="field" type="number" name="rated_w" inputmode="numeric" min="1" max="10000" value="{{ (circuit.rated_w or '') if circuit else '' }}">
+</label>
+<label class="field-row">
+  <span>{{ _("Breaker") }}</span>
+  <input class="field" type="text" name="breaker" maxlength="32" value="{{ (circuit.breaker or '') if circuit else '' }}">
+</label>
+<label class="field-row">
+  <span>{{ _("Bimetal in °C") }}</span>
+  <input class="field" type="text" name="bimetal_c" inputmode="decimal" maxlength="6" value="{{ tenths(circuit.bimetal_tenths_c) if circuit and circuit.bimetal_tenths_c else '' }}">
+</label>
+<label class="field-row">
+  <span>{{ _("Thermal fuse in °C") }}</span>
+  <input class="field" type="text" name="thermal_fuse_c" inputmode="decimal" maxlength="6" value="{{ tenths(circuit.thermal_fuse_tenths_c) if circuit and circuit.thermal_fuse_tenths_c else '' }}">
+</label>
+<label class="field-row">
+  <span>{{ _("Notes") }}</span>
+  <textarea class="field" name="notes" rows="2" maxlength="2000">{{ (circuit.notes or '') if circuit else '' }}</textarea>
+</label>
+{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('housing_list') }}">{{ _("Housing") }}</a></p>
+    <h1>{{ _("Circuits") }}</h1>
+    <p class="subtitle muted">{{ _("What feeds each place and what protects it. Change it here when the wiring changes; the housing description only ever adds.") }}</p>
+  </div>
+</div>
+
+{% if changed %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure == 'name' %}{{ _("A code is needed, up to 32 characters.") }}
+    {% elif failure == 'taken' %}{{ _("Another circuit already has that code.") }}
+    {% elif failure == 'kind' %}{{ _("Pick what the circuit feeds.") }}
+    {% elif failure == 'watts' %}{{ _("Power is whole watts between 1 and 10000, or nothing.") }}
+    {% elif failure == 'temperature' %}{{ _("A cut-out temperature is between 20 and 250 °C, or nothing.") }}
+    {% elif failure == 'where' %}{{ _("Pick a cabinet or a rack, or nothing.") }}
+    {% else %}{{ _("The change could not be saved.") }}{% endif %}
+  </span>
+</div>
+{% endif %}
+
+{% for circuit in circuits %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ circuit.label or circuit.name }} <span class="uid muted">{{ circuit.name }}</span></h2>
+    <form method="post" action="{{ path('circuit_delete', circuit_id=circuit.id) }}"
+          onsubmit='return confirm({{ _("Remove this circuit?") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="link danger" type="submit">{{ _("Remove") }}</button>
+    </form>
+  </div>
+  <form class="grid" method="post" action="{{ path('circuit_save', circuit_id=circuit.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ circuit_fields(circuit) }}
+    <button class="button ghost add" type="submit">{{ _("Save") }}</button>
+  </form>
+</section>
+{% else %}
+<section class="panel"><p class="muted">{{ _("No circuits on record yet.") }}</p></section>
+{% endfor %}
+
+<section class="panel">
+  <h2>{{ _("Add a circuit") }}</h2>
+  <form class="grid" method="post" action="{{ path('circuit_add') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ circuit_fields() }}
+    <button class="button ghost add" type="submit">{{ _("Add") }}</button>
+  </form>
+</section>
+{% endblock %}

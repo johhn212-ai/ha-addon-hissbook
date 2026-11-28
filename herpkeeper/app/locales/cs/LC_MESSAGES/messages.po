@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 13:51+0100\n"
+"POT-Creation-Date: 2026-11-28 20:00+0000\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -4186,6 +4186,61 @@ msgstr "Výška v mm"
 msgid "Add compartment"
 msgstr "Přidat přihrádku"
 
+msgid "What it feeds"
+msgstr "Co napájí"
+
+msgid "Where"
+msgstr "Kde"
+
+msgid "Rated power in W"
+msgstr "Jmenovitý příkon ve W"
+
+msgid "Breaker"
+msgstr "Jistič"
+
+msgid "Bimetal in °C"
+msgstr "Bimetal v °C"
+
+msgid "Thermal fuse in °C"
+msgstr "Tepelná pojistka v °C"
+
+msgid ""
+"What feeds each place and what protects it. Change it here when the "
+"wiring changes; the housing description only ever adds."
+msgstr ""
+"Co napájí jednotlivá místa a co je jistí. Když se změní zapojení, uprav "
+"to tady – popis umístění umí jen přidávat."
+
+msgid "A code is needed, up to 32 characters."
+msgstr "Je potřeba kód, nejvýš 32 znaků."
+
+msgid "Another circuit already has that code."
+msgstr "Tenhle kód už má jiný okruh."
+
+msgid "Pick what the circuit feeds."
+msgstr "Vyber, co okruh napájí."
+
+msgid "Power is whole watts between 1 and 10000, or nothing."
+msgstr "Příkon se zadává v celých wattech od 1 do 10000, nebo vůbec."
+
+msgid "A cut-out temperature is between 20 and 250 °C, or nothing."
+msgstr "Vypínací teplota je mezi 20 a 250 °C, nebo žádná."
+
+msgid "Pick a cabinet or a rack, or nothing."
+msgstr "Vyber skříň nebo rack, nebo nic."
+
+msgid "Remove this circuit?"
+msgstr "Odebrat tento okruh?"
+
+msgid "No circuits on record yet."
+msgstr "Zatím tu nejsou žádné okruhy."
+
+msgid "Add a circuit"
+msgstr "Přidat okruh"
+
+msgid "Add"
+msgstr "Přidat"
+
 msgid "A name is needed, without slashes, up to 64 characters."
 msgstr "Název je povinný, bez lomítek, nejvýše 64 znaků."
 
@@ -4347,6 +4402,12 @@ msgstr "Nikdo. Zvíře sem umístíš z jeho karty."
 
 msgid "Readings"
 msgstr "Měření"
+
+msgid "The light is on, so the day range applies."
+msgstr "Světlo svítí, platí denní pásmo."
+
+msgid "The light is off, so the night range applies."
+msgstr "Světlo nesvítí, platí noční pásmo."
 
 msgid "What"
 msgstr "Co"
@@ -5832,3 +5893,4 @@ msgid ""
 msgstr ""
 "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak "
 "často je potřeba se o ně postarat."
+

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.79\n"
+"Project-Id-Version: HerpKeeper 0.0.82\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 13:51+0100\n"
+"POT-Creation-Date: 2026-11-28 20:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3917,6 +3917,59 @@ msgstr ""
 msgid "Add compartment"
 msgstr ""
 
+msgid "What it feeds"
+msgstr ""
+
+msgid "Where"
+msgstr ""
+
+msgid "Rated power in W"
+msgstr ""
+
+msgid "Breaker"
+msgstr ""
+
+msgid "Bimetal in °C"
+msgstr ""
+
+msgid "Thermal fuse in °C"
+msgstr ""
+
+msgid ""
+"What feeds each place and what protects it. Change it here when the "
+"wiring changes; the housing description only ever adds."
+msgstr ""
+
+msgid "A code is needed, up to 32 characters."
+msgstr ""
+
+msgid "Another circuit already has that code."
+msgstr ""
+
+msgid "Pick what the circuit feeds."
+msgstr ""
+
+msgid "Power is whole watts between 1 and 10000, or nothing."
+msgstr ""
+
+msgid "A cut-out temperature is between 20 and 250 °C, or nothing."
+msgstr ""
+
+msgid "Pick a cabinet or a rack, or nothing."
+msgstr ""
+
+msgid "Remove this circuit?"
+msgstr ""
+
+msgid "No circuits on record yet."
+msgstr ""
+
+msgid "Add a circuit"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
 msgid "A name is needed, without slashes, up to 64 characters."
 msgstr ""
 
@@ -4067,6 +4120,12 @@ msgid "Nobody. Put an animal here from its own page."
 msgstr ""
 
 msgid "Readings"
+msgstr ""
+
+msgid "The light is on, so the day range applies."
+msgstr ""
+
+msgid "The light is off, so the night range applies."
 msgstr ""
 
 msgid "What"

@@ -1,8 +1,10 @@
 """What a place should read, next to what it does read.
 
-The judgement is deliberately narrow: a reading is wrong only when it is
-outside everything the place should ever read. Deciding that half past eight in
-the evening counts as night would be inventing a rule the keeper never gave.
+The judgement is deliberately narrow: without a light, a reading is wrong only
+when it is outside everything the place should ever read. Deciding that half
+past eight in the evening counts as night would be inventing a rule the keeper
+never gave. The place's own light is a rule the keeper did give: on is day,
+off is night.
 """
 
 from __future__ import annotations
@@ -123,6 +125,77 @@ def test_a_reading_between_the_night_and_the_day_range_is_not_judged(
     )
 
     assert rows[0].verdict == "ok"
+
+
+def _lit(seeded_session: Session, light: str, warm: str) -> list[Any]:
+    place = _place(seeded_session)
+    _target(
+        seeded_session,
+        place,
+        day_min_tenths=310,
+        day_max_tenths=325,
+        night_min_tenths=240,
+        night_max_tenths=260,
+    )
+    return readings_for(
+        seeded_session,
+        place,
+        {
+            EntityRole.TEMP_WARM: _entity(EntityRole.TEMP_WARM, "sensor.warm"),
+            EntityRole.LIGHT: _entity(EntityRole.LIGHT, "light.led"),
+        },
+        client=Fixed({"sensor.warm": warm, "light.led": light}),
+    )
+
+
+def test_with_the_light_on_the_day_range_applies(seeded_session: Session) -> None:
+    rows = _lit(seeded_session, "on", "28.0")
+    warm = next(row for row in rows if row.role is EntityRole.TEMP_WARM)
+
+    assert warm.phase == "day"
+    assert warm.bounds == (310, 325)
+    assert warm.verdict == "low"
+
+
+def test_with_the_light_off_the_night_range_applies(seeded_session: Session) -> None:
+    rows = _lit(seeded_session, "off", "28.0")
+    warm = next(row for row in rows if row.role is EntityRole.TEMP_WARM)
+
+    assert warm.phase == "night"
+    assert warm.bounds == (240, 260)
+    assert warm.verdict == "high"
+
+
+def test_a_light_home_assistant_cannot_read_falls_back_to_the_widest_range(
+    seeded_session: Session,
+) -> None:
+    rows = _lit(seeded_session, "unavailable", "28.0")
+    warm = next(row for row in rows if row.role is EntityRole.TEMP_WARM)
+
+    assert warm.phase is None
+    assert warm.bounds == (240, 325)
+    assert warm.verdict == "ok"
+
+
+def test_a_missing_night_range_keeps_the_widest_range_at_night(
+    seeded_session: Session,
+) -> None:
+    place = _place(seeded_session)
+    _target(seeded_session, place, day_min_tenths=310, day_max_tenths=325)
+
+    rows = readings_for(
+        seeded_session,
+        place,
+        {
+            EntityRole.TEMP_WARM: _entity(EntityRole.TEMP_WARM, "sensor.warm"),
+            EntityRole.LIGHT: _entity(EntityRole.LIGHT, "light.led"),
+        },
+        client=Fixed({"sensor.warm": "33.0", "light.led": "off"}),
+    )
+    warm = next(row for row in rows if row.role is EntityRole.TEMP_WARM)
+
+    assert warm.bounds == (310, 325)
+    assert warm.verdict == "high"
 
 
 def test_a_reading_above_everything_is_too_high(seeded_session: Session) -> None:

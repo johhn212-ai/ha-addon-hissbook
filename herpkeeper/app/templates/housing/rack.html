@@ -99,7 +99,10 @@
   <div class="stack">
     {% if circuits %}
     <section class="panel">
-      <h2>{{ _("Circuits") }}</h2>
+      <div class="panel-head">
+        <h2>{{ _("Circuits") }}</h2>
+        <a class="link" href="{{ path('circuits_list') }}">{{ _("Change") }}</a>
+      </div>
       <dl class="facts">
         {% for circuit in circuits %}
         <div>

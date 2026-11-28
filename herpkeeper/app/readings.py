@@ -4,16 +4,19 @@ Targets are stored in whole tenths and entities answer with whatever string
 Home Assistant holds, so the comparison happens in one place rather than in
 every template that shows a temperature.
 
-Day and night ranges are both kept, and nothing here decides which one applies:
-that would mean inventing a boundary between day and night that no keeper
-agreed to. A reading counts as out of range only when it is outside everything
-the place should ever read, which is a fact rather than an opinion.
+Day and night ranges are both kept. Which one applies is not guessed from the
+clock: that would invent a boundary no keeper agreed to. The boundary the
+keeper did agree to is the place's own light. When a light entity reaches the
+place and Home Assistant says it is on, the day range applies; off, the night
+range. Without a light, or with one Home Assistant cannot read, a reading
+counts as out of range only when it is outside everything the place should
+ever read, which is a fact rather than an opinion.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Final
+from typing import Final, Literal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -35,6 +38,32 @@ MEASURED: Final[frozenset[EntityRole]] = frozenset(
 )
 
 
+Phase = Literal["day", "night"]
+
+# What a light entity reads when it is lit and when it is dark. Anything else
+# (unavailable, unknown, a dimmer's odd state) says nothing about the time.
+LIGHT_ON: Final[frozenset[str]] = frozenset({"on"})
+LIGHT_OFF: Final[frozenset[str]] = frozenset({"off"})
+
+
+def phase_of(
+    entities: dict[EntityRole, ResolvedEntity], states: dict[str, EntityState]
+) -> Phase | None:
+    """Return whether it is day or night in a place, going by its own light."""
+    light = entities.get(EntityRole.LIGHT)
+    if light is None:
+        return None
+    state = states.get(light.entity_id)
+    if state is None or not state.known:
+        return None
+    value = state.state.strip().lower()
+    if value in LIGHT_ON:
+        return "day"
+    if value in LIGHT_OFF:
+        return "night"
+    return None
+
+
 @dataclass(frozen=True)
 class Reading:
     """One entity, what it reads, and whether that is where it should be."""
@@ -43,6 +72,7 @@ class Reading:
     entity: ResolvedEntity
     state: EntityState | None
     target: ClimateTarget | None = None
+    phase: Phase | None = None
 
     @property
     def known(self) -> bool:
@@ -56,9 +86,22 @@ class Reading:
 
     @property
     def bounds(self) -> tuple[int | None, int | None]:
-        """The widest range this place should ever read, in whole tenths."""
+        """The range that applies now, in whole tenths.
+
+        The day or the night range when the place's light says which it is and
+        that range has a figure; otherwise the widest range the place should
+        ever read.
+        """
         if self.target is None:
             return None, None
+        if self.phase == "day":
+            day = (self.target.day_min_tenths, self.target.day_max_tenths)
+            if day != (None, None):
+                return day
+        if self.phase == "night":
+            night = (self.target.night_min_tenths, self.target.night_max_tenths)
+            if night != (None, None):
+                return night
         lows = [
             value
             for value in (self.target.day_min_tenths, self.target.night_min_tenths)
@@ -122,12 +165,14 @@ def readings_for(
     source = client or get_client()
     states = source.states([entity.entity_id for entity in entities.values()])
     targets = targets_for(session, enclosure)
+    phase = phase_of(entities, states)
     return [
         Reading(
             role=role,
             entity=entity,
             state=states.get(entity.entity_id),
             target=targets.get(role),
+            phase=phase,
         )
         for role, entity in entities.items()
     ]
