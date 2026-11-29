@@ -213,8 +213,19 @@
         <span>{% if chelonian %}{{ _("Carapace length in millimetres") }}{% else %}{{ _("Length in millimetres") }}{% endif %}</span>
         <input type="number" name="mm" inputmode="numeric" min="1" max="10000" required>
       </label>
-      {# A tortoise is measured along the shell, anything else nose to tail. #}
-      <input type="hidden" name="measure" value="{{ 'scl' if chelonian else 'total' }}">
+      {# A tortoise is measured along the shell, a lizard often snout to vent,
+         anything else nose to tail. Which one is always said, so a total
+         length and an SVL never land on one curve unannounced. #}
+      <label class="field">
+        <span>{{ _("Measured as") }}</span>
+        <select name="measure">
+          {% for kind in length_measures %}
+          {% if kind.value != 'scl' or chelonian %}
+          <option value="{{ kind.value }}"{% if (chelonian and kind.value == 'scl') or (not chelonian and kind.value == 'total') %} selected{% endif %}>{{ length_measure_label(kind) }}</option>
+          {% endif %}
+          {% endfor %}
+        </select>
+      </label>
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
 

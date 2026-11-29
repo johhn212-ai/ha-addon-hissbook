@@ -393,6 +393,10 @@ class LengthMeasure(StrEnum):
 
     TOTAL = "total"
     STRAIGHT_CARAPACE = "scl"
+    # Snout to vent: what a lizard is measured by, because a tail can be lost
+    # and grows back shorter.
+    SNOUT_VENT = "svl"
+    OTHER = "other"
 
 
 class SupplementKind(StrEnum):

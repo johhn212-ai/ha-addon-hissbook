@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.85
+
+**Česky**
+
+- **Délka těla (SVL):** u délky jde zvolit, jak se měřilo – celková délka,
+  délka těla od čenichu ke kloace (SVL), u želv délka krunýře, nebo jiná.
+  Velikost místa se dál počítá jen z celkové délky nebo krunýře; SVL ani
+  „jiná“ ji nezmenší.
+
+**English**
+
+- **Snout-vent length:** a length says how it was measured – total length,
+  snout-vent length (SVL), carapace length for chelonians, or other. The size
+  of a place is still worked out only from a total or carapace length, so an
+  SVL never shrinks it.
+
 ## 0.0.84
 
 **Česky**

@@ -382,3 +382,31 @@ def test_the_ball_python_bands_land_where_the_seed_says(
 
     assert rule is not None
     assert rule.code == expected
+
+
+def test_a_snout_vent_length_never_sizes_a_place(seeded_session: Session) -> None:
+    animal = _animal(seeded_session)
+    _measure(seeded_session, animal, 900, at=datetime(2026, 9, 1, tzinfo=UTC))
+    for measure in ("svl", "other"):
+        seeded_session.add(
+            Event(
+                animal_id=animal.id,
+                type=EventType.LENGTH,
+                ts=NOW,
+                payload={"mm": 300, "measure": measure},
+            )
+        )
+    seeded_session.flush()
+
+    assert placement.latest_length_mm(seeded_session, animal.id) == 900
+
+
+def test_a_length_measured_snout_to_vent_is_accepted_and_named() -> None:
+    from app.events import validate_payload
+    from app.labels import length_measure_label
+
+    assert validate_payload(EventType.LENGTH, {"mm": "120", "measure": "svl"}) == {
+        "mm": 120,
+        "measure": "svl",
+    }
+    assert length_measure_label("svl") == "snout-vent length"

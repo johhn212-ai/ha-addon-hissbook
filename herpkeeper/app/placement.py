@@ -27,7 +27,7 @@ from typing import Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.enums import EventType, PlacementReason
+from app.enums import EventType, LengthMeasure, PlacementReason
 from app.models import Animal, Enclosure, Event, HousingRule, Placement, Rack, RackColumn
 from app.racks import load_columns
 
@@ -156,9 +156,29 @@ def latest_weight_g(session: Session, animal_id: int) -> int | None:
     return _latest(session, animal_id, EventType.WEIGHT, "grams")
 
 
+# The lengths a housing rule is written in: the whole animal, or a shell. A
+# snout-vent length leaves the tail out and "other" is whatever the keeper
+# meant, so neither may size a place.
+_SIZING_MEASURES: frozenset[str] = frozenset(
+    {LengthMeasure.TOTAL.value, LengthMeasure.STRAIGHT_CARAPACE.value}
+)
+
+
 def latest_length_mm(session: Session, animal_id: int) -> int | None:
-    """Return the last length written down for an animal."""
-    return _latest(session, animal_id, EventType.LENGTH, "mm")
+    """Return the last length written down for an animal that can size its place."""
+    for event in session.scalars(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == EventType.LENGTH)
+        .order_by(Event.ts.desc(), Event.id.desc())
+    ):
+        if str(event.payload.get("measure", LengthMeasure.TOTAL.value)) not in _SIZING_MEASURES:
+            continue
+        value = event.payload.get("mm")
+        try:
+            return int(value)  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            continue
+    return None
 
 
 def _covers(rule: HousingRule, weight_g: int | None, length_mm: int | None) -> bool:

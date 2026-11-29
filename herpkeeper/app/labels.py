@@ -258,6 +258,8 @@ _PREY_STATE: Final[dict[PreyState, str]] = {
 _LENGTH_MEASURE: Final[dict[LengthMeasure, str]] = {
     LengthMeasure.TOTAL: N_("total length"),
     LengthMeasure.STRAIGHT_CARAPACE: N_("straight carapace length"),
+    LengthMeasure.SNOUT_VENT: N_("snout-vent length"),
+    LengthMeasure.OTHER: N_("other length"),
 }
 
 _SUPPLEMENT_KIND: Final[dict[SupplementKind, str]] = {
