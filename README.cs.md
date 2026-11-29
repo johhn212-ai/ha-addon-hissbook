@@ -9,13 +9,16 @@ Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských pr
 ## Co umí
 
 - **Zvířata:** druh, pohlaví, datum líhnutí, původ, genetika vizuál / het / possible het a čitelný název morfu, rodokmen na tři generace, fotky a doklady.
-- **Rychlé záznamy z mobilu:** krmení (předvyplněné podle posledního podání), odmítnutí, svlékání, váhy, délky, poznámky; vrácení během pár vteřin; QR štítky na boxech.
+- **Rychlé záznamy z mobilu:** krmení (předvyplněné podle posledního podání), odmítnutí, nabídnuto s ranním potvrzením a částečným snědením, skupinové krmení terária nebo racku, svlékání s modrou fází a neúplným svlekem, váhy, délky (i SVL), poznámky; vrácení během pár vteřin.
+- **Štítky NFC a QR přes Home Assistant:** sken samolepky nebo QR kódu fotoaparátem na Androidu i iPhonu otevře na telefonu, který skenoval, rychlé akce pro zvíře nebo místo.
+- **Zdraví:** zdravotní případy s průběhem, léčebný plán s připomínkami dávek, karantény, karta zvířete v PDF pro veterináře.
 - **Umístění v měřítku:** skříně s přihrádkami, racky jako mřížka van, průvodce, který skříň, rack nebo terárium založí z pár rozměrů, kontrola velikosti místa podle potřeb druhu.
-- **Chov:** páry, ovulace, pre-lay svlek, snůšky, odpočet inkubace, založení mláďat i s rodiči.
+- **Chov:** páry, ovulace, pre-lay svlek, snůšky, vyřazená vejce, fotky snůšky, odpočet inkubace s upozorněním 7 a 2 dny předem, založení mláďat i s rodiči.
 - **Genetický kalkulátor:** očekávaní potomci z vlastních zvířat přes 217 genů krajty královské a jejich alelické komplexy, s tím, co chovatelé a studie hlásí u každého genotypu (letální, vady, wobble, plodnost), a odkud to je. Každý gen má kartu s komplexem, liniemi, dalšími jmény a zdroji. Formulář zvířete najde gen podle kteréhokoli jména, pod kterým se prodává.
 - **Krmné chovy:** mastomys po vrzích podle věku, šváb dubia, sklad cvrčků; krmení odečítá zásobu; plán krmiva na dva týdny s výpadky.
 - **Katalog:** 45 druhů včetně drobných savců chovaných v kleci s chovatelskou příručkou, cílovým klimatem a jídelníčkem, 81 rostlin s hodnocením podle druhu, podestýlky; každý údaj ověřený ze dvou zdrojů, fotky s licencemi. Katalog je samostatný verzovaný celek v [`herpkeeper/catalogue`](herpkeeper/catalogue/README.md), takže ho mohou použít i jiné aplikace.
-- **Připomínky:** krmení, vážení, údržba, líhnutí, nízká zásoba i vlastní, jako notifikace Home Assistantu.
+- **Údržba a technika:** díly se značkou, modelem, příkonem, zárukou a náhradními kusy, celkové čištění s intervalem.
+- **Připomínky:** krmení, vážení, údržba, líhnutí, konec karantény, dávky léků, nepotvrzené krmení, nízká zásoba i vlastní, jako notifikace Home Assistantu.
 - **Prodej a hospodaření:** nabídky, rezervace se zálohou, inzerát ze záznamů, certifikát původu v PDF, příjmy proti výdajům za chovnou sezónu.
 - **Tvoje data:** noční zálohy na NAS a export všech tabulek do CSV a JSON.
 - **Propojení s Home Assistantem:** zobrazí senzory boxů na kartách i na přehledu, publikuje vlastní entity zpět do Home Assistantu.

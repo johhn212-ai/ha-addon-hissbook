@@ -2827,6 +2827,7 @@ details.case h3 { margin-block: 0.8rem 0.3rem; }
 .mix-5 { stroke: var(--fg-muted); color: var(--fg-muted); }
 
 /* Tags for Home Assistant: the id under a label, and the latest scan. */
-.tag-tools { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; font-size: 0.8rem; margin-top: 0.3rem; }
+.label:has(.tag-tools) { flex-wrap: wrap; }
+.tag-tools { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; font-size: 0.8rem; }
 .tag-id { font-family: var(--mono); font-size: 0.7rem; overflow-wrap: anywhere; }
 .scanned { justify-content: space-between; margin-bottom: var(--gap); }

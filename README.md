@@ -9,13 +9,16 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 ## What it does
 
 - **Animals:** species, sex, hatch date, origin, genetics with visual / het / possible het and a readable morph name, a three-generation pedigree, photos and documents.
-- **Quick logging from a phone:** feeding (offered the way it was offered last time), refusals, sheds, weights, lengths, notes; undo within seconds; QR labels on enclosures.
+- **Quick logging from a phone:** feeding (offered the way it was offered last time), refusals, prey left in to confirm in the morning and partly eaten, a whole terrarium or rack fed at once, sheds with the blue phase and where a shed stuck, weights, lengths (snout-vent too), notes; undo within seconds.
+- **NFC and QR tags through Home Assistant:** a sticker or a QR code scanned by the companion app on Android or iPhone opens quick actions for that animal or place on the phone that scanned.
+- **Health:** cases followed to their end, medication courses with reminders for each dose, quarantines, and the whole record as a PDF for the vet.
 - **Housing drawn to scale:** cabinets with their compartments, racks as grids of tubs, a guide that builds a cabinet, a rack or a terrarium from a few measurements, placement checks against the size the species needs.
-- **Breeding:** pairings, ovulation, pre-lay shed, clutches, incubation countdown, hatchlings created with their parents.
+- **Breeding:** pairings, ovulation, pre-lay shed, clutches, eggs taken out with the reason, clutch photos, incubation countdown with warnings a week and two days ahead, hatchlings created with their parents.
 - **Genetics calculator:** expected offspring from your own animals over 217 ball python genes and their allelic complexes, with what breeders and studies report about each genotype (lethal, defects, wobble, fertility) and where it was read. Every gene has a card with its complex, lines, other names and sources, and the animal form finds a gene by any name it is sold under.
 - **Feeder colonies:** multimammate mice by litter age, dubia roaches, stored crickets; feeding takes from the stock; a two-week feed plan with shortfalls.
 - **Catalogue:** 45 species, small caged mammals among them, with care sheets, climate targets and diets, 81 plants rated per species, substrates; every fact checked against two sources, photos with their licences. The catalogue is a versioned package of its own in [`herpkeeper/catalogue`](herpkeeper/catalogue/README.md), so other apps can use it too.
-- **Reminders:** feeding, weighing, upkeep, hatching, low stock and your own, as Home Assistant notifications.
+- **Upkeep:** parts with brand, model, power, warranty and spares on the shelf; thorough cleaning on an interval.
+- **Reminders:** feeding, weighing, upkeep, hatching, the end of a quarantine, doses due, feeds to confirm, low stock and your own, as Home Assistant notifications.
 - **Sales and money:** offers, reservations with deposits, adverts written from the records, a certificate of origin as PDF, income against costs per breeding season.
 - **Your data:** nightly backups to a NAS and an export of every table as CSV and JSON.
 - **Home Assistant integration:** shows enclosure sensors on the boxes and the overview; publishes its own entities back to Home Assistant.

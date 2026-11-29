@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.96
+
+**Česky**
+
+- Arch štítků pro Home Assistant: ID štítku a tlačítka jsou na vlastním
+  řádku pod etiketou, takže se nemačká jméno zvířete.
+- README: popis nových funkcí 0.0.85–0.0.95.
+
+**English**
+
+- Home Assistant label sheet: the tag ID and its buttons sit on a line of
+  their own under the label.
+- README: the features of 0.0.85–0.0.95.
+
 ## 0.0.95
 
 **Česky**
