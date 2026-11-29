@@ -93,6 +93,9 @@ _SYNCED: Final[tuple[str, ...]] = (
     # A shipped row the keeper took away stays away on every device.
     "seed_dismissal",
     "stock_movement",
+    "wishlist_gene",
+    "wishlist_item",
+    "wishlist_pairing",
 )
 _LOCAL_ONLY: Final[tuple[str, ...]] = (
     "backup_run",

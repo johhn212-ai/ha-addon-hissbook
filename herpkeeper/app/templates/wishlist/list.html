@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Plans") }} · HerpKeeper{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Plans") }}</h1>
+    <p class="subtitle">{{ _("Animals to buy or keep back, pairing ideas, offers passed over and things to get. None of it counts as an animal.") }}</p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('wishlist_new') }}">{{ _("New plan") }}</a>
+  </div>
+</div>
+
+{% if imported %}<div class="inline-error ok" role="status"><span>{% trans count=imported|int %}{{ count }} plan added.{% pluralize %}{{ count }} plans added.{% endtrans %}</span></div>{% endif %}
+{% if import_error %}<div class="inline-error" role="alert"><span>{{ _("The file was not imported, nothing was added: %(why)s", why=import_error) }}</span></div>{% endif %}
+
+<section class="panel{% if capacity.over %} is-overdue{% endif %}" id="capacity">
+  <h2>{{ _("Capacity in %(season)s", season=capacity.season) }}</h2>
+  <p>
+    {% trans count=capacity.places %}{{ count }} adult place (terrariums and rack boxes){% pluralize %}{{ count }} adult places (terrariums and rack boxes){% endtrans %}
+    · {% trans count=capacity.adults %}{{ count }} breeder or holdback kept{% pluralize %}{{ count }} breeders and holdbacks kept{% endtrans %}
+    · {% trans count=capacity.planned %}{{ count }} purchase or holdback planned{% pluralize %}{{ count }} purchases and holdbacks planned{% endtrans %}
+  </p>
+  {% if capacity.over %}
+  <div class="inline-error" role="alert"><span>{% trans count=capacity.needed - capacity.places %}One place short: build more before the plans come true.{% pluralize %}{{ count }} places short: build more before the plans come true.{% endtrans %}</span></div>
+  {% else %}
+  <p class="muted">{% trans count=capacity.places - capacity.needed %}{{ count }} place to spare.{% pluralize %}{{ count }} places to spare.{% endtrans %}</p>
+  {% endif %}
+</section>
+
+<form class="filters" method="get" action="{{ path('wishlist_list') }}">
+  <select class="field" name="kind" aria-label="{{ _('Kind') }}">
+    <option value="">{{ _("Every kind") }}</option>
+    {% for kind in kinds %}<option value="{{ kind.value }}"{% if filters.kind == kind %} selected{% endif %}>{{ wish_kind_label(kind) }}</option>{% endfor %}
+  </select>
+  <select class="field" name="status" aria-label="{{ _('Status') }}">
+    <option value="">{{ _("Any status") }}</option>
+    {% for status in statuses %}<option value="{{ status.value }}"{% if filters.status == status %} selected{% endif %}>{{ wish_status_label(status) }}</option>{% endfor %}
+  </select>
+  <select class="field" name="season" aria-label="{{ _('Season') }}">
+    <option value="">{{ _("Any season") }}</option>
+    {% for season in seasons %}<option value="{{ season }}"{% if filters.season == season %} selected{% endif %}>{{ season }}</option>{% endfor %}
+  </select>
+  <button class="button ghost" type="submit">{{ _("Show") }}</button>
+</form>
+
+{% if plans %}
+<ul class="timeline full plans">
+  {% for plan in plans %}
+  <li>
+    <span class="what">
+      <a href="{{ path('wishlist_item', item_id=plan.id) }}"><strong>{{ plan.title }}</strong></a>
+      <span class="chip small">{{ wish_kind_label(plan.kind) }}</span>
+      <span class="chip small{% if plan.status.value == 'planned' %} status-breeding{% endif %}">{{ wish_status_label(plan.status) }}</span>
+      <span class="muted">
+        {% if plan.season_target %}· {{ plan.season_target }}{% endif %}
+        {% if plan.species_id and plan.species_id in species_by_id %}· {{ local_text(species_by_id[plan.species_id].name_i18n) }}{% endif %}
+        {% if plan.sex %}· {{ sex_label(plan.sex) }}{% endif %}
+        {% if plan.pair_with_id in animal_by_id %}· {{ _("for %(animal)s", animal=animal_by_id[plan.pair_with_id].name or animal_by_id[plan.pair_with_id].uid) }}{% endif %}
+        {% if plan.price %}· {{ format_decimal(plan.price) }} {{ plan.currency or 'CZK' }}{% endif %}
+        {% if plan.budget_czk %}· {{ _("budget %(amount)s CZK", amount=format_decimal(plan.budget_czk)) }}{% endif %}
+      </span>
+      {% if plan.result_animal_id in animal_by_id %}<a class="chip small" href="{{ path('animals_detail', animal_id=plan.result_animal_id) }}">{{ animal_by_id[plan.result_animal_id].uid }}</a>{% endif %}
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+  <p class="empty-title">{{ _("No plan here") }}</p>
+  <p class="muted">{{ _("Write down what you mean to buy, keep back or try, and it will be here.") }}</p>
+</div>
+{% endif %}
+
+<details class="more panel">
+  <summary>{{ _("Add plans from a file") }}</summary>
+  <form class="tap-row" method="post" action="{{ path('wishlist_import') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Plans file (JSON)") }}</span>
+      <input type="file" name="file" accept="application/json,.json" required>
+    </label>
+    <button class="button ghost" type="submit">{{ _("Add") }}</button>
+  </form>
+  <p class="muted">{{ _("Plans are added, never replaced. If one entry cannot be read, nothing is added and the entry is named.") }}</p>
+</details>
+{% endblock %}

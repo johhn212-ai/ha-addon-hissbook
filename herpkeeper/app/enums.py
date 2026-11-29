@@ -573,3 +573,22 @@ class ReminderKind(StrEnum):
     LOW_STOCK = "low_stock"
     CRICKET_BATCH_AGE = "cricket_batch_age"
     CUSTOM = "custom"
+
+
+class WishKind(StrEnum):
+    """What a plan is: an animal to buy or keep back, a pairing, a passed-over offer, a thing."""
+
+    PURCHASE = "purchase"
+    HOLDBACK = "holdback"
+    PAIRING_IDEA = "pairing_idea"
+    REJECTED_CANDIDATE = "rejected_candidate"
+    EQUIPMENT = "equipment"
+
+
+class WishStatus(StrEnum):
+    """Where a plan stands."""
+
+    IDEA = "idea"
+    PLANNED = "planned"
+    DONE = "done"
+    DROPPED = "dropped"

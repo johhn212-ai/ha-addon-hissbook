@@ -70,6 +70,8 @@ from app.enums import (
     TemplateKind,
     TemplateSource,
     UvbNeed,
+    WishKind,
+    WishStatus,
     Zygosity,
 )
 
@@ -1425,6 +1427,70 @@ class HealthEntry(SyncIdentity, Base):
     kind: Mapped[str] = mapped_column(String(16), nullable=False)
     text: Mapped[str | None] = mapped_column(Text, nullable=True)
     user: Mapped[str | None] = mapped_column(String(128), nullable=True)
+
+
+class WishlistItem(SyncIdentity, Base):
+    """A plan: an animal to buy or keep back, a pairing to try, an offer passed over, a thing.
+
+    Kept apart from `animal` on purpose: a female hoped for in 2027 is not one
+    the collection has, and counting her would put her in the statistics, the
+    capacity and the entities sent to Home Assistant. When the plan comes true
+    an animal is made from it and the plan points at it.
+    """
+
+    __tablename__ = "wishlist_item"
+    __table_args__ = (
+        CheckConstraint(
+            "currency IS NULL OR currency IN ('CZK', 'EUR')", name="ck_wishlist_currency"
+        ),
+    )
+
+    kind: Mapped[WishKind] = enum_column(WishKind, nullable=False, index=True)
+    status: Mapped[WishStatus] = enum_column(
+        WishStatus, nullable=False, default=WishStatus.IDEA, index=True
+    )
+    species_id: Mapped[int | None] = mapped_column(ForeignKey("species.id"), nullable=True)
+    sex: Mapped[Sex | None] = enum_column(Sex, nullable=True)
+    season_target: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    morph_options: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    requirements: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    budget_czk: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    currency: Mapped[str | None] = mapped_column(String(3), nullable=True)
+    pair_with_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+    purpose: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    result_animal_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+
+
+class WishlistGene(SyncIdentity, Base):
+    """A gene a planned animal is meant to carry, written as an animal's would be."""
+
+    __tablename__ = "wishlist_gene"
+    __table_args__ = (
+        UniqueConstraint("item_id", "gene_id", name="uq_wishlist_gene"),
+        CheckConstraint(
+            "probability IS NULL OR (probability BETWEEN 1 AND 100)",
+            name="ck_wishlist_gene_probability",
+        ),
+    )
+
+    item_id: Mapped[int] = mapped_column(ForeignKey("wishlist_item.id"), nullable=False, index=True)
+    gene_id: Mapped[int] = mapped_column(ForeignKey("gene.id"), nullable=False)
+    zygosity: Mapped[Zygosity] = enum_column(Zygosity, nullable=False)
+    probability: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class WishlistPairing(SyncIdentity, Base):
+    """Which pairings a holdback may come from; one plan can wait on several."""
+
+    __tablename__ = "wishlist_pairing"
+    __table_args__ = (UniqueConstraint("item_id", "pairing_id", name="uq_wishlist_pairing"),)
+
+    item_id: Mapped[int] = mapped_column(ForeignKey("wishlist_item.id"), nullable=False, index=True)
+    pairing_id: Mapped[int] = mapped_column(ForeignKey("pairing.id"), nullable=False, index=True)
 
 
 class Sale(SyncIdentity, Base):

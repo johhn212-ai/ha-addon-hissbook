@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:10+0100\n"
+"POT-Creation-Date: 2026-11-30 00:24+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -961,6 +961,27 @@ msgstr "Veterinář"
 msgid "Animals bought"
 msgstr "Nákup zvířat"
 
+msgid "To buy"
+msgstr "Koupit"
+
+msgid "To keep back"
+msgstr "Nechat si"
+
+msgid "Pairing idea"
+msgstr "Nápad na pár"
+
+msgid "Passed over"
+msgstr "Zamítnuto"
+
+msgid "Idea"
+msgstr "Nápad"
+
+msgid "Came true"
+msgstr "Splněno"
+
+msgid "Dropped"
+msgstr "Zrušeno"
+
 #, python-brace-format
 msgid ""
 "The female's {gene} is of the {female_line} line, the male's of the "
@@ -1403,6 +1424,28 @@ msgstr "Klepni pro rychlé akce."
 msgid "{low} to {high}"
 msgstr "{low} až {high}"
 
+msgid "Give the plan a title, up to 200 characters."
+msgstr "Dej plánu název, nejvýš 200 znaků."
+
+msgid "A season is written like 2027/28."
+msgstr "Sezóna se píše jako 2027/28."
+
+msgid "Write an amount, like 15000 or 650.50."
+msgstr "Napiš částku, třeba 15000 nebo 650,50."
+
+msgid "Pick CZK or EUR."
+msgstr "Vyber CZK nebo EUR."
+
+msgid "Pick an animal from the list."
+msgstr "Vyber zvíře ze seznamu."
+
+msgid "Pick a species for the genes."
+msgstr "Pro geny vyber druh."
+
+#, python-format
+msgid "From the plan: %(title)s"
+msgstr "Z plánu: %(title)s"
+
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr "Kartu nejde vytisknout: v doplňku chybí písmo."
 
@@ -1434,6 +1477,9 @@ msgstr "Údržba"
 
 msgid "Housing"
 msgstr "Umístění"
+
+msgid "Plans"
+msgstr "Plány"
 
 msgid "Calculator"
 msgstr "Kalkulátor"
@@ -2160,6 +2206,15 @@ msgstr "Zapsat snůšku"
 
 msgid "The hatching window is worked out from the species."
 msgstr "Termín líhnutí se dopočítá z druhu."
+
+msgid "Holdbacks planned from this pairing"
+msgstr "Plánované holdbacky z tohoto páru"
+
+msgid "New plan"
+msgstr "Nový plán"
+
+msgid "None. A holdback plan names this pairing to show here."
+msgstr "Žádné. Holdback se tu ukáže, když v plánu vybereš tento pár."
 
 #, python-format
 msgid "%(count)s pairing"
@@ -6491,6 +6546,9 @@ msgstr "Místnosti, skříně, racky a boxy v měřítku"
 msgid "Pairings, clutches and incubation"
 msgstr "Páry, snůšky a inkubace"
 
+msgid "Animals to buy or keep back, pairing ideas, things to get"
+msgstr "Zvířata ke koupi nebo k ponechání, nápady na páry, vybavení"
+
 msgid "The offspring a pairing can be expected to give"
 msgstr "Jaká mláďata lze od páru čekat"
 
@@ -6569,4 +6627,159 @@ msgid ""
 msgstr ""
 "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak "
 "často je potřeba se o ně postarat."
+
+#, python-format
+msgid "Became %(uid)s"
+msgstr "Z plánu je %(uid)s"
+
+msgid "Make the animal this plan came true as?"
+msgstr "Založit zvíře, kterým se plán splnil?"
+
+msgid "Fulfil: create the animal"
+msgstr "Splnit: založit zvíře"
+
+msgid "Forget this plan?"
+msgstr "Zapomenout tento plán?"
+
+#, python-format
+msgid "Genetics check with %(animal)s"
+msgstr "Kontrola genetiky s %(animal)s"
+
+msgid "of the clutch"
+msgstr "snůšky"
+
+msgid "Title"
+msgstr "Název"
+
+msgid "Kind"
+msgstr "Druh plánu"
+
+msgid "Morph options, the preferred first, one per line"
+msgstr "Varianty morphu, preferovaná první, jedna na řádek"
+
+msgid "Requirements, one per line"
+msgstr "Požadavky, jeden na řádek"
+
+msgid "at least 1500 g, not Cinnamon"
+msgstr "aspoň 1500 g, NE Cinnamon"
+
+msgid "Money and partners"
+msgstr "Peníze a partneři"
+
+msgid "Budget in CZK"
+msgstr "Rozpočet v Kč"
+
+msgid "Currency"
+msgstr "Měna"
+
+msgid "To pair with"
+msgstr "Do páru s"
+
+msgid "From the clutch of (a holdback)"
+msgstr "Ze snůšky páru (holdback)"
+
+msgid "Purpose"
+msgstr "Účel"
+
+msgid "Reason it was passed over, or a remark"
+msgstr "Důvod zamítnutí nebo poznámka"
+
+msgid "Genes it should carry"
+msgstr "Geny, které má nést"
+
+msgid "As on an animal: a possible het also needs a percentage."
+msgstr "Jako u zvířete: possible het potřebuje i procento."
+
+msgid "Pick a species and save to write genes."
+msgstr "Vyber druh a ulož, pak jdou zapsat geny."
+
+msgid ""
+"Animals to buy or keep back, pairing ideas, offers passed over and things"
+" to get. None of it counts as an animal."
+msgstr ""
+"Zvířata ke koupi nebo k ponechání, nápady na páry, zamítnuté nabídky a "
+"vybavení. Nic z toho se nepočítá jako zvíře."
+
+#, python-format
+msgid "%(count)s plan added."
+msgid_plural "%(count)s plans added."
+msgstr[0] "Přidán %(count)s plán."
+msgstr[1] "Přidány %(count)s plány."
+msgstr[2] "Přidáno %(count)s plánů."
+
+#, python-format
+msgid "The file was not imported, nothing was added: %(why)s"
+msgstr "Soubor se nenahrál, nic nepřibylo: %(why)s"
+
+#, python-format
+msgid "Capacity in %(season)s"
+msgstr "Kapacita v sezóně %(season)s"
+
+#, python-format
+msgid "%(count)s adult place (terrariums and rack boxes)"
+msgid_plural "%(count)s adult places (terrariums and rack boxes)"
+msgstr[0] "%(count)s místo pro dospělé (terária a boxy v racku)"
+msgstr[1] "%(count)s místa pro dospělé (terária a boxy v racku)"
+msgstr[2] "%(count)s míst pro dospělé (terária a boxy v racku)"
+
+#, python-format
+msgid "%(count)s breeder or holdback kept"
+msgid_plural "%(count)s breeders and holdbacks kept"
+msgstr[0] "%(count)s chovné zvíře nebo holdback"
+msgstr[1] "%(count)s chovná zvířata a holdbacky"
+msgstr[2] "%(count)s chovných zvířat a holdbacků"
+
+#, python-format
+msgid "%(count)s purchase or holdback planned"
+msgid_plural "%(count)s purchases and holdbacks planned"
+msgstr[0] "%(count)s plánovaný nákup nebo holdback"
+msgstr[1] "%(count)s plánované nákupy a holdbacky"
+msgstr[2] "%(count)s plánovaných nákupů a holdbacků"
+
+#, python-format
+msgid "One place short: build more before the plans come true."
+msgid_plural "%(count)s places short: build more before the plans come true."
+msgstr[0] "Chybí %(count)s místo: rozšiř ustájení, než se plány splní."
+msgstr[1] "Chybí %(count)s místa: rozšiř ustájení, než se plány splní."
+msgstr[2] "Chybí %(count)s míst: rozšiř ustájení, než se plány splní."
+
+#, python-format
+msgid "%(count)s place to spare."
+msgid_plural "%(count)s places to spare."
+msgstr[0] "%(count)s místo volné."
+msgstr[1] "%(count)s místa volná."
+msgstr[2] "%(count)s míst volných."
+
+msgid "Every kind"
+msgstr "Všechny druhy"
+
+msgid "Any season"
+msgstr "Každá sezóna"
+
+#, python-format
+msgid "for %(animal)s"
+msgstr "pro %(animal)s"
+
+#, python-format
+msgid "budget %(amount)s CZK"
+msgstr "rozpočet %(amount)s Kč"
+
+msgid "No plan here"
+msgstr "Tady žádný plán není"
+
+msgid "Write down what you mean to buy, keep back or try, and it will be here."
+msgstr "Zapiš, co chceš koupit, nechat si nebo zkusit, a objeví se to tady."
+
+msgid "Add plans from a file"
+msgstr "Přidat plány ze souboru"
+
+msgid "Plans file (JSON)"
+msgstr "Soubor s plány (JSON)"
+
+msgid ""
+"Plans are added, never replaced. If one entry cannot be read, nothing is "
+"added and the entry is named."
+msgstr ""
+"Plány se jen přidávají, nic se nepřepíše. Když nejde přečíst jedna "
+"položka, nepřibude nic a položka se vypíše."
 

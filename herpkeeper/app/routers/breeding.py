@@ -15,7 +15,7 @@ from starlette.exceptions import HTTPException
 
 from app import animals as animal_service
 from app import breeding as service
-from app import media
+from app import media, wishlist
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import PairingEventType, PairingStatus, Sex
@@ -202,6 +202,7 @@ async def pairing_detail(request: Request, session: SessionDep, pairing_id: int)
         "incubators": list(session.scalars(select(Enclosure).order_by(Enclosure.name))),
         "line_notes": _line_notes(session, [pairing])[pairing.id],
         "parent_notes": _parent_notes(session, [pairing])[pairing.id],
+        "holdbacks": wishlist.holdbacks_for(session, pairing.id),
         "failed": request.query_params.get("failed"),
         "today": today,
     }

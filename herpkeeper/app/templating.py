@@ -81,6 +81,8 @@ from app.labels import (
     supplement_kind_label,
     supplement_topic_label,
     uvb_label,
+    wish_kind_label,
+    wish_status_label,
     zygosity_label,
 )
 from app.look import for_request as look_for
@@ -198,6 +200,8 @@ def build_templates() -> Jinja2Templates:
         prey_state_label=prey_state_label,
         length_measure_label=length_measure_label,
         shed_part_label=shed_part_label,
+        wish_kind_label=wish_kind_label,
+        wish_status_label=wish_status_label,
         shed_parts=RETAINED_PARTS,
         supplement_kind_label=supplement_kind_label,
         document_kind_label=document_kind_label,

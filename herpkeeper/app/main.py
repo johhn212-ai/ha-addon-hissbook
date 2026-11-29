@@ -48,6 +48,7 @@ from app.routers import shell as shell_router
 from app.routers import summaries as summaries_router
 from app.routers import supplement_cards as supplement_cards_router
 from app.routers import upkeep as upkeep_router
+from app.routers import wishlist as wishlist_router
 from app.seeding import load_seed
 from app.settings import get_settings
 from app.templating import STATIC_DIR, build_templates
@@ -112,6 +113,7 @@ def create_app() -> FastAPI:
     register_error_handlers(application, templates)
     application.include_router(animals_router.router)
     application.include_router(health_router.router)
+    application.include_router(wishlist_router.router)
     application.include_router(housing_wizard_router.router)
     application.include_router(housing_router.router)
     application.include_router(events_router.router)

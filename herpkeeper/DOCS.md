@@ -364,6 +364,38 @@ Some names cover more than one strain. Desert Ghost is sold as the Bell, Enhance
 
 The calculator counts two lines that are not known to be one gene as two genes, so two visual animals of different lines give double hets and no visual. If a line is not recorded, the calculator counts the gene as one, as before, and says so. The same notes appear on a pair's page, and a pair with something in doubt is marked **!** in the season. Axanthic is different: VPI, TSK, MJ and Jolliff are four separate genes, and a pair that carries two of them is told so.
 
+## Plans
+
+**Plans** (in the menu next to the breeding season) keeps what is not an
+animal yet: an animal **to buy**, a female **to keep back** from a clutch, a
+**pairing idea**, a candidate **passed over** with its price and why, and
+**equipment** to get. A plan has a status (idea, planned, came true,
+dropped), a season such as `2027/28`, a species and sex, morph options with
+the preferred one first, requirements, a budget or a price in CZK or EUR, the
+animal it is meant to be paired with, the pairings a holdback may come from,
+and the genes it should carry, written and checked exactly as an animal's.
+
+None of it counts as an animal: not in the overview's numbers, the capacity of
+the housing or the entities in Home Assistant. What plans do feed:
+
+- **Capacity of a season:** adult places (terrariums and rack boxes) against
+  breeders and holdbacks kept plus the purchases and holdbacks planned for
+  that season, with a warning when they will not fit.
+- **Genetics check:** a plan with genes and an animal to pair with is crossed
+  with it, and what the catalogue reports as lethal, a defect or a wobble is
+  shown with the share of the clutch it concerns – Black Pastel × Black
+  Pastel, Black Pastel × Cinnamon and the rest.
+- **Holdbacks on the pairing:** a pairing's page lists the holdbacks planned
+  from it.
+- **Fulfil:** creates the animal – species, sex, genes, bought in or bred here,
+  and for a holdback the parents from its pairing – marks the plan as come
+  true and opens the animal's form to finish it.
+
+**Add plans from a file** takes a JSON file `{"plans": [...]}` with the fields
+of the form, `species` as a species code, `pair_with` as an animal code,
+`pairings` as `[male, female, season]` and genes by any of their names. Plans
+are only added; one entry that cannot be read adds nothing and is named.
+
 ## Selling an animal
 
 The **Sale** panel on an animal's card takes a sale one step at a time. **Offer for sale** with an asking price and where it is offered sets the status to for sale and writes an advert from the records — species, morph, sex, when it hatched, its last weight, how its last five feeds went, its parents, the price in your currency and its code — ready to copy. **Reserve** holds it for a buyer, with a contact and a deposit if you took one. **Record the sale** closes it with the price paid and the day, which cannot be before the animal's last move; the animal leaves its place, and the move is written down as a sale. Once the sale is closed, **Forget the buyer** clears the buyer's name and contact for good; the price, the day and the channel stay. **Take off sale** returns an offered animal to the collection as a holdback.

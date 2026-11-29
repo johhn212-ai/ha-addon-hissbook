@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "partials/gene_row.html" as widgets with context %}
+
+{% block title %}{{ form.title or _("New plan") }} · HerpKeeper{% endblock %}
+
+{% macro error(key) %}{% if form.errors.get(key) %}<span class="field-error">{{ form.errors[key] }}</span>{% endif %}{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('wishlist_list') }}">{{ _("Plans") }}</a></p>
+    <h1>{% if item %}{{ item.title }}{% else %}{{ _("New plan") }}{% endif %}</h1>
+    {% if item %}<p class="subtitle"><span class="chip">{{ wish_kind_label(item.kind) }}</span> <span class="chip">{{ wish_status_label(item.status) }}</span></p>{% endif %}
+  </div>
+  {% if item %}
+  <div class="actions">
+    {% if result %}
+    <a class="button" href="{{ path('animals_detail', animal_id=result.id) }}">{{ _("Became %(uid)s", uid=result.uid) }}</a>
+    {% elif item.species_id and item.kind.value in ('purchase', 'holdback') %}
+    <form method="post" action="{{ path('wishlist_fulfil', item_id=item.id) }}"
+          onsubmit='return confirm({{ _("Make the animal this plan came true as?") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button" type="submit">{{ _("Fulfil: create the animal") }}</button>
+    </form>
+    {% endif %}
+    <form method="post" action="{{ path('wishlist_delete', item_id=item.id) }}"
+          onsubmit='return confirm({{ _("Forget this plan?") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Remove") }}</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% if saved %}<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>{% endif %}
+
+{% if checks %}
+<section class="panel is-overdue">
+  <h2>{{ _("Genetics check with %(animal)s", animal=animal_by_id[item.pair_with_id].name or animal_by_id[item.pair_with_id].uid) }}</h2>
+  <ul class="timeline">
+    {% for share in checks %}
+    <li><span class="what"><span class="chip small warn-high">{{ issue_kind_label(share.issue.kind) }}</span> {{ share.issue.text }} <span class="muted">· {{ '%.0f' % share.percent }} % {{ _("of the clutch") }}</span></span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<form method="post" action="{% if item %}{{ path('wishlist_update', item_id=item.id) }}{% else %}{{ path('wishlist_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <section class="panel">
+    <div class="grid">
+      <label class="field-row"><span>{{ _("Title") }}</span><input class="field" type="text" name="title" maxlength="200" required value="{{ form.title }}">{{ error('title') }}</label>
+      <label class="field-row"><span>{{ _("Kind") }}</span>
+        <select class="field" name="kind">{% for kind in kinds %}<option value="{{ kind.value }}"{% if form.kind == kind %} selected{% endif %}>{{ wish_kind_label(kind) }}</option>{% endfor %}</select></label>
+      <label class="field-row"><span>{{ _("Status") }}</span>
+        <select class="field" name="status">{% for status in statuses %}<option value="{{ status.value }}"{% if form.status == status %} selected{% endif %}>{{ wish_status_label(status) }}</option>{% endfor %}</select></label>
+      <label class="field-row"><span>{{ _("Season") }}</span><input class="field" type="text" name="season_target" maxlength="7" placeholder="2027/28" value="{{ form.season_target or '' }}">{{ error('season_target') }}</label>
+      <label class="field-row"><span>{{ _("Species") }}</span>
+        <select class="field" name="species_id">
+          <option value="">—</option>
+          {% for species in species_list %}<option value="{{ species.id }}"{% if form.species_id == species.id %} selected{% endif %}>{{ local_text(species.name_i18n) }}</option>{% endfor %}
+        </select>{{ error('species_id') }}</label>
+      <label class="field-row"><span>{{ _("Sex") }}</span>
+        <select class="field" name="sex"><option value="">—</option>{% for sex in sexes %}<option value="{{ sex.value }}"{% if form.sex == sex %} selected{% endif %}>{{ sex_label(sex) }}</option>{% endfor %}</select></label>
+    </div>
+    <label class="field-row"><span>{{ _("Morph options, the preferred first, one per line") }}</span><textarea class="field" name="morph_options" rows="3">{{ form.morph_options | join('\n') }}</textarea></label>
+    <label class="field-row"><span>{{ _("Requirements, one per line") }}</span><textarea class="field" name="requirements" rows="3" placeholder="{{ _('at least 1500 g, not Cinnamon') }}">{{ form.requirements | join('\n') }}</textarea></label>
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Money and partners") }}</h2>
+    <div class="grid">
+      <label class="field-row"><span>{{ _("Budget in CZK") }}</span><input class="field" type="text" inputmode="decimal" name="budget_czk" value="{{ form.budget_czk if form.budget_czk is not none else '' }}">{{ error('budget_czk') }}</label>
+      <label class="field-row"><span>{{ _("Price") }}</span><input class="field" type="text" inputmode="decimal" name="price" value="{{ form.price if form.price is not none else '' }}">{{ error('price') }}</label>
+      <label class="field-row"><span>{{ _("Currency") }}</span>
+        <select class="field" name="currency"><option value="">—</option>{% for code in ('CZK', 'EUR') %}<option value="{{ code }}"{% if form.currency == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>{{ error('currency') }}</label>
+      <label class="field-row"><span>{{ _("To pair with") }}</span>
+        <select class="field" name="pair_with_id"><option value="">—</option>{% for animal in animals %}<option value="{{ animal.id }}"{% if form.pair_with_id == animal.id %} selected{% endif %}>{{ animal.uid }}{% if animal.name %} {{ animal.name }}{% endif %} · {{ sex_label(animal.sex) }}</option>{% endfor %}</select>{{ error('pair_with_id') }}</label>
+    </div>
+    <label class="field-row"><span>{{ _("From the clutch of (a holdback)") }}</span>
+      <select class="field" name="pairing_id" multiple size="4">
+        {% for pairing in pairings %}
+        {% set male = animal_by_id.get(pairing.male_id) %}{% set female = animal_by_id.get(pairing.female_id) %}
+        <option value="{{ pairing.id }}"{% if pairing.id in form.pairing_ids %} selected{% endif %}>{{ pairing.season }} · {{ male.uid if male else '?' }} × {{ female.uid if female else '?' }}</option>
+        {% endfor %}
+      </select></label>
+    <label class="field-row"><span>{{ _("Purpose") }}</span><textarea class="field" name="purpose" rows="2">{{ form.purpose or '' }}</textarea></label>
+    <label class="field-row"><span>{{ _("Reason it was passed over, or a remark") }}</span><textarea class="field" name="reason" rows="2">{{ form.reason or '' }}</textarea></label>
+    <label class="field-row"><span>{{ _("Notes") }}</span><textarea class="field" name="notes" rows="3">{{ form.notes or '' }}</textarea></label>
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Genes it should carry") }}</h2>
+    {% if form.species_id %}
+    <p class="muted">{{ _("As on an animal: a possible het also needs a percentage.") }}</p>
+    <div class="gene-rows" data-gene-rows data-suggest-url="{{ path('catalogue_gene_suggest', species_id=form.species_id) }}">
+      {% for entry in form.genes %}
+      {{ widgets.gene_row(loop.index0, entry.gene_id, entry.zygosity.value, entry.probability, none, false) }}
+      {% for key in ('gene_id', 'zygosity', 'probability') %}{{ error(key ~ '.' ~ loop.index0) }}{% endfor %}
+      {% endfor %}
+      {{ widgets.gene_row(form.genes|length, none, none, none, none, false) }}
+    </div>
+    <button class="button ghost" type="button" data-add-gene>{{ _("Add another gene") }}</button>
+    {% else %}
+    <p class="muted">{{ _("Pick a species and save to write genes.") }}</p>
+    {% endif %}
+  </section>
+
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+    <a class="button ghost" href="{{ path('wishlist_list') }}">{{ _("Cancel") }}</a>
+  </div>
+</form>
+
+<template data-gene-template>
+  {{ widgets.gene_row('__index__', none, none, none, none, false) }}
+</template>
+<script src="{{ static('animals.js') }}" defer></script>
+{% endblock %}

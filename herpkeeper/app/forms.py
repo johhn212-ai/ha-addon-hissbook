@@ -107,7 +107,7 @@ def _enum[T](data: FormData, key: str, enum: type[T], fallback: T, errors: dict[
         return fallback
 
 
-def _parse_genes(data: FormData, errors: dict[str, str]) -> list[GeneEntry]:
+def parse_genes(data: FormData, errors: dict[str, str]) -> list[GeneEntry]:
     gene_ids = data.getlist("gene_id")
     zygosities = data.getlist("zygosity")
     probabilities = data.getlist("probability")
@@ -213,7 +213,7 @@ def parse_animal_form(data: FormData, today: date) -> AnimalForm:
     form.sire_id = _integer(data, "sire_id", errors)
     form.dam_id = _integer(data, "dam_id", errors)
     form.version = _integer(data, "version", errors)
-    form.genes = _parse_genes(data, errors)
+    form.genes = parse_genes(data, errors)
     return form
 
 

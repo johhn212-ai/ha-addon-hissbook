@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.0.97
+
+**Česky**
+
+- **Plány (wishlist):** nová sekce *Plány* v menu. Zvíře ke koupi, samice
+  k ponechání ze snůšky (holdback), nápad na pár, zamítnutý kandidát s cenou
+  a důvodem, vybavení. U plánu stav, sezóna (2027/28), druh, pohlaví,
+  varianty morphu, požadavky, rozpočet nebo cena v CZK/EUR, partner, páry,
+  ze kterých má holdback být, a geny se stejnou kontrolou jako u zvířete.
+  Plány se nepočítají do zvířat, kapacity ani entit v Home Assistantu.
+- **Kapacita sezóny:** místa pro dospělé (terária a boxy) proti chovným
+  zvířatům a plánovaným nákupům a holdbackům sezóny, s varováním při
+  přeplnění.
+- **Kontrola genetiky:** plán s geny a partnerem se zkříží a ukáže, co
+  katalog hlásí jako letální, vadu nebo wobble, s podílem snůšky
+  (BP × BP, BP × Cinnamon…).
+- **Holdbacky u páru**, akce **Splnit: založit zvíře** (předvyplní druh,
+  pohlaví, geny, původ a rodiče z páru) a **import plánů ze souboru JSON**.
+  Nová tabulka je i v exportu dat. Migrace 0026.
+
+**English**
+
+- **Plans (wishlist):** animals to buy or keep back, pairing ideas, passed-over
+  candidates and equipment, with season, morph options, requirements, money,
+  partner, pairings and genes checked as an animal's. Plans are never counted
+  as animals.
+- Season capacity, a genetics check against the partner from the catalogue's
+  reports, holdbacks on the pairing, *Fulfil* that creates the animal, and
+  import from a JSON file. Migration 0026.
+
 ## 0.0.96
 
 **Česky**

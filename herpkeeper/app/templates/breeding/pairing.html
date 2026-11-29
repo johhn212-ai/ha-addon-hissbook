@@ -152,4 +152,20 @@
     <p class="muted">{{ _("The hatching window is worked out from the species.") }}</p>
   </section>
 </div>
+
+<section class="panel" id="holdbacks">
+  <div class="panel-head">
+    <h2>{{ _("Holdbacks planned from this pairing") }}</h2>
+    <a class="link" href="{{ path('wishlist_new') }}?kind=holdback">{{ _("New plan") }}</a>
+  </div>
+  {% if holdbacks %}
+  <ul class="timeline">
+    {% for plan in holdbacks %}
+    <li><span class="what"><a href="{{ path('wishlist_item', item_id=plan.id) }}">{{ plan.title }}</a> <span class="chip small">{{ wish_status_label(plan.status) }}</span>{% if plan.purpose %} <span class="muted">· {{ plan.purpose }}</span>{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("None. A holdback plan names this pairing to show here.") }}</p>
+  {% endif %}
+</section>
 {% endblock %}

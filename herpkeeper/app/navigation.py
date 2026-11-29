@@ -19,6 +19,7 @@ REMINDERS: Final[str] = "reminders"
 UPKEEP: Final[str] = "upkeep"
 HOUSING: Final[str] = "housing"
 BREEDING: Final[str] = "breeding"
+PLANS: Final[str] = "plans"
 GENETICS: Final[str] = "genetics"
 CATALOGUE: Final[str] = "catalogue"
 MONEY: Final[str] = "money"
@@ -37,6 +38,7 @@ _BY_FIRST_PART: Final[dict[str, str]] = {
     "upkeep": UPKEEP,
     "housing": HOUSING,
     "breeding": BREEDING,
+    "wishlist": PLANS,
     "genetics": GENETICS,
     "catalogue": CATALOGUE,
     "costs": MONEY,
@@ -96,6 +98,7 @@ __all__ = [
     "MORE",
     "NEW",
     "OVERVIEW",
+    "PLANS",
     "REMINDERS",
     "TAB_BAR",
     "UPKEEP",

@@ -45,6 +45,8 @@ from app.enums import (
     SupplementKind,
     SupplementTopic,
     UvbNeed,
+    WishKind,
+    WishStatus,
     Zygosity,
 )
 from app.i18n import N_, gettext
@@ -668,3 +670,29 @@ _EXPENSE_CATEGORY: Final[dict[ExpenseCategory, str]] = {
 def expense_category_label(category: ExpenseCategory | str) -> str:
     """Return the translated name of what money was spent on."""
     return _from_value(_EXPENSE_CATEGORY, ExpenseCategory, category)
+
+
+_WISH_KIND: Final[dict[WishKind, str]] = {
+    WishKind.PURCHASE: N_("To buy"),
+    WishKind.HOLDBACK: N_("To keep back"),
+    WishKind.PAIRING_IDEA: N_("Pairing idea"),
+    WishKind.REJECTED_CANDIDATE: N_("Passed over"),
+    WishKind.EQUIPMENT: N_("Equipment"),
+}
+
+_WISH_STATUS: Final[dict[WishStatus, str]] = {
+    WishStatus.IDEA: N_("Idea"),
+    WishStatus.PLANNED: N_("Planned"),
+    WishStatus.DONE: N_("Came true"),
+    WishStatus.DROPPED: N_("Dropped"),
+}
+
+
+def wish_kind_label(kind: WishKind | str) -> str:
+    """Return the translated name of a kind of plan."""
+    return _from_value(_WISH_KIND, WishKind, kind)
+
+
+def wish_status_label(status: WishStatus | str) -> str:
+    """Return the translated name of where a plan stands."""
+    return _from_value(_WISH_STATUS, WishStatus, status)

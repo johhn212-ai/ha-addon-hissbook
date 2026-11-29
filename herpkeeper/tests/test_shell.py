@@ -131,7 +131,7 @@ def test_more_leads_to_every_part_and_each_one_opens(build_client: ClientFactory
         opened = {address: client.get(address).status_code for address in tiles}
 
     assert page.status_code == HTTPStatus.OK
-    assert len(tiles) == 19
+    assert len(tiles) == 20
     parts = ("/", "/animals", "/feeders", "/housing", "/catalogue", "/costs", "/data", "/look")
     for address in parts:
         assert address in tiles
