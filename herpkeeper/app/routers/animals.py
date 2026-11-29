@@ -17,6 +17,7 @@ from app import (
     diet,
     feeding,
     glance,
+    health,
     media,
     pedigree,
     placement,
@@ -386,6 +387,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "undone": bool(request.query_params.get("undone")),
         "pending": pending_feeds(session, animal.id),
         **_quarantines(session, animal.id, request),
+        "health_cases": health.cases_for(session, animal.id),
+        "health_failure": request.query_params.get("health"),
+        "health_kinds": health.WRITTEN_KINDS,
         "confirmed": bool(request.query_params.get("confirmed")),
         **_questioned(request),
     }

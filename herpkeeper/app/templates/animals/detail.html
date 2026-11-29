@@ -37,6 +37,8 @@
       <span class="chip status-{{ animal.status.value }}">{{ status_label(animal.status) }}</span>
       <span class="chip">{{ sex_label(animal.sex) }}</span>
       {% if quarantine_open %}<a class="chip warn-high" href="#quarantine">{{ _("In quarantine") }}</a>{% endif %}
+      {% set sick = health_cases | selectattr('open') | list %}
+      {% if sick %}<a class="chip warn-high" href="#cases">{% trans count=sick|length %}{{ count }} open case{% pluralize %}{{ count }} open cases{% endtrans %}</a>{% endif %}
     </p>
     {% if animal.name %}<p class="animal-morph">{{ morph }}</p>{% endif %}
     {% if species %}
@@ -131,6 +133,7 @@
 {{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed) }}
 
 <div class="columns" id="health">
+  {{ health.cases_panel(animal, health_cases, feed_today, health_failure) }}
   {{ health.quarantine_panel(animal, quarantine_open, quarantine_past, feed_today, quarantine_failure) }}
 </div>
 

@@ -31,6 +31,7 @@ from app.routers import events as events_router
 from app.routers import feeders as feeders_router
 from app.routers import genes as genes_router
 from app.routers import genetics as genetics_router
+from app.routers import health as health_router
 from app.routers import home as home_router
 from app.routers import housing as housing_router
 from app.routers import housing_wizard as housing_wizard_router
@@ -110,6 +111,7 @@ def create_app() -> FastAPI:
 
     register_error_handlers(application, templates)
     application.include_router(animals_router.router)
+    application.include_router(health_router.router)
     application.include_router(housing_wizard_router.router)
     application.include_router(housing_router.router)
     application.include_router(events_router.router)

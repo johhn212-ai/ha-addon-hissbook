@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.0.90
+
+**Česky**
+
+- **Zdravotní případy:** na kartě zvířete panel *Zdravotní případy*. Případ
+  se založí pár slovy (stomatitida, roztoči…) a sbírá průběh: pozorováno,
+  u veterináře, ošetřeno, kontrola – každé s datem. Uzavírá se výsledkem
+  (vyléčeno, chronické…). Otevřené případy ukazuje čip v záhlaví karty.
+- **Léčebný plán:** k případu jde přidat lék – dávka, po kolika dnech, od
+  kdy, na kolik dní. Panel ukazuje „podáno 2 z 4 · další 3. 12.“, tlačítko
+  *Podáno* zapíše dávku do průběhu a posune další termín; *Ukončit* léčbu
+  zastaví. Uzavřením případu se běžící léčba zastaví.
+- **Připomínky:** dávka na řadě přijde v ranním souhrnu (skupina Péče):
+  „Podat Baytril 0,1 ml – Kulík (dnes)“. Migrace 0023.
+
+**English**
+
+- **Health cases:** the animal's page has a *Health cases* panel. A case is
+  opened with a few words and collects its course – seen, vet visit, treated,
+  follow-up check – each dated, and is closed with an outcome. Open cases show
+  as a chip in the header.
+- **Medication:** a case takes medication courses – dose, every how many days,
+  from when, for how many days. The panel shows "2 of 4 given · next 3 Dec";
+  *Given* records a dose and moves the next one, *Stop* ends the course.
+  Closing a case stops its courses.
+- **Reminders:** a dose due is in the morning summary under Care. Migration
+  0023.
+
 ## 0.0.89
 
 **Česky**

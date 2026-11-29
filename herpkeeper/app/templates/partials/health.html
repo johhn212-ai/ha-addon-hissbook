@@ -63,3 +63,140 @@
   {% endif %}
 </section>
 {% endmacro %}
+
+{% macro health_reason(code) %}
+{% if code == 'title' %}{{ _("Say in a few words what is wrong.") }}
+{% elif code == 'text' %}{{ _("Write what was seen or done.") }}
+{% elif code == 'name' %}{{ _("Name the medicine.") }}
+{% elif code == 'every' %}{{ _("Every 1 to 60 days.") }}
+{% elif code == 'days' %}{{ _("A course lasts 1 to 365 days, or leave it empty.") }}
+{% elif code == 'before' %}{{ _("That is before the case was opened.") }}
+{% elif code == 'closed' %}{{ _("The case is closed.") }}
+{% elif code == 'done' %}{{ _("This course is over.") }}
+{% elif code %}{{ _("Pick a day that is not in the future.") }}
+{% endif %}
+{% endmacro %}
+
+{% macro entry_kind(kind) %}
+{%- if kind == 'observation' %}{{ _("Seen") }}
+{%- elif kind == 'vet' %}{{ _("Vet visit") }}
+{%- elif kind == 'treatment' %}{{ _("Treated") }}
+{%- elif kind == 'dose' %}{{ _("Dose") }}
+{%- else %}{{ _("Follow-up check") }}{% endif -%}
+{% endmacro %}
+
+{% macro cases_panel(animal, views, today, failure=none) %}
+<section class="panel" id="cases">
+  <h2>{{ _("Health cases") }}</h2>
+  {% if failure %}<div class="inline-error" role="alert"><span>{{ health_reason(failure) }}</span></div>{% endif %}
+  {% for view in views %}
+  {% set case = view.case %}
+  <details class="case"{% if view.open %} open{% endif %}>
+    <summary>
+      <strong>{{ case.title }}</strong>
+      {% if view.open %}<span class="chip small warn-high">{{ _("open") }}</span>{% else %}<span class="chip small">{{ _("closed") }}</span>{% endif %}
+      <span class="muted">{{ format_date(case.opened_on, 'short') }}{% if case.closed_on %} – {{ format_date(case.closed_on, 'short') }}{% endif %}</span>
+    </summary>
+    {% if case.outcome %}<p>{{ _("Outcome:") }} {{ case.outcome }}</p>{% endif %}
+    {% if case.note %}<p class="muted">{{ case.note }}</p>{% endif %}
+
+    {% if view.courses %}
+    <h3>{{ _("Medication") }}</h3>
+    <ul class="timeline">
+      {% for course in view.courses %}
+      {% set due = course.next_due %}
+      <li>
+        <span class="what">
+          <strong>{{ course.row.name }}</strong>{% if course.row.dose %} · {{ course.row.dose }}{% endif %}
+          <span class="muted">· {% trans count=course.row.every_days %}every day{% pluralize %}every {{ count }} days{% endtrans %}
+          · {% if course.planned %}{{ _("%(given)s of %(planned)s given", given=course.given, planned=course.planned) }}{% else %}{{ _("%(given)s given", given=course.given) }}{% endif %}</span>
+          {% if due %}
+          {% if due < today %}<span class="chip small warn-high">{{ _("due since %(day)s", day=format_date(due, 'short')) }}</span>
+          {% elif due == today %}<span class="chip small warn-high">{{ _("due today") }}</span>
+          {% else %}<span class="chip small">{{ _("next %(day)s", day=format_date(due, 'short')) }}</span>{% endif %}
+          {% else %}<span class="chip small">{{ _("course over") }}</span>{% endif %}
+        </span>
+        {% if view.open and due %}
+        <span class="round-taps">
+          <form method="post" action="{{ path('health_dose_given', animal_id=animal.id, case_id=case.id, medication_id=course.row.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="tap-small fed" type="submit">{{ _("Given") }}</button>
+          </form>
+          <form method="post" action="{{ path('health_medication_stop', animal_id=animal.id, case_id=case.id, medication_id=course.row.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="tap-small" type="submit">{{ _("Stop") }}</button>
+          </form>
+        </span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if view.entries %}
+    <h3>{{ _("Course of the case") }}</h3>
+    <ul class="timeline">
+      {% for entry in view.entries %}
+      <li>
+        <span class="when uid">{{ format_date(entry.day, 'short') }}</span>
+        <span class="what"><span class="chip small">{{ entry_kind(entry.kind) }}</span> {{ entry.text }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if view.open %}
+    <form class="tap-row" method="post" action="{{ path('health_entry_add', animal_id=animal.id, case_id=case.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field">
+        <span>{{ _("What") }}</span>
+        <select name="kind">
+          {% for kind in health_kinds %}<option value="{{ kind }}">{{ entry_kind(kind) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ _("Day") }}</span>
+        <input type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      </label>
+      <label class="field">
+        <span>{{ _("Note") }}</span>
+        <input type="text" name="text" maxlength="2000" required>
+      </label>
+      <button class="button" type="submit">{{ _("Add") }}</button>
+    </form>
+    <details class="more">
+      <summary>{{ _("Add medication") }}</summary>
+      <form class="tap-row" method="post" action="{{ path('health_medication_add', animal_id=animal.id, case_id=case.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field"><span>{{ _("Medicine") }}</span><input type="text" name="name" maxlength="128" required></label>
+        <label class="field"><span>{{ _("Dose") }}</span><input type="text" name="dose" maxlength="64" placeholder="0.1 ml"></label>
+        <label class="field"><span>{{ _("Every how many days") }}</span><input type="number" name="every_days" inputmode="numeric" min="1" max="60" value="1"></label>
+        <label class="field"><span>{{ _("First dose") }}</span><input type="date" name="first_on" value="{{ today.isoformat() }}"></label>
+        <label class="field"><span>{{ _("For how many days") }}</span><input type="number" name="course_days" inputmode="numeric" min="1" max="365"></label>
+        <button class="button" type="submit">{{ _("Start the course") }}</button>
+      </form>
+    </details>
+    <details class="more">
+      <summary>{{ _("Close the case") }}</summary>
+      <form class="tap-row" method="post" action="{{ path('health_case_close', animal_id=animal.id, case_id=case.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field"><span>{{ _("Closed on") }}</span><input type="date" name="closed_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></label>
+        <label class="field"><span>{{ _("Outcome") }}</span><input type="text" name="outcome" maxlength="200" placeholder="{{ _('healed, chronic, …') }}"></label>
+        <button class="button" type="submit">{{ _("Close") }}</button>
+      </form>
+    </details>
+    {% endif %}
+  </details>
+  {% endfor %}
+
+  <details class="more"{% if not views %} open{% endif %}>
+    <summary>{{ _("Open a new case") }}</summary>
+    <form class="tap-row" method="post" action="{{ path('health_case_open', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field"><span>{{ _("What is wrong") }}</span><input type="text" name="title" maxlength="200" required placeholder="{{ _('stomatitis, mites, retained shed…') }}"></label>
+      <label class="field"><span>{{ _("Since") }}</span><input type="date" name="opened_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></label>
+      <button class="button" type="submit">{{ _("Open the case") }}</button>
+    </form>
+  </details>
+</section>
+{% endmacro %}

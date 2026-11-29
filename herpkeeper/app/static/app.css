@@ -2803,3 +2803,8 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .line-entry { display: grid; gap: 0.3rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .line-entry:last-child { border-bottom: 0; }
 .line-entry p { margin: 0; }
+
+/* Health cases: one block per case, open ones unfolded. */
+details.case { border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.5rem 0.75rem; margin-block: 0.5rem; }
+details.case > summary { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; cursor: pointer; }
+details.case h3 { margin-block: 0.8rem 0.3rem; }

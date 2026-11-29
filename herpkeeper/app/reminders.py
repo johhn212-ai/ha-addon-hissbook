@@ -36,7 +36,7 @@ from typing import Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import feeders, notify, overview, plan, quarantine, upkeep
+from app import feeders, health, notify, overview, plan, quarantine, upkeep
 from app.breeding import countdown, incubating
 from app.digits import is_whole
 from app.enums import EventType, FeederKind, ReminderKind
@@ -272,6 +272,23 @@ def _care(session: Session, today: date) -> list[Notice]:
                 % {"animal": _named(animal), "when": _when(planned, today)},
                 route="animals_detail",
                 params={"animal_id": animal.id},
+            )
+        )
+    for dose in health.doses_due(session, today):
+        medicine = dose.course.row
+        what = medicine.name if not medicine.dose else f"{medicine.name} {medicine.dose}"
+        found.append(
+            Notice(
+                key=f"dose:{medicine.id}:{dose.due_on.isoformat()}",
+                topic=Topic.CARE,
+                line=gettext("Give %(medicine)s to %(animal)s (%(when)s)")
+                % {
+                    "medicine": what,
+                    "animal": _named(dose.animal),
+                    "when": _when(dose.due_on, today),
+                },
+                route="animals_detail",
+                params={"animal_id": dose.animal.id},
             )
         )
     for event in pending_feeds(session):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:39+0100\n"
+"POT-Creation-Date: 2026-11-29 23:48+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -656,7 +656,7 @@ msgid "Cleaned"
 msgstr "Vyčištěno"
 
 msgid "Checked"
-msgstr "Zkontrolováno"
+msgstr "Kontrola"
 
 msgid "Taken out"
 msgstr "Odstraněno"
@@ -1193,6 +1193,10 @@ msgid "Quarantine of %(animal)s is up (%(when)s)"
 msgstr "Karanténa %(animal)s skončila (%(when)s)"
 
 #, python-format
+msgid "Give %(medicine)s to %(animal)s (%(when)s)"
+msgstr "Podat %(medicine)s – %(animal)s (%(when)s)"
+
+#, python-format
 msgid "Confirm the feed of %(animal)s"
 msgstr "Potvrď krmení %(animal)s"
 
@@ -1611,6 +1615,13 @@ msgstr "Ilustrační foto druhu."
 
 msgid "In quarantine"
 msgstr "V karanténě"
+
+#, python-format
+msgid "%(count)s open case"
+msgid_plural "%(count)s open cases"
+msgstr[0] "%(count)s otevřený případ"
+msgstr[1] "%(count)s otevřené případy"
+msgstr[2] "%(count)s otevřených případů"
 
 msgid "Edit"
 msgstr "Upravit"
@@ -5538,6 +5549,140 @@ msgstr "Zahájit karanténu"
 
 msgid "Before"
 msgstr "Dříve"
+
+msgid "Say in a few words what is wrong."
+msgstr "Napiš pár slovy, co se děje."
+
+msgid "Write what was seen or done."
+msgstr "Napiš, co jsi viděl nebo udělal."
+
+msgid "Name the medicine."
+msgstr "Napiš název léku."
+
+msgid "Every 1 to 60 days."
+msgstr "Každých 1 až 60 dní."
+
+msgid "A course lasts 1 to 365 days, or leave it empty."
+msgstr "Léčba trvá 1 až 365 dní, nebo nech prázdné."
+
+msgid "That is before the case was opened."
+msgstr "To je před založením případu."
+
+msgid "The case is closed."
+msgstr "Případ je uzavřený."
+
+msgid "This course is over."
+msgstr "Tahle léčba už skončila."
+
+msgid "Seen"
+msgstr "Pozorováno"
+
+msgid "Vet visit"
+msgstr "U veterináře"
+
+msgid "Treated"
+msgstr "Ošetřeno"
+
+msgid "Dose"
+msgstr "Dávka"
+
+msgid "Follow-up check"
+msgstr "Kontrola"
+
+msgid "Health cases"
+msgstr "Zdravotní případy"
+
+msgid "open"
+msgstr "otevřený"
+
+msgid "closed"
+msgstr "uzavřený"
+
+msgid "Outcome:"
+msgstr "Výsledek:"
+
+msgid "Medication"
+msgstr "Léky"
+
+#, python-format
+msgid "every day"
+msgid_plural "every %(count)s days"
+msgstr[0] "každý den"
+msgstr[1] "každé %(count)s dny"
+msgstr[2] "každých %(count)s dní"
+
+#, python-format
+msgid "%(given)s of %(planned)s given"
+msgstr "podáno %(given)s z %(planned)s"
+
+#, python-format
+msgid "%(given)s given"
+msgstr "podáno %(given)s"
+
+#, python-format
+msgid "due since %(day)s"
+msgstr "na řadě od %(day)s"
+
+#, python-format
+msgid "next %(day)s"
+msgstr "další %(day)s"
+
+msgid "course over"
+msgstr "léčba skončila"
+
+msgid "Given"
+msgstr "Podáno"
+
+msgid "Stop"
+msgstr "Ukončit"
+
+msgid "Course of the case"
+msgstr "Průběh"
+
+msgid "Add medication"
+msgstr "Přidat lék"
+
+msgid "Medicine"
+msgstr "Lék"
+
+msgid "Every how many days"
+msgstr "Po kolika dnech"
+
+msgid "First dose"
+msgstr "První dávka"
+
+msgid "Start the course"
+msgstr "Zahájit léčbu"
+
+msgid "Close the case"
+msgstr "Uzavřít případ"
+
+msgid "Closed on"
+msgstr "Uzavřeno"
+
+msgid "Outcome"
+msgstr "Výsledek"
+
+msgid "healed, chronic, …"
+msgstr "vyléčeno, chronické, …"
+
+msgid "Close"
+msgstr "Uzavřít"
+
+msgid "Open a new case"
+msgstr "Založit nový případ"
+
+msgid "What is wrong"
+msgstr "Co se děje"
+
+msgid "stomatitis, mites, retained shed…"
+msgstr "stomatitida, roztoči, nesvlečená kůže…"
+
+msgid "Since"
+msgstr "Od"
+
+msgid "Open the case"
+msgstr "Založit případ"
 
 msgid "Lines of the genes"
 msgstr "Linie genů"

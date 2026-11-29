@@ -1328,6 +1328,72 @@ class Quarantine(SyncIdentity, Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class HealthCase(SyncIdentity, Base):
+    """Something wrong with one animal, from the first sign to the end of it.
+
+    A single line saying "mouth rot, Baytril" is enough for a note and useless
+    for the vet a fortnight later, who wants to know what was seen when, what
+    was given for how long, and when it cleared. A case holds that story: it
+    is opened, collects entries and medication, and is closed with an outcome.
+    """
+
+    __tablename__ = "health_case"
+    __table_args__ = (
+        CheckConstraint(
+            "closed_on IS NULL OR closed_on >= opened_on", name="ck_health_case_closes_after_open"
+        ),
+    )
+
+    animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    opened_on: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    closed_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    outcome: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Medication(SyncIdentity, Base):
+    """A course of one medicine within a case: what, how much, how often, until when."""
+
+    __tablename__ = "medication"
+    __table_args__ = (
+        CheckConstraint("every_days >= 1", name="ck_medication_every_days"),
+        CheckConstraint(
+            "last_on IS NULL OR last_on >= first_on", name="ck_medication_ends_after_start"
+        ),
+    )
+
+    case_id: Mapped[int] = mapped_column(ForeignKey("health_case.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(128), nullable=False)
+    dose: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    every_days: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    first_on: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    last_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    stopped_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+
+
+class HealthEntry(SyncIdentity, Base):
+    """One step of a case: an observation, a vet visit, a treatment, a dose given."""
+
+    __tablename__ = "health_entry"
+    __table_args__ = (
+        CheckConstraint(
+            "kind IN ('observation', 'vet', 'treatment', 'dose', 'check')",
+            name="ck_health_entry_kind",
+        ),
+        Index("ix_health_entry_case_day", "case_id", "day"),
+    )
+
+    case_id: Mapped[int] = mapped_column(ForeignKey("health_case.id"), nullable=False, index=True)
+    medication_id: Mapped[int | None] = mapped_column(
+        ForeignKey("medication.id"), nullable=True, index=True
+    )
+    day: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    user: Mapped[str | None] = mapped_column(String(128), nullable=True)
+
+
 class Sale(SyncIdentity, Base):
     """The commercial side of one animal leaving the collection."""
 
