@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.88
+
+**Česky**
+
+- **Nakrmit všechny:** na kartě terária s více obyvateli a na kartě racku je
+  formulář, který jedním zápisem nakrmí všechny – každé zvíře dostane vlastní
+  běžné krmení (počet je na kus, ze zásoby se odečte za každé zvíře).
+  Výsledek: všemi snědeno / nechat v boxu a potvrdit později / nikým.
+  Zvíře, jehož druh dané krmivo nežere, se přeskočí a ostatní se nakrmí;
+  prodaná a uhynulá zvířata se vynechají.
+
+**English**
+
+- **Feed everyone:** a place with several residents and every rack has a form
+  that feeds them all at once – each animal gets an ordinary feed of its own
+  (the count is per animal, and the stock is reduced for each). Taken by
+  everyone, left in to confirm later, or by nobody. An animal whose species
+  does not eat it is left out and the rest are fed; sold and deceased animals
+  are skipped.
+
 ## 0.0.87
 
 **Česky**

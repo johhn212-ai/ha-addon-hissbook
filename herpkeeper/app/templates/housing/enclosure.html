@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/group_feed.html" as feed_all with context %}
 {% import "partials/upkeep.html" as upkeep with context %}
 
 {% block title %}{{ enclosure.name }} · HerpKeeper{% endblock %}
@@ -55,6 +56,9 @@
       {% endif %}
       {% endfor %}
     </section>
+    {% if residents | length > 1 or group_fed is not none %}
+    {{ feed_all.group_feed(path('housing_enclosure_feed', enclosure_id=enclosure.id), group_menu, group_offered, group_count, group_fed, group_skipped) }}
+    {% endif %}
     {% else %}
     <section class="panel">
       <h2>{{ _("Who lives here") }}</h2>

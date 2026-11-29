@@ -12,15 +12,18 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import placement, substrates, upkeep
+from app import diet, feeding, group_feed, placement, substrates, upkeep
+from app import events as event_log
 from app.db import get_db_session
+from app.digits import is_whole
 from app.drawing import cabinet_drawing, rack_drawing
 from app.entities import resolve_for_enclosure
-from app.enums import MaintenanceAction
+from app.enums import EventType, MaintenanceAction
 from app.housing import elevation
 from app.i18n import local_today
 from app.importing import HousingDocumentError, apply_housing_file, apply_housing_text
 from app.models import (
+    Animal,
     Cabinet,
     Circuit,
     ClimateTarget,
@@ -83,6 +86,86 @@ def _nearby_documents(path: Path) -> list[str]:
     if not folder.is_dir():
         return []
     return sorted(item.name for item in folder.iterdir() if item.suffix in {".yaml", ".yml"})[:12]
+
+
+def _group_menu(session: Session, animals: list[Animal]) -> dict[str, Any]:
+    """Return what the feed-everyone form offers: the first resident's menu.
+
+    A place or a rack is nearly always one species. Where it is not, an animal
+    whose species does not eat what was chosen is left out by the feed itself.
+    """
+    if not animals:
+        return {"group_menu": None, "group_offered": [], "group_count": 0}
+    species = session.get(Species, animals[0].species_id)
+    menu = diet.menu_for(session, species) if species is not None else None
+    return {
+        "group_menu": menu,
+        "group_offered": feeding.offered(session, menu) if menu is not None else [],
+        "group_count": len(animals),
+    }
+
+
+def _group_banner(request: Request) -> dict[str, int | None]:
+    """Return how many a feed-everyone just fed and left out, from the redirect."""
+    fed = request.query_params.get("group_fed")
+    skipped = request.query_params.get("group_skipped")
+    return {
+        "group_fed": int(fed) if is_whole(fed) else None,
+        "group_skipped": int(skipped) if is_whole(skipped) else 0,
+    }
+
+
+async def _feed_everyone(
+    request: Request, session: SessionDep, animals: list[Animal], target: str
+) -> Response:
+    form = await request.form()
+    payload: dict[str, Any] = {}
+    for name in event_log.PAYLOADS[EventType.FEED].model_fields:
+        if name in event_log.LISTS:
+            values = [value for value in form.getlist(name) if value]
+            if values:
+                payload[name] = values
+        elif form.get(name) not in (None, ""):
+            payload[name] = form.get(name)
+    outcome = str(form.get("outcome") or "taken")
+    payload["accepted"] = "false" if outcome == "refused" else "true"
+    if outcome == "pending":
+        payload["pending"] = "true"
+    result = group_feed.feed_all(
+        session,
+        animals,
+        payload,
+        source=str(form.get("feeder") or "") or None,
+        note=str(form.get("note") or "") or None,
+        user=request.scope.get("state", {}).get("user") or None,
+    )
+    session.commit()
+    query = f"group_fed={len(result.fed)}&group_skipped={len(result.skipped)}"
+    return RedirectResponse(f"{target}?{query}#feed-all", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/enclosures/{enclosure_id}/feed", name="housing_enclosure_feed")
+async def feed_enclosure(request: Request, session: SessionDep, enclosure_id: int) -> Response:
+    """Feed everyone living in one place, one feed each."""
+    enclosure = session.get(Enclosure, enclosure_id)
+    if enclosure is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    target = request.url_for("housing_enclosure", enclosure_id=enclosure_id).path
+    return await _feed_everyone(
+        request, session, placement.occupants(session, enclosure.id), target
+    )
+
+
+@router.post("/racks/{rack_id}/feed", name="housing_rack_feed")
+async def feed_rack(request: Request, session: SessionDep, rack_id: int) -> Response:
+    """Feed everyone in every box of a rack, one feed each."""
+    rack = session.get(Rack, rack_id)
+    if rack is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    target = request.url_for("housing_rack", rack_id=rack_id).path
+    return await _feed_everyone(
+        request, session, group_feed.residents_of_rack(session, rack), target
+    )
 
 
 @router.get("", response_class=HTMLResponse, name="housing_list")
@@ -191,6 +274,8 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
         "cabinet": cabinet,
         "compartment": compartment,
         "circuits": list(session.scalars(select(Circuit).where(Circuit.rack_id == rack.id))),
+        **_group_menu(session, group_feed.residents_of_rack(session, rack)),
+        **_group_banner(request),
     }
     return _templates(request).TemplateResponse(
         request=request, name="housing/rack.html", context=context
@@ -268,6 +353,8 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "floor_area_cm2": area_cm2(floor_width, floor_depth),
         "animal": animal,
         "residents": residents,
+        **_group_menu(session, animals),
+        **_group_banner(request),
         "fit": residents[0]["fit"] if residents else None,
         "species": species_by_id.get(animal.species_id) if animal is not None else None,
         "rack": rack,

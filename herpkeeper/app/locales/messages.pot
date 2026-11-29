@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.86\n"
+"Project-Id-Version: HerpKeeper 0.0.87\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:31+0100\n"
+"POT-Creation-Date: 2026-11-29 23:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5060,6 +5060,69 @@ msgstr ""
 msgid "The male"
 msgstr ""
 
+msgid "Feed everyone"
+msgstr ""
+
+#, python-format
+msgid "Fed %(count)s animal."
+msgid_plural "Fed %(count)s animals."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s left out: the species does not eat that."
+msgid_plural "%(count)s left out: their species does not eat that."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "One feed is written for the %(count)s animal living here."
+msgid_plural "One feed each is written for the %(count)s animals living here."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Food item"
+msgstr ""
+
+#, python-format
+msgid "%(name)s from your stock"
+msgstr ""
+
+#, python-format
+msgid "litter of %(when)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s from elsewhere"
+msgstr ""
+
+msgid "Count for each"
+msgstr ""
+
+msgid "Insects dusted with"
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "by everyone"
+msgstr ""
+
+msgid "left in, confirm later"
+msgstr ""
+
+msgid "by nobody"
+msgstr ""
+
+msgid "Record for everyone"
+msgstr ""
+
+msgid "Nobody lives here to be fed."
+msgstr ""
+
 msgid "Lines of the genes"
 msgstr ""
 
@@ -5201,40 +5264,16 @@ msgstr ""
 msgid "Something else"
 msgstr ""
 
-msgid "Food"
-msgstr ""
-
-msgid "Food item"
-msgstr ""
-
-#, python-format
-msgid "%(name)s from your stock"
-msgstr ""
-
-#, python-format
-msgid "litter of %(when)s"
-msgstr ""
-
 #, python-format
 msgid "%(count)s left"
 msgid_plural "%(count)s left"
 msgstr[0] ""
 msgstr[1] ""
 
-#, python-format
-msgid "%(name)s from elsewhere"
-msgstr ""
-
 msgid "Count"
 msgstr ""
 
-msgid "Insects dusted with"
-msgstr ""
-
 msgid "What exactly"
-msgstr ""
-
-msgid "Taken"
 msgstr ""
 
 msgid "Of those eaten"

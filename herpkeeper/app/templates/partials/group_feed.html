@@ -1,0 +1,93 @@
+{# One feed for everyone in a place or a rack: each animal gets its own. #}
+{% macro group_feed(action, menu, offered, count, fed=none, skipped=0) %}
+<section class="panel" id="feed-all">
+  <h2>{{ _("Feed everyone") }}</h2>
+  {% if fed is not none %}
+  <div class="inline-error ok" role="status">
+    <span>
+      {% trans count=fed %}Fed {{ count }} animal.{% pluralize %}Fed {{ count }} animals.{% endtrans %}
+      {% if skipped %}{% trans count=skipped %}{{ count }} left out: the species does not eat that.{% pluralize %}{{ count }} left out: their species does not eat that.{% endtrans %}{% endif %}
+    </span>
+  </div>
+  {% endif %}
+  {% if count %}
+  <p class="muted">{% trans count=count %}One feed is written for the {{ count }} animal living here.{% pluralize %}One feed each is written for the {{ count }} animals living here.{% endtrans %}</p>
+  <form class="tap-row" method="post" action="{{ action }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if menu %}
+    <label class="field">
+      <span>{{ _("Food") }}</span>
+      <select name="food_group">
+        {% if not menu.known %}<option value="">—</option>{% endif %}
+        {% for offer in menu.offers %}
+        <option value="{{ offer.group.value }}" {% if offer.group == menu.default %}selected{% endif %}>{{ food_group_label(offer.group) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if offered %}
+    <label class="field">
+      <span>{{ _("Food item") }}</span>
+      <select name="feeder">
+        <option value="">—</option>
+        {% for block in offered %}
+        {% set name = local_text(block.species.name_i18n) %}
+        {% if block.stock %}
+        <optgroup label="{{ _('%(name)s from your stock', name=name) }}">
+          {% for source in block.stock %}
+          <option value="{{ source.value }}">{{ local_text(source.item.name_i18n) }} · {{ source.colony.name }}{% if source.litter %} · {{ _("litter of %(when)s", when=format_date(source.litter.born_date, 'short')) }}{% endif %}</option>
+          {% endfor %}
+        </optgroup>
+        {% endif %}
+        <optgroup label="{{ _('%(name)s from elsewhere', name=name) }}">
+          {% for item in block.items %}
+          <option value="item:{{ item.id }}">{{ local_text(item.name_i18n) }}</option>
+          {% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if menu.counted %}
+    <label class="field">
+      <span>{{ _("Count for each") }}</span>
+      <input type="number" name="count" inputmode="numeric" min="1" max="{{ menu.most }}" value="1">
+    </label>
+    {% endif %}
+    {% if menu.prey %}
+    <label class="field">
+      <span>{{ _("Offered") }}</span>
+      <select name="prey_state">
+        <option value="">—</option>
+        {% for state in prey_states %}
+        <option value="{{ state.value }}">{{ prey_state_label(state) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if menu.insects %}
+    <label class="field">
+      <span>{{ _("Insects dusted with") }}</span>
+      <select name="dusted">
+        <option value="">—</option>
+        {% for kind in supplement_kinds %}
+        <option value="{{ kind.value }}">{{ supplement_kind_label(kind) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% endif %}
+    <label class="field">
+      <span>{{ _("Taken") }}</span>
+      <select name="outcome">
+        <option value="taken">{{ _("by everyone") }}</option>
+        <option value="pending">{{ _("left in, confirm later") }}</option>
+        <option value="refused">{{ _("by nobody") }}</option>
+      </select>
+    </label>
+    <button class="button" type="submit">{{ _("Record for everyone") }}</button>
+  </form>
+  {% else %}
+  <p class="muted">{{ _("Nobody lives here to be fed.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}

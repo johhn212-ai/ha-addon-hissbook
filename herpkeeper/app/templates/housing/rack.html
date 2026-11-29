@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "partials/group_feed.html" as feed_all with context %}
 {% import "partials/elevation.html" as draw with context %}
 
 {% block title %}{{ rack.label or rack.name }} · HerpKeeper{% endblock %}
@@ -64,6 +65,10 @@
     {% endfor %}
   </div>
 </section>
+
+{% if group_count or group_fed is not none %}
+{{ feed_all.group_feed(path('housing_rack_feed', rack_id=rack.id), group_menu, group_offered, group_count, group_fed, group_skipped) }}
+{% endif %}
 
 <div class="columns">
   <section class="panel">

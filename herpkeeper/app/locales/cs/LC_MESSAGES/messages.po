@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:31+0100\n"
+"POT-Creation-Date: 2026-11-29 23:34+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -5408,6 +5408,72 @@ msgstr "Samice"
 msgid "The male"
 msgstr "Samec"
 
+msgid "Feed everyone"
+msgstr "Nakrmit všechny"
+
+#, python-format
+msgid "Fed %(count)s animal."
+msgid_plural "Fed %(count)s animals."
+msgstr[0] "Nakrmeno %(count)s zvíře."
+msgstr[1] "Nakrmena %(count)s zvířata."
+msgstr[2] "Nakrmeno %(count)s zvířat."
+
+#, python-format
+msgid "%(count)s left out: the species does not eat that."
+msgid_plural "%(count)s left out: their species does not eat that."
+msgstr[0] "%(count)s vynecháno: tenhle druh to nežere."
+msgstr[1] "%(count)s vynechána: jejich druh to nežere."
+msgstr[2] "%(count)s vynecháno: jejich druh to nežere."
+
+#, python-format
+msgid "One feed is written for the %(count)s animal living here."
+msgid_plural "One feed each is written for the %(count)s animals living here."
+msgstr[0] "Zapíše se krmení pro %(count)s zvíře, které tu bydlí."
+msgstr[1] "Každému z %(count)s zvířat, která tu bydlí, se zapíše vlastní krmení."
+msgstr[2] "Každému z %(count)s zvířat, která tu bydlí, se zapíše vlastní krmení."
+
+msgid "Food"
+msgstr "Potrava"
+
+msgid "Food item"
+msgstr "Krmivo"
+
+#, python-format
+msgid "%(name)s from your stock"
+msgstr "%(name)s ze zásoby"
+
+#, python-format
+msgid "litter of %(when)s"
+msgstr "vrh z %(when)s"
+
+#, python-format
+msgid "%(name)s from elsewhere"
+msgstr "%(name)s odjinud"
+
+msgid "Count for each"
+msgstr "Počet pro každé"
+
+msgid "Insects dusted with"
+msgstr "Poprášení hmyzu"
+
+msgid "Taken"
+msgstr "Sežráno"
+
+msgid "by everyone"
+msgstr "všemi"
+
+msgid "left in, confirm later"
+msgstr "nechat v boxu, potvrdit později"
+
+msgid "by nobody"
+msgstr "nikým"
+
+msgid "Record for everyone"
+msgstr "Zapsat všem"
+
+msgid "Nobody lives here to be fed."
+msgstr "Nikdo tu nebydlí."
+
 msgid "Lines of the genes"
 msgstr "Linie genů"
 
@@ -5563,20 +5629,6 @@ msgstr "Váha v gramech"
 msgid "Something else"
 msgstr "Něco jiného"
 
-msgid "Food"
-msgstr "Potrava"
-
-msgid "Food item"
-msgstr "Krmivo"
-
-#, python-format
-msgid "%(name)s from your stock"
-msgstr "%(name)s ze zásoby"
-
-#, python-format
-msgid "litter of %(when)s"
-msgstr "vrh z %(when)s"
-
 #, python-format
 msgid "%(count)s left"
 msgid_plural "%(count)s left"
@@ -5584,21 +5636,11 @@ msgstr[0] "zbývá %(count)s"
 msgstr[1] "zbývají %(count)s"
 msgstr[2] "zbývá %(count)s"
 
-#, python-format
-msgid "%(name)s from elsewhere"
-msgstr "%(name)s odjinud"
-
 msgid "Count"
 msgstr "Počet"
 
-msgid "Insects dusted with"
-msgstr "Poprášení hmyzu"
-
 msgid "What exactly"
 msgstr "Co přesně"
-
-msgid "Taken"
-msgstr "Sežráno"
 
 msgid "Of those eaten"
 msgstr "Z toho snědl"
