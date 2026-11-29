@@ -117,6 +117,13 @@
         <option value="young" {% if enclosure.intended_for == 'young' %}selected{% endif %}>{{ _("young animals") }}</option>
       </select>
     </label>
+    <label class="field-row">
+      <span>{{ _("Meant for species") }}</span>
+      <select class="field" name="intended_species_id">
+        <option value="">{{ _("any species") }}</option>
+        {% for species in species_list %}<option value="{{ species.id }}"{% if enclosure.intended_species_id == species.id %} selected{% endif %}>{{ local_text(species.name_i18n) }}</option>{% endfor %}
+      </select>
+    </label>
     {% if not rack %}
     <label class="field-row">
       <span>{{ _("Floor width in mm") }}</span>

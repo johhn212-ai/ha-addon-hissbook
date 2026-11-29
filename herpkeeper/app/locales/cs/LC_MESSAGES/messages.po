@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:37+0100\n"
+"POT-Creation-Date: 2026-11-30 00:57+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -4751,6 +4751,12 @@ msgstr "dospělé"
 msgid "young animals"
 msgstr "mláďata"
 
+msgid "Meant for species"
+msgstr "Určeno pro druh"
+
+msgid "any species"
+msgstr "jakýkoli druh"
+
 msgid "Floor width in mm"
 msgstr "Šířka podlahy v mm"
 
@@ -5066,6 +5072,9 @@ msgstr "Boxy se liší; jednotlivý box se mění na jeho kartě."
 
 msgid "Only places meant for adults count in the capacity of a season in Plans."
 msgstr "Do kapacity sezóny v Plánech se počítají jen místa určená pro dospělé."
+
+msgid "A place with a species counts only for that species."
+msgstr "Místo s druhem se počítá jen pro ten druh."
 
 msgid "Columns"
 msgstr "Sloupce"
@@ -6743,18 +6752,11 @@ msgid "Capacity in %(season)s"
 msgstr "Kapacita v sezóně %(season)s"
 
 #, python-format
-msgid "%(count)s place meant for adults"
-msgid_plural "%(count)s places meant for adults"
-msgstr[0] "%(count)s místo pro dospělé"
-msgstr[1] "%(count)s místa pro dospělé"
-msgstr[2] "%(count)s míst pro dospělé"
-
-#, python-format
-msgid "%(count)s adult place (terrariums and rack boxes)"
-msgid_plural "%(count)s adult places (terrariums and rack boxes)"
-msgstr[0] "%(count)s místo pro dospělé (terária a boxy v racku)"
-msgstr[1] "%(count)s místa pro dospělé (terária a boxy v racku)"
-msgstr[2] "%(count)s míst pro dospělé (terária a boxy v racku)"
+msgid "%(count)s place"
+msgid_plural "%(count)s places"
+msgstr[0] "%(count)s místo"
+msgstr[1] "%(count)s místa"
+msgstr[2] "%(count)s míst"
 
 #, python-format
 msgid "%(count)s breeder or holdback kept"
@@ -6770,12 +6772,71 @@ msgstr[0] "%(count)s plánovaný nákup nebo holdback"
 msgstr[1] "%(count)s plánované nákupy a holdbacky"
 msgstr[2] "%(count)s plánovaných nákupů a holdbacků"
 
+#, python-format
+msgid "%(count)s place short"
+msgid_plural "%(count)s places short"
+msgstr[0] "chybí %(count)s místo"
+msgstr[1] "chybí %(count)s místa"
+msgstr[2] "chybí %(count)s míst"
+
+#, python-format
+msgid "%(count)s free"
+msgid_plural "%(count)s free"
+msgstr[0] "%(count)s volné"
+msgstr[1] "%(count)s volná"
+msgstr[2] "%(count)s volných"
+
+#, python-format
+msgid ""
+"%(count)s place for adults has no species and is not counted. Set the "
+"species on the place or on the rack."
+msgid_plural ""
+"%(count)s places for adults have no species and are not counted. Set the "
+"species on the place or on the rack."
+msgstr[0] ""
+"%(count)s místo pro dospělé nemá druh a nepočítá se. Nastav druh u místa "
+"nebo u racku."
+msgstr[1] ""
+"%(count)s místa pro dospělé nemají druh a nepočítají se. Nastav druh u "
+"místa nebo u racku."
+msgstr[2] ""
+"%(count)s míst pro dospělé nemá druh a nepočítají se. Nastav druh u místa"
+" nebo u racku."
+
+#, python-format
+msgid "%(count)s plan has no species, so it is not counted anywhere."
+msgid_plural "%(count)s plans have no species, so they are not counted anywhere."
+msgstr[0] "%(count)s plán nemá druh, takže se nikam nepočítá."
+msgstr[1] "%(count)s plány nemají druh, takže se nikam nepočítají."
+msgstr[2] "%(count)s plánů nemá druh, takže se nikam nepočítají."
+
+#, python-format
+msgid "%(count)s place meant for adults"
+msgid_plural "%(count)s places meant for adults"
+msgstr[0] "%(count)s místo pro dospělé"
+msgstr[1] "%(count)s místa pro dospělé"
+msgstr[2] "%(count)s míst pro dospělé"
+
+#, python-format
+msgid "%(count)s adult place (terrariums and rack boxes)"
+msgid_plural "%(count)s adult places (terrariums and rack boxes)"
+msgstr[0] "%(count)s místo pro dospělé (terária a boxy v racku)"
+msgstr[1] "%(count)s místa pro dospělé (terária a boxy v racku)"
+msgstr[2] "%(count)s míst pro dospělé (terária a boxy v racku)"
+
 msgid ""
 "No place is marked as meant for adults yet, so every terrarium and rack "
 "box is counted. Mark them on the place or on the rack."
 msgstr ""
 "Zatím žádné místo není označené pro dospělé, takže se počítají všechna "
 "terária a boxy v racku. Označ je u místa nebo u racku."
+
+msgid ""
+"Set the species a place is meant for and the capacity is counted for each"
+" species apart."
+msgstr ""
+"Nastav u míst druh, pro který jsou určená, a kapacita se spočítá zvlášť "
+"pro každý druh."
 
 #, python-format
 msgid "One place short: build more before the plans come true."

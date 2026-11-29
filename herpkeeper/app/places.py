@@ -41,6 +41,7 @@ from app.models import (
     EntityBinding,
     MaintenanceItem,
     MaintenanceLog,
+    Species,
     Substrate,
 )
 
@@ -94,6 +95,7 @@ class PlaceForm:
     floor_depth_mm: int | None
     notes: str | None
     intended_for: str | None = None
+    intended_species_id: int | None = None
 
 
 # Who a place is meant for. Not said is allowed and counts as neither.
@@ -104,6 +106,20 @@ def intended(raw: Any) -> str | None:  # noqa: ANN401
     """Return who a place is meant for, from a form value, or None for not said."""
     value = str(raw or "").strip()
     return value if value in INTENDED else None
+
+
+def intended_species(session: Session, raw: Any) -> int | None:  # noqa: ANN401
+    """Return the species a place is meant for, from a form value, or None.
+
+    An id that is not a whole number or names no species is taken as not said
+    rather than refused: the select only ever offers real species, so anything
+    else is a stale page, and a stale page should not cost the rest of the form.
+    """
+    text = str(raw or "").strip()
+    if not text.isdigit():
+        return None
+    species_id = int(text)
+    return species_id if session.get(Species, species_id) is not None else None
 
 
 def _text(raw: Any, limit: int) -> str:  # noqa: ANN401
@@ -165,15 +181,31 @@ def parse_place(form: Any) -> PlaceForm:  # noqa: ANN401
         floor_depth_mm=depth,
         notes=_text(form.get("notes"), MAX_NOTES) or None,
         intended_for=intended(form.get("intended_for")),
+        intended_species_id=_species_id(form.get("intended_species_id")),
     )
 
 
-def mark_rack(session: Session, rack_id: int, raw: Any) -> int:  # noqa: ANN401
-    """Say for every box of a rack who it is meant for. Return how many boxes."""
+def _species_id(raw: Any) -> int | None:  # noqa: ANN401
+    text = str(raw or "").strip()
+    return int(text) if text.isdigit() else None
+
+
+def mark_rack(
+    session: Session,
+    rack_id: int,
+    raw: Any,  # noqa: ANN401
+    species_raw: Any = None,  # noqa: ANN401
+) -> int:
+    """Say for every box of a rack who and which species it is meant for.
+
+    Return how many boxes were marked.
+    """
     value = intended(raw)
+    species_id = intended_species(session, species_raw)
     boxes = list(session.scalars(select(Enclosure).where(Enclosure.rack_id == rack_id)))
     for box in boxes:
         box.intended_for = value
+        box.intended_species_id = species_id
     session.flush()
     return len(boxes)
 
@@ -196,6 +228,12 @@ def save_place(session: Session, enclosure: Enclosure, form: PlaceForm) -> Enclo
     enclosure.floor_depth_mm = form.floor_depth_mm
     enclosure.notes = form.notes
     enclosure.intended_for = form.intended_for
+    enclosure.intended_species_id = (
+        form.intended_species_id
+        if form.intended_species_id is not None
+        and session.get(Species, form.intended_species_id) is not None
+        else None
+    )
     session.flush()
     return enclosure
 

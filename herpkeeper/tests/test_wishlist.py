@@ -326,3 +326,136 @@ def test_a_rack_is_marked_from_its_page(build_client: ClientFactory) -> None:
         plans = client.get("/wishlist").text
 
     assert "2 places meant for adults" in plans
+
+
+def test_capacity_is_counted_per_species_once_a_place_says_it(
+    seeded_session: Session,
+) -> None:
+    from app import places
+    from app.enums import AnimalStatus, WishKind, WishStatus
+    from app.models import Animal, Rack, Species, WishlistItem
+
+    python, dragon = list(seeded_session.scalars(select(Species).limit(2)))
+    rack = Rack(name="SP", shelf_count=3)
+    seeded_session.add(rack)
+    seeded_session.flush()
+    for shelf in (1, 2, 3):
+        seeded_session.add(
+            Enclosure(
+                name=f"SP-{shelf}",
+                kind=EnclosureKind.RACK_BOX,
+                rack_id=rack.id,
+                shelf=shelf,
+                column=1,
+            )
+        )
+    terrarium = Enclosure(
+        name="T-dragon",
+        kind=EnclosureKind.TERRARIUM,
+        intended_for="adult",
+        intended_species_id=dragon.id,
+    )
+    loose = Enclosure(name="T-loose", kind=EnclosureKind.TERRARIUM, intended_for="adult")
+    seeded_session.add_all([terrarium, loose])
+    seeded_session.flush()
+    assert places.mark_rack(seeded_session, rack.id, "adult", str(python.id)) == 3
+    seeded_session.add_all(
+        [
+            Animal(uid="X-P1", name="P1", species_id=python.id, status=AnimalStatus.BREEDING),
+            Animal(uid="X-P2", name="P2", species_id=python.id, status=AnimalStatus.BREEDING),
+            Animal(uid="X-D1", name="D1", species_id=dragon.id, status=AnimalStatus.BREEDING),
+            WishlistItem(
+                title="Plan P",
+                kind=WishKind.PURCHASE,
+                status=WishStatus.PLANNED,
+                species_id=python.id,
+                season_target="2027/28",
+            ),
+            WishlistItem(
+                title="Plan D",
+                kind=WishKind.PURCHASE,
+                status=WishStatus.PLANNED,
+                species_id=dragon.id,
+                season_target="2027/28",
+            ),
+            WishlistItem(
+                title="Plan ?",
+                kind=WishKind.PURCHASE,
+                status=WishStatus.PLANNED,
+                season_target="2027/28",
+            ),
+        ]
+    )
+    seeded_session.flush()
+
+    result = wishlist.capacity(seeded_session, "2027/28")
+    rows = {row.species_id: row for row in result.by_species}
+
+    assert result.per_species
+    assert (rows[python.id].places, rows[python.id].needed, rows[python.id].over) == (3, 3, False)
+    # The dragon's own terrarium does not take the python's spare, nor the loose one.
+    assert (rows[dragon.id].places, rows[dragon.id].needed, rows[dragon.id].over) == (1, 2, True)
+    assert result.over
+    assert result.loose_places == 1
+    assert result.loose_plans == 1
+
+
+def test_a_box_for_the_young_never_counts_for_its_species(seeded_session: Session) -> None:
+    from app.models import Species
+
+    species = seeded_session.scalars(select(Species)).first()
+    assert species is not None
+    seeded_session.add_all(
+        [
+            Enclosure(
+                name="Y1",
+                kind=EnclosureKind.TERRARIUM,
+                intended_for="young",
+                intended_species_id=species.id,
+            ),
+            Enclosure(name="A1", kind=EnclosureKind.TERRARIUM, intended_species_id=species.id),
+        ]
+    )
+    seeded_session.flush()
+
+    rows = {row.species_id: row for row in wishlist.capacity(seeded_session, "2027/28").by_species}
+
+    assert rows[species.id].places == 1
+
+
+def test_a_species_that_does_not_exist_is_taken_as_not_said(seeded_session: Session) -> None:
+    from app import places
+
+    assert places.intended_species(seeded_session, "999999") is None
+    assert places.intended_species(seeded_session, "x") is None
+    assert places.intended_species(seeded_session, "") is None
+
+
+def test_the_species_of_a_place_is_saved_from_its_form(build_client: ClientFactory) -> None:
+    from app.models import Species
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            place = Enclosure(name="T-form", kind=EnclosureKind.TERRARIUM)
+            session.add(place)
+            session.flush()
+            place_id = place.id
+            species_id = session.scalars(select(Species)).first().id
+        assert "Meant for species" in client.get(f"/housing/enclosures/{place_id}/edit").text
+        client.post(
+            f"/housing/enclosures/{place_id}/edit",
+            data={
+                "csrf_token": client.cookies[CSRF_COOKIE],
+                "name": "T-form",
+                "kind": EnclosureKind.TERRARIUM.value,
+                "intended_for": "adult",
+                "intended_species_id": str(species_id),
+            },
+        )
+        with session_scope() as session:
+            saved = session.get(Enclosure, place_id)
+            assert saved is not None
+            assert saved.intended_species_id == species_id
+        plans = client.get("/wishlist").text
+
+    assert "1 free" in plans or "places short" in plans or "place short" in plans

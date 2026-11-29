@@ -16,7 +16,8 @@ from starlette.exceptions import HTTPException
 from app import places, substrates
 from app.db import get_db_session
 from app.enums import EnclosureKind, EntityRole, MaintenanceKind, Season
-from app.models import ClimateTarget, Enclosure, EntityBinding, MaintenanceItem, Rack
+from app.models import ClimateTarget, Enclosure, EntityBinding, MaintenanceItem, Rack, Species
+from app.species import sorted_by_name
 
 router = APIRouter(prefix="/housing", tags=["housing"])
 
@@ -49,6 +50,7 @@ def _context(session: Session, enclosure: Enclosure, **extra: Any) -> dict[str, 
         "enclosure": enclosure,
         "rack": session.get(Rack, enclosure.rack_id) if enclosure.rack_id else None,
         "kinds": list(EnclosureKind),
+        "species_list": sorted_by_name(list(session.scalars(select(Species)))),
         "roles": list(EntityRole),
         "seasons": list(Season),
         "part_kinds": list(MaintenanceKind),

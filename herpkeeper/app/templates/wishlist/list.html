@@ -18,6 +18,22 @@
 
 <section class="panel{% if capacity.over %} is-overdue{% endif %}" id="capacity">
   <h2>{{ _("Capacity in %(season)s", season=capacity.season) }}</h2>
+  {% if capacity.per_species %}
+  <ul class="plain-list capacity-species">
+    {% for row in capacity.by_species %}{% set sp = species_by_id.get(row.species_id) %}
+    <li{% if row.over %} class="is-short"{% endif %}>
+      <strong>{{ local_text(sp.name_i18n) if sp else '#' ~ row.species_id }}</strong>
+      <span class="muted">{% trans count=row.places %}{{ count }} place{% pluralize %}{{ count }} places{% endtrans %}
+        · {% trans count=row.adults %}{{ count }} breeder or holdback kept{% pluralize %}{{ count }} breeders and holdbacks kept{% endtrans %}
+        · {% trans count=row.planned %}{{ count }} purchase or holdback planned{% pluralize %}{{ count }} purchases and holdbacks planned{% endtrans %}</span>
+      {% if row.over %}<span class="chip warn-high">{% trans count=row.needed - row.places %}{{ count }} place short{% pluralize %}{{ count }} places short{% endtrans %}</span>
+      {% else %}<span class="chip">{% trans count=row.places - row.needed %}{{ count }} free{% pluralize %}{{ count }} free{% endtrans %}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if capacity.loose_places %}<p class="muted">{% trans count=capacity.loose_places %}{{ count }} place for adults has no species and is not counted. Set the species on the place or on the rack.{% pluralize %}{{ count }} places for adults have no species and are not counted. Set the species on the place or on the rack.{% endtrans %}</p>{% endif %}
+  {% if capacity.loose_plans %}<p class="muted">{% trans count=capacity.loose_plans %}{{ count }} plan has no species, so it is not counted anywhere.{% pluralize %}{{ count }} plans have no species, so they are not counted anywhere.{% endtrans %}</p>{% endif %}
+  {% else %}
   <p>
     {% if capacity.marked %}{% trans count=capacity.places %}{{ count }} place meant for adults{% pluralize %}{{ count }} places meant for adults{% endtrans %}
     {% else %}{% trans count=capacity.places %}{{ count }} adult place (terrariums and rack boxes){% pluralize %}{{ count }} adult places (terrariums and rack boxes){% endtrans %}{% endif %}
@@ -25,10 +41,12 @@
     · {% trans count=capacity.planned %}{{ count }} purchase or holdback planned{% pluralize %}{{ count }} purchases and holdbacks planned{% endtrans %}
   </p>
   {% if not capacity.marked %}<p class="muted">{{ _("No place is marked as meant for adults yet, so every terrarium and rack box is counted. Mark them on the place or on the rack.") }}</p>{% endif %}
+  <p class="muted">{{ _("Set the species a place is meant for and the capacity is counted for each species apart.") }}</p>
   {% if capacity.over %}
   <div class="inline-error" role="alert"><span>{% trans count=capacity.needed - capacity.places %}One place short: build more before the plans come true.{% pluralize %}{{ count }} places short: build more before the plans come true.{% endtrans %}</span></div>
   {% else %}
   <p class="muted">{% trans count=capacity.places - capacity.needed %}{{ count }} place to spare.{% pluralize %}{{ count }} places to spare.{% endtrans %}</p>
+  {% endif %}
   {% endif %}
 </section>
 

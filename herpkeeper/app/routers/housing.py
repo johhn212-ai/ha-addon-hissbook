@@ -37,6 +37,7 @@ from app.models import (
 from app.racks import load_columns, rack_view
 from app.readings import readings_for
 from app.settings import get_settings
+from app.species import sorted_by_name
 from app.units import area_cm2
 
 router = APIRouter(prefix="/housing", tags=["housing"])
@@ -156,13 +157,23 @@ async def feed_enclosure(request: Request, session: SessionDep, enclosure_id: in
     )
 
 
+def _rack_marks(session: Session, rack_id: int) -> dict[str, Any]:
+    """Return what the boxes of a rack say they are for, and the species to pick from."""
+    boxes = list(session.scalars(select(Enclosure).where(Enclosure.rack_id == rack_id)))
+    return {
+        "rack_intended": {box.intended_for for box in boxes},
+        "rack_species": {box.intended_species_id for box in boxes},
+        "species_list": sorted_by_name(list(session.scalars(select(Species)))),
+    }
+
+
 @router.post("/racks/{rack_id}/intended", name="housing_rack_intended")
 async def rack_intended(request: Request, session: SessionDep, rack_id: int) -> Response:
     """Say for every box of a rack whether it is meant for adults or the young."""
     if session.get(Rack, rack_id) is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     form = await request.form()
-    places.mark_rack(session, rack_id, form.get("intended_for"))
+    places.mark_rack(session, rack_id, form.get("intended_for"), form.get("intended_species_id"))
     session.commit()
     target = request.url_for("housing_rack", rack_id=rack_id).path
     return RedirectResponse(f"{target}?changed=1", status_code=HTTPStatus.SEE_OTHER)
@@ -287,10 +298,7 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
         "compartment": compartment,
         "circuits": list(session.scalars(select(Circuit).where(Circuit.rack_id == rack.id))),
         **_group_menu(session, group_feed.residents_of_rack(session, rack)),
-        "rack_intended": {
-            box.intended_for
-            for box in session.scalars(select(Enclosure).where(Enclosure.rack_id == rack.id))
-        },
+        **_rack_marks(session, rack.id),
         **_group_banner(request),
     }
     return _templates(request).TemplateResponse(
@@ -366,6 +374,11 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
 
     context = {
         "enclosure": enclosure,
+        "intended_species": (
+            session.get(Species, enclosure.intended_species_id)
+            if enclosure.intended_species_id is not None
+            else None
+        ),
         "floor_area_cm2": area_cm2(floor_width, floor_depth),
         "animal": animal,
         "residents": residents,

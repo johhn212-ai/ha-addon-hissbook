@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.97\n"
+"Project-Id-Version: HerpKeeper 0.0.98\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:37+0100\n"
+"POT-Creation-Date: 2026-11-30 00:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4457,6 +4457,12 @@ msgstr ""
 msgid "young animals"
 msgstr ""
 
+msgid "Meant for species"
+msgstr ""
+
+msgid "any species"
+msgstr ""
+
 msgid "Floor width in mm"
 msgstr ""
 
@@ -4742,6 +4748,9 @@ msgid "The boxes differ; a single box is changed on its own card."
 msgstr ""
 
 msgid "Only places meant for adults count in the capacity of a season in Plans."
+msgstr ""
+
+msgid "A place with a species counts only for that species."
 msgstr ""
 
 msgid "Columns"
@@ -6334,14 +6343,8 @@ msgid "Capacity in %(season)s"
 msgstr ""
 
 #, python-format
-msgid "%(count)s place meant for adults"
-msgid_plural "%(count)s places meant for adults"
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-format
-msgid "%(count)s adult place (terrariums and rack boxes)"
-msgid_plural "%(count)s adult places (terrariums and rack boxes)"
+msgid "%(count)s place"
+msgid_plural "%(count)s places"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -6357,9 +6360,54 @@ msgid_plural "%(count)s purchases and holdbacks planned"
 msgstr[0] ""
 msgstr[1] ""
 
+#, python-format
+msgid "%(count)s place short"
+msgid_plural "%(count)s places short"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s free"
+msgid_plural "%(count)s free"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"%(count)s place for adults has no species and is not counted. Set the "
+"species on the place or on the rack."
+msgid_plural ""
+"%(count)s places for adults have no species and are not counted. Set the "
+"species on the place or on the rack."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s plan has no species, so it is not counted anywhere."
+msgid_plural "%(count)s plans have no species, so they are not counted anywhere."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s place meant for adults"
+msgid_plural "%(count)s places meant for adults"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s adult place (terrariums and rack boxes)"
+msgid_plural "%(count)s adult places (terrariums and rack boxes)"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid ""
 "No place is marked as meant for adults yet, so every terrarium and rack "
 "box is counted. Mark them on the place or on the rack."
+msgstr ""
+
+msgid ""
+"Set the species a place is meant for and the capacity is counted for each"
+" species apart."
 msgstr ""
 
 #, python-format

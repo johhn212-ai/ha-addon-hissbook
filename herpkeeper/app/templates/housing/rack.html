@@ -79,10 +79,18 @@
         <option value="young"{% if current == ['young'] %} selected{% endif %}>{{ _("young animals") }}</option>
       </select>
     </label>
+    {% set current_species = rack_species | list %}
+    <label class="field">
+      <span>{{ _("Meant for species") }}</span>
+      <select name="intended_species_id">
+        <option value="">{{ _("any species") }}</option>
+        {% for species in species_list %}<option value="{{ species.id }}"{% if current_species == [species.id] %} selected{% endif %}>{{ local_text(species.name_i18n) }}</option>{% endfor %}
+      </select>
+    </label>
     <button class="button ghost" type="submit">{{ _("Save") }}</button>
   </form>
-  {% if current | length > 1 %}<p class="muted">{{ _("The boxes differ; a single box is changed on its own card.") }}</p>{% endif %}
-  <p class="muted">{{ _("Only places meant for adults count in the capacity of a season in Plans.") }}</p>
+  {% if current | length > 1 or current_species | length > 1 %}<p class="muted">{{ _("The boxes differ; a single box is changed on its own card.") }}</p>{% endif %}
+  <p class="muted">{{ _("Only places meant for adults count in the capacity of a season in Plans.") }} {{ _("A place with a species counts only for that species.") }}</p>
 </section>
 
 {% if group_count or group_fed is not none %}

@@ -52,6 +52,7 @@ from app.models import (
     WishlistPairing,
 )
 from app.morphs import CarriedGene
+from app.species import sorted_by_name
 
 SEASON: Final[re.Pattern[str]] = re.compile(r"^\d{4}/\d{2}$")
 MAX_TITLE: Final[int] = 200
@@ -368,8 +369,34 @@ def holdbacks_for(session: Session, pairing_id: int) -> list[WishlistItem]:
 
 
 @dataclass(frozen=True)
+class SpeciesCapacity:
+    """One species' places against its adults kept and the plans that need one."""
+
+    species_id: int
+    places: int
+    adults: int
+    planned: int
+
+    @property
+    def needed(self) -> int:
+        """Places the species asks for in the season."""
+        return self.adults + self.planned
+
+    @property
+    def over(self) -> bool:
+        """Whether the species wants more places than it has."""
+        return self.needed > self.places
+
+
+@dataclass(frozen=True)
 class Capacity:
-    """Adult places against the adults kept and the plans that will need one."""
+    """Adult places against the adults kept and the plans that will need one.
+
+    Once any place says which species it is meant for, the season is counted
+    per species in `by_species`, and the totals only sum those rows: a place
+    with no species and a plan with no species are counted apart, as
+    `loose_places` and `loose_plans`, so neither fills a gap it cannot fill.
+    """
 
     season: str
     places: int
@@ -377,6 +404,14 @@ class Capacity:
     planned: int
     # Whether the places counted are those marked for adults, or every place.
     marked: bool = False
+    by_species: tuple[SpeciesCapacity, ...] = ()
+    loose_places: int = 0
+    loose_plans: int = 0
+
+    @property
+    def per_species(self) -> bool:
+        """Whether the season is counted species by species."""
+        return bool(self.by_species)
 
     @property
     def needed(self) -> int:
@@ -385,44 +420,108 @@ class Capacity:
 
     @property
     def over(self) -> bool:
-        """Whether the season wants more places than there are."""
+        """Whether the season wants more places than there are, for any species."""
+        if self.per_species:
+            return any(row.over for row in self.by_species)
         return self.needed > self.places
+
+
+def _count(session: Session, statement: Any) -> int:  # noqa: ANN401
+    return int(session.scalar(statement) or 0)
+
+
+def _per_species(session: Session, season: str) -> dict[int, list[int]]:
+    """Return places, adults and plans of the season, keyed by species."""
+    rows: dict[int, list[int]] = {}
+    queries = (
+        select(Enclosure.intended_species_id, func.count(Enclosure.id))
+        .where(
+            Enclosure.intended_species_id.is_not(None),
+            # A place for the young never takes an adult, whatever its species.
+            func.coalesce(Enclosure.intended_for, "") != "young",
+        )
+        .group_by(Enclosure.intended_species_id),
+        select(Animal.species_id, func.count(Animal.id))
+        .where(Animal.deleted_at.is_(None), Animal.status.in_(ADULTS))
+        .group_by(Animal.species_id),
+        select(WishlistItem.species_id, func.count(WishlistItem.id))
+        .where(
+            WishlistItem.species_id.is_not(None),
+            WishlistItem.season_target == season,
+            WishlistItem.kind.in_(TAKES_A_PLACE),
+            WishlistItem.status.in_(OPEN),
+        )
+        .group_by(WishlistItem.species_id),
+    )
+    for column, query in enumerate(queries):
+        for species_id, count in session.execute(query):
+            rows.setdefault(int(species_id), [0, 0, 0])[column] = int(count)
+    return rows
 
 
 def capacity(session: Session, season: str) -> Capacity:
     """Return the season's capacity: terrariums and rack boxes against breeders and plans."""
-    marked = int(
-        session.scalar(select(func.count(Enclosure.id)).where(Enclosure.intended_for == "adult"))
-        or 0
+    plans = (
+        WishlistItem.season_target == season,
+        WishlistItem.kind.in_(TAKES_A_PLACE),
+        WishlistItem.status.in_(OPEN),
+    )
+    by_species_marked = _count(
+        session,
+        select(func.count(Enclosure.id)).where(Enclosure.intended_species_id.is_not(None)),
+    )
+    if by_species_marked:
+        found = _per_species(session, season)
+        order = {
+            row.id: index
+            for index, row in enumerate(sorted_by_name(list(session.scalars(select(Species)))))
+        }
+        rows = tuple(
+            sorted(
+                (
+                    SpeciesCapacity(species_id=key, places=p, adults=a, planned=w)
+                    for key, (p, a, w) in found.items()
+                ),
+                key=lambda row: order.get(row.species_id, len(order)),
+            )
+        )
+        return Capacity(
+            season=season,
+            places=sum(row.places for row in rows),
+            adults=sum(row.adults for row in rows),
+            planned=sum(row.planned for row in rows),
+            marked=True,
+            by_species=rows,
+            loose_places=_count(
+                session,
+                select(func.count(Enclosure.id)).where(
+                    Enclosure.intended_species_id.is_(None), Enclosure.intended_for == "adult"
+                ),
+            ),
+            loose_plans=_count(
+                session,
+                select(func.count(WishlistItem.id)).where(
+                    WishlistItem.species_id.is_(None), *plans
+                ),
+            ),
+        )
+
+    marked = _count(
+        session, select(func.count(Enclosure.id)).where(Enclosure.intended_for == "adult")
     )
     # Until a keeper says which places are for adults, every terrarium and box
     # counts, and the screen says the figure is only that.
-    places = marked or int(
-        session.scalar(
-            select(func.count(Enclosure.id)).where(
-                Enclosure.kind.in_(ADULT_PLACES), Enclosure.intended_for.is_(None)
-            )
-        )
-        or 0
+    places = marked or _count(
+        session,
+        select(func.count(Enclosure.id)).where(
+            Enclosure.kind.in_(ADULT_PLACES), Enclosure.intended_for.is_(None)
+        ),
     )
-    adults = int(
-        session.scalar(
-            select(func.count(Animal.id)).where(
-                Animal.deleted_at.is_(None), Animal.status.in_(ADULTS)
-            )
-        )
-        or 0
+    adults = _count(
+        session,
+        select(func.count(Animal.id)).where(Animal.deleted_at.is_(None), Animal.status.in_(ADULTS)),
     )
-    planned = int(
-        session.scalar(
-            select(func.count(WishlistItem.id)).where(
-                WishlistItem.season_target == season,
-                WishlistItem.kind.in_(TAKES_A_PLACE),
-                WishlistItem.status.in_(OPEN),
-            )
-        )
-        or 0
-    )
+    planned = _count(session, select(func.count(WishlistItem.id)).where(*plans))
     return Capacity(
         season=season, places=places, adults=adults, planned=planned, marked=bool(marked)
     )

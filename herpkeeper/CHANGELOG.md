@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.99
+
+**Česky**
+
+- **Určeno pro druh:** u místa (Upravit místo) i hromadně u racku volba
+  *Určeno pro druh*. Karta místa ukazuje druh jako čip.
+- **Kapacita v Plánech po druzích:** jakmile má aspoň jedno místo druh,
+  kapacita se počítá zvlášť pro každý druh (místa, chovná zvířata a holdbacky,
+  plánované nákupy a holdbacky → kolik je volných nebo kolik chybí). Terárium
+  agamy ani želvárium už nejsou volné místo pro krajty. Místo pro mláďata se
+  nepočítá nikdy. Místa pro dospělé bez druhu a plány bez druhu se do
+  kapacity nepočítají a obrazovka je vypíše zvlášť. Migrace 0028.
+
+**English**
+
+- **Meant for a species:** a place, and every box of a rack at once, can say
+  which species it is meant for. Once any place does, the season's capacity
+  in Plans is counted per species; places and plans with no species are listed
+  apart and not counted. Migration 0028.
+
 ## 0.0.98
 
 **Česky**

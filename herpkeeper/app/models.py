@@ -900,6 +900,10 @@ class Enclosure(SyncIdentity, Base):
     # Who the place is meant for: "adult", "young", or not said. Only places
     # meant for adults count in a season's capacity.
     intended_for: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    # The species the place is meant for, or not said. Once any place says it,
+    # a season's capacity is counted per species: a terrarium for a dragon is no
+    # free place for a python. A plain integer for the reason given above.
+    intended_species_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class EntityBinding(Base):

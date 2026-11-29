@@ -2831,3 +2831,6 @@ details.case h3 { margin-block: 0.8rem 0.3rem; }
 .tag-tools { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; font-size: 0.8rem; }
 .tag-id { font-family: var(--mono); font-size: 0.7rem; overflow-wrap: anywhere; }
 .scanned { justify-content: space-between; margin-bottom: var(--gap); }
+.capacity-species li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+.capacity-species li .chip { margin-left: auto; }
+.capacity-species li.is-short strong { color: var(--rust); }
