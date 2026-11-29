@@ -259,11 +259,15 @@ def remove_binding(session: Session, binding: EntityBinding) -> None:
     session.flush()
 
 
-def save_part(session: Session, enclosure: Enclosure, form: Any) -> MaintenanceItem:  # noqa: ANN401
-    """Add a part that wears out to one place."""
+MAX_POWER_W: Final[int] = 5000
+MAX_SPARES: Final[int] = 99
+REASON_POWER: Final[str] = "power"
+REASON_SPARES: Final[str] = "spares"
+
+
+def _fill_part(session: Session, item: MaintenanceItem, form: Any) -> None:  # noqa: ANN401
+    """Read the fields every part has from a form into it."""
     kind = _member(form.get("kind"), MaintenanceKind, REASON_KIND)
-    interval = _whole(form.get("interval_days"), 1, MAX_INTERVAL_DAYS, REASON_INTERVAL)
-    installed = _date(form.get("installed_on"))
     # Only a substrate part is made of a substrate. The field is on the form
     # for every kind, and a lamp that was left pointing at cedar says nothing.
     substrate_id: int | None = None
@@ -272,16 +276,32 @@ def save_part(session: Session, enclosure: Enclosure, form: Any) -> MaintenanceI
         if chosen is not None and session.get(Substrate, chosen) is None:
             raise PlaceError(REASON_SUBSTRATE)
         substrate_id = chosen
-    item = MaintenanceItem(
-        kind=kind,
-        label=_text(form.get("label"), MAX_LABEL) or None,
-        enclosure_id=enclosure.id,
-        interval_days=interval,
-        installed_on=installed,
-        notes=_text(form.get("notes"), MAX_NOTES) or None,
-        substrate_id=substrate_id,
-    )
+    item.kind = kind
+    item.label = _text(form.get("label"), MAX_LABEL) or None
+    item.interval_days = _whole(form.get("interval_days"), 1, MAX_INTERVAL_DAYS, REASON_INTERVAL)
+    item.installed_on = _date(form.get("installed_on"))
+    item.substrate_id = substrate_id
+    item.brand = _text(form.get("brand"), MAX_LABEL) or None
+    item.model = _text(form.get("model"), MAX_LABEL) or None
+    item.power_w = _whole(form.get("power_w"), 1, MAX_POWER_W, REASON_POWER)
+    item.warranty_until = _date(form.get("warranty_until"))
+    item.spare_count = _whole(form.get("spare_count"), 0, MAX_SPARES, REASON_SPARES) or 0
+    if form.get("notes") is not None:
+        item.notes = _text(form.get("notes"), MAX_NOTES) or None
+
+
+def save_part(session: Session, enclosure: Enclosure, form: Any) -> MaintenanceItem:  # noqa: ANN401
+    """Add a part that wears out to one place."""
+    item = MaintenanceItem(enclosure_id=enclosure.id, spare_count=0)
+    _fill_part(session, item, form)
     session.add(item)
+    session.flush()
+    return item
+
+
+def update_part(session: Session, item: MaintenanceItem, form: Any) -> MaintenanceItem:  # noqa: ANN401
+    """Change what is known about a part: what it is, the piece, the spares."""
+    _fill_part(session, item, form)
     session.flush()
     return item
 

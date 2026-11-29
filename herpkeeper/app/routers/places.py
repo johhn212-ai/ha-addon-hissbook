@@ -181,6 +181,23 @@ async def save_part(request: Request, session: SessionDep, enclosure_id: int) ->
     return _card(request, enclosure_id, changed=1)
 
 
+@router.post("/parts/{item_id}/edit", name="place_part_update")
+async def update_part(request: Request, session: SessionDep, item_id: int) -> Response:
+    """Change a part fitted to this place."""
+    item = session.get(MaintenanceItem, item_id)
+    if item is None or item.enclosure_id is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    enclosure_id = item.enclosure_id
+    data = await request.form()
+    try:
+        places.update_part(session, item, data)
+    except places.PlaceError as error:
+        session.rollback()
+        return _refused(request, session, _place(session, enclosure_id), error.reason)
+    session.commit()
+    return _card(request, enclosure_id, changed=1)
+
+
 @router.post("/parts/{item_id}/delete", name="place_part_delete")
 async def delete_part(request: Request, session: SessionDep, item_id: int) -> Response:
     """Take a part off this place, along with everything recorded about it."""

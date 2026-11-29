@@ -42,6 +42,7 @@
           {% if entry.where %} · {{ entry.where }}{% endif %}
           {% if entry.item.interval_days %} · {{ _("every %(days)s days", days=entry.item.interval_days) }}{% endif %}
         </span>
+        {{ upkeep.piece(entry, today) }}
       </div>
       <div class="upkeep-when">{{ upkeep.due_line(entry) }}</div>
       {% if not entry.retired %}

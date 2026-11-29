@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.92
+
+**Česky**
+
+- **Díly jako kusy:** díl údržby má nově značku, model, příkon (W), konec
+  záruky a počet náhradních kusů na skladě. Vyplní se při přidání dílu nebo
+  přes nové *Upravit* u každého dílu v úpravě místa. Karta místa i stránka
+  Údržba to ukazují („ReptiEye UV 50 W · 55 W · záruka do 22. 10. 2027 ·
+  1 náhradní“); prošlou záruku i to, že díl brzy dosluhuje a náhradní není
+  (*Bez náhradního kusu: objednat*).
+- **Celkové čištění:** nový druh údržby s intervalem. Zápis *Vyčištěno*
+  spustí odpočet znovu, takže čištění terária chodí do připomínek jako
+  každý jiný díl. Migrace 0024.
+
+**English**
+
+- **Parts as pieces:** a part has a brand, a model, its power, a warranty end
+  and how many spares are on the shelf, set when it is added or with the new
+  *Change* on each part. The place card and the upkeep screen show it, flag an
+  expired warranty, and ask to order one when a part is due soon with no spare.
+- **Thorough cleaning:** a new kind of upkeep with an interval; recording it
+  as cleaned starts the countdown over. Migration 0024.
+
 ## 0.0.91
 
 **Česky**

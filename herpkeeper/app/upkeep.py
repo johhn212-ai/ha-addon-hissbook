@@ -45,7 +45,7 @@ RENEWS: Final[frozenset[MaintenanceAction]] = frozenset(
 # And for these, so does cleaning it. A cleaned tube is a clean tube of the
 # same age; cleaned substrate is new substrate.
 RENEWED_BY_CLEANING: Final[frozenset[MaintenanceKind]] = frozenset(
-    {MaintenanceKind.SUBSTRATE, MaintenanceKind.FILTER}
+    {MaintenanceKind.SUBSTRATE, MaintenanceKind.FILTER, MaintenanceKind.CLEANING}
 )
 
 # What a due date could not be worked out from.
@@ -94,6 +94,17 @@ class Upkeep:
     def soon(self) -> bool:
         """Whether it falls due within the ordering window."""
         return self.known and self.days_left is not None and 0 <= self.days_left <= SOON_DAYS
+
+    def warranty_left(self, today: date) -> int | None:
+        """Days of warranty left: negative once it has run out, None when unknown."""
+        if self.item.warranty_until is None:
+            return None
+        return (self.item.warranty_until - today).days
+
+    @property
+    def order_now(self) -> bool:
+        """Whether it is due soon or overdue and no spare is on the shelf."""
+        return (self.overdue or self.soon) and not self.item.spare_count
 
     @property
     def name(self) -> str:

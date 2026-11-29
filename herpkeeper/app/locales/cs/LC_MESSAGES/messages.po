@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:51+0100\n"
+"POT-Creation-Date: 2026-11-29 23:56+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -516,6 +516,9 @@ msgstr "Substrát"
 
 msgid "Filter unit"
 msgstr "Filtr"
+
+msgid "Thorough cleaning"
+msgstr "Celkové čištění"
 
 msgid "Arrived"
 msgstr "Přišlo"
@@ -4489,6 +4492,33 @@ msgstr "Přidat okruh"
 msgid "Add"
 msgstr "Přidat"
 
+msgid "Kind of part"
+msgstr "Druh dílu"
+
+msgid "Which substrate, for a substrate"
+msgstr "Který substrát (když jde o substrát)"
+
+msgid "Every so many days"
+msgstr "Jednou za kolik dnů"
+
+msgid "Fitted on"
+msgstr "Namontováno dne"
+
+msgid "Brand"
+msgstr "Značka"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Power in W"
+msgstr "Příkon ve W"
+
+msgid "Warranty until"
+msgstr "Záruka do"
+
+msgid "Spares on the shelf"
+msgstr "Náhradních na skladě"
+
 msgid "A name is needed, without slashes, up to 64 characters."
 msgstr "Název je povinný, bez lomítek, nejvýše 64 znaků."
 
@@ -4534,6 +4564,12 @@ msgstr "Interval je od 1 do 3650 dnů."
 
 msgid "That date cannot be read."
 msgstr "Tohle datum nejde přečíst."
+
+msgid "Power is between 1 and 5000 W."
+msgstr "Příkon je 1 až 5000 W."
+
+msgid "Spares are counted from 0 to 99."
+msgstr "Náhradních kusů je 0 až 99."
 
 msgid "Pick the substrate from the catalogue, or leave it empty."
 msgstr "Vyber substrát z katalogu, nebo pole nech prázdné."
@@ -4620,18 +4656,6 @@ msgstr "Nevhodný pro: %(species)s"
 
 msgid "Remove this part and everything recorded about it?"
 msgstr "Smazat tento díl i všechno, co je o něm zapsané?"
-
-msgid "Kind of part"
-msgstr "Druh dílu"
-
-msgid "Which substrate, for a substrate"
-msgstr "Který substrát (když jde o substrát)"
-
-msgid "Every so many days"
-msgstr "Jednou za kolik dnů"
-
-msgid "Fitted on"
-msgstr "Namontováno dne"
 
 msgid "Add part"
 msgstr "Přidat díl"
@@ -6129,6 +6153,24 @@ msgstr[2] "%(count)s dní po termínu"
 
 msgid "What was done"
 msgstr "Co se udělalo"
+
+#, python-format
+msgid "warranty ran out %(day)s"
+msgstr "záruka skončila %(day)s"
+
+#, python-format
+msgid "warranty until %(day)s"
+msgstr "záruka do %(day)s"
+
+#, python-format
+msgid "%(count)s spare"
+msgid_plural "%(count)s spares"
+msgstr[0] "%(count)s náhradní"
+msgstr[1] "%(count)s náhradní"
+msgstr[2] "%(count)s náhradních"
+
+msgid "No spare: order one"
+msgstr "Bez náhradního kusu: objednat"
 
 msgid "No weighing yet. The first one starts the chart."
 msgstr "Zatím žádné vážení. První založí graf."

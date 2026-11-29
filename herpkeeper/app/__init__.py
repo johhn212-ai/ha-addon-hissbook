@@ -2,6 +2,6 @@
 
 from typing import Final
 
-__version__: Final[str] = "0.0.91"
+__version__: Final[str] = "0.0.92"
 
 __all__ = ["__version__"]

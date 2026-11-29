@@ -39,3 +39,19 @@
   <button class="button ghost" type="submit">{{ _("Record") }}</button>
 </form>
 {% endmacro %}
+
+
+{# The piece itself: brand and model, power, warranty, spares on the shelf. #}
+{% macro piece(entry, today) %}
+{% set item = entry.item %}
+{% if item.brand or item.model or item.power_w or item.warranty_until or item.spare_count or entry.order_now %}
+<span class="muted piece">
+  {% if item.brand or item.model %}{{ item.brand or '' }} {{ item.model or '' }}{% endif %}
+  {% if item.power_w %} · {{ item.power_w }} W{% endif %}
+  {% set warranty = entry.warranty_left(today) %}
+  {% if warranty is not none %} · {% if warranty < 0 %}{{ _("warranty ran out %(day)s", day=format_date(item.warranty_until, 'short')) }}{% else %}{{ _("warranty until %(day)s", day=format_date(item.warranty_until, 'short')) }}{% endif %}{% endif %}
+  {% if item.spare_count %} · {% trans count=item.spare_count %}{{ count }} spare{% pluralize %}{{ count }} spares{% endtrans %}{% endif %}
+</span>
+{% if entry.order_now %}<span class="chip small warn-high">{{ _("No spare: order one") }}</span>{% endif %}
+{% endif %}
+{% endmacro %}

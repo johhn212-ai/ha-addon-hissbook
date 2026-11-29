@@ -178,6 +178,7 @@ _MAINTENANCE_KIND: Final[dict[MaintenanceKind, str]] = {
     MaintenanceKind.LAMP: N_("Lamp"),
     MaintenanceKind.SUBSTRATE: N_("Substrate"),
     MaintenanceKind.FILTER: N_("Filter unit"),
+    MaintenanceKind.CLEANING: N_("Thorough cleaning"),
     MaintenanceKind.OTHER: N_("Other"),
 }
 

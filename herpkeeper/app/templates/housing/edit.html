@@ -2,6 +2,58 @@
 
 {% block title %}{{ enclosure.name }} · {{ _("Change") }} · HerpKeeper{% endblock %}
 
+{% macro part_fields(part=none) %}
+    <label class="field-row">
+      <span>{{ _("Kind of part") }}</span>
+      <select class="field" name="kind">
+        {% for kind in part_kinds %}
+        <option value="{{ kind.value }}"{% if part and part.kind == kind %} selected{% endif %}>{{ maintenance_kind_label(kind) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Which substrate, for a substrate") }}</span>
+      <select class="field" name="substrate_id">
+        <option value="">—</option>
+        {% for choice in substrate_choices %}
+        <option value="{{ choice.substrate.id }}"{% if part and part.substrate_id == choice.substrate.id %} selected{% endif %}>{{ local_text(choice.substrate.name_i18n) }}{% if choice.worst %} · {{ substrate_rating_label(choice.worst)|lower }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Label") }}</span>
+      <input class="field" type="text" name="label" maxlength="64" value="{{ part.label or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Every so many days") }}</span>
+      <input class="field" type="number" name="interval_days" inputmode="numeric" min="1" max="3650" value="{{ part.interval_days or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Fitted on") }}</span>
+      <input class="field" type="date" name="installed_on" value="{{ part.installed_on.isoformat() if part and part.installed_on else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Brand") }}</span>
+      <input class="field" type="text" name="brand" maxlength="64" value="{{ part.brand or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Model") }}</span>
+      <input class="field" type="text" name="model" maxlength="64" value="{{ part.model or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Power in W") }}</span>
+      <input class="field" type="number" name="power_w" inputmode="numeric" min="1" max="5000" value="{{ part.power_w or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Warranty until") }}</span>
+      <input class="field" type="date" name="warranty_until" value="{{ part.warranty_until.isoformat() if part and part.warranty_until else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Spares on the shelf") }}</span>
+      <input class="field" type="number" name="spare_count" inputmode="numeric" min="0" max="99" value="{{ part.spare_count if part else 0 }}">
+    </label>
+{% endmacro %}
+
 {% block content %}
 <div class="page-head">
   <div>
@@ -33,6 +85,8 @@
     {% elif failure == 'entity' %}{{ _("An entity identifier looks like sensor.terarium_teplo.") }}
     {% elif failure == 'interval' %}{{ _("An interval is between 1 and 3650 days.") }}
     {% elif failure == 'date' %}{{ _("That date cannot be read.") }}
+    {% elif failure == 'power' %}{{ _("Power is between 1 and 5000 W.") }}
+    {% elif failure == 'spares' %}{{ _("Spares are counted from 0 to 99.") }}
     {% elif failure == 'substrate' %}{{ _("Pick the substrate from the catalogue, or leave it empty.") }}
     {% else %}{{ _("The change could not be saved.") }}{% endif %}
   </span>
@@ -212,11 +266,21 @@
         <span class="muted">
           {% if part.interval_days %}{{ _("every %(days)s days", days=part.interval_days) }}{% endif %}
           {% if part.installed_on %} · {{ format_date(part.installed_on, 'medium') }}{% endif %}
+          {% if part.brand or part.model %} · {{ part.brand or '' }} {{ part.model or '' }}{% endif %}
+          {% if part.power_w %} · {{ part.power_w }} W{% endif %}
         </span>
         {% for clash in clashes.get(part.id, []) %}
         <span class="chip small warn-high"{% if clash.note_i18n %} title="{{ local_text(clash.note_i18n) }}"{% endif %}>{{ _("Unsuitable for: %(species)s", species=local_text(clash.species.name_i18n)) }}</span>
         {% endfor %}
       </span>
+      <details class="more part-edit">
+        <summary>{{ _("Change") }}</summary>
+        <form class="grid" method="post" action="{{ path('place_part_update', item_id=part.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{{ part_fields(part) }}
+          <button class="button ghost" type="submit">{{ _("Save") }}</button>
+        </form>
+      </details>
       <span class="file-side">
         <form method="post" action="{{ path('place_part_delete', item_id=part.id) }}"
               onsubmit='return confirm({{ _("Remove this part and everything recorded about it?") | tojson }})'>
@@ -231,35 +295,7 @@
 
   <form class="grid" method="post" action="{{ path('place_part_save', enclosure_id=enclosure.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <label class="field-row">
-      <span>{{ _("Kind of part") }}</span>
-      <select class="field" name="kind">
-        {% for kind in part_kinds %}
-        <option value="{{ kind.value }}">{{ maintenance_kind_label(kind) }}</option>
-        {% endfor %}
-      </select>
-    </label>
-    <label class="field-row">
-      <span>{{ _("Which substrate, for a substrate") }}</span>
-      <select class="field" name="substrate_id">
-        <option value="">—</option>
-        {% for choice in substrate_choices %}
-        <option value="{{ choice.substrate.id }}">{{ local_text(choice.substrate.name_i18n) }}{% if choice.worst %} · {{ substrate_rating_label(choice.worst)|lower }}{% endif %}</option>
-        {% endfor %}
-      </select>
-    </label>
-    <label class="field-row">
-      <span>{{ _("Label") }}</span>
-      <input class="field" type="text" name="label" maxlength="64">
-    </label>
-    <label class="field-row">
-      <span>{{ _("Every so many days") }}</span>
-      <input class="field" type="number" name="interval_days" inputmode="numeric" min="1" max="3650">
-    </label>
-    <label class="field-row">
-      <span>{{ _("Fitted on") }}</span>
-      <input class="field" type="date" name="installed_on">
-    </label>
+{{ part_fields() }}
     <button class="button ghost add" type="submit">{{ _("Add part") }}</button>
   </form>
 </section>

@@ -224,3 +224,65 @@ def test_the_upkeep_screen_is_in_the_menu(build_client: ClientFactory) -> None:
         page = client.get("/")
 
     assert 'href="/upkeep"' in page.text
+
+
+def test_a_part_keeps_its_piece_and_asks_to_order_without_a_spare(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        item_id, place_id = _part(interval=30, installed=local_today() - timedelta(days=28))
+        token = _token(client)
+        changed = client.post(
+            f"/housing/parts/{item_id}/edit",
+            data={
+                "csrf_token": token,
+                "kind": "lamp",
+                "label": "HID left",
+                "interval_days": "30",
+                "installed_on": (local_today() - timedelta(days=28)).isoformat(),
+                "brand": "ReptiEye",
+                "model": "UV 50 W",
+                "power_w": "55",
+                "warranty_until": (local_today() - timedelta(days=1)).isoformat(),
+                "spare_count": "0",
+            },
+            follow_redirects=False,
+        )
+        card = client.get(f"/housing/enclosures/{place_id}").text
+        upkeep = client.get("/upkeep").text
+        refused = client.post(
+            f"/housing/parts/{item_id}/edit",
+            data={"csrf_token": token, "kind": "lamp", "power_w": "99999"},
+            follow_redirects=False,
+        )
+
+    assert changed.status_code == HTTPStatus.SEE_OTHER
+    for page in (card, upkeep):
+        assert "ReptiEye UV 50 W" in page
+        assert "55 W" in page
+        assert "warranty ran out" in page
+        assert "No spare: order one" in page
+    assert "Power is between 1 and 5000 W." in refused.text
+    with session_scope() as session:
+        item = session.get(MaintenanceItem, item_id)
+        assert item is not None
+        assert item.power_w == 55
+
+
+def test_a_thorough_cleaning_starts_its_interval_over(build_client: ClientFactory) -> None:
+    from app import upkeep
+
+    with build_client(ENGLISH) as client, session_scope() as session:
+        place = Enclosure(name="T9", kind=EnclosureKind.TERRARIUM)
+        session.add(place)
+        session.flush()
+        item = MaintenanceItem(
+            kind=MaintenanceKind.CLEANING,
+            enclosure_id=place.id,
+            interval_days=30,
+            installed_on=local_today() - timedelta(days=40),
+        )
+        session.add(item)
+        session.flush()
+        assert upkeep.renews(item, MaintenanceAction.CLEANED)
+        assert client.get("/upkeep").status_code == HTTPStatus.OK

@@ -177,6 +177,7 @@
               {% if made_of and entry.item.label %} · {{ local_text(made_of.name_i18n) }}{% endif %}
               {% if entry.item.interval_days %} · {{ _("every %(days)s days", days=entry.item.interval_days) }}{% endif %}
             </span>
+            {{ upkeep.piece(entry, today) }}
             {% for clash in clashes.get(entry.item.id, []) %}
             <span class="chip small warn-high">{{ _("Unsuitable for: %(species)s", species=local_text(clash.species.name_i18n)) }}</span>
             {% if clash.note_i18n %}<span class="muted">{{ local_text(clash.note_i18n) }}</span>{% endif %}

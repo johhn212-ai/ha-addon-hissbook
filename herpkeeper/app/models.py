@@ -1155,6 +1155,15 @@ class MaintenanceItem(SyncIdentity, Base):
     # Which substrate a `substrate` part is, so the place can be judged against
     # the species living on it. Empty for every other kind of part.
     substrate_id: Mapped[int | None] = mapped_column(ForeignKey("substrate.id"), nullable=True)
+    # The piece itself: what it is, what it draws, until when the shop has to
+    # replace it, and how many of the same wait on the shelf.
+    brand: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    model: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    power_w: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    warranty_until: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    spare_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=text("0")
+    )
 
 
 class MaintenanceLog(SyncIdentity, Base):

@@ -328,6 +328,9 @@ class MaintenanceKind(StrEnum):
     LAMP = "lamp"
     SUBSTRATE = "substrate"
     FILTER = "filter"
+    # The whole place taken apart and cleaned: not a part, but it falls due
+    # on a cycle all the same.
+    CLEANING = "cleaning"
     OTHER = "other"
 
 
