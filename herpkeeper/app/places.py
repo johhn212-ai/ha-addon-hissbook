@@ -93,6 +93,17 @@ class PlaceForm:
     floor_width_mm: int | None
     floor_depth_mm: int | None
     notes: str | None
+    intended_for: str | None = None
+
+
+# Who a place is meant for. Not said is allowed and counts as neither.
+INTENDED: Final[tuple[str, ...]] = ("adult", "young")
+
+
+def intended(raw: Any) -> str | None:  # noqa: ANN401
+    """Return who a place is meant for, from a form value, or None for not said."""
+    value = str(raw or "").strip()
+    return value if value in INTENDED else None
 
 
 def _text(raw: Any, limit: int) -> str:  # noqa: ANN401
@@ -153,7 +164,18 @@ def parse_place(form: Any) -> PlaceForm:  # noqa: ANN401
         floor_width_mm=width,
         floor_depth_mm=depth,
         notes=_text(form.get("notes"), MAX_NOTES) or None,
+        intended_for=intended(form.get("intended_for")),
     )
+
+
+def mark_rack(session: Session, rack_id: int, raw: Any) -> int:  # noqa: ANN401
+    """Say for every box of a rack who it is meant for. Return how many boxes."""
+    value = intended(raw)
+    boxes = list(session.scalars(select(Enclosure).where(Enclosure.rack_id == rack_id)))
+    for box in boxes:
+        box.intended_for = value
+    session.flush()
+    return len(boxes)
 
 
 def save_place(session: Session, enclosure: Enclosure, form: PlaceForm) -> Enclosure:
@@ -173,6 +195,7 @@ def save_place(session: Session, enclosure: Enclosure, form: PlaceForm) -> Enclo
     enclosure.floor_width_mm = form.floor_width_mm
     enclosure.floor_depth_mm = form.floor_depth_mm
     enclosure.notes = form.notes
+    enclosure.intended_for = form.intended_for
     session.flush()
     return enclosure
 

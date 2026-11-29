@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.98
+
+**Česky**
+
+- **Určeno pro dospělé / mláďata:** u každého místa (Upravit místo) volba
+  *Určeno pro*: neurčeno / dospělé / mláďata; na kartě racku jedním
+  formulářem pro všechny boxy. Karta místa ukazuje čip „pro dospělé“ nebo
+  „pro mláďata“.
+- **Kapacita v Plánech** počítá jen místa určená pro dospělé. Dokud žádné
+  označené není, počítá jako dosud všechna terária a boxy a upozorní na to.
+  Migrace 0027.
+
+**English**
+
+- **Meant for adults / the young:** every place, and every box of a rack at
+  once, can say who it is meant for. The season's capacity in Plans counts
+  only places meant for adults once any is marked. Migration 0027.
+
 ## 0.0.97
 
 **Česky**

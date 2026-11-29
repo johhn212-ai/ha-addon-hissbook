@@ -897,6 +897,9 @@ class Enclosure(SyncIdentity, Base):
     floor_width_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
     floor_depth_mm: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Who the place is meant for: "adult", "young", or not said. Only places
+    # meant for adults count in a season's capacity.
+    intended_for: Mapped[str | None] = mapped_column(String(8), nullable=True)
 
 
 class EntityBinding(Base):

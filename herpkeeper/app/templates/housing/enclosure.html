@@ -15,6 +15,7 @@
     <h1>{{ enclosure.name }}</h1>
     <p class="subtitle">
       <span class="chip">{{ enclosure_kind_label(enclosure.kind) }}</span>
+      {% if enclosure.intended_for == 'adult' %}<span class="chip">{{ _("for adults") }}</span>{% elif enclosure.intended_for == 'young' %}<span class="chip">{{ _("for young animals") }}</span>{% endif %}
       {% if animal %}
       <span class="chip status-breeding">{{ _("Occupied") }}</span>
       {% else %}

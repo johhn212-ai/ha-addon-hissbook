@@ -66,6 +66,25 @@
   </div>
 </section>
 
+<section class="panel" id="intended">
+  <h2>{{ _("Meant for") }}</h2>
+  {% set current = rack_intended | list %}
+  <form class="tap-row" method="post" action="{{ path('housing_rack_intended', rack_id=rack.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Every box of this rack is meant for") }}</span>
+      <select name="intended_for">
+        <option value=""{% if current == [none] %} selected{% endif %}>{{ _("not said") }}</option>
+        <option value="adult"{% if current == ['adult'] %} selected{% endif %}>{{ _("adults") }}</option>
+        <option value="young"{% if current == ['young'] %} selected{% endif %}>{{ _("young animals") }}</option>
+      </select>
+    </label>
+    <button class="button ghost" type="submit">{{ _("Save") }}</button>
+  </form>
+  {% if current | length > 1 %}<p class="muted">{{ _("The boxes differ; a single box is changed on its own card.") }}</p>{% endif %}
+  <p class="muted">{{ _("Only places meant for adults count in the capacity of a season in Plans.") }}</p>
+</section>
+
 {% if group_count or group_fed is not none %}
 {{ feed_all.group_feed(path('housing_rack_feed', rack_id=rack.id), group_menu, group_offered, group_count, group_fed, group_skipped) }}
 {% endif %}

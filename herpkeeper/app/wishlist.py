@@ -375,6 +375,8 @@ class Capacity:
     places: int
     adults: int
     planned: int
+    # Whether the places counted are those marked for adults, or every place.
+    marked: bool = False
 
     @property
     def needed(self) -> int:
@@ -389,8 +391,18 @@ class Capacity:
 
 def capacity(session: Session, season: str) -> Capacity:
     """Return the season's capacity: terrariums and rack boxes against breeders and plans."""
-    places = int(
-        session.scalar(select(func.count(Enclosure.id)).where(Enclosure.kind.in_(ADULT_PLACES)))
+    marked = int(
+        session.scalar(select(func.count(Enclosure.id)).where(Enclosure.intended_for == "adult"))
+        or 0
+    )
+    # Until a keeper says which places are for adults, every terrarium and box
+    # counts, and the screen says the figure is only that.
+    places = marked or int(
+        session.scalar(
+            select(func.count(Enclosure.id)).where(
+                Enclosure.kind.in_(ADULT_PLACES), Enclosure.intended_for.is_(None)
+            )
+        )
         or 0
     )
     adults = int(
@@ -411,7 +423,9 @@ def capacity(session: Session, season: str) -> Capacity:
         )
         or 0
     )
-    return Capacity(season=season, places=places, adults=adults, planned=planned)
+    return Capacity(
+        season=season, places=places, adults=adults, planned=planned, marked=bool(marked)
+    )
 
 
 def genetics_check(session: Session, item: WishlistItem) -> list[IssueShare]:

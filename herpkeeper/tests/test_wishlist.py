@@ -259,3 +259,70 @@ def test_the_screens_list_edit_and_import(build_client: ClientFactory) -> None:
     assert "1 plan added." in listed
     assert "SAMLA lids" in listed
     assert "DG het Clown male" in listed
+
+
+def test_only_places_meant_for_adults_count_once_any_is_marked(
+    seeded_session: Session,
+) -> None:
+    from app import places
+    from app.models import Rack
+
+    rack = Rack(name="LP", shelf_count=3)
+    seeded_session.add(rack)
+    seeded_session.flush()
+    for shelf in (1, 2, 3):
+        seeded_session.add(
+            Enclosure(
+                name=f"LP-{shelf}",
+                kind=EnclosureKind.RACK_BOX,
+                rack_id=rack.id,
+                shelf=shelf,
+                column=1,
+            )
+        )
+    adult = Enclosure(name="T-big", kind=EnclosureKind.TERRARIUM)
+    seeded_session.add(adult)
+    seeded_session.flush()
+    unmarked = wishlist.capacity(seeded_session, "2027/28")
+    assert not unmarked.marked
+    assert unmarked.places >= 4
+
+    assert places.mark_rack(seeded_session, rack.id, "young") == 3
+    adult.intended_for = "adult"
+    seeded_session.flush()
+    marked = wishlist.capacity(seeded_session, "2027/28")
+
+    assert marked.marked
+    assert marked.places == 1
+    assert places.intended("nonsense") is None
+
+
+def test_a_rack_is_marked_from_its_page(build_client: ClientFactory) -> None:
+    from app.models import Rack, RackColumn
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            rack = Rack(name="R9", shelf_count=2)
+            session.add(rack)
+            session.flush()
+            session.add(RackColumn(rack_id=rack.id, index=1, width_mm=400))
+            for shelf in (1, 2):
+                session.add(
+                    Enclosure(
+                        name=f"R9-{shelf}",
+                        kind=EnclosureKind.RACK_BOX,
+                        rack_id=rack.id,
+                        shelf=shelf,
+                        column=1,
+                    )
+                )
+            rack_id = rack.id
+        page = client.get(f"/housing/racks/{rack_id}").text
+        assert "Every box of this rack is meant for" in page
+        client.post(
+            f"/housing/racks/{rack_id}/intended",
+            data={"csrf_token": client.cookies[CSRF_COOKIE], "intended_for": "adult"},
+        )
+        plans = client.get("/wishlist").text
+
+    assert "2 places meant for adults" in plans

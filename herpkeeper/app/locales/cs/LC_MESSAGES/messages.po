@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:24+0100\n"
+"POT-Creation-Date: 2026-11-30 00:37+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -4739,6 +4739,18 @@ msgstr "Název"
 msgid "Kind of place"
 msgstr "Druh místa"
 
+msgid "Meant for"
+msgstr "Určeno pro"
+
+msgid "not said"
+msgstr "neurčeno"
+
+msgid "adults"
+msgstr "dospělé"
+
+msgid "young animals"
+msgstr "mláďata"
+
 msgid "Floor width in mm"
 msgstr "Šířka podlahy v mm"
 
@@ -4815,6 +4827,12 @@ msgstr "Smazat tento díl i všechno, co je o něm zapsané?"
 
 msgid "Add part"
 msgstr "Přidat díl"
+
+msgid "for adults"
+msgstr "pro dospělé"
+
+msgid "for young animals"
+msgstr "pro mláďata"
 
 msgid "Occupied"
 msgstr "Obsazeno"
@@ -5039,6 +5057,15 @@ msgstr ""
 
 msgid "free"
 msgstr "volné"
+
+msgid "Every box of this rack is meant for"
+msgstr "Všechny boxy racku jsou určené pro"
+
+msgid "The boxes differ; a single box is changed on its own card."
+msgstr "Boxy se liší; jednotlivý box se mění na jeho kartě."
+
+msgid "Only places meant for adults count in the capacity of a season in Plans."
+msgstr "Do kapacity sezóny v Plánech se počítají jen místa určená pro dospělé."
 
 msgid "Columns"
 msgstr "Sloupce"
@@ -6716,6 +6743,13 @@ msgid "Capacity in %(season)s"
 msgstr "Kapacita v sezóně %(season)s"
 
 #, python-format
+msgid "%(count)s place meant for adults"
+msgid_plural "%(count)s places meant for adults"
+msgstr[0] "%(count)s místo pro dospělé"
+msgstr[1] "%(count)s místa pro dospělé"
+msgstr[2] "%(count)s míst pro dospělé"
+
+#, python-format
 msgid "%(count)s adult place (terrariums and rack boxes)"
 msgid_plural "%(count)s adult places (terrariums and rack boxes)"
 msgstr[0] "%(count)s místo pro dospělé (terária a boxy v racku)"
@@ -6735,6 +6769,13 @@ msgid_plural "%(count)s purchases and holdbacks planned"
 msgstr[0] "%(count)s plánovaný nákup nebo holdback"
 msgstr[1] "%(count)s plánované nákupy a holdbacky"
 msgstr[2] "%(count)s plánovaných nákupů a holdbacků"
+
+msgid ""
+"No place is marked as meant for adults yet, so every terrarium and rack "
+"box is counted. Mark them on the place or on the rack."
+msgstr ""
+"Zatím žádné místo není označené pro dospělé, takže se počítají všechna "
+"terária a boxy v racku. Označ je u místa nebo u racku."
 
 #, python-format
 msgid "One place short: build more before the plans come true."

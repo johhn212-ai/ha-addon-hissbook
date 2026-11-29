@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.96\n"
+"Project-Id-Version: HerpKeeper 0.0.97\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:24+0100\n"
+"POT-Creation-Date: 2026-11-30 00:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4445,6 +4445,18 @@ msgstr ""
 msgid "Kind of place"
 msgstr ""
 
+msgid "Meant for"
+msgstr ""
+
+msgid "not said"
+msgstr ""
+
+msgid "adults"
+msgstr ""
+
+msgid "young animals"
+msgstr ""
+
 msgid "Floor width in mm"
 msgstr ""
 
@@ -4514,6 +4526,12 @@ msgid "Remove this part and everything recorded about it?"
 msgstr ""
 
 msgid "Add part"
+msgstr ""
+
+msgid "for adults"
+msgstr ""
+
+msgid "for young animals"
 msgstr ""
 
 msgid "Occupied"
@@ -4715,6 +4733,15 @@ msgid ""
 msgstr ""
 
 msgid "free"
+msgstr ""
+
+msgid "Every box of this rack is meant for"
+msgstr ""
+
+msgid "The boxes differ; a single box is changed on its own card."
+msgstr ""
+
+msgid "Only places meant for adults count in the capacity of a season in Plans."
 msgstr ""
 
 msgid "Columns"
@@ -6307,6 +6334,12 @@ msgid "Capacity in %(season)s"
 msgstr ""
 
 #, python-format
+msgid "%(count)s place meant for adults"
+msgid_plural "%(count)s places meant for adults"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(count)s adult place (terrariums and rack boxes)"
 msgid_plural "%(count)s adult places (terrariums and rack boxes)"
 msgstr[0] ""
@@ -6323,6 +6356,11 @@ msgid "%(count)s purchase or holdback planned"
 msgid_plural "%(count)s purchases and holdbacks planned"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid ""
+"No place is marked as meant for adults yet, so every terrarium and rack "
+"box is counted. Mark them on the place or on the rack."
+msgstr ""
 
 #, python-format
 msgid "One place short: build more before the plans come true."

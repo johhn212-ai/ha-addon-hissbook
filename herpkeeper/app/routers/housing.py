@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import diet, feeding, group_feed, placement, substrates, upkeep
+from app import diet, feeding, group_feed, placement, places, substrates, upkeep
 from app import events as event_log
 from app.db import get_db_session
 from app.digits import is_whole
@@ -156,6 +156,18 @@ async def feed_enclosure(request: Request, session: SessionDep, enclosure_id: in
     )
 
 
+@router.post("/racks/{rack_id}/intended", name="housing_rack_intended")
+async def rack_intended(request: Request, session: SessionDep, rack_id: int) -> Response:
+    """Say for every box of a rack whether it is meant for adults or the young."""
+    if session.get(Rack, rack_id) is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    places.mark_rack(session, rack_id, form.get("intended_for"))
+    session.commit()
+    target = request.url_for("housing_rack", rack_id=rack_id).path
+    return RedirectResponse(f"{target}?changed=1", status_code=HTTPStatus.SEE_OTHER)
+
+
 @router.post("/racks/{rack_id}/feed", name="housing_rack_feed")
 async def feed_rack(request: Request, session: SessionDep, rack_id: int) -> Response:
     """Feed everyone in every box of a rack, one feed each."""
@@ -275,6 +287,10 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
         "compartment": compartment,
         "circuits": list(session.scalars(select(Circuit).where(Circuit.rack_id == rack.id))),
         **_group_menu(session, group_feed.residents_of_rack(session, rack)),
+        "rack_intended": {
+            box.intended_for
+            for box in session.scalars(select(Enclosure).where(Enclosure.rack_id == rack.id))
+        },
         **_group_banner(request),
     }
     return _templates(request).TemplateResponse(

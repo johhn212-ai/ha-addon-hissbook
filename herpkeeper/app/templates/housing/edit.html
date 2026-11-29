@@ -109,6 +109,14 @@
         {% endfor %}
       </select>
     </label>
+    <label class="field-row">
+      <span>{{ _("Meant for") }}</span>
+      <select class="field" name="intended_for">
+        <option value="">{{ _("not said") }}</option>
+        <option value="adult" {% if enclosure.intended_for == 'adult' %}selected{% endif %}>{{ _("adults") }}</option>
+        <option value="young" {% if enclosure.intended_for == 'young' %}selected{% endif %}>{{ _("young animals") }}</option>
+      </select>
+    </label>
     {% if not rack %}
     <label class="field-row">
       <span>{{ _("Floor width in mm") }}</span>
