@@ -80,6 +80,7 @@ _SYNCED: Final[tuple[str, ...]] = (
     "pairing",
     "pairing_event",
     "placement",
+    "quarantine",
     "rack",
     "rack_column",
     "reminder",

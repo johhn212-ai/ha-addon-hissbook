@@ -5,6 +5,7 @@
 {% macro topic_title(topic) %}
 {%- if topic.value == 'own' %}{{ _("Your reminders") }}
 {%- elif topic.value == 'feed' %}{{ _("To feed") }}
+{%- elif topic.value == 'care' %}{{ _("Care") }}
 {%- elif topic.value == 'hatch' %}{{ _("Hatching") }}
 {%- elif topic.value == 'stock' %}{{ _("Feeder stock") }}
 {%- elif topic.value == 'plan' %}{{ _("Feed plan") }}

@@ -36,10 +36,11 @@ from typing import Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import feeders, notify, overview, plan, upkeep
+from app import feeders, notify, overview, plan, quarantine, upkeep
 from app.breeding import countdown, incubating
 from app.digits import is_whole
 from app.enums import EventType, FeederKind, ReminderKind
+from app.events import pending_feeds
 from app.i18n import (
     N_,
     format_date,
@@ -88,6 +89,7 @@ class Topic(StrEnum):
     STOCK = "stock"
     PLAN = "plan"
     CRICKETS = "crickets"
+    CARE = "care"
     OWN = "own"
 
 
@@ -96,6 +98,7 @@ TOPICS: Final[tuple[Topic, ...]] = tuple(Topic)
 ORDER: Final[dict[Topic, int]] = {
     Topic.OWN: 0,
     Topic.FEED: 1,
+    Topic.CARE: 1,
     Topic.HATCH: 2,
     Topic.STOCK: 3,
     Topic.PLAN: 4,
@@ -254,6 +257,39 @@ def _hatching(session: Session, today: date) -> list[Notice]:
     return found
 
 
+def _care(session: Session, today: date) -> list[Notice]:
+    """Quarantines whose planned end has come, and prey still left in a box."""
+    found: list[Notice] = []
+    for animal, stretch in quarantine.due_to_end(session, today):
+        planned = stretch.planned_end
+        if planned is None:
+            continue
+        found.append(
+            Notice(
+                key=f"quarantine:{stretch.row.id}:{planned.isoformat()}",
+                topic=Topic.CARE,
+                line=gettext("Quarantine of %(animal)s is up (%(when)s)")
+                % {"animal": _named(animal), "when": _when(planned, today)},
+                route="animals_detail",
+                params={"animal_id": animal.id},
+            )
+        )
+    for event in pending_feeds(session):
+        animal = session.get(Animal, event.animal_id) if event.animal_id else None
+        if animal is None:
+            continue
+        found.append(
+            Notice(
+                key=f"pending:{event.id}",
+                topic=Topic.CARE,
+                line=gettext("Confirm the feed of %(animal)s") % {"animal": _named(animal)},
+                route="animals_detail",
+                params={"animal_id": animal.id},
+            )
+        )
+    return found
+
+
 def _stock(session: Session, today: date) -> list[Notice]:
     _blocks, short = overview.feeder_stock(session, today)
     found: list[Notice] = []
@@ -373,6 +409,7 @@ def gather(session: Session, now: datetime | None = None) -> list[Notice]:
     found = [
         *_own(session, moment),
         *_feeding(session, today),
+        *_care(session, today),
         *_hatching(session, today),
         *_stock(session, today),
         *_plan(session, today),

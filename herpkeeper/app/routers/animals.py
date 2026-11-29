@@ -21,6 +21,7 @@ from app import (
     pedigree,
     placement,
     plants,
+    quarantine,
     sales,
     summaries,
 )
@@ -41,7 +42,7 @@ from app.events import can_undo, pending_feeds, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
 from app.i18n import local_today
-from app.models import Animal, Enclosure, Event, Gene, GeneLine, Species
+from app.models import Animal, Enclosure, Event, Gene, GeneLine, Quarantine, Species
 from app.morphs import complex_names, compose_morph_name, load_naming
 from app.readings import Reading, readings_for
 from app.species import sorted_by_name
@@ -57,6 +58,17 @@ RECENT_EVENTS: int = 8
 
 def _templates(request: Request) -> Any:  # noqa: ANN401
     return request.app.state.templates
+
+
+def _quarantines(session: Session, animal_id: int, request: Request) -> dict[str, Any]:
+    stretches = quarantine.history(session, animal_id)
+    current = next((item for item in stretches if item.row.ended_on is None), None)
+    return {
+        "quarantine_open": current,
+        "quarantine_past": [item for item in stretches if item.row.ended_on is not None],
+        "quarantine_failure": request.query_params.get("quarantine"),
+        "quarantine_days": quarantine.DEFAULT_DAYS,
+    }
 
 
 def _shed_humidity(session: Session, where: Enclosure | None) -> Reading | None:
@@ -373,6 +385,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "failure": request.query_params.get("reason"),
         "undone": bool(request.query_params.get("undone")),
         "pending": pending_feeds(session, animal.id),
+        **_quarantines(session, animal.id, request),
         "confirmed": bool(request.query_params.get("confirmed")),
         **_questioned(request),
     }
@@ -450,3 +463,52 @@ async def delete_animal(request: Request, session: SessionDep, animal_id: int) -
     service.soft_delete_animal(session, animal)
     session.commit()
     return RedirectResponse(request.url_for("animals_list").path, status_code=HTTPStatus.SEE_OTHER)
+
+
+def _to_quarantine(request: Request, animal_id: int, reason: str | None = None) -> Response:
+    target = request.url_for("animals_detail", animal_id=animal_id).path
+    query = f"?quarantine={reason}" if reason else ""
+    return RedirectResponse(f"{target}{query}#quarantine", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/{animal_id}/quarantine", name="quarantine_start")
+async def start_quarantine(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Open a quarantine for an animal."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    try:
+        quarantine.start(
+            session,
+            animal,
+            started_on=str(form.get("started_on") or "") or None,
+            planned_days=str(form.get("planned_days") or "") or None,
+            reason=str(form.get("reason") or "") or None,
+            today=local_today(),
+        )
+    except quarantine.QuarantineError as error:
+        session.rollback()
+        return _to_quarantine(request, animal_id, error.reason)
+    session.commit()
+    return _to_quarantine(request, animal_id)
+
+
+@router.post("/{animal_id}/quarantine/{quarantine_id}/end", name="quarantine_end")
+async def end_quarantine(
+    request: Request, session: SessionDep, animal_id: int, quarantine_id: int
+) -> Response:
+    """Close an animal's quarantine."""
+    row = session.get(Quarantine, quarantine_id)
+    if row is None or row.animal_id != animal_id or row.ended_on is not None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    try:
+        quarantine.end(
+            session, row, ended_on=str(form.get("ended_on") or "") or None, today=local_today()
+        )
+    except quarantine.QuarantineError as error:
+        session.rollback()
+        return _to_quarantine(request, animal_id, error.reason)
+    session.commit()
+    return _to_quarantine(request, animal_id)

@@ -8,6 +8,7 @@
 {% from "partials/icons.html" import icon %}
 {% import "partials/species_photo.html" as photo with context %}
 {% import "partials/animal_care.html" as sheet with context %}
+{% import "partials/health.html" as health with context %}
 
 {% block title %}{{ animal.uid }} · HerpKeeper{% endblock %}
 
@@ -35,6 +36,7 @@
       <span class="uid">{{ animal.uid }}</span>
       <span class="chip status-{{ animal.status.value }}">{{ status_label(animal.status) }}</span>
       <span class="chip">{{ sex_label(animal.sex) }}</span>
+      {% if quarantine_open %}<a class="chip warn-high" href="#quarantine">{{ _("In quarantine") }}</a>{% endif %}
     </p>
     {% if animal.name %}<p class="animal-morph">{{ morph }}</p>{% endif %}
     {% if species %}
@@ -127,6 +129,10 @@
 </dl>
 
 {{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed) }}
+
+<div class="columns" id="health">
+  {{ health.quarantine_panel(animal, quarantine_open, quarantine_past, feed_today, quarantine_failure) }}
+</div>
 
 {% if care %}
 <section class="panel wide animal-care" id="care">

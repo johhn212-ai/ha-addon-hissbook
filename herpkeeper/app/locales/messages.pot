@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.87\n"
+"Project-Id-Version: HerpKeeper 0.0.88\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:34+0100\n"
+"POT-Creation-Date: 2026-11-29 23:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1150,6 +1150,14 @@ msgid "The clutch of %(female)s may hatch from %(day)s"
 msgstr ""
 
 #, python-format
+msgid "Quarantine of %(animal)s is up (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "Confirm the feed of %(animal)s"
+msgstr ""
+
+#, python-format
 msgid "%(size)s counts to %(count)s; count the box"
 msgstr ""
 
@@ -1548,6 +1556,9 @@ msgid "Photo of %(name)s"
 msgstr ""
 
 msgid "Picture of the species."
+msgstr ""
+
+msgid "In quarantine"
 msgstr ""
 
 msgid "Edit"
@@ -5121,6 +5132,59 @@ msgid "Record for everyone"
 msgstr ""
 
 msgid "Nobody lives here to be fed."
+msgstr ""
+
+msgid "A quarantine is already running."
+msgstr ""
+
+msgid "A quarantine lasts 1 to 365 days, or leave it empty."
+msgstr ""
+
+msgid "It cannot end before it started."
+msgstr ""
+
+msgid "Pick a day that is not in the future."
+msgstr ""
+
+msgid "Quarantine periods"
+msgstr ""
+
+#, python-format
+msgid "since %(day)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day past the planned end"
+msgid_plural "%(count)s days past the planned end"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "ends today"
+msgstr ""
+
+#, python-format
+msgid "until %(day)s"
+msgstr ""
+
+msgid "Ended on"
+msgstr ""
+
+msgid "End the quarantine"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "For how many days"
+msgstr ""
+
+msgid "new arrival, back from a show, mites…"
+msgstr ""
+
+msgid "Start a quarantine"
+msgstr ""
+
+msgid "Before"
 msgstr ""
 
 msgid "Lines of the genes"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:34+0100\n"
+"POT-Creation-Date: 2026-11-29 23:39+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1189,6 +1189,14 @@ msgid "The clutch of %(female)s may hatch from %(day)s"
 msgstr "Snůška samice %(female)s se může líhnout od %(day)s"
 
 #, python-format
+msgid "Quarantine of %(animal)s is up (%(when)s)"
+msgstr "Karanténa %(animal)s skončila (%(when)s)"
+
+#, python-format
+msgid "Confirm the feed of %(animal)s"
+msgstr "Potvrď krmení %(animal)s"
+
+#, python-format
 msgid "%(size)s counts to %(count)s; count the box"
 msgstr "%(size)s: podle záznamů %(count)s, spočítej box"
 
@@ -1600,6 +1608,9 @@ msgstr "Fotka – %(name)s"
 
 msgid "Picture of the species."
 msgstr "Ilustrační foto druhu."
+
+msgid "In quarantine"
+msgstr "V karanténě"
 
 msgid "Edit"
 msgstr "Upravit"
@@ -5473,6 +5484,60 @@ msgstr "Zapsat všem"
 
 msgid "Nobody lives here to be fed."
 msgstr "Nikdo tu nebydlí."
+
+msgid "A quarantine is already running."
+msgstr "Karanténa už běží."
+
+msgid "A quarantine lasts 1 to 365 days, or leave it empty."
+msgstr "Karanténa trvá 1 až 365 dní, nebo nech prázdné."
+
+msgid "It cannot end before it started."
+msgstr "Nemůže skončit dřív, než začala."
+
+msgid "Pick a day that is not in the future."
+msgstr "Vyber den, který není v budoucnu."
+
+msgid "Quarantine periods"
+msgstr "Karantény"
+
+#, python-format
+msgid "since %(day)s"
+msgstr "od %(day)s"
+
+#, python-format
+msgid "%(count)s day past the planned end"
+msgid_plural "%(count)s days past the planned end"
+msgstr[0] "%(count)s den po plánovaném konci"
+msgstr[1] "%(count)s dny po plánovaném konci"
+msgstr[2] "%(count)s dní po plánovaném konci"
+
+msgid "ends today"
+msgstr "končí dnes"
+
+#, python-format
+msgid "until %(day)s"
+msgstr "do %(day)s"
+
+msgid "Ended on"
+msgstr "Skončila"
+
+msgid "End the quarantine"
+msgstr "Ukončit karanténu"
+
+msgid "From"
+msgstr "Od"
+
+msgid "For how many days"
+msgstr "Na kolik dní"
+
+msgid "new arrival, back from a show, mites…"
+msgstr "nové zvíře, návrat z výstavy, roztoči…"
+
+msgid "Start a quarantine"
+msgstr "Zahájit karanténu"
+
+msgid "Before"
+msgstr "Dříve"
 
 msgid "Lines of the genes"
 msgstr "Linie genů"

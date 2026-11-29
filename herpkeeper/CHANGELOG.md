@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.89
+
+**Česky**
+
+- **Karanténa jako období:** na kartě zvířete je panel *Karantény* – od kdy,
+  na kolik dní, proč (nové zvíře, výstava, roztoči…). Běžící karanténa má
+  v záhlaví karty čip *V karanténě*, panel ukazuje, kolik dní běží a do kdy
+  má trvat, a jde ji ukončit k datu. Předchozí karantény zůstávají v historii.
+- **Připomínky – Péče:** nová skupina připomínek. Upozorní, když karanténě
+  vyprší plánovaná délka, a na krmení, které čeká na potvrzení. Chodí
+  v ranním souhrnu notifikací Home Assistantu. Migrace 0022.
+
+**English**
+
+- **Quarantine as a period:** the animal's page has a *Quarantine periods*
+  panel – from when, for how many days, why. A running quarantine shows an
+  *In quarantine* chip in the header and how long it has run and is planned to
+  run; it ends on a chosen day and stays in the history.
+- **Reminders – Care:** a new group that reports a quarantine past its planned
+  length and feeds waiting to be confirmed, in the morning summary. Migration
+  0022.
+
 ## 0.0.88
 
 **Česky**

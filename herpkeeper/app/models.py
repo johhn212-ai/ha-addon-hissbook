@@ -1301,6 +1301,33 @@ class Clutch(SyncIdentity, Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class Quarantine(SyncIdentity, Base):
+    """A stretch of time an animal is kept apart, and why.
+
+    A new arrival, an animal back from a show, one with mites: it is kept away
+    from the rest for weeks, and the question afterwards is both "is it still
+    in?" and "how long did it sit out last spring". The planned length is what
+    the keeper meant at the start; the end is written when it actually ends.
+    """
+
+    __tablename__ = "quarantine"
+    __table_args__ = (
+        CheckConstraint(
+            "ended_on IS NULL OR ended_on >= started_on", name="ck_quarantine_ends_after_start"
+        ),
+        CheckConstraint(
+            "planned_days IS NULL OR planned_days > 0", name="ck_quarantine_planned_days"
+        ),
+    )
+
+    animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    started_on: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    planned_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    ended_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    reason: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 class Sale(SyncIdentity, Base):
     """The commercial side of one animal leaving the collection."""
 

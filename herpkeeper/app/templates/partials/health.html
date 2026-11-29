@@ -1,0 +1,65 @@
+{# Health on an animal's page: quarantine, and later the cases. #}
+{% macro quarantine_reason(code) %}
+{% if code == 'open' %}{{ _("A quarantine is already running.") }}
+{% elif code == 'days' %}{{ _("A quarantine lasts 1 to 365 days, or leave it empty.") }}
+{% elif code == 'before' %}{{ _("It cannot end before it started.") }}
+{% elif code %}{{ _("Pick a day that is not in the future.") }}
+{% endif %}
+{% endmacro %}
+
+{% macro quarantine_panel(animal, current, past, today, failure=none) %}
+<section class="panel" id="quarantine">
+  <h2>{{ _("Quarantine periods") }}</h2>
+  {% if failure %}<div class="inline-error" role="alert"><span>{{ quarantine_reason(failure) }}</span></div>{% endif %}
+  {% if current %}
+  {% set left = current.days_left(today) %}
+  <p>
+    <span class="chip small warn-high">{{ _("In quarantine") }}</span>
+    {{ _("since %(day)s", day=format_date(current.row.started_on, 'short')) }}
+    · {% trans count=current.days_in(today) %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}
+    {% if current.planned_end %}
+    · {% if left is not none and left < 0 %}<strong>{% trans count=-left %}{{ count }} day past the planned end{% pluralize %}{{ count }} days past the planned end{% endtrans %}</strong>
+      {% elif left == 0 %}<strong>{{ _("ends today") }}</strong>
+      {% else %}{{ _("until %(day)s", day=format_date(current.planned_end, 'short')) }}{% endif %}
+    {% endif %}
+  </p>
+  {% if current.row.reason %}<p class="muted">{{ current.row.reason }}</p>{% endif %}
+  <form class="tap-row" method="post" action="{{ path('quarantine_end', animal_id=animal.id, quarantine_id=current.row.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Ended on") }}</span>
+      <input type="date" name="ended_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+    </label>
+    <button class="button" type="submit">{{ _("End the quarantine") }}</button>
+  </form>
+  {% else %}
+  <form class="tap-row" method="post" action="{{ path('quarantine_start', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("From") }}</span>
+      <input type="date" name="started_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+    </label>
+    <label class="field">
+      <span>{{ _("For how many days") }}</span>
+      <input type="number" name="planned_days" inputmode="numeric" min="1" max="365" value="{{ quarantine_days }}">
+    </label>
+    <label class="field">
+      <span>{{ _("Why") }}</span>
+      <input type="text" name="reason" maxlength="128" placeholder="{{ _('new arrival, back from a show, mites…') }}">
+    </label>
+    <button class="button" type="submit">{{ _("Start a quarantine") }}</button>
+  </form>
+  {% endif %}
+  {% if past %}
+  <h3>{{ _("Before") }}</h3>
+  <ul class="timeline">
+    {% for stretch in past %}
+    <li>
+      <span class="when uid">{{ format_date(stretch.row.started_on, 'short') }} – {{ format_date(stretch.row.ended_on, 'short') }}</span>
+      <span class="what">{% trans count=stretch.days_in(today) %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}{% if stretch.row.reason %} <span class="muted">· {{ stretch.row.reason }}</span>{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endmacro %}
