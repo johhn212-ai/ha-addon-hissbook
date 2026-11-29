@@ -38,3 +38,39 @@
 </p>
 {% endif %}
 {% endmacro %}
+
+{# What an animal was fed, as a ring of shares, with the period and the mode. #}
+{% macro feed_mix(animal, mix, period, taken, periods) %}
+<section class="panel" id="mix">
+  <div class="panel-head">
+    <h2>{{ _("What it was fed") }}</h2>
+  </div>
+  <ul class="chips">
+    {% for choice in periods %}
+    <li><a class="chip{% if choice == period %} on{% endif %}" href="?mix={{ choice }}{% if taken %}&taken=1{% endif %}#mix"{% if choice == period %} aria-current="true"{% endif %}>{% if choice == 'all' %}{{ _("all of it") }}{% elif choice == '365' %}{{ _("a year") }}{% else %}{{ _("%(days)s days", days=choice) }}{% endif %}</a></li>
+    {% endfor %}
+    <li><a class="chip{% if not taken %} on{% endif %}" href="?mix={{ period }}#mix"{% if not taken %} aria-current="true"{% endif %}>{{ _("offered") }}</a></li>
+    <li><a class="chip{% if taken %} on{% endif %}" href="?mix={{ period }}&taken=1#mix"{% if taken %} aria-current="true"{% endif %}>{{ _("eaten") }}</a></li>
+  </ul>
+  {% if mix.empty %}
+  <p class="muted">{{ _("No feed in this period.") }}</p>
+  {% else %}
+  <div class="mix">
+    <svg class="mix-ring" viewBox="0 0 42 42" role="img" aria-label="{{ _('Share of each food') }}">
+      <circle class="mix-hole" cx="21" cy="21" r="15.915494309189533"></circle>
+      {% for slice in mix.slices %}
+      <circle class="mix-slice mix-{{ slice.colour }}" cx="21" cy="21" r="15.915494309189533"
+              stroke-dasharray="{{ '%.3f' % slice.share }} {{ '%.3f' % (100 - slice.share) }}"
+              stroke-dashoffset="{{ '%.3f' % (25 - slice.offset) }}"><title>{{ (food_group_label(slice.key) if slice.key in food_group_values else slice.key) or _("prey") }} · {{ slice.feeds }}</title></circle>
+      {% endfor %}
+      <text class="mix-total" x="21" y="23.5">{{ mix.total }}</text>
+    </svg>
+    <ul class="mix-legend">
+      {% for slice in mix.slices %}
+      <li><span class="mix-dot mix-{{ slice.colour }}"></span> {{ (food_group_label(slice.key) if slice.key in food_group_values else slice.key) or _("prey") }} <span class="muted">· {{ slice.feeds }} · {{ '%.0f' % slice.share }} %</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endmacro %}

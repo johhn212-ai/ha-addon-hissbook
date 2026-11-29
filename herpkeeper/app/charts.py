@@ -197,3 +197,62 @@ def weight_chart(series: list[Weighing]) -> WeightChart:
         first=ordered[0].at,
         last=ordered[-1].at,
     )
+
+
+# The feed mix: what an animal was given, as a ring of shares. Drawn with one
+# circle per slice and a dash, which every browser and every printer renders
+# the same, rather than with arc paths.
+MIX_RADIUS: Final[float] = 15.915494309189533  # a circumference of exactly 100
+MIX_PERIODS: Final[tuple[str, ...]] = ("30", "90", "365", "all")
+MIX_COLOURS: Final[int] = 6
+
+
+@dataclass(frozen=True)
+class Slice:
+    """One food in the ring: how many feeds, what share, and where it sits."""
+
+    key: str
+    feeds: int
+    share: float
+    offset: float
+    colour: int
+
+
+@dataclass(frozen=True)
+class MixChart:
+    """The ring of what was fed, and how many feeds it is made of."""
+
+    slices: list[Slice] = field(default_factory=list)
+    total: int = 0
+
+    @property
+    def empty(self) -> bool:
+        """Whether there is nothing to draw."""
+        return self.total == 0
+
+
+def feed_mix(
+    feeds: list[tuple[str, bool]],
+) -> MixChart:
+    """Return the ring for a list of (food key, taken) pairs, largest share first.
+
+    The key is the food group, or the free text when no group was recorded;
+    the caller has already left out what the chosen mode does not count.
+    """
+    counted: dict[str, int] = {}
+    for key, _taken in feeds:
+        counted[key] = counted.get(key, 0) + 1
+    total = sum(counted.values())
+    if not total:
+        return MixChart()
+    slices: list[Slice] = []
+    offset = 0.0
+    for index, (key, number) in enumerate(
+        sorted(counted.items(), key=lambda pair: (-pair[1], pair[0]))
+    ):
+        share = number / total * 100
+        slices.append(
+            Slice(key=key, feeds=number, share=share, offset=offset, colour=index % MIX_COLOURS)
+        )
+        offset += share
+    return MixChart(slices=slices, total=total)

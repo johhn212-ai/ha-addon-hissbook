@@ -157,6 +157,8 @@
     {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
   </section>
 
+  {{ figure.feed_mix(animal, mix, mix_period, mix_taken, mix_periods) }}
+
   <section class="panel">
     <div class="panel-head">
       <h2>{{ _("Lately") }}</h2>

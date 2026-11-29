@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from http import HTTPStatus
 from typing import Annotated, Any
 
@@ -27,13 +28,14 @@ from app import (
     sales,
     summaries,
 )
-from app.charts import weight_chart
+from app.charts import MIX_PERIODS, feed_mix, weight_chart
 from app.db import get_db_session
 from app.digits import is_whole
 from app.entities import resolve_for_enclosure
 from app.enums import (
     AnimalStatus,
     EntityRole,
+    EventType,
     HatchPrecision,
     Origin,
     SaleChannel,
@@ -70,6 +72,34 @@ def _quarantines(session: Session, animal_id: int, request: Request) -> dict[str
         "quarantine_past": [item for item in stretches if item.row.ended_on is not None],
         "quarantine_failure": request.query_params.get("quarantine"),
         "quarantine_days": quarantine.DEFAULT_DAYS,
+    }
+
+
+def _mix(session: Session, animal_id: int, request: Request) -> dict[str, Any]:
+    """Return the feed mix of an animal over the period and in the mode asked for."""
+    period = request.query_params.get("mix", "90")
+    if period not in MIX_PERIODS:
+        period = "90"
+    taken_only = request.query_params.get("taken") == "1"
+    statement = select(Event).where(Event.animal_id == animal_id, Event.type == EventType.FEED)
+    if period != "all":
+        since = datetime.now(UTC) - timedelta(days=int(period))
+        statement = statement.where(Event.ts >= since)
+    feeds: list[tuple[str, bool]] = []
+    for event in session.scalars(statement):
+        payload = event.payload
+        if payload.get("pending"):
+            continue
+        taken = bool(payload.get("accepted", True))
+        if taken_only and not taken:
+            continue
+        key = str(payload.get("food_group") or payload.get("prey") or "")
+        feeds.append((key, taken))
+    return {
+        "mix": feed_mix(feeds),
+        "mix_period": period,
+        "mix_taken": taken_only,
+        "mix_periods": MIX_PERIODS,
     }
 
 
@@ -369,6 +399,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "sale_done": request.query_params.get("sale_done"),
         "certify": certificate.fonts_available(),
         "chart": weight_chart(weight_series(session, animal.id)),
+        **_mix(session, animal.id, request),
         "glance": seen,
         "shed_humidity": _shed_humidity(session, where) if seen.shed_incomplete else None,
         # Days are counted in the configured time zone, as the overview counts them.

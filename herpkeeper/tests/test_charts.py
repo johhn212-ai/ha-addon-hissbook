@@ -89,3 +89,15 @@ def test_the_line_and_its_wash_start_where_the_first_point_is() -> None:
     assert chart.path.startswith(f"M {first.x} {first.y}")
     assert chart.area.startswith(chart.path)
     assert chart.area.endswith("Z")
+
+
+def test_the_feed_mix_is_shares_of_feeds_largest_first() -> None:
+    from app.charts import feed_mix
+
+    mix = feed_mix([("rodent", True), ("rodent", True), ("rodent", False), ("insect_hard", True)])
+
+    assert mix.total == 4
+    assert [(part.key, part.feeds) for part in mix.slices] == [("rodent", 3), ("insect_hard", 1)]
+    assert mix.slices[0].share == 75
+    assert mix.slices[1].offset == 75
+    assert feed_mix([]).empty

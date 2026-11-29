@@ -2808,3 +2808,18 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 details.case { border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.5rem 0.75rem; margin-block: 0.5rem; }
 details.case > summary { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; cursor: pointer; }
 details.case h3 { margin-block: 0.8rem 0.3rem; }
+
+/* The feed mix: a ring of shares and its legend. */
+.mix { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.mix-ring { width: 9.5rem; height: 9.5rem; flex: none; }
+.mix-hole { fill: none; stroke: var(--raised); stroke-width: 6; }
+.mix-slice { fill: none; stroke-width: 6; }
+.mix-total { font-family: var(--display); font-size: 8px; text-anchor: middle; fill: var(--fg); }
+.mix-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.mix-dot { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; vertical-align: -0.05rem; background: currentColor; }
+.mix-0 { stroke: var(--jade); color: var(--jade); }
+.mix-1 { stroke: var(--sky); color: var(--sky); }
+.mix-2 { stroke: var(--amber); color: var(--amber); }
+.mix-3 { stroke: var(--rust); color: var(--rust); }
+.mix-4 { stroke: var(--rose); color: var(--rose); }
+.mix-5 { stroke: var(--fg-muted); color: var(--fg-muted); }

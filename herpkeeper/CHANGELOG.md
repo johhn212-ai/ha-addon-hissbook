@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.94
+
+**Česky**
+
+- **Čím se krmilo:** na kartě zvířete vedle grafu hmotnosti nový prstencový
+  graf podílu krmiv (hlodavci, hmyz, zelenina…) s legendou. Jde přepnout
+  období (30 dní / 90 dní / rok / vše) a režim *podáno* (všechna krmení)
+  nebo *snědeno* (jen přijatá). Krmení čekající na potvrzení se nepočítá.
+
+**English**
+
+- **What it was fed:** a ring chart of the share of each food next to the
+  weight chart, for 30 days, 90 days, a year or all of it, counting every feed
+  offered or only those eaten. Feeds waiting to be confirmed are left out.
+
 ## 0.0.93
 
 **Česky**

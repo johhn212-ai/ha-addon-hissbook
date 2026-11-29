@@ -224,3 +224,24 @@ def test_a_stuck_shed_and_a_blue_phase_show_on_the_page(build_client: ClientFact
     assert "Check the humidity." in tiles
     assert "fact-late" in tiles
     assert 'name="retained" value="eyecaps"' in page
+
+
+def test_the_feed_mix_follows_the_period_and_the_mode(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            animal = _animal(session, "PR-9320")
+            _event(session, animal, EventType.FEED, _local_noon(2), accepted=True)
+            _event(session, animal, EventType.FEED, _local_noon(5), accepted=False)
+            _event(session, animal, EventType.FEED, _local_noon(200), accepted=True)
+            animal_id = animal.id
+        recent = client.get(f"/animals/{animal_id}").text
+        eaten = client.get(f"/animals/{animal_id}?mix=90&taken=1").text
+        always = client.get(f"/animals/{animal_id}?mix=all").text
+
+    def ring(page: str) -> str:
+        part = page[page.index('id="mix"') :]
+        return part[: part.index("</section>")]
+
+    assert 'class="mix-total" x="21" y="23.5">2<' in ring(recent)
+    assert 'class="mix-total" x="21" y="23.5">1<' in ring(eaten)
+    assert 'class="mix-total" x="21" y="23.5">3<' in ring(always)
