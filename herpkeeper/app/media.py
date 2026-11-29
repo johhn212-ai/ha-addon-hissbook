@@ -256,6 +256,7 @@ def store(
     original_name: str,
     kind: DocumentKind,
     settings: Settings | None = None,
+    clutch_id: int | None = None,
 ) -> Document:
     """Keep one uploaded file against one animal and return its row.
 
@@ -325,6 +326,7 @@ def store(
 
     document = Document(
         animal_id=animal.id,
+        clutch_id=clutch_id,
         kind=kind,
         path=f"{animal.uid}/{target.name}",
         original_name=original_name[:255],
@@ -361,6 +363,21 @@ def _listed(
     statement = (
         select(Document)
         .where(Document.animal_id == animal_id, Document.kind.in_(kinds))
+        .order_by(Document.created_at.desc(), Document.id.desc())
+    )
+    return [
+        Shown(document=document, present=present(document, settings))
+        for document in session.scalars(statement)
+    ]
+
+
+def clutch_photos(
+    session: Session, clutch_id: int, settings: Settings | None = None
+) -> list[Shown]:
+    """Return the photographs kept against one clutch, newest first."""
+    statement = (
+        select(Document)
+        .where(Document.clutch_id == clutch_id, Document.kind == DocumentKind.PHOTO)
         .order_by(Document.created_at.desc(), Document.id.desc())
     )
     return [

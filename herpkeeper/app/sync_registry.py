@@ -70,6 +70,7 @@ _SYNCED: Final[tuple[str, ...]] = (
     "colony",
     "compartment",
     "document",
+    "egg_removal",
     "enclosure",
     "event",
     "expense",

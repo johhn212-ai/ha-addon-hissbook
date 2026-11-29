@@ -56,9 +56,6 @@ from app.settings import get_settings
 
 _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
-# A clutch is news a few days before its window opens, so the incubator can be
-# checked and the tubs got ready.
-HATCH_AHEAD_DAYS: Final[int] = 3
 # How long a sent key is kept. A feed that fell due three months ago will not be
 # worked out again, so its key has nothing left to guard.
 KEEP_SENT_DAYS: Final[int] = 90
@@ -232,18 +229,24 @@ def _upkeep(session: Session, today: date) -> list[Notice]:
     return found
 
 
+# How long before the first possible hatch day a clutch is mentioned: a week
+# ahead to get the hatchling tubs ready, two days ahead to watch.
+HATCH_WARNINGS: Final[tuple[int, ...]] = (7, 2)
+
+
 def _hatching(session: Session, today: date) -> list[Notice]:
     found: list[Notice] = []
     for clutch in incubating(session):
         left = countdown(clutch, today)
         if clutch.hatch_from is None or left.days_to_first is None:
             continue
-        if left.days_to_first > HATCH_AHEAD_DAYS:
+        ahead = next((days for days in sorted(HATCH_WARNINGS) if left.days_to_first <= days), None)
+        if ahead is None:
             continue
         female = session.get(Animal, clutch.female_id)
         found.append(
             Notice(
-                key=f"hatch:{clutch.id}:{clutch.hatch_from.isoformat()}",
+                key=f"hatch:{clutch.id}:{clutch.hatch_from.isoformat()}:{ahead}",
                 topic=Topic.HATCH,
                 line=gettext("The clutch of %(female)s may hatch from %(day)s")
                 % {

@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 
 from app import animals as animal_service
 from app import breeding as service
+from app import media
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import PairingEventType, PairingStatus, Sex
@@ -309,13 +310,41 @@ async def clutch_detail(request: Request, session: SessionDep, clutch_id: int) -
                 select(Animal).where(Animal.clutch_id == clutch.id).order_by(Animal.uid)
             )
         ),
-        "remaining": clutch.eggs_fertile - clutch.hatched_count,
+        "remaining": service.still_to_hatch(session, clutch),
+        "removals": service.removals(session, clutch.id),
+        "removal_reasons": service.REMOVAL_REASONS,
+        "photos": media.clutch_photos(session, clutch.id) if media.share_ready() else [],
+        "share_ready": media.share_ready(),
         "failed": request.query_params.get("failed"),
         "today": today,
     }
     return _templates(request).TemplateResponse(
         request=request, name="breeding/clutch.html", context=context
     )
+
+
+@router.post("/clutches/{clutch_id}/removals", name="breeding_egg_removal")
+async def remove_eggs(request: Request, session: SessionDep, clutch_id: int) -> Response:
+    """Write down eggs taken out of a clutch."""
+    clutch = session.get(Clutch, clutch_id)
+    if clutch is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    target = request.url_for("breeding_clutch_detail", clutch_id=clutch_id).path
+    try:
+        service.remove_eggs(
+            session,
+            clutch,
+            count=_integer(form, "count") or 0,
+            reason=str(form.get("reason") or ""),
+            removed_on=_day(form, "removed_on") or local_today(),
+            note=str(form.get("note") or "") or None,
+        )
+    except service.BreedingError as error:
+        session.rollback()
+        return RedirectResponse(f"{target}?failed={error.reason}", status_code=HTTPStatus.SEE_OTHER)
+    session.commit()
+    return RedirectResponse(target, status_code=HTTPStatus.SEE_OTHER)
 
 
 @router.post("/clutches/{clutch_id}/hatch", name="breeding_hatch")

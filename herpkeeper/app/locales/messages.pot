@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.91\n"
+"Project-Id-Version: HerpKeeper 0.0.92\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:56+0100\n"
+"POT-Creation-Date: 2026-11-30 00:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1985,6 +1985,21 @@ msgstr ""
 msgid "Hatching"
 msgstr ""
 
+msgid "Eggs taken out"
+msgstr ""
+
+msgid "None so far."
+msgstr ""
+
+msgid "How many"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Take out"
+msgstr ""
+
 msgid "Hatch"
 msgstr ""
 
@@ -1993,9 +2008,6 @@ msgid "%(count)s fertile egg is still to hatch."
 msgid_plural "%(count)s fertile eggs are still to hatch."
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "How many"
-msgstr ""
 
 msgid "Hatched on"
 msgstr ""
@@ -2010,6 +2022,18 @@ msgid ""
 msgstr ""
 
 msgid "Every fertile egg of this clutch is accounted for."
+msgstr ""
+
+msgid "Photos of the clutch"
+msgstr ""
+
+msgid "Picture of the eggs"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "The storage share is not reachable, so photos cannot be kept now."
 msgstr ""
 
 #, python-format
@@ -3746,9 +3770,6 @@ msgstr ""
 msgid "What was sieved out of the bin and is ready to feed with."
 msgstr ""
 
-msgid "When"
-msgstr ""
-
 msgid "Write the harvest down"
 msgstr ""
 
@@ -4956,10 +4977,28 @@ msgstr ""
 msgid "Pick both animals."
 msgstr ""
 
+msgid "Say how many eggs were taken out, why, and a day between laying and today."
+msgstr ""
+
 msgid "That could not be recorded."
 msgstr ""
 
 msgid "no window; the species has no incubation on record"
+msgstr ""
+
+msgid "infertile"
+msgstr ""
+
+msgid "slug"
+msgstr ""
+
+msgid "mould"
+msgstr ""
+
+msgid "died in the egg"
+msgstr ""
+
+msgid "other reason"
 msgstr ""
 
 msgid "Grown-up length"
@@ -5421,9 +5460,6 @@ msgid "Lines of the genes"
 msgstr ""
 
 msgid "File"
-msgstr ""
-
-msgid "Upload"
 msgstr ""
 
 #, python-format

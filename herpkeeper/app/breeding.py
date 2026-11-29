@@ -21,13 +21,13 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from typing import Final
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.animals import next_uid
 from app.enums import AnimalStatus, HatchPrecision, Origin, PairingStatus, Sex
 from app.i18n import local_today
-from app.models import Animal, AnimalGene, Clutch, Pairing, PairingEvent, Species
+from app.models import Animal, AnimalGene, Clutch, EggRemoval, Pairing, PairingEvent, Species
 
 # What a keeper can still do to a pairing once the season has moved on.
 OPEN_STATUSES: Final[frozenset[PairingStatus]] = frozenset(
@@ -207,12 +207,85 @@ def countdown(clutch: Clutch, today: date | None = None) -> Countdown:
     )
 
 
+# Why an egg left a clutch. The first two were never going to hatch and are
+# not among the fertile eggs; the rest were, and lower what is still to hatch.
+REMOVAL_REASONS: Final[tuple[str, ...]] = ("infertile", "slug", "mould", "dead", "other")
+NEVER_FERTILE: Final[frozenset[str]] = frozenset({"infertile", "slug"})
+REASON_REMOVAL: Final[str] = "removal"
+
+
+def removals(session: Session, clutch_id: int) -> list[EggRemoval]:
+    """Return the eggs taken out of a clutch, the latest first."""
+    return list(
+        session.scalars(
+            select(EggRemoval)
+            .where(EggRemoval.clutch_id == clutch_id)
+            .order_by(EggRemoval.removed_on.desc(), EggRemoval.id.desc())
+        )
+    )
+
+
+def _removed(session: Session, clutch_id: int, *, fertile: bool) -> int:
+    reasons = [reason for reason in REMOVAL_REASONS if (reason in NEVER_FERTILE) != fertile]
+    return int(
+        session.scalar(
+            select(func.coalesce(func.sum(EggRemoval.count), 0)).where(
+                EggRemoval.clutch_id == clutch_id, EggRemoval.reason.in_(reasons)
+            )
+        )
+        or 0
+    )
+
+
+def still_to_hatch(session: Session, clutch: Clutch) -> int:
+    """Fertile eggs neither hatched nor taken out."""
+    return max(
+        0, clutch.eggs_fertile - clutch.hatched_count - _removed(session, clutch.id, fertile=True)
+    )
+
+
+def remove_eggs(
+    session: Session,
+    clutch: Clutch,
+    *,
+    count: int,
+    reason: str,
+    removed_on: date,
+    note: str | None = None,
+) -> EggRemoval:
+    """Write down eggs taken out of a clutch. Nothing is committed here.
+
+    A fertile egg can only be taken out while one is still to hatch; a slug or
+    an infertile egg only while the clutch has eggs that were never fertile.
+    """
+    if reason not in REMOVAL_REASONS or count < 1:
+        raise BreedingError(REASON_REMOVAL)
+    if removed_on < clutch.laid_date or removed_on > local_today():
+        raise BreedingError(REASON_REMOVAL)
+    if reason in NEVER_FERTILE:
+        left = clutch.eggs_total - clutch.eggs_fertile - _removed(session, clutch.id, fertile=False)
+    else:
+        left = still_to_hatch(session, clutch)
+    if count > left:
+        raise BreedingError(REASON_TOO_MANY)
+    removal = EggRemoval(
+        clutch_id=clutch.id,
+        count=count,
+        reason=reason,
+        removed_on=removed_on,
+        note=(note or "").strip()[:500] or None,
+    )
+    session.add(removal)
+    session.flush()
+    return removal
+
+
 def incubating(session: Session) -> list[Clutch]:
     """Return the clutches that still have eggs waiting to hatch."""
     return [
         clutch
         for clutch in session.scalars(select(Clutch).order_by(Clutch.hatch_from))
-        if clutch.hatched_count < clutch.eggs_fertile
+        if still_to_hatch(session, clutch) > 0
     ]
 
 
@@ -235,7 +308,7 @@ def hatch(
     """
     if count <= 0:
         raise BreedingError(REASON_EGGS)
-    remaining = clutch.eggs_fertile - clutch.hatched_count
+    remaining = still_to_hatch(session, clutch)
     if remaining <= 0:
         raise BreedingError(REASON_NO_FERTILE)
     if count > remaining:

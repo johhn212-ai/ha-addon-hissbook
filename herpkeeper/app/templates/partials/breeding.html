@@ -11,6 +11,7 @@
     {% elif code == 'no_fertile' %}{{ _("This clutch has no fertile egg left to hatch.") }}
     {% elif code == 'laid_date' %}{{ _("Enter the day the eggs were laid.") }}
     {% elif code == 'missing' %}{{ _("Pick both animals.") }}
+    {% elif code == 'removal' %}{{ _("Say how many eggs were taken out, why, and a day between laying and today.") }}
     {% else %}{{ _("That could not be recorded.") }}
     {% endif %}
   </span>
@@ -31,4 +32,13 @@
 {% else %}
 <span class="muted">{{ _("no window; the species has no incubation on record") }}</span>
 {% endif %}
+{% endmacro %}
+
+
+{% macro removal_reason(code) %}
+{%- if code == 'infertile' %}{{ _("infertile") }}
+{%- elif code == 'slug' %}{{ _("slug") }}
+{%- elif code == 'mould' %}{{ _("mould") }}
+{%- elif code == 'dead' %}{{ _("died in the egg") }}
+{%- else %}{{ _("other reason") }}{% endif -%}
 {% endmacro %}

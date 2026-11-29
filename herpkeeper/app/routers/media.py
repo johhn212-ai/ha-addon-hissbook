@@ -21,8 +21,9 @@ from starlette.exceptions import HTTPException
 
 from app import media
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import DocumentKind
-from app.models import Animal, Document
+from app.models import Animal, Clutch, Document
 
 router = APIRouter(tags=["media"])
 
@@ -90,6 +91,17 @@ async def upload(request: Request, session: SessionDep, animal_id: int) -> Respo
     if not isinstance(field, UploadFile):
         raise HTTPException(status_code=HTTPStatus.BAD_REQUEST)
 
+    # A photo of one of her clutches is kept with the mother and lands back on
+    # the clutch.
+    clutch_id: int | None = None
+    raw_clutch = form.get("clutch_id")
+    if is_whole(raw_clutch):
+        clutch = session.get(Clutch, int(str(raw_clutch)))
+        if clutch is None or clutch.female_id != animal.id:
+            raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+        clutch_id = clutch.id
+        target = request.url_for("breeding_clutch_detail", clutch_id=clutch.id).path
+
     raw = await _read_capped(field, media.MAX_BYTES)
     try:
         document = media.store(
@@ -97,7 +109,8 @@ async def upload(request: Request, session: SessionDep, animal_id: int) -> Respo
             animal,
             raw,
             field.filename or "upload",
-            _kind_from(form.get("kind")),
+            DocumentKind.PHOTO if clutch_id else _kind_from(form.get("kind")),
+            clutch_id=clutch_id,
         )
     except media.MediaError as error:
         session.rollback()

@@ -1310,6 +1310,30 @@ class Clutch(SyncIdentity, Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class EggRemoval(SyncIdentity, Base):
+    """Eggs taken out of a clutch before they hatched, how many, when and why.
+
+    A slug or an infertile egg was never going to hatch; a fertile egg that
+    went mouldy or died in the shell was. Only the second kind lowers the
+    number still to hatch, because the first was never counted in it.
+    """
+
+    __tablename__ = "egg_removal"
+    __table_args__ = (
+        CheckConstraint("count >= 1", name="ck_egg_removal_count"),
+        CheckConstraint(
+            "reason IN ('infertile', 'slug', 'mould', 'dead', 'other')",
+            name="ck_egg_removal_reason",
+        ),
+    )
+
+    clutch_id: Mapped[int] = mapped_column(ForeignKey("clutch.id"), nullable=False, index=True)
+    removed_on: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    count: Mapped[int] = mapped_column(Integer, nullable=False)
+    reason: Mapped[str] = mapped_column(String(16), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 class Quarantine(SyncIdentity, Base):
     """A stretch of time an animal is kept apart, and why.
 
@@ -1426,6 +1450,10 @@ class Document(SyncIdentity, Base):
     __tablename__ = "document"
 
     animal_id: Mapped[int] = mapped_column(ForeignKey("animal.id"), nullable=False, index=True)
+    # A photo of a clutch is kept with its mother and points at the clutch too.
+    clutch_id: Mapped[int | None] = mapped_column(
+        ForeignKey("clutch.id"), nullable=True, index=True
+    )
     kind: Mapped[DocumentKind] = enum_column(DocumentKind, nullable=False)
     path: Mapped[str] = mapped_column(String(512), nullable=False)
     original_name: Mapped[str] = mapped_column(String(255), nullable=False)

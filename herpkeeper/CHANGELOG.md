@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.0.93
+
+**Česky**
+
+- **Vyřazená vejce:** na stránce snůšky jde zapsat vejce vyřazená během
+  inkubace – kolik, kdy, proč (neoplozené, slug, plíseň, uhynulo ve vejci,
+  jiný důvod) a poznámka. Oplozená vejce, která se ztratila, snižují počet
+  „ještě se líhne“; slugy a neoplozená ne, protože mezi oplozenými nebyla.
+- **Fotky snůšky:** na stránce snůšky jde vyfotit vejce přímo z mobilu.
+  Fotka se uloží k samici (je vidět i v její galerii) a ukazuje se u snůšky.
+- **Upozornění před líhnutím:** připomínka teď chodí týden a znovu dva dny
+  před prvním možným dnem líhnutí (dříve jednou, tři dny předem).
+  Migrace 0025.
+
+**English**
+
+- **Eggs taken out:** the clutch page records eggs removed during incubation –
+  how many, when, why (infertile, slug, mould, died in the egg, other) and a
+  note. Lost fertile eggs lower what is still to hatch; slugs and infertile
+  eggs do not.
+- **Clutch photos:** photos taken from the clutch page are kept with the female
+  and shown on the clutch.
+- **Hatch warnings:** a week and again two days before the window opens.
+  Migration 0025.
+
 ## 0.0.92
 
 **Česky**
