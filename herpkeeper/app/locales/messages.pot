@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.84\n"
+"Project-Id-Version: HerpKeeper 0.0.85\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:23+0100\n"
+"POT-Creation-Date: 2026-11-29 23:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -592,6 +592,15 @@ msgid "calcium with D3"
 msgstr ""
 
 msgid "multivitamin"
+msgstr ""
+
+msgid "eye caps"
+msgstr ""
+
+msgid "tail tip"
+msgstr ""
+
+msgid "patches on the body"
 msgstr ""
 
 msgid "Planned"
@@ -1565,6 +1574,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Last shed"
+msgstr ""
+
+msgid "Blue phase"
+msgstr ""
+
+msgid "since today"
+msgstr ""
+
+#, python-format
+msgid "for %(count)s day"
+msgid_plural "for %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Not in one piece"
+msgstr ""
+
+#, python-format
+msgid "Humidity now %(value)s"
+msgstr ""
+
+msgid "below the target"
+msgstr ""
+
+msgid "Check the humidity."
 msgstr ""
 
 msgid "Enclosure"
@@ -5142,6 +5176,9 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
+msgid "Blue eyes"
+msgstr ""
+
 msgid "Stool"
 msgstr ""
 
@@ -5199,6 +5236,12 @@ msgstr ""
 msgid "Measured as"
 msgstr ""
 
+msgid "Shed stuck on"
+msgstr ""
+
+msgid "Record an incomplete shed"
+msgstr ""
+
 msgid "Symptom"
 msgstr ""
 
@@ -5212,6 +5255,9 @@ msgid "dusted with"
 msgstr ""
 
 msgid "refused"
+msgstr ""
+
+msgid "blue eyes"
 msgstr ""
 
 msgid "in one piece"

@@ -96,7 +96,7 @@
     {% endif %}
   </div>
   {% if species and species.sheds %}
-  <div class="fact">
+  <div class="fact{% if glance.shed_incomplete %} fact-late{% endif %}">
     <dt>{{ _("Last shed") }}</dt>
     {% if glance.last_shed %}
     {% set shed_since = glance.days_since(glance.last_shed, feed_today) %}
@@ -104,6 +104,15 @@
     <dd class="fact-note">{% if shed_since == 0 %}{{ _("today") }}{% else %}{% trans count=shed_since %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}</dd>
     {% else %}
     <dd class="muted">{{ _("Not recorded") }}</dd>
+    {% endif %}
+    {% if glance.opaque_since %}
+    {% set blue = glance.days_since(glance.opaque_since, feed_today) %}
+    <dd class="fact-note"><span class="chip small">{{ _("Blue phase") }}</span> {% if blue == 0 %}{{ _("since today") }}{% else %}{% trans count=blue %}for {{ count }} day{% pluralize %}for {{ count }} days{% endtrans %}{% endif %}</dd>
+    {% endif %}
+    {% if glance.shed_incomplete %}
+    <dd class="fact-note">{{ _("Not in one piece") }}{% if glance.shed_retained %}: {% for part in glance.shed_retained %}{{ shed_part_label(part) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}.
+      {% if shed_humidity and shed_humidity.known %}{{ _("Humidity now %(value)s", value=shed_humidity.shown) }}{% if shed_humidity.verdict == 'low' %} – {{ _("below the target") }}{% endif %}.{% else %}{{ _("Check the humidity.") }}{% endif %}
+    </dd>
     {% endif %}
   </div>
   {% endif %}

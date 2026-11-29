@@ -401,3 +401,52 @@ def test_a_broken_earlier_weighing_does_not_break_the_question(
     seeded_session.flush()
 
     assert service.doubtful_weight(seeded_session, animal.id, 9500, NOW) is None
+
+
+def test_a_blue_phase_carries_no_verdict_and_a_stuck_shed_is_not_whole() -> None:
+    assert validate_payload(
+        EventType.SHED, {"stage": "opaque", "complete": "false", "retained": ["tail"]}
+    ) == {"stage": "opaque", "complete": True}
+    assert validate_payload(EventType.SHED, {"retained": ["eyecaps", "eyecaps", "tail"]}) == {
+        "stage": "shed",
+        "complete": False,
+        "retained": ["eyecaps", "tail"],
+    }
+    with pytest.raises(EventError):
+        validate_payload(EventType.SHED, {"retained": ["nose"]})
+
+
+def test_the_glance_tells_a_blue_phase_from_a_shed(seeded_session: Session) -> None:
+    from app import glance
+
+    species = seeded_session.scalar(select(Species).where(Species.code == "python_regius"))
+    assert species is not None
+    animal = Animal(uid="PR-0900", species_id=species.id)
+    seeded_session.add(animal)
+    seeded_session.flush()
+    start = datetime(2026, 11, 1, 9, 0, tzinfo=UTC)
+    record(
+        seeded_session,
+        EventType.SHED,
+        animal=animal,
+        payload={"retained": ["eyecaps"]},
+        ts=start,
+    )
+    record(
+        seeded_session,
+        EventType.SHED,
+        animal=animal,
+        payload={"stage": "opaque"},
+        ts=start + timedelta(days=20),
+    )
+
+    seen = glance.of(seeded_session, animal, species)
+    assert seen.last_shed == start
+    assert seen.shed_incomplete
+    assert seen.shed_retained == ("eyecaps",)
+    assert seen.opaque_since == start + timedelta(days=20)
+
+    record(seeded_session, EventType.SHED, animal=animal, ts=start + timedelta(days=27))
+    seen = glance.of(seeded_session, animal, species)
+    assert seen.opaque_since is None
+    assert not seen.shed_incomplete

@@ -15,8 +15,7 @@ from datetime import date, datetime
 
 from sqlalchemy.orm import Session
 
-from app.enums import EventType
-from app.events import Weighing, last_fed, latest, weight_series
+from app.events import Weighing, last_fed, latest_shed, weight_series
 from app.i18n import local_day
 from app.models import Animal, Species
 from app.overview import NOT_FED, Due, interval_for
@@ -30,6 +29,11 @@ class Glance:
     # None for an animal that is not fed any more, or whose species is unknown.
     feeding: Due | None
     last_shed: datetime | None
+    # Where the last shed stuck; empty for a whole shed or none at all.
+    shed_retained: tuple[str, ...]
+    shed_incomplete: bool
+    # When the blue phase now running began, or None.
+    opaque_since: datetime | None
     weight: Weighing | None
     # Grams gained since the weighing before the last; None with fewer than two.
     weight_change: int | None
@@ -51,7 +55,7 @@ class Glance:
 def of(session: Session, animal: Animal, species: Species | None) -> Glance:
     """Return the figures at the top of an animal's page."""
     fed = last_fed(session, animal.id)
-    shed = latest(session, animal.id, EventType.SHED)
+    shed, opaque = latest_shed(session, animal.id)
     weighings = weight_series(session, animal.id)
     feeding = None
     if species is not None and animal.status not in NOT_FED:
@@ -66,6 +70,9 @@ def of(session: Session, animal: Animal, species: Species | None) -> Glance:
         last_fed=fed.ts if fed is not None else None,
         feeding=feeding,
         last_shed=shed.ts if shed is not None else None,
+        shed_retained=tuple(shed.payload.get("retained") or ()) if shed is not None else (),
+        shed_incomplete=shed is not None and not shed.payload.get("complete", True),
+        opaque_since=opaque.ts if opaque is not None else None,
         weight=weighings[-1] if weighings else None,
         weight_change=(weighings[-1].grams - weighings[-2].grams if len(weighings) >= 2 else None),
     )

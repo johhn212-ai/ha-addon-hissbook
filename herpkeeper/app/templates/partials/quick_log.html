@@ -76,6 +76,12 @@
       <input type="hidden" name="type" value="shed">
       <button class="tap" type="submit">{{ _("Shed") }}</button>
     </form>
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="shed">
+      <input type="hidden" name="stage" value="opaque">
+      <button class="tap" type="submit">{{ _("Blue eyes") }}</button>
+    </form>
     {% endif %}
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -229,6 +235,24 @@
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
 
+    {% if species is none or species.sheds %}
+    {# A shed that did not come off whole, and where the skin stayed. #}
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="shed">
+      <input type="hidden" name="complete" value="false">
+      <fieldset class="field">
+        <legend>{{ _("Shed stuck on") }}</legend>
+        <ul class="chips">
+          {% for part in shed_parts %}
+          <li><label class="chip toggle"><input type="checkbox" name="retained" value="{{ part }}"> {{ shed_part_label(part) }}</label></li>
+          {% endfor %}
+        </ul>
+      </fieldset>
+      <button class="button" type="submit">{{ _("Record an incomplete shed") }}</button>
+    </form>
+    {% endif %}
+
     <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="type" value="supplement">
@@ -281,7 +305,9 @@
   <span class="uid">{{ entry.payload.get('mm') }} mm</span>
   <span class="muted">{{ length_measure_label(entry.payload.get('measure', 'total')) }}</span>
 {%- elif entry.type.value == 'shed' -%}
-  {% if entry.payload.get('complete', true) %}{{ _("in one piece") }}{% else %}{{ _("in pieces") }}{% endif %}
+  {% if entry.payload.get('stage') == 'opaque' %}{{ _("blue eyes") }}
+  {%- elif entry.payload.get('complete', true) %}{{ _("in one piece") }}
+  {%- else %}{{ _("in pieces") }}{% if entry.payload.get('retained') %} <span class="muted">· {% for part in entry.payload.get('retained') %}{{ shed_part_label(part) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}{% endif %}
 {%- elif entry.type.value == 'supplement' -%}
   {{ supplement_kind_label(entry.payload.get('kind', 'calcium')) }}
 {%- elif entry.type.value == 'health' -%}

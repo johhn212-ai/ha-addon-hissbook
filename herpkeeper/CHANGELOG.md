@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.86
+
+**Česky**
+
+- **Svlek jako průběh:** nové tlačítko *Modré oči* zapíše začátek modré fáze.
+  Karta zvířete pak ukazuje „Modrá fáze · n dní“, dokud se nezapíše svlek.
+- **Neúplný svlek:** v *Něco jiného* jde zaškrtnout, kde svlek zůstal
+  (oční štítky, špička ocasu, kusy na těle). Dlaždice posledního svleku pak
+  svítí, vypíše místa a vedle ukáže aktuální vlhkost místa z Home Assistantu
+  (a jestli je pod cílem), jinak radí vlhkost zkontrolovat.
+
+**English**
+
+- **Shed as a process:** a new *Blue eyes* button records the start of the
+  blue phase; the animal's page shows "Blue phase · n days" until the shed.
+- **Incomplete shed:** *Something else* records where the shed stayed on (eye
+  caps, tail tip, patches). The last-shed tile is then highlighted, names the
+  places and shows the place's humidity from Home Assistant, or asks to check
+  it.
+
 ## 0.0.85
 
 **Česky**

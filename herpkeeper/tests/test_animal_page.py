@@ -205,3 +205,22 @@ def test_the_head_says_how_well_the_hatch_date_is_known_and_credits_the_picture(
     assert "January 1" not in head
     assert "Picture of the species." in head
     assert "https://creativecommons.org/" in head
+
+
+def test_a_stuck_shed_and_a_blue_phase_show_on_the_page(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            animal = _animal(session, "PR-9310")
+            _event(session, animal, EventType.SHED, _local_noon(20), retained=["eyecaps", "tail"])
+            _event(session, animal, EventType.SHED, _local_noon(2), stage="opaque")
+            animal_id = animal.id
+        page = client.get(f"/animals/{animal_id}").text
+
+    tiles = page[page.index('class="fact-grid glance"') :]
+    tiles = tiles[: tiles.index("</dl>")]
+    assert "Blue phase" in tiles
+    assert "for 2 days" in tiles
+    assert "eye caps, tail tip" in tiles
+    assert "Check the humidity." in tiles
+    assert "fact-late" in tiles
+    assert 'name="retained" value="eyecaps"' in page

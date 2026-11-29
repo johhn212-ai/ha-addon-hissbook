@@ -15,9 +15,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Any, Final
+from typing import Any, Final, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
@@ -58,7 +65,7 @@ REASON_SOURCE: Final[str] = "source"
 REASON_NOT_BACK: Final[str] = "not_back"
 
 # Payload fields a form sends as several values under one name.
-LISTS: Final[frozenset[str]] = frozenset({"dusted"})
+LISTS: Final[frozenset[str]] = frozenset({"dusted", "retained"})
 
 # A weighing this far from the last one is a typed digit until the keeper says
 # otherwise. Three times or a third catches the two mistakes a phone keyboard
@@ -119,10 +126,43 @@ class LengthPayload(Payload):
     measure: LengthMeasure = LengthMeasure.TOTAL
 
 
-class ShedPayload(Payload):
-    """A shed, whole or in pieces."""
+# Where a stuck shed is left behind. Each is a different worry: eye caps
+# are the one that must not be left, a ring on the tail tip costs it.
+ShedStage = Literal["opaque", "shed"]
+RetainedPart = Literal["eyecaps", "tail", "patches"]
+SHED_STAGES: Final[tuple[str, ...]] = ("opaque", "shed")
+RETAINED_PARTS: Final[tuple[str, ...]] = ("eyecaps", "tail", "patches")
 
+
+class ShedPayload(Payload):
+    """A shed: the blue phase it starts with, or the skin coming off.
+
+    A snake goes opaque about a week before it sheds and is best left alone
+    and not fed in between, so the start is worth a record of its own. The
+    shed itself is whole or not, and a shed that is not whole says where the
+    skin stayed - which is what tells the keeper to look at the humidity.
+    """
+
+    stage: ShedStage = "shed"
     complete: bool = True
+    retained: list[RetainedPart] | None = Field(default=None, max_length=len(RETAINED_PARTS))
+
+    @field_validator("retained")
+    @classmethod
+    def _parts_once(cls, value: list[RetainedPart] | None) -> list[RetainedPart] | None:
+        if not value:
+            return None
+        return list(dict.fromkeys(value))
+
+    @model_validator(mode="after")
+    def _consistent(self) -> ShedPayload:
+        if self.stage == "opaque":
+            # Nothing has come off yet, so there is nothing to judge.
+            self.complete = True
+            self.retained = None
+        elif self.retained:
+            self.complete = False
+        return self
 
 
 class DefecationPayload(Payload):
@@ -325,6 +365,24 @@ def latest(session: Session, animal_id: int, kind: EventType) -> Event | None:
         .order_by(Event.ts.desc(), Event.id.desc())
         .limit(1)
     )
+
+
+def latest_shed(session: Session, animal_id: int) -> tuple[Event | None, Event | None]:
+    """Return the last shed that came off, and a blue phase begun since it.
+
+    The second is None unless the animal went opaque after its last shed and
+    has not shed since: that is an animal in the blue phase now.
+    """
+    came_off: Event | None = None
+    opaque: Event | None = None
+    for event in session.scalars(timeline(animal_id, {EventType.SHED})):
+        if event.payload.get("stage", "shed") == "opaque":
+            if came_off is None and opaque is None:
+                opaque = event
+            continue
+        came_off = event
+        break
+    return came_off, opaque
 
 
 @dataclass(frozen=True)

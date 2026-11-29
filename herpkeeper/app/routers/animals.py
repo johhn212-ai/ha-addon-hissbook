@@ -27,13 +27,23 @@ from app import (
 from app.charts import weight_chart
 from app.db import get_db_session
 from app.digits import is_whole
-from app.enums import AnimalStatus, HatchPrecision, Origin, SaleChannel, Sex, Zygosity
+from app.entities import resolve_for_enclosure
+from app.enums import (
+    AnimalStatus,
+    EntityRole,
+    HatchPrecision,
+    Origin,
+    SaleChannel,
+    Sex,
+    Zygosity,
+)
 from app.events import can_undo, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
 from app.i18n import local_today
 from app.models import Animal, Enclosure, Event, Gene, GeneLine, Species
 from app.morphs import complex_names, compose_morph_name, load_naming
+from app.readings import Reading, readings_for
 from app.species import sorted_by_name
 
 router = APIRouter(prefix="/animals", tags=["animals"])
@@ -47,6 +57,24 @@ RECENT_EVENTS: int = 8
 
 def _templates(request: Request) -> Any:  # noqa: ANN401
     return request.app.state.templates
+
+
+def _shed_humidity(session: Session, where: Enclosure | None) -> Reading | None:
+    """Return what the humidity of the place reads, for a shed that stuck.
+
+    A shed in pieces is most often a dry place, and the reading is the first
+    thing worth seeing next to it. Nothing at all without a place or without a
+    humidity entity reaching it.
+    """
+    if where is None:
+        return None
+    entities = resolve_for_enclosure(session, where)
+    humidity = entities.get(EntityRole.HUMIDITY)
+    if humidity is None:
+        return None
+    for reading in readings_for(session, where, {EntityRole.HUMIDITY: humidity}):
+        return reading
+    return None
 
 
 def _just_logged(request: Request, session: Session, animal_id: int) -> Event | None:
@@ -290,6 +318,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     menu = diet.menu_for(session, species) if species is not None else None
     morph = compose_morph_name(carried, naming)
     sale = sales.sale_of(session, animal)
+    seen = glance.of(session, animal, species)
     context = {
         "animal": animal,
         "species": species,
@@ -326,7 +355,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "sale_done": request.query_params.get("sale_done"),
         "certify": certificate.fonts_available(),
         "chart": weight_chart(weight_series(session, animal.id)),
-        "glance": glance.of(session, animal, species),
+        "glance": seen,
+        "shed_humidity": _shed_humidity(session, where) if seen.shed_incomplete else None,
         # Days are counted in the configured time zone, as the overview counts them.
         "feed_today": local_today(),
         "cover": media.cover_ids(session, [animal.id]).get(animal.id) if share else None,

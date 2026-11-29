@@ -22,6 +22,7 @@ from app.enums import (
     SubstrateRating,
     SupplementKind,
 )
+from app.events import RETAINED_PARTS
 from app.gene_cards import inheritance_label
 from app.genotype_issues import issue_confidence_label, issue_kind_label, issue_sex_label
 from app.i18n import (
@@ -70,6 +71,7 @@ from app.labels import (
     sale_channel_label,
     season_label,
     sex_label,
+    shed_part_label,
     species_group_label,
     status_label,
     stock_reason_label,
@@ -193,6 +195,8 @@ def build_templates() -> Jinja2Templates:
         local_text=local_text,
         prey_state_label=prey_state_label,
         length_measure_label=length_measure_label,
+        shed_part_label=shed_part_label,
+        shed_parts=RETAINED_PARTS,
         supplement_kind_label=supplement_kind_label,
         document_kind_label=document_kind_label,
         length_measures=list(LengthMeasure),

@@ -299,6 +299,19 @@ def length_measure_label(measure: LengthMeasure | str) -> str:
     return _from_value(_LENGTH_MEASURE, LengthMeasure, measure)
 
 
+_SHED_PART: Final[dict[str, str]] = {
+    "eyecaps": N_("eye caps"),
+    "tail": N_("tail tip"),
+    "patches": N_("patches on the body"),
+}
+
+
+def shed_part_label(part: str) -> str:
+    """Return the translated name of where a shed stayed on."""
+    label = _SHED_PART.get(part)
+    return gettext(label) if label else part
+
+
 def supplement_kind_label(kind: SupplementKind | str) -> str:
     """Return the translated name of a supplement."""
     return _from_value(_SUPPLEMENT_KIND, SupplementKind, kind)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:23+0100\n"
+"POT-Creation-Date: 2026-11-29 23:26+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -600,6 +600,15 @@ msgstr "vápník s D3"
 
 msgid "multivitamin"
 msgstr "multivitamin"
+
+msgid "eye caps"
+msgstr "oční štítky"
+
+msgid "tail tip"
+msgstr "špička ocasu"
+
+msgid "patches on the body"
+msgstr "kusy na těle"
 
 msgid "Planned"
 msgstr "Plánováno"
@@ -1620,6 +1629,32 @@ msgstr[2] "interval %(count)s dní"
 
 msgid "Last shed"
 msgstr "Poslední svlek"
+
+msgid "Blue phase"
+msgstr "Modrá fáze"
+
+msgid "since today"
+msgstr "od dneška"
+
+#, python-format
+msgid "for %(count)s day"
+msgid_plural "for %(count)s days"
+msgstr[0] "%(count)s den"
+msgstr[1] "%(count)s dny"
+msgstr[2] "%(count)s dní"
+
+msgid "Not in one piece"
+msgstr "Ne v celku"
+
+#, python-format
+msgid "Humidity now %(value)s"
+msgstr "Vlhkost teď %(value)s"
+
+msgid "below the target"
+msgstr "pod cílem"
+
+msgid "Check the humidity."
+msgstr "Zkontroluj vlhkost."
 
 msgid "Enclosure"
 msgstr "Umístění"
@@ -5503,6 +5538,9 @@ msgstr "Zapsáno: %(what)s"
 msgid "Undo"
 msgstr "Vrátit"
 
+msgid "Blue eyes"
+msgstr "Modré oči"
+
 msgid "Stool"
 msgstr "Trus"
 
@@ -5561,6 +5599,12 @@ msgstr "Délka v milimetrech"
 msgid "Measured as"
 msgstr "Měřeno jako"
 
+msgid "Shed stuck on"
+msgstr "Svlek zůstal na"
+
+msgid "Record an incomplete shed"
+msgstr "Zapsat neúplný svlek"
+
 msgid "Symptom"
 msgstr "Příznak"
 
@@ -5575,6 +5619,9 @@ msgstr "poprášeno:"
 
 msgid "refused"
 msgstr "odmítnuto"
+
+msgid "blue eyes"
+msgstr "modré oči"
 
 msgid "in one piece"
 msgstr "v celku"
