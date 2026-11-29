@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.89\n"
+"Project-Id-Version: HerpKeeper 0.0.90\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:48+0100\n"
+"POT-Creation-Date: 2026-11-29 23:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1111,6 +1111,88 @@ msgid ""
 " {available} mm."
 msgstr ""
 
+msgid "prey"
+msgstr ""
+
+msgid "waiting to be confirmed"
+msgstr ""
+
+#, python-format
+msgid "%(eaten)s of them eaten"
+msgstr ""
+
+msgid "refused"
+msgstr ""
+
+msgid "blue eyes"
+msgstr ""
+
+msgid "in one piece"
+msgstr ""
+
+msgid "in pieces"
+msgstr ""
+
+#, python-format
+msgid "Printed on %(day)s from HerpKeeper"
+msgstr ""
+
+msgid "Animal record"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Enclosure"
+msgstr ""
+
+msgid "Not assigned"
+msgstr ""
+
+msgid "Last weighing"
+msgstr ""
+
+msgid "Never weighed."
+msgstr ""
+
+msgid "Sheds"
+msgstr ""
+
+msgid "No shed recorded."
+msgstr ""
+
+msgid "Health cases"
+msgstr ""
+
+msgid "No health problem recorded."
+msgstr ""
+
+msgid "Outcome:"
+msgstr ""
+
+#, python-format
+msgid "every %(days)s d"
+msgstr ""
+
+#, python-format
+msgid "%(given)s of %(planned)s given"
+msgstr ""
+
+msgid "Quarantine periods"
+msgstr ""
+
+msgid "running"
+msgstr ""
+
+msgid "Recent feeds"
+msgstr ""
+
+msgid "No feed recorded."
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
 msgid "Say what the reminder is about, in at most 200 characters."
 msgstr ""
 
@@ -1270,6 +1352,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "{low} to {high}"
+msgstr ""
+
+msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr ""
 
 msgid "A test notification. If you can read this, reminders will reach you."
@@ -1574,6 +1659,9 @@ msgstr[1] ""
 msgid "Edit"
 msgstr ""
 
+msgid "Record (PDF)"
+msgstr ""
+
 msgid "Remove this animal from the list? Its records stay."
 msgstr ""
 
@@ -1635,12 +1723,6 @@ msgstr ""
 msgid "Check the humidity."
 msgstr ""
 
-msgid "Enclosure"
-msgstr ""
-
-msgid "Not assigned"
-msgstr ""
-
 msgid "Too small"
 msgstr ""
 
@@ -1696,9 +1778,6 @@ msgstr ""
 msgid "Parents"
 msgstr ""
 
-msgid "Notes"
-msgstr ""
-
 msgid "New animal"
 msgstr ""
 
@@ -1712,9 +1791,6 @@ msgid "Basics"
 msgstr ""
 
 msgid "Name"
-msgstr ""
-
-msgid "Status"
 msgstr ""
 
 msgid "Hatch date"
@@ -5156,9 +5232,6 @@ msgstr ""
 msgid "Pick a day that is not in the future."
 msgstr ""
 
-msgid "Quarantine periods"
-msgstr ""
-
 #, python-format
 msgid "since %(day)s"
 msgstr ""
@@ -5236,16 +5309,10 @@ msgstr ""
 msgid "Follow-up check"
 msgstr ""
 
-msgid "Health cases"
-msgstr ""
-
 msgid "open"
 msgstr ""
 
 msgid "closed"
-msgstr ""
-
-msgid "Outcome:"
 msgstr ""
 
 msgid "Medication"
@@ -5256,10 +5323,6 @@ msgid "every day"
 msgid_plural "every %(count)s days"
 msgstr[0] ""
 msgstr[1] ""
-
-#, python-format
-msgid "%(given)s of %(planned)s given"
-msgstr ""
 
 #, python-format
 msgid "%(given)s given"
@@ -5513,29 +5576,7 @@ msgstr ""
 msgid "Treatment"
 msgstr ""
 
-msgid "prey"
-msgstr ""
-
 msgid "dusted with"
-msgstr ""
-
-msgid "waiting to be confirmed"
-msgstr ""
-
-#, python-format
-msgid "%(eaten)s of them eaten"
-msgstr ""
-
-msgid "refused"
-msgstr ""
-
-msgid "blue eyes"
-msgstr ""
-
-msgid "in one piece"
-msgstr ""
-
-msgid "in pieces"
 msgstr ""
 
 #, python-format

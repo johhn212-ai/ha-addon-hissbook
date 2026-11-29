@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:48+0100\n"
+"POT-Creation-Date: 2026-11-29 23:51+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1150,6 +1150,88 @@ msgstr ""
 "{count} polic s rozteči {pitch} mm potřebuje {total} mm, ale místa je "
 "{available} mm."
 
+msgid "prey"
+msgstr "kořist"
+
+msgid "waiting to be confirmed"
+msgstr "čeká na potvrzení"
+
+#, python-format
+msgid "%(eaten)s of them eaten"
+msgstr "snědl %(eaten)s"
+
+msgid "refused"
+msgstr "odmítnuto"
+
+msgid "blue eyes"
+msgstr "modré oči"
+
+msgid "in one piece"
+msgstr "v celku"
+
+msgid "in pieces"
+msgstr "po kusech"
+
+#, python-format
+msgid "Printed on %(day)s from HerpKeeper"
+msgstr "Vytištěno %(day)s z HerpKeeperu"
+
+msgid "Animal record"
+msgstr "Karta zvířete"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Enclosure"
+msgstr "Umístění"
+
+msgid "Not assigned"
+msgstr "Nepřiřazeno"
+
+msgid "Last weighing"
+msgstr "Poslední vážení"
+
+msgid "Never weighed."
+msgstr "Nikdy nevážen."
+
+msgid "Sheds"
+msgstr "Svlékání"
+
+msgid "No shed recorded."
+msgstr "Žádný svlek nezapsán."
+
+msgid "Health cases"
+msgstr "Zdravotní případy"
+
+msgid "No health problem recorded."
+msgstr "Žádný zdravotní problém nezapsán."
+
+msgid "Outcome:"
+msgstr "Výsledek:"
+
+#, python-format
+msgid "every %(days)s d"
+msgstr "každé %(days)s d"
+
+#, python-format
+msgid "%(given)s of %(planned)s given"
+msgstr "podáno %(given)s z %(planned)s"
+
+msgid "Quarantine periods"
+msgstr "Karantény"
+
+msgid "running"
+msgstr "běží"
+
+msgid "Recent feeds"
+msgstr "Poslední krmení"
+
+msgid "No feed recorded."
+msgstr "Žádné krmení nezapsáno."
+
+msgid "Notes"
+msgstr "Poznámky"
+
 msgid "Say what the reminder is about, in at most 200 characters."
 msgstr "Napiš, čeho se připomínka týká, nejvýš 200 znaků."
 
@@ -1314,6 +1396,9 @@ msgstr "Texty potřebují odpověď, ke které patří. Nějakou vyber, nebo tex
 #, python-brace-format
 msgid "{low} to {high}"
 msgstr "{low} až {high}"
+
+msgid "The record cannot be printed: its typeface is missing from the add-on."
+msgstr "Kartu nejde vytisknout: v doplňku chybí písmo."
 
 msgid "A test notification. If you can read this, reminders will reach you."
 msgstr "Zkušební notifikace. Pokud ji čteš, připomínky k tobě dorazí."
@@ -1626,6 +1711,9 @@ msgstr[2] "%(count)s otevřených případů"
 msgid "Edit"
 msgstr "Upravit"
 
+msgid "Record (PDF)"
+msgstr "Karta (PDF)"
+
 msgid "Remove this animal from the list? Its records stay."
 msgstr "Odebrat zvíře ze seznamu? Jeho záznamy zůstanou."
 
@@ -1691,12 +1779,6 @@ msgstr "pod cílem"
 msgid "Check the humidity."
 msgstr "Zkontroluj vlhkost."
 
-msgid "Enclosure"
-msgstr "Umístění"
-
-msgid "Not assigned"
-msgstr "Nepřiřazeno"
-
 msgid "Too small"
 msgstr "Příliš malé"
 
@@ -1752,9 +1834,6 @@ msgstr "Pořizovací cena"
 msgid "Parents"
 msgstr "Rodiče"
 
-msgid "Notes"
-msgstr "Poznámky"
-
 msgid "New animal"
 msgstr "Nové zvíře"
 
@@ -1769,9 +1848,6 @@ msgstr "Základní údaje"
 
 msgid "Name"
 msgstr "Jméno"
-
-msgid "Status"
-msgstr "Stav"
 
 msgid "Hatch date"
 msgstr "Datum vylíhnutí"
@@ -5508,9 +5584,6 @@ msgstr "Nemůže skončit dřív, než začala."
 msgid "Pick a day that is not in the future."
 msgstr "Vyber den, který není v budoucnu."
 
-msgid "Quarantine periods"
-msgstr "Karantény"
-
 #, python-format
 msgid "since %(day)s"
 msgstr "od %(day)s"
@@ -5589,17 +5662,11 @@ msgstr "Dávka"
 msgid "Follow-up check"
 msgstr "Kontrola"
 
-msgid "Health cases"
-msgstr "Zdravotní případy"
-
 msgid "open"
 msgstr "otevřený"
 
 msgid "closed"
 msgstr "uzavřený"
-
-msgid "Outcome:"
-msgstr "Výsledek:"
 
 msgid "Medication"
 msgstr "Léky"
@@ -5610,10 +5677,6 @@ msgid_plural "every %(count)s days"
 msgstr[0] "každý den"
 msgstr[1] "každé %(count)s dny"
 msgstr[2] "každých %(count)s dní"
-
-#, python-format
-msgid "%(given)s of %(planned)s given"
-msgstr "podáno %(given)s z %(planned)s"
 
 #, python-format
 msgid "%(given)s given"
@@ -5882,30 +5945,8 @@ msgstr "Příznak"
 msgid "Treatment"
 msgstr "Léčba"
 
-msgid "prey"
-msgstr "kořist"
-
 msgid "dusted with"
 msgstr "poprášeno:"
-
-msgid "waiting to be confirmed"
-msgstr "čeká na potvrzení"
-
-#, python-format
-msgid "%(eaten)s of them eaten"
-msgstr "snědl %(eaten)s"
-
-msgid "refused"
-msgstr "odmítnuto"
-
-msgid "blue eyes"
-msgstr "modré oči"
-
-msgid "in one piece"
-msgstr "v celku"
-
-msgid "in pieces"
-msgstr "po kusech"
 
 #, python-format
 msgid "offered %(when)s"

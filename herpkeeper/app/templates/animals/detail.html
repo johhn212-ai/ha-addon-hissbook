@@ -54,6 +54,7 @@
   </div>
   <div class="actions">
     <a class="button" href="{{ path('animals_edit', animal_id=animal.id) }}">{{ _("Edit") }}</a>
+    {% if certify %}<a class="button ghost" href="{{ path('animals_record_pdf', animal_id=animal.id) }}" target="_blank" rel="noopener">{{ _("Record (PDF)") }}</a>{% endif %}
     <form method="post" action="{{ path('animals_delete', animal_id=animal.id) }}"
           onsubmit='return confirm({{ _("Remove this animal from the list? Its records stay.") | tojson }})'>
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

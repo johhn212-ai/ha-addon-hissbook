@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.0.91
+
+**Česky**
+
+- **Karta zvířete (PDF):** v záhlaví karty zvířete tlačítko *Karta (PDF)*.
+  Na A4 vytiskne celý záznam pro veterináře nebo kupce: druh, morf, pohlaví,
+  původ, rodiče, CITES, umístění, graf a poslední vážení, délky, svleky
+  (i neúplné s místy), zdravotní případy s průběhem a léky, karantény,
+  posledních 20 krmení a poznámky. Prázdná sekce to řekne jednou větou.
+
+**English**
+
+- **Animal record (PDF):** a *Record (PDF)* button on the animal's page prints
+  the whole record for a vet or a buyer: species, morph, sex, origin, parents,
+  CITES, place, the weight chart and weighings, lengths, sheds, health cases
+  with their course and medication, quarantines, the last 20 feeds and notes.
+
 ## 0.0.90
 
 **Česky**

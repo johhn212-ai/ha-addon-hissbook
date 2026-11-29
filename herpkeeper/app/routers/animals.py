@@ -23,6 +23,7 @@ from app import (
     placement,
     plants,
     quarantine,
+    record_sheet,
     sales,
     summaries,
 )
@@ -42,7 +43,7 @@ from app.enums import (
 from app.events import can_undo, pending_feeds, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
-from app.i18n import local_today
+from app.i18n import gettext, local_today
 from app.models import Animal, Enclosure, Event, Gene, GeneLine, Quarantine, Species
 from app.morphs import complex_names, compose_morph_name, load_naming
 from app.readings import Reading, readings_for
@@ -516,3 +517,38 @@ async def end_quarantine(
         return _to_quarantine(request, animal_id, error.reason)
     session.commit()
     return _to_quarantine(request, animal_id)
+
+
+@router.get("/{animal_id}/record.pdf", name="animals_record_pdf")
+async def record_pdf(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Print the animal's whole record: weights, sheds, health, feeds."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    species = session.get(Species, animal.species_id)
+    if species is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    carried = service.carried_genes(session, [animal.id])[animal.id]
+    morph = compose_morph_name(carried, load_naming(session))
+    try:
+        document = record_sheet.render(
+            session, record_sheet.data_for(session, animal, species, morph, local_today())
+        )
+    except certificate.CertificateError:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="error.html",
+            context={
+                "status": HTTPStatus.SERVICE_UNAVAILABLE.value,
+                "message": gettext(
+                    "The record cannot be printed: its typeface is missing from the add-on."
+                ),
+            },
+            status_code=HTTPStatus.SERVICE_UNAVAILABLE,
+        )
+    name = f"{animal.uid}-record.pdf"
+    return Response(
+        content=document,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{name}"'},
+    )
