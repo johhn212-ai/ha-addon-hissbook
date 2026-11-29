@@ -28,6 +28,7 @@ import segno
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import tags
 from app.models import Animal, Cabinet, Compartment, Enclosure, Rack, Species
 
 PREFIX: Final[str] = "HK:"
@@ -50,6 +51,8 @@ class Label:
     species: Species | None
     code: str
     svg: str
+    # The id of the tag Home Assistant reads for this animal (app.tags).
+    tag_id: str = ""
 
 
 def code_for(animal: Animal) -> str:
@@ -113,18 +116,31 @@ def qr_svg(text: str) -> str:
     )
 
 
-def labels_for(session: Session, animals: list[Animal]) -> list[Label]:
-    """Return everything a sheet of labels needs, in one pass."""
+def _printed(code: str, tag_id: str, as_tag: bool) -> str:
+    """Return what the QR code carries: the add-on's code, or Home Assistant's tag."""
+    return tags.tag_url(tag_id) if as_tag else code
+
+
+def labels_for(session: Session, animals: list[Animal], *, as_tag: bool = False) -> list[Label]:
+    """Return everything a sheet of labels needs, in one pass.
+
+    With `as_tag` the QR code is the Home Assistant tag of the animal, which a
+    phone's camera opens in the companion app; without it, the add-on's code.
+    """
     species = {item.id: item for item in session.scalars(select(Species))}
-    return [
-        Label(
-            animal=animal,
-            species=species.get(animal.species_id),
-            code=code_for(animal),
-            svg=qr_svg(code_for(animal)),
+    labels: list[Label] = []
+    for animal in animals:
+        tag_id = tags.tag_id_for(animal)
+        labels.append(
+            Label(
+                animal=animal,
+                species=species.get(animal.species_id),
+                code=code_for(animal),
+                svg=qr_svg(_printed(code_for(animal), tag_id, as_tag)),
+                tag_id=tag_id,
+            )
         )
-        for animal in animals
-    ]
+    return labels
 
 
 @dataclass(frozen=True)
@@ -135,6 +151,7 @@ class PlaceLabel:
     where: str | None
     code: str
     svg: str
+    tag_id: str = ""
 
 
 def place_code_for(place: Enclosure) -> str:
@@ -174,7 +191,11 @@ def find_place(session: Session, raw: str | None) -> Enclosure | None:
 
 
 def places_for(
-    session: Session, cabinet: Cabinet | None = None, rack: Rack | None = None
+    session: Session,
+    cabinet: Cabinet | None = None,
+    rack: Rack | None = None,
+    *,
+    as_tag: bool = False,
 ) -> list[PlaceLabel]:
     """Return the labels of every place in a cabinet, in a rack, or everywhere.
 
@@ -236,7 +257,8 @@ def places_for(
             place=place,
             where=where(place),
             code=place_code_for(place),
-            svg=qr_svg(place_code_for(place)),
+            svg=qr_svg(_printed(place_code_for(place), tags.tag_id_for(place), as_tag)),
+            tag_id=tags.tag_id_for(place),
         )
         for place in places
     ]

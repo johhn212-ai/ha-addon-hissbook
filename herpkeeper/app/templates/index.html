@@ -18,6 +18,13 @@
   </div>
 </div>
 
+{% if scanned %}
+<div class="inline-error ok scanned" role="status">
+  <span>{{ _("Just scanned: %(name)s", name=scanned.name) }}</span>
+  <a class="button" href="{{ path('tag_actions', tag_id=scanned.tag_id) }}">{{ _("Quick actions") }}</a>
+</div>
+{% endif %}
+
 {{ board.strip(view) }}
 
 <div class="dash-main{% if attention %} with-side{% endif %}">

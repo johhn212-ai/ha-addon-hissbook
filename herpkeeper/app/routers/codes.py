@@ -12,11 +12,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import codes
+from app import codes, health, placement, tags, upkeep
 from app.db import get_db_session
 from app.digits import is_whole
-from app.enums import AnimalStatus
-from app.models import Animal, Cabinet, Rack, Species
+from app.enums import AnimalStatus, MaintenanceAction
+from app.events import pending_feeds
+from app.i18n import local_today
+from app.models import Animal, Cabinet, Enclosure, Rack, Species
 from app.species import sorted_by_name
 
 router = APIRouter(tags=["codes"])
@@ -70,8 +72,10 @@ def _asked_for[Holder: (Cabinet, Rack)](
 async def sheet(request: Request, session: SessionDep) -> Response:
     """Show a sheet of labels, laid out to be printed and cut."""
     animals, species_id, everyone = _chosen(session, request)
+    as_tag = request.query_params.get("as") == "tag"
     context = {
-        "labels": codes.labels_for(session, animals),
+        "labels": codes.labels_for(session, animals, as_tag=as_tag),
+        "as_tag": as_tag,
         "species_list": sorted_by_name(list(session.scalars(select(Species)))),
         "species_id": species_id,
         "everyone": everyone,
@@ -86,8 +90,10 @@ async def place_sheet(request: Request, session: SessionDep) -> Response:
     """Show a sheet of labels for the places of a cabinet, of a rack, or all of them."""
     cabinet = _asked_for(session, Cabinet, request.query_params.get("cabinet_id"))
     rack = _asked_for(session, Rack, request.query_params.get("rack_id"))
+    as_tag = request.query_params.get("as") == "tag"
     context = {
-        "labels": codes.places_for(session, cabinet=cabinet, rack=rack),
+        "labels": codes.places_for(session, cabinet=cabinet, rack=rack, as_tag=as_tag),
+        "as_tag": as_tag,
         "cabinet": cabinet,
         "rack": rack,
     }
@@ -100,6 +106,12 @@ async def place_sheet(request: Request, session: SessionDep) -> Response:
 async def scan(request: Request, session: SessionDep) -> Response:
     """Open the animal a scanned or typed code names."""
     raw = request.query_params.get("code")
+    # A Home Assistant tag, typed or read by a scanner as its whole address.
+    if tags.parse(raw) is not None:
+        return RedirectResponse(
+            request.url_for("tag_actions", tag_id=tags.parse(raw)).path,
+            status_code=HTTPStatus.SEE_OTHER,
+        )
     animal = codes.find(session, raw)
     if animal is not None:
         target = request.url_for("animals_detail", animal_id=animal.id).path
@@ -122,4 +134,51 @@ async def scan(request: Request, session: SessionDep) -> Response:
         name="codes/unknown.html",
         context=context,
         status_code=HTTPStatus.NOT_FOUND,
+    )
+
+
+@router.get("/tag/{tag_id}", response_class=HTMLResponse, name="tag_actions")
+async def tag_actions(request: Request, session: SessionDep, tag_id: str) -> Response:
+    """Show the quick actions for the animal or place a scanned tag points at."""
+    found = tags.resolve(session, tag_id)
+    if found is None:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="codes/unknown.html",
+            context={"typed": tag_id[:80], "known_shape": True, "prefix": codes.PREFIX},
+            status_code=HTTPStatus.NOT_FOUND,
+        )
+    context: dict[str, Any] = {"found": found, "tag_id": tags.parse(tag_id), "today": local_today()}
+    if found.animal is not None:
+        animal = found.animal
+        species = session.get(Species, animal.species_id)
+        context |= {
+            "animal": animal,
+            "species": species,
+            "place": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
+            "pending": pending_feeds(session, animal.id),
+            "doses": [
+                dose
+                for dose in health.doses_due(session, local_today())
+                if dose.animal.id == animal.id
+            ],
+        }
+    else:
+        place = found.place
+        if place is None:
+            raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+        residents = placement.occupants(session, place.id)
+        context |= {
+            "place": place,
+            "residents": residents,
+            "cleaning": [
+                entry for entry in upkeep.for_enclosure(session, place.id) if not entry.retired
+            ],
+            "maintenance_actions": list(MaintenanceAction),
+            "pending_by_animal": {
+                resident.id: pending_feeds(session, resident.id) for resident in residents
+            },
+        }
+    return _templates(request).TemplateResponse(
+        request=request, name="codes/tap.html", context=context
     )

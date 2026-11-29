@@ -87,6 +87,7 @@ from app.look import for_request as look_for
 from app.media import FULL_EDGE_PX, MAX_BYTES
 from app.navigation import section_for, tab_for
 from app.settings import get_settings
+from app.tags import tag_url
 from app.units import millimetres, plain_span, range_label, tenths
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
@@ -201,6 +202,7 @@ def build_templates() -> Jinja2Templates:
         supplement_kind_label=supplement_kind_label,
         document_kind_label=document_kind_label,
         length_measures=list(LengthMeasure),
+        tag_url=tag_url,
         food_group_values=frozenset(group.value for group in FoodGroup),
         prey_states=list(PreyState),
         supplement_kinds=list(SupplementKind),

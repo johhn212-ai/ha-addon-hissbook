@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:03+0100\n"
+"POT-Creation-Date: 2026-11-30 00:10+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1396,6 +1396,9 @@ msgstr "Text může mít nejvýš 400 znaků."
 msgid "The texts need an answer to belong to. Choose one, or clear the texts."
 msgstr "Texty potřebují odpověď, ke které patří. Nějakou vyber, nebo texty smaž."
 
+msgid "Tap for quick actions."
+msgstr "Klepni pro rychlé akce."
+
 #, python-brace-format
 msgid "{low} to {high}"
 msgstr "{low} až {high}"
@@ -1487,6 +1490,13 @@ msgid_plural "%(occupied)s of %(count)s places taken"
 msgstr[0] "obsazeno %(occupied)s z %(count)s místa"
 msgstr[1] "obsazeno %(occupied)s ze %(count)s míst"
 msgstr[2] "obsazeno %(occupied)s ze %(count)s míst"
+
+#, python-format
+msgid "Just scanned: %(name)s"
+msgstr "Právě naskenováno: %(name)s"
+
+msgid "Quick actions"
+msgstr "Rychlé akce"
 
 msgid "To feed"
 msgstr "Ke krmení"
@@ -3626,12 +3636,21 @@ msgstr "Odpověď"
 msgid "Labels of places"
 msgstr "Štítky míst"
 
+msgid "Copy the tag ID"
+msgstr "Zkopírovat ID štítku"
+
+msgid "Write to an NFC tag"
+msgstr "Zapsat na NFC štítek"
+
 #, python-format
 msgid "%(count)s label"
 msgid_plural "%(count)s labels"
 msgstr[0] "%(count)s štítek"
 msgstr[1] "%(count)s štítky"
 msgstr[2] "%(count)s štítků"
+
+msgid "Codes for Home Assistant (NFC, iPhone)"
+msgstr "Kódy pro Home Assistant (NFC, iPhone)"
 
 msgid ""
 "Print this page and stick each label on its box or terrarium. The code is"
@@ -3652,6 +3671,40 @@ msgstr ""
 "Zatím tu není žádné místo. Postav ho pomocí průvodce a jeho štítky tu "
 "budou."
 
+msgid "How the tags work"
+msgstr "Jak štítky fungují"
+
+msgid ""
+"Each QR code now carries the animal's or place's Home Assistant tag. "
+"Point the camera of an iPhone or an Android phone at it and the Home "
+"Assistant app opens and tells this add-on; a notification on that phone "
+"opens the quick actions."
+msgstr ""
+"Každý QR kód teď nese štítek Home Assistantu pro dané zvíře nebo místo. "
+"Namiř na něj fotoaparát iPhonu nebo Androidu, otevře se aplikace Home "
+"Assistant a dá vědět doplňku; notifikace na tom telefonu otevře rychlé "
+"akce."
+
+msgid ""
+"For an NFC sticker: in the Home Assistant app open Settings → Companion "
+"app → NFC tags (on iPhone: App configuration → NFC tags), choose to write"
+" a tag, paste the tag ID from the label and hold the sticker to the "
+"phone. An iPhone XS or newer reads it without opening anything; an "
+"Android phone reads it whenever the screen is on."
+msgstr ""
+"NFC samolepka: v aplikaci Home Assistant otevři Nastavení → Companion app"
+" → NFC tagy (na iPhonu Konfigurace aplikace → NFC tagy), zvol zápis "
+"štítku, vlož ID štítku z etikety a přilož samolepku k telefonu. iPhone XS"
+" a novější ho přečte bez otevírání čehokoli, Android kdykoli je zapnutá "
+"obrazovka."
+
+msgid ""
+"In Chrome on Android the button Write to an NFC tag writes the sticker "
+"straight from this page."
+msgstr ""
+"V Chromu na Androidu zapíše samolepku přímo z této stránky tlačítko "
+"Zapsat na NFC štítek."
+
 msgid "Include sold and deceased"
 msgstr "Včetně prodaných a uhynulých"
 
@@ -3664,6 +3717,33 @@ msgstr ""
 
 msgid "Add an animal and its label will be here."
 msgstr "Přidej zvíře a jeho štítek tu bude."
+
+msgid "Scanned tag"
+msgstr "Naskenovaný štítek"
+
+msgid "Open the card"
+msgstr "Otevřít kartu"
+
+msgid "Blue eyes"
+msgstr "Modré oči"
+
+msgid "Stool"
+msgstr "Trus"
+
+msgid "Weight in grams"
+msgstr "Váha v gramech"
+
+msgid "Given"
+msgstr "Podáno"
+
+msgid "Who lives here"
+msgstr "Kdo tu bydlí"
+
+msgid "Feed everyone"
+msgstr "Nakrmit všechny"
+
+msgid "Nobody lives here to be fed."
+msgstr "Nikdo tu nebydlí."
 
 msgid "Code not found"
 msgstr "Kód nenalezen"
@@ -4687,9 +4767,6 @@ msgstr "Obsazeno"
 msgid "Free"
 msgstr "Volné"
 
-msgid "Who lives here"
-msgstr "Kdo tu bydlí"
-
 msgid "Nobody. Put an animal here from its own page."
 msgstr "Nikdo. Zvíře sem umístíš z jeho karty."
 
@@ -5569,9 +5646,6 @@ msgstr "Samice"
 msgid "The male"
 msgstr "Samec"
 
-msgid "Feed everyone"
-msgstr "Nakrmit všechny"
-
 #, python-format
 msgid "Fed %(count)s animal."
 msgid_plural "Fed %(count)s animals."
@@ -5631,9 +5705,6 @@ msgstr "nikým"
 
 msgid "Record for everyone"
 msgstr "Zapsat všem"
-
-msgid "Nobody lives here to be fed."
-msgstr "Nikdo tu nebydlí."
 
 msgid "A quarantine is already running."
 msgstr "Karanténa už běží."
@@ -5755,9 +5826,6 @@ msgstr "další %(day)s"
 
 msgid "course over"
 msgstr "léčba skončila"
-
-msgid "Given"
-msgstr "Podáno"
 
 msgid "Stop"
 msgstr "Ukončit"
@@ -5949,15 +6017,6 @@ msgstr "Zapsáno: %(what)s"
 
 msgid "Undo"
 msgstr "Vrátit"
-
-msgid "Blue eyes"
-msgstr "Modré oči"
-
-msgid "Stool"
-msgstr "Trus"
-
-msgid "Weight in grams"
-msgstr "Váha v gramech"
 
 msgid "Something else"
 msgstr "Něco jiného"

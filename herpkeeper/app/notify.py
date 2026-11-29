@@ -121,11 +121,33 @@ class _PanelAddress:
             _LOGGER.warning("The Supervisor did not say where the panel is: %s", error)
             return None
         data = payload.get("data") if isinstance(payload, dict) else None
+        if isinstance(data, dict) and isinstance(data.get("slug"), str):
+            panel_slug.value = data["slug"]
         url = data.get("ingress_url") if isinstance(data, dict) else None
         return url if isinstance(url, str) and url else None
 
 
+class _Slug:
+    """The add-on's slug as the Supervisor names it, learnt with the panel address."""
+
+    value: str | None = None
+
+
+panel_slug: Final[_Slug] = _Slug()
 panel_address: Final[_PanelAddress] = _PanelAddress()
+
+
+def deep_link(path: str) -> str | None:
+    """Return an address that opens one page of the add-on inside Home Assistant.
+
+    `/hassio/ingress/<slug>/<path>` opens the panel on that page in the browser
+    and in the companion app, which keeps its own login. Without the slug - a
+    development setup with no Supervisor - there is no address to give.
+    """
+    panel_address.get()
+    if not panel_slug.value:
+        return None
+    return f"/hassio/ingress/{panel_slug.value}/{path.lstrip('/')}"
 
 
 def _body(title: str, message: str, link: str | None) -> dict[str, Any]:
@@ -137,9 +159,9 @@ def _body(title: str, message: str, link: str | None) -> dict[str, Any]:
     return body
 
 
-def send(title: str, message: str, *, link: str | None = None) -> Sent:
-    """Send one notification through the configured notify service."""
-    service = service_name()
+def send(title: str, message: str, *, link: str | None = None, service: str | None = None) -> Sent:
+    """Send one notification through the configured notify service, or the one named."""
+    service = service_name(service) if service else service_name()
     if service is None:
         return Sent(ok=False, reason=REASON_OFF)
     if not SERVICE_NAME.match(service):

@@ -50,6 +50,9 @@ configuration:
   ha_entities:
     name: Entity v Home Assistantu
     description: Posílat do Home Assistantu, co sbírka potřebuje (krmení na řadě, zásoba krmiva, nízká zásoba, stáří dávky cvrčků, příští líhnutí, poslední záloha), jako entity zařízení HerpKeeper. S MQTT brokerem přes něj, jinak přes REST API.
+  tag_scans:
+    name: Štítky přes Home Assistant
+    description: Poslouchat naskenované NFC štítky a QR kódy (tag_scanned z aplikace Home Assistant) a na telefonu, který skenoval, nabídnout rychlé akce pro dané zvíře nebo místo.
   dashboard_path:
     name: Zpět do Home Assistantu
     description: Kam vede cesta zpět z panelu, cesta Home Assistantu, např. /jarvis-mobil. Prázdné = výchozí dashboard přihlášeného uživatele.

@@ -47,10 +47,10 @@
   </div>
   <ul class="chips">
     {% for choice in periods %}
-    <li><a class="chip{% if choice == period %} on{% endif %}" href="?mix={{ choice }}{% if taken %}&taken=1{% endif %}#mix"{% if choice == period %} aria-current="true"{% endif %}>{% if choice == 'all' %}{{ _("all of it") }}{% elif choice == '365' %}{{ _("a year") }}{% else %}{{ _("%(days)s days", days=choice) }}{% endif %}</a></li>
+    <li><a class="chip toggle{% if choice == period %} on{% endif %}" href="?mix={{ choice }}{% if taken %}&taken=1{% endif %}#mix"{% if choice == period %} aria-current="true"{% endif %}>{% if choice == 'all' %}{{ _("all of it") }}{% elif choice == '365' %}{{ _("a year") }}{% else %}{{ _("%(days)s days", days=choice) }}{% endif %}</a></li>
     {% endfor %}
-    <li><a class="chip{% if not taken %} on{% endif %}" href="?mix={{ period }}#mix"{% if not taken %} aria-current="true"{% endif %}>{{ _("offered") }}</a></li>
-    <li><a class="chip{% if taken %} on{% endif %}" href="?mix={{ period }}&taken=1#mix"{% if taken %} aria-current="true"{% endif %}>{{ _("eaten") }}</a></li>
+    <li><a class="chip toggle{% if not taken %} on{% endif %}" href="?mix={{ period }}#mix"{% if not taken %} aria-current="true"{% endif %}>{{ _("offered") }}</a></li>
+    <li><a class="chip toggle{% if taken %} on{% endif %}" href="?mix={{ period }}&taken=1#mix"{% if taken %} aria-current="true"{% endif %}>{{ _("eaten") }}</a></li>
   </ul>
   {% if mix.empty %}
   <p class="muted">{{ _("No feed in this period.") }}</p>

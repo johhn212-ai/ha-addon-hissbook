@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.0.95
+
+**Česky**
+
+- **Štítky přes Home Assistant (NFC i iPhone):** na archu štítků zvířat
+  i míst je volba *Kódy pro Home Assistant (NFC, iPhone)*. QR kód pak nese
+  štítek Home Assistantu (`https://www.home-assistant.io/tag/hk-a-…`)
+  a pod etiketou je jeho ID s tlačítkem *Zkopírovat ID štítku*. ID vychází
+  z identity záznamu, takže přežije přejmenování, přesun i reinstalaci.
+  - **Fotoaparát** iPhonu i Androidu otevře QR kód rovnou v aplikaci Home
+    Assistant.
+  - **NFC samolepka** se zapíše v aplikaci Home Assistant (NFC tagy → zapsat,
+    vložit ID), v Chromu na Androidu i tlačítkem *Zapsat na NFC štítek*.
+    iPhone XS a novější ji čte ze zamčené obrazovky.
+- **Odezva na sken:** doplněk poslouchá událost `tag_scanned` (nová volba
+  `tag_scans`, výchozí zapnuto) a pošle notifikaci **na telefon, který
+  skenoval** (jeho `mobile_app_…`, jinak `notify_service`). Klepnutí otevře
+  **rychlé akce**: nakrmeno / odmítl / nabídnuto, svlek, modré oči, stolice,
+  váha, dávky léků na řadě; u místa obyvatelé s rychlým krmením a údržba.
+  Přehled navíc 5 minut ukazuje „Právě naskenováno“ s odkazem na akce.
+- Pole pro kód nahoře přijme i celou adresu štítku.
+- Oprava: u přepínačů a zaškrtávacích čipů (období grafu krmení, kde svlek
+  zůstal, vrácení zbytku do zásoby) je teď vidět, co je vybrané.
+
+**English**
+
+- **Tags through Home Assistant (NFC and iPhone):** label sheets can carry
+  Home Assistant tags in their QR codes, with the tag ID printed and copyable.
+  The phone camera opens them in the companion app; NFC stickers are written
+  in the app or, in Chrome on Android, straight from the page.
+- **Answering a scan:** the add-on listens for `tag_scanned` (new option
+  `tag_scans`, on by default) and notifies the phone that scanned; the
+  notification opens the quick actions for that animal or place. The overview
+  offers the latest scan for five minutes.
+- The code box accepts a whole tag address.
+- Fix: selected toggle chips are now visibly selected.
+
 ## 0.0.94
 
 **Česky**

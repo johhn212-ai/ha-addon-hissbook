@@ -21,7 +21,7 @@ from datetime import UTC, datetime, time, timedelta
 from typing import Final
 from zoneinfo import ZoneInfo
 
-from app import ha_export, notify, reminders
+from app import ha_export, notify, reminders, tag_listener
 from app.backup import run_and_record
 from app.db import session_scope
 from app.ha_client import CACHE_FOR, get_client
@@ -137,6 +137,11 @@ def start_all() -> list[asyncio.Task[None]]:
         asyncio.create_task(nightly_backup(), name="herpkeeper-backup"),
         asyncio.create_task(watch_home_assistant(), name="herpkeeper-readings"),
         asyncio.create_task(send_reminders(), name="herpkeeper-reminders"),
+        *(
+            [asyncio.create_task(tag_listener.run(), name="herpkeeper-tags")]
+            if get_settings().tag_scans
+            else []
+        ),
         *(
             [asyncio.create_task(ha_export.run(), name="herpkeeper-entities")]
             if get_settings().ha_entities

@@ -1,5 +1,5 @@
 name: HerpKeeper
-version: "0.0.94"
+version: "0.0.95"
 slug: herpkeeper
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-herpkeeper
@@ -41,6 +41,7 @@ options:
   cricket_max_age_days: 14
   prey_percent: 10
   ha_entities: true
+  tag_scans: true
   dashboard_path: ""
 schema:
   language: list(auto|cs|en)
@@ -60,4 +61,5 @@ schema:
   cricket_max_age_days: int(1,90)
   prey_percent: int(1,50)
   ha_entities: bool
+  tag_scans: bool?
   dashboard_path: match(^(/([A-Za-z0-9_-][A-Za-z0-9_./-]*)?)?$)?

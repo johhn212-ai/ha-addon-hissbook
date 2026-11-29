@@ -1564,6 +1564,8 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .chip.toggle { cursor: pointer; }
 .chip.toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
 .chip.toggle.on { background: var(--sand-solid); color: var(--sand-ink); border-color: var(--sand-solid); }
+.chip.toggle:has(input:checked) { background: var(--sand-solid); color: var(--sand-ink); border-color: var(--sand-solid); }
+.chip.toggle:has(input:focus-visible) { outline: 2px solid var(--jade); outline-offset: 2px; }
 
 /* The weight chart. Drawn on the server, coloured here. */
 .chart { display: block; width: 100%; height: 220px; }
@@ -2823,3 +2825,8 @@ details.case h3 { margin-block: 0.8rem 0.3rem; }
 .mix-3 { stroke: var(--rust); color: var(--rust); }
 .mix-4 { stroke: var(--rose); color: var(--rose); }
 .mix-5 { stroke: var(--fg-muted); color: var(--fg-muted); }
+
+/* Tags for Home Assistant: the id under a label, and the latest scan. */
+.tag-tools { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; font-size: 0.8rem; margin-top: 0.3rem; }
+.tag-id { font-family: var(--mono); font-size: 0.7rem; overflow-wrap: anywhere; }
+.scanned { justify-content: space-between; margin-bottom: var(--gap); }

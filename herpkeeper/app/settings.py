@@ -75,6 +75,8 @@ class Settings(BaseSettings):
     # Reading Home Assistant. Inside the add-on both are empty and the
     # Supervisor's own address and token are used; they exist for development
     # against a Home Assistant somewhere else.
+    # Hear tags scanned by the companion app and answer on the phone.
+    tag_scans: bool = True
     ha_url: str = ""
     ha_token: str = ""
     cricket_max_age_days: int = Field(default=14, ge=1, le=90)

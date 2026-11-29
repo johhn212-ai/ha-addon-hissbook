@@ -107,6 +107,33 @@ address is the Supervisor's ingress path, which differs on every installation
 and changes when the add-on is reinstalled, so a sheet printed today would be a
 sheet of dead links next year.
 
+### Tags for Home Assistant: NFC and the phone camera
+
+Tick **Codes for Home Assistant (NFC, iPhone)** on either sheet and every QR
+code carries the animal's or place's Home Assistant tag instead,
+`https://www.home-assistant.io/tag/hk-a-…` (`hk-p-…` for a place), and the tag
+ID is printed under the label. The ID is made from the record's own identity,
+so it survives a rename, a move, a backup and a reinstall.
+
+The Home Assistant companion app understands such a tag on Android and on
+iPhone alike:
+
+- **Camera:** point the phone's camera at the QR code; the app opens.
+- **NFC sticker:** write the tag ID to a sticker in the app (Settings →
+  Companion app → NFC tags on Android, App configuration → NFC tags on iPhone),
+  or with **Write to an NFC tag** in Chrome on Android. An iPhone XS or newer
+  reads it from the lock screen; Android whenever the screen is on.
+
+Home Assistant then fires `tag_scanned`. With the option `tag_scans` on (the
+default) the add-on listens for it, and for a tag of the collection sends a
+notification **to the phone that scanned** (its `mobile_app_…` service, or
+`notify_service` when that is not found). Tapping it opens the **quick
+actions**: fed, refused, offered, shed, blue eyes, stool, a weight, the
+doses due; for a place, everyone living there with fed / refused / offered
+and its upkeep. The overview also offers the latest scan at the top for five
+minutes, so nothing is lost when a notification does not arrive. The same
+event can drive your own automations.
+
 ## Weighings
 
 A weighing more than three times, or less than a third of, the one before it is
@@ -301,6 +328,7 @@ The boxes of a rack are created for you, one per shelf and column, and each is n
 | `cricket_max_age_days` | Warning threshold for stored cricket batches |
 | `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
 | `ha_entities` | Publish the collection's needs as entities in Home Assistant, default on |
+| `tag_scans` | Hear NFC tags and QR codes scanned by the companion app and answer with quick actions, default on |
 | `dashboard_path` | Where **Back to the dashboard** leads, a Home Assistant path such as `/jarvis-mobil`; empty = the default dashboard of whoever is signed in |
 
 ## Look
