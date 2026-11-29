@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:26+0100\n"
+"POT-Creation-Date: 2026-11-29 23:31+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1395,6 +1395,10 @@ msgid "All animals"
 msgstr "Všechna zvířata"
 
 #, python-format
+msgid "Offered: %(animal)s"
+msgstr "Nabídnuto: %(animal)s"
+
+#, python-format
 msgid "Fed: %(animal)s"
 msgstr "Nakrmeno: %(animal)s"
 
@@ -1407,6 +1411,12 @@ msgstr "Vrátit zpět"
 
 msgid "Taken back."
 msgstr "Vráceno zpět."
+
+msgid "Feed confirmed."
+msgstr "Krmení potvrzeno."
+
+msgid "Waiting to be confirmed"
+msgstr "Čeká na potvrzení"
 
 #, python-format
 msgid "%(count)s day late"
@@ -1423,6 +1433,9 @@ msgstr "Nakrmeno"
 
 msgid "Refused"
 msgstr "Odmítl"
+
+msgid "Offered"
+msgstr "Nabídnuto"
 
 msgid "Nothing is due today."
 msgstr "Dnes nic nečeká."
@@ -5578,9 +5591,6 @@ msgstr "%(name)s odjinud"
 msgid "Count"
 msgstr "Počet"
 
-msgid "Offered"
-msgstr "Podáno"
-
 msgid "Insects dusted with"
 msgstr "Poprášení hmyzu"
 
@@ -5589,6 +5599,15 @@ msgstr "Co přesně"
 
 msgid "Taken"
 msgstr "Sežráno"
+
+msgid "Of those eaten"
+msgstr "Z toho snědl"
+
+msgid "all"
+msgstr "vše"
+
+msgid "Left in, confirm later"
+msgstr "Nechat v boxu, potvrdit později"
 
 msgid "Carapace length in millimetres"
 msgstr "Délka krunýře v milimetrech"
@@ -5617,6 +5636,13 @@ msgstr "kořist"
 msgid "dusted with"
 msgstr "poprášeno:"
 
+msgid "waiting to be confirmed"
+msgstr "čeká na potvrzení"
+
+#, python-format
+msgid "%(eaten)s of them eaten"
+msgstr "snědl %(eaten)s"
+
 msgid "refused"
 msgstr "odmítnuto"
 
@@ -5628,6 +5654,23 @@ msgstr "v celku"
 
 msgid "in pieces"
 msgstr "po kusech"
+
+#, python-format
+msgid "offered %(when)s"
+msgstr "nabídnuto %(when)s"
+
+msgid "Eaten"
+msgstr "Snědl"
+
+#, python-format
+msgid "Eaten of %(count)s"
+msgstr "Snědl z %(count)s"
+
+msgid "The rest back to the stock"
+msgstr "Zbytek zpět do zásoby"
+
+msgid "Partly"
+msgstr "Částečně"
 
 msgid "Price paid"
 msgstr "Zaplacená cena"

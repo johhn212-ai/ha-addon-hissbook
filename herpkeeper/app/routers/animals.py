@@ -37,7 +37,7 @@ from app.enums import (
     Sex,
     Zygosity,
 )
-from app.events import can_undo, timeline, weight_series
+from app.events import can_undo, pending_feeds, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
 from app.i18n import local_today
@@ -372,6 +372,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "failed": request.query_params.get("failed"),
         "failure": request.query_params.get("reason"),
         "undone": bool(request.query_params.get("undone")),
+        "pending": pending_feeds(session, animal.id),
+        "confirmed": bool(request.query_params.get("confirmed")),
         **_questioned(request),
     }
     return _templates(request).TemplateResponse(

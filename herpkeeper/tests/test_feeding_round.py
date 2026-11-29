@@ -151,3 +151,50 @@ def test_only_a_recent_feed_is_offered_back(seeded_session: Session) -> None:
     assert overview.just_fed(seeded_session, str(weight.id)) is None
     assert overview.just_fed(seeded_session, "²") is None
     assert overview.just_fed(seeded_session, None) is None
+
+
+def test_prey_left_in_overnight_is_confirmed_from_the_overview(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            animal_id = _due(session, "FR-0090", "Bubu")
+        offered = client.post(
+            f"/animals/{animal_id}/events",
+            data={
+                "csrf_token": _token(client),
+                "type": "feed",
+                "pending": "true",
+                "back": "overview",
+            },
+            follow_redirects=False,
+        )
+        page = client.get(offered.headers["location"]).text
+        assert "Offered: Bubu" in page
+        assert "Waiting to be confirmed" in page
+        rows = (
+            page[page.index('class="timeline full"') :] if 'class="timeline full"' in page else ""
+        )
+        assert "FR-0090" not in rows
+        with session_scope() as session:
+            event = session.scalars(
+                select(Event).where(Event.animal_id == animal_id).order_by(Event.id.desc())
+            ).first()
+            assert event is not None
+            event_id = event.id
+
+        confirmed = client.post(
+            f"/events/{event_id}/confirm",
+            data={"csrf_token": _token(client), "outcome": "taken", "back": "overview"},
+            follow_redirects=False,
+        )
+        after = client.get(confirmed.headers["location"]).text
+
+    assert confirmed.status_code == HTTPStatus.SEE_OTHER
+    assert "Feed confirmed." in after
+    assert "Waiting to be confirmed" not in after
+    with session_scope() as session:
+        stored = session.get(Event, event_id)
+        assert stored is not None
+        assert stored.payload["accepted"] is True
+        assert "pending" not in stored.payload

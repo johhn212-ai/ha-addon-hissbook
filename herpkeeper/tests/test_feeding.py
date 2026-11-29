@@ -472,3 +472,84 @@ def test_the_feed_event_is_the_one_the_timeline_shows(seeded_session: Session) -
     assert event.type is EventType.FEED
     assert event.ts == NOW
     assert log.last_fed(seeded_session, animal.id) is not None
+
+
+def test_an_offered_feed_is_neither_a_meal_nor_a_refusal_until_confirmed(
+    seeded_session: Session,
+) -> None:
+    animal, species = _animal(seeded_session, "python_regius")
+    event = feeding.feed(
+        seeded_session, animal, species, {"pending": "true", "prey_state": "live"}, now=NOW
+    )
+
+    assert event.payload["pending"] is True
+    assert event.payload["accepted"] is False
+    assert log.last_fed(seeded_session, animal.id) is None
+    assert log.pending_feeds(seeded_session) == [event]
+    assert feeding.returnable(seeded_session, [event]) == set()
+
+    feeding.confirm(seeded_session, event, feeding.TAKEN)
+
+    assert "pending" not in event.payload
+    assert event.payload["accepted"] is True
+    assert event.ts == NOW
+    assert log.last_fed(seeded_session, animal.id) == event
+    assert log.pending_feeds(seeded_session) == []
+    with pytest.raises(EventError):
+        feeding.confirm(seeded_session, event, feeding.REFUSED)
+
+
+def test_crickets_partly_eaten_give_the_rest_back_to_the_bin(seeded_session: Session) -> None:
+    animal, species = _animal(seeded_session, "pogona_vitticeps")
+    colony, medium = _dubia_bin(seeded_session)
+    event = feeding.feed(
+        seeded_session,
+        animal,
+        species,
+        {"food_group": "insect_hard", "count": "10", "pending": "true"},
+        source=f"stock:{medium.id}:{colony.id}",
+        now=NOW,
+    )
+    assert feeders.colony_quantities(seeded_session, colony.id)[medium.id] == 90
+
+    feeding.confirm(seeded_session, event, feeding.PARTLY, eaten="7", give_back=True)
+
+    assert event.payload["accepted"] is True
+    assert event.payload["eaten"] == 7
+    assert feeding.leftover(event) == 3
+    assert feeders.colony_quantities(seeded_session, colony.id)[medium.id] == 93
+    assert feeding.returnable(seeded_session, [event]) == set()
+
+
+def test_eating_more_than_was_offered_is_refused(seeded_session: Session) -> None:
+    animal, species = _animal(seeded_session, "pogona_vitticeps")
+    event = feeding.feed(
+        seeded_session,
+        animal,
+        species,
+        {"food_group": "insect_hard", "count": "5", "pending": "true"},
+        now=NOW,
+    )
+    with pytest.raises(EventError) as refused:
+        feeding.confirm(seeded_session, event, feeding.PARTLY, eaten="6")
+    assert refused.value.reason == log.REASON_COUNT
+    # Eating none of them is a refusal, eating all of them a whole meal.
+    assert log.validate_payload(EventType.FEED, {"count": 5, "eaten": 0})["accepted"] is False
+    whole = log.validate_payload(EventType.FEED, {"count": 5, "eaten": 5})
+    assert whole["accepted"] is True
+    assert "eaten" not in whole
+
+
+def test_an_animal_with_prey_in_its_box_is_not_due(seeded_session: Session) -> None:
+    from app.overview import feeding_due
+
+    animal, species = _animal(seeded_session, "python_regius")
+    feeding.feed(
+        seeded_session, animal, species, {"accepted": "true"}, now=NOW - timedelta(days=30)
+    )
+    due, _ = feeding_due(seeded_session, TODAY)
+    assert animal.id in {item.animal.id for item in due}
+
+    feeding.feed(seeded_session, animal, species, {"pending": "true"}, now=NOW)
+    due, _ = feeding_due(seeded_session, TODAY)
+    assert animal.id not in {item.animal.id for item in due}

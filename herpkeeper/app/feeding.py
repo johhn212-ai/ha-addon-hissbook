@@ -21,7 +21,13 @@ would only mean the feed was not recorded.
 *A refusal of live prey can be put back.* Frozen prey that was refused is
 thrown away, so its movement stays. A live one walks back into its box, and one
 tap writes the same number back against the same size, litter and colony -
-once.
+once. Insects are always live, and of a feed only partly eaten the ones left
+over can go back the same way.
+
+*Offered, then confirmed.* Prey left in a box overnight is written as offered
+and confirmed in the morning: taken, refused, or for counted food how many were
+eaten. The stock moves when it was offered, because that is when it left the
+box.
 """
 
 from __future__ import annotations
@@ -34,8 +40,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import diet, events, feeders
-from app.enums import EventType, FeederKind, PreyState, StockReason
-from app.events import REASON_NOT_BACK, REASON_SOURCE, EventError
+from app.diet import INSECTS
+from app.enums import EventType, FeederKind, FoodGroup, PreyState, StockReason
+from app.events import REASON_NOT_BACK, REASON_PAYLOAD, REASON_SOURCE, EventError
 from app.i18n import local_today
 from app.models import (
     Animal,
@@ -258,13 +265,38 @@ def _movements(session: Session, event_id: int) -> list[StockMovement]:
     )
 
 
+def _alive(event: Event) -> bool:
+    """Whether what was fed walks back into a box: live prey, or any insect."""
+    if event.payload.get("prey_state") == PreyState.LIVE.value:
+        return True
+    try:
+        return FoodGroup(str(event.payload.get("food_group"))) in INSECTS
+    except ValueError:
+        return False
+
+
+def leftover(event: Event) -> int:
+    """Return how many of what was fed were not eaten.
+
+    All of it for a refusal, the difference for a feed partly eaten, nothing
+    for a whole meal or a feed still waiting to be confirmed.
+    """
+    if event.type is not EventType.FEED or event.payload.get("pending"):
+        return 0
+    count = int(event.payload.get("count") or 1)
+    if not event.payload.get("accepted", True):
+        return count
+    eaten = event.payload.get("eaten")
+    if eaten is None:
+        return 0
+    return max(0, count - int(eaten))
+
+
 def can_put_back(event: Event, movements: list[StockMovement]) -> bool:
-    """Whether this feed was live prey, refused, taken from stock and not yet returned."""
+    """Whether some of this feed was left, alive, taken from stock and not yet returned."""
     if event.type is not EventType.FEED:
         return False
-    if event.payload.get("accepted", True):
-        return False
-    if event.payload.get("prey_state") != PreyState.LIVE.value:
+    if leftover(event) <= 0 or not _alive(event):
         return False
     if any(movement.reason is StockReason.RETURN for movement in movements):
         return False
@@ -272,7 +304,7 @@ def can_put_back(event: Event, movements: list[StockMovement]) -> bool:
 
 
 def put_back(session: Session, event: Event, user: str | None = None) -> StockMovement:
-    """Write a refused live prey back into the box it came out of."""
+    """Write what was left of a live feed back into the box it came out of."""
     movements = _movements(session, event.id)
     if not can_put_back(event, movements):
         raise EventError(REASON_NOT_BACK)
@@ -290,12 +322,55 @@ def put_back(session: Session, event: Event, user: str | None = None) -> StockMo
         session,
         colony,
         item,
-        -taken.delta,
+        min(leftover(event), -taken.delta),
         StockReason.RETURN,
         litter=litter,
         user=user,
         event_id=event.id,
     )
+
+
+# How an offered feed turned out.
+TAKEN: str = "taken"
+REFUSED: str = "refused"
+PARTLY: str = "partly"
+OUTCOMES: frozenset[str] = frozenset({TAKEN, REFUSED, PARTLY})
+
+
+def confirm(
+    session: Session,
+    event: Event,
+    outcome: str,
+    *,
+    eaten: str | int | None = None,
+    give_back: bool = False,
+    user: str | None = None,
+) -> Event:
+    """Settle a feed that was offered: taken, refused or partly eaten.
+
+    The day of the feed stays the day it was offered. With `give_back`, what
+    was left of a live feed taken from the stock goes back to it in the same
+    transaction. Nothing is committed here.
+    """
+    if not events.is_pending(event) or outcome not in OUTCOMES:
+        raise EventError(REASON_PAYLOAD)
+    given = {key: value for key, value in event.payload.items() if key not in {"pending", "eaten"}}
+    if outcome == TAKEN:
+        given["accepted"] = True
+    elif outcome == REFUSED:
+        given["accepted"] = False
+    else:
+        if eaten in (None, ""):
+            raise EventError(events.REASON_COUNT)
+        given["eaten"] = eaten
+        given["accepted"] = True
+    event.payload = events.validate_payload(EventType.FEED, given)
+    if user:
+        event.user = user
+    session.flush()
+    if give_back and can_put_back(event, _movements(session, event.id)):
+        put_back(session, event, user=user)
+    return event
 
 
 def returnable(session: Session, entries: list[Event]) -> set[int]:
@@ -304,7 +379,7 @@ def returnable(session: Session, entries: list[Event]) -> set[int]:
         event
         for event in entries
         if event.type is EventType.FEED
-        and not event.payload.get("accepted", True)
+        and leftover(event) > 0
         and event.payload.get("colony_id") is not None
     ]
     if not candidates:

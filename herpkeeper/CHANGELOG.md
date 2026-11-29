@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.0.87
+
+**Česky**
+
+- **Nabídnuto → potvrdit:** nové tlačítko *Nabídnuto* (v rychlém zápisu
+  i v kolečku krmení na přehledu) zapíše kořist nechanou v boxu přes noc.
+  Dokud se nepotvrdí, nepočítá se jako krmení ani jako odmítnutí a zvíře
+  zmizí z „Ke krmení“ do bloku *Čeká na potvrzení*. Ráno jedním klepnutím
+  *Snědl* / *Odmítl*. Den krmení zůstává den nabídnutí.
+- **Částečně snědeno:** u počítaného krmiva (hmyz) jde zadat, kolik z
+  nabídnutých snědl (*Částečně*, nebo v podrobném formuláři *Z toho snědl*).
+  0 = odmítnutí, vše = celé krmení. Zbytek ze zásoby jde rovnou vrátit
+  (*Zbytek zpět do zásoby*).
+- Vrácení do zásoby nově umí i odmítnutý hmyz (dosud jen živí hlodavci).
+
+**English**
+
+- **Offered → confirm:** a new *Offered* button (quick log and the feeding
+  round) records prey left in overnight. Until confirmed it is neither a meal
+  nor a refusal, and the animal moves from "To feed" to *Waiting to be
+  confirmed*; in the morning one tap says *Eaten* or *Refused*. The feed keeps
+  the day it was offered.
+- **Partly eaten:** counted food can record how many were eaten. None is a
+  refusal, all a whole meal; what was left can go straight back to the stock.
+- Refused insects can be put back as well, not only live rodents.
+
 ## 0.0.86
 
 **Česky**

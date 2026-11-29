@@ -25,7 +25,7 @@ from app.breeding import Countdown, countdown, incubating, season_of
 from app.digits import is_whole
 from app.entities import resolve_for_enclosure
 from app.enums import AnimalStatus, EventType, PairingStatus
-from app.events import can_undo
+from app.events import can_undo, pending_feeds
 from app.feeders import SizeStock, SpeciesStock
 from app.ha_client import HomeAssistant, get_client
 from app.i18n import local_day, local_today
@@ -166,6 +166,8 @@ class Overview:
     short: list[Short] = field(default_factory=list)
     fed_today: int = 0
     today: date | None = None
+    # Feeds offered and not confirmed yet, oldest first.
+    pending: list[Event] = field(default_factory=list)
 
     @property
     def late(self) -> int:
@@ -256,10 +258,13 @@ def feeding_due(session: Session, today: date | None = None) -> tuple[list[Due],
     species_by_id = {item.id: item for item in session.scalars(select(Species))}
     fed = _last_feed_by_animal(session)
 
+    # An animal with prey in its box is waiting for the morning, not due: it
+    # is on the list of feeds to confirm instead.
+    waiting = {event.animal_id for event in pending_feeds(session)}
     due: list[Due] = []
     never: list[Due] = []
     for animal in session.scalars(select(Animal).where(Animal.deleted_at.is_(None))):
-        if animal.status in NOT_FED:
+        if animal.status in NOT_FED or animal.id in waiting:
             continue
         species = species_by_id.get(animal.species_id)
         if species is None:
@@ -347,6 +352,7 @@ def build(
         upkeep=due_now(session, day),
         fed_today=fed_on(session, day),
         today=day,
+        pending=pending_feeds(session),
     )
 
 
@@ -357,6 +363,7 @@ class JustFed:
     event: Event
     animal: Animal
     taken: bool
+    pending: bool = False
 
 
 def just_fed(session: Session, raw: str | None, now: datetime | None = None) -> JustFed | None:
@@ -378,7 +385,8 @@ def just_fed(session: Session, raw: str | None, now: datetime | None = None) -> 
         return None
     accepted = (event.payload or {}).get("accepted", True)
     taken = accepted not in (False, "false", "False", 0, "0")
-    return JustFed(event=event, animal=animal, taken=taken)
+    pending = bool((event.payload or {}).get("pending"))
+    return JustFed(event=event, animal=animal, taken=taken and not pending, pending=pending)
 
 
 __all__ = [

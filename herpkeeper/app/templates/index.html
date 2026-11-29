@@ -29,7 +29,7 @@
     {% if fed %}
     <div class="inline-error ok round" role="status">
       <span>
-        {% if fed.taken %}{{ _("Fed: %(animal)s", animal=fed.animal.name or fed.animal.uid) }}{% else %}{{ _("Refused: %(animal)s", animal=fed.animal.name or fed.animal.uid) }}{% endif %}
+        {% if fed.pending %}{{ _("Offered: %(animal)s", animal=fed.animal.name or fed.animal.uid) }}{% elif fed.taken %}{{ _("Fed: %(animal)s", animal=fed.animal.name or fed.animal.uid) }}{% else %}{{ _("Refused: %(animal)s", animal=fed.animal.name or fed.animal.uid) }}{% endif %}
       </span>
       <form method="post" action="{{ path('events_undo', event_id=fed.event.id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -41,6 +41,15 @@
     <div class="inline-error ok" role="status"><span>{{ _("Taken back.") }}</span></div>
     {% elif fed_failure %}
     <div class="inline-error" role="alert"><span>{{ log.reason(fed_failure) }}</span></div>
+    {% endif %}
+    {% if fed_confirmed %}
+    <div class="inline-error ok" role="status"><span>{{ _("Feed confirmed.") }}</span></div>
+    {% endif %}
+    {% if view.pending %}
+    <div class="pending-feeds" id="pending">
+      <h3>{{ _("Waiting to be confirmed") }}</h3>
+      {% for entry in view.pending %}{{ log.confirm_feed(entry, pending_animals[entry.animal_id], back='overview') }}{% endfor %}
+    </div>
     {% endif %}
     {% if view.due %}
     <ul class="timeline full">
@@ -73,6 +82,13 @@
             <input type="hidden" name="accepted" value="false">
             <input type="hidden" name="back" value="overview">
             <button class="tap-small refused" type="submit">{{ _("Refused") }}</button>
+          </form>
+          <form method="post" action="{{ path('events_log', animal_id=item.animal.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="type" value="feed">
+            <input type="hidden" name="pending" value="true">
+            <input type="hidden" name="back" value="overview">
+            <button class="tap-small" type="submit">{{ _("Offered") }}</button>
           </form>
         </span>
       </li>

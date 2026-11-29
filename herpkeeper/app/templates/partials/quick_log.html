@@ -12,7 +12,7 @@
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none) %}
+{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none, pending=none, confirmed=false) %}
 {% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
@@ -48,10 +48,19 @@
       <button class="button ghost" type="submit">{{ _("Undo") }}</button>
     </form>
   </div>
+  {% elif confirmed %}
+  <div class="inline-error ok" role="status"><span>{{ _("Feed confirmed.") }}</span></div>
   {% elif undone %}
   <div class="inline-error ok" role="status"><span>{{ _("Taken back.") }}</span></div>
   {% elif failure %}
   <div class="inline-error" role="alert"><span>{{ reason(failure) }}</span></div>
+  {% endif %}
+
+  {% if pending %}
+  <div class="pending-feeds">
+    <h3>{{ _("Waiting to be confirmed") }}</h3>
+    {% for entry in pending %}{{ confirm_feed(entry, animal) }}{% endfor %}
+  </div>
   {% endif %}
 
   {# One tap records the staple of the species' diet, whole prey offered the
@@ -69,6 +78,13 @@
       <input type="hidden" name="type" value="feed">
       <input type="hidden" name="accepted" value="false">
       <button class="tap refused" type="submit">{{ _("Refused") }}</button>
+    </form>
+    {# Left in the box overnight: confirmed in the morning. #}
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="feed">
+      <input type="hidden" name="pending" value="true">
+      <button class="tap" type="submit">{{ _("Offered") }}</button>
     </form>
     {% if species is none or species.sheds %}
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
@@ -208,6 +224,13 @@
           <option value="false">{{ _("no") }}</option>
         </select>
       </label>
+      {% if menu.counted %}
+      <label class="field">
+        <span>{{ _("Of those eaten") }}</span>
+        <input type="number" name="eaten" inputmode="numeric" min="0" max="{{ menu.most }}" placeholder="{{ _('all') }}">
+      </label>
+      {% endif %}
+      <label class="chip toggle"><input type="checkbox" name="pending" value="true"> {{ _("Left in, confirm later") }}</label>
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
     {% endif %}
@@ -297,7 +320,9 @@
   {% if fed.get('prey') and (named or fed.get('food_group')) %} <span class="muted">· {{ fed.get('prey') }}</span>{% endif %}
   {% if fed.get('prey_state') %} <span class="muted">({{ prey_state_label(fed.get('prey_state')) }})</span>{% endif %}
   {% if fed.get('dusted') %} <span class="muted">· {{ _("dusted with") }} {% for kind in fed.get('dusted') %}{{ supplement_kind_label(kind) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
-  {% if not fed.get('accepted', true) %} · {{ _("refused") }}{% endif %}
+  {% if fed.get('pending') %} · <span class="chip small warn-high">{{ _("waiting to be confirmed") }}</span>
+  {%- elif fed.get('eaten') is not none %} · {{ _("%(eaten)s of them eaten", eaten=fed.get('eaten')) }}
+  {%- elif not fed.get('accepted', true) %} · {{ _("refused") }}{% endif %}
   {% if put_back is defined and entry.id in put_back %} · {{ stock_reason_label('return') }}{% endif %}
 {%- elif entry.type.value == 'weight' -%}
   <span class="uid">{{ entry.payload.get('grams') }} g</span>
@@ -313,4 +338,42 @@
 {%- elif entry.type.value == 'health' -%}
   {{ entry.payload.get('symptom') }}{% if entry.payload.get('treatment') %} <span class="muted">· {{ entry.payload.get('treatment') }}</span>{% endif %}
 {%- endif -%}
+{% endmacro %}
+
+{# A feed offered and waiting for the morning: taken, refused, or how many
+   of a counted feed were eaten. `back` is where the answer lands. #}
+{% macro confirm_feed(entry, animal, back='') %}
+{% set fed = entry.payload %}
+<div class="confirm-feed">
+  <span class="what">
+    {% if back %}<a href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.name or animal.uid }}</a> {% endif %}
+    <span class="muted">{{ _("offered %(when)s", when=format_datetime(entry.ts, 'short')) }} ·</span>
+    {{ entry_line(entry) }}
+  </span>
+  <span class="round-taps">
+    {% for outcome, label, style in [('taken', _("Eaten"), 'fed'), ('refused', _("Refused"), 'refused')] %}
+    <form method="post" action="{{ path('events_confirm', event_id=entry.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="outcome" value="{{ outcome }}">
+      {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+      <button class="tap-small {{ style }}" type="submit">{{ label }}</button>
+    </form>
+    {% endfor %}
+  </span>
+  {% if fed.get('count') and fed.get('count') > 1 %}
+  <form class="tap-row" method="post" action="{{ path('events_confirm', event_id=entry.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="outcome" value="partly">
+    {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+    <label class="field">
+      <span>{{ _("Eaten of %(count)s", count=fed.get('count')) }}</span>
+      <input type="number" name="eaten" inputmode="numeric" min="0" max="{{ fed.get('count') }}" required>
+    </label>
+    {% if fed.get('colony_id') %}
+    <label class="chip toggle"><input type="checkbox" name="give_back" value="1" checked> {{ _("The rest back to the stock") }}</label>
+    {% endif %}
+    <button class="button ghost" type="submit">{{ _("Partly") }}</button>
+  </form>
+  {% endif %}
+</div>
 {% endmacro %}

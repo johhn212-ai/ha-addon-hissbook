@@ -212,6 +212,35 @@ async def put_back(request: Request, session: SessionDep, event_id: int) -> Resp
     return _back_to(request, animal_id)
 
 
+@router.post("/events/{event_id}/confirm", name="events_confirm")
+async def confirm_feed(request: Request, session: SessionDep, event_id: int) -> Response:
+    """Settle a feed that was offered: taken, refused or partly eaten."""
+    event = session.get(Event, event_id)
+    if event is None or event.animal_id is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    animal_id = event.animal_id
+    form = await request.form()
+    round_trip = form.get("back") == BACK_OVERVIEW
+    try:
+        feeding.confirm(
+            session,
+            event,
+            str(form.get("outcome") or ""),
+            eaten=str(form.get("eaten") or "") or None,
+            give_back=form.get("give_back") == "1",
+            user=request.scope.get("state", {}).get("user") or None,
+        )
+    except service.EventError as error:
+        session.rollback()
+        if round_trip:
+            return _to_overview(request, failed=animal_id, reason=error.reason)
+        return _back_to(request, animal_id, failed="feed", reason=error.reason)
+    session.commit()
+    if round_trip:
+        return _to_overview(request, confirmed=event.id)
+    return _back_to(request, animal_id, confirmed=event.id)
+
+
 @router.get("/animals/{animal_id}/events", response_class=HTMLResponse, name="events_timeline")
 async def timeline(request: Request, session: SessionDep, animal_id: int) -> Response:
     """Show everything recorded about one animal, newest first."""

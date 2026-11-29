@@ -103,6 +103,12 @@ class FeedPayload(Payload):
     feeder_item_id: int | None = None
     colony_id: int | None = None
     litter_id: int | None = None
+    # Offered and left in the box: whether it was taken is not known until the
+    # morning. Until then it is not a meal, and not a refusal either.
+    pending: bool | None = None
+    # Of a counted feed, how many were actually eaten - six crickets out of
+    # ten. None means all of them, or none for a refusal.
+    eaten: int | None = Field(default=None, ge=0, le=MAX_INSECT_COUNT)
 
     @field_validator("dusted")
     @classmethod
@@ -111,6 +117,28 @@ class FeedPayload(Payload):
         if not value:
             return None
         return list(dict.fromkeys(value))
+
+    @model_validator(mode="after")
+    def _outcome(self) -> FeedPayload:
+        """Keep what was offered, what was eaten and whether it counts in step."""
+        if self.pending:
+            self.accepted = False
+            self.eaten = None
+            return self
+        self.pending = None
+        if self.eaten is None:
+            return self
+        if self.count is not None and self.eaten > self.count:
+            raise ValueError("eaten")
+        if self.count is not None and self.eaten == self.count:
+            # All of it: a whole meal needs no figure of its own.
+            self.eaten = None
+            self.accepted = True
+            return self
+        self.accepted = self.eaten > 0
+        if self.eaten == 0:
+            self.eaten = None
+        return self
 
 
 class WeightPayload(Payload):
@@ -219,11 +247,13 @@ class EventError(Exception):
 def _reason_for(kind: EventType, error: ValidationError) -> str:
     """Say which figure was wrong, so the screen can name it."""
     fields = {str(item["loc"][0]) for item in error.errors() if item["loc"]}
+    if any("eaten" in str(item.get("msg", "")) for item in error.errors()):
+        fields.add("eaten")
     if kind is EventType.WEIGHT and "grams" in fields:
         return REASON_WEIGHT
     if kind is EventType.LENGTH and "mm" in fields:
         return REASON_LENGTH
-    if kind is EventType.FEED and "count" in fields:
+    if kind is EventType.FEED and fields & {"count", "eaten"}:
         return REASON_COUNT
     return REASON_PAYLOAD
 
@@ -412,6 +442,28 @@ def weight_series(session: Session, animal_id: int) -> list[Weighing]:
         except (TypeError, ValueError):
             continue
     return series
+
+
+def is_pending(event: Event) -> bool:
+    """Whether this is a feed offered and not yet confirmed."""
+    return event.type is EventType.FEED and bool(event.payload.get("pending"))
+
+
+def pending_feeds(session: Session, animal_id: int | None = None) -> list[Event]:
+    """Return the feeds still waiting to be confirmed, oldest first.
+
+    Only those of animals still on the list: a feed offered to an animal
+    removed since has nobody left to confirm it for.
+    """
+    statement = (
+        select(Event)
+        .join(Animal, Animal.id == Event.animal_id)
+        .where(Event.type == EventType.FEED, Animal.deleted_at.is_(None))
+        .order_by(Event.ts, Event.id)
+    )
+    if animal_id is not None:
+        statement = statement.where(Event.animal_id == animal_id)
+    return [event for event in session.scalars(statement) if event.payload.get("pending")]
 
 
 def last_fed(session: Session, animal_id: int) -> Event | None:

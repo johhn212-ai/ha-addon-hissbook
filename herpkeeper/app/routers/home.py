@@ -15,10 +15,12 @@ from typing import Any
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from sqlalchemy import select
 
 from app import __version__, overview, reminders, substrates
 from app.db import session_scope
 from app.i18n import local_today
+from app.models import Animal
 
 router = APIRouter()
 
@@ -44,8 +46,16 @@ async def health() -> HealthResponse:
 async def index(request: Request) -> HTMLResponse:
     """Serve the overview: what needs doing, what is wrong, what is safe."""
     with session_scope() as session:
+        view = overview.build(session)
         context = {
-            "view": overview.build(session),
+            "view": view,
+            "pending_animals": {
+                animal.id: animal
+                for animal in session.scalars(
+                    select(Animal).where(Animal.id.in_({e.animal_id for e in view.pending}))
+                )
+            },
+            "fed_confirmed": bool(request.query_params.get("confirmed")),
             "fed": overview.just_fed(session, request.query_params.get("logged")),
             "fed_undone": bool(request.query_params.get("undone")),
             "fed_failure": request.query_params.get("reason")

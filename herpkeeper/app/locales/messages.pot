@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.85\n"
+"Project-Id-Version: HerpKeeper 0.0.86\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 23:26+0100\n"
+"POT-Creation-Date: 2026-11-29 23:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1350,6 +1350,10 @@ msgid "All animals"
 msgstr ""
 
 #, python-format
+msgid "Offered: %(animal)s"
+msgstr ""
+
+#, python-format
 msgid "Fed: %(animal)s"
 msgstr ""
 
@@ -1361,6 +1365,12 @@ msgid "Take it back"
 msgstr ""
 
 msgid "Taken back."
+msgstr ""
+
+msgid "Feed confirmed."
+msgstr ""
+
+msgid "Waiting to be confirmed"
 msgstr ""
 
 #, python-format
@@ -1376,6 +1386,9 @@ msgid "Fed"
 msgstr ""
 
 msgid "Refused"
+msgstr ""
+
+msgid "Offered"
 msgstr ""
 
 msgid "Nothing is due today."
@@ -5215,9 +5228,6 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
-msgid "Offered"
-msgstr ""
-
 msgid "Insects dusted with"
 msgstr ""
 
@@ -5225,6 +5235,15 @@ msgid "What exactly"
 msgstr ""
 
 msgid "Taken"
+msgstr ""
+
+msgid "Of those eaten"
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "Left in, confirm later"
 msgstr ""
 
 msgid "Carapace length in millimetres"
@@ -5254,6 +5273,13 @@ msgstr ""
 msgid "dusted with"
 msgstr ""
 
+msgid "waiting to be confirmed"
+msgstr ""
+
+#, python-format
+msgid "%(eaten)s of them eaten"
+msgstr ""
+
 msgid "refused"
 msgstr ""
 
@@ -5264,6 +5290,23 @@ msgid "in one piece"
 msgstr ""
 
 msgid "in pieces"
+msgstr ""
+
+#, python-format
+msgid "offered %(when)s"
+msgstr ""
+
+msgid "Eaten"
+msgstr ""
+
+#, python-format
+msgid "Eaten of %(count)s"
+msgstr ""
+
+msgid "The rest back to the stock"
+msgstr ""
+
+msgid "Partly"
 msgstr ""
 
 msgid "Price paid"
