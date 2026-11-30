@@ -328,3 +328,22 @@ python_regius:
   sources:
   - title: 'World of Ball Pythons: Ivory'
     url: https://worldofballpythons.com/en/morphs/ivory
+pogona_vitticeps:
+- genes:
+  - leatherback
+  - leatherback
+  name: Silkback
+  sources:
+  - title: 'Morphpedia: Leatherback (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/leatherback/
+  - title: 'Beardie.app: Silkback Bearded Dragon'
+    url: https://www.beardie.app/morphs/silkback
+- genes:
+  - witblits
+  - zero
+  name: Wero
+  sources:
+  - title: 'PetSmart: Bearded Dragon Colors and Morphs'
+    url: https://www.petsmart.com/learning-center/reptile-care/beardie-morphs
+  - title: 'The Beardie: Bearded Dragon Morph Guide'
+    url: https://thebeardie.com/new-owner-guides/bearded-dragon-morphs/

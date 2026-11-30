@@ -12,6 +12,10 @@ class Inheritance(StrEnum):
     RECESSIVE = "recessive"
     INCOMPLETE_DOMINANT = "incdom"
     DOMINANT = "dom"
+    # A colour or a pattern bred up over generations (Red, Citrus, Tiger): many
+    # genes, no Punnett square. An animal shows it or not; the calculator does
+    # not cross it.
+    POLYGENIC = "poly"
 
 
 class Zygosity(StrEnum):

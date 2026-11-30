@@ -2213,3 +2213,183 @@ python_regius:
     url: https://worldofballpythons.com/en/morphs/power-ball
   - title: 'Morphpedia: Spotnose'
     url: https://www.morphmarket.com/morphpedia/ball-pythons/spotnose/
+# Central bearded dragon (Pogona vitticeps), checked November 2026. The single
+# genes are the ones Morphpedia lists as morphs of the species, each with a
+# second publisher where one gives the same inheritance. Dunner is dominant
+# since MorphMarket's 2021 review. The leatherbacks: Italian Leatherback and
+# American Smoothie are the incomplete dominant leather (Morphpedia: they are
+# compatible and together make the Silkback); the recessive leather sold by
+# Phantom Dragons as RecL or Phantom Leather is a gene of its own.
+#
+# `poly` marks a colour or pattern bred up over generations: Morphpedia's
+# polygenic colour and pattern traits, under the names it renamed them to in
+# 2022 (Citrus, Tan, Blue), with Genetic Stripe, which it says behaves like a
+# fixed polygenic trait. Coral is a colour name breeders sell under (a seller's
+# listing), with no page of its own.
+#
+# Left out: Paradox (not inherited), Wero (Witblits with Zero, a named pair),
+# Silkback (two copies of Leatherback, a named pair), Microscale (reported as
+# the two leathers together, not one gene), Pied (inheritance not settled,
+# 2025), and the hybrid lines (Barbata and LC hybrids are not genes).
+pogona_vitticeps:
+- code: hypo
+  name: Hypo
+  inheritance: recessive
+  aliases:
+  - Hypomelanistic
+  sources:
+  - title: 'Morphpedia: Hypo (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/hypo/
+  - title: 'The Beardie: Bearded Dragon Morph Guide'
+    url: https://thebeardie.com/new-owner-guides/bearded-dragon-morphs/
+- code: translucent
+  name: Translucent
+  abbrev: Trans
+  inheritance: recessive
+  sources:
+  - title: 'Morphpedia: Translucent (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/translucent/
+  - title: 'PetSmart: Bearded Dragon Colors and Morphs'
+    url: https://www.petsmart.com/learning-center/reptile-care/beardie-morphs
+- code: leatherback
+  name: Leatherback
+  inheritance: incdom
+  aliases:
+  - Italian Leatherback
+  - American Smoothie
+  - Het Silkback
+  sources:
+  - title: 'Morphpedia: Leatherback (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/leatherback/
+  - title: 'PetSmart: Bearded Dragon Colors and Morphs'
+    url: https://www.petsmart.com/learning-center/reptile-care/beardie-morphs
+- code: recessive_leatherback
+  name: Recessive Leatherback
+  inheritance: recessive
+  aliases:
+  - RecL
+  - Phantom Leather
+  - Phantom Leatherback
+  sources:
+  - title: 'Morphpedia: White (Bearded Dragons) - list of morphs'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/white/
+  - title: 'Reptile Advisor: Bearded Dragon Morphs'
+    url: https://www.reptileadvisor.com/?p=921
+- code: dunner
+  name: Dunner
+  inheritance: dom
+  produced_by: Sandfire Dragon Ranch
+  sources:
+  - title: 'Morphpedia: Dunner (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/dunner/
+  - title: 'Bearded Dragon Dynasty: Morphs'
+    url: https://bdragondynasty.weebly.com/morphs.html
+- code: zero
+  name: Zero
+  inheritance: recessive
+  produced_by: Phantom Dragons
+  sources:
+  - title: 'Morphpedia: Zero (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/zero/
+  - title: "Mike's Beardeds: Mutation Guide"
+    url: https://www.mikesbeardeds.com/mutation-guide
+- code: witblits
+  name: Witblits
+  inheritance: recessive
+  aliases:
+  - Wits
+  - Witblit
+  sources:
+  - title: 'Beardie.app: Bearded Dragon Morph Hub'
+    url: https://www.beardie.app/morphs
+  - title: "Mike's Beardeds: Mutation Guide"
+    url: https://www.mikesbeardeds.com/mutation-guide
+- code: silverback
+  name: Silverback
+  inheritance: recessive
+  sources:
+  - title: 'Reptile Supply: Bearded Dragon Morphs'
+    url: https://reptilesupply.com/blogs/bearded-dragons/bearded-dragon-morphs
+  - title: 'BeardedDragon.org forum: Genetics Calculator for Bearded Dragons'
+    url: https://www.beardeddragon.org/threads/genetics-calculator-for-bearded-dragons.149874/
+- code: red
+  name: Red
+  inheritance: poly
+  aliases:
+  - Sandfire Red
+  sources:
+  - title: 'Morphpedia: Red (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/red/
+- code: orange
+  name: Orange
+  inheritance: poly
+  aliases:
+  - Tangerine
+  - Sunburst
+  sources:
+  - title: 'Morphpedia: Orange (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/orange/
+- code: citrus
+  name: Citrus
+  inheritance: poly
+  aliases:
+  - Yellow
+  sources:
+  - title: 'Morphpedia: Citrus (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/yellowcitrus/
+- code: white
+  name: White
+  inheritance: poly
+  aliases:
+  - Snow
+  - Off White
+  sources:
+  - title: 'Morphpedia: White (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/white/
+- code: tan
+  name: Tan
+  inheritance: poly
+  aliases:
+  - Brown
+  - Sand
+  sources:
+  - title: 'Morphpedia: Tan (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/browntansand/
+- code: blue
+  name: Blue
+  inheritance: poly
+  aliases:
+  - Purple
+  - Blue Bar
+  sources:
+  - title: 'MorphMarket Community: Gene/Trait Updates (Blue, renamed from Purple/Blue)'
+    url: https://community.morphmarket.com/t/morphmarket-gene-trait-updates/14563
+- code: coral
+  name: Coral
+  inheritance: poly
+  sources:
+  - title: 'MorphMarket: Beard&Shell - Coral Hypo Trans Dunner listing'
+    url: https://www.morphmarket.com/stores/beardandshell/ratings
+- code: tiger
+  name: Tiger
+  inheritance: poly
+  sources:
+  - title: 'Morphpedia: White (Bearded Dragons) - polygenic pattern traits'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/white/
+- code: genetic_stripe
+  name: Genetic Stripe
+  inheritance: poly
+  aliases:
+  - Striped
+  - Stripe
+  sources:
+  - title: 'Morphpedia: Genetic Stripe (Bearded Dragons)'
+    url: https://morphmarket.com/morphpedia/bearded-dragons/genetic-stripe
+  - title: 'MorphMarket Community: Genetic Striped Bearded Dragons'
+    url: https://community.morphmarket.com/t/genetic-striped-bearded-dragons-done/27079
+- code: german_giant
+  name: German Giant
+  inheritance: poly
+  sources:
+  - title: 'Reptile Guide: Fancy Bearded Dragons'
+    url: https://reptile.guide/fancy-bearded-dragons/

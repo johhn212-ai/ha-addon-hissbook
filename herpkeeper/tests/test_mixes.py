@@ -876,7 +876,8 @@ def test_the_mix_form_opens_empty_and_filled(build_client: ClientFactory) -> Non
 def test_a_species_taken_away_takes_its_layer_with_it(seeded_session: Session) -> None:
     from app import species as catalogue
 
-    dragon = _species(seeded_session, "pogona_vitticeps")
+    # A species with no genes: one with genes stays while they point at it.
+    dragon = _species(seeded_session, "eublepharis_macularius")
     dragon_id = dragon.id
 
     assert catalogue.delete(seeded_session, dragon)

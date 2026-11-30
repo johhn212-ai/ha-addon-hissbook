@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.108
+
+- Katalog 3.4.0 – geny agamy vousaté: Hypo, Translucent (Trans), Leatherback, Recessive Leatherback, Dunner, Zero, Witblits, Silverback; páry Silkback (2× Leatherback, s upozorněním) a Wero (Witblits + Zero).
+- Nový typ dědičnosti **Liniový znak (polygenní)**: Coral, Red, Orange, Citrus, White, Tan, Blue, Tiger, Genetic Stripe, German Giant. Zapisuje se jen jako vizuální, v názvu morfu je první (Coral Translucent); kalkulačka ho nekříží a u tabulky uvede, který rodič ho má.
+
 ## 0.0.107
 
 - Rychlý zápis přestavěn do sekcí: **Krmení**, **Svlek**, **Váha a délka**, **Ostatní**.

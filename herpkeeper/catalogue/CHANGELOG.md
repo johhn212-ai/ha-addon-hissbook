@@ -1,5 +1,27 @@
 # Changelog of the catalogue
 
+## 3.4.0
+
+**Česky**
+
+- Geny agamy vousaté (*Pogona vitticeps*): Hypo, Translucent (Trans),
+  Leatherback, Recessive Leatherback, Dunner, Zero, Witblits, Silverback.
+  Pojmenované páry Silkback (2× Leatherback) a Wero (Witblits + Zero) a
+  upozornění na Silkback (bez šupin, křehká kůže).
+- Nový způsob dědičnosti `poly`: liniová (polygenní) barva nebo vzor – Red,
+  Orange, Citrus, White, Tan, Blue, Coral, Tiger, Genetic Stripe, German
+  Giant. Zvíře ji buď ukazuje, nebo ne; kalkulačka ji nekříží.
+
+**English**
+
+- Central bearded dragon (*Pogona vitticeps*) genes: Hypo, Translucent (Trans),
+  Leatherback, Recessive Leatherback, Dunner, Zero, Witblits, Silverback. The
+  named pairs Silkback (two Leatherbacks) and Wero (Witblits with Zero), and a
+  warning on Silkback (no scales, fragile skin).
+- A new inheritance, `poly`: a line-bred (polygenic) colour or pattern - Red,
+  Orange, Citrus, White, Tan, Blue, Coral, Tiger, Genetic Stripe, German Giant.
+  An animal shows it or not; the calculator does not cross it.
+
 ## 3.3.0
 
 **Česky**

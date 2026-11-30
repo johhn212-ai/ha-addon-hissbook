@@ -682,3 +682,24 @@ python_regius:
   sources:
   - title: MorphMarket Community - Morph Issues [Ball Pythons] (owalreptiles, 2019)
     url: https://community.morphmarket.com/t/morph-issues-ball-pythons/114
+pogona_vitticeps:
+- code: silkback
+  kind: defect
+  genes:
+  - gene: leatherback
+    zygosity: super
+  confidence: medium
+  text:
+    en: >-
+      Two copies of Leatherback (Silkback) hatch with no scales: the skin is fragile, tears and
+      dries easily and burns under strong UVB, and shedding needs help. Its breeding is disputed on
+      welfare grounds.
+    cs: >-
+      Dvě kopie Leatherbacku (Silkback) se líhnou bez šupin: kůže je křehká, snadno se trhá a
+      vysychá, pod silným UVB se spálí a se svlékáním je třeba pomáhat. Jeho odchov se kvůli
+      welfare zpochybňuje.
+  sources:
+  - title: 'Morphpedia: Leatherback (Bearded Dragons)'
+    url: https://www.morphmarket.com/morphpedia/bearded-dragons/leatherback/
+  - title: 'PetSmart: Bearded Dragon Colors and Morphs'
+    url: https://www.petsmart.com/learning-center/reptile-care/beardie-morphs

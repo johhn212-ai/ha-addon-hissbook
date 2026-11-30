@@ -114,3 +114,11 @@ def test_the_order_of_a_pair_does_not_matter(
     )
 
     assert compose_morph_name(carried, _combos(seeded_session)) == "BEL"
+
+
+def test_a_line_bred_colour_is_only_ever_visual() -> None:
+    from app.enums import Inheritance
+    from app.forms import ERROR_POLYGENIC_VISUAL
+
+    assert Inheritance("poly") is Inheritance.POLYGENIC
+    assert "visual" in ERROR_POLYGENIC_VISUAL

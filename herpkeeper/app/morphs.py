@@ -159,16 +159,23 @@ def _recessive_parts(
 def compose_morph_name(carried: list[CarriedGene], naming: Naming) -> str:
     """Return the morph name in the order the specification prescribes.
 
-    Visible genes first, then visual recessives, then full hets, then possible
-    hets. Two copies at one locus are replaced by their hobby name when the
-    reference data knows one, so Lesser with Mojave reads BEL and Albino with
-    Candy, a het of each, reads Candino.
+    Line-bred colours and patterns first, then visible genes, then visual
+    recessives, then full hets, then possible hets. Two copies at one locus
+    are replaced by their hobby name when the reference data knows one, so
+    Lesser with Mojave reads BEL and Albino with Candy, a het of each, reads
+    Candino.
     """
+    bred: list[str] = []
     visible: list[str] = []
     visuals: list[str] = []
     hets: list[str] = []
     possible: list[str] = []
     for entries in _grouped(carried):
+        # A line-bred colour or pattern leads, as the hobby writes it: Red
+        # Hypo Translucent, Coral Trans.
+        bred.extend(
+            entry.name for entry in entries if entry.gene.inheritance is Inheritance.POLYGENIC
+        )
         shown = [
             entry
             for entry in entries
@@ -185,7 +192,13 @@ def compose_morph_name(carried: list[CarriedGene], naming: Naming) -> str:
             possible.extend(maybe)
     # Alphabetical within each part: the order of the rows in a database is
     # not the same in two installs, and a morph must read the same in both.
-    parts = [*_sorted(visible), *_sorted(visuals), *_sorted(hets), *_sorted(possible)]
+    parts = [
+        *_sorted(bred),
+        *_sorted(visible),
+        *_sorted(visuals),
+        *_sorted(hets),
+        *_sorted(possible),
+    ]
     return " ".join(parts) if parts else gettext(NORMAL)
 
 

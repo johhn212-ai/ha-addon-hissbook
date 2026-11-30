@@ -261,6 +261,24 @@ class TooManyOutcomesError(Exception):
     """The pairing produces more rows than a keeper can read."""
 
 
+def polygenic(entry: CarriedGene) -> bool:
+    """Whether a carried trait is a line-bred colour or pattern, kept out of a cross."""
+    return entry.gene.inheritance is Inheritance.POLYGENIC
+
+
+def line_bred(mother: list[CarriedGene], father: list[CarriedGene]) -> list[tuple[str, str]]:
+    """Return each line-bred trait of the parents and who shows it: dam, sire or both."""
+    shown: dict[str, set[str]] = {}
+    for who, carried in (("dam", mother), ("sire", father)):
+        for entry in carried:
+            if polygenic(entry):
+                shown.setdefault(entry.gene.name, set()).add(who)
+    return [
+        (name, "both" if len(who) > 1 else next(iter(who)))
+        for name, who in sorted(shown.items(), key=lambda item: item[0].casefold())
+    ]
+
+
 def cross(
     mother: list[CarriedGene],
     father: list[CarriedGene],
@@ -275,6 +293,10 @@ def cross(
     one per line: the clutch is double hets, and a table that promised a visual
     would be the most expensive mistake this module can make.
     """
+    # A line-bred colour is not one gene and has no square to work out; what
+    # the parents show of it is said beside the table, not crossed in it.
+    mother = [entry for entry in mother if not polygenic(entry)]
+    father = [entry for entry in father if not polygenic(entry)]
     split = split_genes(mother, father, rules)
     loci = _loci([*mother, *father], split)
     mother_alleles = _parent_alleles(mother, split)
@@ -337,4 +359,12 @@ def cross_animals(
     )
 
 
-__all__ = ["MAX_OUTCOMES", "Outcome", "TooManyOutcomesError", "cross", "cross_animals"]
+__all__ = [
+    "MAX_OUTCOMES",
+    "Outcome",
+    "TooManyOutcomesError",
+    "cross",
+    "cross_animals",
+    "line_bred",
+    "polygenic",
+]

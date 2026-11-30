@@ -49,6 +49,17 @@
 {% elif outcomes %}
 {{ issues_macros.parent_issues(parent_issues) }}
 {{ lines.line_warnings(line_notes) }}
+{% if line_bred %}
+{# Colours and patterns bred up over generations are not crossed: the table
+   is the genes, and this says what the parents bring of the rest. #}
+<div class="inline-error ok" role="note">
+  <span>
+    {{ _("Line-bred colours and patterns are not in the table, because they are not one gene:") }}
+    {% for name, who in line_bred %}<strong>{{ name }}</strong> ({% if who == 'both' %}{{ _("both parents") }}{% elif who == 'dam' %}{{ _("the dam") }}{% else %}{{ _("the sire") }}{% endif %}){% if not loop.last %}, {% endif %}{% endfor %}.
+    {{ _("How strongly the young show it depends on the line, not on a percentage.") }}
+  </span>
+</div>
+{% endif %}
 <section class="panel">
   <div class="panel-head">
     <h2>

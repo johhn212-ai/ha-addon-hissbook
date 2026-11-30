@@ -27,6 +27,9 @@ ERROR_FUTURE_DATE: Final[str] = N_("The date cannot be in the future.")
 ERROR_UNKNOWN_GENE: Final[str] = N_("This gene does not exist.")
 ERROR_GENE_TWICE: Final[str] = N_("This gene is already listed.")
 ERROR_RECESSIVE_ONLY: Final[str] = N_("A recessive gene is carried as het, possible het or visual.")
+ERROR_POLYGENIC_VISUAL: Final[str] = N_(
+    "A line-bred colour or pattern is either shown or not: choose visual."
+)
 ERROR_DOMINANT_ONLY: Final[str] = N_(
     "A dominant or incomplete dominant gene is carried as single or super."
 )
@@ -243,16 +246,22 @@ def validate_genes(
             continue
         seen.add(entry.gene_id)
 
+        polygenic = gene.inheritance is Inheritance.POLYGENIC
         recessive = gene.inheritance is Inheritance.RECESSIVE
         recessive_zygosity = entry.zygosity in {
             Zygosity.HET,
             Zygosity.POSSIBLE_HET,
             Zygosity.VISUAL,
         }
-        if recessive and not recessive_zygosity:
+        # No het of a colour bred up over generations: it shows, or it is not
+        # written down.
+        if polygenic and entry.zygosity is not Zygosity.VISUAL:
+            form.errors[f"zygosity.{index}"] = gettext(ERROR_POLYGENIC_VISUAL)
+            continue
+        if not polygenic and recessive and not recessive_zygosity:
             form.errors[f"zygosity.{index}"] = gettext(ERROR_RECESSIVE_ONLY)
             continue
-        if not recessive and recessive_zygosity:
+        if not polygenic and not recessive and recessive_zygosity:
             form.errors[f"zygosity.{index}"] = gettext(ERROR_DOMINANT_ONLY)
             continue
 

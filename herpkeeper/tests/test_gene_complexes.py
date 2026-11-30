@@ -635,9 +635,9 @@ def test_a_whole_catalogue_survives_going_back_and_forward(seeded_database: Path
 
     assert report.complexes_added == 0
     assert report.genes_added == 0
-    assert complexes == len(_catalogue()["gene_complexes.yaml"]["python_regius"])
-    assert warnings == len(_catalogue()["combo_warnings.yaml"]["python_regius"])
-    assert combos == len(_catalogue()["named_combos.yaml"]["python_regius"])
+    assert complexes == sum(len(rows) for rows in _catalogue()["gene_complexes.yaml"].values())
+    assert warnings == sum(len(rows) for rows in _catalogue()["combo_warnings.yaml"].values())
+    assert combos == sum(len(rows) for rows in _catalogue()["named_combos.yaml"].values())
 
 
 @pytest.mark.parametrize("name", ["gene_complexes.yaml", "combo_warnings.yaml"])

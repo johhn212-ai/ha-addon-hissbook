@@ -54,6 +54,7 @@ _INHERITANCE: Final[dict[Inheritance, str]] = {
     Inheritance.RECESSIVE: N_("Recessive"),
     Inheritance.INCOMPLETE_DOMINANT: N_("Incomplete dominant"),
     Inheritance.DOMINANT: N_("Dominant"),
+    Inheritance.POLYGENIC: N_("Line-bred (polygenic)"),
 }
 _COPIES: Final[dict[IssueZygosity, str]] = {
     # One copy of a dominant gene is the gene, as the hobby writes it.

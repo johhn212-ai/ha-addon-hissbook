@@ -394,6 +394,8 @@ The **Supplements** panel has a block per topic: what to do, how it is given, ho
 
 On an animal's form, the field above each gene finds a gene as you type, by any of those names; picking **Desert Ghost (Bell)** or **Bell Line DG** fills in the line too. Withdrawn genes are not offered.
 
+The central bearded dragon has its genes too: Hypo, Translucent (Trans), Leatherback (two copies make a **Silkback**, marked with what is reported about it), Recessive Leatherback, Dunner, Zero, Witblits (with Zero a **Wero**) and Silverback. Its colours and patterns — Red, Orange, Citrus, White, Tan, Blue, Coral, Tiger, Genetic Stripe, German Giant — are **line-bred (polygenic)**: bred up over generations, not one gene. One is recorded as **visual** only and leads the morph name (*Coral Translucent*); the calculator does not cross it and says beside the table which parent shows it.
+
 Some names cover more than one strain. Desert Ghost is sold as the Bell, Enhancer and NERD lines, and nobody has proved that every pair of them is one gene. On an animal's genes, **Line** says which one it is and **Line verified** says whether a DNA test or the breeder's paperwork backs it. The catalogue lists which pairs of lines breeders report as one gene; a pair that is not listed is treated as not known to be one.
 
 The calculator counts two lines that are not known to be one gene as two genes, so two visual animals of different lines give double hets and no visual. If a line is not recorded, the calculator counts the gene as one, as before, and says so. The same notes appear on a pair's page, and a pair with something in doubt is marked **!** in the season. Axanthic is different: VPI, TSK, MJ and Jolliff are four separate genes, and a pair that carries two of them is told so.

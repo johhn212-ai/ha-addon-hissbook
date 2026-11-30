@@ -294,3 +294,46 @@ def test_a_gene_with_a_warning_is_flagged_in_the_clutch(build_client: ClientFact
 
     assert "Spider" in page.text
     assert "wobble" in page.text
+
+
+def _dragon_gene(session: Session, name: str) -> Gene:
+    species = session.scalar(select(Species).where(Species.code == "pogona_vitticeps"))
+    assert species is not None
+    gene = session.scalar(select(Gene).where(Gene.species_id == species.id, Gene.name == name))
+    assert gene is not None, f"the seed has no bearded dragon gene called {name}"
+    return gene
+
+
+def test_a_coral_trans_dragon_is_named_and_its_colour_is_not_crossed(
+    seeded_session: Session,
+) -> None:
+    from app.enums import Inheritance
+    from app.genetics import line_bred
+    from app.morphs import compose_morph_name
+
+    coral = _dragon_gene(seeded_session, "Coral")
+    trans = _dragon_gene(seeded_session, "Translucent")
+    hypo = _dragon_gene(seeded_session, "Hypo")
+    assert coral.inheritance is Inheritance.POLYGENIC
+    naming = _combos(seeded_session)
+    dam = [
+        CarriedGene(gene=coral, zygosity=Zygosity.VISUAL),
+        CarriedGene(gene=trans, zygosity=Zygosity.VISUAL),
+    ]
+    sire = [CarriedGene(gene=hypo, zygosity=Zygosity.HET)]
+
+    assert compose_morph_name(dam, naming) == "Coral Translucent"
+    outcomes = _by_name(cross(dam, sire, naming))
+    assert outcomes == {"het Translucent 50% poss het Hypo": 100.0}
+    assert line_bred(dam, sire) == [("Coral", "dam")]
+
+
+def test_two_leatherbacks_make_a_silkback_and_wero_is_named(seeded_session: Session) -> None:
+    leather = _dragon_gene(seeded_session, "Leatherback")
+    single = CarriedGene(gene=leather, zygosity=Zygosity.SINGLE)
+    outcomes = _by_name(cross([single], [single], _combos(seeded_session)))
+
+    assert outcomes["Silkback"] == 25.0
+    assert outcomes["Leatherback"] == 50.0
+    names = {combo.name for combo in seeded_session.scalars(select(NamedCombo))}
+    assert {"Silkback", "Wero"} <= names
