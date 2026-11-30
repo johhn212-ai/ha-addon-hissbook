@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.112\n"
+"Project-Id-Version: HerpKeeper 0.0.113\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 21:45+0100\n"
+"POT-Creation-Date: 2026-11-30 22:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1723,6 +1723,9 @@ msgid "Feeders"
 msgstr ""
 
 msgid "Shop"
+msgstr ""
+
+msgid "Papers"
 msgstr ""
 
 msgid "Reminders"
@@ -5935,6 +5938,90 @@ msgstr ""
 msgid "Steps of the guide"
 msgstr ""
 
+msgid ""
+"Every animal's papers in one place: what you uploaded, and the documents "
+"issued here from the records."
+msgstr ""
+
+msgid "The paper is kept."
+msgstr ""
+
+msgid "Issued and kept among the animal's papers."
+msgstr ""
+
+msgid "The paper is gone."
+msgstr ""
+
+msgid ""
+"The share for files cannot be reached, so nothing could be kept. Check "
+"the media folder in the options."
+msgstr ""
+
+msgid "That file cannot be kept: a PDF or a picture up to 15 MB."
+msgstr ""
+
+msgid "The document cannot be printed: its typeface is missing from the add-on."
+msgstr ""
+
+msgid "Issue a document"
+msgstr ""
+
+msgid "Made from the records, with your logo and contacts."
+msgstr ""
+
+msgid "Document"
+msgstr ""
+
+msgid "Show the PDF"
+msgstr ""
+
+msgid "The share for files cannot be reached."
+msgstr ""
+
+msgid "Issue and keep it"
+msgstr ""
+
+msgid ""
+"Kept, the document is stored against the animal with today's date and is "
+"listed below; a certificate counts as its proof of origin."
+msgstr ""
+
+msgid "Upload a paper"
+msgstr ""
+
+msgid "PDF or a picture, up to 15 MB."
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "All papers"
+msgstr ""
+
+#, python-format
+msgid "%(count)s paper"
+msgid_plural "%(count)s papers"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Code, name or file"
+msgstr ""
+
+msgid "Every kind"
+msgstr ""
+
+msgid "Kept on"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "not on the share"
+msgstr ""
+
+msgid "No paper yet. Upload one, or issue a certificate and keep it."
+msgstr ""
+
 msgid "Fed as a youngster"
 msgstr ""
 
@@ -6443,9 +6530,6 @@ msgid "Open the case"
 msgstr ""
 
 msgid "Lines of the genes"
-msgstr ""
-
-msgid "File"
 msgstr ""
 
 #, python-format
@@ -7016,6 +7100,9 @@ msgid "Two weeks of feedings against the stock"
 msgstr ""
 
 msgid "Sell feeders at your prices, and what was sold"
+msgstr ""
+
+msgid "Every animal's papers, and certificates issued from the records"
 msgstr ""
 
 msgid "Your name, contacts and logo for every document"

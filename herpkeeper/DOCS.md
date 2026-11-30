@@ -344,6 +344,18 @@ A compartment's `kind` is one of `terrarium`, `rack`, `incubator`, `technical`, 
 
 The boxes of a rack are created for you, one per shelf and column, and each is named after the rack and its position — `R2-1A`, `R2-9D`. Entities are then attached wherever they belong: to a box, a shelf, a column, the whole rack, a compartment, the cabinet, a circuit or the room. A box reads whatever reaches it, most specific first, so one probe on a shelf serves every box on that shelf.
 
+## Papers
+
+**Papers** (in the menu) lists the papers of every animal at once - proofs of
+origin, invoices and anything else uploaded against an animal, with the
+issued ones - newest first, to filter by kind or find by code, name or file
+name. **Upload a paper** keeps a PDF or a picture against the animal picked.
+**Issue a document** makes the certificate of origin and genetics or the
+animal record from the records, with the logo and contacts from **My
+breeding**: **Show the PDF** opens it, **Issue and keep it** also stores it
+against the animal with the day it was issued (a certificate as its proof of
+origin). Files are kept on the media share, as photos are.
+
 ## My breeding
 
 **My breeding** (in the menu) holds who keeps the collection: the name of the

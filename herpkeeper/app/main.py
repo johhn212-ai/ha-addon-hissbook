@@ -40,6 +40,7 @@ from app.routers import look as look_router
 from app.routers import media as media_router
 from app.routers import mixes as mixes_router
 from app.routers import moves as moves_router
+from app.routers import papers as papers_router
 from app.routers import places as places_router
 from app.routers import plants as plants_router
 from app.routers import rack_edit as rack_edit_router
@@ -127,6 +128,7 @@ def create_app() -> FastAPI:
     application.include_router(costs_router.router)
     application.include_router(shop_router.router)
     application.include_router(breeder_router.router)
+    application.include_router(papers_router.router)
     application.include_router(data_router.router)
     application.include_router(places_router.router)
     application.include_router(circuits_router.router)

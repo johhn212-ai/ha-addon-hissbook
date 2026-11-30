@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.114
+
+- **Doklady** (v menu): všechny doklady všech zvířat na jednom místě – nahrané doklady o původu, faktury a další, s filtrem podle druhu a hledáním podle kódu, jména nebo souboru; nahrání dokladu ke zvolenému zvířeti.
+- **Vystavit doklad**: certifikát původu a genetiky nebo karta zvířete ze záznamů (s logem a kontakty z Můj chov) – *Zobrazit PDF*, nebo *Vystavit a uložit* k dokladům zvířete s dnešním datem.
+- Můj chov: odstranění bílého pozadí loga je ve výchozím stavu vypnuté.
+
 ## 0.0.113
 
 - **Můj chov** (v menu): název chovu, podtitul, telefon, e-mail, web, obec a **logo**. Nahrání PNG/JPEG/WEBP/HEIC, volitelné odstranění bílého pozadí (od okrajů, bílá uvnitř kresby zůstane), oříznutí; logo je uložené v databázi (jde i do zálohy a exportu).

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 21:45+0100\n"
+"POT-Creation-Date: 2026-11-30 22:01+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1776,6 +1776,9 @@ msgstr "Krmivo"
 
 msgid "Shop"
 msgstr "Prodej"
+
+msgid "Papers"
+msgstr "Doklady"
 
 msgid "Reminders"
 msgstr "Připomínky"
@@ -6343,6 +6346,97 @@ msgstr "Po založení se otevře jeho karta: tam připojíš čidla a vytiskneš
 msgid "Steps of the guide"
 msgstr "Kroky průvodce"
 
+msgid ""
+"Every animal's papers in one place: what you uploaded, and the documents "
+"issued here from the records."
+msgstr ""
+"Doklady všech zvířat na jednom místě: co jsi nahrál i doklady vystavené "
+"tady ze záznamů."
+
+msgid "The paper is kept."
+msgstr "Doklad je uložený."
+
+msgid "Issued and kept among the animal's papers."
+msgstr "Vystaveno a uloženo mezi doklady zvířete."
+
+msgid "The paper is gone."
+msgstr "Doklad je odebraný."
+
+msgid ""
+"The share for files cannot be reached, so nothing could be kept. Check "
+"the media folder in the options."
+msgstr ""
+"Úložiště souborů není dostupné, nic se neuložilo. Zkontroluj složku pro "
+"média v nastavení doplňku."
+
+msgid "That file cannot be kept: a PDF or a picture up to 15 MB."
+msgstr "Tenhle soubor nejde uložit: PDF nebo obrázek do 15 MB."
+
+msgid "The document cannot be printed: its typeface is missing from the add-on."
+msgstr "Doklad nejde vytisknout: v doplňku chybí písmo."
+
+msgid "Issue a document"
+msgstr "Vystavit doklad"
+
+msgid "Made from the records, with your logo and contacts."
+msgstr "Ze záznamů, s tvým logem a kontakty."
+
+msgid "Document"
+msgstr "Doklad"
+
+msgid "Show the PDF"
+msgstr "Zobrazit PDF"
+
+msgid "The share for files cannot be reached."
+msgstr "Úložiště souborů není dostupné."
+
+msgid "Issue and keep it"
+msgstr "Vystavit a uložit"
+
+msgid ""
+"Kept, the document is stored against the animal with today's date and is "
+"listed below; a certificate counts as its proof of origin."
+msgstr ""
+"Uložený doklad se přiřadí ke zvířeti s dnešním datem a objeví se v "
+"seznamu níž; certifikát se počítá jako doklad o původu."
+
+msgid "Upload a paper"
+msgstr "Nahrát doklad"
+
+msgid "PDF or a picture, up to 15 MB."
+msgstr "PDF nebo obrázek do 15 MB."
+
+msgid "File"
+msgstr "Soubor"
+
+msgid "All papers"
+msgstr "Všechny doklady"
+
+#, python-format
+msgid "%(count)s paper"
+msgid_plural "%(count)s papers"
+msgstr[0] "%(count)s doklad"
+msgstr[1] "%(count)s doklady"
+msgstr[2] "%(count)s dokladů"
+
+msgid "Code, name or file"
+msgstr "Kód, jméno nebo soubor"
+
+msgid "Every kind"
+msgstr "Všechny druhy"
+
+msgid "Kept on"
+msgstr "Uloženo"
+
+msgid "Actions"
+msgstr "Akce"
+
+msgid "not on the share"
+msgstr "není na úložišti"
+
+msgid "No paper yet. Upload one, or issue a certificate and keep it."
+msgstr "Zatím žádný doklad. Nahraj ho, nebo vystav a ulož certifikát."
+
 msgid "Fed as a youngster"
 msgstr "Krmí se jako mládě"
 
@@ -6867,9 +6961,6 @@ msgstr "Založit případ"
 
 msgid "Lines of the genes"
 msgstr "Linie genů"
-
-msgid "File"
-msgstr "Soubor"
 
 #, python-format
 msgid ""
@@ -7475,6 +7566,9 @@ msgstr "Krmení na dva týdny porovnané se zásobou"
 
 msgid "Sell feeders at your prices, and what was sold"
 msgstr "Prodej krmiva podle ceníku a přehled prodejů"
+
+msgid "Every animal's papers, and certificates issued from the records"
+msgstr "Doklady zvířat a certifikáty vystavené ze záznamů"
 
 msgid "Your name, contacts and logo for every document"
 msgstr "Název, kontakty a logo na všech dokumentech"
