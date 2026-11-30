@@ -885,7 +885,7 @@ def board(session: Session, filters: BoardFilters, today: date) -> Board:
         keys = ("candidates", WishStatus.DONE.value, WishStatus.DROPPED.value)
 
         def key_of(card: Card) -> str:
-            if card.item.kind is WishKind.REJECTED_CANDIDATE and card.item.status in OPEN:
+            if card.item.kind is WishKind.REJECTED_CANDIDATE:
                 return "candidates"
             return card.item.status.value
 

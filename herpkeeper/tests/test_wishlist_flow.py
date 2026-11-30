@@ -202,6 +202,9 @@ def test_a_passed_over_candidate_moves_under_its_plan(seeded_session: Session) -
         reason="Too expensive",
     )
     flow.log(seeded_session, candidate, "old line")
+    candidate.status = WishStatus.DROPPED
+    archive = dict(flow.board(seeded_session, flow.BoardFilters(tab="archive"), TODAY).groups)
+    assert [card.item.id for card in archive["candidates"]] == [candidate.id]
     assert flow.adoptable_targets(seeded_session, candidate)[0].id == target.id
     offer = flow.adopt(seeded_session, candidate, target)
 
