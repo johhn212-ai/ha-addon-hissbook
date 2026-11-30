@@ -3105,3 +3105,11 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
 .chore.is-due { border-color: color-mix(in srgb, var(--sand) 60%, var(--line)); }
 .chore-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem; }
 .chore-name { font-weight: 700; }
+
+/* The shop's order form: narrow figures, and on a phone no column for the line total. */
+.shop-table input.field.narrow { width: 5.5rem; max-width: 100%; }
+.shop-total { font-size: 1.05rem; }
+@media (max-width: 40rem) {
+  .shop-table th:last-child, .shop-table td:last-child { display: none; }
+  .shop-table input.field.narrow { width: 4.5rem; }
+}

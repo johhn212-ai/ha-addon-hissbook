@@ -39,6 +39,8 @@
   {%- elif notice == 'chore_done' %}{{ _("Written down.") }}
   {%- elif notice == 'chore_saved' %}{{ _("Saved.") }}
   {%- elif notice == 'chore_removed' %}{{ _("Taken back.") }}
+  {%- elif notice == 'cost_saved' %}{{ _("Written down.") }}
+  {%- elif notice == 'cost_removed' %}{{ _("Taken back.") }}
   {%- elif notice == 'moved_in' %}{{ _("The young are here now, with their day of birth.") }}{% endif -%}
 </span></div>
 {% endif %}
@@ -160,6 +162,23 @@
       </label>
       <button class="button" type="submit">{{ _("Add") }}</button>
     </form>
+  </details>
+
+  <details class="more"{% if request.query_params.get('tag') %} open{% endif %}>
+    <summary>{{ _("A tag for the cage (NFC or QR)") }}</summary>
+    <div class="label colony-tag">
+      <div class="label-code">{{ tag_svg | safe }}</div>
+      <div class="label-text">
+        <span class="uid">{{ colony.name }}</span>
+        <span class="label-name">{{ local_text(feeder.name_i18n) }}</span>
+      </div>
+      <div class="tag-tools">
+        <code class="tag-id">{{ tag_id }}</code>
+        <button class="link" type="button" data-copy="{{ tag_id }}">{{ _("Copy the tag ID") }}</button>
+        <button class="link nfc-write" type="button" data-url="{{ tag_url(tag_id) }}" hidden>{{ _("Write to an NFC tag") }}</button>
+      </div>
+    </div>
+    <p class="muted small">{{ _("Stick it on the cage. Scanned with the Home Assistant app, it opens this card on what is due, with Done beside each chore. Print the QR code, or write the tag ID to an NFC sticker in the app (Settings → Companion app → NFC tags).") }}</p>
   </details>
 
   {% if chore_log %}
@@ -586,27 +605,63 @@
   </form>
 </section>
 
+{# What the colony costs and brings in this season: food, gel and bedding
+   written here, feeders bought into it, and what was sold out of it. #}
+<section class="panel" id="economy">
+  <div class="panel-head">
+    <h2>{{ _("Costs and sales") }}</h2>
+    <span class="muted">{{ _("Season %(season)s", season=economy.season.label) }}</span>
+  </div>
+  <div class="group-figures">
+    <div class="group-figure"><span class="group-count uid">{{ format_money(economy.spent) }}</span><span class="muted small">{{ _("spent") }}</span></div>
+    <div class="group-figure"><span class="group-count uid">{{ format_money(economy.sold) }}</span><span class="muted small">{{ _("brought in") }}</span></div>
+    <div class="group-figure"><span class="group-count uid {% if economy.balance < 0 %}reading high{% endif %}">{{ format_money(economy.balance) }}</span><span class="muted small">{{ _("balance") }}</span></div>
+  </div>
+  {% if economy.bought_in %}<p class="muted small">{{ _("Feeders bought into the colony: %(amount)s", amount=format_money(economy.bought_in)) }}</p>{% endif %}
+  {% if errors and failed_form == 'cost' %}<div class="inline-error" role="alert"><span>{{ errors.values() | first }}</span></div>{% endif %}
+  <form class="tap-row" method="post" action="{{ path('feeders_cost_add', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("What was bought") }}</span>
+      <input type="text" name="what" maxlength="200" required placeholder="{{ _('granules, gel, bedding') }}">
+    </label>
+    <label class="field">
+      <span>{{ _("It cost") }}</span>
+      <input type="text" name="amount" inputmode="decimal" required>
+    </label>
+    <label class="field">
+      <span>{{ _("When") }}</span>
+      <input type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+    </label>
+    <button class="button" type="submit">{{ _("Write it down") }}</button>
+  </form>
+  {% if economy.costs %}
+  <details class="more">
+    <summary>{{ _("Spent this season") }}</summary>
+    <ul class="timeline">
+      {% for cost in economy.costs %}
+      <li>
+        <span class="when">{{ format_date(cost.date, 'medium') }}</span>
+        <span class="what"><strong class="uid">{{ format_money(cost.amount) }}</strong> <span class="muted">{{ cost.note }}</span></span>
+        <form method="post" action="{{ path('feeders_cost_delete', colony_id=colony.id, expense_id=cost.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit" aria-label="{{ _('Take it back') }}">×</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  <p class="muted small">{{ _("It counts in Money as keeping the feeders.") }}</p>
+</section>
+
 <section class="panel" id="sale">
   <div class="panel-head">
     <h2>{{ _("Sale") }}</h2>
     <span class="muted">{{ _("Sold to another keeper: out of the stock, and the price into Money.") }}</span>
   </div>
-  {% if errors and failed_form == 'sale' %}<div class="inline-error" role="alert"><span>{{ errors.values() | first }}</span></div>{% endif %}
-  <form class="form grid" method="post" action="{{ path('feeders_sale', colony_id=colony.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <label class="field-row"><span>{{ _("Prey size") }}</span>
-      <select class="field" name="item_id" required>
-        {% for size in stock.sizes %}<option value="{{ size.item.id }}">{{ local_text(size.item.name_i18n) }} · {{ size.quantity }}</option>{% endfor %}
-      </select>
-      {{ feeders.field_error(errors, failed_form, 'sale', 'item_id') }}</label>
-    <label class="field-row"><span>{{ _("How many") }}</span><input class="field narrow" type="number" name="count" min="1" step="1" required inputmode="numeric">{{ feeders.field_error(errors, failed_form, 'sale', 'count') }}</label>
-    <label class="field-row"><span>{{ _("Got in total") }}</span><input class="field narrow" type="text" name="price_total" inputmode="decimal" placeholder="CZK">{{ feeders.field_error(errors, failed_form, 'sale', 'price_total') }}</label>
-    <label class="field-row"><span>{{ _("Buyer") }}</span><input class="field grow" type="text" name="buyer" maxlength="128"></label>
-    <label class="field-row"><span>{{ _("When") }}</span><input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">{{ feeders.field_error(errors, failed_form, 'sale', 'day') }}</label>
-    <label class="field-row"><span>{{ _("Note") }}</span><input class="field grow" type="text" name="note" maxlength="500"></label>
-    <button class="button add" type="submit">{{ _("Write the sale down") }}</button>
-  </form>
-  {% if feeder.kind.value == 'rodent' %}<p class="muted small">{{ _("The young are taken from the litters that are this size today, the oldest first. The number beside each size is what this colony's species holds in all.") }}</p>{% endif %}
+  <p>{{ _("Feeders are sold in the Shop: every size of every cage in one form, at your price list.") }}</p>
+  <a class="button" href="{{ path('shop_page') }}?tab=sell">{{ _("Go to the shop") }}</a>
 </section>
 
 <section class="panel" id="history">
@@ -667,4 +722,5 @@
 
 <script src="{{ static('feeders.js') }}" defer></script>
 <script src="{{ static('wishlist.js') }}" defer></script>
+<script src="{{ static('tags.js') }}" defer></script>
 {% endblock %}

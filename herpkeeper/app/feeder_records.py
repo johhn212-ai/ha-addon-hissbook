@@ -541,6 +541,7 @@ def remove_colony(session: Session, colony: Colony) -> Footprint:
     session.execute(delete(ColonyBreeders).where(ColonyBreeders.colony_id == colony.id))
     session.execute(delete(Litter).where(Litter.colony_id == colony.id))
     colony_care.remove_all(session, colony.id)
+    colony_care.forget_colony_costs(session, colony.id)
     session.delete(colony)
     session.flush()
     return found

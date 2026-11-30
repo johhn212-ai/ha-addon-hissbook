@@ -1676,6 +1676,11 @@ class Expense(SyncIdentity, Base):
     date: Mapped[DateValue] = mapped_column(Date, nullable=False, index=True)
     category: Mapped[ExpenseCategory] = enum_column(ExpenseCategory, nullable=False)
     amount: Mapped[Decimal] = mapped_column(Money, nullable=False)
+    # A feeder colony the money went on - food, gel, bedding - so its card can
+    # set what it costs against what it brings in.
+    colony_id: Mapped[int | None] = mapped_column(
+        ForeignKey("colony.id"), nullable=True, index=True
+    )
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
@@ -1866,6 +1871,21 @@ class StockMovement(SyncIdentity, Base):
     supplier: Mapped[str | None] = mapped_column(String(128), nullable=True)
     user: Mapped[str | None] = mapped_column(String(128), nullable=True)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # The sale a movement is part of: one buyer's order can take several sizes
+    # out of several litters and bins, and is shown and taken back as one.
+    sale_ref: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+
+
+class FeederPrice(SyncIdentity, Base):
+    """What a size of feeder sells for, a piece: the keeper's price list."""
+
+    __tablename__ = "feeder_price"
+    __table_args__ = (CheckConstraint("price >= 0", name="ck_feeder_price_not_negative"),)
+
+    feeder_item_id: Mapped[int] = mapped_column(
+        ForeignKey("feeder_item.id"), nullable=False, unique=True
+    )
+    price: Mapped[Decimal] = mapped_column(Money, nullable=False)
 
 
 class BackupRun(Base):

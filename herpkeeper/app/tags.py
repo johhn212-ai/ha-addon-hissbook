@@ -25,21 +25,23 @@ from typing import Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Animal, Enclosure
+from app.models import Animal, Colony, Enclosure
 
 TAG_BASE: Final[str] = "https://www.home-assistant.io/tag/"
 ANIMAL_PREFIX: Final[str] = "hk-a-"
 PLACE_PREFIX: Final[str] = "hk-p-"
+COLONY_PREFIX: Final[str] = "hk-c-"
 _UUID: Final[str] = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-TAG_PATTERN: Final[re.Pattern[str]] = re.compile(rf"(hk-[ap]-{_UUID})", re.IGNORECASE)
+TAG_PATTERN: Final[re.Pattern[str]] = re.compile(rf"(hk-[apc]-{_UUID})", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
 class Tagged:
-    """What a tag points at: an animal or a place, never both."""
+    """What a tag points at: an animal, a place or a feeder colony, one of them."""
 
     animal: Animal | None = None
     place: Enclosure | None = None
+    colony: Colony | None = None
 
     @property
     def name(self) -> str:
@@ -48,12 +50,19 @@ class Tagged:
             return (
                 f"{self.animal.name} ({self.animal.uid})" if self.animal.name else self.animal.uid
             )
+        if self.colony is not None:
+            return self.colony.name
         return self.place.name if self.place is not None else ""
 
 
-def tag_id_for(subject: Animal | Enclosure) -> str:
-    """Return the tag id of an animal or a place."""
-    prefix = ANIMAL_PREFIX if isinstance(subject, Animal) else PLACE_PREFIX
+def tag_id_for(subject: Animal | Enclosure | Colony) -> str:
+    """Return the tag id of an animal, a place or a feeder colony."""
+    if isinstance(subject, Animal):
+        prefix = ANIMAL_PREFIX
+    elif isinstance(subject, Colony):
+        prefix = COLONY_PREFIX
+    else:
+        prefix = PLACE_PREFIX
     return f"{prefix}{subject.sync_id.lower()}"
 
 
@@ -83,6 +92,9 @@ def resolve(session: Session, raw: str | None) -> Tagged | None:
             select(Animal).where(Animal.sync_id == sync_id, Animal.deleted_at.is_(None))
         )
         return Tagged(animal=animal) if animal is not None else None
+    if tag_id.startswith(COLONY_PREFIX):
+        colony = session.scalar(select(Colony).where(Colony.sync_id == sync_id))
+        return Tagged(colony=colony) if colony is not None else None
     place = session.scalar(select(Enclosure).where(Enclosure.sync_id == sync_id))
     return Tagged(place=place) if place is not None else None
 

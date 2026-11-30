@@ -488,6 +488,7 @@ class ExpenseCategory(StrEnum):
     EQUIPMENT = "equipment"
     VET = "vet"
     ANIMALS = "animals"
+    FEEDERS = "feeders"
     OTHER = "other"
 
 

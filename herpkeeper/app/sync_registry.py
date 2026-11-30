@@ -71,6 +71,7 @@ _SYNCED: Final[tuple[str, ...]] = (
     "colony_breeders",
     "colony_chore",
     "colony_chore_log",
+    "feeder_price",
     "compartment",
     "document",
     "egg_removal",

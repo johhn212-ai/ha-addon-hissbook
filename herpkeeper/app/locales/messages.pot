@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.109\n"
+"Project-Id-Version: HerpKeeper 0.0.110\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 20:26+0100\n"
+"POT-Creation-Date: 2026-11-30 21:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,6 +92,9 @@ msgid "Every 1 to 365 days, or leave it empty for no schedule."
 msgstr ""
 
 msgid "Name a chore of your own, up to 64 characters."
+msgstr ""
+
+msgid "Say what was bought, up to 200 characters."
 msgstr ""
 
 msgid "Choose one of the offered verdicts."
@@ -1045,6 +1048,9 @@ msgstr ""
 msgid "Animals bought"
 msgstr ""
 
+msgid "Keeping the feeders"
+msgstr ""
+
 msgid "To buy"
 msgstr ""
 
@@ -1464,6 +1470,21 @@ msgstr ""
 msgid "Code: %(uid)s"
 msgstr ""
 
+msgid "A price is a number from 0, with up to two decimal places."
+msgstr ""
+
+msgid "Write how many as a whole number from 0."
+msgstr ""
+
+msgid "Write how many of at least one size are sold."
+msgstr ""
+
+#, python-format
+msgid ""
+"There are only %(count)s of %(size)s by the records. Correct the count "
+"first."
+msgstr ""
+
 msgid "Enter a number, a decimal point is allowed."
 msgstr ""
 
@@ -1654,18 +1675,12 @@ msgstr ""
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr ""
 
+msgid "Write what it cost, an amount above nought."
+msgstr ""
+
 msgid ""
 "The time is not right: it cannot be in the future or more than five years"
 " back."
-msgstr ""
-
-msgid "Write how many were sold, a whole number from 1."
-msgstr ""
-
-#, python-format
-msgid ""
-"There are only %(count)s of this size here by the records. Correct the "
-"count first."
 msgstr ""
 
 #, python-format
@@ -1699,6 +1714,9 @@ msgid "Animals"
 msgstr ""
 
 msgid "Feeders"
+msgstr ""
+
+msgid "Shop"
 msgstr ""
 
 msgid "Reminders"
@@ -4206,6 +4224,16 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
+msgid "A tag for the cage (NFC or QR)"
+msgstr ""
+
+msgid ""
+"Stick it on the cage. Scanned with the Home Assistant app, it opens this "
+"card on what is due, with Done beside each chore. Print the QR code, or "
+"write the tag ID to an NFC sticker in the app (Settings → Companion app →"
+" NFC tags)."
+msgstr ""
+
 msgid "Done lately"
 msgstr ""
 
@@ -4509,25 +4537,49 @@ msgstr ""
 msgid "Write the loss down"
 msgstr ""
 
+msgid "Costs and sales"
+msgstr ""
+
+msgid "spent"
+msgstr ""
+
+msgid "brought in"
+msgstr ""
+
+msgid "balance"
+msgstr ""
+
+#, python-format
+msgid "Feeders bought into the colony: %(amount)s"
+msgstr ""
+
+msgid "What was bought"
+msgstr ""
+
+msgid "granules, gel, bedding"
+msgstr ""
+
+msgid "It cost"
+msgstr ""
+
+msgid "Spent this season"
+msgstr ""
+
+msgid "It counts in Money as keeping the feeders."
+msgstr ""
+
 msgid "Sale"
 msgstr ""
 
 msgid "Sold to another keeper: out of the stock, and the price into Money."
 msgstr ""
 
-msgid "Got in total"
-msgstr ""
-
-msgid "Buyer"
-msgstr ""
-
-msgid "Write the sale down"
-msgstr ""
-
 msgid ""
-"The young are taken from the litters that are this size today, the oldest"
-" first. The number beside each size is what this colony's species holds "
-"in all."
+"Feeders are sold in the Shop: every size of every cage in one form, at "
+"your price list."
+msgstr ""
+
+msgid "Go to the shop"
 msgstr ""
 
 msgid "What has been written here"
@@ -4548,6 +4600,12 @@ msgid "Correct the record"
 msgstr ""
 
 msgid "Difference (+ or −)"
+msgstr ""
+
+msgid "Got in total"
+msgstr ""
+
+msgid "Buyer"
 msgstr ""
 
 msgid "A sorting out of the mix is two records; it can only be removed whole."
@@ -6882,6 +6940,9 @@ msgstr ""
 msgid "Two weeks of feedings against the stock"
 msgstr ""
 
+msgid "Sell feeders at your prices, and what was sold"
+msgstr ""
+
 msgid "What is due and your own reminders"
 msgstr ""
 
@@ -6942,6 +7003,73 @@ msgid "Name, identifier or a scanned code"
 msgstr ""
 
 msgid "Add something"
+msgstr ""
+
+msgid "Sell feeders from every colony at once, at your own prices."
+msgstr ""
+
+msgid "The price list is saved."
+msgstr ""
+
+msgid "The sale is taken back; the animals count as in stock again."
+msgstr ""
+
+msgid "Parts of the shop"
+msgstr ""
+
+msgid "Sell"
+msgstr ""
+
+msgid "Price list"
+msgstr ""
+
+msgid "Sales"
+msgstr ""
+
+msgid ""
+"No colony is kept yet. Add one under Feeders and its sizes are on sale "
+"here."
+msgstr ""
+
+msgid "Price each"
+msgstr ""
+
+msgid "To whom"
+msgstr ""
+
+msgid "Write the sale down"
+msgstr ""
+
+msgid ""
+"Rodents are taken from the litters that are that size today, the oldest "
+"first, whichever cage they are in; other feeders from the bins that hold "
+"them. The price each starts at the price list."
+msgstr ""
+
+msgid ""
+"No colony is kept yet. Add one under Feeders and its sizes can be priced "
+"here."
+msgstr ""
+
+msgid "Save the price list"
+msgstr ""
+
+msgid "A price a piece. Leave a size empty to have no price for it."
+msgstr ""
+
+msgid "Take back"
+msgstr ""
+
+msgid "Nothing is sold yet."
+msgstr ""
+
+msgid "Animals on offer"
+msgstr ""
+
+msgid "No animal is on offer. An animal is put up for sale from its own card."
+msgstr ""
+
+msgid "Animals sold"
 msgstr ""
 
 #, python-format

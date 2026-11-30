@@ -10,16 +10,19 @@ interval, the day counted in the keeper's time zone, and is never stored.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import Final
 
 from sqlalchemy import delete, func, select
+from sqlalchemy import update as sql_update
 from sqlalchemy.orm import Session
 
-from app.enums import ColonyChoreKind, ColonyKind
+from app.costs import Season, season_of
+from app.enums import ColonyChoreKind, ColonyKind, ExpenseCategory, StockReason
 from app.i18n import N_, gettext, local_day, local_today
-from app.models import Colony, ColonyChore, ColonyChoreLog
+from app.models import Colony, ColonyChore, ColonyChoreLog, Expense, StockMovement
 
 MIN_EVERY: Final[int] = 1
 MAX_EVERY: Final[int] = 365
@@ -261,6 +264,93 @@ def done(
     return line
 
 
+# --- What a colony costs and what it brings in --------------------------------
+
+ERROR_COST_WHAT: Final[str] = N_("Say what was bought, up to 200 characters.")
+MAX_COST_WHAT: Final[int] = 200
+
+
+@dataclass
+class Economy:
+    """A colony's money in one season: bought for it, bought into it, sold out of it."""
+
+    season: Season
+    costs: list[Expense] = field(default_factory=list)
+    bought_in: Decimal = Decimal("0.00")
+    sold: Decimal = Decimal("0.00")
+
+    @property
+    def spent(self) -> Decimal:
+        """Food, gel, bedding and feeders bought for the colony."""
+        return sum((cost.amount for cost in self.costs), self.bought_in)
+
+    @property
+    def balance(self) -> Decimal:
+        """What the sales left after what was spent; below nought, a cost."""
+        return self.sold - self.spent
+
+
+def economy(session: Session, colony: Colony, today: date | None = None) -> Economy:
+    """Return what a colony cost and brought in this season."""
+    season = season_of(today or local_today())
+    begin, finish = season.instants()
+    costs = list(
+        session.scalars(
+            select(Expense)
+            .where(
+                Expense.colony_id == colony.id,
+                Expense.date >= season.start,
+                Expense.date < season.end,
+            )
+            .order_by(Expense.date.desc(), Expense.id.desc())
+        )
+    )
+
+    def total(reason: StockReason) -> Decimal:
+        value = session.scalar(
+            select(func.sum(StockMovement.price_total)).where(
+                StockMovement.colony_id == colony.id,
+                StockMovement.reason == reason,
+                StockMovement.ts >= begin,
+                StockMovement.ts < finish,
+            )
+        )
+        return Decimal(value or 0).quantize(Decimal("0.01"))
+
+    return Economy(
+        season=season,
+        costs=costs,
+        bought_in=total(StockReason.PURCHASE),
+        sold=total(StockReason.SALE),
+    )
+
+
+def add_cost(
+    session: Session, colony: Colony, *, what: object, amount: Decimal, day: date
+) -> Expense:
+    """Write down money spent on a colony; it counts in Money as keeping the feeders."""
+    text = " ".join(str(what or "").split())
+    if not text or len(text) > MAX_COST_WHAT:
+        raise ChoreError(gettext(ERROR_COST_WHAT), "what")
+    cost = Expense(
+        date=day,
+        category=ExpenseCategory.FEEDERS,
+        amount=amount,
+        note=f"{colony.name}: {text}"[:500],
+        colony_id=colony.id,
+    )
+    session.add(cost)
+    session.flush()
+    return cost
+
+
+def forget_colony_costs(session: Session, colony_id: int) -> None:
+    """Keep the money of a colony that goes, without the colony it was spent on."""
+    session.execute(
+        sql_update(Expense).where(Expense.colony_id == colony_id).values(colony_id=None)
+    )
+
+
 def remove_log(session: Session, line: ColonyChoreLog) -> None:
     """Take one line back, a chore ticked by mistake."""
     session.delete(line)
@@ -272,12 +362,16 @@ __all__ = [
     "USUAL",
     "ChoreError",
     "ChoreState",
+    "Economy",
     "add",
+    "add_cost",
     "add_usual",
     "chores_of",
     "done",
     "due",
+    "economy",
     "every_of",
+    "forget_colony_costs",
     "kind_of",
     "label_of",
     "log_of",

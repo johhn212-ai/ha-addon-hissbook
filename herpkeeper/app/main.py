@@ -45,6 +45,7 @@ from app.routers import rack_edit as rack_edit_router
 from app.routers import reminders as reminders_router
 from app.routers import sales as sales_router
 from app.routers import shell as shell_router
+from app.routers import shop as shop_router
 from app.routers import summaries as summaries_router
 from app.routers import supplement_cards as supplement_cards_router
 from app.routers import upkeep as upkeep_router
@@ -123,6 +124,7 @@ def create_app() -> FastAPI:
     application.include_router(moves_router.router)
     application.include_router(codes_router.router)
     application.include_router(costs_router.router)
+    application.include_router(shop_router.router)
     application.include_router(data_router.router)
     application.include_router(places_router.router)
     application.include_router(circuits_router.router)

@@ -365,37 +365,3 @@ def test_feeder_sales_count_in_the_money(seeded_session: Session) -> None:
     assert book.revenue >= Decimal("250.00")
     with pytest.raises(feeders.SaleError):
         feeders.sell(seeded_session, colony, item, 500, day=TODAY)
-
-
-def test_a_sale_on_screen(build_client: ClientFactory) -> None:
-    with build_client(ENGLISH) as client:
-        with session_scope() as session:
-            colony = _colony(session, name="Mastomys T")
-            feeders.add_litter(session, colony, local_today(), 9)
-            pinky = next(
-                item
-                for item in feeders.items_of(session, colony.species_id)
-                if item.age_from_days == 0
-            )
-            colony_id, pinky_id = colony.id, pinky.id
-        page = client.get(f"/feeders/{colony_id}").text
-        token = client.cookies[CSRF_COOKIE]
-        sold = client.post(
-            f"/feeders/{colony_id}/sale",
-            data={
-                "csrf_token": token,
-                "item_id": str(pinky_id),
-                "count": "4",
-                "price_total": "60",
-                "buyer": "Jana",
-            },
-        )
-        refused = client.post(
-            f"/feeders/{colony_id}/sale",
-            data={"csrf_token": token, "item_id": str(pinky_id), "count": "50"},
-        )
-
-    assert "Write the sale down" in page
-    assert "The sale is written down" in sold.text
-    assert "Jana" in sold.text
-    assert "There are only 5 of this size here" in refused.text

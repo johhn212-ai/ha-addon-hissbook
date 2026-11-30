@@ -20,12 +20,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
+from app import codes, plan, tags
 from app import colony_care as care
 from app import events as event_service
 from app import feeder_forms as forms
 from app import feeder_records as records
 from app import feeders as service
-from app import plan
 from app.db import get_db_session
 from app.enums import FeederKind, StockReason
 from app.i18n import N_, get_timezone, gettext, local_text, local_today
@@ -35,6 +35,7 @@ from app.models import (
     ColonyChore,
     ColonyChoreLog,
     Enclosure,
+    Expense,
     FeederItem,
     FeederSpecies,
     Litter,
@@ -51,12 +52,9 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 # last few weeks of a working colony without turning the card into a ledger.
 HISTORY: Final[int] = 40
 
+ERROR_COST_AMOUNT: Final[str] = N_("Write what it cost, an amount above nought.")
 ERROR_CHORE_WHEN: Final[str] = N_(
     "The time is not right: it cannot be in the future or more than five years back."
-)
-ERROR_SALE_COUNT: Final[str] = N_("Write how many were sold, a whole number from 1.")
-ERROR_SALE_STOCK: Final[str] = N_(
-    "There are only %(count)s of this size here by the records. Correct the count first."
 )
 
 
@@ -129,6 +127,9 @@ def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str,
         "notice": None,
         "move_targets": records.move_targets(session, colony),
         "chores": care.states(session, colony.id, today),
+        "economy": care.economy(session, colony, today),
+        "tag_id": tags.tag_id_for(colony),
+        "tag_svg": codes.qr_svg(tags.tag_url(tags.tag_id_for(colony))),
         "chore_log": care.log_of(session, colony.id),
         "chore_names": {chore.id: chore for chore in care.chores_of(session, colony.id)},
         "usual_chores": care.USUAL.get(colony.kind, ()),
@@ -340,6 +341,8 @@ async def colony_card(request: Request, session: SessionDep, colony_id: int) -> 
                 "chore_done",
                 "chore_saved",
                 "chore_removed",
+                "cost_saved",
+                "cost_removed",
             )
             if request.query_params.get(key)
         ),
@@ -615,58 +618,6 @@ async def add_litter(request: Request, session: SessionDep, colony_id: int) -> R
     session.commit()
     _LOGGER.info("Recorded a litter of %s in colony %s", form.count_born, colony.id)
     return _done(request, colony, "litter")
-
-
-@router.post("/{colony_id}/sale", name="feeders_sale")
-async def sell(request: Request, session: SessionDep, colony_id: int) -> Response:
-    """Write feeders sold out of the colony, with what they brought in."""
-    colony = _colony_or_404(session, colony_id)
-    data = await request.form()
-    today = local_today()
-    errors: dict[str, str] = {}
-    raw_item = str(data.get("item_id") or "")
-    item = _size_of(session, colony, int(raw_item)) if raw_item.isdigit() else None
-    if item is None:
-        errors["item_id"] = gettext(forms.ERROR_UNKNOWN_SIZE)
-    raw_count = str(data.get("count") or "").strip()
-    count = int(raw_count) if raw_count.isdigit() else 0
-    if not 1 <= count <= forms.MAX_COUNT:
-        errors["count"] = gettext(ERROR_SALE_COUNT)
-    try:
-        day = records.day_of(data.get("day"), today)
-    except records.RecordError as error:
-        errors["day"] = error.message
-        day = today
-    try:
-        price = records.money_of(data.get("price_total"))
-    except records.RecordError as error:
-        errors["price_total"] = error.message
-        price = None
-    if errors or item is None:
-        return _refused(request, session, colony, "sale", errors)
-    try:
-        service.sell(
-            session,
-            colony,
-            item,
-            count,
-            day=day,
-            price_total=price,
-            buyer=str(data.get("buyer") or "").strip()[:128] or None,
-            note=str(data.get("note") or "").strip()[:500] or None,
-            user=_user(request),
-        )
-    except service.SaleError as error:
-        session.rollback()
-        return _refused(
-            request,
-            session,
-            colony,
-            "sale",
-            {"count": gettext(ERROR_SALE_STOCK) % {"count": error.available}},
-        )
-    session.commit()
-    return _done(request, colony, "sold")
 
 
 @router.post("/{colony_id}/harvest", name="feeders_harvest")
@@ -959,3 +910,38 @@ async def chore_log_delete(
     care.remove_log(session, line)
     session.commit()
     return _to_care(request, colony, "chore_removed")
+
+
+@router.post("/{colony_id}/costs", name="feeders_cost_add")
+async def cost_add(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write down money spent on a colony: food, gel, bedding."""
+    colony = _colony_or_404(session, colony_id)
+    form = await request.form()
+    try:
+        amount = records.money_of(form.get("amount"))
+        if amount is None or amount <= 0:
+            raise records.RecordError(gettext(ERROR_COST_AMOUNT), "amount")
+        day = records.day_of(form.get("day"), local_today())
+        care.add_cost(session, colony, what=form.get("what"), amount=amount, day=day)
+    except records.RecordError as error:
+        session.rollback()
+        return _refused(request, session, colony, "cost", {error.key or "amount": error.message})
+    except care.ChoreError as error:
+        session.rollback()
+        return _refused(request, session, colony, "cost", {error.field: error.message})
+    session.commit()
+    return _corrected(request, colony, "cost_saved", "economy")
+
+
+@router.post("/{colony_id}/costs/{expense_id}/delete", name="feeders_cost_delete")
+async def cost_delete(
+    request: Request, session: SessionDep, colony_id: int, expense_id: int
+) -> Response:
+    """Take back money written down against a colony."""
+    colony = _colony_or_404(session, colony_id)
+    cost = session.get(Expense, expense_id)
+    if cost is None or cost.colony_id != colony.id:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    session.delete(cost)
+    session.commit()
+    return _corrected(request, colony, "cost_removed", "economy")

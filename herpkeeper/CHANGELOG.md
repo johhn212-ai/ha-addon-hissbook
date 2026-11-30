@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.111
+
+- **Nová sekce Prodej** (v menu): záložka *Prodat* – všechny velikosti ze všech klecí v jedné tabulce se stavem a cenou z ceníku, zadáš kolik, kupce a den; hlodavci se berou z vrhů dané velikosti od nejstaršího napříč klecemi. Záložka *Ceník* (cena za kus po velikostech), *Prodeje* – objednávky s možností vrátit celou objednávku, zvířata na prodej a prodaná zvířata.
+- Panel Prodej na kartě kolonie nahrazen odkazem do sekce Prodej.
+- Kolonie: panel **Náklady a tržby** – zápis nákupu (granule, gel, podestýlka) do Hospodaření jako *Krmné chovy*, bilance sezóny (utraceno / utrženo).
+- Kolonie: **štítek na klec** (QR / NFC přes Home Assistant) – po načtení otevře péči o chov s tlačítky Hotovo.
+- Migrace 0034 (`feeder_price`, `stock_movement.sale_ref`, `expense.colony_id`).
+
 ## 0.0.110
 
 - **Péče o krmné chovy**: na kartě kolonie panel *Péče o chov* – úkony Krmení, Voda / gel, Čištění, Výměna podestýlky nebo vlastní, každý s intervalem. *Nastavit obvyklé* podle typu kolonie (myši: krmení a voda denně, podestýlka 7 dní, čištění 30 dní; cvrčci: krmení denně, gel 2 dny, čištění 7 dní). *Hotovo* zapíše teď nebo zpětně, s poznámkou (u krmení „Co dostali“ – příště se předvyplní). Historie s možností vrátit.

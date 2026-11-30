@@ -535,13 +535,25 @@ or late across all colonies is at the top of **Feeders** with one tap each,
 and in **Reminders** under *Feeder colonies*. A colony removed takes its chores
 with it; a closed one is not asked about.
 
-**Selling feeders.** **Sale** on a colony's card writes feeders sold to another
-keeper: the size (pinkies and up), how many, what they brought in, the buyer and
-the day. Rodents are taken out of the litters that are that size today, the
-oldest first; the rest out of the size's count in the bin. A sale the records
-cannot cover is refused with what there is. What a sale brought in counts in
-**Money** (*Feeders sold*, part of what came in); a sale is corrected or removed
-in the colony's history like any other record.
+**Selling feeders.** Feeders are sold in **Shop** (in the menu). *Sell* lists
+every size of every species a colony keeps, with what is in stock and the price
+each from the price list; type how many of each went, the buyer and the day,
+and the order is written in one go. Rodents are taken out of the litters that
+are that size today, the oldest first, whichever cage they are in; other
+feeders out of the bins that hold them. *Price list* is a price a piece for
+each size. *Sold* lists the orders, each taken back as one (the animals count
+as in stock again), with the animals on offer and sold from their own cards.
+What a sale brought in counts in **Money**.
+
+**Costs and sales of a colony.** A colony's card has **Costs and sales**: write
+down what was bought for it (granules, gel, bedding) and what it cost; it
+counts in Money as *Keeping the feeders*. The panel sets what was spent this
+season against what the colony's feeders sold for.
+
+**A tag on the cage.** Under *Keeping the colony*, **A tag for the cage** gives
+the colony a Home Assistant tag: print its QR code or write it to an NFC
+sticker. Scanned with the Home Assistant app it opens the colony's card on
+what is due, with Done beside each chore.
 
 **Remove the colony** asks first and names what goes with it: the litters, the
 stock records, the breeding adults. Feeds taken from it stay on the animals'

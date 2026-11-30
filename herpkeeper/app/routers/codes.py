@@ -148,6 +148,10 @@ async def tag_actions(request: Request, session: SessionDep, tag_id: str) -> Res
             context={"typed": tag_id[:80], "known_shape": True, "prefix": codes.PREFIX},
             status_code=HTTPStatus.NOT_FOUND,
         )
+    if found.colony is not None:
+        # A cage of feeders: its card opens on what is due, with Done beside each.
+        target = request.url_for("feeders_colony", colony_id=found.colony.id).path
+        return RedirectResponse(f"{target}?tag=1#care", status_code=HTTPStatus.SEE_OTHER)
     context: dict[str, Any] = {"found": found, "tag_id": tags.parse(tag_id), "today": local_today()}
     if found.animal is not None:
         animal = found.animal

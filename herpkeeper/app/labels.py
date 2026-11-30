@@ -682,6 +682,7 @@ _EXPENSE_CATEGORY: Final[dict[ExpenseCategory, str]] = {
     ExpenseCategory.EQUIPMENT: N_("Equipment"),
     ExpenseCategory.VET: N_("Vet"),
     ExpenseCategory.ANIMALS: N_("Animals bought"),
+    ExpenseCategory.FEEDERS: N_("Keeping the feeders"),
     ExpenseCategory.OTHER: N_("Other"),
 }
 
