@@ -52,6 +52,7 @@
       <span class="uid">{{ label.animal.uid }}</span>
       {% if label.animal.name %}<span class="label-name">{{ label.animal.name }}</span>{% endif %}
       {% if label.species %}<span class="label-species">{{ label.species.latin }}</span>{% endif %}
+      {% if brand.has_logo %}<img class="label-logo" src="{{ logo_url(160) }}" alt="">{% elif brand.name %}<span class="label-species">{{ brand.name }}</span>{% endif %}
     </div>
     {% if as_tag %}{{ tag_tools(label.tag_id) }}{% endif %}
   </div>

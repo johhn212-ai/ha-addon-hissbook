@@ -41,6 +41,7 @@
       <span class="uid">{{ label.place.name }}</span>
       <span class="label-name">{{ enclosure_kind_label(label.place.kind) }}</span>
       {% if label.where %}<span class="label-species">{{ label.where }}</span>{% endif %}
+      {% if brand.has_logo %}<img class="label-logo" src="{{ logo_url(160) }}" alt="">{% elif brand.name %}<span class="label-species">{{ brand.name }}</span>{% endif %}
     </div>
     {% if as_tag %}{{ tag_tools(label.tag_id) }}{% endif %}
   </div>

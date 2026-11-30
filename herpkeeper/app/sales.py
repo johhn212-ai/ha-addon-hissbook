@@ -27,6 +27,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import placement
+from app.branding import brand_of
 from app.enums import AnimalStatus, EventType, HatchPrecision, PlacementReason, SaleChannel
 from app.i18n import (
     format_date,
@@ -365,6 +366,10 @@ def advert(
     if sale is not None and sale.asking_price is not None:
         lines.append(gettext("Price: %(price)s") % {"price": format_money(sale.asking_price)})
     lines.append(gettext("Code: %(uid)s") % {"uid": animal.uid})
+    # Signed with the breeding's name and how to reach it, when they are set.
+    brand = brand_of(session)
+    if brand.signature:
+        lines.extend(("", brand.signature))
     return "\n".join(lines)
 
 

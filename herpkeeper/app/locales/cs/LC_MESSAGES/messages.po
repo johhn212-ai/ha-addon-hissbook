@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 21:13+0100\n"
+"POT-Creation-Date: 2026-11-30 21:45+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -17,6 +17,14 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+msgid "That file is not a picture this can read. Send a PNG, JPEG, WEBP or HEIC."
+msgstr ""
+"Tenhle soubor neumím přečíst jako obrázek. Pošli PNG, JPEG, WEBP nebo "
+"HEIC."
+
+msgid "That picture is larger than 15 MB."
+msgstr "Obrázek je větší než 15 MB."
 
 msgid "unknown"
 msgstr "není známo"
@@ -1790,6 +1798,9 @@ msgstr "Katalog"
 msgid "Money"
 msgstr "Hospodaření"
 
+msgid "My breeding"
+msgstr "Můj chov"
+
 msgid "Your data"
 msgstr "Tvoje data"
 
@@ -2386,6 +2397,79 @@ msgstr "mimo ustájení"
 msgid "No move is on record."
 msgstr "Žádný přesun není zapsaný."
 
+msgid ""
+"Your name, contacts and logo. They are printed on the certificate of "
+"origin, the record card, the labels and the price list, and shown in the "
+"menu."
+msgstr ""
+"Název chovu, kontakty a logo. Tisknou se na potvrzení o původu, kartu "
+"zvířete, štítky a ceník a ukazují se v menu."
+
+msgid "The logo is saved."
+msgstr "Logo je uložené."
+
+msgid "The logo is gone."
+msgstr "Logo je odebrané."
+
+msgid "Saved."
+msgstr "Uloženo."
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo on white"
+msgstr "Logo na bílé"
+
+msgid "Logo on dark"
+msgstr "Logo na tmavé"
+
+msgid "No logo yet. Without one, the name is printed instead."
+msgstr "Zatím bez loga. Místo něj se tiskne název."
+
+msgid "Picture (PNG, JPEG, WEBP or HEIC)"
+msgstr "Obrázek (PNG, JPEG, WEBP nebo HEIC)"
+
+msgid "Make the white round it clear"
+msgstr "Odstranit bílé pozadí"
+
+msgid "Upload the logo"
+msgstr "Nahrát logo"
+
+msgid ""
+"The best is a PNG with a clear background, or a picture on plain white: "
+"the white touching its edges is made clear, white inside the drawing "
+"stays."
+msgstr ""
+"Nejlepší je PNG s průhledným pozadím, nebo obrázek na čistě bílém: bílá "
+"od okrajů se zprůhlední, bílá uvnitř kresby zůstane."
+
+msgid "Remove the logo"
+msgstr "Odebrat logo"
+
+msgid "Name and contacts"
+msgstr "Název a kontakty"
+
+msgid "Name of the breeding"
+msgstr "Název chovu"
+
+msgid "Line under the name"
+msgstr "Podtitul"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Website"
+msgstr "Web"
+
+msgid "Town"
+msgstr "Obec"
+
+msgid "Printed as:"
+msgstr "Tiskne se jako:"
+
 msgid "Clutch"
 msgstr "Snůška"
 
@@ -2631,9 +2715,6 @@ msgstr "Krmná zvířata"
 
 msgid "Written down."
 msgstr "Zapsáno."
-
-msgid "Saved."
-msgstr "Uloženo."
 
 msgid "Change"
 msgstr "Upravit"
@@ -7395,6 +7476,9 @@ msgstr "Krmení na dva týdny porovnané se zásobou"
 msgid "Sell feeders at your prices, and what was sold"
 msgstr "Prodej krmiva podle ceníku a přehled prodejů"
 
+msgid "Your name, contacts and logo for every document"
+msgstr "Název, kontakty a logo na všech dokumentech"
+
 msgid "What is due and your own reminders"
 msgstr "Co je na řadě a tvoje vlastní připomínky"
 
@@ -7563,6 +7647,9 @@ msgstr "Zatím nemáš žádnou kolonii. Přidej ji v Krmivu a její velikosti t
 msgid "Save the price list"
 msgstr "Uložit ceník"
 
+msgid "Price list to print"
+msgstr "Ceník k tisku"
+
 msgid "A price a piece. Leave a size empty to have no price for it."
 msgstr "Cena za kus. Velikost bez ceny nech prázdnou."
 
@@ -7574,6 +7661,16 @@ msgstr "Zatím nic neprodáno."
 
 msgid "Animals sold"
 msgstr "Prodaná zvířata"
+
+msgid "Back to the price list"
+msgstr "Zpět na ceník"
+
+#, python-format
+msgid "Feeders · price list of %(day)s"
+msgstr "Krmná zvířata · ceník k %(day)s"
+
+msgid "No size has a price yet. Set them in the price list first."
+msgstr "Zatím žádná velikost nemá cenu. Nejdřív vyplň ceník."
 
 #, python-format
 msgid "%(count)s part is overdue"

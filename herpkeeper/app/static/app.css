@@ -3113,3 +3113,23 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
   .shop-table th:last-child, .shop-table td:last-child { display: none; }
   .shop-table input.field.narrow { width: 4.5rem; }
 }
+
+/* The breeder's own logo in place of the add-on's mark: as wide as the menu
+   allows, never taller than a line of the bar on a phone. */
+.brand.has-logo { padding-block: 0.25rem; }
+.brand-logo { display: block; max-width: 100%; height: auto; max-height: 6.5rem; object-fit: contain; }
+.brand-compact .brand-logo { max-height: 2.4rem; width: auto; }
+.breeder-logo-preview { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.breeder-logo-preview figure { margin: 0; padding: 1rem; border-radius: var(--radius); border: 1px solid var(--line); display: grid; place-items: center; min-height: 9rem; }
+.breeder-logo-preview figure.on-dark { background: #1b2224; }
+.breeder-logo-preview figure.on-light { background: #ffffff; }
+.breeder-logo-preview img { max-width: 100%; max-height: 10rem; }
+.label-logo { display: block; height: 7mm; width: auto; max-width: 18mm; object-fit: contain; }
+.print-logo { max-height: 28mm; width: auto; }
+.pricelist { background: #fff; color: #1b2224; padding: 12mm; border-radius: var(--radius); max-width: 190mm; }
+.pricelist-head { display: flex; align-items: center; gap: 8mm; margin-bottom: 6mm; }
+.pricelist-head h2 { margin: 0; font-size: 7mm; }
+.pricelist h3 { margin: 6mm 0 2mm; }
+.pricelist .table td, .pricelist .table th { color: #1b2224; }
+.pricelist-foot { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #ccc; font-size: 3.4mm; }
+@media print { .pricelist { padding: 0; max-width: none; } }

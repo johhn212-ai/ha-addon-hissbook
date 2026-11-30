@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.requests import Request
 from starlette.routing import NoMatchFound
 
-from app import __version__, badges, catalogue_source
+from app import __version__, badges, branding, catalogue_source
 from app.enums import (
     PLANT_GROUPS,
     ColonyChoreKind,
@@ -126,6 +126,10 @@ def _request_context(request: Request) -> dict[str, Any]:
         # one. A new version is a new address, so it is fetched again.
         return f"{request.url_for('static', path=filename).path}?v={__version__}"
 
+    def logo_url(size: int = 320) -> str:
+        brand = branding.current()
+        return f"{request.url_for('breeder_logo_png').path}?size={size}&v={brand.version}"
+
     def catalogue_asset(filename: str) -> str:
         return request.url_for("catalogue_asset", path=filename).path
 
@@ -158,6 +162,10 @@ def _request_context(request: Request) -> dict[str, Any]:
         "catalogue_asset": catalogue_asset,
         # Called by the menu, so a page without one never counts anything.
         "badges": badges.current,
+        # Who keeps the collection: the name and the logo in the menu and on
+        # every printed page. Read once and kept until it is saved again.
+        "brand": branding.current(),
+        "logo_url": logo_url,
     }
 
 

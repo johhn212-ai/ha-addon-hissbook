@@ -233,3 +233,16 @@ async def animal_step(request: Request, session: SessionDep, animal_id: int, ste
         )
     session.commit()
     return _to(request, "sold" if step == "sell" else "animals", "animal_done")
+
+
+@router.get("/pricelist", response_class=HTMLResponse, name="shop_pricelist")
+async def pricelist(request: Request, session: SessionDep) -> Response:
+    """The price list on one page to print: logo, name, contacts and the priced sizes."""
+    blocks = [
+        block for block in shop.offer(session) if any(row.price is not None for row in block.rows)
+    ]
+    return _templates(request).TemplateResponse(
+        request=request,
+        name="shop/pricelist.html",
+        context={"blocks": blocks, "today": local_today()},
+    )

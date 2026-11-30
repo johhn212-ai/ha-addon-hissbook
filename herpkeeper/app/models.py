@@ -16,6 +16,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -1886,6 +1887,25 @@ class FeederPrice(SyncIdentity, Base):
         ForeignKey("feeder_item.id"), nullable=False, unique=True
     )
     price: Mapped[Decimal] = mapped_column(Money, nullable=False)
+
+
+class BreederProfile(SyncIdentity, Base):
+    """Who keeps the collection, as the documents and the panel show it.
+
+    One row. The logo is kept in the database itself, as a PNG with a clear
+    background no larger than `branding.MAX_SIDE`, so a backup, an export and
+    another device carry it with the records it signs.
+    """
+
+    __tablename__ = "breeder_profile"
+
+    name: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    tagline: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    email: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    web: Mapped[str | None] = mapped_column(String(256), nullable=True)
+    place: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    logo_png: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
 
 
 class BackupRun(Base):

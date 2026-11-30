@@ -21,7 +21,7 @@ from typing import Final
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
-from app import pedigree
+from app import branding, pedigree
 from app.enums import HatchPrecision, Zygosity
 from app.i18n import format_date, gettext, local_text
 from app.labels import origin_label, sex_label, zygosity_label
@@ -53,6 +53,7 @@ class CertificateData:
     lineage: pedigree.Pedigree
     breeder: str
     issued: date
+    brand: branding.Brand = branding.EMPTY
 
 
 def fonts_available(folder: Path = FONT_DIR) -> bool:
@@ -133,6 +134,8 @@ def render(data: CertificateData, folder: Path = FONT_DIR) -> bytes:
         if data.breeder
         else gettext("Issued on %(day)s") % {"day": issued}
     )
+    if data.brand.contacts:
+        footer += " · " + " · ".join(data.brand.contacts)
     sheet = _Sheet(footer)
     sheet.set_margins(MARGIN_MM, MARGIN_MM, MARGIN_MM)
     sheet.set_auto_page_break(auto=True, margin=20)
@@ -141,16 +144,25 @@ def render(data: CertificateData, folder: Path = FONT_DIR) -> bytes:
     sheet.set_title(f"{data.animal.uid} {gettext('Certificate of origin and genetics')}")
     sheet.set_creator("HerpKeeper")
     sheet.add_page()
+    logo = branding.stamp_pdf(sheet, data.brand, height_mm=26)
+    # The title keeps clear of the logo beside it.
+    title_width = sheet.w - sheet.l_margin - sheet.r_margin - (logo + 4 if logo else 0)
 
     sheet.set_font(FAMILY, "B", size=20)
     sheet.set_text_color(27, 34, 36)
-    sheet.cell(
-        0, 11, gettext("Certificate of origin and genetics"), new_x=XPos.LMARGIN, new_y=YPos.NEXT
+    sheet.multi_cell(
+        title_width,
+        11,
+        gettext("Certificate of origin and genetics"),
+        new_x=XPos.LMARGIN,
+        new_y=YPos.NEXT,
     )
     sheet.set_font(FAMILY, size=12)
     sheet.set_text_color(95, 102, 100)
     title = data.animal.uid + (f" · {data.animal.name}" if data.animal.name else "")
-    sheet.cell(0, 8, title, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    sheet.cell(title_width, 8, title, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    if logo:
+        sheet.set_y(max(sheet.get_y(), sheet.t_margin + 26 + 2))
 
     _heading(sheet, gettext("The animal"))
     _row(sheet, gettext("Species"), f"{local_text(data.species.name_i18n)} ({data.species.latin})")

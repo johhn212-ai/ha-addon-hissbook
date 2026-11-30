@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Price list") }}{% if brand.name %} · {{ brand.name }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="no-print page-head">
+  <div><h1>{{ _("Price list to print") }}</h1></div>
+  <div class="actions">
+    <button class="button" type="button" onclick="window.print()">{{ _("Print") }}</button>
+    <a class="button ghost" href="{{ path('shop_page') }}?tab=prices">{{ _("Back to the price list") }}</a>
+  </div>
+</div>
+
+<article class="pricelist">
+  <header class="pricelist-head">
+    {% if brand.has_logo %}<img class="print-logo" src="{{ logo_url(1200) }}" alt="{{ brand.name }}">{% endif %}
+    <div>
+      {% if brand.name %}<h2>{{ brand.name }}</h2>{% endif %}
+      {% if brand.tagline %}<p>{{ brand.tagline }}</p>{% endif %}
+      <p class="muted">{{ _("Feeders · price list of %(day)s", day=format_date(today, 'long')) }}</p>
+    </div>
+  </header>
+  {% if blocks %}
+  {% for block in blocks %}
+  <h3>{{ local_text(block.species.name_i18n) }}</h3>
+  <table class="table">
+    <thead><tr><th scope="col">{{ _("Prey size") }}</th><th scope="col">{{ _("Price each") }}</th></tr></thead>
+    <tbody>
+      {% for row in block.rows if row.price is not none %}
+      <tr><td>{{ local_text(row.item.name_i18n) }}</td><td class="uid">{{ format_money(row.price) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+  {% else %}
+  <p class="muted">{{ _("No size has a price yet. Set them in the price list first.") }}</p>
+  {% endif %}
+  {% if brand.contacts %}<footer class="pricelist-foot">{{ brand.contacts | join(' · ') }}</footer>{% endif %}
+</article>
+{% endblock %}

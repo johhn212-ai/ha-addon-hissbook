@@ -20,6 +20,7 @@ from app.ingress import CsrfMiddleware, IngressMiddleware
 from app.logging_setup import configure_logging
 from app.migrate import upgrade_to_head
 from app.routers import animals as animals_router
+from app.routers import breeder as breeder_router
 from app.routers import breeding as breeding_router
 from app.routers import cabinet_edit as cabinet_edit_router
 from app.routers import catalogue as catalogue_router
@@ -125,6 +126,7 @@ def create_app() -> FastAPI:
     application.include_router(codes_router.router)
     application.include_router(costs_router.router)
     application.include_router(shop_router.router)
+    application.include_router(breeder_router.router)
     application.include_router(data_router.router)
     application.include_router(places_router.router)
     application.include_router(circuits_router.router)

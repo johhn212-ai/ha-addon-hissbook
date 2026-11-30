@@ -24,6 +24,7 @@ GENETICS: Final[str] = "genetics"
 CATALOGUE: Final[str] = "catalogue"
 MONEY: Final[str] = "money"
 SHOP: Final[str] = "shop"
+BREEDER: Final[str] = "breeder"
 DATA: Final[str] = "data"
 LOOK: Final[str] = "look"
 NEW: Final[str] = "new"
@@ -44,6 +45,7 @@ _BY_FIRST_PART: Final[dict[str, str]] = {
     "catalogue": CATALOGUE,
     "costs": MONEY,
     "shop": SHOP,
+    "breeder": BREEDER,
     "data": DATA,
     "look": LOOK,
     "new": NEW,
@@ -89,6 +91,7 @@ def tab_for(section: str | None) -> str | None:
 
 __all__ = [
     "ANIMALS",
+    "BREEDER",
     "BREEDING",
     "CATALOGUE",
     "DATA",

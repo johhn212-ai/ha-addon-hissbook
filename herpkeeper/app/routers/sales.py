@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import animals as service
-from app import certificate, pedigree, sales
+from app import branding, certificate, pedigree, sales
 from app.db import get_db_session
 from app.i18n import gettext
 from app.models import Animal, Species
@@ -117,8 +117,9 @@ async def certificate_pdf(request: Request, session: SessionDep, animal_id: int)
         morph=compose_morph_name(carried, naming),
         carried=carried,
         lineage=pedigree.of(session, animal),
-        breeder=get_settings().breeder_name.strip(),
+        breeder=branding.brand_of(session).name.strip() or get_settings().breeder_name.strip(),
         issued=sales.local_today(),
+        brand=branding.brand_of(session),
     )
     try:
         document = certificate.render(data)

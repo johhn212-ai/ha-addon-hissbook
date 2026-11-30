@@ -344,6 +344,22 @@ A compartment's `kind` is one of `terrarium`, `rack`, `incubator`, `technical`, 
 
 The boxes of a rack are created for you, one per shelf and column, and each is named after the rack and its position — `R2-1A`, `R2-9D`. Entities are then attached wherever they belong: to a box, a shelf, a column, the whole rack, a compartment, the cabinet, a circuit or the room. A box reads whatever reaches it, most specific first, so one probe on a shelf serves every box on that shelf.
 
+## My breeding
+
+**My breeding** (in the menu) holds who keeps the collection: the name of the
+breeding, a line under it, phone, e-mail, website and town, and the logo. The
+logo is uploaded as a PNG, JPEG, WEBP or HEIC picture; with **Make the white
+round it clear** the plain white touching its edges becomes clear while white
+inside the drawing stays, and it is cropped to the drawing. It is kept in the
+database, so a backup and an export carry it.
+
+Once set, the logo replaces the add-on's mark at the top of the menu, and it is
+printed at the top right of the certificate of origin and the record card, on
+every label (animals, places, a cage's tag) and on the **Price list to print**
+in Shop. The name and contacts sign the certificate's and the record card's
+foot line and the end of an advert. Without a name here, the certificate uses
+the *breeder_name* option.
+
 ## Options
 
 | Option | Meaning |

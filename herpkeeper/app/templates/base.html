@@ -32,6 +32,7 @@
   [
     ("catalogue", path('catalogue_list'), _("Catalogue"), "catalogue"),
     ("money", path('costs_page'), _("Money"), "money"),
+    ("breeder", path('breeder_page'), _("My breeding"), "crown"),
     ("data", path('data_page'), _("Your data"), "data"),
     ("look", path('look_page'), _("Look"), "look"),
   ],
@@ -39,9 +40,13 @@
 {# How much waits behind Reminders and Upkeep; worked out once per page. #}
 {% set shell_badges = badges() if badges is defined else none %}
 <nav class="sidenav" aria-label="{{ _('Main menu') }}">
-  <a class="brand" href="{{ path('index') }}">
+  <a class="brand{% if brand.has_logo %} has-logo{% endif %}" href="{{ path('index') }}">
+    {% if brand.has_logo %}
+    <img class="brand-logo" src="{{ logo_url(320) }}" alt="{{ brand.name or 'HerpKeeper' }}">
+    {% else %}
     <span class="brand-mark">{{ icon("animals", 18) }}</span>
-    <span class="brand-name">HerpKeeper</span>
+    <span class="brand-name">{{ brand.name or 'HerpKeeper' }}</span>
+    {% endif %}
   </a>
   {% for group in shell_menu %}
   <ul class="sidenav-list">
@@ -69,9 +74,13 @@
     <a class="icon-button ha-home" href="{{ home_dashboard }}" target="_top" data-ha-home
        aria-label="{{ _('Back to the dashboard') }}" title="{{ _('Back to the dashboard') }}">{{ icon("dashboard") }}</a>
     {% endif %}
-    <a class="brand brand-compact" href="{{ path('index') }}">
+    <a class="brand brand-compact{% if brand.has_logo %} has-logo{% endif %}" href="{{ path('index') }}">
+      {% if brand.has_logo %}
+      <img class="brand-logo" src="{{ logo_url(160) }}" alt="{{ brand.name or 'HerpKeeper' }}">
+      {% else %}
       <span class="brand-mark">{{ icon("animals", 18) }}</span>
-      <span class="brand-name">HerpKeeper</span>
+      <span class="brand-name">{{ brand.name or 'HerpKeeper' }}</span>
+      {% endif %}
     </a>
     <form class="find" method="get" action="{{ path('find') }}" role="search" aria-label="{{ _('Find') }}">
       <label class="find-box">

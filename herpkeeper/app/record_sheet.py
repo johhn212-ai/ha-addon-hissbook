@@ -19,7 +19,7 @@ from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 from sqlalchemy.orm import Session
 
-from app import health, quarantine
+from app import branding, health, quarantine
 from app.certificate import (
     BOLD,
     FAMILY,
@@ -166,6 +166,9 @@ def render(session: Session, data: RecordData, folder: Path = FONT_DIR) -> bytes
     footer = gettext("Printed on %(day)s from HerpKeeper") % {
         "day": format_date(data.issued, "long")
     }
+    brand = branding.brand_of(session)
+    if brand.signature:
+        footer = f"{brand.signature} · {footer}"
     sheet = _Sheet(footer)
     sheet.set_margins(MARGIN_MM, MARGIN_MM, MARGIN_MM)
     sheet.set_auto_page_break(auto=True, margin=20)
@@ -174,13 +177,17 @@ def render(session: Session, data: RecordData, folder: Path = FONT_DIR) -> bytes
     sheet.set_title(f"{animal.uid} {gettext('Animal record')}")
     sheet.set_creator("HerpKeeper")
     sheet.add_page()
+    logo = branding.stamp_pdf(sheet, brand, height_mm=22)
+    title_width = sheet.w - sheet.l_margin - sheet.r_margin - (logo + 4 if logo else 0)
 
     sheet.set_font(FAMILY, "B", size=20)
     sheet.set_text_color(27, 34, 36)
-    sheet.cell(0, 11, gettext("Animal record"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    sheet.cell(title_width, 11, gettext("Animal record"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     sheet.set_font(FAMILY, size=12)
     sheet.set_text_color(95, 102, 100)
-    sheet.cell(0, 8, _name(animal), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    sheet.cell(title_width, 8, _name(animal), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    if logo:
+        sheet.set_y(max(sheet.get_y(), sheet.t_margin + 22 + 2))
 
     _heading(sheet, gettext("The animal"))
     _row(sheet, gettext("Species"), f"{local_text(species.name_i18n)} ({species.latin})")

@@ -171,6 +171,7 @@
       <div class="label-text">
         <span class="uid">{{ colony.name }}</span>
         <span class="label-name">{{ local_text(feeder.name_i18n) }}</span>
+        {% if brand.has_logo %}<img class="label-logo" src="{{ logo_url(160) }}" alt="">{% endif %}
       </div>
       <div class="tag-tools">
         <code class="tag-id">{{ tag_id }}</code>

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.111\n"
+"Project-Id-Version: HerpKeeper 0.0.112\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 21:13+0100\n"
+"POT-Creation-Date: 2026-11-30 21:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,12 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+msgid "That file is not a picture this can read. Send a PNG, JPEG, WEBP or HEIC."
+msgstr ""
+
+msgid "That picture is larger than 15 MB."
+msgstr ""
 
 msgid "unknown"
 msgstr ""
@@ -1740,6 +1746,9 @@ msgstr ""
 msgid "Money"
 msgstr ""
 
+msgid "My breeding"
+msgstr ""
+
 msgid "Your data"
 msgstr ""
 
@@ -2319,6 +2328,75 @@ msgstr ""
 msgid "No move is on record."
 msgstr ""
 
+msgid ""
+"Your name, contacts and logo. They are printed on the certificate of "
+"origin, the record card, the labels and the price list, and shown in the "
+"menu."
+msgstr ""
+
+msgid "The logo is saved."
+msgstr ""
+
+msgid "The logo is gone."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
+msgid "Logo on white"
+msgstr ""
+
+msgid "Logo on dark"
+msgstr ""
+
+msgid "No logo yet. Without one, the name is printed instead."
+msgstr ""
+
+msgid "Picture (PNG, JPEG, WEBP or HEIC)"
+msgstr ""
+
+msgid "Make the white round it clear"
+msgstr ""
+
+msgid "Upload the logo"
+msgstr ""
+
+msgid ""
+"The best is a PNG with a clear background, or a picture on plain white: "
+"the white touching its edges is made clear, white inside the drawing "
+"stays."
+msgstr ""
+
+msgid "Remove the logo"
+msgstr ""
+
+msgid "Name and contacts"
+msgstr ""
+
+msgid "Name of the breeding"
+msgstr ""
+
+msgid "Line under the name"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "E-mail"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Town"
+msgstr ""
+
+msgid "Printed as:"
+msgstr ""
+
 msgid "Clutch"
 msgstr ""
 
@@ -2550,9 +2628,6 @@ msgid "Feeder animals"
 msgstr ""
 
 msgid "Written down."
-msgstr ""
-
-msgid "Saved."
 msgstr ""
 
 msgid "Change"
@@ -6943,6 +7018,9 @@ msgstr ""
 msgid "Sell feeders at your prices, and what was sold"
 msgstr ""
 
+msgid "Your name, contacts and logo for every document"
+msgstr ""
+
 msgid "What is due and your own reminders"
 msgstr ""
 
@@ -7104,6 +7182,9 @@ msgstr ""
 msgid "Save the price list"
 msgstr ""
 
+msgid "Price list to print"
+msgstr ""
+
 msgid "A price a piece. Leave a size empty to have no price for it."
 msgstr ""
 
@@ -7114,6 +7195,16 @@ msgid "Nothing is sold yet."
 msgstr ""
 
 msgid "Animals sold"
+msgstr ""
+
+msgid "Back to the price list"
+msgstr ""
+
+#, python-format
+msgid "Feeders · price list of %(day)s"
+msgstr ""
+
+msgid "No size has a price yet. Set them in the price list first."
 msgstr ""
 
 #, python-format

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.113
+
+- **Můj chov** (v menu): název chovu, podtitul, telefon, e-mail, web, obec a **logo**. Nahrání PNG/JPEG/WEBP/HEIC, volitelné odstranění bílého pozadí (od okrajů, bílá uvnitř kresby zůstane), oříznutí; logo je uložené v databázi (jde i do zálohy a exportu).
+- Logo v menu místo značky HerpKeeperu, vpravo nahoře na potvrzení o původu a kartě zvířete (PDF), na štítcích zvířat, míst i klecí; název a kontakty v patičce PDF a na konci inzerátu.
+- Prodej → Ceník: **Ceník k tisku** s logem, názvem a kontakty.
+- Migrace 0035 (`breeder_profile`).
+
 ## 0.0.112
 
 - Prodej: nová záložka **Zvířata** – celý prodej zvířat na jednom místě. Zvířata na prodej a rezervovaná s tlačítkem *Zapsat prodej* (cena, kupec, den), rezervace se zálohou, změna požadované ceny a místa nabídky, stažení z prodeje, zrušení rezervace. Pod tím *Nabídnout k prodeji* – zaškrtnutí více zvířat najednou (mláďata první), každé s vlastní cenou.

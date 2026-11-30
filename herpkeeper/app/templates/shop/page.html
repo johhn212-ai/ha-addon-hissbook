@@ -256,6 +256,7 @@
   </section>
   {% endfor %}
   <button class="button" type="submit">{{ _("Save the price list") }}</button>
+  <a class="button ghost" href="{{ path('shop_pricelist') }}" target="_blank" rel="noopener">{{ _("Price list to print") }}</a>
   <p class="muted small">{{ _("A price a piece. Leave a size empty to have no price for it.") }}</p>
 </form>
 {% endif %}
