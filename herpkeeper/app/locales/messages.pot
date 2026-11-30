@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.100\n"
+"Project-Id-Version: HerpKeeper 0.0.101\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
+"POT-Creation-Date: 2026-11-30 17:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -204,8 +204,44 @@ msgid "The mix holds only {count} by the records."
 msgstr ""
 
 msgid ""
-"Something has already been written against this colony, so it can only be"
-" closed."
+"Records are kept against this colony. Confirm the removal in its dialog, "
+"or close the colony instead."
+msgstr ""
+
+msgid "Write a whole number from 0 to 10000."
+msgstr ""
+
+msgid "Write at least one adult, or a note why the group is empty."
+msgstr ""
+
+msgid "Pick a day, not after today."
+msgstr ""
+
+msgid "Write a whole number other than 0."
+msgstr ""
+
+msgid "Write an amount, like 395 or 89.50."
+msgstr ""
+
+msgid "Write how many were born, at least 1."
+msgstr ""
+
+msgid ""
+"The litter does not have that many left. Lower the number or pick no "
+"litter."
+msgstr ""
+
+msgid ""
+"This was written by a feed. Change or remove the feed on the animal's "
+"card."
+msgstr ""
+
+msgid ""
+"Animals of this litter were fed. Remove those feeds first, or correct the"
+" litter instead."
+msgstr ""
+
+msgid "Kept back for breeding"
 msgstr ""
 
 msgid "Enter a number."
@@ -3958,13 +3994,66 @@ msgstr ""
 msgid "Change this colony"
 msgstr ""
 
-msgid "Take this colony away for good?"
+msgid "Remove the colony"
 msgstr ""
 
-msgid "Take it away"
+msgid "The breeding group is written down."
 msgstr ""
 
-msgid "With records kept, a colony can only be closed."
+msgid "The litter is corrected."
+msgstr ""
+
+msgid "The litter is gone."
+msgstr ""
+
+msgid "The record is corrected."
+msgstr ""
+
+msgid "The record is gone; the stock is counted without it."
+msgstr ""
+
+#, python-format
+msgid "Remove %(name)s for good?"
+msgstr ""
+
+msgid "Nothing has been written against it yet."
+msgstr ""
+
+#, python-format
+msgid "%(count)s litter goes with it."
+msgid_plural "%(count)s litters go with it."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"%(count)s stock record goes with it, so the stock no longer counts what "
+"it held."
+msgid_plural ""
+"%(count)s stock records go with it, so the stock no longer counts what it"
+" held."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The breeding group and its history go with it."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(count)s feed taken from it stays on the animal's card; only what it "
+"took from the stock goes."
+msgid_plural ""
+"%(count)s feeds taken from it stay on the animals' cards; only what they "
+"took from the stock goes."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"To keep the history, close the colony instead (Change this colony → not "
+"in use)."
+msgstr ""
+
+msgid "Remove for good"
 msgstr ""
 
 msgid "Counted across every colony of this species."
@@ -3983,6 +4072,110 @@ msgstr ""
 msgid "Covered by the mix"
 msgstr ""
 
+msgid "Breeding adults"
+msgstr ""
+
+msgid ""
+"The adults that breed here. They are not stock and are never offered as "
+"food."
+msgstr ""
+
+msgid "males"
+msgstr ""
+
+msgid "females"
+msgstr ""
+
+msgid "not sexed"
+msgstr ""
+
+#, python-format
+msgid "since %(day)s"
+msgstr ""
+
+msgid "Litters in a year"
+msgstr ""
+
+msgid "young"
+msgstr ""
+
+msgid "Young per litter"
+msgstr ""
+
+msgid "Last 3 months"
+msgstr ""
+
+msgid "Young per female a month"
+msgstr ""
+
+msgid "Last litter"
+msgstr ""
+
+msgid "Write a change of the group"
+msgstr ""
+
+msgid "Write the breeding group down"
+msgstr ""
+
+msgid "Males"
+msgstr ""
+
+msgid "Females"
+msgstr ""
+
+msgid "Not sexed"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Kept back from a litter"
+msgstr ""
+
+msgid "no – bought or brought in"
+msgstr ""
+
+#, python-format
+msgid "%(left)s left"
+msgstr ""
+
+msgid "male swapped, two females kept back…"
+msgstr ""
+
+msgid "Write the group down"
+msgstr ""
+
+msgid ""
+"Write the whole group as it is from that day. Adults kept back from a "
+"litter are taken out of its stock."
+msgstr ""
+
+#, python-format
+msgid "History of the group (%(count)s)"
+msgid_plural "History of the group (%(count)s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "from a litter"
+msgstr ""
+
+msgid ""
+"Remove this entry of the group? Adults taken out of a litter are not "
+"given back."
+msgstr ""
+
+msgid "Remove the entry"
+msgstr ""
+
+msgid "Change the notes"
+msgstr ""
+
+msgid "Write notes"
+msgstr ""
+
+msgid "bedding, food, how often cleaned, where the breeders came from…"
+msgstr ""
+
 msgid "Litters"
 msgstr ""
 
@@ -3998,6 +4191,9 @@ msgstr ""
 msgid "Left of it"
 msgstr ""
 
+msgid "Correct"
+msgstr ""
+
 msgid "no size matches this age"
 msgstr ""
 
@@ -4005,8 +4201,23 @@ msgstr ""
 msgid "of %(born)s"
 msgstr ""
 
+msgid "Correct the litter"
+msgstr ""
+
+msgid "Remove this litter, with the counts and losses written against it?"
+msgstr ""
+
+msgid "Remove the litter"
+msgstr ""
+
 msgid "Nothing has been born here yet, or every litter is used up."
 msgstr ""
+
+#, python-format
+msgid "Used-up litters (%(count)s)"
+msgid_plural "Used-up litters (%(count)s)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Write the litter down"
 msgstr ""
@@ -4105,6 +4316,24 @@ msgstr ""
 
 #, python-format
 msgid "%(price)s each"
+msgstr ""
+
+msgid "written by a feed – change it on the animal"
+msgstr ""
+
+msgid "Correct the record"
+msgstr ""
+
+msgid "Difference (+ or −)"
+msgstr ""
+
+msgid "A sorting out of the mix is two records; it can only be removed whole."
+msgstr ""
+
+msgid "Remove this record? The stock is counted without it."
+msgstr ""
+
+msgid "Remove the record"
 msgstr ""
 
 msgid "Nothing has been written against this colony yet."
@@ -5690,10 +5919,6 @@ msgid "Pick a day that is not in the future."
 msgstr ""
 
 #, python-format
-msgid "since %(day)s"
-msgstr ""
-
-#, python-format
 msgid "%(count)s day past the planned end"
 msgid_plural "%(count)s days past the planned end"
 msgstr[0] ""
@@ -5710,9 +5935,6 @@ msgid "Ended on"
 msgstr ""
 
 msgid "End the quarantine"
-msgstr ""
-
-msgid "From"
 msgstr ""
 
 msgid "For how many days"
@@ -6878,9 +7100,6 @@ msgstr ""
 
 #, python-format
 msgid "The animal %(uid)s stays; it only loses the link to this plan."
-msgstr ""
-
-msgid "Remove for good"
 msgstr ""
 
 msgid "Animals to get"

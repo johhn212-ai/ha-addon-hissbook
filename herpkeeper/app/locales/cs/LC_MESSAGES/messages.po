@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
+"POT-Creation-Date: 2026-11-30 17:03+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -207,9 +207,47 @@ msgid "The mix holds only {count} by the records."
 msgstr "V mixu je podle záznamů jen {count} ks."
 
 msgid ""
-"Something has already been written against this colony, so it can only be"
-" closed."
-msgstr "Proti této kolonii už je něco zapsané, takže ji jde jen ukončit."
+"Records are kept against this colony. Confirm the removal in its dialog, "
+"or close the colony instead."
+msgstr ""
+"K této kolonii jsou zapsané záznamy. Potvrď smazání v dialogu, nebo "
+"kolonii raději uzavři."
+
+msgid "Write a whole number from 0 to 10000."
+msgstr "Napiš celé číslo od 0 do 10000."
+
+msgid "Write at least one adult, or a note why the group is empty."
+msgstr "Zapiš aspoň jednoho dospělce, nebo poznámku, proč je skupina prázdná."
+
+msgid "Pick a day, not after today."
+msgstr "Vyber den, nejpozději dnešek."
+
+msgid "Write a whole number other than 0."
+msgstr "Napiš celé číslo různé od 0."
+
+msgid "Write an amount, like 395 or 89.50."
+msgstr "Napiš částku, třeba 395 nebo 89,50."
+
+msgid "Write how many were born, at least 1."
+msgstr "Napiš, kolik se jich narodilo, aspoň 1."
+
+msgid ""
+"The litter does not have that many left. Lower the number or pick no "
+"litter."
+msgstr "Ve vrhu jich tolik nezbývá. Sniž počet, nebo vrh nevybírej."
+
+msgid ""
+"This was written by a feed. Change or remove the feed on the animal's "
+"card."
+msgstr "Tohle zapsalo krmení. Uprav nebo smaž krmení na kartě zvířete."
+
+msgid ""
+"Animals of this litter were fed. Remove those feeds first, or correct the"
+" litter instead."
+msgstr "Z tohoto vrhu se krmilo. Nejdřív smaž ta krmení, nebo vrh jen oprav."
+
+msgid "Kept back for breeding"
+msgstr "Ponecháno do chovu"
 
 msgid "Enter a number."
 msgstr "Zadej číslo."
@@ -4208,14 +4246,82 @@ msgstr "chováno od %(when)s"
 msgid "Change this colony"
 msgstr "Upravit kolonii"
 
-msgid "Take this colony away for good?"
-msgstr "Opravdu kolonii nenávratně smazat?"
-
-msgid "Take it away"
+msgid "Remove the colony"
 msgstr "Smazat kolonii"
 
-msgid "With records kept, a colony can only be closed."
-msgstr "Se zápisy jde kolonii jen ukončit."
+msgid "The breeding group is written down."
+msgstr "Chovná sestava je zapsaná."
+
+msgid "The litter is corrected."
+msgstr "Vrh je opravený."
+
+msgid "The litter is gone."
+msgstr "Vrh je smazaný."
+
+msgid "The record is corrected."
+msgstr "Záznam je opravený."
+
+msgid "The record is gone; the stock is counted without it."
+msgstr "Záznam je smazaný; zásoba se počítá bez něj."
+
+#, python-format
+msgid "Remove %(name)s for good?"
+msgstr "Smazat %(name)s natrvalo?"
+
+msgid "Nothing has been written against it yet."
+msgstr "Zatím k ní není nic zapsané."
+
+#, python-format
+msgid "%(count)s litter goes with it."
+msgid_plural "%(count)s litters go with it."
+msgstr[0] "Smaže se s ní %(count)s vrh."
+msgstr[1] "Smažou se s ní %(count)s vrhy."
+msgstr[2] "Smaže se s ní %(count)s vrhů."
+
+#, python-format
+msgid ""
+"%(count)s stock record goes with it, so the stock no longer counts what "
+"it held."
+msgid_plural ""
+"%(count)s stock records go with it, so the stock no longer counts what it"
+" held."
+msgstr[0] ""
+"Smaže se s ní %(count)s záznam zásoby, takže zásoba přestane počítat, co "
+"v ní bylo."
+msgstr[1] ""
+"Smažou se s ní %(count)s záznamy zásoby, takže zásoba přestane počítat, "
+"co v ní bylo."
+msgstr[2] ""
+"Smaže se s ní %(count)s záznamů zásoby, takže zásoba přestane počítat, co"
+" v ní bylo."
+
+msgid "The breeding group and its history go with it."
+msgstr "Smaže se i chovná sestava a její historie."
+
+#, python-format
+msgid ""
+"%(count)s feed taken from it stays on the animal's card; only what it "
+"took from the stock goes."
+msgid_plural ""
+"%(count)s feeds taken from it stay on the animals' cards; only what they "
+"took from the stock goes."
+msgstr[0] "%(count)s krmení z ní zůstane na kartě zvířete; zmizí jen odpis ze zásoby."
+msgstr[1] ""
+"%(count)s krmení z ní zůstanou na kartách zvířat; zmizí jen odpisy ze "
+"zásoby."
+msgstr[2] ""
+"%(count)s krmení z ní zůstane na kartách zvířat; zmizí jen odpisy ze "
+"zásoby."
+
+msgid ""
+"To keep the history, close the colony instead (Change this colony → not "
+"in use)."
+msgstr ""
+"Pokud chceš historii zachovat, kolonii raději uzavři (Upravit kolonii → "
+"nepoužívá se)."
+
+msgid "Remove for good"
+msgstr "Smazat natrvalo"
 
 msgid "Counted across every colony of this species."
 msgstr "Sečteno přes všechny kolonie tohoto druhu."
@@ -4233,6 +4339,113 @@ msgstr "Pod prahem, ale mix chybějící kusy pokryje."
 msgid "Covered by the mix"
 msgstr "Kryje mix"
 
+msgid "Breeding adults"
+msgstr "Chovní dospělci"
+
+msgid ""
+"The adults that breed here. They are not stock and are never offered as "
+"food."
+msgstr "Dospělci, kteří tu množí. Nejsou zásoba a nikdy se nenabízejí jako krmivo."
+
+msgid "males"
+msgstr "samci"
+
+msgid "females"
+msgstr "samice"
+
+msgid "not sexed"
+msgstr "neurčeno"
+
+#, python-format
+msgid "since %(day)s"
+msgstr "od %(day)s"
+
+msgid "Litters in a year"
+msgstr "Vrhů za rok"
+
+msgid "young"
+msgstr "mláďat"
+
+msgid "Young per litter"
+msgstr "Mláďat na vrh"
+
+msgid "Last 3 months"
+msgstr "Poslední 3 měsíce"
+
+msgid "Young per female a month"
+msgstr "Mláďat na samici za měsíc"
+
+msgid "Last litter"
+msgstr "Poslední vrh"
+
+msgid "Write a change of the group"
+msgstr "Zapsat změnu sestavy"
+
+msgid "Write the breeding group down"
+msgstr "Zapsat chovnou sestavu"
+
+msgid "Males"
+msgstr "Samci"
+
+msgid "Females"
+msgstr "Samice"
+
+msgid "Not sexed"
+msgstr "Neurčeno"
+
+msgid "From"
+msgstr "Od"
+
+msgid "Kept back from a litter"
+msgstr "Ponecháno z vrhu"
+
+msgid "no – bought or brought in"
+msgstr "ne – koupeno nebo přivezeno"
+
+#, python-format
+msgid "%(left)s left"
+msgstr "zbývá %(left)s"
+
+msgid "male swapped, two females kept back…"
+msgstr "výměna samce, dvě samice ponechány…"
+
+msgid "Write the group down"
+msgstr "Zapsat sestavu"
+
+msgid ""
+"Write the whole group as it is from that day. Adults kept back from a "
+"litter are taken out of its stock."
+msgstr ""
+"Zapiš celou sestavu, jak je od toho dne. Dospělci ponechaní z vrhu se z "
+"něj odečtou."
+
+#, python-format
+msgid "History of the group (%(count)s)"
+msgid_plural "History of the group (%(count)s)"
+msgstr[0] "Historie sestavy (%(count)s)"
+msgstr[1] "Historie sestavy (%(count)s)"
+msgstr[2] "Historie sestavy (%(count)s)"
+
+msgid "from a litter"
+msgstr "z vrhu"
+
+msgid ""
+"Remove this entry of the group? Adults taken out of a litter are not "
+"given back."
+msgstr "Smazat tento záznam sestavy? Dospělci odečtení z vrhu se do něj nevrátí."
+
+msgid "Remove the entry"
+msgstr "Smazat záznam"
+
+msgid "Change the notes"
+msgstr "Upravit poznámky"
+
+msgid "Write notes"
+msgstr "Napsat poznámky"
+
+msgid "bedding, food, how often cleaned, where the breeders came from…"
+msgstr "podestýlka, krmení, jak často se čistí, odkud jsou chovní…"
+
 msgid "Litters"
 msgstr "Vrhy"
 
@@ -4248,6 +4461,9 @@ msgstr "Velikost dnes"
 msgid "Left of it"
 msgstr "Zbývá"
 
+msgid "Correct"
+msgstr "Opravit"
+
 msgid "no size matches this age"
 msgstr "tomuto věku neodpovídá žádná velikost"
 
@@ -4255,8 +4471,24 @@ msgstr "tomuto věku neodpovídá žádná velikost"
 msgid "of %(born)s"
 msgstr "z %(born)s"
 
+msgid "Correct the litter"
+msgstr "Opravit vrh"
+
+msgid "Remove this litter, with the counts and losses written against it?"
+msgstr "Smazat tento vrh i se sčítáními a úhyny, které k němu patří?"
+
+msgid "Remove the litter"
+msgstr "Smazat vrh"
+
 msgid "Nothing has been born here yet, or every litter is used up."
 msgstr "Tady se ještě nic nenarodilo, nebo je každý vrh vyčerpaný."
+
+#, python-format
+msgid "Used-up litters (%(count)s)"
+msgid_plural "Used-up litters (%(count)s)"
+msgstr[0] "Spotřebované vrhy (%(count)s)"
+msgstr[1] "Spotřebované vrhy (%(count)s)"
+msgstr[2] "Spotřebované vrhy (%(count)s)"
 
 msgid "Write the litter down"
 msgstr "Zapsat vrh"
@@ -4359,6 +4591,24 @@ msgstr "%(count)s l"
 #, python-format
 msgid "%(price)s each"
 msgstr "%(price)s/ks"
+
+msgid "written by a feed – change it on the animal"
+msgstr "zapsalo krmení – uprav ho u zvířete"
+
+msgid "Correct the record"
+msgstr "Opravit záznam"
+
+msgid "Difference (+ or −)"
+msgstr "Rozdíl (+ nebo −)"
+
+msgid "A sorting out of the mix is two records; it can only be removed whole."
+msgstr "Roztřídění směsi jsou dva záznamy; jde smazat jen celé."
+
+msgid "Remove this record? The stock is counted without it."
+msgstr "Smazat tento záznam? Zásoba se přepočítá bez něj."
+
+msgid "Remove the record"
+msgstr "Smazat záznam"
 
 msgid "Nothing has been written against this colony yet."
 msgstr "K této kolonii se ještě nic nezapsalo."
@@ -6063,10 +6313,6 @@ msgid "Pick a day that is not in the future."
 msgstr "Vyber den, který není v budoucnu."
 
 #, python-format
-msgid "since %(day)s"
-msgstr "od %(day)s"
-
-#, python-format
 msgid "%(count)s day past the planned end"
 msgid_plural "%(count)s days past the planned end"
 msgstr[0] "%(count)s den po plánovaném konci"
@@ -6085,9 +6331,6 @@ msgstr "Skončila"
 
 msgid "End the quarantine"
 msgstr "Ukončit karanténu"
-
-msgid "From"
-msgstr "Od"
 
 msgid "For how many days"
 msgstr "Na kolik dní"
@@ -7317,9 +7560,6 @@ msgstr "Jeho nabídky zůstanou v Nabídkách, už bez plánu."
 #, python-format
 msgid "The animal %(uid)s stays; it only loses the link to this plan."
 msgstr "Zvíře %(uid)s zůstane, jen přijde o odkaz na tento plán."
-
-msgid "Remove for good"
-msgstr "Smazat natrvalo"
 
 msgid "Animals to get"
 msgstr "Zvířata"

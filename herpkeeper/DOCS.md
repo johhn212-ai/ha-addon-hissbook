@@ -467,6 +467,28 @@ The **Sale** panel on an animal's card takes a sale one step at a time. **Offer 
 
 **Feeders** shows a card per feeder species a colony keeps — the rest are in the catalogue — with a bar for every size. The bars of one species share a scale, so a glance down them compares the sizes; a mark on a bar is where you asked to be warned, and a size below it turns amber (red when the records count to less than nothing). The thresholds themselves are under **Change when to warn** on each card.
 
+### Breeding adults, notes and corrections
+
+A rodent breeding colony and a roach bin have **Breeding adults**: males,
+females and adults not sexed, written as the group stands from a day on
+(`1.4.0`), with its history. They are not stock and are never offered as
+food. Adults kept back from a litter are taken out of that litter's stock when
+the litter is picked. The card shows the litters and young of the last year
+and three months, young per litter and per female a month. Every colony has
+**Notes**.
+
+A litter is corrected (day, number born, note) or removed with the counts and
+losses written against it, behind ✎ in its row; used-up litters are listed
+apart. A record in the colony's history – a purchase, a harvest, a count, a
+loss – is corrected (how many, day, price, supplier, note) or removed the same
+way, and the stock is counted again without it. A record written by a feed is
+changed on the animal's card; a sorting out of the mix is removed whole.
+
+**Remove the colony** asks first and names what goes with it: the litters, the
+stock records, the breeding adults. Feeds taken from it stay on the animals'
+cards; only what they took out of the stock goes. To keep the history, close
+the colony instead.
+
 ## Feed plan
 
 *Feeders → Feed plan for two weeks* works out what the rodent eaters will need over the next fourteen days and whether your litters cover it.

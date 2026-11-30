@@ -1763,6 +1763,32 @@ class Colony(SyncIdentity, Base):
     name: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
     founded_at: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class ColonyBreeders(SyncIdentity, Base):
+    """The breeding group of a colony from a day on: males, females, unsexed adults.
+
+    Dated entries, the newest of which is the group today. The adults are not
+    stock: nobody feeds the breeding male to a snake by mistake because the
+    stock screen counted him.
+    """
+
+    __tablename__ = "colony_breeders"
+    __table_args__ = (
+        CheckConstraint(
+            "males >= 0 AND females >= 0 AND unsexed >= 0", name="ck_colony_breeders_counts"
+        ),
+    )
+
+    colony_id: Mapped[int] = mapped_column(ForeignKey("colony.id"), nullable=False, index=True)
+    day: Mapped[DateValue] = mapped_column(Date, nullable=False)
+    males: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    females: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    unsexed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # The litter the new adults were kept back from, when they were.
+    litter_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class Litter(SyncIdentity, Base):
@@ -1836,6 +1862,7 @@ __all__ = [
     "ClimateTarget",
     "Clutch",
     "Colony",
+    "ColonyBreeders",
     "Compartment",
     "Document",
     "Enclosure",

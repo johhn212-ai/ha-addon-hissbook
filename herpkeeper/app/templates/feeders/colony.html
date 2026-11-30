@@ -23,17 +23,43 @@
   </div>
   <div class="actions">
     <a class="button ghost" href="{{ path('feeders_colony_edit', colony_id=colony.id) }}">{{ _("Change this colony") }}</a>
-    {% if can_delete %}
-    <form method="post" action="{{ path('feeders_colony_delete', colony_id=colony.id) }}"
-          onsubmit='return confirm({{ _("Take this colony away for good?") | tojson }})'>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <button class="button ghost danger" type="submit">{{ _("Take it away") }}</button>
-    </form>
-    {% else %}
-    <span class="muted">{{ _("With records kept, a colony can only be closed.") }}</span>
-    {% endif %}
+    <button class="button ghost danger" type="button" data-dialog="dialog-colony-delete">{{ _("Remove the colony") }}</button>
   </div>
 </div>
+
+{% if notice %}
+<div class="inline-error ok" role="status"><span>
+  {%- if notice == 'group' %}{{ _("The breeding group is written down.") }}
+  {%- elif notice == 'litter_saved' %}{{ _("The litter is corrected.") }}
+  {%- elif notice == 'litter_removed' %}{{ _("The litter is gone.") }}
+  {%- elif notice == 'record_saved' %}{{ _("The record is corrected.") }}
+  {%- elif notice == 'record_removed' %}{{ _("The record is gone; the stock is counted without it.") }}
+  {%- elif notice == 'notes' %}{{ _("Saved.") }}{% endif -%}
+</span></div>
+{% endif %}
+
+<dialog class="plan-dialog" id="dialog-colony-delete" aria-labelledby="dialog-colony-delete-title">
+  <form method="post" action="{{ path('feeders_colony_delete', colony_id=colony.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="confirm" value="1">
+    <h2 id="dialog-colony-delete-title">{{ _("Remove %(name)s for good?", name=colony.name) }}</h2>
+    {% if footprint.empty %}
+    <p>{{ _("Nothing has been written against it yet.") }}</p>
+    {% else %}
+    <ul class="plan-will">
+      {% if footprint.litters %}<li>{% trans count=footprint.litters %}{{ count }} litter goes with it.{% pluralize %}{{ count }} litters go with it.{% endtrans %}</li>{% endif %}
+      {% if footprint.records %}<li>{% trans count=footprint.records %}{{ count }} stock record goes with it, so the stock no longer counts what it held.{% pluralize %}{{ count }} stock records go with it, so the stock no longer counts what it held.{% endtrans %}</li>{% endif %}
+      {% if footprint.group %}<li>{{ _("The breeding group and its history go with it.") }}</li>{% endif %}
+      {% if footprint.feeds %}<li>{% trans count=footprint.feeds %}{{ count }} feed taken from it stays on the animal's card; only what it took from the stock goes.{% pluralize %}{{ count }} feeds taken from it stay on the animals' cards; only what they took from the stock goes.{% endtrans %}</li>{% endif %}
+    </ul>
+    <p class="muted small">{{ _("To keep the history, close the colony instead (Change this colony → not in use).") }}</p>
+    {% endif %}
+    <div class="form-actions">
+      <button class="button danger" type="submit">{{ _("Remove for good") }}</button>
+      <button class="button ghost" type="button" data-dialog-close>{{ _("Cancel") }}</button>
+    </div>
+  </form>
+</dialog>
 
 {% if errors %}
 <div class="inline-error" role="alert">
@@ -70,24 +96,101 @@
   </table>
 </section>
 
+{% if colony.kind.value in ('rodent_breeding', 'roach') %}
+<section class="panel" id="group">
+  <div class="panel-head">
+    <h2>{{ _("Breeding adults") }}</h2>
+    <span class="muted">{{ _("The adults that breed here. They are not stock and are never offered as food.") }}</span>
+  </div>
+  <div class="group-figures">
+    <div class="group-figure"><span class="group-count">{{ group.males }}</span><span class="muted small">{{ _("males") }}</span></div>
+    <div class="group-figure"><span class="group-count">{{ group.females }}</span><span class="muted small">{{ _("females") }}</span></div>
+    <div class="group-figure"><span class="group-count">{{ group.unsexed }}</span><span class="muted small">{{ _("not sexed") }}</span></div>
+    {% if group.current %}<div class="group-figure is-since"><span class="uid">{{ group.notation }}</span><span class="muted small">{{ _("since %(day)s", day=format_date(group.current.day, 'medium')) }}</span></div>{% endif %}
+  </div>
+  {% if breeding and breeding.litters_year %}
+  <dl class="plan-facts group-stats">
+    <div><dt>{{ _("Litters in a year") }}</dt><dd>{{ breeding.litters_year }} · {{ breeding.born_year }} {{ _("young") }}</dd></div>
+    <div><dt>{{ _("Young per litter") }}</dt><dd>{{ format_decimal(breeding.average) }}</dd></div>
+    <div><dt>{{ _("Last 3 months") }}</dt><dd>{{ breeding.litters_recent }} · {{ breeding.born_recent }} {{ _("young") }}</dd></div>
+    {% if breeding.per_female_month is not none %}<div><dt>{{ _("Young per female a month") }}</dt><dd>{{ format_decimal(breeding.per_female_month) }}</dd></div>{% endif %}
+    {% if breeding.last_born %}<div><dt>{{ _("Last litter") }}</dt><dd>{{ format_date(breeding.last_born, 'medium') }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  <details class="more"{% if not group.current or failed_form == 'group' %} open{% endif %}>
+    <summary>{% if group.current %}{{ _("Write a change of the group") }}{% else %}{{ _("Write the breeding group down") }}{% endif %}</summary>
+    <form class="form grid" method="post" action="{{ path('feeders_breeders_set', colony_id=colony.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field-row"><span>{{ _("Males") }}</span><input class="field narrow" type="number" name="males" min="0" max="10000" step="1" value="{{ group.males }}" inputmode="numeric">{{ feeders.field_error(errors, failed_form, 'group', 'males') }}</label>
+      <label class="field-row"><span>{{ _("Females") }}</span><input class="field narrow" type="number" name="females" min="0" max="10000" step="1" value="{{ group.females }}" inputmode="numeric">{{ feeders.field_error(errors, failed_form, 'group', 'females') }}</label>
+      <label class="field-row"><span>{{ _("Not sexed") }}</span><input class="field narrow" type="number" name="unsexed" min="0" max="10000" step="1" value="{{ group.unsexed }}" inputmode="numeric">{{ feeders.field_error(errors, failed_form, 'group', 'unsexed') }}</label>
+      <label class="field-row"><span>{{ _("From") }}</span><input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">{{ feeders.field_error(errors, failed_form, 'group', 'day') }}</label>
+      {% if litters %}
+      <label class="field-row"><span>{{ _("Kept back from a litter") }}</span>
+        <select class="field" name="litter_id">
+          <option value="">{{ _("no – bought or brought in") }}</option>
+          {% for entry in litters %}<option value="{{ entry.litter.id }}">{{ format_date(entry.litter.born_date, 'short') }} · {{ _("%(left)s left", left=entry.remaining) }}</option>{% endfor %}
+        </select>{{ feeders.field_error(errors, failed_form, 'group', 'litter_id') }}</label>
+      {% endif %}
+      <label class="field-row"><span>{{ _("Note") }}</span><input class="field grow" type="text" name="note" maxlength="500" placeholder="{{ _('male swapped, two females kept back…') }}"></label>
+      <button class="button add" type="submit">{{ _("Write the group down") }}</button>
+    </form>
+    <p class="muted small">{{ _("Write the whole group as it is from that day. Adults kept back from a litter are taken out of its stock.") }}</p>
+  </details>
+  {% if group.history | length > 0 %}
+  <details class="more">
+    <summary>{% trans count=group.history|length %}History of the group ({{ count }}){% pluralize %}History of the group ({{ count }}){% endtrans %}</summary>
+    <ul class="timeline full">
+      {% for entry in group.history %}
+      <li>
+        <span class="when">{{ format_date(entry.day, 'medium') }}</span>
+        <span class="what"><span class="uid">{{ entry.males }}.{{ entry.females }}.{{ entry.unsexed }}</span>{% if entry.litter_id %} <span class="chip small">{{ _("from a litter") }}</span>{% endif %}</span>
+        {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
+        <form class="log-remove" method="post" action="{{ path('feeders_breeders_delete', colony_id=colony.id, entry_id=entry.id) }}"
+              onsubmit='return confirm({{ _("Remove this entry of the group? Adults taken out of a litter are not given back.") | tojson }})'>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link-button" type="submit" aria-label="{{ _('Remove the entry') }}">×</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="panel" id="notes">
+  <div class="panel-head"><h2>{{ _("Notes") }}</h2></div>
+  {% if colony.notes %}<p class="prose">{{ colony.notes }}</p>{% endif %}
+  <details class="more"{% if not colony.notes %} open{% endif %}>
+    <summary>{% if colony.notes %}{{ _("Change the notes") }}{% else %}{{ _("Write notes") }}{% endif %}</summary>
+    <form class="form" method="post" action="{{ path('feeders_colony_notes', colony_id=colony.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <textarea class="field" name="notes" rows="3" maxlength="4000" placeholder="{{ _('bedding, food, how often cleaned, where the breeders came from…') }}">{{ colony.notes or '' }}</textarea>
+      <button class="button ghost" type="submit">{{ _("Save") }}</button>
+    </form>
+  </details>
+</section>
+
 {% if feeder.kind.value == 'rodent' %}
-<section class="panel">
+<section class="panel" id="litters">
   <div class="panel-head">
     <h2>{{ _("Litters") }}</h2>
     <span class="muted">{{ _("A litter moves into the next size on its own, by its age.") }}</span>
   </div>
-  {% if litters %}
-  <table class="table">
+  {% macro litter_table(entries) %}
+  <table class="table litter-table">
     <thead>
       <tr>
         <th scope="col">{{ _("Born") }}</th>
         <th scope="col">{{ _("Age") }}</th>
         <th scope="col">{{ _("Size today") }}</th>
         <th scope="col">{{ _("Left of it") }}</th>
+        <th scope="col"><span class="sr-only">{{ _("Correct") }}</span></th>
       </tr>
     </thead>
     <tbody>
-      {% for entry in litters %}
+      {% for entry in entries %}
       <tr>
         <td>
           {{ format_date(entry.litter.born_date, 'medium') }}
@@ -103,12 +206,39 @@
           {% if entry.negative %}<span class="chip small warn-high">{{ _("Less than nothing") }}</span>{% endif %}
           <span class="muted">{{ _("of %(born)s", born=entry.litter.count_born) }}</span>
         </td>
+        <td class="row-actions">
+          <details class="row-edit">
+            <summary class="link-button" aria-label="{{ _('Correct the litter') }}">✎</summary>
+            <form class="form grid" method="post" action="{{ path('feeders_litter_edit', colony_id=colony.id, litter_id=entry.litter.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <label class="field-row"><span>{{ _("Born") }}</span><input class="field" type="date" name="born_date" value="{{ entry.litter.born_date.isoformat() }}" max="{{ today.isoformat() }}" required></label>
+              <label class="field-row"><span>{{ _("How many") }}</span><input class="field narrow" type="number" name="count_born" min="1" step="1" value="{{ entry.litter.count_born }}" required></label>
+              <label class="field-row"><span>{{ _("Note") }}</span><input class="field grow" type="text" name="note" maxlength="500" value="{{ entry.litter.note or '' }}"></label>
+              <button class="button small" type="submit">{{ _("Save") }}</button>
+            </form>
+            <form method="post" action="{{ path('feeders_litter_delete', colony_id=colony.id, litter_id=entry.litter.id) }}"
+                  onsubmit='return confirm({{ _("Remove this litter, with the counts and losses written against it?") | tojson }})'>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="button ghost small danger" type="submit">{{ _("Remove the litter") }}</button>
+            </form>
+          </details>
+        </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  {% endmacro %}
+  {% if errors and failed_form == 'litter_edit' %}<div class="inline-error" role="alert"><span>{{ errors.values() | first }}</span></div>{% endif %}
+  {% if litters %}
+  {{ litter_table(litters) }}
   {% else %}
   <p class="muted">{{ _("Nothing has been born here yet, or every litter is used up.") }}</p>
+  {% endif %}
+  {% if all_litters | length > litters | length %}
+  <details class="more">
+    <summary>{% trans count=all_litters|length - litters|length %}Used-up litters ({{ count }}){% pluralize %}Used-up litters ({{ count }}){% endtrans %}</summary>
+    {{ litter_table(all_litters | rejectattr('remaining', 'gt', 0) | list) }}
+  </details>
   {% endif %}
 
   <form class="form grid" method="post" action="{{ path('feeders_litter_add', colony_id=colony.id) }}">
@@ -300,8 +430,9 @@
   </form>
 </section>
 
-<section class="panel">
+<section class="panel" id="history">
   <h2>{{ _("What has been written here") }}</h2>
+  {% if errors and failed_form == 'record' %}<div class="inline-error" role="alert"><span>{{ errors.values() | first }}</span></div>{% endif %}
   {% if history %}
   <ul class="timeline full">
     {% for movement in history %}
@@ -318,6 +449,34 @@
       </span>
       {% if movement.note %}<span class="note">{{ movement.note }}</span>{% endif %}
       {% if movement.user %}<span class="by">{{ movement.user }}</span>{% endif %}
+      {% if movement.event_id %}
+      <span class="muted small">{{ _("written by a feed – change it on the animal") }}</span>
+      {% else %}
+      <details class="row-edit">
+        <summary class="link-button" aria-label="{{ _('Correct the record') }}">✎</summary>
+        {% if editable(movement) %}
+        <form class="form grid" method="post" action="{{ path('feeders_record_edit', colony_id=colony.id, movement_id=movement.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label class="field-row"><span>{% if movement.reason.value == 'census' %}{{ _("Difference (+ or −)") }}{% else %}{{ _("How many") }}{% endif %}</span>
+            <input class="field narrow" type="text" inputmode="numeric" name="amount" value="{{ ('+' if movement.delta > 0 else '') ~ movement.delta if movement.reason.value == 'census' else movement.delta | abs }}" required></label>
+          <label class="field-row"><span>{{ _("When") }}</span><input class="field" type="date" name="day" value="{{ movement.ts.date().isoformat() }}" max="{{ today.isoformat() }}"></label>
+          {% if movement.reason.value == 'purchase' %}
+          <label class="field-row"><span>{{ _("Paid in total") }}</span><input class="field narrow" type="text" inputmode="decimal" name="price_total" value="{{ movement.price_total if movement.price_total is not none else '' }}"></label>
+          <label class="field-row"><span>{{ _("Supplier") }}</span><input class="field grow" type="text" name="supplier" maxlength="128" value="{{ movement.supplier or '' }}"></label>
+          {% endif %}
+          <label class="field-row"><span>{{ _("Note") }}</span><input class="field grow" type="text" name="note" maxlength="500" value="{{ movement.note or '' }}"></label>
+          <button class="button small" type="submit">{{ _("Save") }}</button>
+        </form>
+        {% else %}
+        <p class="muted small">{{ _("A sorting out of the mix is two records; it can only be removed whole.") }}</p>
+        {% endif %}
+        <form method="post" action="{{ path('feeders_record_delete', colony_id=colony.id, movement_id=movement.id) }}"
+              onsubmit='return confirm({{ _("Remove this record? The stock is counted without it.") | tojson }})'>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button ghost small danger" type="submit">{{ _("Remove the record") }}</button>
+        </form>
+      </details>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>
@@ -327,4 +486,5 @@
 </section>
 
 <script src="{{ static('feeders.js') }}" defer></script>
+<script src="{{ static('wishlist.js') }}" defer></script>
 {% endblock %}

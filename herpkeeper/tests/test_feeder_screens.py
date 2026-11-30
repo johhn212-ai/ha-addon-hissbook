@@ -473,11 +473,12 @@ def test_an_empty_colony_offers_to_be_taken_away(build_client: ClientFactory) ->
 
         page = client.get(f"/feeders/{colony_id}")
 
-    assert "Take it away" in page.text
+    assert "Remove the colony" in page.text
+    assert "Nothing has been written against it yet." in page.text
     assert f"/feeders/{colony_id}/delete" in page.text
 
 
-def test_a_colony_with_records_offers_no_way_to_take_it_away(
+def test_a_colony_with_records_says_what_goes_with_it(
     build_client: ClientFactory,
 ) -> None:
     with build_client(ENGLISH) as client:
@@ -493,8 +494,8 @@ def test_a_colony_with_records_offers_no_way_to_take_it_away(
 
         page = client.get(f"/feeders/{colony_id}")
 
-    assert "Take it away" not in page.text
-    assert "can only be closed" in page.text
+    assert "1 stock record goes with it" in page.text
+    assert "close the colony instead" in page.text
 
 
 def test_an_empty_colony_is_taken_away(build_client: ClientFactory) -> None:
@@ -532,7 +533,7 @@ def test_a_colony_with_records_is_refused_even_if_the_button_is_forged(
         )
 
     assert response.status_code == HTTPStatus.CONFLICT
-    assert "can only be closed" in response.text
+    assert "Confirm the removal" in response.text
     with session_scope() as session:
         colony = session.get(Colony, colony_id)
         assert colony is not None

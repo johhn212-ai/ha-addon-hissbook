@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.0.102
+
+**Česky**
+
+- **Chovní dospělci** u chovné skupiny hlodavců a u kolonie švábů: samci,
+  samice a neurčení (zápis `1.4.0`) od zvoleného dne, s historií. Nejsou
+  zásoba a nenabízejí se jako krmivo. Dospělci ponechaní z vrhu se z něj
+  odečtou.
+- **Statistika chovu**: vrhy a mláďata za rok a za 3 měsíce, mláďat na vrh,
+  mláďat na samici za měsíc, poslední vrh.
+- **Poznámky** u kolonie.
+- **Oprava a smazání vrhu** (den, počet, poznámka) – ✎ v řádku; spotřebované
+  vrhy zvlášť.
+- **Oprava a smazání záznamu** v historii kolonie (nákup, sklizeň,
+  inventura, úhyn – počet, den, cena, dodavatel, poznámka). Záznam od
+  krmení se mění u zvířete; roztřídění směsi se maže celé.
+- **Smazání kolonie i se záznamy** po potvrzení v dialogu, který vypíše, co
+  zmizí. Krmení zůstanou na kartách zvířat.
+- Migrace 0031 (`colony.notes`, tabulka `colony_breeders`).
+
+**English**
+
+- Breeding adults of a rodent or roach colony (males, females, unsexed) with
+  history and breeding figures; notes; correcting and removing litters and
+  stock records; removing a colony with its records after a confirmation.
+  Migration 0031.
+
 ## 0.0.101
 
 **Česky**

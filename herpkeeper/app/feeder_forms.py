@@ -64,7 +64,8 @@ ERROR_NO_MIX: Final[str] = N_("This species has no box of mixed sizes.")
 ERROR_SORT_INTO_MIX: Final[str] = N_("Pick the size the animals were sorted into, not the mix.")
 ERROR_MIX_TOO_SMALL: Final[str] = N_("The mix holds only {count} by the records.")
 ERROR_COLONY_HAS_HISTORY: Final[str] = N_(
-    "Something has already been written against this colony, so it can only be closed."
+    "Records are kept against this colony. Confirm the removal in its dialog, "
+    "or close the colony instead."
 )
 
 

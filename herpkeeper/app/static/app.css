@@ -3051,3 +3051,17 @@ details.case h3 { margin-block: 0.8rem 0.3rem; }
 .assign-boxes { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); margin: 0.5rem 0 0.75rem; }
 .assign-box { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.5rem; align-items: center; }
 .assign-box .slot-code { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }
+.group-figures { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: baseline; margin: 0 0 0.75rem; }
+.group-figure { display: grid; gap: 0.1rem; }
+.group-count { font-family: var(--display); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.group-figure.is-since { margin-left: auto; text-align: right; }
+.group-stats { margin: 0 0 0.75rem; }
+.row-actions { width: 1%; white-space: nowrap; }
+.row-edit { display: inline-block; }
+.row-edit[open] { display: block; margin-top: 0.5rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--raised); white-space: normal; }
+.row-edit summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; }
+.row-edit summary::-webkit-details-marker { display: none; }
+.row-edit form { margin: 0 0 0.4rem; }
+td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; min-width: min(22rem, 90vw); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); background: var(--surface); }
+.litter-table { position: relative; }
+.timeline.full li .row-edit { margin-left: auto; }

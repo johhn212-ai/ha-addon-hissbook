@@ -21,12 +21,21 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app import feeder_forms as forms
+from app import feeder_records as records
 from app import feeders as service
 from app import plan
 from app.db import get_db_session
 from app.enums import FeederKind, StockReason
 from app.i18n import get_timezone, gettext, local_today
-from app.models import Colony, Enclosure, FeederItem, FeederSpecies, Litter
+from app.models import (
+    Colony,
+    ColonyBreeders,
+    Enclosure,
+    FeederItem,
+    FeederSpecies,
+    Litter,
+    StockMovement,
+)
 
 router = APIRouter(prefix="/feeders", tags=["feeders"])
 
@@ -99,9 +108,19 @@ def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str,
         "errors": {},
         "failed_form": None,
         "can_delete": not service.has_history(session, colony.id),
+        "footprint": records.footprint(session, colony),
+        "group": records.group_of(session, colony.id),
+        "breeding": None,
+        "all_litters": [],
+        "editable": records.editable,
+        "notice": None,
     }
     if feeder.kind is FeederKind.RODENT:
         context["litters"] = service.litters_of(session, colony.id, items, today)
+        context["all_litters"] = service.litters_of(
+            session, colony.id, items, today, include_spent=True
+        )
+        context["breeding"] = records.breeding(session, colony, context["group"], today)
     if feeder.kind is FeederKind.CRICKET:
         # Batches are the species', not the colony's: what is left of a purchase
         # is worked out from the stock, and the stock of a size is one number for
@@ -287,11 +306,144 @@ async def create_colony(request: Request, session: SessionDep) -> Response:
 async def colony_card(request: Request, session: SessionDep, colony_id: int) -> Response:
     """Show one colony: its stock, what it holds, and its history."""
     colony = _colony_or_404(session, colony_id)
+    notice = next(
+        (
+            key
+            for key in (
+                "group",
+                "litter_saved",
+                "litter_removed",
+                "record_saved",
+                "record_removed",
+                "notes",
+            )
+            if request.query_params.get(key)
+        ),
+        None,
+    )
     return _templates(request).TemplateResponse(
         request=request,
         name="feeders/colony.html",
-        context=_colony_context(session, colony),
+        context=_colony_context(session, colony, notice=notice),
     )
+
+
+def _corrected(request: Request, colony: Colony, what: str, anchor: str) -> Response:
+    target = request.url_for("feeders_colony", colony_id=colony.id).path
+    return RedirectResponse(f"{target}?{what}=1#{anchor}", status_code=HTTPStatus.SEE_OTHER)
+
+
+def _not_corrected(
+    request: Request, session: Session, colony: Colony, which: str, error: records.RecordError
+) -> Response:
+    session.rollback()
+    return _refused(request, session, colony, which, {error.key or which: error.message})
+
+
+@router.post("/{colony_id}/breeders", name="feeders_breeders_set")
+async def set_breeders(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write the breeding group from a day on."""
+    colony = _colony_or_404(session, colony_id)
+    try:
+        records.set_group(session, colony, await request.form(), local_today())
+    except records.RecordError as error:
+        return _not_corrected(request, session, colony, "group", error)
+    session.commit()
+    return _corrected(request, colony, "group", "group")
+
+
+@router.post("/{colony_id}/breeders/{entry_id}/delete", name="feeders_breeders_delete")
+async def delete_breeders(
+    request: Request, session: SessionDep, colony_id: int, entry_id: int
+) -> Response:
+    """Forget one entry of the breeding group's history."""
+    colony = _colony_or_404(session, colony_id)
+    entry = session.get(ColonyBreeders, entry_id)
+    if entry is None or entry.colony_id != colony.id:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    records.remove_group_entry(session, entry)
+    session.commit()
+    return _corrected(request, colony, "group", "group")
+
+
+@router.post("/{colony_id}/notes", name="feeders_colony_notes")
+async def save_notes(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Keep notes about the colony."""
+    colony = _colony_or_404(session, colony_id)
+    records.save_notes(colony, (await request.form()).get("notes"))
+    session.commit()
+    return _corrected(request, colony, "notes", "notes")
+
+
+@router.post("/{colony_id}/litters/{litter_id}/edit", name="feeders_litter_edit")
+async def edit_litter(
+    request: Request, session: SessionDep, colony_id: int, litter_id: int
+) -> Response:
+    """Correct a litter."""
+    colony = _colony_or_404(session, colony_id)
+    litter = _litter_of(session, colony, litter_id)
+    if litter is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    try:
+        records.update_litter(session, litter, await request.form(), local_today())
+    except records.RecordError as error:
+        return _not_corrected(request, session, colony, "litter_edit", error)
+    session.commit()
+    return _corrected(request, colony, "litter_saved", "litters")
+
+
+@router.post("/{colony_id}/litters/{litter_id}/delete", name="feeders_litter_delete")
+async def delete_litter(
+    request: Request, session: SessionDep, colony_id: int, litter_id: int
+) -> Response:
+    """Take a litter away with the corrections written against it."""
+    colony = _colony_or_404(session, colony_id)
+    litter = _litter_of(session, colony, litter_id)
+    if litter is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    try:
+        records.remove_litter(session, litter)
+    except records.RecordError as error:
+        return _not_corrected(request, session, colony, "litter_edit", error)
+    session.commit()
+    return _corrected(request, colony, "litter_removed", "litters")
+
+
+def _movement_of(session: Session, colony: Colony, movement_id: int) -> StockMovement:
+    movement = session.get(StockMovement, movement_id)
+    if movement is None or movement.colony_id != colony.id:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return movement
+
+
+@router.post("/{colony_id}/records/{movement_id}/edit", name="feeders_record_edit")
+async def edit_record(
+    request: Request, session: SessionDep, colony_id: int, movement_id: int
+) -> Response:
+    """Correct one record of the colony."""
+    colony = _colony_or_404(session, colony_id)
+    movement = _movement_of(session, colony, movement_id)
+    try:
+        records.update_movement(session, movement, await request.form(), local_today())
+    except records.RecordError as error:
+        return _not_corrected(request, session, colony, "record", error)
+    session.commit()
+    return _corrected(request, colony, "record_saved", "history")
+
+
+@router.post("/{colony_id}/records/{movement_id}/delete", name="feeders_record_delete")
+async def delete_record(
+    request: Request, session: SessionDep, colony_id: int, movement_id: int
+) -> Response:
+    """Take one record of the colony away."""
+    colony = _colony_or_404(session, colony_id)
+    movement = _movement_of(session, colony, movement_id)
+    try:
+        records.remove_movement(session, movement)
+    except records.RecordError as error:
+        return _not_corrected(request, session, colony, "record", error)
+    session.commit()
+    return _corrected(request, colony, "record_removed", "history")
 
 
 @router.get("/{colony_id}/edit", response_class=HTMLResponse, name="feeders_colony_edit")
@@ -369,15 +521,15 @@ def _done(request: Request, colony: Colony, what: str) -> Response:
 
 @router.post("/{colony_id}/delete", name="feeders_colony_delete")
 async def remove_colony(request: Request, session: SessionDep, colony_id: int) -> Response:
-    """Take away a colony that nothing has been written against.
+    """Take a colony away, with everything written against it once that is confirmed.
 
-    The card only offers this while the colony is empty, but the offer is not
-    the guard: a litter written from another phone between the page loading and
-    the button being pressed has to be answered here, not assumed away.
+    An empty colony goes at once. One with records goes only with the
+    confirmation the dialog sends, which named what will go with it.
     """
     colony = _colony_or_404(session, colony_id)
-    if not service.delete_colony(session, colony):
-        session.rollback()
+    data = await request.form()
+    found = records.footprint(session, colony)
+    if not found.empty and data.get("confirm") != "1":
         return _refused(
             request,
             session,
@@ -386,8 +538,9 @@ async def remove_colony(request: Request, session: SessionDep, colony_id: int) -
             {"delete": gettext(forms.ERROR_COLONY_HAS_HISTORY)},
             HTTPStatus.CONFLICT,
         )
+    records.remove_colony(session, colony)
     session.commit()
-    _LOGGER.info("Removed colony %s", colony_id)
+    _LOGGER.info("Removed colony %s with %s records", colony_id, found.records)
     target = request.url_for("feeders_stock").path
     return RedirectResponse(f"{target}?removed=1", status_code=HTTPStatus.SEE_OTHER)
 
