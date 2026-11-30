@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.0.100
+
+**Česky**
+
+Plány jako plnohodnotný doplněk: přehled, karta plánu, deník, nabídky,
+uzavírání s potvrzením a provázání s Hospodařením, karanténou a
+připomínkami. Migrace 0029.
+
+- **Přehled:** nahoře sezóna v kostce – místa po druzích, peníze (rozpočet
+  sezóny, ještě zaplatit, utraceno za plány, zbývá; eura zvlášť bez
+  přepočtu) a termíny rozhodnutí. Záložky Zvířata / Nápady na páry /
+  Vybavení / Archiv, skupiny Jde se do toho / Zatím nápady, karty s fotkou
+  druhu, prioritou, termínem, morfy, cenou, počtem nabídek a záznamů a
+  varováním genetiky. Hledání, filtr druhu, priority a sezóny. Plán se
+  posune mezi nápady a plánovanými jedním tlačítkem na kartě.
+- **Priorita** (musím mít / chci / jednou) a **Rozhodnout do** u plánu;
+  termín do 3 dnů je v Připomínkách (Plány k rozhodnutí).
+- **Karta plánu:** souhrn, varianty morfu (★ preferovaná), geny, požadavky,
+  kontrola genetiky s partnerem, nabídky a deník.
+- **Deník:** poznámka, kontakt s prodejcem, nabídka, rozhodnutí – s datem.
+  Změny stavu, sezóny, ceny, nabídek a uzavření zapisuje HK sám a nejdou
+  smazat.
+- **Nabídky pod plánem:** co, prodejce, pohlaví, cena, měna, odkaz.
+  Vybrat (cena a pohlaví přejdou do plánu, nápad se stane plánovaným),
+  odmítnout s důvodem, znovu zvažovat, smazat.
+- **Splněno** s potvrzením: zvíře (u nákupu s prodejcem z vybrané nabídky
+  jako chovatelem), zaplacená částka jako výdaj v Hospodaření a nákupní
+  cena zvířete, karanténa od dneška. Vybavení se splní s výdajem bez
+  zvířete.
+- **Odložit** o sezónu, **Uzavřít** jako zrušené (důvod povinný) nebo
+  splněné, **Otevřít znovu**. **Smazat** jen uzavřený plán, i s deníkem a
+  nabídkami.
+- Staré **zamítnuté kandidáty** jde přesunout pod plán, ke kterému patří –
+  stane se z nich odmítnutá nabídka i s cenou, důvodem a deníkem.
+- Karta zvířete ukazuje plán, ze kterého zvíře vzniklo, a otevřené plány,
+  kde je partnerem.
+- Import plánů zná `priority` a `decide_by`.
+
+**English**
+
+Plans become a full part of the add-on: a board with the season at a glance
+(room per species, money against a season budget, decisions due), tabs and
+cards; a plan's card with offers and a dated log; priority and a day to
+decide by (in Reminders); confirmed steps – it came true (animal, expense,
+quarantine), postpone, close with a reason, open again, remove only when
+closed; old passed-over candidates move under their plan as offers turned
+down. Migration 0029.
+
 ## 0.0.99
 
 **Česky**

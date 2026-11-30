@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, Final
 
@@ -33,6 +34,7 @@ from app.enums import (
     Origin,
     Sex,
     WishKind,
+    WishPriority,
     WishStatus,
     Zygosity,
 )
@@ -78,6 +80,7 @@ ERROR_MONEY: Final[str] = N_("Write an amount, like 15000 or 650.50.")
 ERROR_CURRENCY: Final[str] = N_("Pick CZK or EUR.")
 ERROR_ANIMAL: Final[str] = N_("Pick an animal from the list.")
 ERROR_SPECIES: Final[str] = N_("Pick a species for the genes.")
+ERROR_DAY: Final[str] = N_("Pick a day from the calendar.")
 
 
 @dataclass
@@ -100,6 +103,8 @@ class WishForm:
     purpose: str | None = None
     reason: str | None = None
     notes: str | None = None
+    priority: WishPriority | None = None
+    decide_by: date | None = None
     genes: list[GeneEntry] = field(default_factory=list)
     errors: dict[str, str] = field(default_factory=dict)
 
@@ -175,8 +180,27 @@ def parse_form(data: FormData) -> WishForm:
     form.purpose = _text(data.get("purpose"))
     form.reason = _text(data.get("reason"))
     form.notes = _text(data.get("notes"))
+    raw_priority = str(data.get("priority") or "")
+    priorities = {item.value for item in WishPriority}
+    form.priority = WishPriority(raw_priority) if raw_priority in priorities else None
+    form.decide_by = _day(data.get("decide_by"), "decide_by", errors)
     form.genes = parse_genes(data, errors)
     return form
+
+
+def _day(raw: object, key: str, errors: dict[str, str]) -> date | None:
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    try:
+        day = date.fromisoformat(text)
+    except ValueError:
+        errors[key] = gettext(ERROR_DAY)
+        return None
+    if not date(2000, 1, 1) <= day <= date(2100, 12, 31):
+        errors[key] = gettext(ERROR_DAY)
+        return None
+    return day
 
 
 def validate(session: Session, form: WishForm) -> None:
@@ -219,6 +243,8 @@ def form_of(session: Session, item: WishlistItem) -> WishForm:
         purpose=item.purpose,
         reason=item.reason,
         notes=item.notes,
+        priority=item.priority,
+        decide_by=item.decide_by,
         genes=[
             GeneEntry(gene_id=row.gene_id, zygosity=row.zygosity, probability=row.probability)
             for row in genes_of(session, item.id)
@@ -245,6 +271,8 @@ def save(session: Session, form: WishForm, item: WishlistItem | None = None) -> 
         "purpose",
         "reason",
         "notes",
+        "priority",
+        "decide_by",
     ):
         setattr(plan, name, getattr(form, name))
     if item is None:
@@ -707,6 +735,8 @@ def _import_form(session: Session, raw: dict[str, Any]) -> WishForm:
         purpose=raw.get("purpose") or None,
         reason=raw.get("reason") or None,
         notes=raw.get("notes") or None,
+        priority=WishPriority(str(raw["priority"])) if raw.get("priority") else None,
+        decide_by=_day(raw.get("decide_by"), "decide_by", errors),
         genes=genes,
         errors=errors,
     )

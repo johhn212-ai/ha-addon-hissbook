@@ -8,42 +8,10 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <p class="crumb"><a href="{{ path('wishlist_list') }}">{{ _("Plans") }}</a></p>
-    <h1>{% if item %}{{ item.title }}{% else %}{{ _("New plan") }}{% endif %}</h1>
-    {% if item %}<p class="subtitle"><span class="chip">{{ wish_kind_label(item.kind) }}</span> <span class="chip">{{ wish_status_label(item.status) }}</span></p>{% endif %}
+    <p class="crumb"><a href="{{ path('wishlist_list') }}">{{ _("Plans") }}</a>{% if item %} › <a href="{{ path('wishlist_item', item_id=item.id) }}">{{ item.title }}</a>{% endif %}</p>
+    <h1>{% if item %}{{ _("Edit the plan") }}{% else %}{{ _("New plan") }}{% endif %}</h1>
   </div>
-  {% if item %}
-  <div class="actions">
-    {% if result %}
-    <a class="button" href="{{ path('animals_detail', animal_id=result.id) }}">{{ _("Became %(uid)s", uid=result.uid) }}</a>
-    {% elif item.species_id and item.kind.value in ('purchase', 'holdback') %}
-    <form method="post" action="{{ path('wishlist_fulfil', item_id=item.id) }}"
-          onsubmit='return confirm({{ _("Make the animal this plan came true as?") | tojson }})'>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <button class="button" type="submit">{{ _("Fulfil: create the animal") }}</button>
-    </form>
-    {% endif %}
-    <form method="post" action="{{ path('wishlist_delete', item_id=item.id) }}"
-          onsubmit='return confirm({{ _("Forget this plan?") | tojson }})'>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <button class="button ghost danger" type="submit">{{ _("Remove") }}</button>
-    </form>
-  </div>
-  {% endif %}
 </div>
-
-{% if saved %}<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>{% endif %}
-
-{% if checks %}
-<section class="panel is-overdue">
-  <h2>{{ _("Genetics check with %(animal)s", animal=animal_by_id[item.pair_with_id].name or animal_by_id[item.pair_with_id].uid) }}</h2>
-  <ul class="timeline">
-    {% for share in checks %}
-    <li><span class="what"><span class="chip small warn-high">{{ issue_kind_label(share.issue.kind) }}</span> {{ share.issue.text }} <span class="muted">· {{ '%.0f' % share.percent }} % {{ _("of the clutch") }}</span></span></li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
 
 <form method="post" action="{% if item %}{{ path('wishlist_update', item_id=item.id) }}{% else %}{{ path('wishlist_create') }}{% endif %}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -52,9 +20,16 @@
       <label class="field-row"><span>{{ _("Title") }}</span><input class="field" type="text" name="title" maxlength="200" required value="{{ form.title }}">{{ error('title') }}</label>
       <label class="field-row"><span>{{ _("Kind") }}</span>
         <select class="field" name="kind">{% for kind in kinds %}<option value="{{ kind.value }}"{% if form.kind == kind %} selected{% endif %}>{{ wish_kind_label(kind) }}</option>{% endfor %}</select></label>
+      {% if item and item.status.value in ('done', 'dropped') %}
+      <div class="field-row"><span>{{ _("Status") }}</span><p>{{ wish_status_label(item.status) }} <span class="muted small">· {{ _("open it again on the plan to change it") }}</span></p></div>
+      {% else %}
       <label class="field-row"><span>{{ _("Status") }}</span>
         <select class="field" name="status">{% for status in statuses %}<option value="{{ status.value }}"{% if form.status == status %} selected{% endif %}>{{ wish_status_label(status) }}</option>{% endfor %}</select></label>
+      {% endif %}
       <label class="field-row"><span>{{ _("Season") }}</span><input class="field" type="text" name="season_target" maxlength="7" placeholder="2027/28" value="{{ form.season_target or '' }}">{{ error('season_target') }}</label>
+      <label class="field-row"><span>{{ _("Priority") }}</span>
+        <select class="field" name="priority">{% for item_priority in priorities %}<option value="{{ item_priority.value }}"{% if (form.priority.value if form.priority else 'want') == item_priority.value %} selected{% endif %}>{{ wish_priority_label(item_priority) }}</option>{% endfor %}</select></label>
+      <label class="field-row"><span>{{ _("Decide by") }}</span><input class="field" type="date" name="decide_by" value="{{ form.decide_by.isoformat() if form.decide_by else '' }}">{{ error('decide_by') }}</label>
       <label class="field-row"><span>{{ _("Species") }}</span>
         <select class="field" name="species_id">
           <option value="">—</option>
@@ -85,8 +60,10 @@
         {% endfor %}
       </select></label>
     <label class="field-row"><span>{{ _("Purpose") }}</span><textarea class="field" name="purpose" rows="2">{{ form.purpose or '' }}</textarea></label>
+    {% if form.kind.value == 'rejected_candidate' or form.reason %}
     <label class="field-row"><span>{{ _("Reason it was passed over, or a remark") }}</span><textarea class="field" name="reason" rows="2">{{ form.reason or '' }}</textarea></label>
-    <label class="field-row"><span>{{ _("Notes") }}</span><textarea class="field" name="notes" rows="3">{{ form.notes or '' }}</textarea></label>
+    {% endif %}
+    <label class="field-row"><span>{{ _("About the plan") }}</span><textarea class="field" name="notes" rows="3" placeholder="{{ _('What it is for, what to watch out for. Dated notes go into the log on the plan.') }}">{{ form.notes or '' }}</textarea></label>
   </section>
 
   <section class="panel">
@@ -108,7 +85,7 @@
 
   <div class="form-actions">
     <button class="button" type="submit">{{ _("Save") }}</button>
-    <a class="button ghost" href="{{ path('wishlist_list') }}">{{ _("Cancel") }}</a>
+    <a class="button ghost" href="{% if item %}{{ path('wishlist_item', item_id=item.id) }}{% else %}{{ path('wishlist_list') }}{% endif %}">{{ _("Cancel") }}</a>
   </div>
 </form>
 

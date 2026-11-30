@@ -592,3 +592,30 @@ class WishStatus(StrEnum):
     PLANNED = "planned"
     DONE = "done"
     DROPPED = "dropped"
+
+
+class WishPriority(StrEnum):
+    """How much a plan matters against the others when money or room runs short."""
+
+    MUST = "must"
+    WANT = "want"
+    SOMEDAY = "someday"
+
+
+class WishNoteKind(StrEnum):
+    """What a line in a plan's log records."""
+
+    NOTE = "note"
+    CONTACT = "contact"
+    OFFER = "offer"
+    DECISION = "decision"
+    # Written by the add-on itself when the plan moves: never typed.
+    STATUS = "status"
+
+
+class WishOfferStatus(StrEnum):
+    """Where one offer under a plan stands."""
+
+    OPEN = "open"
+    CHOSEN = "chosen"
+    REJECTED = "rejected"

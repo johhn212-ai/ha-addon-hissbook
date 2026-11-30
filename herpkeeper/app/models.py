@@ -71,6 +71,9 @@ from app.enums import (
     TemplateSource,
     UvbNeed,
     WishKind,
+    WishNoteKind,
+    WishOfferStatus,
+    WishPriority,
     WishStatus,
     Zygosity,
 )
@@ -1470,6 +1473,61 @@ class WishlistItem(SyncIdentity, Base):
     reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     result_animal_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)
+    # Must, want or some day; not said reads as want.
+    priority: Mapped[WishPriority | None] = enum_column(WishPriority, nullable=True)
+    # The day a decision is due - an offer runs out, a show, the end of a season.
+    decide_by: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    # When and why a plan was closed, whether it came true or was dropped.
+    closed_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    close_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # The expense written when the plan came true, so it is not written twice.
+    # Plain integers: the rows they name may be removed on their own screens.
+    expense_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    chosen_offer_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class WishlistNote(SyncIdentity, Base):
+    """One dated line in a plan's log: a note, a contact, an offer, a decision, a move."""
+
+    __tablename__ = "wishlist_note"
+
+    item_id: Mapped[int] = mapped_column(ForeignKey("wishlist_item.id"), nullable=False, index=True)
+    kind: Mapped[WishNoteKind] = enum_column(WishNoteKind, nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class WishlistOffer(SyncIdentity, Base):
+    """One animal or thing offered for a plan: who, what, for how much, and the verdict."""
+
+    __tablename__ = "wishlist_offer"
+    __table_args__ = (
+        CheckConstraint(
+            "currency IS NULL OR currency IN ('CZK', 'EUR')", name="ck_wishlist_offer_currency"
+        ),
+    )
+
+    item_id: Mapped[int] = mapped_column(ForeignKey("wishlist_item.id"), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    seller: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    sex: Mapped[Sex | None] = enum_column(Sex, nullable=True)
+    price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
+    currency: Mapped[str | None] = mapped_column(String(3), nullable=True)
+    url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    status: Mapped[WishOfferStatus] = enum_column(
+        WishOfferStatus, nullable=False, default=WishOfferStatus.OPEN
+    )
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class WishlistSeason(SyncIdentity, Base):
+    """What a season may cost: the budget the open plans are held against."""
+
+    __tablename__ = "wishlist_season"
+    __table_args__ = (UniqueConstraint("season", name="uq_wishlist_season_season"),)
+
+    season: Mapped[str] = mapped_column(String(16), nullable=False)
+    budget_czk: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
 
 
 class WishlistGene(SyncIdentity, Base):

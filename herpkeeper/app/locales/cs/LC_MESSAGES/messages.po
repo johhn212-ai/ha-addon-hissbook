@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:57+0100\n"
+"POT-Creation-Date: 2026-11-30 08:34+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -982,6 +982,39 @@ msgstr "Splněno"
 msgid "Dropped"
 msgstr "Zrušeno"
 
+msgid "Must have"
+msgstr "Musím mít"
+
+msgid "Would like"
+msgstr "Chci"
+
+msgid "Some day"
+msgstr "Jednou"
+
+msgid "Plain note"
+msgstr "Poznámka"
+
+msgid "Talked to a seller"
+msgstr "Kontakt s prodejcem"
+
+msgid "Heard of an offer"
+msgstr "Nabídka"
+
+msgid "Decided"
+msgstr "Rozhodnutí"
+
+msgid "Moved by the add-on"
+msgstr "Změna"
+
+msgid "Being weighed"
+msgstr "Zvažuje se"
+
+msgid "The one chosen"
+msgstr "Vybraná"
+
+msgid "Turned down"
+msgstr "Odmítnutá"
+
 #, python-brace-format
 msgid ""
 "The female's {gene} is of the {female_line} line, the male's of the "
@@ -1322,6 +1355,10 @@ msgstr[1] "%(size)s dojde %(day)s, během dvou týdnů chybí na %(num)s krmení
 msgstr[2] "%(size)s dojde %(day)s, během dvou týdnů chybí na %(num)s krmení"
 
 #, python-format
+msgid "Decide on %(title)s (%(when)s)"
+msgstr "Rozhodnout: %(title)s (%(when)s)"
+
+#, python-format
 msgid "The oldest batch of %(name)s is %(num)s day old"
 msgid_plural "The oldest batch of %(name)s is %(num)s days old"
 msgstr[0] "Nejstarší dávka (%(name)s) je stará %(num)s den"
@@ -1442,9 +1479,105 @@ msgstr "Vyber zvíře ze seznamu."
 msgid "Pick a species for the genes."
 msgstr "Pro geny vyber druh."
 
+msgid "Pick a day from the calendar."
+msgstr "Vyber den v kalendáři."
+
 #, python-format
 msgid "From the plan: %(title)s"
 msgstr "Z plánu: %(title)s"
+
+msgid "Write something, up to 4000 characters."
+msgstr "Napiš něco, nejvýš 4000 znaků."
+
+msgid "Say in a sentence why, up to 1000 characters."
+msgstr "Napiš jednou větou proč, nejvýš 1000 znaků."
+
+msgid "Say what is offered, up to 200 characters."
+msgstr "Napiš, co se nabízí, nejvýš 200 znaků."
+
+msgid "A link starts with http:// or https://."
+msgstr "Odkaz začíná http:// nebo https://."
+
+msgid "Days of quarantine are a whole number from 1 to 365."
+msgstr "Dny karantény jsou celé číslo od 1 do 365."
+
+msgid "The plan is closed. Open it again first."
+msgstr "Plán je uzavřený. Nejdřív ho znovu otevři."
+
+msgid "Only a closed plan can be removed. Close it first."
+msgstr "Smazat jde jen uzavřený plán. Nejdřív ho uzavři."
+
+msgid "Pick how the plan ended."
+msgstr "Vyber, jak plán skončil."
+
+msgid "Pick an open plan the offer belongs to."
+msgstr "Vyber otevřený plán, ke kterému nabídka patří."
+
+msgid "The plan needs a species before an animal can be made of it."
+msgstr "Plán potřebuje druh, než z něj půjde založit zvíře."
+
+#, python-format
+msgid "Status: %(old)s → %(new)s"
+msgstr "Stav: %(old)s → %(new)s"
+
+#, python-format
+msgid "Season: %(old)s → %(new)s"
+msgstr "Sezóna: %(old)s → %(new)s"
+
+#, python-format
+msgid "Price: %(old)s → %(new)s"
+msgstr "Cena: %(old)s → %(new)s"
+
+#, python-format
+msgid "Postponed: %(old)s → %(new)s"
+msgstr "Odloženo: %(old)s → %(new)s"
+
+#, python-format
+msgid "Closed: %(outcome)s"
+msgstr "Uzavřeno: %(outcome)s"
+
+msgid "Opened again"
+msgstr "Znovu otevřeno"
+
+#, python-format
+msgid "Plan: %(title)s"
+msgstr "Plán: %(title)s"
+
+#, python-format
+msgid "New arrival from the plan %(title)s"
+msgstr "Nový přírůstek z plánu %(title)s"
+
+#, python-format
+msgid "animal %(uid)s"
+msgstr "zvíře %(uid)s"
+
+#, python-format
+msgid "expense %(amount)s CZK"
+msgstr "výdaj %(amount)s Kč"
+
+#, python-format
+msgid "quarantine %(days)s days"
+msgstr "karanténa %(days)s dní"
+
+#, python-format
+msgid "Offer added: %(offer)s"
+msgstr "Přidána nabídka: %(offer)s"
+
+#, python-format
+msgid "Offer chosen: %(offer)s"
+msgstr "Vybrána nabídka: %(offer)s"
+
+#, python-format
+msgid "Offer passed over: %(offer)s — %(reason)s"
+msgstr "Odmítnuta nabídka: %(offer)s — %(reason)s"
+
+#, python-format
+msgid "Offer reconsidered: %(offer)s"
+msgstr "Nabídka znovu ve hře: %(offer)s"
+
+#, python-format
+msgid "Offer removed: %(offer)s"
+msgstr "Nabídka smazána: %(offer)s"
 
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr "Kartu nejde vytisknout: v doplňku chybí písmo."
@@ -1456,6 +1589,9 @@ msgid ""
 "The certificate cannot be printed: its typeface is missing from the add-"
 "on."
 msgstr "Certifikát nejde vytisknout: v doplňku chybí jeho písmo."
+
+msgid "Plan written"
+msgstr "Plán založen"
 
 msgid "Skip to content"
 msgstr "Přeskočit na obsah"
@@ -1892,6 +2028,9 @@ msgstr "Pořizovací cena"
 
 msgid "Parents"
 msgstr "Rodiče"
+
+msgid "Came from the plan"
+msgstr "Vzniklo z plánu"
 
 msgid "New animal"
 msgstr "Nové zvíře"
@@ -6396,6 +6535,9 @@ msgstr "Podíl jednotlivých krmiv"
 msgid "Feeder stock"
 msgstr "Zásoba krmiva"
 
+msgid "Plans to decide"
+msgstr "Plány k rozhodnutí"
+
 msgid "Old crickets"
 msgstr "Stará dávka cvrčků"
 
@@ -6664,31 +6806,23 @@ msgstr ""
 "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak "
 "často je potřeba se o ně postarat."
 
-#, python-format
-msgid "Became %(uid)s"
-msgstr "Z plánu je %(uid)s"
-
-msgid "Make the animal this plan came true as?"
-msgstr "Založit zvíře, kterým se plán splnil?"
-
-msgid "Fulfil: create the animal"
-msgstr "Splnit: založit zvíře"
-
-msgid "Forget this plan?"
-msgstr "Zapomenout tento plán?"
-
-#, python-format
-msgid "Genetics check with %(animal)s"
-msgstr "Kontrola genetiky s %(animal)s"
-
-msgid "of the clutch"
-msgstr "snůšky"
+msgid "Edit the plan"
+msgstr "Upravit plán"
 
 msgid "Title"
 msgstr "Název"
 
 msgid "Kind"
 msgstr "Druh plánu"
+
+msgid "open it again on the plan to change it"
+msgstr "změníš ho, když plán znovu otevřeš"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Decide by"
+msgstr "Rozhodnout do"
 
 msgid "Morph options, the preferred first, one per line"
 msgstr "Varianty morphu, preferovaná první, jedna na řádek"
@@ -6720,6 +6854,16 @@ msgstr "Účel"
 msgid "Reason it was passed over, or a remark"
 msgstr "Důvod zamítnutí nebo poznámka"
 
+msgid "About the plan"
+msgstr "O plánu"
+
+msgid ""
+"What it is for, what to watch out for. Dated notes go into the log on the"
+" plan."
+msgstr ""
+"K čemu je, na co si dát pozor. Poznámky s datem patří do deníku na kartě "
+"plánu."
+
 msgid "Genes it should carry"
 msgstr "Geny, které má nést"
 
@@ -6729,12 +6873,303 @@ msgstr "Jako u zvířete: possible het potřebuje i procento."
 msgid "Pick a species and save to write genes."
 msgstr "Vyber druh a ulož, pak jdou zapsat geny."
 
+#, python-format
+msgid "season %(season)s"
+msgstr "sezóna %(season)s"
+
+#, python-format
+msgid "decide by %(day)s"
+msgstr "rozhodnout do %(day)s"
+
+msgid "It came true"
+msgstr "Splněno"
+
+msgid "Postpone"
+msgstr "Odložit"
+
+msgid "Open again"
+msgstr "Otevřít znovu"
+
+#, python-format
+msgid "Postponed to %(season)s."
+msgstr "Odloženo na %(season)s."
+
+msgid "The plan is closed and in the archive."
+msgstr "Plán je uzavřený a v archivu."
+
+msgid "The plan is open again."
+msgstr "Plán je znovu otevřený."
+
+msgid "Done. The plan is in the archive."
+msgstr "Hotovo. Plán je v archivu."
+
+msgid "The old entry is now an offer turned down under this plan."
+msgstr "Starý záznam je teď odmítnutá nabídka pod tímto plánem."
+
+msgid "Expense"
+msgstr "Výdaj"
+
+msgid "Move under the plan it was offered for"
+msgstr "Přesunout pod plán, ke kterému patřila"
+
 msgid ""
-"Animals to buy or keep back, pairing ideas, offers passed over and things"
-" to get. None of it counts as an animal."
+"An offer passed over belongs under the plan it was offered for. Moved "
+"there, it becomes an offer turned down, with its price, reason and log, "
+"and this entry goes."
 msgstr ""
-"Zvířata ke koupi nebo k ponechání, nápady na páry, zamítnuté nabídky a "
-"vybavení. Nic z toho se nepočítá jako zvíře."
+"Odmítnutá nabídka patří pod plán, ke kterému byla nabídnuta. Tam se z ní "
+"stane odmítnutá nabídka i s cenou, důvodem a deníkem a tento záznam "
+"zmizí."
+
+msgid "Plan"
+msgstr "Plán"
+
+msgid "Move it"
+msgstr "Přesunout"
+
+msgid "There is no open plan to buy something yet. Write the plan first."
+msgstr "Zatím tu není žádný otevřený plán na nákup. Nejdřív ho založ."
+
+msgid "Budget"
+msgstr "Rozpočet"
+
+msgid "From the clutch of"
+msgstr "Ze snůšky"
+
+msgid "Morph options"
+msgstr "Varianty morfu"
+
+msgid "Requirements"
+msgstr "Požadavky"
+
+#, python-format
+msgid "Genetics check with %(animal)s"
+msgstr "Kontrola genetiky s %(animal)s"
+
+msgid "of the clutch"
+msgstr "snůšky"
+
+msgid ""
+"Nothing serious is reported for this pairing: no lethal combination, "
+"defect or wobble."
+msgstr ""
+"U tohoto páru není hlášeno nic vážného: žádná letální kombinace, vada ani"
+" wobble."
+
+msgid "Offers"
+msgstr "Nabídky"
+
+msgid "the listing"
+msgstr "inzerát"
+
+msgid "Why not:"
+msgstr "Proč ne:"
+
+msgid "Turn down"
+msgstr "Odmítnout"
+
+msgid "Weigh again"
+msgstr "Znovu zvažovat"
+
+msgid "Forget this offer? It goes from the list; the log keeps a line about it."
+msgstr "Smazat tuhle nabídku? Zmizí ze seznamu, v deníku o ní zůstane řádek."
+
+msgid "Forget the offer"
+msgstr "Smazat nabídku"
+
+#, python-format
+msgid "Turn down %(offer)s"
+msgstr "Odmítnout: %(offer)s"
+
+msgid "Why not, in a sentence"
+msgstr "Proč ne, jednou větou"
+
+msgid "too small, unproven het, seller does not answer…"
+msgstr "moc malá, neověřený het, prodejce neodpovídá…"
+
+msgid ""
+"No offer yet. Keep every animal or thing you are offered here, with the "
+"price and the link, and choose one."
+msgstr ""
+"Zatím žádná nabídka. Zapisuj sem každé zvíře nebo věc, které ti někdo "
+"nabídne, s cenou a odkazem, a jednu vyber."
+
+msgid "Add an offer"
+msgstr "Přidat nabídku"
+
+msgid "What is offered"
+msgstr "Co se nabízí"
+
+msgid "Clown het DG, female 2024, 1200 g"
+msgstr "Clown het DG, samice 2024, 1200 g"
+
+msgid "Seller"
+msgstr "Prodejce"
+
+msgid "Link to the listing"
+msgstr "Odkaz na inzerát"
+
+msgid "Add the offer"
+msgstr "Přidat nabídku"
+
+msgid "Log"
+msgstr "Deník"
+
+msgid "What the line is"
+msgstr "Co zapisuješ"
+
+msgid "Wrote to the seller, asked for photos of the belly…"
+msgstr "Psal jsem prodejci, chci fotky břicha…"
+
+msgid "Remove this line from the log?"
+msgstr "Smazat tento řádek z deníku?"
+
+msgid "Remove the line"
+msgstr "Smazat řádek"
+
+msgid ""
+"Nothing written yet. Contacts, offers you hear of and decisions go here "
+"with the day, so the plan keeps its story."
+msgstr ""
+"Zatím nic. Kontakty, nabídky, o kterých se dozvíš, a rozhodnutí sem patří"
+" i s datem, ať má plán svou historii."
+
+msgid "The plan came true"
+msgstr "Plán se splnil"
+
+#, python-format
+msgid "A new animal is written: %(species)s, %(sex)s, %(status)s."
+msgstr "Založí se nové zvíře: %(species)s, %(sex)s, %(status)s."
+
+#, python-format
+msgid "From the offer chosen: %(offer)s"
+msgstr "Podle vybrané nabídky: %(offer)s"
+
+#, python-format
+msgid "seller %(seller)s as its breeder"
+msgstr "prodejce %(seller)s se zapíše jako chovatel"
+
+msgid "It carries the genes of the plan; check them on its form."
+msgstr "Dostane geny z plánu; zkontroluj je v jeho formuláři."
+
+#, python-format
+msgid "Its parents are those of the pairing %(season)s."
+msgstr "Rodiče se doplní z páru %(season)s."
+
+msgid "The plan is closed as come true and goes to the archive with its log."
+msgstr "Plán se uzavře jako splněný a přesune se do archivu i s deníkem."
+
+msgid "Paid, in CZK"
+msgstr "Zaplaceno v Kč"
+
+#, python-format
+msgid ""
+"With an amount, an expense is written in Money (%(category)s) and, for an"
+" animal, its purchase price. Empty writes no expense."
+msgstr ""
+"S částkou se zapíše výdaj do Hospodaření (%(category)s) a u zvířete i "
+"nákupní cena. Prázdné pole žádný výdaj nezapíše."
+
+msgid "The plan's price is in euros: write what it came to in crowns."
+msgstr "Cena plánu je v eurech: napiš, kolik to dělalo v korunách."
+
+msgid "Start its quarantine today"
+msgstr "Zahájit dnes karanténu"
+
+msgid "Days of quarantine"
+msgstr "Dny karantény"
+
+msgid "Write the animal"
+msgstr "Založit zvíře"
+
+msgid "Close as come true"
+msgstr "Uzavřít jako splněné"
+
+msgid "Postpone a season"
+msgstr "Odložit o sezónu"
+
+#, python-format
+msgid ""
+"The plan moves from %(old)s to %(new)s and stays open. The log keeps the "
+"move."
+msgstr ""
+"Plán se přesune z %(old)s na %(new)s a zůstane otevřený. Deník si přesun "
+"zapíše."
+
+#, python-format
+msgid "Postpone to %(season)s"
+msgstr "Odložit na %(season)s"
+
+msgid "Close the plan"
+msgstr "Uzavřít plán"
+
+msgid "How it ended"
+msgstr "Jak to skončilo"
+
+msgid "given up, bought elsewhere, no longer wanted"
+msgstr "vzdal jsem to, koupeno jinde, už nechci"
+
+msgid "it happened; nothing to write elsewhere"
+msgstr "stalo se; nic dalšího se nezapisuje"
+
+msgid ""
+"An animal that came true is written with “It came true”, so that it has "
+"its record."
+msgstr "Splněné zvíře se zakládá tlačítkem „Splněno“, aby mělo svůj záznam."
+
+msgid "Why, in a sentence (needed when dropped)"
+msgstr "Proč, jednou větou (u zrušení povinné)"
+
+msgid ""
+"A closed plan goes to the archive with its log and offers, and can be "
+"opened again."
+msgstr "Uzavřený plán jde do archivu i s deníkem a nabídkami a jde znovu otevřít."
+
+msgid "Remove the plan for good?"
+msgstr "Smazat plán natrvalo?"
+
+#, python-format
+msgid ""
+"The plan goes with its log (%(notes)s) and its offers (%(offers)s). This "
+"cannot be undone."
+msgstr ""
+"Plán zmizí i s deníkem (%(notes)s) a nabídkami (%(offers)s). Nejde to "
+"vrátit."
+
+#, python-format
+msgid "The animal %(uid)s stays; it only loses the link to this plan."
+msgstr "Zvíře %(uid)s zůstane, jen přijde o odkaz na tento plán."
+
+msgid "Remove for good"
+msgstr "Smazat natrvalo"
+
+msgid "Animals to get"
+msgstr "Zvířata"
+
+msgid "Pairing ideas"
+msgstr "Nápady na páry"
+
+msgid "Equipment to get"
+msgstr "Vybavení"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Going ahead"
+msgstr "Jde se do toho"
+
+msgid "Still ideas"
+msgstr "Zatím nápady"
+
+msgid "Offers passed over before offers lived under plans"
+msgstr "Staré odmítnuté nabídky – přesuň je pod plán"
+
+msgid ""
+"Animals to buy or keep back, pairing ideas and things to get. None of it "
+"counts as an animal."
+msgstr ""
+"Zvířata ke koupi nebo k ponechání, nápady na páry a vybavení. Nic z toho "
+"se nepočítá jako zvíře."
 
 #, python-format
 msgid "%(count)s plan added."
@@ -6747,30 +7182,14 @@ msgstr[2] "Přidáno %(count)s plánů."
 msgid "The file was not imported, nothing was added: %(why)s"
 msgstr "Soubor se nenahrál, nic nepřibylo: %(why)s"
 
-#, python-format
-msgid "Capacity in %(season)s"
-msgstr "Kapacita v sezóně %(season)s"
+msgid "The plan is gone, with its log and offers."
+msgstr "Plán je smazaný i s deníkem a nabídkami."
 
-#, python-format
-msgid "%(count)s place"
-msgid_plural "%(count)s places"
-msgstr[0] "%(count)s místo"
-msgstr[1] "%(count)s místa"
-msgstr[2] "%(count)s míst"
+msgid "The season at a glance"
+msgstr "Sezóna v kostce"
 
-#, python-format
-msgid "%(count)s breeder or holdback kept"
-msgid_plural "%(count)s breeders and holdbacks kept"
-msgstr[0] "%(count)s chovné zvíře nebo holdback"
-msgstr[1] "%(count)s chovná zvířata a holdbacky"
-msgstr[2] "%(count)s chovných zvířat a holdbacků"
-
-#, python-format
-msgid "%(count)s purchase or holdback planned"
-msgid_plural "%(count)s purchases and holdbacks planned"
-msgstr[0] "%(count)s plánovaný nákup nebo holdback"
-msgstr[1] "%(count)s plánované nákupy a holdbacky"
-msgstr[2] "%(count)s plánovaných nákupů a holdbacků"
+msgid "Room for animals"
+msgstr "Místa pro zvířata"
 
 #, python-format
 msgid "%(count)s place short"
@@ -6785,6 +7204,13 @@ msgid_plural "%(count)s free"
 msgstr[0] "%(count)s volné"
 msgstr[1] "%(count)s volná"
 msgstr[2] "%(count)s volných"
+
+msgid ""
+"needed / places for adults: breeders and holdbacks kept, plus purchases "
+"and holdbacks planned"
+msgstr ""
+"potřeba / místa pro dospělé: chovná a ponechaná zvířata plus plánované "
+"nákupy a holdbacky"
 
 #, python-format
 msgid ""
@@ -6824,12 +7250,19 @@ msgstr[0] "%(count)s místo pro dospělé (terária a boxy v racku)"
 msgstr[1] "%(count)s místa pro dospělé (terária a boxy v racku)"
 msgstr[2] "%(count)s míst pro dospělé (terária a boxy v racku)"
 
-msgid ""
-"No place is marked as meant for adults yet, so every terrarium and rack "
-"box is counted. Mark them on the place or on the rack."
-msgstr ""
-"Zatím žádné místo není označené pro dospělé, takže se počítají všechna "
-"terária a boxy v racku. Označ je u místa nebo u racku."
+#, python-format
+msgid "%(count)s breeder or holdback kept"
+msgid_plural "%(count)s breeders and holdbacks kept"
+msgstr[0] "%(count)s chovné zvíře nebo holdback"
+msgstr[1] "%(count)s chovná zvířata a holdbacky"
+msgstr[2] "%(count)s chovných zvířat a holdbacků"
+
+#, python-format
+msgid "%(count)s purchase or holdback planned"
+msgid_plural "%(count)s purchases and holdbacks planned"
+msgstr[0] "%(count)s plánovaný nákup nebo holdback"
+msgstr[1] "%(count)s plánované nákupy a holdbacky"
+msgstr[2] "%(count)s plánovaných nákupů a holdbacků"
 
 msgid ""
 "Set the species a place is meant for and the capacity is counted for each"
@@ -6838,39 +7271,95 @@ msgstr ""
 "Nastav u míst druh, pro který jsou určená, a kapacita se spočítá zvlášť "
 "pro každý druh."
 
-#, python-format
-msgid "One place short: build more before the plans come true."
-msgid_plural "%(count)s places short: build more before the plans come true."
-msgstr[0] "Chybí %(count)s místo: rozšiř ustájení, než se plány splní."
-msgstr[1] "Chybí %(count)s místa: rozšiř ustájení, než se plány splní."
-msgstr[2] "Chybí %(count)s míst: rozšiř ustájení, než se plány splní."
+msgid "Money for the season"
+msgstr "Peníze na sezónu"
 
 #, python-format
-msgid "%(count)s place to spare."
-msgid_plural "%(count)s places to spare."
-msgstr[0] "%(count)s místo volné."
-msgstr[1] "%(count)s místa volná."
-msgstr[2] "%(count)s míst volných."
+msgid "left of %(budget)s CZK"
+msgstr "zbývá z %(budget)s Kč"
 
-msgid "Every kind"
-msgstr "Všechny druhy"
+msgid "Share of the budget spent or planned"
+msgstr "Podíl rozpočtu utracený nebo naplánovaný"
+
+msgid "Still to pay"
+msgstr "Ještě zaplatit"
+
+msgid "Spent on plans"
+msgstr "Utraceno za plány"
+
+msgid "Without a price"
+msgstr "Bez ceny"
+
+msgid "Euros are not converted: the rate a month from now is not known."
+msgstr "Eura se nepřepočítávají: kurz za měsíc nikdo nezná."
+
+#, python-format
+msgid "Set a budget for %(season)s"
+msgstr "Nastavit rozpočet na %(season)s"
+
+msgid "Change the budget"
+msgstr "Změnit rozpočet"
+
+msgid "Empty clears the budget."
+msgstr "Prázdné pole rozpočet zruší."
+
+msgid "Decisions due"
+msgstr "Termíny rozhodnutí"
+
+msgid ""
+"Nothing to decide in the next three days. A plan with a day to decide by "
+"shows here and in the reminders."
+msgstr ""
+"Příští tři dny není co rozhodovat. Plán s termínem „rozhodnout do“ se "
+"ukáže tady a v Připomínkách."
+
+msgid "Kinds of plans"
+msgstr "Druhy plánů"
+
+msgid "Search the titles"
+msgstr "Hledat v názvech"
+
+msgid "Any priority"
+msgstr "Jakákoli priorita"
 
 msgid "Any season"
 msgstr "Každá sezóna"
+
+msgid "No plan here"
+msgstr "Tady žádný plán není"
+
+msgid "Plans that came true or were dropped end up here, with their log."
+msgstr "Sem se dostanou splněné a zrušené plány i s deníkem."
+
+msgid "Write down what you mean to buy, keep back or try, and it will be here."
+msgstr "Zapiš, co chceš koupit, nechat si nebo zkusit, a objeví se to tady."
+
+msgid ""
+"Open each and move it under the plan it was offered for; it becomes an "
+"offer turned down there."
+msgstr ""
+"Otevři každou a přesuň ji pod plán, ke kterému patřila; stane se z ní tam"
+" odmítnutá nabídka."
 
 #, python-format
 msgid "for %(animal)s"
 msgstr "pro %(animal)s"
 
+msgid "Became"
+msgstr "Vzniklo"
+
 #, python-format
-msgid "budget %(amount)s CZK"
-msgstr "rozpočet %(amount)s Kč"
+msgid "%(count)s genetic warning"
+msgid_plural "%(count)s genetic warnings"
+msgstr[0] "%(count)s varování genetiky"
+msgstr[1] "%(count)s varování genetiky"
+msgstr[2] "%(count)s varování genetiky"
 
-msgid "No plan here"
-msgstr "Tady žádný plán není"
+msgid "Go ahead with it"
+msgstr "Jde se do toho"
 
-msgid "Write down what you mean to buy, keep back or try, and it will be here."
-msgstr "Zapiš, co chceš koupit, nechat si nebo zkusit, a objeví se to tady."
+msgid "Back to ideas"
+msgstr "Zpět do nápadů"
 
 msgid "Add plans from a file"
 msgstr "Přidat plány ze souboru"

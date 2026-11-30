@@ -368,33 +368,71 @@ The calculator counts two lines that are not known to be one gene as two genes, 
 
 **Plans** (in the menu next to the breeding season) keeps what is not an
 animal yet: an animal **to buy**, a female **to keep back** from a clutch, a
-**pairing idea**, a candidate **passed over** with its price and why, and
-**equipment** to get. A plan has a status (idea, planned, came true,
-dropped), a season such as `2027/28`, a species and sex, morph options with
-the preferred one first, requirements, a budget or a price in CZK or EUR, the
-animal it is meant to be paired with, the pairings a holdback may come from,
-and the genes it should carry, written and checked exactly as an animal's.
+**pairing idea** and **equipment** to get. A plan has a status (idea,
+planned, came true, dropped), a **priority** (must have, would like, some
+day), a season such as `2027/28`, a day to **decide by**, a species and sex,
+morph options with the preferred one first, requirements, a budget or a price
+in CZK or EUR, the animal it is meant to be paired with, the pairings a
+holdback may come from, and the genes it should carry, written and checked
+exactly as an animal's.
 
 None of it counts as an animal: not in the overview's numbers, the capacity of
-the housing or the entities in Home Assistant. What plans do feed:
+the housing or the entities in Home Assistant.
 
-- **Capacity of a season:** adult places (terrariums and rack boxes) against
-  breeders and holdbacks kept plus the purchases and holdbacks planned for
-  that season, with a warning when they will not fit.
-- **Genetics check:** a plan with genes and an animal to pair with is crossed
-  with it, and what the catalogue reports as lethal, a defect or a wobble is
-  shown with the share of the clutch it concerns – Black Pastel × Black
-  Pastel, Black Pastel × Cinnamon and the rest.
-- **Holdbacks on the pairing:** a pairing's page lists the holdbacks planned
-  from it.
-- **Fulfil:** creates the animal – species, sex, genes, bought in or bred here,
-  and for a holdback the parents from its pairing – marks the plan as come
-  true and opens the animal's form to finish it.
+**The board.** At the top, the chosen season at a glance:
+
+- **Room for animals:** adult places against breeders and holdbacks kept plus
+  purchases and holdbacks planned – per species once places say which species
+  they are meant for (Housing → place or rack → *Meant for species*).
+- **Money for the season:** a budget you set, what the open plans will cost
+  (their price, or their budget before there is one; euros are summed apart
+  and not converted), what the plans that came true cost, and what is left.
+- **Decisions due:** plans whose day to decide by is within three days or past.
+  They are also in Reminders, under *Plans to decide*.
+
+Below, tabs – animals, pairing ideas, equipment, archive – and in each the
+plans going ahead and the ideas, as cards sorted by priority and decision day:
+the species' picture, priority, season, morphs, price, offers, log, and a
+warning when the genetics check finds something. **Go ahead with it** / **Back
+to ideas** moves a plan without opening it.
+
+**One plan's card** shows what it is, the genetics check with its partner, the
+**offers** and the **log**:
+
+- **Offers:** every animal or thing you are offered for the plan – what,
+  seller, sex, price, currency, link to the listing. **Choose** one and its
+  price and sex become the plan's (an idea becomes planned); **Turn down**
+  asks for the reason and keeps the offer under the plan.
+- **Log:** dated lines you write – a note, a contact with a seller, an offer
+  heard of, a decision – and the lines the add-on writes itself when the plan
+  moves (status, season, price, offers, closing). Those cannot be removed.
+
+**Steps, each confirmed in a dialog that says what it will do:**
+
+- **It came true** (purchase, holdback, equipment): a purchase or holdback
+  becomes an animal – species, sex, genes, bought in or bred here, for a
+  holdback the parents from its pairing, the chosen offer's sex and seller.
+  With an amount paid in CZK, an expense is written in Money (animals or
+  equipment) and the animal gets its purchase price; a purchase can start its
+  quarantine today. The plan is closed and goes to the archive.
+- **Postpone** moves the plan to the next season and keeps it open.
+- **Close** as dropped (with a reason) or, for a plan that makes no animal, as
+  come true. **Open again** brings a closed plan back.
+- **Remove** is only offered for a closed plan, and takes its log and offers.
+
+Candidates passed over that were written as plans of their own before offers
+existed are in the archive; open one and **Move it** under the plan it was
+offered for, where it becomes an offer turned down with its price, reason and
+log.
+
+A pairing's page lists the holdbacks planned from it; an animal's details show
+the plan it came from and the open plans meant to pair with it.
 
 **Add plans from a file** takes a JSON file `{"plans": [...]}` with the fields
 of the form, `species` as a species code, `pair_with` as an animal code,
-`pairings` as `[male, female, season]` and genes by any of their names. Plans
-are only added; one entry that cannot be read adds nothing and is named.
+`pairings` as `[male, female, season]`, genes by any of their names, and
+optionally `priority` and `decide_by` (`YYYY-MM-DD`). Plans are only added;
+one entry that cannot be read adds nothing and is named.
 
 ## Selling an animal
 

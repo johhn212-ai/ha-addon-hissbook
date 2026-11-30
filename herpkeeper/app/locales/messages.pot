@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.98\n"
+"Project-Id-Version: HerpKeeper 0.0.99\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 00:57+0100\n"
+"POT-Creation-Date: 2026-11-30 08:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -975,6 +975,39 @@ msgstr ""
 msgid "Dropped"
 msgstr ""
 
+msgid "Must have"
+msgstr ""
+
+msgid "Would like"
+msgstr ""
+
+msgid "Some day"
+msgstr ""
+
+msgid "Plain note"
+msgstr ""
+
+msgid "Talked to a seller"
+msgstr ""
+
+msgid "Heard of an offer"
+msgstr ""
+
+msgid "Decided"
+msgstr ""
+
+msgid "Moved by the add-on"
+msgstr ""
+
+msgid "Being weighed"
+msgstr ""
+
+msgid "The one chosen"
+msgstr ""
+
+msgid "Turned down"
+msgstr ""
+
 #, python-brace-format
 msgid ""
 "The female's {gene} is of the {female_line} line, the male's of the "
@@ -1282,6 +1315,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "Decide on %(title)s (%(when)s)"
+msgstr ""
+
+#, python-format
 msgid "The oldest batch of %(name)s is %(num)s day old"
 msgid_plural "The oldest batch of %(name)s is %(num)s days old"
 msgstr[0] ""
@@ -1399,8 +1436,104 @@ msgstr ""
 msgid "Pick a species for the genes."
 msgstr ""
 
+msgid "Pick a day from the calendar."
+msgstr ""
+
 #, python-format
 msgid "From the plan: %(title)s"
+msgstr ""
+
+msgid "Write something, up to 4000 characters."
+msgstr ""
+
+msgid "Say in a sentence why, up to 1000 characters."
+msgstr ""
+
+msgid "Say what is offered, up to 200 characters."
+msgstr ""
+
+msgid "A link starts with http:// or https://."
+msgstr ""
+
+msgid "Days of quarantine are a whole number from 1 to 365."
+msgstr ""
+
+msgid "The plan is closed. Open it again first."
+msgstr ""
+
+msgid "Only a closed plan can be removed. Close it first."
+msgstr ""
+
+msgid "Pick how the plan ended."
+msgstr ""
+
+msgid "Pick an open plan the offer belongs to."
+msgstr ""
+
+msgid "The plan needs a species before an animal can be made of it."
+msgstr ""
+
+#, python-format
+msgid "Status: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Season: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Price: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Postponed: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Closed: %(outcome)s"
+msgstr ""
+
+msgid "Opened again"
+msgstr ""
+
+#, python-format
+msgid "Plan: %(title)s"
+msgstr ""
+
+#, python-format
+msgid "New arrival from the plan %(title)s"
+msgstr ""
+
+#, python-format
+msgid "animal %(uid)s"
+msgstr ""
+
+#, python-format
+msgid "expense %(amount)s CZK"
+msgstr ""
+
+#, python-format
+msgid "quarantine %(days)s days"
+msgstr ""
+
+#, python-format
+msgid "Offer added: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer chosen: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer passed over: %(offer)s — %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Offer reconsidered: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer removed: %(offer)s"
 msgstr ""
 
 msgid "The record cannot be printed: its typeface is missing from the add-on."
@@ -1412,6 +1545,9 @@ msgstr ""
 msgid ""
 "The certificate cannot be printed: its typeface is missing from the add-"
 "on."
+msgstr ""
+
+msgid "Plan written"
 msgstr ""
 
 msgid "Skip to content"
@@ -1835,6 +1971,9 @@ msgid "Purchase price"
 msgstr ""
 
 msgid "Parents"
+msgstr ""
+
+msgid "Came from the plan"
 msgstr ""
 
 msgid "New animal"
@@ -6008,6 +6147,9 @@ msgstr ""
 msgid "Feeder stock"
 msgstr ""
 
+msgid "Plans to decide"
+msgstr ""
+
 msgid "Old crickets"
 msgstr ""
 
@@ -6258,30 +6400,22 @@ msgid ""
 "filter, with how often each wants seeing to."
 msgstr ""
 
-#, python-format
-msgid "Became %(uid)s"
-msgstr ""
-
-msgid "Make the animal this plan came true as?"
-msgstr ""
-
-msgid "Fulfil: create the animal"
-msgstr ""
-
-msgid "Forget this plan?"
-msgstr ""
-
-#, python-format
-msgid "Genetics check with %(animal)s"
-msgstr ""
-
-msgid "of the clutch"
+msgid "Edit the plan"
 msgstr ""
 
 msgid "Title"
 msgstr ""
 
 msgid "Kind"
+msgstr ""
+
+msgid "open it again on the plan to change it"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Decide by"
 msgstr ""
 
 msgid "Morph options, the preferred first, one per line"
@@ -6314,6 +6448,14 @@ msgstr ""
 msgid "Reason it was passed over, or a remark"
 msgstr ""
 
+msgid "About the plan"
+msgstr ""
+
+msgid ""
+"What it is for, what to watch out for. Dated notes go into the log on the"
+" plan."
+msgstr ""
+
 msgid "Genes it should carry"
 msgstr ""
 
@@ -6323,9 +6465,285 @@ msgstr ""
 msgid "Pick a species and save to write genes."
 msgstr ""
 
+#, python-format
+msgid "season %(season)s"
+msgstr ""
+
+#, python-format
+msgid "decide by %(day)s"
+msgstr ""
+
+msgid "It came true"
+msgstr ""
+
+msgid "Postpone"
+msgstr ""
+
+msgid "Open again"
+msgstr ""
+
+#, python-format
+msgid "Postponed to %(season)s."
+msgstr ""
+
+msgid "The plan is closed and in the archive."
+msgstr ""
+
+msgid "The plan is open again."
+msgstr ""
+
+msgid "Done. The plan is in the archive."
+msgstr ""
+
+msgid "The old entry is now an offer turned down under this plan."
+msgstr ""
+
+msgid "Expense"
+msgstr ""
+
+msgid "Move under the plan it was offered for"
+msgstr ""
+
 msgid ""
-"Animals to buy or keep back, pairing ideas, offers passed over and things"
-" to get. None of it counts as an animal."
+"An offer passed over belongs under the plan it was offered for. Moved "
+"there, it becomes an offer turned down, with its price, reason and log, "
+"and this entry goes."
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Move it"
+msgstr ""
+
+msgid "There is no open plan to buy something yet. Write the plan first."
+msgstr ""
+
+msgid "Budget"
+msgstr ""
+
+msgid "From the clutch of"
+msgstr ""
+
+msgid "Morph options"
+msgstr ""
+
+msgid "Requirements"
+msgstr ""
+
+#, python-format
+msgid "Genetics check with %(animal)s"
+msgstr ""
+
+msgid "of the clutch"
+msgstr ""
+
+msgid ""
+"Nothing serious is reported for this pairing: no lethal combination, "
+"defect or wobble."
+msgstr ""
+
+msgid "Offers"
+msgstr ""
+
+msgid "the listing"
+msgstr ""
+
+msgid "Why not:"
+msgstr ""
+
+msgid "Turn down"
+msgstr ""
+
+msgid "Weigh again"
+msgstr ""
+
+msgid "Forget this offer? It goes from the list; the log keeps a line about it."
+msgstr ""
+
+msgid "Forget the offer"
+msgstr ""
+
+#, python-format
+msgid "Turn down %(offer)s"
+msgstr ""
+
+msgid "Why not, in a sentence"
+msgstr ""
+
+msgid "too small, unproven het, seller does not answer…"
+msgstr ""
+
+msgid ""
+"No offer yet. Keep every animal or thing you are offered here, with the "
+"price and the link, and choose one."
+msgstr ""
+
+msgid "Add an offer"
+msgstr ""
+
+msgid "What is offered"
+msgstr ""
+
+msgid "Clown het DG, female 2024, 1200 g"
+msgstr ""
+
+msgid "Seller"
+msgstr ""
+
+msgid "Link to the listing"
+msgstr ""
+
+msgid "Add the offer"
+msgstr ""
+
+msgid "Log"
+msgstr ""
+
+msgid "What the line is"
+msgstr ""
+
+msgid "Wrote to the seller, asked for photos of the belly…"
+msgstr ""
+
+msgid "Remove this line from the log?"
+msgstr ""
+
+msgid "Remove the line"
+msgstr ""
+
+msgid ""
+"Nothing written yet. Contacts, offers you hear of and decisions go here "
+"with the day, so the plan keeps its story."
+msgstr ""
+
+msgid "The plan came true"
+msgstr ""
+
+#, python-format
+msgid "A new animal is written: %(species)s, %(sex)s, %(status)s."
+msgstr ""
+
+#, python-format
+msgid "From the offer chosen: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "seller %(seller)s as its breeder"
+msgstr ""
+
+msgid "It carries the genes of the plan; check them on its form."
+msgstr ""
+
+#, python-format
+msgid "Its parents are those of the pairing %(season)s."
+msgstr ""
+
+msgid "The plan is closed as come true and goes to the archive with its log."
+msgstr ""
+
+msgid "Paid, in CZK"
+msgstr ""
+
+#, python-format
+msgid ""
+"With an amount, an expense is written in Money (%(category)s) and, for an"
+" animal, its purchase price. Empty writes no expense."
+msgstr ""
+
+msgid "The plan's price is in euros: write what it came to in crowns."
+msgstr ""
+
+msgid "Start its quarantine today"
+msgstr ""
+
+msgid "Days of quarantine"
+msgstr ""
+
+msgid "Write the animal"
+msgstr ""
+
+msgid "Close as come true"
+msgstr ""
+
+msgid "Postpone a season"
+msgstr ""
+
+#, python-format
+msgid ""
+"The plan moves from %(old)s to %(new)s and stays open. The log keeps the "
+"move."
+msgstr ""
+
+#, python-format
+msgid "Postpone to %(season)s"
+msgstr ""
+
+msgid "Close the plan"
+msgstr ""
+
+msgid "How it ended"
+msgstr ""
+
+msgid "given up, bought elsewhere, no longer wanted"
+msgstr ""
+
+msgid "it happened; nothing to write elsewhere"
+msgstr ""
+
+msgid ""
+"An animal that came true is written with “It came true”, so that it has "
+"its record."
+msgstr ""
+
+msgid "Why, in a sentence (needed when dropped)"
+msgstr ""
+
+msgid ""
+"A closed plan goes to the archive with its log and offers, and can be "
+"opened again."
+msgstr ""
+
+msgid "Remove the plan for good?"
+msgstr ""
+
+#, python-format
+msgid ""
+"The plan goes with its log (%(notes)s) and its offers (%(offers)s). This "
+"cannot be undone."
+msgstr ""
+
+#, python-format
+msgid "The animal %(uid)s stays; it only loses the link to this plan."
+msgstr ""
+
+msgid "Remove for good"
+msgstr ""
+
+msgid "Animals to get"
+msgstr ""
+
+msgid "Pairing ideas"
+msgstr ""
+
+msgid "Equipment to get"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
+msgid "Going ahead"
+msgstr ""
+
+msgid "Still ideas"
+msgstr ""
+
+msgid "Offers passed over before offers lived under plans"
+msgstr ""
+
+msgid ""
+"Animals to buy or keep back, pairing ideas and things to get. None of it "
+"counts as an animal."
 msgstr ""
 
 #, python-format
@@ -6338,27 +6756,14 @@ msgstr[1] ""
 msgid "The file was not imported, nothing was added: %(why)s"
 msgstr ""
 
-#, python-format
-msgid "Capacity in %(season)s"
+msgid "The plan is gone, with its log and offers."
 msgstr ""
 
-#, python-format
-msgid "%(count)s place"
-msgid_plural "%(count)s places"
-msgstr[0] ""
-msgstr[1] ""
+msgid "The season at a glance"
+msgstr ""
 
-#, python-format
-msgid "%(count)s breeder or holdback kept"
-msgid_plural "%(count)s breeders and holdbacks kept"
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-format
-msgid "%(count)s purchase or holdback planned"
-msgid_plural "%(count)s purchases and holdbacks planned"
-msgstr[0] ""
-msgstr[1] ""
+msgid "Room for animals"
+msgstr ""
 
 #, python-format
 msgid "%(count)s place short"
@@ -6371,6 +6776,11 @@ msgid "%(count)s free"
 msgid_plural "%(count)s free"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid ""
+"needed / places for adults: breeders and holdbacks kept, plus purchases "
+"and holdbacks planned"
+msgstr ""
 
 #, python-format
 msgid ""
@@ -6400,46 +6810,106 @@ msgid_plural "%(count)s adult places (terrariums and rack boxes)"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid ""
-"No place is marked as meant for adults yet, so every terrarium and rack "
-"box is counted. Mark them on the place or on the rack."
-msgstr ""
+#, python-format
+msgid "%(count)s breeder or holdback kept"
+msgid_plural "%(count)s breeders and holdbacks kept"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s purchase or holdback planned"
+msgid_plural "%(count)s purchases and holdbacks planned"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid ""
 "Set the species a place is meant for and the capacity is counted for each"
 " species apart."
 msgstr ""
 
-#, python-format
-msgid "One place short: build more before the plans come true."
-msgid_plural "%(count)s places short: build more before the plans come true."
-msgstr[0] ""
-msgstr[1] ""
+msgid "Money for the season"
+msgstr ""
 
 #, python-format
-msgid "%(count)s place to spare."
-msgid_plural "%(count)s places to spare."
-msgstr[0] ""
-msgstr[1] ""
+msgid "left of %(budget)s CZK"
+msgstr ""
 
-msgid "Every kind"
+msgid "Share of the budget spent or planned"
+msgstr ""
+
+msgid "Still to pay"
+msgstr ""
+
+msgid "Spent on plans"
+msgstr ""
+
+msgid "Without a price"
+msgstr ""
+
+msgid "Euros are not converted: the rate a month from now is not known."
+msgstr ""
+
+#, python-format
+msgid "Set a budget for %(season)s"
+msgstr ""
+
+msgid "Change the budget"
+msgstr ""
+
+msgid "Empty clears the budget."
+msgstr ""
+
+msgid "Decisions due"
+msgstr ""
+
+msgid ""
+"Nothing to decide in the next three days. A plan with a day to decide by "
+"shows here and in the reminders."
+msgstr ""
+
+msgid "Kinds of plans"
+msgstr ""
+
+msgid "Search the titles"
+msgstr ""
+
+msgid "Any priority"
 msgstr ""
 
 msgid "Any season"
+msgstr ""
+
+msgid "No plan here"
+msgstr ""
+
+msgid "Plans that came true or were dropped end up here, with their log."
+msgstr ""
+
+msgid "Write down what you mean to buy, keep back or try, and it will be here."
+msgstr ""
+
+msgid ""
+"Open each and move it under the plan it was offered for; it becomes an "
+"offer turned down there."
 msgstr ""
 
 #, python-format
 msgid "for %(animal)s"
 msgstr ""
 
+msgid "Became"
+msgstr ""
+
 #, python-format
-msgid "budget %(amount)s CZK"
+msgid "%(count)s genetic warning"
+msgid_plural "%(count)s genetic warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Go ahead with it"
 msgstr ""
 
-msgid "No plan here"
-msgstr ""
-
-msgid "Write down what you mean to buy, keep back or try, and it will be here."
+msgid "Back to ideas"
 msgstr ""
 
 msgid "Add plans from a file"

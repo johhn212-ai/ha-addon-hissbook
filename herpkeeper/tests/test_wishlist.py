@@ -213,7 +213,7 @@ def test_the_screens_list_edit_and_import(build_client: ClientFactory) -> None:
             species_id = _python(session).id
         page = client.get("/wishlist")
         assert page.status_code == HTTPStatus.OK
-        assert "Capacity in" in page.text
+        assert "Decisions due" in page.text
         token = client.cookies[CSRF_COOKIE]
         created = client.post(
             "/wishlist",
@@ -251,13 +251,15 @@ def test_the_screens_list_edit_and_import(build_client: ClientFactory) -> None:
             follow_redirects=False,
         )
         listed = client.get(imported.headers["location"]).text
+        equipment = client.get("/wishlist?tab=equipment").text
 
     assert "Pied DH DG Clown" in detail
-    assert "Fulfil: create the animal" in detail
+    assert "It came true" in detail
     assert refused.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert "A season is written like 2027/28." in refused.text
     assert "1 plan added." in listed
-    assert "SAMLA lids" in listed
+    assert "SAMLA lids" in equipment
+    assert "SAMLA lids" not in listed
     assert "DG het Clown male" in listed
 
 

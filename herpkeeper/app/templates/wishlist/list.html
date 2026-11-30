@@ -1,97 +1,235 @@
 {% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
 
 {% block title %}{{ _("Plans") }} · HerpKeeper{% endblock %}
+
+{% macro tab_label(tab) -%}
+{%- if tab == 'animals' %}{{ _("Animals to get") }}
+{%- elif tab == 'pairs' %}{{ _("Pairing ideas") }}
+{%- elif tab == 'equipment' %}{{ _("Equipment to get") }}
+{%- else %}{{ _("Archive") }}{% endif -%}
+{%- endmacro %}
+
+{% macro group_label(key) -%}
+{%- if key == 'planned' %}{{ _("Going ahead") }}
+{%- elif key == 'idea' %}{{ _("Still ideas") }}
+{%- elif key == 'done' %}{{ wish_status_label('done') }}
+{%- elif key == 'dropped' %}{{ wish_status_label('dropped') }}
+{%- else %}{{ _("Offers passed over before offers lived under plans") }}{% endif -%}
+{%- endmacro %}
+
+{% set query_now = request.url.query %}
 
 {% block content %}
 <div class="page-head">
   <div>
     <h1>{{ _("Plans") }}</h1>
-    <p class="subtitle">{{ _("Animals to buy or keep back, pairing ideas, offers passed over and things to get. None of it counts as an animal.") }}</p>
+    <p class="subtitle">{{ _("Animals to buy or keep back, pairing ideas and things to get. None of it counts as an animal.") }}</p>
   </div>
   <div class="actions">
-    <a class="button" href="{{ path('wishlist_new') }}">{{ _("New plan") }}</a>
+    {% set new_kind = {'animals': 'purchase', 'pairs': 'pairing_idea', 'equipment': 'equipment'}.get(filters.tab, 'purchase') %}
+    <a class="button" href="{{ path('wishlist_new') }}?kind={{ new_kind }}">{{ icon("new", 18) }} {{ _("New plan") }}</a>
   </div>
 </div>
 
 {% if imported %}<div class="inline-error ok" role="status"><span>{% trans count=imported|int %}{{ count }} plan added.{% pluralize %}{{ count }} plans added.{% endtrans %}</span></div>{% endif %}
 {% if import_error %}<div class="inline-error" role="alert"><span>{{ _("The file was not imported, nothing was added: %(why)s", why=import_error) }}</span></div>{% endif %}
+{% if budget_error %}<div class="inline-error" role="alert"><span>{{ budget_error }}</span></div>{% endif %}
+{% if notice == 'removed' %}<div class="inline-error ok" role="status"><span>{{ _("The plan is gone, with its log and offers.") }}</span></div>{% endif %}
 
-<section class="panel{% if capacity.over %} is-overdue{% endif %}" id="capacity">
-  <h2>{{ _("Capacity in %(season)s", season=capacity.season) }}</h2>
-  {% if capacity.per_species %}
-  <ul class="plain-list capacity-species">
-    {% for row in capacity.by_species %}{% set sp = species_by_id.get(row.species_id) %}
-    <li{% if row.over %} class="is-short"{% endif %}>
-      <strong>{{ local_text(sp.name_i18n) if sp else '#' ~ row.species_id }}</strong>
-      <span class="muted">{% trans count=row.places %}{{ count }} place{% pluralize %}{{ count }} places{% endtrans %}
-        · {% trans count=row.adults %}{{ count }} breeder or holdback kept{% pluralize %}{{ count }} breeders and holdbacks kept{% endtrans %}
-        · {% trans count=row.planned %}{{ count }} purchase or holdback planned{% pluralize %}{{ count }} purchases and holdbacks planned{% endtrans %}</span>
-      {% if row.over %}<span class="chip warn-high">{% trans count=row.needed - row.places %}{{ count }} place short{% pluralize %}{{ count }} places short{% endtrans %}</span>
-      {% else %}<span class="chip">{% trans count=row.places - row.needed %}{{ count }} free{% pluralize %}{{ count }} free{% endtrans %}</span>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% if capacity.loose_places %}<p class="muted">{% trans count=capacity.loose_places %}{{ count }} place for adults has no species and is not counted. Set the species on the place or on the rack.{% pluralize %}{{ count }} places for adults have no species and are not counted. Set the species on the place or on the rack.{% endtrans %}</p>{% endif %}
-  {% if capacity.loose_plans %}<p class="muted">{% trans count=capacity.loose_plans %}{{ count }} plan has no species, so it is not counted anywhere.{% pluralize %}{{ count }} plans have no species, so they are not counted anywhere.{% endtrans %}</p>{% endif %}
-  {% else %}
-  <p>
-    {% if capacity.marked %}{% trans count=capacity.places %}{{ count }} place meant for adults{% pluralize %}{{ count }} places meant for adults{% endtrans %}
-    {% else %}{% trans count=capacity.places %}{{ count }} adult place (terrariums and rack boxes){% pluralize %}{{ count }} adult places (terrariums and rack boxes){% endtrans %}{% endif %}
-    · {% trans count=capacity.adults %}{{ count }} breeder or holdback kept{% pluralize %}{{ count }} breeders and holdbacks kept{% endtrans %}
-    · {% trans count=capacity.planned %}{{ count }} purchase or holdback planned{% pluralize %}{{ count }} purchases and holdbacks planned{% endtrans %}
-  </p>
-  {% if not capacity.marked %}<p class="muted">{{ _("No place is marked as meant for adults yet, so every terrarium and rack box is counted. Mark them on the place or on the rack.") }}</p>{% endif %}
-  <p class="muted">{{ _("Set the species a place is meant for and the capacity is counted for each species apart.") }}</p>
-  {% if capacity.over %}
-  <div class="inline-error" role="alert"><span>{% trans count=capacity.needed - capacity.places %}One place short: build more before the plans come true.{% pluralize %}{{ count }} places short: build more before the plans come true.{% endtrans %}</span></div>
-  {% else %}
-  <p class="muted">{% trans count=capacity.places - capacity.needed %}{{ count }} place to spare.{% pluralize %}{{ count }} places to spare.{% endtrans %}</p>
-  {% endif %}
-  {% endif %}
+<form class="plan-season" method="get" action="{{ path('wishlist_list') }}">
+    <input type="hidden" name="tab" value="{{ filters.tab }}">
+    <label class="field">
+      <span>{{ _("Season") }}</span>
+      <select name="season" onchange="this.form.submit()">
+        {% for item in seasons %}<option value="{{ item }}"{% if item == season %} selected{% endif %}>{{ item }}</option>{% endfor %}
+      </select>
+    </label>
+    <noscript><button class="button ghost" type="submit">{{ _("Show") }}</button></noscript>
+  </form>
+
+<section class="plan-summary" aria-label="{{ _('The season at a glance') }}">
+  <article class="summary-tile{% if capacity.over %} is-short{% endif %}" id="capacity">
+    <h2>{{ _("Room for animals") }}</h2>
+    {% if capacity.per_species %}
+    <ul class="plain-list capacity-species">
+      {% for row in capacity.by_species %}{% set sp = species_by_id.get(row.species_id) %}
+      <li{% if row.over %} class="is-short"{% endif %}>
+        <strong>{{ local_text(sp.name_i18n) if sp else '#' ~ row.species_id }}</strong>
+        <span class="muted">{{ row.needed }} / {{ row.places }}</span>
+        {% if row.over %}<span class="chip small warn-high">{% trans count=row.needed - row.places %}{{ count }} place short{% pluralize %}{{ count }} places short{% endtrans %}</span>
+        {% else %}<span class="chip small">{% trans count=row.places - row.needed %}{{ count }} free{% pluralize %}{{ count }} free{% endtrans %}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="muted small">{{ _("needed / places for adults: breeders and holdbacks kept, plus purchases and holdbacks planned") }}</p>
+    {% if capacity.loose_places %}<p class="muted small">{% trans count=capacity.loose_places %}{{ count }} place for adults has no species and is not counted. Set the species on the place or on the rack.{% pluralize %}{{ count }} places for adults have no species and are not counted. Set the species on the place or on the rack.{% endtrans %}</p>{% endif %}
+    {% if capacity.loose_plans %}<p class="muted small">{% trans count=capacity.loose_plans %}{{ count }} plan has no species, so it is not counted anywhere.{% pluralize %}{{ count }} plans have no species, so they are not counted anywhere.{% endtrans %}</p>{% endif %}
+    {% else %}
+    <p class="summary-figure">{{ capacity.needed }} / {{ capacity.places }}</p>
+    <p class="muted small">
+      {% if capacity.marked %}{% trans count=capacity.places %}{{ count }} place meant for adults{% pluralize %}{{ count }} places meant for adults{% endtrans %}
+      {% else %}{% trans count=capacity.places %}{{ count }} adult place (terrariums and rack boxes){% pluralize %}{{ count }} adult places (terrariums and rack boxes){% endtrans %}{% endif %}
+      · {% trans count=capacity.adults %}{{ count }} breeder or holdback kept{% pluralize %}{{ count }} breeders and holdbacks kept{% endtrans %}
+      · {% trans count=capacity.planned %}{{ count }} purchase or holdback planned{% pluralize %}{{ count }} purchases and holdbacks planned{% endtrans %}
+    </p>
+    {% if capacity.over %}<p class="chip warn-high">{% trans count=capacity.needed - capacity.places %}{{ count }} place short{% pluralize %}{{ count }} places short{% endtrans %}</p>{% endif %}
+    <p class="muted small">{{ _("Set the species a place is meant for and the capacity is counted for each species apart.") }}</p>
+    {% endif %}
+  </article>
+
+  <article class="summary-tile{% if money.over %} is-short{% endif %}" id="money">
+    <h2>{{ _("Money for the season") }}</h2>
+    {% if money.budget is not none %}
+    <p class="summary-figure">{{ format_decimal(money.left) }} <span class="unit">CZK</span></p>
+    <p class="muted small">{{ _("left of %(budget)s CZK", budget=format_decimal(money.budget)) }}</p>
+    <div class="meter" role="img" aria-label="{{ _('Share of the budget spent or planned') }}">
+      {% set used = (money.spent_czk + money.committed_czk) %}
+      {% set share = ((used / money.budget * 100) if money.budget > 0 else 100) | float %}
+      <span class="meter-spent" style="width: {{ [((money.spent_czk / money.budget * 100) if money.budget > 0 else 0) | float, 100] | min }}%"></span>
+      <span class="meter-planned" style="width: {{ [share, 100] | min }}%"></span>
+    </div>
+    {% endif %}
+    <dl class="summary-facts">
+      <div><dt>{{ _("Still to pay") }}</dt><dd>{{ format_decimal(money.committed_czk) }} CZK{% if money.committed_eur %} + {{ format_decimal(money.committed_eur) }} EUR{% endif %}</dd></div>
+      <div><dt>{{ _("Spent on plans") }}</dt><dd>{{ format_decimal(money.spent_czk) }} CZK</dd></div>
+      {% if money.unpriced %}<div><dt>{{ _("Without a price") }}</dt><dd>{{ money.unpriced }}</dd></div>{% endif %}
+    </dl>
+    {% if money.committed_eur %}<p class="muted small">{{ _("Euros are not converted: the rate a month from now is not known.") }}</p>{% endif %}
+    <details class="more">
+      <summary>{% if money.budget is none %}{{ _("Set a budget for %(season)s", season=season) }}{% else %}{{ _("Change the budget") }}{% endif %}</summary>
+      <form class="tap-row" method="post" action="{{ path('wishlist_budget') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="season" value="{{ season }}">
+        <label class="field">
+          <span>{{ _("Budget in CZK") }}</span>
+          <input type="text" inputmode="decimal" name="budget_czk" value="{{ money.budget if money.budget is not none else '' }}" placeholder="40000">
+        </label>
+        <button class="button ghost" type="submit">{{ _("Save") }}</button>
+      </form>
+      <p class="muted small">{{ _("Empty clears the budget.") }}</p>
+    </details>
+  </article>
+
+  <article class="summary-tile{% if due %} has-due{% endif %}" id="due">
+    <h2>{{ _("Decisions due") }}</h2>
+    {% if due %}
+    <ul class="plain-list due-list">
+      {% for item in due %}
+      <li class="{{ 'is-overdue' if item.decide_by < today else 'is-soon' }}">
+        <a href="{{ path('wishlist_item', item_id=item.id) }}">{{ item.title }}</a>
+        <span class="chip small {{ 'warn-high' if item.decide_by < today else 'warn-low' }}">{{ format_date(item.decide_by, 'short') }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted small">{{ _("Nothing to decide in the next three days. A plan with a day to decide by shows here and in the reminders.") }}</p>
+    {% endif %}
+  </article>
 </section>
 
+<nav class="subnav" aria-label="{{ _('Kinds of plans') }}">
+  {% for tab in tabs %}
+  <a class="subnav-link" href="{{ path('wishlist_list') }}?tab={{ tab }}{% if filters.season %}&season={{ filters.season }}{% endif %}"{% if tab == filters.tab %} aria-current="page"{% endif %}>
+    <span>{{ tab_label(tab) }}</span><span class="count">{{ board.counts[tab] }}</span>
+  </a>
+  {% endfor %}
+</nav>
+
 <form class="filters" method="get" action="{{ path('wishlist_list') }}">
-  <select class="field" name="kind" aria-label="{{ _('Kind') }}">
-    <option value="">{{ _("Every kind") }}</option>
-    {% for kind in kinds %}<option value="{{ kind.value }}"{% if filters.kind == kind %} selected{% endif %}>{{ wish_kind_label(kind) }}</option>{% endfor %}
+  <input type="hidden" name="tab" value="{{ filters.tab }}">
+  <input class="field grow" type="search" name="q" value="{{ filters.search or '' }}" placeholder="{{ _('Search the titles') }}" aria-label="{{ _('Search the titles') }}">
+  {% if species_list | length > 1 %}
+  <select class="field" name="species_id" aria-label="{{ _('Species') }}">
+    <option value="">{{ _("All species") }}</option>
+    {% for sp in species_list %}<option value="{{ sp.id }}"{% if filters.species_id == sp.id %} selected{% endif %}>{{ local_text(sp.name_i18n) }}</option>{% endfor %}
   </select>
-  <select class="field" name="status" aria-label="{{ _('Status') }}">
-    <option value="">{{ _("Any status") }}</option>
-    {% for status in statuses %}<option value="{{ status.value }}"{% if filters.status == status %} selected{% endif %}>{{ wish_status_label(status) }}</option>{% endfor %}
+  {% endif %}
+  <select class="field" name="priority" aria-label="{{ _('Priority') }}">
+    <option value="">{{ _("Any priority") }}</option>
+    {% for item in priorities %}<option value="{{ item.value }}"{% if filters.priority == item %} selected{% endif %}>{{ wish_priority_label(item) }}</option>{% endfor %}
   </select>
   <select class="field" name="season" aria-label="{{ _('Season') }}">
     <option value="">{{ _("Any season") }}</option>
-    {% for season in seasons %}<option value="{{ season }}"{% if filters.season == season %} selected{% endif %}>{{ season }}</option>{% endfor %}
+    {% for item in seasons %}<option value="{{ item }}"{% if filters.season == item %} selected{% endif %}>{{ item }}</option>{% endfor %}
   </select>
   <button class="button ghost" type="submit">{{ _("Show") }}</button>
+  {% if filters.active %}<a class="button ghost" href="{{ path('wishlist_list') }}?tab={{ filters.tab }}">{{ _("Clear") }}</a>{% endif %}
 </form>
 
-{% if plans %}
-<ul class="timeline full plans">
-  {% for plan in plans %}
-  <li>
-    <span class="what">
-      <a href="{{ path('wishlist_item', item_id=plan.id) }}"><strong>{{ plan.title }}</strong></a>
-      <span class="chip small">{{ wish_kind_label(plan.kind) }}</span>
-      <span class="chip small{% if plan.status.value == 'planned' %} status-breeding{% endif %}">{{ wish_status_label(plan.status) }}</span>
-      <span class="muted">
-        {% if plan.season_target %}· {{ plan.season_target }}{% endif %}
-        {% if plan.species_id and plan.species_id in species_by_id %}· {{ local_text(species_by_id[plan.species_id].name_i18n) }}{% endif %}
-        {% if plan.sex %}· {{ sex_label(plan.sex) }}{% endif %}
-        {% if plan.pair_with_id in animal_by_id %}· {{ _("for %(animal)s", animal=animal_by_id[plan.pair_with_id].name or animal_by_id[plan.pair_with_id].uid) }}{% endif %}
-        {% if plan.price %}· {{ format_decimal(plan.price) }} {{ plan.currency or 'CZK' }}{% endif %}
-        {% if plan.budget_czk %}· {{ _("budget %(amount)s CZK", amount=format_decimal(plan.budget_czk)) }}{% endif %}
-      </span>
-      {% if plan.result_animal_id in animal_by_id %}<a class="chip small" href="{{ path('animals_detail', animal_id=plan.result_animal_id) }}">{{ animal_by_id[plan.result_animal_id].uid }}</a>{% endif %}
-    </span>
-  </li>
-  {% endfor %}
-</ul>
-{% else %}
+{% if board.empty %}
 <div class="empty">
   <p class="empty-title">{{ _("No plan here") }}</p>
-  <p class="muted">{{ _("Write down what you mean to buy, keep back or try, and it will be here.") }}</p>
+  <p class="muted">
+    {% if filters.active %}{{ _("Try a wider filter, or clear the filters.") }}
+    {% elif filters.tab == 'archive' %}{{ _("Plans that came true or were dropped end up here, with their log.") }}
+    {% else %}{{ _("Write down what you mean to buy, keep back or try, and it will be here.") }}{% endif %}
+  </p>
 </div>
+{% else %}
+{% for key, cards in board.groups if cards %}
+<section class="plan-group" aria-labelledby="group-{{ key }}">
+  <h2 class="plan-group-title" id="group-{{ key }}">{{ group_label(key) }} <span class="count">{{ cards | length }}</span></h2>
+  {% if key == 'candidates' %}<p class="muted small">{{ _("Open each and move it under the plan it was offered for; it becomes an offer turned down there.") }}</p>{% endif %}
+  <ul class="cards plan-cards">
+    {% for card in cards %}{% set item = card.item %}
+    <li class="card plan-card prio-{{ card.priority.value }}{% if card.due %} due-{{ card.due }}{% endif %}{% if filters.tab == 'archive' %} is-closed{% endif %}" id="plan-{{ item.id }}">
+      <a class="card-link" href="{{ path('wishlist_item', item_id=item.id) }}">
+        <div class="plan-card-top">
+          {% if card.species and card.species.photo %}
+          <span class="plan-thumb"><img src="{{ catalogue_asset('species/' ~ card.species.photo.file) }}" loading="lazy" alt=""></span>
+          {% else %}
+          <span class="plan-thumb is-empty">{{ icon("plan" if item.kind.value != 'equipment' else "upkeep", 22) }}</span>
+          {% endif %}
+          <div class="plan-card-heading">
+            <div class="plan-chips">
+              {% if item.status.value in ('idea', 'planned') and item.kind.value != 'rejected_candidate' %}<span class="chip small prio prio-{{ card.priority.value }}">{{ wish_priority_label(card.priority) }}</span>{% endif %}
+              <span class="chip small">{{ wish_kind_label(item.kind) }}</span>
+              {% if item.season_target %}<span class="chip small">{{ item.season_target }}</span>{% endif %}
+              {% if card.due == 'overdue' %}<span class="chip small warn-high">{{ _("decide by %(day)s", day=format_date(item.decide_by, 'short')) }}</span>
+              {% elif card.due == 'soon' %}<span class="chip small warn-low">{{ _("decide by %(day)s", day=format_date(item.decide_by, 'short')) }}</span>
+              {% elif item.decide_by and item.status.value in ('idea', 'planned') %}<span class="chip small">{{ _("decide by %(day)s", day=format_date(item.decide_by, 'short')) }}</span>{% endif %}
+            </div>
+            <h3 class="card-title">{{ item.title }}</h3>
+            <p class="card-morph">
+              {% if card.species %}{{ local_text(card.species.name_i18n) }}{% endif %}{% if item.sex and item.sex.value != 'U' %} · {{ sex_label(item.sex) }}{% endif %}{% if card.partner %} · {{ _("for %(animal)s", animal=card.partner.name or card.partner.uid) }}{% endif %}
+            </p>
+          </div>
+        </div>
+        {% if item.morph_options %}
+        <p class="plan-morphs">
+          {% for morph in item.morph_options[:3] %}<span class="chip small{% if loop.first %} preferred{% endif %}">{{ morph }}</span>{% endfor %}
+          {% if item.morph_options | length > 3 %}<span class="muted small">+{{ item.morph_options | length - 3 }}</span>{% endif %}
+        </p>
+        {% endif %}
+        <dl class="card-facts">
+          {% if item.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(item.price) }} {{ item.currency or 'CZK' }}</dd></div>
+          {% elif item.budget_czk is not none %}<div><dt>{{ _("Budget") }}</dt><dd>{{ format_decimal(item.budget_czk) }} CZK</dd></div>{% endif %}
+          {% if card.offers_total %}<div><dt>{{ _("Offers") }}</dt><dd>{{ card.offers_open }} / {{ card.offers_total }}</dd></div>{% endif %}
+          {% if card.notes %}<div><dt>{{ _("Log") }}</dt><dd>{{ card.notes }} · {{ format_day(card.last_note, 'short') }}</dd></div>{% endif %}
+          {% if card.result %}<div><dt>{{ _("Became") }}</dt><dd>{{ card.result.uid }}</dd></div>{% endif %}
+          {% if item.closed_on %}<div><dt>{{ _("Closed") }}</dt><dd>{{ format_date(item.closed_on, 'short') }}</dd></div>{% endif %}
+        </dl>
+        {% if card.issues %}<p class="plan-warning"><span class="chip small warn-high">{% trans count=card.issues %}{{ count }} genetic warning{% pluralize %}{{ count }} genetic warnings{% endtrans %}</span></p>{% endif %}
+        {% if item.close_reason %}<p class="muted small plan-reason">{{ item.close_reason }}</p>{% endif %}
+      </a>
+      {% if item.status.value in ('idea', 'planned') and item.kind.value != 'rejected_candidate' %}
+      <form class="plan-card-move" method="post" action="{{ path('wishlist_status', item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="back" value="board">
+        <input type="hidden" name="query" value="{{ query_now }}">
+        {% if item.status.value == 'idea' %}
+        <button class="button ghost small" type="submit" name="status" value="planned">{{ _("Go ahead with it") }} {{ icon("arrow", 16) }}</button>
+        {% else %}
+        <button class="button ghost small" type="submit" name="status" value="idea">{{ _("Back to ideas") }}</button>
+        {% endif %}
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 {% endif %}
 
 <details class="more panel">

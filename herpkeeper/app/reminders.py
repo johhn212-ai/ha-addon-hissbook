@@ -36,7 +36,7 @@ from typing import Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import feeders, health, notify, overview, plan, quarantine, upkeep
+from app import feeders, health, notify, overview, plan, quarantine, upkeep, wishlist_flow
 from app.breeding import countdown, incubating
 from app.digits import is_whole
 from app.enums import EventType, FeederKind, ReminderKind
@@ -85,6 +85,7 @@ class Topic(StrEnum):
     HATCH = "hatch"
     STOCK = "stock"
     PLAN = "plan"
+    WISH = "wish"
     CRICKETS = "crickets"
     CARE = "care"
     OWN = "own"
@@ -99,6 +100,7 @@ ORDER: Final[dict[Topic, int]] = {
     Topic.HATCH: 2,
     Topic.STOCK: 3,
     Topic.PLAN: 4,
+    Topic.WISH: 4,
     Topic.CRICKETS: 5,
     Topic.UPKEEP: 6,
     Topic.WEIGH: 7,
@@ -371,6 +373,25 @@ def _plan(session: Session, today: date) -> list[Notice]:
     return found
 
 
+def _wishes(session: Session, today: date) -> list[Notice]:
+    """Plans whose decision is due within a few days, or overdue.
+
+    The key carries the day, so moving the day makes it news again.
+    """
+    return [
+        Notice(
+            key=f"wish:{item.id}:{item.decide_by.isoformat()}",
+            topic=Topic.WISH,
+            line=gettext("Decide on %(title)s (%(when)s)")
+            % {"title": item.title, "when": _when(item.decide_by, today)},
+            route="wishlist_item",
+            params={"item_id": item.id},
+        )
+        for item in wishlist_flow.decisions_due(session, today)
+        if item.decide_by is not None
+    ]
+
+
 def _crickets(session: Session, today: date) -> list[Notice]:
     kept = set(session.scalars(select(Colony.species_id).where(Colony.active.is_(True))))
     found: list[Notice] = []
@@ -433,6 +454,7 @@ def gather(session: Session, now: datetime | None = None) -> list[Notice]:
         *_hatching(session, today),
         *_stock(session, today),
         *_plan(session, today),
+        *_wishes(session, today),
         *_crickets(session, today),
         *_upkeep(session, today),
         *_weighing(session, today),

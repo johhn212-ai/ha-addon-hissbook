@@ -263,6 +263,15 @@
     <h3>{{ _("Notes") }}</h3>
     <p class="notes">{{ animal.notes }}</p>
     {% endif %}
+    {% if plan_origin or plans_meant %}
+    <h3>{{ _("Plans") }}</h3>
+    <ul class="plain-list animal-plans">
+      {% if plan_origin %}<li>{{ _("Came from the plan") }} <a href="{{ path('wishlist_item', item_id=plan_origin.id) }}">{{ plan_origin.title }}</a>{% if plan_origin.closed_on %} <span class="muted small">· {{ format_date(plan_origin.closed_on, 'medium') }}</span>{% endif %}</li>{% endif %}
+      {% for plan in plans_meant %}
+      <li><span class="chip small">{{ wish_kind_label(plan.kind) }}</span> <a href="{{ path('wishlist_item', item_id=plan.id) }}">{{ plan.title }}</a>{% if plan.season_target %} <span class="muted small">· {{ plan.season_target }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </section>
 </div>
 

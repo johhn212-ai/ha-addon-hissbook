@@ -27,6 +27,7 @@ from app import (
     record_sheet,
     sales,
     summaries,
+    wishlist_flow,
 )
 from app.charts import MIX_PERIODS, feed_mix, weight_chart
 from app.db import get_db_session
@@ -62,6 +63,11 @@ RECENT_EVENTS: int = 8
 
 def _templates(request: Request) -> Any:  # noqa: ANN401
     return request.app.state.templates
+
+
+def _plans(session: Session, animal_id: int) -> dict[str, Any]:
+    meant, origin = wishlist_flow.for_animal(session, animal_id)
+    return {"plans_meant": meant, "plan_origin": origin}
 
 
 def _quarantines(session: Session, animal_id: int, request: Request) -> dict[str, Any]:
@@ -424,6 +430,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "health_kinds": health.WRITTEN_KINDS,
         "confirmed": bool(request.query_params.get("confirmed")),
         **_questioned(request),
+        **_plans(session, animal.id),
     }
     return _templates(request).TemplateResponse(
         request=request, name="animals/detail.html", context=context

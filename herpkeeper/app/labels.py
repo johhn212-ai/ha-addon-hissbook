@@ -46,6 +46,9 @@ from app.enums import (
     SupplementTopic,
     UvbNeed,
     WishKind,
+    WishNoteKind,
+    WishOfferStatus,
+    WishPriority,
     WishStatus,
     Zygosity,
 )
@@ -696,3 +699,39 @@ def wish_kind_label(kind: WishKind | str) -> str:
 def wish_status_label(status: WishStatus | str) -> str:
     """Return the translated name of where a plan stands."""
     return _from_value(_WISH_STATUS, WishStatus, status)
+
+
+_WISH_PRIORITY: Final[dict[WishPriority, str]] = {
+    WishPriority.MUST: N_("Must have"),
+    WishPriority.WANT: N_("Would like"),
+    WishPriority.SOMEDAY: N_("Some day"),
+}
+
+_WISH_NOTE_KIND: Final[dict[WishNoteKind, str]] = {
+    WishNoteKind.NOTE: N_("Plain note"),
+    WishNoteKind.CONTACT: N_("Talked to a seller"),
+    WishNoteKind.OFFER: N_("Heard of an offer"),
+    WishNoteKind.DECISION: N_("Decided"),
+    WishNoteKind.STATUS: N_("Moved by the add-on"),
+}
+
+_WISH_OFFER_STATUS: Final[dict[WishOfferStatus, str]] = {
+    WishOfferStatus.OPEN: N_("Being weighed"),
+    WishOfferStatus.CHOSEN: N_("The one chosen"),
+    WishOfferStatus.REJECTED: N_("Turned down"),
+}
+
+
+def wish_priority_label(priority: WishPriority | str | None) -> str:
+    """Return the translated priority of a plan; a plan with none would like it."""
+    return _from_value(_WISH_PRIORITY, WishPriority, priority or WishPriority.WANT)
+
+
+def wish_note_kind_label(kind: WishNoteKind | str) -> str:
+    """Return the translated name of a line in a plan's log."""
+    return _from_value(_WISH_NOTE_KIND, WishNoteKind, kind)
+
+
+def wish_offer_status_label(status: WishOfferStatus | str) -> str:
+    """Return the translated verdict on an offer."""
+    return _from_value(_WISH_OFFER_STATUS, WishOfferStatus, status)
