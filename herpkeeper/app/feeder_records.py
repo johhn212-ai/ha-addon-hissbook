@@ -48,6 +48,11 @@ ERROR_FROM_LITTER: Final[str] = N_(
 ERROR_FEED: Final[str] = N_(
     "This was written by a feed. Change or remove the feed on the animal's card."
 )
+ERROR_TARGET: Final[str] = N_("Pick another colony of the same species.")
+ERROR_MOVE_COUNT: Final[str] = N_("Write how many to move, from 1 to what is left of the litter.")
+ERROR_LITTER_MOVE: Final[str] = N_(
+    "Young moved to another cage or kept back for breeding: move them back instead."
+)
 ERROR_FED_FROM: Final[str] = N_(
     "Animals of this litter were fed. Remove those feeds first, or correct the litter instead."
 )
@@ -317,6 +322,75 @@ def remove_litter(session: Session, litter: Litter) -> None:
     session.flush()
 
 
+def move_targets(session: Session, colony: Colony) -> list[Colony]:
+    """Return the other colonies young of this one can move to: same species, in use."""
+    return list(
+        session.scalars(
+            select(Colony)
+            .where(
+                Colony.species_id == colony.species_id,
+                Colony.id != colony.id,
+                Colony.active.is_(True),
+            )
+            .order_by(Colony.kind.desc(), Colony.name)
+        )
+    )
+
+
+def move_litter(
+    session: Session,
+    colony: Colony,
+    data: Any,  # noqa: ANN401
+    today: date,
+) -> Litter:
+    """Move young of a litter into another colony - weaners into a grow-out cage.
+
+    The young keep their day of birth, so they go on growing through the sizes
+    in the new cage. In the old colony the litter keeps its history and a
+    transfer out; in the new one they are a litter of their own, born the same
+    day, with a note where they came from. The stock as a whole does not change.
+    """
+    raw_litter = data.get("litter_id")
+    litter = session.get(Litter, int(str(raw_litter))) if is_whole(raw_litter) else None
+    if litter is None or litter.colony_id != colony.id:
+        raise RecordError(gettext(ERROR_MOVE_COUNT), "litter_id")
+    raw_target = data.get("target_id")
+    target = session.get(Colony, int(str(raw_target))) if is_whole(raw_target) else None
+    if target is None or target.id == colony.id or target.species_id != colony.species_id:
+        raise RecordError(gettext(ERROR_TARGET), "target_id")
+    left = _litter_left(session, colony, litter, today)
+    count_raw = str(data.get("count") or "").strip()
+    if left is None or not is_whole(count_raw) or not 1 <= int(count_raw) <= left.remaining:
+        raise RecordError(gettext(ERROR_MOVE_COUNT), "count")
+    count = int(count_raw)
+    day = _day(data.get("day"), today)
+    moved = Litter(
+        colony_id=target.id,
+        born_date=litter.born_date,
+        count_born=count,
+        note=gettext("from %(colony)s") % {"colony": colony.name},
+    )
+    session.add(moved)
+    session.flush()
+    if left.item is not None:
+        feeders.record(
+            session,
+            colony,
+            left.item,
+            -count,
+            StockReason.TRANSFER,
+            litter=litter,
+            ts=feeders.at_midday(day),
+            note=gettext("to %(colony)s") % {"colony": target.name},
+        )
+    else:
+        # A litter older than every size has no size to write the transfer
+        # against; its count is lowered instead, which keeps the sum the same.
+        litter.count_born = max(litter.count_born - count, 0)
+        session.flush()
+    return moved
+
+
 # Records
 
 
@@ -387,6 +461,8 @@ def remove_movement(session: Session, movement: StockMovement) -> int:
     """Take a record away, with the other half of a sorting. Return how many went."""
     if movement.event_id is not None:
         raise RecordError(gettext(ERROR_FEED), "movement")
+    if movement.reason is StockReason.TRANSFER and movement.litter_id is not None:
+        raise RecordError(gettext(ERROR_LITTER_MOVE), "movement")
     other = _pair(session, movement)
     session.delete(movement)
     if other is not None:
@@ -473,6 +549,8 @@ __all__ = [
     "editable",
     "footprint",
     "group_of",
+    "move_litter",
+    "move_targets",
     "remove_colony",
     "remove_group_entry",
     "remove_litter",

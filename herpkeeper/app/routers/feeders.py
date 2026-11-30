@@ -114,6 +114,7 @@ def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str,
         "all_litters": [],
         "editable": records.editable,
         "notice": None,
+        "move_targets": records.move_targets(session, colony),
     }
     if feeder.kind is FeederKind.RODENT:
         context["litters"] = service.litters_of(session, colony.id, items, today)
@@ -316,6 +317,7 @@ async def colony_card(request: Request, session: SessionDep, colony_id: int) -> 
                 "record_saved",
                 "record_removed",
                 "notes",
+                "moved_in",
             )
             if request.query_params.get(key)
         ),
@@ -407,6 +409,19 @@ async def delete_litter(
         return _not_corrected(request, session, colony, "litter_edit", error)
     session.commit()
     return _corrected(request, colony, "litter_removed", "litters")
+
+
+@router.post("/{colony_id}/litters/move", name="feeders_litter_move")
+async def move_litter(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Move young of a litter into another colony of the same species."""
+    colony = _colony_or_404(session, colony_id)
+    try:
+        moved = records.move_litter(session, colony, await request.form(), local_today())
+    except records.RecordError as error:
+        return _not_corrected(request, session, colony, "move", error)
+    session.commit()
+    target = request.url_for("feeders_colony", colony_id=moved.colony_id).path
+    return RedirectResponse(f"{target}?moved_in=1#litters", status_code=HTTPStatus.SEE_OTHER)
 
 
 def _movement_of(session: Session, colony: Colony, movement_id: int) -> StockMovement:

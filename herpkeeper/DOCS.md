@@ -484,6 +484,14 @@ loss – is corrected (how many, day, price, supplier, note) or removed the same
 way, and the stock is counted again without it. A record written by a feed is
 changed on the animal's card; a sorting out of the mix is removed whole.
 
+**Weaners into a grow-out cage.** A rodent grow-out box (New colony → grow-out
+box) holds young without adults. **Move young to another cage** on a colony's
+litters takes some or all of a litter into another colony of the same species:
+there they are a group of their own with the same day of birth, so they keep
+growing through the sizes (hopper, weaned, adult); here the litter keeps its
+history and a transfer out. The stock as a whole does not change. Young bought
+in go straight into the grow-out box with **Add young bought or brought in**.
+
 **Remove the colony** asks first and names what goes with it: the litters, the
 stock records, the breeding adults. Feeds taken from it stay on the animals'
 cards; only what they took out of the stock goes. To keep the history, close

@@ -34,7 +34,8 @@
   {%- elif notice == 'litter_removed' %}{{ _("The litter is gone.") }}
   {%- elif notice == 'record_saved' %}{{ _("The record is corrected.") }}
   {%- elif notice == 'record_removed' %}{{ _("The record is gone; the stock is counted without it.") }}
-  {%- elif notice == 'notes' %}{{ _("Saved.") }}{% endif -%}
+  {%- elif notice == 'notes' %}{{ _("Saved.") }}
+  {%- elif notice == 'moved_in' %}{{ _("The young are here now, with their day of birth.") }}{% endif -%}
 </span></div>
 {% endif %}
 
@@ -175,8 +176,13 @@
 {% if feeder.kind.value == 'rodent' %}
 <section class="panel" id="litters">
   <div class="panel-head">
+    {% if colony.kind.value == 'rodent_growout' %}
+    <h2>{{ _("Young in this cage") }}</h2>
+    <span class="muted">{{ _("Groups of young by their day of birth; they move into the next size on their own.") }}</span>
+    {% else %}
     <h2>{{ _("Litters") }}</h2>
     <span class="muted">{{ _("A litter moves into the next size on its own, by its age.") }}</span>
+    {% endif %}
   </div>
   {% macro litter_table(entries) %}
   <table class="table litter-table">
@@ -241,6 +247,30 @@
   </details>
   {% endif %}
 
+  {% if move_targets and litters %}
+  <details class="more" id="move"{% if failed_form == 'move' %} open{% endif %}>
+    <summary>{{ _("Move young to another cage") }}</summary>
+    {% if errors and failed_form == 'move' %}<div class="inline-error" role="alert"><span>{{ errors.values() | first }}</span></div>{% endif %}
+    <form class="form grid" method="post" action="{{ path('feeders_litter_move', colony_id=colony.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field-row"><span>{{ _("Which young") }}</span>
+        <select class="field" name="litter_id" required>
+          {% for entry in litters if entry.remaining > 0 %}<option value="{{ entry.litter.id }}">{{ format_date(entry.litter.born_date, 'short') }} · {% if entry.item %}{{ local_text(entry.item.name_i18n) }} · {% endif %}{{ _("%(left)s left", left=entry.remaining) }}</option>{% endfor %}
+        </select></label>
+      <label class="field-row"><span>{{ _("Into") }}</span>
+        <select class="field" name="target_id" required>
+          {% for target in move_targets %}<option value="{{ target.id }}">{{ target.name }} · {{ colony_kind_label(target.kind) }}</option>{% endfor %}
+        </select></label>
+      <label class="field-row"><span>{{ _("How many") }}</span><input class="field narrow" type="number" name="count" min="1" step="1" required inputmode="numeric"></label>
+      <label class="field-row"><span>{{ _("When") }}</span><input class="field" type="date" name="day" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></label>
+      <button class="button add" type="submit">{{ _("Move them") }}</button>
+    </form>
+    <p class="muted small">{{ _("The young keep their day of birth, so they go on growing through the sizes in the new cage. Here the litter keeps its history.") }}</p>
+  </details>
+  {% elif litters and colony.kind.value == 'rodent_breeding' %}
+  <p class="muted small">{{ _("To move weaners into a grow-out cage, add one: New colony → grow-out box of the same species.") }}</p>
+  {% endif %}
+
   <form class="form grid" method="post" action="{{ path('feeders_litter_add', colony_id=colony.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <label class="field-row">
@@ -257,7 +287,7 @@
       <span>{{ _("Note") }}</span>
       <input class="field grow" type="text" name="note" maxlength="500">
     </label>
-    <button class="button add" type="submit">{{ _("Write the litter down") }}</button>
+    <button class="button add" type="submit">{% if colony.kind.value == 'rodent_growout' %}{{ _("Add young bought or brought in") }}{% else %}{{ _("Write the litter down") }}{% endif %}</button>
   </form>
 </section>
 {% endif %}

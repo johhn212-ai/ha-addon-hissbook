@@ -237,3 +237,55 @@ def test_the_colony_card_on_screen(build_client: ClientFactory) -> None:
     assert "The breeding group is written down." in set_group.text
     assert refused.status_code == HTTPStatus.CONFLICT
     assert removed.status_code == HTTPStatus.SEE_OTHER
+
+
+def test_weaners_move_into_a_grow_out_cage(seeded_session: Session) -> None:
+    breeding = _colony(seeded_session, name="Mastomys A")
+    growout = Colony(
+        kind=ColonyKind.RODENT_GROWOUT, species_id=breeding.species_id, name="Odchov 1"
+    )
+    seeded_session.add(growout)
+    seeded_session.flush()
+    litter = feeders.add_litter(seeded_session, breeding, TODAY - timedelta(days=25), 12)
+    before = sum(
+        size.quantity
+        for size in feeders.stock_of(
+            seeded_session, seeded_session.get(FeederSpecies, breeding.species_id), None, TODAY
+        ).sizes
+    )
+
+    assert [colony.id for colony in records.move_targets(seeded_session, breeding)] == [growout.id]
+    moved = records.move_litter(
+        seeded_session,
+        breeding,
+        FormData({"litter_id": str(litter.id), "target_id": str(growout.id), "count": "8"}),
+        TODAY,
+    )
+    after = sum(
+        size.quantity
+        for size in feeders.stock_of(
+            seeded_session, seeded_session.get(FeederSpecies, breeding.species_id), None, TODAY
+        ).sizes
+    )
+    left = feeders.litters_of(seeded_session, breeding.id, None, TODAY)
+
+    assert (moved.colony_id, moved.born_date, moved.count_born) == (
+        growout.id,
+        litter.born_date,
+        8,
+    )
+    assert [entry.remaining for entry in left] == [4]
+    assert before == after
+    with pytest.raises(records.RecordError):
+        records.move_litter(
+            seeded_session,
+            breeding,
+            FormData({"litter_id": str(litter.id), "target_id": str(growout.id), "count": "5"}),
+            TODAY,
+        )
+    transfer = seeded_session.scalar(
+        select(StockMovement).where(StockMovement.litter_id == litter.id)
+    )
+    assert transfer is not None
+    with pytest.raises(records.RecordError):
+        records.remove_movement(seeded_session, transfer)

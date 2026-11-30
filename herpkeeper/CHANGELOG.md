@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.0.103
+
+**Česky**
+
+- **Přesazení mláďat do odchovny**: na kartě kolonie „Přesadit mláďata do
+  jiné klece“ – vybereš vrh, cílovou kolonii stejného druhu (odchovný box)
+  a počet. Mláďata si nesou datum narození, takže v odchovně dál rostou přes
+  velikosti (skákavec → odstávče → dospělý); ve vrhu zůstane historie
+  a záznam přesunu. Celková zásoba se nemění.
+- Odchovný box hlodavců: sekce „Mláďata v této kleci“ a „Přidat koupená
+  nebo přivezená mláďata“.
+- Přesun mláďat ani ponechání do chovu nejde omylem smazat jako běžný
+  záznam – přesazují se zpět.
+
+**English**
+
+- Move young of a litter into another colony of the same species (a
+  grow-out box); they keep their day of birth and go on through the sizes.
+
 ## 0.0.102
 
 **Česky**
