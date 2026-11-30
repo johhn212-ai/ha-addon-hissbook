@@ -490,7 +490,10 @@ litters takes some or all of a litter into another colony of the same species:
 there they are a group of their own with the same day of birth, so they keep
 growing through the sizes (hopper, weaned, adult); here the litter keeps its
 history and a transfer out. The stock as a whole does not change. Young bought
-in go straight into the grow-out box with **Add young bought or brought in**.
+in, or moved into the cage before anything was written, go straight into it
+with **Add young**: give the day of birth, or pick **the size they are now**
+and the day is worked out from the middle of that size's ages (the note says
+it is an estimate).
 
 **Remove the colony** asks first and names what goes with it: the litters, the
 stock records, the breeding adults. Feeds taken from it stay on the animals'

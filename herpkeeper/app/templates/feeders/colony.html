@@ -275,9 +275,20 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <label class="field-row">
       <span>{{ _("Born") }}</span>
-      <input class="field" type="date" name="born_date" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}" required>
+      <input class="field" type="date" name="born_date" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
       {{ feeders.field_error(errors, failed_form, 'litter', 'born_date') }}
     </label>
+    {% set aged = items | selectattr('age_from_days', 'ne', none) | list %}
+    {% if aged %}
+    <label class="field-row">
+      <span>{{ _("or by the size they are now") }}</span>
+      <select class="field" name="size_id">
+        <option value="">{{ _("I know the day of birth") }}</option>
+        {% for item in aged %}<option value="{{ item.id }}">{{ local_text(item.name_i18n) }}{% if item.age_to_days %} · {{ _("%(from)s–%(to)s days", from=item.age_from_days, to=item.age_to_days) }}{% endif %}</option>{% endfor %}
+      </select>
+      {{ feeders.field_error(errors, failed_form, 'litter', 'size_id') }}
+    </label>
+    {% endif %}
     <label class="field-row">
       <span>{{ _("How many") }}</span>
       <input class="field narrow" type="number" name="count_born" min="1" step="1" required>
@@ -287,8 +298,9 @@
       <span>{{ _("Note") }}</span>
       <input class="field grow" type="text" name="note" maxlength="500">
     </label>
-    <button class="button add" type="submit">{% if colony.kind.value == 'rodent_growout' %}{{ _("Add young bought or brought in") }}{% else %}{{ _("Write the litter down") }}{% endif %}</button>
+    <button class="button add" type="submit">{% if colony.kind.value == 'rodent_growout' %}{{ _("Add young") }}{% else %}{{ _("Write the litter down") }}{% endif %}</button>
   </form>
+  <p class="muted small">{{ _("Young already in the cage with nothing written – bought, or moved here before – are added here too: pick the size they are now and the day of birth is worked out from it.") }}</p>
 </section>
 {% endif %}
 

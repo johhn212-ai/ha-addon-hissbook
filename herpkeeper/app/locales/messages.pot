@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.102\n"
+"Project-Id-Version: HerpKeeper 0.0.103\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:56+0100\n"
+"POT-Creation-Date: 2026-11-30 18:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1606,6 +1606,10 @@ msgid "Plan made of an offer"
 msgstr ""
 
 msgid "The record cannot be printed: its typeface is missing from the add-on."
+msgstr ""
+
+#, python-format
+msgid "born about %(day)s, by size %(size)s"
 msgstr ""
 
 msgid "A test notification. If you can read this, reminders will reach you."
@@ -4271,10 +4275,26 @@ msgid ""
 "of the same species."
 msgstr ""
 
-msgid "Add young bought or brought in"
+msgid "or by the size they are now"
+msgstr ""
+
+msgid "I know the day of birth"
+msgstr ""
+
+#, python-format
+msgid "%(from)s–%(to)s days"
+msgstr ""
+
+msgid "Add young"
 msgstr ""
 
 msgid "Write the litter down"
+msgstr ""
+
+msgid ""
+"Young already in the cage with nothing written – bought, or moved here "
+"before – are added here too: pick the size they are now and the day of "
+"birth is worked out from it."
 msgstr ""
 
 msgid "Batches"

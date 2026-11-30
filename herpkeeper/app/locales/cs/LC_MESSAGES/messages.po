@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:56+0100\n"
+"POT-Creation-Date: 2026-11-30 18:10+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1654,6 +1654,10 @@ msgstr "Plán založen z nabídky"
 
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr "Kartu nejde vytisknout: v doplňku chybí písmo."
+
+#, python-format
+msgid "born about %(day)s, by size %(size)s"
+msgstr "narozena asi %(day)s, odhad podle velikosti %(size)s"
 
 msgid "A test notification. If you can read this, reminders will reach you."
 msgstr "Zkušební notifikace. Pokud ji čteš, připomínky k tobě dorazí."
@@ -4548,11 +4552,30 @@ msgstr ""
 "Pro přesazení odstavů do odchovny ji nejdřív založ: Nová kolonie → "
 "odchovný box stejného druhu."
 
-msgid "Add young bought or brought in"
-msgstr "Přidat koupená nebo přivezená mláďata"
+msgid "or by the size they are now"
+msgstr "nebo podle velikosti, jakou mají teď"
+
+msgid "I know the day of birth"
+msgstr "znám datum narození"
+
+#, python-format
+msgid "%(from)s–%(to)s days"
+msgstr "%(from)s–%(to)s dní"
+
+msgid "Add young"
+msgstr "Přidat mláďata"
 
 msgid "Write the litter down"
 msgstr "Zapsat vrh"
+
+msgid ""
+"Young already in the cage with nothing written – bought, or moved here "
+"before – are added here too: pick the size they are now and the day of "
+"birth is worked out from it."
+msgstr ""
+"Mláďata, která už v kleci jsou a nemají žádný zápis – koupená nebo "
+"přesazená dřív –, přidáš taky tady: vyber velikost, jakou mají teď, a "
+"datum narození se dopočítá."
 
 msgid "Batches"
 msgstr "Dávky"

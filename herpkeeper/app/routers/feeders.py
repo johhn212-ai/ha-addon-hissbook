@@ -26,7 +26,7 @@ from app import feeders as service
 from app import plan
 from app.db import get_db_session
 from app.enums import FeederKind, StockReason
-from app.i18n import get_timezone, gettext, local_today
+from app.i18n import get_timezone, gettext, local_text, local_today
 from app.models import (
     Colony,
     ColonyBreeders,
@@ -569,7 +569,23 @@ async def add_litter(request: Request, session: SessionDep, colony_id: int) -> R
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
 
     data = await request.form()
-    form = forms.parse_litter_form(data, local_today())
+    today = local_today()
+    form = forms.parse_litter_form(data, today)
+    raw_size = str(data.get("size_id") or "")
+    if raw_size.isdigit():
+        # Young already in the cage with no day of birth written: the day is
+        # worked out from the size they are now, the middle of its age range.
+        item = _size_of(session, colony, int(raw_size))
+        born = service.born_for_size(item, today) if item is not None else None
+        if born is None:
+            form.errors["size_id"] = gettext(forms.ERROR_UNKNOWN_SIZE)
+        else:
+            form.born_date = born
+            estimate = gettext("born about %(day)s, by size %(size)s") % {
+                "day": born.strftime("%d. %m. %Y"),
+                "size": local_text(item.name_i18n) if item else "",
+            }
+            form.note = f"{estimate} — {form.note}" if form.note else estimate
     if not form.valid:
         return _refused(request, session, colony, "litter", form.errors)
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.104
+
+**Česky**
+
+- **Mláďata bez zápisu** (koupená nebo přesazená dřív, než se zapsala) jdou
+  přidat do odchovny i do chovné skupiny podle **velikosti, jakou mají
+  teď** – datum narození se dopočítá ze středu věkového rozpětí velikosti a
+  poznámka uvede, že jde o odhad. Tlačítko v odchovném boxu: „Přidat
+  mláďata“.
+
+**English**
+
+- Young with no record can be added by the size they are now; the day of
+  birth is estimated from the middle of the size's ages.
+
 ## 0.0.103
 
 **Česky**

@@ -36,7 +36,7 @@ a count of crickets stays true.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from math import ceil
 from typing import Final
@@ -342,6 +342,18 @@ def size_for_age(items: list[FeederItem], age_days: int) -> FeederItem | None:
         if item.age_to_days is None or age_days <= item.age_to_days:
             return item
     return None
+
+
+def born_for_size(item: FeederItem | None, today: date) -> date | None:
+    """Return the day young of this size were born about: the middle of its ages.
+
+    A size with no ages (a size bought by weight) gives no day, and the open
+    top of the last size is read as a fortnight past its start.
+    """
+    if item is None or item.age_from_days is None:
+        return None
+    upper = item.age_to_days if item.age_to_days is not None else item.age_from_days + 14
+    return today - timedelta(days=(item.age_from_days + upper) // 2)
 
 
 def colonies(session: Session, *, active_only: bool = False) -> list[Colony]:
@@ -779,6 +791,7 @@ __all__ = [
     "add_litter",
     "at_midday",
     "batches_of",
+    "born_for_size",
     "colonies",
     "colony_quantities",
     "count_litter",

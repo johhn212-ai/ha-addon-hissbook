@@ -15,6 +15,7 @@ from app import feeder_records as records
 from app import feeders
 from app.db import session_scope
 from app.enums import ColonyKind, EventType, FeederKind, Sex, StockReason
+from app.i18n import local_today
 from app.ingress import CSRF_COOKIE
 from app.models import (
     Animal,
@@ -289,3 +290,38 @@ def test_weaners_move_into_a_grow_out_cage(seeded_session: Session) -> None:
     assert transfer is not None
     with pytest.raises(records.RecordError):
         records.remove_movement(seeded_session, transfer)
+
+
+def test_young_without_a_record_are_added_by_their_size(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            breeding = _colony(session, name="Mastomys B")
+            growout = Colony(
+                kind=ColonyKind.RODENT_GROWOUT, species_id=breeding.species_id, name="Odchov 2"
+            )
+            session.add(growout)
+            session.flush()
+            growout_id = growout.id
+            sized = [
+                item
+                for item in feeders.items_of(session, breeding.species_id)
+                if item.age_from_days is not None and item.age_to_days is not None
+            ]
+            item = sized[-1]
+            item_id = item.id
+            expected = feeders.born_for_size(item, local_today())
+        page = client.get(f"/feeders/{growout_id}").text
+        token = client.cookies[CSRF_COOKIE]
+        client.post(
+            f"/feeders/{growout_id}/litter",
+            data={"csrf_token": token, "born_date": "", "size_id": str(item_id), "count_born": "6"},
+        )
+        with session_scope() as session:
+            litter = session.scalar(select(Litter).where(Litter.colony_id == growout_id))
+            assert litter is not None
+            assert litter.count_born == 6
+            assert litter.born_date == expected
+            assert litter.note is not None
+            assert "by size" in litter.note
+
+    assert "or by the size they are now" in page
