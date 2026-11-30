@@ -62,6 +62,18 @@ upload is refused with a message instead of an error page.
 
 The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
 
+### Writing something down afterwards
+
+The longer feed form under **Something else**, and the length beside it, have
+**When, if not now**. Left empty, the record is made now. Filled in, it lands on
+that day and time: the feed of Saturday typed in on Monday counts on Saturday in
+the last-fed tile, the feed plan and the charts, and a feed taken from the
+stock comes off the litter as it stood that day (a litter is offered at its
+size of today, but taken by its size of the day written). A time in the future,
+or more than five years back, is refused. A record written for an earlier day
+is past the undo window at once; the note after it offers to take it back
+anyway, and the timeline can remove it later like any other.
+
 ## Feeding a round
 
 The overview's **To feed** list has **Fed** and **Refused** on every row. A tap records the staple feed, offered the way it was last time, and brings you back to the list with the entry you just made and **Take it back** above it; the animal you fed drops off the list, so a round is done without leaving the overview. The details — what exactly, how many, from which litter — are on the animal's own page.

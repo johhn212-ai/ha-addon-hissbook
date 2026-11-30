@@ -7,12 +7,22 @@
 {% elif code == 'feeder' %}{{ _("The size chosen is not of the food chosen.") }}
 {% elif code == 'source' %}{{ _("That cannot be taken from the stock chosen. The litter or bin may have been closed in the meantime.") }}
 {% elif code == 'not_back' %}{{ _("Only live prey that was refused and taken from the stock can be put back, and only once.") }}
+{% elif code == 'when' %}{{ _("The time is not right: it cannot be in the future or more than five years back.") }}
 {% elif code == 'undo_late' %}{{ _("This entry is too old to be taken back. Remove it from the timeline instead.") }}
 {% elif code %}{{ _("This entry is not complete.") }}
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, failed=none, failure=none, undone=false, check=none, was=none, ago=none, pending=none, confirmed=false) %}
+{# Empty is now. Filled in, the record lands on that day and time: the feed of
+   Saturday typed in on Monday, with the stock taken off as it stood then. #}
+{% macro when_field(now_local) %}
+      <label class="field">
+        <span>{{ _("When, if not now") }}</span>
+        <input type="datetime-local" name="when"{% if now_local %} max="{{ now_local }}"{% endif %}>
+      </label>
+{% endmacro %}
+
+{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, logged_late=false, check_when='', now_local='', failed=none, failure=none, undone=false, check=none, was=none, ago=none, pending=none, confirmed=false) %}
 {% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
 <section class="panel quick">
   <h2>{{ _("Quick log") }}</h2>
@@ -35,12 +45,21 @@
       <input type="hidden" name="type" value="weight">
       <input type="hidden" name="grams" value="{{ check }}">
       <input type="hidden" name="confirm" value="1">
+      {% if check_when %}<input type="hidden" name="when" value="{{ check_when }}">{% endif %}
       <button class="button ghost" type="submit">{{ _("Record it anyway") }}</button>
     </form>
   </div>
   {% endif %}
 
-  {% if logged %}
+  {% if logged and logged_late %}
+  <div class="inline-error ok" role="status">
+    <span>{{ _("Recorded for %(when)s: %(what)s", when=format_datetime(logged.ts, 'short'), what=event_type_label(logged.type)) }}</span>
+    <form method="post" action="{{ path('events_delete', event_id=logged.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost" type="submit">{{ _("Undo") }}</button>
+    </form>
+  </div>
+  {% elif logged %}
   <div class="inline-error ok" role="status">
     <span>{{ _("Recorded: %(what)s", what=event_type_label(logged.type)) }}</span>
     <form method="post" action="{{ path('events_undo', event_id=logged.id) }}">
@@ -230,6 +249,7 @@
         <input type="number" name="eaten" inputmode="numeric" min="0" max="{{ menu.most }}" placeholder="{{ _('all') }}">
       </label>
       {% endif %}
+      {{ when_field(now_local) }}
       <label class="chip toggle"><input type="checkbox" name="pending" value="true"> {{ _("Left in, confirm later") }}</label>
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
@@ -255,6 +275,7 @@
           {% endfor %}
         </select>
       </label>
+      {{ when_field(now_local) }}
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
 

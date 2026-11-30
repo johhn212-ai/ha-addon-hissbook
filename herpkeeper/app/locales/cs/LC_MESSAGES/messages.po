@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 18:25+0100\n"
+"POT-Creation-Date: 2026-11-30 18:38+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -6694,12 +6694,20 @@ msgstr ""
 "jednou."
 
 msgid ""
+"The time is not right: it cannot be in the future or more than five years"
+" back."
+msgstr "Čas nesedí: nesmí být v budoucnu ani víc než pět let zpátky."
+
+msgid ""
 "This entry is too old to be taken back. Remove it from the timeline "
 "instead."
 msgstr "Tenhle zápis je na vrácení příliš starý. Smaž ho na časové ose."
 
 msgid "This entry is not complete."
 msgstr "Zápis není úplný."
+
+msgid "When, if not now"
+msgstr "Kdy (prázdné = teď)"
 
 msgid "Quick log"
 msgstr "Rychlý zápis"
@@ -6726,11 +6734,15 @@ msgid "Record it anyway"
 msgstr "Zapsat i tak"
 
 #, python-format
-msgid "Recorded: %(what)s"
-msgstr "Zapsáno: %(what)s"
+msgid "Recorded for %(when)s: %(what)s"
+msgstr "Zapsáno na %(when)s: %(what)s"
 
 msgid "Undo"
 msgstr "Vrátit"
+
+#, python-format
+msgid "Recorded: %(what)s"
+msgstr "Zapsáno: %(what)s"
 
 msgid "Something else"
 msgstr "Něco jiného"

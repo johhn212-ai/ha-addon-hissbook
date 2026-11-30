@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from http import HTTPStatus
 from typing import Annotated, Any, Final
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
@@ -56,7 +57,9 @@ def _payload_from(kind: EventType, form: FormData) -> dict[str, Any]:
 
 def _back_to(request: Request, animal_id: int, **params: str | int) -> RedirectResponse:
     target = request.url_for("animals_detail", animal_id=animal_id).path
-    query = "&".join(f"{key}={value}" for key, value in params.items() if value != "")
+    query = "&".join(
+        f"{key}={quote(str(value), safe='')}" for key, value in params.items() if value != ""
+    )
     return RedirectResponse(
         f"{target}?{query}" if query else target, status_code=HTTPStatus.SEE_OTHER
     )
@@ -97,13 +100,24 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
         raise HTTPException(status_code=HTTPStatus.BAD_REQUEST) from error
 
     payload = _payload_from(kind, form)
+    # Written afterwards: the feed of Saturday typed in on Monday. Empty is now.
+    raw_when = str(form.get("when") or "")
+    try:
+        when = service.moment_of(raw_when)
+    except service.EventError as error:
+        return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
     if kind is EventType.WEIGHT and form.get("confirm") != "1":
         # A weight far from the last one is a typed digit until the keeper
         # standing at the scale says otherwise. Asked once, and only once.
         doubt = _doubt_about(session, animal.id, payload.get("grams"))
         if doubt is not None:
             return _back_to(
-                request, animal_id, check=doubt.grams, was=doubt.last_grams, ago=doubt.days
+                request,
+                animal_id,
+                check=doubt.grams,
+                was=doubt.last_grams,
+                ago=doubt.days,
+                when=raw_when if when is not None else "",
             )
 
     # A round of feeding is done from the overview's list, one tap per animal;
@@ -122,10 +136,11 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
                 source=str(form.get("feeder") or "") or None,
                 note=note,
                 user=user,
+                now=when,
             )
         else:
             event = service.record(
-                session, kind, animal=animal, payload=payload, note=note, user=user
+                session, kind, animal=animal, payload=payload, note=note, user=user, ts=when
             )
     except service.EventError as error:
         session.rollback()
@@ -136,7 +151,7 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
     session.commit()
     if round_trip:
         return _to_overview(request, logged=event.id)
-    return _back_to(request, animal_id, logged=event.id)
+    return _back_to(request, animal_id, logged=event.id, dated=1 if when is not None else "")
 
 
 @router.post("/events/{event_id}/undo", name="events_undo")

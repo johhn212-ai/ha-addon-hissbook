@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.106
+
+- Zpětný zápis: v podrobném formuláři krmení (Něco jiného) a u délky pole **Kdy (prázdné = teď)**. Záznam se uloží na zadaný den a čas; krmení ze zásoby se odečte z vrhu podle velikosti v ten den.
+- Čas v budoucnu nebo víc než 5 let zpátky se odmítne.
+- Po zpětném zápisu hláška „Zapsáno na …“ s možností vrátit (i mimo běžné okno pro vrácení).
+
 ## 0.0.105
 
 - Prodej krmiva: na kartě kolonie panel **Prodej** – velikost (od holat výš), počet, utrženo, kupec, den. Hlodavci se odečtou z vrhů dané velikosti od nejstaršího (cena se rozdělí poměrně), ostatní z počtu velikosti. Prodej nad stav se odmítne.

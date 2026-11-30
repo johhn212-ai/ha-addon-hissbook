@@ -450,3 +450,21 @@ def test_the_glance_tells_a_blue_phase_from_a_shed(seeded_session: Session) -> N
     seen = glance.of(seeded_session, animal, species)
     assert seen.opaque_since is None
     assert not seen.shed_incomplete
+
+
+def test_a_back_dated_moment_is_read_in_local_time_and_bounded() -> None:
+    from datetime import UTC, datetime
+
+    import pytest
+
+    from app import events
+
+    now = datetime(2026, 11, 30, 18, 0, tzinfo=UTC)
+    assert events.moment_of("", now) is None
+    assert events.moment_of(None, now) is None
+    noon = events.moment_of("2026-11-28", now)
+    assert noon is not None and noon < now
+    assert events.moment_of("2026-11-30T18:03", now) <= now  # type: ignore[operator]
+    for wrong in ("tomorrow", "2026-12-24T10:00", "2015-01-01T10:00"):
+        with pytest.raises(events.EventError):
+            events.moment_of(wrong, now)

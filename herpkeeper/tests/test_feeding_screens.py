@@ -205,3 +205,47 @@ def test_the_overview_says_nothing_about_feeders_nobody_keeps(
 
     assert "Less than nothing" not in page.text
     assert "Running low" not in page.text
+
+
+def test_a_feed_written_afterwards_lands_on_its_day(build_client: ClientFactory) -> None:
+    from app.i18n import get_timezone, local_day
+
+    with build_client(env=ENGLISH) as client:
+        animal_id = _kept()
+        litter_id = _litter(days_old=20)
+        three_days_ago = local_today() - timedelta(days=3)
+        when = f"{three_days_ago.isoformat()}T19:30"
+
+        response = _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {
+                "type": "feed",
+                "feeder": f"litter:{litter_id}",
+                "count": "1",
+                "accepted": "true",
+                "when": when,
+            },
+        )
+        page = client.get(response.headers["location"])
+        future = _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {"type": "feed", "accepted": "true", "when": "2999-01-01T10:00"},
+        )
+        refused = client.get(future.headers["location"])
+
+    assert "dated=1" in response.headers["location"]
+    assert "Recorded for" in page.text
+    with session_scope() as session:
+        event = session.scalar(select(Event))
+        assert event is not None
+        assert local_day(event.ts) == three_days_ago
+        local = event.ts.astimezone(get_timezone())
+        assert (local.hour, local.minute) == (19, 30)
+        assert session.scalar(select(func.count()).select_from(Event)) == 1
+    moved = _movements()
+    assert [(one.delta, one.litter_id) for one in moved] == [(-1, litter_id)]
+    assert moved[0].ts == event.ts
+    assert "reason=when" in future.headers["location"]
+    assert "cannot be in the future" in refused.text

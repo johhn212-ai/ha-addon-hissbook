@@ -29,6 +29,7 @@ from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
 from app.enums import EventType, FoodGroup, LengthMeasure, PreyState, SupplementKind
+from app.i18n import get_timezone
 from app.models import Animal, Enclosure, Event, StockMovement
 
 # A hatchling ball python weighs about 60 g and the heaviest reticulated
@@ -63,6 +64,7 @@ REASON_DIET: Final[str] = "diet"
 REASON_FEEDER: Final[str] = "feeder"
 REASON_SOURCE: Final[str] = "source"
 REASON_NOT_BACK: Final[str] = "not_back"
+REASON_WHEN: Final[str] = "when"
 
 # Payload fields a form sends as several values under one name.
 LISTS: Final[frozenset[str]] = frozenset({"dusted", "retained"})
@@ -347,6 +349,40 @@ def record(
     session.add(event)
     session.flush()
     return event
+
+
+# How far back a record may be written by hand. Older history comes in by the
+# import; a typed year off by one is caught here instead of landing on a chart.
+BACKDATE_LIMIT: Final[timedelta] = timedelta(days=5 * 366)
+# A phone's clock a minute ahead of the server's is not the future.
+CLOCK_SLACK: Final[timedelta] = timedelta(minutes=5)
+
+
+def moment_of(raw: str | None, now: datetime | None = None) -> datetime | None:
+    """Return when a back-dated record happened, in UTC, or None for now.
+
+    The form sends the keeper's local wall time (``2026-11-28T19:30``, or a
+    bare day, taken as noon). Raises EventError for anything unreadable, in the
+    future, or further back than BACKDATE_LIMIT.
+    """
+    text = (raw or "").strip()
+    if not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError as error:
+        raise EventError(REASON_WHEN) from error
+    if len(text) == len("2026-01-01"):
+        parsed = parsed.replace(hour=12)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=get_timezone())
+    moment = parsed.astimezone(UTC)
+    current = now or datetime.now(UTC)
+    if moment > current + CLOCK_SLACK or moment < current - BACKDATE_LIMIT:
+        raise EventError(REASON_WHEN)
+    # Within the slack it is simply now: a "back-dated" record a minute ahead
+    # must not sort above one written after it.
+    return min(moment, current)
 
 
 def can_undo(event: Event, now: datetime | None = None) -> bool:

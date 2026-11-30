@@ -46,7 +46,7 @@ from app.enums import (
 from app.events import can_undo, pending_feeds, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
-from app.i18n import gettext, local_today
+from app.i18n import get_timezone, gettext, local_today
 from app.models import Animal, Enclosure, Event, Gene, GeneLine, Quarantine, Species
 from app.morphs import complex_names, compose_morph_name, load_naming
 from app.readings import Reading, readings_for
@@ -133,7 +133,11 @@ def _just_logged(request: Request, session: Session, animal_id: int) -> Event | 
     if not raw or not is_whole(raw):
         return None
     event = session.get(Event, int(raw))
-    if event is None or event.animal_id != animal_id or not can_undo(event):
+    if event is None or event.animal_id != animal_id:
+        return None
+    # A record written for an earlier day is past the undo window the moment
+    # it is made; it is still confirmed, and offered for removal instead.
+    if not can_undo(event) and request.query_params.get("dated") != "1":
         return None
     return event
 
@@ -420,6 +424,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "photos": media.photos_for(session, animal.id) if share else [],
         "papers": media.papers_for(session, animal.id) if share else [],
         "logged": logged,
+        "logged_late": logged is not None and not can_undo(logged),
+        "check_when": request.query_params.get("when") or "",
+        "now_local": datetime.now(get_timezone()).strftime("%Y-%m-%dT%H:%M"),
         "failed": request.query_params.get("failed"),
         "failure": request.query_params.get("reason"),
         "undone": bool(request.query_params.get("undone")),
