@@ -10,7 +10,7 @@
 <div class="page-head">
   <div>
     <h1>{{ _("Shop") }}</h1>
-    <p class="subtitle muted">{{ _("Sell feeders from every colony at once, at your own prices.") }}</p>
+    <p class="subtitle muted">{{ _("Everything you sell in one place: feeders from every colony, and animals.") }}</p>
   </div>
   <div class="actions">
     <a class="button ghost" href="{{ path('costs_page') }}">{{ _("Money") }}</a>
@@ -20,6 +20,8 @@
 {% if notice %}
 <div class="inline-error ok" role="status"><span>
   {%- if notice == 'sold_ok' %}{{ _("The sale is written down; what it brought in is in Money.") }}
+  {%- elif notice == 'offered' %}{{ _("Put up for sale.") }}
+  {%- elif notice == 'animal_done' %}{{ _("Saved.") }}
   {%- elif notice == 'prices_ok' %}{{ _("The price list is saved.") }}
   {%- else %}{{ _("The sale is taken back; the animals count as in stock again.") }}{% endif -%}
 </span></div>
@@ -30,6 +32,7 @@
 
 <nav class="subnav" aria-label="{{ _('Parts of the shop') }}">
   <a class="subnav-link" href="{{ path('shop_page') }}?tab=sell"{% if shop_tab == 'sell' %} aria-current="page"{% endif %}><span>{{ _("Sell") }}</span></a>
+  <a class="subnav-link" href="{{ path('shop_page') }}?tab=animals"{% if shop_tab == 'animals' %} aria-current="page"{% endif %}><span>{{ _("Animals") }}</span><span class="count">{{ for_sale|length }}</span></a>
   <a class="subnav-link" href="{{ path('shop_page') }}?tab=prices"{% if shop_tab == 'prices' %} aria-current="page"{% endif %}><span>{{ _("Price list") }}</span></a>
   <a class="subnav-link" href="{{ path('shop_page') }}?tab=sold"{% if shop_tab == 'sold' %} aria-current="page"{% endif %}><span>{{ _("Sales") }}</span><span class="count">{{ orders|length }}</span></a>
 </nav>
@@ -104,6 +107,130 @@
 </form>
 {% endif %}
 
+{% elif shop_tab == 'animals' %}
+{% if sale_error %}
+<div class="inline-error" role="alert"><span>
+  {% if sale_error == 'state' %}{{ _("That step does not fit where the sale is now. The card shows what can come next.") }}
+  {% elif sale_error == 'amount' %}{{ _("An amount is a number with at most two decimals, for example 2500 or 2 500,50.") }}
+  {% elif sale_error == 'deposit' %}{{ _("A deposit is an amount, and not more than the price.") }}
+  {% elif sale_error == 'channel' %}{{ _("Pick where the animal is offered.") }}
+  {% elif sale_error == 'buyer' %}{{ _("A reservation needs the buyer's name.") }}
+  {% elif sale_error == 'date' %}{{ _("The day of the sale cannot be in the future.") }}
+  {% elif sale_error == 'before_move' %}{{ _("The day of the sale cannot be before the animal's last move.") }}{% endif %}
+</span></div>
+{% endif %}
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("Animals on offer") }}</h2>
+    <span class="muted">{% trans count=for_sale|length %}{{ count }} animal{% pluralize %}{{ count }} animals{% endtrans %}</span>
+  </div>
+  {% if for_sale %}
+  <ul class="chore-list">
+    {% for row in for_sale %}
+    {% set animal = row.animal %}
+    {% set sale = row.sale %}
+    <li class="chore{% if animal.status.value == 'reserved' %} is-due{% endif %}" id="a{{ animal.id }}">
+      <div class="chore-head">
+        <a class="chore-name" href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.uid }}{% if animal.name %} {{ animal.name }}{% endif %}</a>
+        <span>{{ row.morph }}</span>
+        <span class="muted small">{% if row.species %}{{ local_text(row.species.name_i18n) }} · {% endif %}{{ sex_label(animal.sex) }}{% if animal.hatch_date %} · {{ format_date(animal.hatch_date, 'medium') }}{% endif %}</span>
+        <span class="chip small{% if animal.status.value == 'reserved' %} warn-low{% endif %}">{{ status_label(animal.status) }}</span>
+        {% if sale and sale.asking_price is not none %}<strong class="uid">{{ format_money(sale.asking_price) }}</strong>{% endif %}
+        {% if sale and sale.channel %}<span class="muted small">{{ sale_channel_label(sale.channel) }}</span>{% endif %}
+      </div>
+      {% if animal.status.value == 'reserved' and sale %}
+      <p class="muted small">{{ _("Reserved for %(buyer)s", buyer=sale.buyer_name) }}{% if sale.buyer_contact %} · {{ sale.buyer_contact }}{% endif %}{% if sale.deposit is not none %} · {{ _("deposit %(amount)s", amount=format_money(sale.deposit)) }}{% endif %}</p>
+      {% endif %}
+      <form class="tap-row" method="post" action="{{ path('shop_animal_step', animal_id=animal.id, step='sell') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field"><span>{{ _("Sold for") }}</span><input type="text" name="price" inputmode="decimal" value="{{ format_decimal(sale.asking_price, '0.##') if sale and sale.asking_price is not none else '' }}"></label>
+        <label class="field"><span>{{ _("Buyer") }}</span><input type="text" name="buyer_name" maxlength="128" value="{{ sale.buyer_name if sale and sale.buyer_name else '' }}"></label>
+        <label class="field"><span>{{ _("When") }}</span><input type="date" name="sold_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></label>
+        <button class="button" type="submit">{{ _("Write the sale down") }}</button>
+      </form>
+      <details class="more"{% if sale_animal == animal.id|string %} open{% endif %}>
+        <summary>{% if animal.status.value == 'reserved' %}{{ _("Change or let the reservation go") }}{% else %}{{ _("Reserve, change the price or take it off sale") }}{% endif %}</summary>
+        {% if animal.status.value == 'for_sale' %}
+        <form class="tap-row" method="post" action="{{ path('shop_animal_step', animal_id=animal.id, step='reserve') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label class="field"><span>{{ _("Buyer") }}</span><input type="text" name="buyer_name" maxlength="128" required></label>
+          <label class="field"><span>{{ _("Contact") }}</span><input type="text" name="buyer_contact" maxlength="128"></label>
+          <label class="field"><span>{{ _("Deposit") }}</span><input type="text" name="deposit" inputmode="decimal"></label>
+          <button class="button ghost" type="submit">{{ _("Reserve") }}</button>
+        </form>
+        <form class="tap-row" method="post" action="{{ path('shop_animal_step', animal_id=animal.id, step='offer') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label class="field"><span>{{ _("Asking price") }}</span><input type="text" name="asking_price" inputmode="decimal" value="{{ format_decimal(sale.asking_price, '0.##') if sale and sale.asking_price is not none else '' }}"></label>
+          <label class="field"><span>{{ _("Where it is offered") }}</span>
+            <select name="channel"><option value="">—</option>{% for channel in channels %}<option value="{{ channel.value }}"{% if sale and sale.channel == channel %} selected{% endif %}>{{ sale_channel_label(channel) }}</option>{% endfor %}</select>
+          </label>
+          <input type="hidden" name="channel_note" value="{{ sale.channel_note if sale and sale.channel_note else '' }}">
+          <button class="button ghost" type="submit">{{ _("Save") }}</button>
+        </form>
+        <form method="post" action="{{ path('shop_animal_step', animal_id=animal.id, step='withdraw') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit">{{ _("Take it off sale") }}</button>
+        </form>
+        {% else %}
+        <form method="post" action="{{ path('shop_animal_step', animal_id=animal.id, step='release') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit">{{ _("Let the reservation go") }}</button>
+        </form>
+        {% endif %}
+        <a class="link" href="{{ path('animals_detail', animal_id=animal.id) }}#sale">{{ _("Advert and certificate on its card") }}</a>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("No animal is on offer yet. Tick some below and put them up for sale.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel" id="offer">
+  <div class="panel-head">
+    <h2>{{ _("Put up for sale") }}</h2>
+    <span class="muted">{{ _("Young first. Tick the ones that go and give each its price.") }}</span>
+  </div>
+  {% if offerable %}
+  <form method="post" action="{{ path('shop_animals_offer') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <table class="table shop-table">
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr-only">{{ _("Pick") }}</span></th>
+          <th scope="col">{{ _("Animal") }}</th>
+          <th scope="col">{{ _("Morph") }}</th>
+          <th scope="col">{{ _("Asking price") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in offerable %}
+        {% set animal = row.animal %}
+        <tr>
+          <td><input type="checkbox" name="animal_id" value="{{ animal.id }}" aria-label="{{ animal.uid }}"></td>
+          <td><a href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.uid }}</a>{% if animal.name %} {{ animal.name }}{% endif %}
+            <div class="muted small">{{ status_label(animal.status) }} · {{ sex_label(animal.sex) }}{% if animal.hatch_date %} · {{ format_date(animal.hatch_date, 'medium') }}{% endif %}</div></td>
+          <td>{{ row.morph }}{% if row.species %}<div class="muted small">{{ local_text(row.species.name_i18n) }}</div>{% endif %}</td>
+          <td><input class="field narrow" type="text" name="asking_{{ animal.id }}" inputmode="decimal" aria-label="{{ _('Asking price') }}: {{ animal.uid }}"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="tap-row">
+      <label class="field"><span>{{ _("Where it is offered") }}</span>
+        <select name="channel"><option value="">—</option>{% for channel in channels %}<option value="{{ channel.value }}">{{ sale_channel_label(channel) }}</option>{% endfor %}</select>
+      </label>
+      <label class="field"><span>{{ _("Note on where") }}</span><input type="text" name="channel_note" maxlength="128"></label>
+      <button class="button" type="submit">{{ _("Put the ticked ones up for sale") }}</button>
+    </div>
+  </form>
+  {% else %}
+  <p class="muted">{{ _("No animal can be put up for sale now.") }}</p>
+  {% endif %}
+</section>
+
 {% elif shop_tab == 'prices' %}
 {% if not blocks %}
 <p class="lead">{{ _("No colony is kept yet. Add one under Feeders and its sizes can be priced here.") }}</p>
@@ -162,23 +289,6 @@
   {% endif %}
 </section>
 
-<section class="panel">
-  <h2>{{ _("Animals on offer") }}</h2>
-  {% if on_offer %}
-  <ul class="timeline">
-    {% for animal, sale in on_offer %}
-    <li>
-      <span class="when uid"><a href="{{ path('animals_detail', animal_id=animal.id) }}#sale">{{ animal.uid }}</a></span>
-      <span class="what">{{ animal.name or '' }} <span class="chip small">{{ status_label(animal.status) }}</span>
-        {% if sale and sale.asking_price is not none %} · {{ format_money(sale.asking_price) }}{% endif %}
-        {% if sale and sale.buyer_name %} <span class="muted">· {{ sale.buyer_name }}</span>{% endif %}</span>
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="muted">{{ _("No animal is on offer. An animal is put up for sale from its own card.") }}</p>
-  {% endif %}
-</section>
 
 {% if animals_sold %}
 <section class="panel">

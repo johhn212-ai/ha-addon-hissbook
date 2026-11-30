@@ -540,9 +540,15 @@ every size of every species a colony keeps, with what is in stock and the price
 each from the price list; type how many of each went, the buyer and the day,
 and the order is written in one go. Rodents are taken out of the litters that
 are that size today, the oldest first, whichever cage they are in; other
-feeders out of the bins that hold them. *Price list* is a price a piece for
-each size. *Sold* lists the orders, each taken back as one (the animals count
-as in stock again), with the animals on offer and sold from their own cards.
+feeders out of the bins that hold them. *Animals* is the selling of animals:
+the ones on offer and reserved, each with **Write the sale down** (price,
+buyer, day) and, folded away, reserve with a deposit, change the asking price
+or where it is offered, take it off sale or let a reservation go; below,
+**Put up for sale** lists the animals that can be offered, young first, to
+tick and price in one go. These are the same steps as on an animal's own card,
+which keeps the advert and the certificate. *Price list* is a price a piece for
+each size. *Sales* lists the feeder orders, each taken back as one (the
+animals count as in stock again), and the animals sold.
 What a sale brought in counts in **Money**.
 
 **Costs and sales of a colony.** A colony's card has **Costs and sales**: write

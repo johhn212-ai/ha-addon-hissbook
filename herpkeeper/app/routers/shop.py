@@ -17,10 +17,13 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
+from starlette.exceptions import HTTPException
 
+from app import animals as animal_service
 from app import feeder_records as records
-from app import shop
+from app import sales, shop
 from app.db import get_db_session
+from app.enums import SaleChannel
 from app.i18n import local_today
 from app.models import FeederItem
 
@@ -28,8 +31,9 @@ router = APIRouter(prefix="/shop", tags=["shop"])
 
 SessionDep = Annotated[Session, Depends(get_db_session)]
 
-TABS: Final[tuple[str, ...]] = ("sell", "prices", "sold")
-NOTICES: Final[tuple[str, ...]] = ("sold_ok", "prices_ok", "removed")
+TABS: Final[tuple[str, ...]] = ("sell", "animals", "prices", "sold")
+NOTICES: Final[tuple[str, ...]] = ("sold_ok", "prices_ok", "removed", "offered", "animal_done")
+STEPS: Final[frozenset[str]] = frozenset({"offer", "withdraw", "reserve", "release", "sell"})
 
 
 def _templates(request: Request) -> Any:  # noqa: ANN401
@@ -62,6 +66,11 @@ def _page(
             (order.total for order in orders if order.total is not None), start=Decimal(0)
         ),
         "on_offer": shop.animals_on_offer(session),
+        "for_sale": shop.for_sale(session),
+        "offerable": shop.offerable(session),
+        "channels": list(SaleChannel),
+        "sale_error": request.query_params.get("sale_error"),
+        "sale_animal": request.query_params.get("animal"),
         "animals_sold": shop.animals_sold(session),
         "today": today,
         "errors": errors or {},
@@ -166,3 +175,61 @@ async def remove_order(request: Request, session: SessionDep, ref: str) -> Respo
     shop.remove(session, ref[:40])
     session.commit()
     return _to(request, "sold", "removed")
+
+
+@router.post("/animals/offer", name="shop_animals_offer")
+async def offer_animals(request: Request, session: SessionDep) -> Response:
+    """Put the animals ticked up for sale at once, each at its own asking price."""
+    form = await request.form()
+    ticked = [raw for raw in form.getlist("animal_id") if str(raw).isdigit()]
+    for raw in ticked:
+        animal = animal_service.get_animal(session, int(raw))
+        if animal is None:
+            continue
+        offer = {
+            "asking_price": form.get(f"asking_{raw}"),
+            "channel": form.get("channel"),
+            "channel_note": form.get("channel_note"),
+        }
+        try:
+            sales.offer(session, animal, offer)
+        except sales.SaleError as error:
+            session.rollback()
+            target = request.url_for("shop_page").path
+            return RedirectResponse(
+                f"{target}?tab=animals&sale_error={error.reason}&animal={animal.id}#offer",
+                status_code=HTTPStatus.SEE_OTHER,
+            )
+    session.commit()
+    return _to(request, "animals", "offered")
+
+
+@router.post("/animals/{animal_id}/{step}", name="shop_animal_step")
+async def animal_step(request: Request, session: SessionDep, animal_id: int, step: str) -> Response:
+    """Take one step of an animal's sale from the shop: the same steps as on its card."""
+    if step not in STEPS:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    animal = animal_service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    try:
+        if step == "offer":
+            sales.offer(session, animal, form)
+        elif step == "withdraw":
+            sales.withdraw(session, animal)
+        elif step == "reserve":
+            sales.reserve(session, animal, form)
+        elif step == "release":
+            sales.release(session, animal)
+        else:
+            sales.sell(session, animal, form)
+    except sales.SaleError as error:
+        session.rollback()
+        target = request.url_for("shop_page").path
+        return RedirectResponse(
+            f"{target}?tab=animals&sale_error={error.reason}&animal={animal.id}#a{animal.id}",
+            status_code=HTTPStatus.SEE_OTHER,
+        )
+    session.commit()
+    return _to(request, "sold" if step == "sell" else "animals", "animal_done")

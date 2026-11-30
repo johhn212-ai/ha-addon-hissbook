@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.112
+
+- Prodej: nová záložka **Zvířata** – celý prodej zvířat na jednom místě. Zvířata na prodej a rezervovaná s tlačítkem *Zapsat prodej* (cena, kupec, den), rezervace se zálohou, změna požadované ceny a místa nabídky, stažení z prodeje, zrušení rezervace. Pod tím *Nabídnout k prodeji* – zaškrtnutí více zvířat najednou (mláďata první), každé s vlastní cenou.
+- Prodeje: objednávky krmiva a prodaná zvířata.
+
 ## 0.0.111
 
 - **Nová sekce Prodej** (v menu): záložka *Prodat* – všechny velikosti ze všech klecí v jedné tabulce se stavem a cenou z ceníku, zadáš kolik, kupce a den; hlodavci se berou z vrhů dané velikosti od nejstaršího napříč klecemi. Záložka *Ceník* (cena za kus po velikostech), *Prodeje* – objednávky s možností vrátit celou objednávku, zvířata na prodej a prodaná zvířata.

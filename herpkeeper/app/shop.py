@@ -32,6 +32,7 @@ from app.models import (
     FeederPrice,
     FeederSpecies,
     Sale,
+    Species,
     StockMovement,
 )
 
@@ -293,6 +294,69 @@ def remove(session: Session, ref: str) -> int:
     return int(getattr(result, "rowcount", 0) or 0)
 
 
+@dataclass(frozen=True)
+class AnimalRow:
+    """One animal as the shop lists it: what it is, and where its sale stands."""
+
+    animal: Animal
+    species: Species | None
+    morph: str
+    sale: Sale | None
+
+
+def _rows(session: Session, animals: list[Animal]) -> list[AnimalRow]:
+    from app.animals import carried_genes
+    from app.morphs import compose_morph_name, load_naming
+
+    if not animals:
+        return []
+    carried = carried_genes(session, [animal.id for animal in animals])
+    naming = load_naming(session)
+    species = {item.id: item for item in session.scalars(select(Species))}
+    sales = {
+        sale.animal_id: sale
+        for sale in session.scalars(
+            select(Sale).where(Sale.animal_id.in_([animal.id for animal in animals]))
+        )
+    }
+    return [
+        AnimalRow(
+            animal=animal,
+            species=species.get(animal.species_id),
+            morph=compose_morph_name(carried.get(animal.id, []), naming),
+            sale=sales.get(animal.id),
+        )
+        for animal in animals
+    ]
+
+
+def for_sale(session: Session) -> list[AnimalRow]:
+    """Return the animals on offer and reserved, reserved first."""
+    found = list(
+        session.scalars(
+            select(Animal)
+            .where(
+                Animal.deleted_at.is_(None),
+                Animal.status.in_({AnimalStatus.FOR_SALE, AnimalStatus.RESERVED}),
+            )
+            .order_by(Animal.status.desc(), Animal.uid)
+        )
+    )
+    return _rows(session, found)
+
+
+def offerable(session: Session) -> list[AnimalRow]:
+    """Return the animals that can be put up for sale: young first, then the rest."""
+    order = {AnimalStatus.JUVENILE: 0, AnimalStatus.HOLDBACK: 1, AnimalStatus.BREEDING: 2}
+    found = sorted(
+        session.scalars(
+            select(Animal).where(Animal.deleted_at.is_(None), Animal.status.in_(set(order)))
+        ),
+        key=lambda animal: (order[animal.status], animal.species_id, animal.uid),
+    )
+    return _rows(session, found)
+
+
 def animals_on_offer(session: Session) -> list[tuple[Animal, Sale | None]]:
     """Return the animals for sale or reserved, with their sale."""
     found = list(
@@ -327,6 +391,7 @@ def animals_sold(session: Session, limit: int = HISTORY) -> list[tuple[Animal, S
 
 
 __all__ = [
+    "AnimalRow",
     "Block",
     "Line",
     "Order",
@@ -336,8 +401,10 @@ __all__ = [
     "animals_on_offer",
     "animals_sold",
     "count_of",
+    "for_sale",
     "history",
     "offer",
+    "offerable",
     "price_of",
     "prices",
     "remove",

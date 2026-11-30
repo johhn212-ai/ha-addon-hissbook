@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 21:07+0100\n"
+"POT-Creation-Date: 2026-11-30 21:13+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -7459,8 +7459,11 @@ msgstr "Jméno, identifikátor nebo naskenovaný kód"
 msgid "Add something"
 msgstr "Přidat něco"
 
-msgid "Sell feeders from every colony at once, at your own prices."
-msgstr "Prodej krmiva ze všech klecí najednou, podle tvého ceníku."
+msgid "Everything you sell in one place: feeders from every colony, and animals."
+msgstr "Všechno, co prodáváš, na jednom místě: krmivo ze všech klecí i zvířata."
+
+msgid "Put up for sale."
+msgstr "Nabídnuto k prodeji."
 
 msgid "The price list is saved."
 msgstr "Ceník je uložený."
@@ -7505,6 +7508,53 @@ msgstr ""
 " jsou v kterékoli kleci; ostatní krmivo z boxů, kde je. Cena za kus se "
 "předvyplní z ceníku."
 
+msgid "Animals on offer"
+msgstr "Zvířata na prodej"
+
+#, python-format
+msgid "Reserved for %(buyer)s"
+msgstr "Rezervováno pro: %(buyer)s"
+
+#, python-format
+msgid "deposit %(amount)s"
+msgstr "záloha %(amount)s"
+
+msgid "Sold for"
+msgstr "Prodáno za"
+
+msgid "Change or let the reservation go"
+msgstr "Upravit nebo zrušit rezervaci"
+
+msgid "Reserve, change the price or take it off sale"
+msgstr "Rezervovat, změnit cenu nebo stáhnout z prodeje"
+
+msgid "Take it off sale"
+msgstr "Stáhnout z prodeje"
+
+msgid "Advert and certificate on its card"
+msgstr "Inzerát a potvrzení o původu na kartě zvířete"
+
+msgid "No animal is on offer yet. Tick some below and put them up for sale."
+msgstr "Zatím nic není na prodej. Níž zaškrtni zvířata a nabídni je."
+
+msgid "Put up for sale"
+msgstr "Nabídnout k prodeji"
+
+msgid "Young first. Tick the ones that go and give each its price."
+msgstr "Nejdřív mláďata. Zaškrtni, co jde pryč, a dej každému cenu."
+
+msgid "Pick"
+msgstr "Vybrat"
+
+msgid "Note on where"
+msgstr "Poznámka k místu"
+
+msgid "Put the ticked ones up for sale"
+msgstr "Nabídnout zaškrtnuté"
+
+msgid "No animal can be put up for sale now."
+msgstr "Teď nelze nabídnout žádné zvíře."
+
 msgid ""
 "No colony is kept yet. Add one under Feeders and its sizes can be priced "
 "here."
@@ -7521,12 +7571,6 @@ msgstr "Vrátit"
 
 msgid "Nothing is sold yet."
 msgstr "Zatím nic neprodáno."
-
-msgid "Animals on offer"
-msgstr "Zvířata na prodej"
-
-msgid "No animal is on offer. An animal is put up for sale from its own card."
-msgstr "Žádné zvíře není na prodej. Na prodej se dává z jeho karty."
 
 msgid "Animals sold"
 msgstr "Prodaná zvířata"

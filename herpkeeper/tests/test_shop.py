@@ -159,3 +159,52 @@ def test_the_shop_on_screen(build_client: ClientFactory) -> None:
     assert "Go to the shop" in card and "Costs and sales" in card
     assert "gel" in cost.text
     assert scanned.headers["location"].endswith(f"/feeders/{colony_id}?tag=1#care")
+
+
+def test_animals_are_offered_reserved_and_sold_from_the_shop(build_client: ClientFactory) -> None:
+    from app.enums import AnimalStatus, Sex
+    from app.models import Animal, Sale, Species
+
+    with build_client(ENGLISH) as client:
+        with session_scope() as session:
+            species = session.scalar(select(Species).where(Species.code == "python_regius"))
+            assert species is not None
+            ids = []
+            for uid in ("PR-0901", "PR-0902"):
+                animal = Animal(
+                    uid=uid, species_id=species.id, sex=Sex.FEMALE, status=AnimalStatus.JUVENILE
+                )
+                session.add(animal)
+                session.flush()
+                ids.append(animal.id)
+        first, second = ids
+        page = client.get("/shop?tab=animals").text
+        token = client.cookies[CSRF_COOKIE]
+        offered = client.post(
+            "/shop/animals/offer",
+            data={
+                "csrf_token": token,
+                "animal_id": [str(first), str(second)],
+                f"asking_{first}": "2500",
+                f"asking_{second}": "3000",
+            },
+        )
+        client.post(
+            f"/shop/animals/{first}/reserve",
+            data={"csrf_token": token, "buyer_name": "Eva", "deposit": "500"},
+        )
+        too_much = client.post(
+            f"/shop/animals/{second}/reserve",
+            data={"csrf_token": token, "buyer_name": "Ota", "deposit": "9000"},
+        )
+        sold = client.post(f"/shop/animals/{first}/sell", data={"csrf_token": token})
+
+    assert "Put up for sale" in page and "PR-0901" in page
+    assert "PR-0902" in offered.text and "3,000" in offered.text
+    assert "not more than the price" in too_much.text
+    assert "Animals sold" in sold.text and "PR-0901" in sold.text
+    with session_scope() as session:
+        animal = session.get(Animal, first)
+        assert animal is not None and animal.status is AnimalStatus.SOLD
+        sale = session.scalar(select(Sale).where(Sale.animal_id == first))
+        assert sale is not None and sale.price == Decimal("2500.00")
