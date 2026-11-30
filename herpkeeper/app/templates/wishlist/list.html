@@ -7,6 +7,7 @@
 {%- if tab == 'animals' %}{{ _("Animals to get") }}
 {%- elif tab == 'pairs' %}{{ _("Pairing ideas") }}
 {%- elif tab == 'equipment' %}{{ _("Equipment to get") }}
+{%- elif tab == 'offers' %}{{ _("Offers") }}
 {%- else %}{{ _("Archive") }}{% endif -%}
 {%- endmacro %}
 
@@ -28,13 +29,19 @@
   </div>
   <div class="actions">
     {% set new_kind = {'animals': 'purchase', 'pairs': 'pairing_idea', 'equipment': 'equipment'}.get(filters.tab, 'purchase') %}
+    {% if filters.tab == 'offers' %}
+    <a class="button" href="{{ path('wishlist_offer_new') }}">{{ icon("new", 18) }} {{ _("New offer") }}</a>
+    {% else %}
+    <a class="button ghost" href="{{ path('wishlist_offer_new') }}">{{ _("New offer") }}</a>
     <a class="button" href="{{ path('wishlist_new') }}?kind={{ new_kind }}">{{ icon("new", 18) }} {{ _("New plan") }}</a>
+    {% endif %}
   </div>
 </div>
 
 {% if imported %}<div class="inline-error ok" role="status"><span>{% trans count=imported|int %}{{ count }} plan added.{% pluralize %}{{ count }} plans added.{% endtrans %}</span></div>{% endif %}
 {% if import_error %}<div class="inline-error" role="alert"><span>{{ _("The file was not imported, nothing was added: %(why)s", why=import_error) }}</span></div>{% endif %}
 {% if budget_error %}<div class="inline-error" role="alert"><span>{{ budget_error }}</span></div>{% endif %}
+{% if notice == 'offer_removed' %}<div class="inline-error ok" role="status"><span>{{ _("The offer is gone, with its pictures.") }}</span></div>{% endif %}
 {% if notice == 'removed' %}<div class="inline-error ok" role="status"><span>{{ _("The plan is gone, with its log and offers.") }}</span></div>{% endif %}
 
 <form class="plan-season" method="get" action="{{ path('wishlist_list') }}">
@@ -136,6 +143,9 @@
   {% endfor %}
 </nav>
 
+{% if filters.tab == 'offers' %}
+{% include "wishlist/_offers_tab.html" %}
+{% else %}
 <form class="filters" method="get" action="{{ path('wishlist_list') }}">
   <input type="hidden" name="tab" value="{{ filters.tab }}">
   <input class="field grow" type="search" name="q" value="{{ filters.search or '' }}" placeholder="{{ _('Search the titles') }}" aria-label="{{ _('Search the titles') }}">
@@ -230,6 +240,7 @@
   </ul>
 </section>
 {% endfor %}
+{% endif %}
 {% endif %}
 
 <details class="more panel">

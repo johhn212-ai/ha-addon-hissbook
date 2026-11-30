@@ -238,7 +238,8 @@ def test_an_empty_box_says_so(build_client: ClientFactory) -> None:
         response = client.get(f"/housing/enclosures/{box_id}")
 
     assert response.status_code == HTTPStatus.OK
-    assert "Nobody." in response.text
+    assert "Nobody yet." in response.text
+    assert "Put an animal here" in response.text
 
 
 def test_an_unknown_enclosure_is_not_found(build_client: ClientFactory) -> None:

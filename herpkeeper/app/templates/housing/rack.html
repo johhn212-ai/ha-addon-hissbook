@@ -66,6 +66,42 @@
   </div>
 </section>
 
+{% import "housing/_assign.html" as assign with context %}
+<section class="panel" id="assign">
+  <h2>{{ _("Put animals into the boxes") }}</h2>
+  {% if rack_placed and rack_placed != '0' %}<div class="inline-error ok" role="status"><span>{% trans count=rack_placed|int %}{{ count }} animal put into its box.{% pluralize %}{{ count }} animals put into their boxes.{% endtrans %}</span></div>{% endif %}
+  {% if rack_small %}<div class="inline-error" role="alert"><span>{{ _("Smaller than the rule asks for, left out: %(list)s. Put them in from the box's own page, where you can confirm it.", list=rack_small) }}</span></div>{% endif %}
+  {% if rack_blocked %}<div class="inline-error" role="alert"><span>{{ _("A strict housing rule refuses: %(list)s.", list=rack_blocked) }}</span></div>{% endif %}
+  {% if rack_twice %}<div class="inline-error note" role="status"><span>{{ _("Picked for more than one box, put into the first only: %(list)s.", list=rack_twice) }}</span></div>{% endif %}
+  {% if empty_boxes %}
+  <details class="more"{% if empty_boxes | length <= 6 or rack_placed is not none %} open{% endif %}>
+    <summary>{% trans count=empty_boxes|length %}{{ count }} empty box{% pluralize %}{{ count }} empty boxes{% endtrans %}</summary>
+    <form method="post" action="{{ path('housing_rack_assign', rack_id=rack.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="assign-boxes">
+        {% for box in empty_boxes %}
+        <label class="assign-box">
+          <span class="slot-code">{{ box.name }}</span>
+          <select class="field" name="box_{{ box.id }}">
+            <option value="">—</option>
+            {{ assign.candidate_options(rack_candidates) }}
+          </select>
+        </label>
+        {% endfor %}
+      </div>
+      <div class="grid">
+        <label class="field-row"><span>{{ _("Why") }}</span>
+          <select class="field" name="reason">{% for reason in assign_reasons %}<option value="{{ reason.value }}"{% if reason.value == 'move' %} selected{% endif %}>{{ placement_reason_label(reason) }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="form-actions"><button class="button" type="submit">{{ _("Put them in") }}</button></div>
+      <p class="muted small">{{ _("Pick an animal for each box you want to fill and leave the rest empty. A box smaller than its housing rule asks for is left out and named.") }}</p>
+    </form>
+  </details>
+  {% else %}
+  <p class="muted">{{ _("Every box is taken.") }}</p>
+  {% endif %}
+</section>
+
 <section class="panel" id="intended">
   <h2>{{ _("Meant for") }}</h2>
   {% set current = rack_intended | list %}

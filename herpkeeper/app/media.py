@@ -339,6 +339,87 @@ def store(
     return document
 
 
+# Pictures kept for something that is not an animal yet - an offer, a plan.
+PLANS_FOLDER: Final[str] = "plans"
+SAFE_FOLDER: Final[re.Pattern[str]] = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
+
+@dataclass(frozen=True)
+class Stored:
+    """A picture written to the share: where, as what, how large."""
+
+    path: str
+    mime: str
+    size: int
+
+
+def store_picture(
+    raw: bytes, original_name: str, owner: str, settings: Settings | None = None
+) -> Stored:
+    """Keep one picture under `plans/<owner>/` and its thumbnail, and say where.
+
+    The same checks as an animal's photograph, cheapest first, and the same
+    promise: nothing half written is left on the share. A PDF is refused; a
+    plan's paperwork is the animal's once it is one.
+    """
+    if not raw:
+        message = "the upload is empty"
+        raise UnsupportedTypeError(message)
+    if len(raw) > MAX_BYTES:
+        message = f"the file is {len(raw)} bytes, beyond {MAX_BYTES}"
+        raise TooLargeError(message)
+    mime = sniff(raw)
+    if mime is None or mime == PDF_MIME:
+        message = "the bytes are not a picture this application keeps"
+        raise UnsupportedTypeError(message)
+    if not SAFE_FOLDER.match(owner):
+        message = f"the owner cannot be a folder name: {owner!r}"
+        raise ValueError(message)
+    if not share_ready(settings):
+        message = f"{folder(settings)} cannot be written to"
+        raise ShareUnavailableError(message)
+    home = folder(settings) / PLANS_FOLDER / owner
+    name = uuid4().hex
+    written: list[Path] = []
+    try:
+        home.mkdir(parents=True, exist_ok=True)
+        picture = _decode(raw)
+        try:
+            target = home / f"{name}.webp"
+            size = _write_webp(picture, FULL_EDGE_PX, target)
+            written.append(target)
+            thumb = home / thumb_name(target.name)
+            _write_webp(picture, THUMB_EDGE_PX, thumb)
+            written.append(thumb)
+        finally:
+            picture.close()
+    except OSError as error:
+        for item in written:
+            item.unlink(missing_ok=True)
+        _LOGGER.warning("Could not keep %s for %s: %s", original_name, owner, error)
+        message = f"{home} could not be written to: {error}"
+        raise ShareUnavailableError(message) from error
+    except MediaError:
+        for item in written:
+            item.unlink(missing_ok=True)
+        raise
+    return Stored(path=f"{PLANS_FOLDER}/{owner}/{target.name}", mime=WEBP_MIME, size=size)
+
+
+def picture_path(relative: str, *, thumbnail: bool, settings: Settings | None = None) -> Path:
+    """Return where a kept picture or its thumbnail is, refusing a path not written here."""
+    return _resolve(thumb_name(relative) if thumbnail else relative, settings)
+
+
+def forget_picture(relative: str, settings: Settings | None = None) -> None:
+    """Delete a kept picture and its thumbnail, if the share is there."""
+    for thumbnail in (False, True):
+        try:
+            picture_path(relative, thumbnail=thumbnail, settings=settings).unlink(missing_ok=True)
+        except (OSError, ValueError) as error:
+            _LOGGER.warning("Left %s on the share: %s", relative, error)
+
+
 def remove(session: Session, document: Document, settings: Settings | None = None) -> None:
     """Forget a document, and delete its files if the share is there.
 

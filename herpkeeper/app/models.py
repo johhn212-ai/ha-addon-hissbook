@@ -1506,7 +1506,12 @@ class WishlistOffer(SyncIdentity, Base):
         ),
     )
 
-    item_id: Mapped[int] = mapped_column(ForeignKey("wishlist_item.id"), nullable=False, index=True)
+    # The plan the offer answers, if any. An offer heard of at a show is kept
+    # on its own until it is tied to a plan, or a plan is made of it.
+    item_id: Mapped[int | None] = mapped_column(
+        ForeignKey("wishlist_item.id"), nullable=True, index=True
+    )
+    species_id: Mapped[int | None] = mapped_column(ForeignKey("species.id"), nullable=True)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     seller: Mapped[str | None] = mapped_column(String(120), nullable=True)
     sex: Mapped[Sex | None] = enum_column(Sex, nullable=True)
@@ -1518,6 +1523,29 @@ class WishlistOffer(SyncIdentity, Base):
         WishOfferStatus, nullable=False, default=WishOfferStatus.OPEN
     )
     reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class WishlistPhoto(SyncIdentity, Base):
+    """A picture of an offer or of a plan, kept on the media share."""
+
+    __tablename__ = "wishlist_photo"
+    __table_args__ = (
+        CheckConstraint(
+            "(item_id IS NOT NULL) + (offer_id IS NOT NULL) = 1",
+            name="ck_wishlist_photo_one_owner",
+        ),
+    )
+
+    item_id: Mapped[int | None] = mapped_column(
+        ForeignKey("wishlist_item.id"), nullable=True, index=True
+    )
+    offer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("wishlist_offer.id"), nullable=True, index=True
+    )
+    path: Mapped[str] = mapped_column(String(512), nullable=False)
+    original_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    mime: Mapped[str] = mapped_column(String(64), nullable=False)
+    size: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class WishlistSeason(SyncIdentity, Base):

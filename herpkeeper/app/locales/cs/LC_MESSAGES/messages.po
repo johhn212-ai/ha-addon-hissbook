@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 08:34+0100\n"
+"POT-Creation-Date: 2026-11-30 09:20+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1516,6 +1516,9 @@ msgstr "Vyber otevřený plán, ke kterému nabídka patří."
 msgid "The plan needs a species before an animal can be made of it."
 msgstr "Plán potřebuje druh, než z něj půjde založit zvíře."
 
+msgid "The offer is already under a plan."
+msgstr "Nabídka už je pod plánem."
+
 #, python-format
 msgid "Status: %(old)s → %(new)s"
 msgstr "Stav: %(old)s → %(new)s"
@@ -1564,6 +1567,14 @@ msgid "Offer added: %(offer)s"
 msgstr "Přidána nabídka: %(offer)s"
 
 #, python-format
+msgid "Offer tied to the plan: %(offer)s"
+msgstr "Nabídka připojena k plánu: %(offer)s"
+
+#, python-format
+msgid "Offer taken off the plan: %(offer)s"
+msgstr "Nabídka odpojena od plánu: %(offer)s"
+
+#, python-format
 msgid "Offer chosen: %(offer)s"
 msgstr "Vybrána nabídka: %(offer)s"
 
@@ -1579,6 +1590,9 @@ msgstr "Nabídka znovu ve hře: %(offer)s"
 msgid "Offer removed: %(offer)s"
 msgstr "Nabídka smazána: %(offer)s"
 
+msgid "Plan made of an offer"
+msgstr "Plán založen z nabídky"
+
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr "Kartu nejde vytisknout: v doplňku chybí písmo."
 
@@ -1589,6 +1603,12 @@ msgid ""
 "The certificate cannot be printed: its typeface is missing from the add-"
 "on."
 msgstr "Certifikát nejde vytisknout: v doplňku chybí jeho písmo."
+
+msgid "Pick a photo: JPEG, PNG, WebP or HEIC, up to 15 MB."
+msgstr "Vyber fotku: JPEG, PNG, WebP nebo HEIC, nejvýš 15 MB."
+
+msgid "The media share cannot be written to right now. Try again later."
+msgstr "Na úložiště médií teď nejde zapisovat. Zkus to později."
 
 msgid "Plan written"
 msgstr "Plán založen"
@@ -4551,6 +4571,54 @@ msgstr "Vyber pár"
 msgid "Every animal you have recorded with its genetics can be paired here."
 msgstr "Spárovat tu jde každé zvíře, které máš zapsané i s genetikou."
 
+msgid "Without a place"
+msgstr "Bez místa"
+
+msgid "Of the species this place is for"
+msgstr "Druh, pro který je místo určené"
+
+msgid "Living in another place"
+msgstr "V jiném místě"
+
+msgid "Put an animal here"
+msgstr "Umístit sem zvíře"
+
+#, python-format
+msgid "%(animal)s now lives here."
+msgstr "%(animal)s teď bydlí tady."
+
+#, python-format
+msgid ""
+"%(animal)s cannot go here: the place is smaller than a strict housing "
+"rule allows."
+msgstr ""
+"%(animal)s sem nemůže: místo je menší, než dovoluje závazné pravidlo "
+"ustájení."
+
+#, python-format
+msgid "%(animal)s already lives here."
+msgstr "%(animal)s už tady bydlí."
+
+#, python-format
+msgid "This place is smaller than the rule asks for %(animal)s."
+msgstr "Místo je menší, než pravidlo vyžaduje pro %(animal)s."
+
+msgid "Put it here anyway"
+msgstr "Přesto umístit"
+
+msgid "Put it here"
+msgstr "Umístit sem"
+
+msgid ""
+"The move is written in the animal's history. A place too small for it is "
+"said first."
+msgstr ""
+"Přesun se zapíše do historie zvířete. Když je místo malé, nejdřív na to "
+"upozorní."
+
+msgid "There is no animal to put here."
+msgstr "Není žádné zvíře, které by sem šlo umístit."
+
 #, python-format
 msgid "%(occupied)s of %(places)s"
 msgstr "%(occupied)s z %(places)s"
@@ -4985,8 +5053,8 @@ msgstr "Obsazeno"
 msgid "Free"
 msgstr "Volné"
 
-msgid "Nobody. Put an animal here from its own page."
-msgstr "Nikdo. Zvíře sem umístíš z jeho karty."
+msgid "Nobody yet."
+msgstr "Zatím nikdo."
 
 msgid "Readings"
 msgstr "Měření"
@@ -5202,6 +5270,52 @@ msgstr ""
 
 msgid "free"
 msgstr "volné"
+
+msgid "Put animals into the boxes"
+msgstr "Rozmístit zvířata do boxů"
+
+#, python-format
+msgid "%(count)s animal put into its box."
+msgid_plural "%(count)s animals put into their boxes."
+msgstr[0] "%(count)s zvíře umístěno do boxu."
+msgstr[1] "%(count)s zvířata umístěna do boxů."
+msgstr[2] "%(count)s zvířat umístěno do boxů."
+
+#, python-format
+msgid ""
+"Smaller than the rule asks for, left out: %(list)s. Put them in from the "
+"box's own page, where you can confirm it."
+msgstr ""
+"Menší, než pravidlo vyžaduje, vynecháno: %(list)s. Umísti je z karty "
+"boxu, kde to můžeš potvrdit."
+
+#, python-format
+msgid "A strict housing rule refuses: %(list)s."
+msgstr "Závazné pravidlo ustájení nepustí: %(list)s."
+
+#, python-format
+msgid "Picked for more than one box, put into the first only: %(list)s."
+msgstr "Vybráno do více boxů, umístěno jen do prvního: %(list)s."
+
+#, python-format
+msgid "%(count)s empty box"
+msgid_plural "%(count)s empty boxes"
+msgstr[0] "%(count)s volný box"
+msgstr[1] "%(count)s volné boxy"
+msgstr[2] "%(count)s volných boxů"
+
+msgid "Put them in"
+msgstr "Umístit"
+
+msgid ""
+"Pick an animal for each box you want to fill and leave the rest empty. A "
+"box smaller than its housing rule asks for is left out and named."
+msgstr ""
+"U boxů, které chceš obsadit, vyber zvíře, ostatní nech prázdné. Box "
+"menší, než vyžaduje pravidlo ustájení, se vynechá a vypíše."
+
+msgid "Every box is taken."
+msgstr "Všechny boxy jsou obsazené."
 
 msgid "Every box of this rack is meant for"
 msgstr "Všechny boxy racku jsou určené pro"
@@ -6806,6 +6920,64 @@ msgstr ""
 "Díly se berou z popisu ustájení: UVB zářivka, termostat, filtr, a jak "
 "často je potřeba se o ně postarat."
 
+msgid "Offers being weighed"
+msgstr "Zvažují se"
+
+msgid "Chosen for a plan"
+msgstr "Vybrané pro plán"
+
+msgid "Offers turned down"
+msgstr "Odmítnuté"
+
+msgid "Search the offers and sellers"
+msgstr "Hledat v nabídkách a prodejcích"
+
+msgid "Any verdict"
+msgstr "Jakýkoli stav"
+
+msgid "Not under a plan"
+msgstr "Bez plánu"
+
+msgid "Plan"
+msgstr "Plán"
+
+msgid "Written"
+msgstr "Zapsáno"
+
+msgid "No offer here"
+msgstr "Žádná nabídka"
+
+msgid ""
+"Every animal or thing someone offers you goes here – from a show, a "
+"group, a breeder – with the price, the link and photos. Tie it to a plan "
+"when it answers one, or make a plan of it."
+msgstr ""
+"Sem patří každé zvíře nebo věc, které ti někdo nabídne – z burzy, ze "
+"skupiny, od chovatele – s cenou, odkazem a fotkami. Když odpovídá "
+"nějakému plánu, připoj ji k němu, nebo z ní plán založ."
+
+msgid "New offer"
+msgstr "Nová nabídka"
+
+msgid "Pictures"
+msgstr "Fotky"
+
+msgid "Remove this picture for good?"
+msgstr "Smazat tuhle fotku natrvalo?"
+
+msgid "Remove the picture"
+msgstr "Smazat fotku"
+
+msgid ""
+"No picture yet. The seller's photos – the belly, the head, the parents – "
+"are worth keeping with the offer."
+msgstr ""
+"Zatím žádná fotka. Fotky od prodejce – břicho, hlava, rodiče – stojí za "
+"to mít u nabídky."
+
+msgid "Add pictures (up to 10 at once)"
+msgstr "Přidat fotky (najednou až 10)"
+
 msgid "Edit the plan"
 msgstr "Upravit plán"
 
@@ -6909,26 +7081,23 @@ msgstr "Starý záznam je teď odmítnutá nabídka pod tímto plánem."
 msgid "Expense"
 msgstr "Výdaj"
 
-msgid "Move under the plan it was offered for"
-msgstr "Přesunout pod plán, ke kterému patřila"
+msgid "Make it an offer"
+msgstr "Udělat z toho nabídku"
 
 msgid ""
-"An offer passed over belongs under the plan it was offered for. Moved "
-"there, it becomes an offer turned down, with its price, reason and log, "
-"and this entry goes."
+"An offer passed over is an offer, not a plan. It becomes an offer turned "
+"down, with its price, reason and log – among the offers, or under the "
+"plan it was offered for – and this entry goes."
 msgstr ""
-"Odmítnutá nabídka patří pod plán, ke kterému byla nabídnuta. Tam se z ní "
-"stane odmítnutá nabídka i s cenou, důvodem a deníkem a tento záznam "
-"zmizí."
+"Odmítnutá nabídka je nabídka, ne plán. Stane se z ní odmítnutá nabídka i "
+"s cenou, důvodem a deníkem – mezi nabídkami, nebo pod plánem, ke kterému "
+"patřila – a tento záznam zmizí."
 
-msgid "Plan"
-msgstr "Plán"
+msgid "no plan – keep it among the offers"
+msgstr "bez plánu – jen mezi nabídky"
 
 msgid "Move it"
 msgstr "Přesunout"
-
-msgid "There is no open plan to buy something yet. Write the plan first."
-msgstr "Zatím tu není žádný otevřený plán na nákup. Nejdřív ho založ."
 
 msgid "Budget"
 msgstr "Rozpočet"
@@ -6971,11 +7140,11 @@ msgstr "Odmítnout"
 msgid "Weigh again"
 msgstr "Znovu zvažovat"
 
-msgid "Forget this offer? It goes from the list; the log keeps a line about it."
-msgstr "Smazat tuhle nabídku? Zmizí ze seznamu, v deníku o ní zůstane řádek."
+msgid "The offer stays in Offers, only not under this plan."
+msgstr "Nabídka zůstane v Nabídkách, jen ne pod tímto plánem."
 
-msgid "Forget the offer"
-msgstr "Smazat nabídku"
+msgid "Take off the plan"
+msgstr "Odpojit"
 
 #, python-format
 msgid "Turn down %(offer)s"
@@ -6988,14 +7157,20 @@ msgid "too small, unproven het, seller does not answer…"
 msgstr "moc malá, neověřený het, prodejce neodpovídá…"
 
 msgid ""
-"No offer yet. Keep every animal or thing you are offered here, with the "
-"price and the link, and choose one."
+"No offer under this plan. Tie one from Offers or add a new one, then "
+"choose the one to go with."
 msgstr ""
-"Zatím žádná nabídka. Zapisuj sem každé zvíře nebo věc, které ti někdo "
-"nabídne, s cenou a odkazem, a jednu vyber."
+"Pod tímto plánem není žádná nabídka. Připoj nějakou z Nabídek nebo přidej"
+" novou a pak vyber tu, se kterou jdeš dál."
 
-msgid "Add an offer"
-msgstr "Přidat nabídku"
+msgid "Tie an offer from Offers"
+msgstr "Připojit nabídku z Nabídek"
+
+msgid "Tie"
+msgstr "Připojit"
+
+msgid "Add a new offer"
+msgstr "Přidat novou nabídku"
 
 msgid "What is offered"
 msgstr "Co se nabízí"
@@ -7130,11 +7305,14 @@ msgstr "Smazat plán natrvalo?"
 
 #, python-format
 msgid ""
-"The plan goes with its log (%(notes)s) and its offers (%(offers)s). This "
-"cannot be undone."
+"The plan goes with its log (%(notes)s) and its pictures (%(photos)s). "
+"This cannot be undone."
 msgstr ""
-"Plán zmizí i s deníkem (%(notes)s) a nabídkami (%(offers)s). Nejde to "
+"Plán zmizí i s deníkem (%(notes)s) a fotkami (%(photos)s). Nejde to "
 "vrátit."
+
+msgid "Its offers stay in Offers, no longer under a plan."
+msgstr "Jeho nabídky zůstanou v Nabídkách, už bez plánu."
 
 #, python-format
 msgid "The animal %(uid)s stays; it only loses the link to this plan."
@@ -7181,6 +7359,9 @@ msgstr[2] "Přidáno %(count)s plánů."
 #, python-format
 msgid "The file was not imported, nothing was added: %(why)s"
 msgstr "Soubor se nenahrál, nic nepřibylo: %(why)s"
+
+msgid "The offer is gone, with its pictures."
+msgstr "Nabídka je smazaná i s fotkami."
 
 msgid "The plan is gone, with its log and offers."
 msgstr "Plán je smazaný i s deníkem a nabídkami."
@@ -7373,4 +7554,80 @@ msgid ""
 msgstr ""
 "Plány se jen přidávají, nic se nepřepíše. Když nejde přečíst jedna "
 "položka, nepřibude nic a položka se vypíše."
+
+msgid "under a plan"
+msgstr "pod plánem"
+
+msgid "not under a plan"
+msgstr "bez plánu"
+
+msgid "Choose for the plan"
+msgstr "Vybrat pro plán"
+
+msgid "Make a plan of it"
+msgstr "Založit z ní plán"
+
+msgid "Listing"
+msgstr "Inzerát"
+
+msgid "Why not"
+msgstr "Proč ne"
+
+msgid "The plan it answers"
+msgstr "Plán, ke kterému patří"
+
+msgid "The plan goes ahead with this offer: its price is the plan's."
+msgstr "Plán počítá s touto nabídkou: její cena je cenou plánu."
+
+msgid "Take it off the plan"
+msgstr "Odpojit od plánu"
+
+msgid "Not under any plan. Tie it to the plan it answers, or make a plan of it."
+msgstr ""
+"Není pod žádným plánem. Připoj ji k plánu, ke kterému patří, nebo z ní "
+"plán založ."
+
+msgid "Move under another plan"
+msgstr "Přesunout pod jiný plán"
+
+msgid "Tie to a plan"
+msgstr "Připojit k plánu"
+
+msgid "Make a plan of the offer"
+msgstr "Založit plán z nabídky"
+
+#, python-format
+msgid "A plan to buy is written: %(title)s, planned for the coming season."
+msgstr "Založí se plán nákupu: %(title)s, na příští sezónu."
+
+msgid "The offer is chosen in it, so its price and sex are the plan's."
+msgstr "Nabídka v něm bude vybraná, takže její cena a pohlaví přejdou do plánu."
+
+msgid ""
+"The rest – morphs, genes, requirements, a day to decide by – you fill in "
+"on the plan."
+msgstr "Zbytek – morfy, geny, požadavky, termín rozhodnutí – doplníš na plánu."
+
+msgid "Make the plan"
+msgstr "Založit plán"
+
+msgid "Remove the offer for good?"
+msgstr "Smazat nabídku natrvalo?"
+
+#, python-format
+msgid "The offer goes with its pictures (%(count)s). This cannot be undone."
+msgstr "Nabídka zmizí i s fotkami (%(count)s). Nejde to vrátit."
+
+msgid "The plan keeps a line about it in its log."
+msgstr "V deníku plánu o ní zůstane řádek."
+
+msgid "Edit the offer"
+msgstr "Upravit nabídku"
+
+#, python-format
+msgid "For the plan %(title)s"
+msgstr "Pro plán %(title)s"
+
+msgid "Pictures are added on the offer once it is saved."
+msgstr "Fotky přidáš na kartě nabídky, až ji uložíš."
 

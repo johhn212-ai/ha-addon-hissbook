@@ -1,0 +1,63 @@
+{# Putting an animal into this place from the place's side. #}
+{% macro candidate_options(rows, place_species_id=none) %}
+{% set labels = {'unplaced': _("Without a place"), 'species': _("Of the species this place is for"), 'other': _("Living in another place")} %}
+{% for group in ('unplaced', 'species', 'other') %}
+{% set members = rows | selectattr('group', 'equalto', group) | list %}
+{% if members %}
+<optgroup label="{{ labels[group] }}">
+  {% for row in members %}
+  <option value="{{ row.animal.id }}">{{ row.animal.uid }}{% if row.animal.name %} {{ row.animal.name }}{% endif %} · {{ sex_label(row.animal.sex) }}{% if row.species %} · {{ local_text(row.species.name_i18n) }}{% endif %}{% if row.current %} · {{ _("now in %(place)s", place=row.current.name) }}{% endif %}</option>
+  {% endfor %}
+</optgroup>
+{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro panel(enclosure) %}
+<section class="panel" id="assign">
+  <h2>{{ _("Put an animal here") }}</h2>
+  {% if assign_outcome == 'placed' and assign_animal %}
+  <div class="inline-error ok" role="status"><span>{{ _("%(animal)s now lives here.", animal=assign_animal.name or assign_animal.uid) }}</span></div>
+  {% elif assign_outcome == 'blocked' and assign_animal %}
+  <div class="inline-error" role="alert"><span>{{ _("%(animal)s cannot go here: the place is smaller than a strict housing rule allows.", animal=assign_animal.name or assign_animal.uid) }}</span></div>
+  {% elif assign_outcome == 'same' and assign_animal %}
+  <div class="inline-error note" role="status"><span>{{ _("%(animal)s already lives here.", animal=assign_animal.name or assign_animal.uid) }}</span></div>
+  {% elif assign_outcome == 'gone' %}
+  <div class="inline-error" role="alert"><span>{{ _("Pick an animal from the list.") }}</span></div>
+  {% elif assign_outcome == 'warned' and assign_animal %}
+  <div class="inline-error" role="alert">
+    <span>
+      {{ _("This place is smaller than the rule asks for %(animal)s.", animal=assign_animal.name or assign_animal.uid) }}
+      {% if assign_fit and assign_fit.need.long_mm %}{{ _("The rule asks for %(long)s × %(short)s mm", long=assign_fit.need.long_mm, short=assign_fit.need.short_mm) }}.{% endif %}
+    </span>
+    <form method="post" action="{{ path('housing_enclosure_assign', enclosure_id=enclosure.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="animal_id" value="{{ assign_animal.id }}">
+      <input type="hidden" name="reason" value="{{ assign_reason }}">
+      <input type="hidden" name="note" value="{{ assign_note }}">
+      <input type="hidden" name="confirm" value="1">
+      <button class="button ghost" type="submit">{{ _("Put it here anyway") }}</button>
+    </form>
+  </div>
+  {% endif %}
+  {% if assign_candidates %}
+  <form class="assign-form" method="post" action="{{ path('housing_enclosure_assign', enclosure_id=enclosure.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row"><span>{{ _("Animal") }}</span>
+      <select class="field" name="animal_id" required>
+        <option value="">—</option>
+        {{ candidate_options(assign_candidates) }}
+      </select></label>
+    <div class="grid">
+      <label class="field-row"><span>{{ _("Why") }}</span>
+        <select class="field" name="reason">{% for reason in assign_reasons %}<option value="{{ reason.value }}"{% if reason.value == 'move' %} selected{% endif %}>{{ placement_reason_label(reason) }}</option>{% endfor %}</select></label>
+      <label class="field-row"><span>{{ _("Note") }}</span><input class="field" type="text" name="note" maxlength="200"></label>
+    </div>
+    <div class="form-actions"><button class="button" type="submit">{{ _("Put it here") }}</button></div>
+    <p class="muted small">{{ _("The move is written in the animal's history. A place too small for it is said first.") }}</p>
+  </form>
+  {% else %}
+  <p class="muted">{{ _("There is no animal to put here.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}

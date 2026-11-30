@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.0.101
+
+**Česky**
+
+- **Nabídky jako samostatná sekce Plánů** (záložka Nabídky): nabídka nemusí
+  patřit k plánu – má vlastní druh, pohlaví, prodejce, cenu, odkaz, poznámky
+  a fotky. Na kartě nabídky: připojit k plánu / odpojit / přesunout pod jiný
+  plán, vybrat pro plán, odmítnout s důvodem, znovu zvažovat, **založit z ní
+  plán** nákupu (s nabídkou vybranou). Na kartě plánu jen připojené nabídky
+  a „Připojit nabídku z Nabídek“. Smazání plánu nabídky nemaže – zůstanou
+  v Nabídkách bez plánu.
+- **Fotky k nabídkám a plánům**: až 10 najednou, WebP + náhled na úložišti
+  médií ve složce `plans/`, vlastní tabulka `wishlist_photo`.
+- Migrace 0030: `wishlist_offer` přestavěna (plán nepovinný, druh doplněn
+  z plánu), nová tabulka `wishlist_photo`.
+- Starý zamítnutý kandidát jde převést i jen na samostatnou nabídku bez plánu.
+- **Umístit zvíře z místa**: na kartě terária/boxu „Umístit sem zvíře“
+  (nejdřív bez místa, pak druh místa, pak ostatní s aktuálním místem; důvod,
+  poznámka; kontrola velikosti s potvrzením), na racku „Rozmístit zvířata do
+  boxů“ – zvíře ke každému volnému boxu, jedním odesláním.
+
+**English**
+
+- Offers are a section of Plans of their own: an offer need not belong to a
+  plan, has its species and pictures, and can be tied to a plan, taken off,
+  turned down, or made into a plan. Pictures of offers and plans. Migration
+  0030.
+- Put an animal into a terrarium or box from its page, and fill the empty
+  boxes of a rack in one go, with the same size check as a move.
+
 ## 0.0.100
 
 **Česky**

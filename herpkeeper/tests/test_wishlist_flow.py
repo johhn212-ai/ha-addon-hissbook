@@ -5,13 +5,16 @@ from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 from http import HTTPStatus
+from io import BytesIO
+from pathlib import Path
 
 import pytest
+from PIL import Image
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
 
-from app import reminders, wishlist
+from app import media, reminders, wishlist
 from app import wishlist_flow as flow
 from app.db import session_scope
 from app.enums import (
@@ -123,7 +126,7 @@ def test_choosing_an_offer_carries_its_price_and_plans_it(seeded_session: Sessio
     dear = _offer(seeded_session, item, title="B", price="900", seller="Breeder X")
     flow.choose_offer(seeded_session, item, cheap)
     flow.choose_offer(seeded_session, item, dear)
-    flow.reject_offer(seeded_session, item, cheap, "Too small")
+    flow.reject_offer(seeded_session, cheap, "Too small")
 
     assert item.status is WishStatus.PLANNED
     assert item.chosen_offer_id == dear.id
@@ -133,7 +136,7 @@ def test_choosing_an_offer_carries_its_price_and_plans_it(seeded_session: Sessio
     assert cheap.reason == "Too small"
     assert [offer.id for offer in flow.offers_of(seeded_session, item.id)] == [dear.id, cheap.id]
     with pytest.raises(flow.FlowError):
-        flow.reject_offer(seeded_session, item, dear, "")
+        flow.reject_offer(seeded_session, dear, "")
 
 
 def test_an_offer_link_must_be_a_web_address() -> None:
@@ -270,7 +273,13 @@ def test_the_board_sorts_by_priority_and_groups_by_status(seeded_session: Sessio
 
     assert [card.item.id for card in groups["planned"]] == [must.id, later.id]
     assert [card.item.title for card in groups["idea"]] == ["Idea"]
-    assert result.counts == {"animals": 3, "pairs": 0, "equipment": 1, "archive": 1}
+    assert result.counts == {
+        "animals": 3,
+        "pairs": 0,
+        "equipment": 1,
+        "offers": 0,
+        "archive": 1,
+    }
     archive = dict(flow.board(seeded_session, flow.BoardFilters(tab="archive"), TODAY).groups)
     assert [card.item.title for card in archive["dropped"]] == ["Gone"]
     found = flow.board(seeded_session, flow.BoardFilters(search="must"), TODAY)
@@ -309,7 +318,9 @@ def test_the_card_and_its_steps_on_screen(build_client: ClientFactory) -> None:
             offer_id = session.scalar(
                 select(WishlistOffer.id).where(WishlistOffer.item_id == item_id)
             )
-        client.post(f"/wishlist/{item_id}/offers/{offer_id}/choose", data={"csrf_token": token})
+        client.post(
+            f"/wishlist/offers/{offer_id}/choose", data={"csrf_token": token, "back": "plan"}
+        )
         refused = client.post(
             f"/wishlist/{item_id}/close",
             data={"csrf_token": token, "outcome": "dropped", "reason": ""},
@@ -377,3 +388,104 @@ def test_editing_a_closed_plan_keeps_it_closed(build_client: ClientFactory) -> N
             assert saved is not None
             assert saved.title == "Renamed"
             assert saved.status is WishStatus.DROPPED
+
+
+def test_an_offer_lives_on_its_own_and_ties_to_a_plan(seeded_session: Session) -> None:
+    python = _python(seeded_session)
+    form = flow.parse_offer(
+        FormData({"title": "Pastel female", "species_id": str(python.id), "price": "200"})
+    )
+    loose = flow.add_offer(seeded_session, None, form)
+    item = _purchase(seeded_session)
+
+    assert loose.item_id is None
+    assert [offer.id for offer in flow.loose_offers(seeded_session, item)] == [loose.id]
+    flow.choose_offer(seeded_session, item, loose)
+    assert loose.item_id == item.id
+    assert item.chosen_offer_id == loose.id
+    flow.unlink_offer(seeded_session, loose)
+    assert loose.item_id is None
+    assert loose.status is WishOfferStatus.OPEN
+    assert item.chosen_offer_id is None
+    bodies = [note.body for note in flow.notes_of(seeded_session, item.id)]
+    assert any("taken off" in body for body in bodies)
+
+
+def test_a_plan_is_made_of_an_offer(seeded_session: Session) -> None:
+    form = flow.parse_offer(
+        FormData(
+            {
+                "title": "Banana male",
+                "species_id": str(_python(seeded_session).id),
+                "sex": "M",
+                "price": "300",
+                "currency": "EUR",
+            }
+        )
+    )
+    offer = flow.add_offer(seeded_session, None, form)
+    item = flow.plan_from_offer(seeded_session, offer, TODAY)
+
+    assert item.kind is WishKind.PURCHASE
+    assert item.status is WishStatus.PLANNED
+    assert (item.sex, item.price, item.currency) == (Sex.MALE, Decimal("300.00"), "EUR")
+    assert item.season_target == "2027/28"
+    assert offer.status is WishOfferStatus.CHOSEN
+    with pytest.raises(flow.FlowError):
+        flow.plan_from_offer(seeded_session, offer, TODAY)
+
+
+def test_removing_a_plan_keeps_its_offers(seeded_session: Session) -> None:
+    item = _purchase(seeded_session)
+    offer = _offer(seeded_session, item)
+    flow.choose_offer(seeded_session, item, offer)
+    flow.close(seeded_session, item, WishStatus.DROPPED, "No", TODAY)
+    flow.remove(seeded_session, item)
+
+    kept = seeded_session.get(WishlistOffer, offer.id)
+    assert kept is not None
+    assert kept.item_id is None
+    assert kept.status is WishOfferStatus.OPEN
+
+
+def test_pictures_of_an_offer_are_kept_and_forgotten(
+    seeded_session: Session, tmp_path: Path
+) -> None:
+    from app.settings import get_settings
+
+    settings = get_settings().model_copy(update={"media_path": str(tmp_path)})
+    picture = BytesIO()
+    Image.new("RGB", (40, 30), (200, 120, 40)).save(picture, format="PNG")
+    offer = flow.add_offer(seeded_session, None, flow.parse_offer(FormData({"title": "x"})))
+    photo = flow.add_photo(
+        seeded_session, picture.getvalue(), "belly.png", offer=offer, settings=settings
+    )
+    full = tmp_path / photo.path
+
+    assert full.is_file()
+    assert photo.path.startswith(f"plans/offer-{offer.sync_id}/")
+    assert flow.photos_of(seeded_session, offer_id=offer.id) == [photo]
+    with pytest.raises(media.MediaError):
+        flow.add_photo(seeded_session, b"%PDF-1.4", "a.pdf", offer=offer, settings=settings)
+    flow.remove_offer(seeded_session, offer, settings)
+    assert not full.exists()
+
+
+def test_the_offers_tab_and_an_offer_on_screen(build_client: ClientFactory) -> None:
+    with build_client(ENGLISH) as client:
+        client.get("/wishlist?tab=offers")
+        token = client.cookies[CSRF_COOKIE]
+        made = client.post(
+            "/wishlist/offers",
+            data={"csrf_token": token, "title": "Lesser female", "price": "150", "currency": "EUR"},
+            follow_redirects=False,
+        )
+        page = client.get(made.headers["location"]).text
+        tab = client.get("/wishlist?tab=offers").text
+        refused = client.post("/wishlist/offers", data={"csrf_token": token, "title": ""})
+
+    assert made.status_code == HTTPStatus.SEE_OTHER
+    assert "Lesser female" in page
+    assert "Make a plan of it" in page
+    assert "Lesser female" in tab
+    assert refused.status_code == HTTPStatus.UNPROCESSABLE_ENTITY

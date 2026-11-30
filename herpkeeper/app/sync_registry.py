@@ -98,6 +98,7 @@ _SYNCED: Final[tuple[str, ...]] = (
     "wishlist_note",
     "wishlist_offer",
     "wishlist_pairing",
+    "wishlist_photo",
     "wishlist_season",
 )
 _LOCAL_ONLY: Final[tuple[str, ...]] = (

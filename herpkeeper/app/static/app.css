@@ -3038,3 +3038,16 @@ details.case h3 { margin-block: 0.8rem 0.3rem; }
   .plan-summary .summary-tile { scroll-snap-align: start; }
 }
 .plan-card.is-closed { border-left-color: var(--line); }
+.plan-photos { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.plan-photos li { position: relative; aspect-ratio: 1; border-radius: var(--radius-small); overflow: hidden; background: var(--raised); }
+.plan-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plan-photos form { position: absolute; top: 0.25rem; right: 0.25rem; margin: 0; }
+.photo-remove { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 1rem; cursor: pointer; }
+.photo-remove:hover { background: var(--rose); }
+.offer-card.offer-rejected { opacity: 0.75; }
+.offer-card.offer-chosen { border-left-color: var(--jade); }
+.offer-card.offer-open { border-left-color: var(--amber); }
+.assign-form { display: grid; gap: 0.6rem; }
+.assign-boxes { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); margin: 0.5rem 0 0.75rem; }
+.assign-box { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+.assign-box .slot-code { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }

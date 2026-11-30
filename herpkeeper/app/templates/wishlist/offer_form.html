@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form.title or _("New offer") }} · HerpKeeper{% endblock %}
+
+{% macro error(key) %}{% if form.errors.get(key) %}<span class="field-error">{{ form.errors[key] }}</span>{% endif %}{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('wishlist_list') }}?tab=offers">{{ _("Offers") }}</a>{% if offer %} <span class="sep">/</span> <a href="{{ path('wishlist_offer', offer_id=offer.id) }}">{{ offer.title }}</a>{% endif %}</p>
+    <h1>{% if offer %}{{ _("Edit the offer") }}{% else %}{{ _("New offer") }}{% endif %}</h1>
+    {% if plan and not offer %}<p class="subtitle">{{ _("For the plan %(title)s", title=plan.title) }}</p>{% endif %}
+  </div>
+</div>
+
+<form method="post" action="{% if offer %}{{ path('wishlist_offer_update', offer_id=offer.id) }}{% else %}{{ path('wishlist_offer_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if plan and not offer %}<input type="hidden" name="item_id" value="{{ plan.id }}">{% endif %}
+  <section class="panel">
+    <label class="field-row"><span>{{ _("What is offered") }}</span><input class="field" type="text" name="title" maxlength="200" required value="{{ form.title }}" placeholder="{{ _('Clown het DG, female 2024, 1200 g') }}">{{ error('title') }}</label>
+    <div class="grid">
+      <label class="field-row"><span>{{ _("Species") }}</span>
+        <select class="field" name="species_id">
+          <option value="">—</option>
+          {% for species in species_list %}<option value="{{ species.id }}"{% if form.species_id == species.id %} selected{% endif %}>{{ local_text(species.name_i18n) }}</option>{% endfor %}
+        </select></label>
+      <label class="field-row"><span>{{ _("Sex") }}</span>
+        <select class="field" name="sex"><option value="">—</option>{% for sex in sexes %}<option value="{{ sex.value }}"{% if form.sex == sex %} selected{% endif %}>{{ sex_label(sex) }}</option>{% endfor %}</select></label>
+      <label class="field-row"><span>{{ _("Seller") }}</span><input class="field" type="text" name="seller" maxlength="120" value="{{ form.seller or '' }}"></label>
+      <label class="field-row"><span>{{ _("Price") }}</span><input class="field" type="text" inputmode="decimal" name="price" value="{{ form.price if form.price is not none else '' }}">{{ error('price') }}</label>
+      <label class="field-row"><span>{{ _("Currency") }}</span>
+        <select class="field" name="currency">{% for code in ('CZK', 'EUR') %}<option value="{{ code }}"{% if (form.currency or 'CZK') == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>{{ error('currency') }}</label>
+      <label class="field-row"><span>{{ _("Link to the listing") }}</span><input class="field" type="url" name="url" maxlength="500" placeholder="https://" value="{{ form.url or '' }}">{{ error('url') }}</label>
+    </div>
+    <label class="field-row"><span>{{ _("Notes") }}</span><textarea class="field" name="notes" rows="4">{{ form.notes or '' }}</textarea></label>
+    {% if not offer %}<p class="muted small">{{ _("Pictures are added on the offer once it is saved.") }}</p>{% endif %}
+  </section>
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+    <a class="button ghost" href="{% if offer %}{{ path('wishlist_offer', offer_id=offer.id) }}{% elif plan %}{{ path('wishlist_item', item_id=plan.id) }}{% else %}{{ path('wishlist_list') }}?tab=offers{% endif %}">{{ _("Cancel") }}</a>
+  </div>
+</form>
+{% endblock %}

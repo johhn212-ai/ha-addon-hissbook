@@ -32,7 +32,7 @@ from typing import Any, Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import quarantine
+from app import media, quarantine
 from app import wishlist as plans
 from app.digits import is_whole
 from app.enums import (
@@ -53,6 +53,7 @@ from app.models import (
     WishlistItem,
     WishlistNote,
     WishlistOffer,
+    WishlistPhoto,
     WishlistSeason,
 )
 
@@ -94,7 +95,8 @@ TAB_ANIMALS: Final[str] = "animals"
 TAB_PAIRS: Final[str] = "pairs"
 TAB_EQUIPMENT: Final[str] = "equipment"
 TAB_ARCHIVE: Final[str] = "archive"
-TABS: Final[tuple[str, ...]] = (TAB_ANIMALS, TAB_PAIRS, TAB_EQUIPMENT, TAB_ARCHIVE)
+TAB_OFFERS: Final[str] = "offers"
+TABS: Final[tuple[str, ...]] = (TAB_ANIMALS, TAB_PAIRS, TAB_EQUIPMENT, TAB_OFFERS, TAB_ARCHIVE)
 TAB_KINDS: Final[dict[str, frozenset[WishKind]]] = {
     TAB_ANIMALS: frozenset({WishKind.PURCHASE, WishKind.HOLDBACK}),
     TAB_PAIRS: frozenset({WishKind.PAIRING_IDEA}),
@@ -114,6 +116,7 @@ ERROR_OUTCOME: Final[str] = N_("Pick how the plan ended.")
 ERROR_TARGET: Final[str] = N_("Pick an open plan the offer belongs to.")
 ERROR_SPECIES: Final[str] = N_("The plan needs a species before an animal can be made of it.")
 ERROR_SEASON: Final[str] = N_("A season is written like 2027/28.")
+ERROR_HAS_PLAN: Final[str] = N_("The offer is already under a plan.")
 
 
 class FlowError(ValueError):
@@ -350,7 +353,13 @@ def remove(session: Session, item: WishlistItem) -> None:
     if item.status not in CLOSED and item.kind is not WishKind.REJECTED_CANDIDATE:
         raise FlowError(gettext(ERROR_OPEN), "status")
     session.execute(delete(WishlistNote).where(WishlistNote.item_id == item.id))
-    session.execute(delete(WishlistOffer).where(WishlistOffer.item_id == item.id))
+    # Its offers stay in the offers, no longer tied to anything.
+    for offer in session.scalars(select(WishlistOffer).where(WishlistOffer.item_id == item.id)):
+        offer.item_id = None
+        if offer.status is WishOfferStatus.CHOSEN:
+            offer.status = WishOfferStatus.OPEN
+    for photo in photos_of(session, item_id=item.id):
+        remove_photo(session, photo)
     session.flush()
     plans.remove(session, item)
 
@@ -458,6 +467,7 @@ class OfferForm:
     """An offer as typed, with what is wrong with it."""
 
     title: str = ""
+    species_id: int | None = None
     seller: str | None = None
     sex: Sex | None = None
     price: Decimal | None = None
@@ -473,6 +483,8 @@ def parse_offer(data: Any) -> OfferForm:  # noqa: ANN401
     form.title = str(data.get("title") or "").strip()
     if not form.title or len(form.title) > MAX_TITLE:
         form.errors["title"] = gettext(ERROR_OFFER_TITLE)
+    raw_species = data.get("species_id")
+    form.species_id = int(str(raw_species)) if is_whole(raw_species) else None
     form.seller = _text(data.get("seller"), MAX_SELLER)
     try:
         form.sex = Sex(str(data.get("sex"))) if data.get("sex") else None
@@ -496,21 +508,54 @@ def parse_offer(data: Any) -> OfferForm:  # noqa: ANN401
     return form
 
 
+def offer_form_of(offer: WishlistOffer) -> OfferForm:
+    """Return the form filled from a stored offer."""
+    return OfferForm(
+        title=offer.title,
+        species_id=offer.species_id,
+        seller=offer.seller,
+        sex=offer.sex,
+        price=offer.price,
+        currency=offer.currency,
+        url=offer.url,
+        notes=offer.notes,
+    )
+
+
+OFFER_ORDER: Final[dict[WishOfferStatus, int]] = {
+    WishOfferStatus.CHOSEN: 0,
+    WishOfferStatus.OPEN: 1,
+    WishOfferStatus.REJECTED: 2,
+}
+
+
 def offers_of(session: Session, item_id: int) -> list[WishlistOffer]:
-    """Return the offers of one plan: chosen first, then open, then passed over."""
-    order = {WishOfferStatus.CHOSEN: 0, WishOfferStatus.OPEN: 1, WishOfferStatus.REJECTED: 2}
+    """Return the offers tied to one plan: chosen first, then open, then turned down."""
     rows = list(session.scalars(select(WishlistOffer).where(WishlistOffer.item_id == item_id)))
-    rows.sort(key=lambda row: (order[row.status], row.price is None, row.price or 0, row.id))
+    rows.sort(key=lambda row: (OFFER_ORDER[row.status], row.price is None, row.price or 0, row.id))
     return rows
 
 
-def add_offer(session: Session, item: WishlistItem, form: OfferForm) -> WishlistOffer:
-    """Keep an offer under a plan."""
-    _require_open(item)
+def _species_of(session: Session, species_id: int | None) -> int | None:
+    return species_id if species_id is not None and session.get(Species, species_id) else None
+
+
+def _require_valid(form: OfferForm) -> None:
     if form.errors:
         raise FlowError(next(iter(form.errors.values())), next(iter(form.errors)))
+
+
+def add_offer(session: Session, item: WishlistItem | None, form: OfferForm) -> WishlistOffer:
+    """Keep an offer, on its own or under a plan; under a plan it takes the plan's species."""
+    if item is not None:
+        _require_open(item)
+    _require_valid(form)
+    species_id = _species_of(session, form.species_id)
+    if species_id is None and item is not None:
+        species_id = item.species_id
     offer = WishlistOffer(
-        item_id=item.id,
+        item_id=item.id if item is not None else None,
+        species_id=species_id,
         title=form.title,
         seller=form.seller,
         sex=form.sex,
@@ -522,8 +567,34 @@ def add_offer(session: Session, item: WishlistItem, form: OfferForm) -> Wishlist
     )
     session.add(offer)
     session.flush()
-    log(session, item, gettext("Offer added: %(offer)s") % {"offer": _offer_line(offer)})
+    if item is not None:
+        log(session, item, gettext("Offer added: %(offer)s") % {"offer": _offer_line(offer)})
     return offer
+
+
+def update_offer(session: Session, offer: WishlistOffer, form: OfferForm) -> None:
+    """Store a changed offer. A chosen offer's new price becomes its plan's."""
+    _require_valid(form)
+    offer.title = form.title
+    offer.species_id = _species_of(session, form.species_id)
+    offer.seller = form.seller
+    offer.sex = form.sex
+    offer.price = form.price
+    offer.currency = form.currency
+    offer.url = form.url
+    offer.notes = form.notes
+    item = _plan_of(session, offer)
+    if item is not None and item.chosen_offer_id == offer.id and offer.price is not None:
+        before = snapshot(item)
+        item.price = offer.price
+        item.currency = offer.currency or "CZK"
+        session.flush()
+        log_changes(session, item, before)
+    session.flush()
+
+
+def _plan_of(session: Session, offer: WishlistOffer) -> WishlistItem | None:
+    return session.get(WishlistItem, offer.item_id) if offer.item_id else None
 
 
 def _offer_line(offer: WishlistOffer) -> str:
@@ -535,13 +606,53 @@ def _offer_line(offer: WishlistOffer) -> str:
     return " · ".join(parts)
 
 
+def _log_offer(session: Session, offer: WishlistOffer, message: str, **values: str) -> None:
+    item = _plan_of(session, offer)
+    if item is not None:
+        log(session, item, gettext(message) % {"offer": _offer_line(offer), **values})
+
+
+def link_offer(session: Session, item: WishlistItem, offer: WishlistOffer) -> None:
+    """Tie an offer to a plan it answers. An offer under another plan moves."""
+    _require_open(item)
+    if offer.item_id == item.id:
+        return
+    old = _plan_of(session, offer)
+    if old is not None:
+        unlink_offer(session, offer)
+    offer.item_id = item.id
+    if offer.species_id is None:
+        offer.species_id = item.species_id
+    if offer.status is WishOfferStatus.CHOSEN:
+        offer.status = WishOfferStatus.OPEN
+    session.flush()
+    _log_offer(session, offer, N_("Offer tied to the plan: %(offer)s"))
+
+
+def unlink_offer(session: Session, offer: WishlistOffer) -> None:
+    """Take an offer off its plan; it stays in the offers, as it was."""
+    item = _plan_of(session, offer)
+    if item is None:
+        return
+    _log_offer(session, offer, N_("Offer taken off the plan: %(offer)s"))
+    if item.chosen_offer_id == offer.id:
+        item.chosen_offer_id = None
+    if offer.status is WishOfferStatus.CHOSEN:
+        offer.status = WishOfferStatus.OPEN
+    offer.item_id = None
+    session.flush()
+
+
 def choose_offer(session: Session, item: WishlistItem, offer: WishlistOffer) -> None:
     """Pick the offer the plan goes ahead with; its price becomes the plan's.
 
     One offer is chosen at a time; the one chosen before goes back to open.
-    An idea with a chosen offer is planned.
+    An idea with a chosen offer is planned. An offer not yet under the plan
+    is tied to it first.
     """
     _require_open(item)
+    if offer.item_id != item.id:
+        link_offer(session, item, offer)
     for other in session.scalars(
         select(WishlistOffer).where(
             WishlistOffer.item_id == item.id, WishlistOffer.status == WishOfferStatus.CHOSEN
@@ -564,45 +675,247 @@ def choose_offer(session: Session, item: WishlistItem, offer: WishlistOffer) -> 
     log_changes(session, item, {**before, "existed": False})
 
 
-def reject_offer(
-    session: Session, item: WishlistItem, offer: WishlistOffer, reason: object
-) -> None:
-    """Pass over an offer, with the reason."""
+def reject_offer(session: Session, offer: WishlistOffer, reason: object) -> None:
+    """Turn an offer down, with the reason."""
     text = _text(reason, MAX_REASON + 1)
     if text is None or len(text) > MAX_REASON:
         raise FlowError(gettext(ERROR_REASON), "reason")
     offer.status = WishOfferStatus.REJECTED
     offer.reason = text
-    if item.chosen_offer_id == offer.id:
+    item = _plan_of(session, offer)
+    if item is not None and item.chosen_offer_id == offer.id:
         item.chosen_offer_id = None
     session.flush()
-    log(
-        session,
-        item,
-        gettext("Offer passed over: %(offer)s — %(reason)s")
-        % {"offer": _offer_line(offer), "reason": text},
-    )
+    _log_offer(session, offer, N_("Offer passed over: %(offer)s — %(reason)s"), reason=text)
 
 
-def reopen_offer(session: Session, item: WishlistItem, offer: WishlistOffer) -> None:
+def reopen_offer(session: Session, offer: WishlistOffer) -> None:
     """Take an offer back into consideration."""
     if offer.status is WishOfferStatus.OPEN:
         return
-    if item.chosen_offer_id == offer.id:
+    item = _plan_of(session, offer)
+    if item is not None and item.chosen_offer_id == offer.id:
         item.chosen_offer_id = None
     offer.status = WishOfferStatus.OPEN
+    offer.reason = None
     session.flush()
-    log(session, item, gettext("Offer reconsidered: %(offer)s") % {"offer": _offer_line(offer)})
+    _log_offer(session, offer, N_("Offer reconsidered: %(offer)s"))
 
 
-def remove_offer(session: Session, item: WishlistItem, offer: WishlistOffer) -> None:
-    """Forget an offer typed by mistake."""
-    if item.chosen_offer_id == offer.id:
+def remove_offer(
+    session: Session,
+    offer: WishlistOffer,
+    settings: Any = None,  # noqa: ANN401
+) -> None:
+    """Forget an offer typed by mistake, with its pictures."""
+    item = _plan_of(session, offer)
+    if item is not None and item.chosen_offer_id == offer.id:
         item.chosen_offer_id = None
-    line = _offer_line(offer)
+    _log_offer(session, offer, N_("Offer removed: %(offer)s"))
+    for photo in photos_of(session, offer_id=offer.id):
+        remove_photo(session, photo, settings)
     session.delete(offer)
     session.flush()
-    log(session, item, gettext("Offer removed: %(offer)s") % {"offer": line})
+
+
+def plan_from_offer(session: Session, offer: WishlistOffer, today: date) -> WishlistItem:
+    """Make a plan to buy of an offer worth going for, with the offer chosen in it."""
+    if offer.item_id is not None:
+        raise FlowError(gettext(ERROR_HAS_PLAN), "offer")
+    item = WishlistItem(
+        kind=WishKind.PURCHASE,
+        status=WishStatus.PLANNED,
+        title=offer.title[:MAX_TITLE],
+        species_id=offer.species_id,
+        sex=offer.sex,
+        season_target=next_season(None, today),
+        morph_options=[],
+        requirements=[],
+    )
+    session.add(item)
+    session.flush()
+    log(session, item, gettext("Plan made of an offer"))
+    choose_offer(session, item, offer)
+    return item
+
+
+@dataclass(frozen=True)
+class OfferRow:
+    """One offer as the offers list shows it."""
+
+    offer: WishlistOffer
+    species: Species | None
+    plan: WishlistItem | None
+    photo_id: int | None
+    photos: int
+
+
+@dataclass(frozen=True)
+class OfferFilters:
+    """What the offers list is narrowed to."""
+
+    status: WishOfferStatus | None = None
+    species_id: int | None = None
+    loose: bool = False
+    search: str | None = None
+
+    @property
+    def active(self) -> bool:
+        """Whether anything narrows the list."""
+        return any((self.status, self.species_id, self.loose, self.search))
+
+
+def offer_filters(params: Any) -> OfferFilters:  # noqa: ANN401
+    """Read the offers list's filters from the query."""
+    status = params.get("offer_status")
+    species = params.get("species_id")
+    return OfferFilters(
+        status=WishOfferStatus(status)
+        if status in {item.value for item in WishOfferStatus}
+        else None,
+        species_id=int(species) if is_whole(species) else None,
+        loose=params.get("loose") == "1",
+        search=str(params.get("q") or "").strip()[:100] or None,
+    )
+
+
+def offer_list(session: Session, filters: OfferFilters) -> list[tuple[str, list[OfferRow]]]:
+    """Return every offer, grouped by verdict: weighed, chosen, turned down."""
+    rows = list(session.scalars(select(WishlistOffer)))
+    if filters.status is not None:
+        rows = [row for row in rows if row.status is filters.status]
+    if filters.species_id is not None:
+        rows = [row for row in rows if row.species_id == filters.species_id]
+    if filters.loose:
+        rows = [row for row in rows if row.item_id is None]
+    if filters.search is not None:
+        wanted = filters.search.casefold()
+        rows = [
+            row
+            for row in rows
+            if wanted in row.title.casefold() or wanted in (row.seller or "").casefold()
+        ]
+    species = {row.id: row for row in session.scalars(select(Species))}
+    plan_ids = {row.item_id for row in rows if row.item_id}
+    plans_by_id = (
+        {
+            row.id: row
+            for row in session.scalars(select(WishlistItem).where(WishlistItem.id.in_(plan_ids)))
+        }
+        if plan_ids
+        else {}
+    )
+    photos: dict[int, list[int]] = {}
+    for photo_id, offer_id in session.execute(
+        select(WishlistPhoto.id, WishlistPhoto.offer_id)
+        .where(WishlistPhoto.offer_id.is_not(None))
+        .order_by(WishlistPhoto.id)
+    ):
+        photos.setdefault(int(offer_id), []).append(int(photo_id))
+    made = [
+        OfferRow(
+            offer=row,
+            species=species.get(row.species_id) if row.species_id else None,
+            plan=plans_by_id.get(row.item_id) if row.item_id else None,
+            photo_id=photos.get(row.id, [None])[0],
+            photos=len(photos.get(row.id, [])),
+        )
+        for row in rows
+    ]
+    groups: list[tuple[str, list[OfferRow]]] = []
+    for status in (WishOfferStatus.OPEN, WishOfferStatus.CHOSEN, WishOfferStatus.REJECTED):
+        members = [row for row in made if row.offer.status is status]
+        members.sort(
+            key=lambda row: (row.offer.created_at, row.offer.id),
+            reverse=True,
+        )
+        groups.append((status.value, members))
+    return groups
+
+
+def loose_offers(session: Session, item: WishlistItem) -> list[WishlistOffer]:
+    """Return the offers not tied to any plan that could answer this one, its species first."""
+    rows = list(
+        session.scalars(
+            select(WishlistOffer).where(
+                WishlistOffer.item_id.is_(None),
+                WishlistOffer.status != WishOfferStatus.REJECTED,
+            )
+        )
+    )
+    rows.sort(key=lambda row: (row.species_id != item.species_id, row.sex != item.sex, row.title))
+    return rows
+
+
+def open_plans(session: Session, offer: WishlistOffer) -> list[WishlistItem]:
+    """Return the open plans an offer could be tied to, its species first."""
+    rows = list(
+        session.scalars(
+            select(WishlistItem).where(
+                WishlistItem.status.in_(OPEN),
+                WishlistItem.kind.in_({WishKind.PURCHASE, WishKind.HOLDBACK, WishKind.EQUIPMENT}),
+            )
+        )
+    )
+    rows.sort(
+        key=lambda row: (
+            row.species_id != offer.species_id,
+            row.sex != offer.sex if offer.sex else False,
+            row.title,
+        )
+    )
+    return rows
+
+
+# Pictures
+
+
+def photos_of(
+    session: Session, *, item_id: int | None = None, offer_id: int | None = None
+) -> list[WishlistPhoto]:
+    """Return the pictures of one plan or one offer, oldest first."""
+    statement = select(WishlistPhoto).order_by(WishlistPhoto.id)
+    if item_id is not None:
+        statement = statement.where(WishlistPhoto.item_id == item_id)
+    else:
+        statement = statement.where(WishlistPhoto.offer_id == offer_id)
+    return list(session.scalars(statement))
+
+
+def add_photo(
+    session: Session,
+    raw: bytes,
+    original_name: str,
+    *,
+    item: WishlistItem | None = None,
+    offer: WishlistOffer | None = None,
+    settings: Any = None,  # noqa: ANN401
+) -> WishlistPhoto:
+    """Keep a picture of a plan or an offer on the share."""
+    owner = f"plan-{item.sync_id}" if item is not None else f"offer-{offer.sync_id}"  # type: ignore[union-attr]
+    stored = media.store_picture(raw, original_name, owner, settings)
+    photo = WishlistPhoto(
+        item_id=item.id if item is not None else None,
+        offer_id=offer.id if offer is not None and item is None else None,
+        path=stored.path,
+        original_name=original_name[:255],
+        mime=stored.mime,
+        size=stored.size,
+    )
+    session.add(photo)
+    session.flush()
+    return photo
+
+
+def remove_photo(
+    session: Session,
+    photo: WishlistPhoto,
+    settings: Any = None,  # noqa: ANN401
+) -> None:
+    """Forget a picture and delete its files if the share is there."""
+    media.forget_picture(photo.path, settings)
+    session.delete(photo)
+    session.flush()
 
 
 def adoptable_targets(session: Session, candidate: WishlistItem) -> list[WishlistItem]:
@@ -626,20 +939,20 @@ def adoptable_targets(session: Session, candidate: WishlistItem) -> list[Wishlis
     return rows
 
 
-def adopt(session: Session, candidate: WishlistItem, target: WishlistItem) -> WishlistOffer:
-    """Move a passed-over candidate under the plan it was offered for, as an offer.
+def adopt(session: Session, candidate: WishlistItem, target: WishlistItem | None) -> WishlistOffer:
+    """Turn an old passed-over candidate into an offer turned down, on its own or under a plan.
 
     Before offers existed, a passed-over animal was a plan of its own. It
-    becomes a passed-over offer under the right plan, with its price, reason
-    and notes, and the old entry goes.
+    becomes an offer with its price, reason and notes, and the old entry goes.
     """
     if candidate.kind is not WishKind.REJECTED_CANDIDATE:
         raise FlowError(gettext(ERROR_TARGET), "target_id")
-    if target.status not in OPEN or target.id == candidate.id:
+    if target is not None and (target.status not in OPEN or target.id == candidate.id):
         raise FlowError(gettext(ERROR_TARGET), "target_id")
     reason = candidate.reason or candidate.close_reason or gettext("Passed over")
     offer = WishlistOffer(
-        item_id=target.id,
+        item_id=target.id if target is not None else None,
+        species_id=candidate.species_id,
         title=candidate.title[:MAX_TITLE],
         sex=candidate.sex,
         price=candidate.price,
@@ -659,18 +972,16 @@ def adopt(session: Session, candidate: WishlistItem, target: WishlistItem) -> Wi
     )
     session.add(offer)
     session.flush()
-    for note in notes_of(session, candidate.id):
-        note.item_id = target.id
-    session.flush()
-    log(
-        session,
-        target,
-        gettext("Offer passed over: %(offer)s — %(reason)s")
-        % {
-            "offer": _offer_line(offer),
-            "reason": offer.reason,
-        },
-    )
+    if target is not None:
+        for note in notes_of(session, candidate.id):
+            note.item_id = target.id
+        session.flush()
+        _log_offer(
+            session,
+            offer,
+            N_("Offer passed over: %(offer)s — %(reason)s"),
+            reason=offer.reason or "",
+        )
     remove(session, candidate)
     return offer
 
@@ -879,6 +1190,9 @@ def board(session: Session, filters: BoardFilters, today: date) -> Board:
     counts = dict.fromkeys(TABS, 0)
     for item in items:
         counts[tab_of(item)] += 1
+    counts[TAB_OFFERS] = int(session.scalar(select(func.count(WishlistOffer.id))) or 0)
+    if filters.tab == TAB_OFFERS:
+        return Board(groups=[], counts=counts)
     chosen = [item for item in items if tab_of(item) == filters.tab and _matches(item, filters)]
     cards = _cards(session, chosen, today)
     if filters.tab == TAB_ARCHIVE:

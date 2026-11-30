@@ -196,6 +196,18 @@ a part in order.
 
 ## Housing
 
+### Putting animals into a place
+
+An animal is moved from its own card (**Move**), and just as well from the
+place: a terrarium's or a box's page has **Put an animal here** – the animals
+without a place first, then those of the species the place is meant for, then
+everyone else with where they live now – with a reason and a note. A rack's
+page has **Put animals into the boxes**: pick an animal for each empty box and
+put them all in at once. The size check is the same as on the animal's card: a
+strict housing rule refuses, a place smaller than the rule asks for is said
+first – on a box's page you can then confirm it, in the rack's form that box is
+left out and named. Every move is written in the animal's history.
+
 ### Building with the guide
 
 **Housing → New housing** builds a cabinet, a rack or a single terrarium from the few figures you can take with a tape measure. The drawing beside the form follows every figure, and nothing is saved until you press **Create**.
@@ -396,13 +408,19 @@ the species' picture, priority, season, morphs, price, offers, log, and a
 warning when the genetics check finds something. **Go ahead with it** / **Back
 to ideas** moves a plan without opening it.
 
-**One plan's card** shows what it is, the genetics check with its partner, the
-**offers** and the **log**:
+**Offers** are a tab of their own: every animal or thing someone offers you –
+what, species, sex, seller, price, currency, link to the listing, notes and
+**pictures** (several at once from the phone; kept on the media share under
+`plans/`). An offer can stay on its own, be **tied to a plan** it answers (and
+taken off again – it stays among the offers), or a **plan can be made of it**:
+a plan to buy for the coming season with the offer chosen in it. **Turn
+down** asks for the reason.
 
-- **Offers:** every animal or thing you are offered for the plan – what,
-  seller, sex, price, currency, link to the listing. **Choose** one and its
-  price and sex become the plan's (an idea becomes planned); **Turn down**
-  asks for the reason and keeps the offer under the plan.
+**One plan's card** shows what it is, the genetics check with its partner, its
+offers, pictures and the **log**:
+
+- **Offers under the plan:** tie one from Offers or add a new one; **Choose**
+  one and its price and sex become the plan's (an idea becomes planned).
 - **Log:** dated lines you write – a note, a contact with a seller, an offer
   heard of, a decision – and the lines the add-on writes itself when the plan
   moves (status, season, price, offers, closing). Those cannot be removed.
@@ -418,12 +436,13 @@ to ideas** moves a plan without opening it.
 - **Postpone** moves the plan to the next season and keeps it open.
 - **Close** as dropped (with a reason) or, for a plan that makes no animal, as
   come true. **Open again** brings a closed plan back.
-- **Remove** is only offered for a closed plan, and takes its log and offers.
+- **Remove** is only offered for a closed plan, and takes its log and
+  pictures; its offers stay among the offers.
 
 Candidates passed over that were written as plans of their own before offers
-existed are in the archive; open one and **Move it** under the plan it was
-offered for, where it becomes an offer turned down with its price, reason and
-log.
+existed are in the archive; open one and **Move it** – among the offers, or
+under the plan it was offered for – where it becomes an offer turned down with
+its price, reason and log.
 
 A pairing's page lists the holdbacks planned from it; an animal's details show
 the plan it came from and the open plans meant to pair with it.

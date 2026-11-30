@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/group_feed.html" as feed_all with context %}
 {% import "partials/upkeep.html" as upkeep with context %}
+{% import "housing/_assign.html" as assign with context %}
 
 {% block title %}{{ enclosure.name }} · HerpKeeper{% endblock %}
 
@@ -64,9 +65,10 @@
     {% else %}
     <section class="panel">
       <h2>{{ _("Who lives here") }}</h2>
-      <p class="muted">{{ _("Nobody. Put an animal here from its own page.") }}</p>
+      <p class="muted">{{ _("Nobody yet.") }}</p>
     </section>
     {% endif %}
+    {{ assign.panel(enclosure) }}
 
     <section class="panel">
       <h2>{{ _("Readings") }}</h2>

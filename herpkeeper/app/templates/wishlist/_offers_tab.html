@@ -1,0 +1,69 @@
+{% from "partials/icons.html" import icon %}
+{# The offers list: everything offered, tied to a plan or not. #}
+{% macro offer_group_label(key) -%}
+{%- if key == 'open' %}{{ _("Offers being weighed") }}
+{%- elif key == 'chosen' %}{{ _("Chosen for a plan") }}
+{%- else %}{{ _("Offers turned down") }}{% endif -%}
+{%- endmacro %}
+<form class="filters" method="get" action="{{ path('wishlist_list') }}">
+  <input type="hidden" name="tab" value="offers">
+  <input class="field grow" type="search" name="q" value="{{ offer_filters.search or '' }}" placeholder="{{ _('Search the offers and sellers') }}" aria-label="{{ _('Search the offers and sellers') }}">
+  {% if species_list | length > 1 %}
+  <select class="field" name="species_id" aria-label="{{ _('Species') }}">
+    <option value="">{{ _("All species") }}</option>
+    {% for sp in species_list %}<option value="{{ sp.id }}"{% if offer_filters.species_id == sp.id %} selected{% endif %}>{{ local_text(sp.name_i18n) }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  <select class="field" name="offer_status" aria-label="{{ _('Verdict') }}">
+    <option value="">{{ _("Any verdict") }}</option>
+    {% for status in offer_statuses %}<option value="{{ status.value }}"{% if offer_filters.status == status %} selected{% endif %}>{{ wish_offer_status_label(status) }}</option>{% endfor %}
+  </select>
+  <label class="chip toggle{% if offer_filters.loose %} on{% endif %}"><input type="checkbox" name="loose" value="1"{% if offer_filters.loose %} checked{% endif %}> {{ _("Not under a plan") }}</label>
+  <button class="button ghost" type="submit">{{ _("Show") }}</button>
+  {% if offer_filters.active %}<a class="button ghost" href="{{ path('wishlist_list') }}?tab=offers">{{ _("Clear") }}</a>{% endif %}
+</form>
+
+{% set any_offer = namespace(found=false) %}
+{% for key, rows in offer_groups if rows %}{% set any_offer.found = true %}
+<section class="plan-group" aria-labelledby="offers-{{ key }}">
+  <h2 class="plan-group-title" id="offers-{{ key }}">{{ offer_group_label(key) }} <span class="count">{{ rows | length }}</span></h2>
+  <ul class="cards plan-cards">
+    {% for row in rows %}{% set offer = row.offer %}
+    <li class="card plan-card offer-card offer-{{ offer.status.value }}" id="offer-{{ offer.id }}">
+      <a class="card-link" href="{{ path('wishlist_offer', offer_id=offer.id) }}">
+        <div class="plan-card-top">
+          {% if row.photo_id %}
+          <span class="plan-thumb"><img src="{{ path('wishlist_photo_thumb', photo_id=row.photo_id) }}" loading="lazy" alt=""></span>
+          {% elif row.species and row.species.photo %}
+          <span class="plan-thumb is-species"><img src="{{ catalogue_asset('species/' ~ row.species.photo.file) }}" loading="lazy" alt=""></span>
+          {% else %}
+          <span class="plan-thumb is-empty">{{ icon("money", 22) }}</span>
+          {% endif %}
+          <div class="plan-card-heading">
+            <div class="plan-chips">
+              <span class="chip small offer-chip-{{ offer.status.value }}">{{ wish_offer_status_label(offer.status) }}</span>
+              {% if row.photos %}<span class="chip small">📷 {{ row.photos }}</span>{% endif %}
+            </div>
+            <h3 class="card-title">{{ offer.title }}</h3>
+            <p class="card-morph">{% if row.species %}{{ local_text(row.species.name_i18n) }}{% endif %}{% if offer.sex and offer.sex.value != 'U' %} · {{ sex_label(offer.sex) }}{% endif %}{% if offer.seller %} · {{ offer.seller }}{% endif %}</p>
+          </div>
+        </div>
+        <dl class="card-facts">
+          {% if offer.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(offer.price) }} {{ offer.currency or 'CZK' }}</dd></div>{% endif %}
+          <div><dt>{{ _("Plan") }}</dt><dd>{{ row.plan.title if row.plan else _("none yet") }}</dd></div>
+          <div><dt>{{ _("Written") }}</dt><dd>{{ format_day(offer.created_at, 'short') }}</dd></div>
+        </dl>
+        {% if offer.reason %}<p class="muted small plan-reason">{{ offer.reason }}</p>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% if not any_offer.found %}
+<div class="empty">
+  <p class="empty-title">{{ _("No offer here") }}</p>
+  <p class="muted">{{ _("Every animal or thing someone offers you goes here – from a show, a group, a breeder – with the price, the link and photos. Tie it to a plan when it answers one, or make a plan of it.") }}</p>
+  <a class="button" href="{{ path('wishlist_offer_new') }}">{{ _("New offer") }}</a>
+</div>
+{% endif %}

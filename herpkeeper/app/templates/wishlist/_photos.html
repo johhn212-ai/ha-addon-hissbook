@@ -1,0 +1,33 @@
+{# Pictures of an offer or a plan: a grid of thumbnails, each opening the
+   full picture, and a field that takes several photos from the phone at once. #}
+{% macro panel(photos, upload_url) %}
+<section class="panel" id="photos">
+  <h2>{{ _("Pictures") }} {% if photos %}<span class="count">{{ photos | length }}</span>{% endif %}</h2>
+  {% if photos %}
+  <ul class="plan-photos">
+    {% for photo in photos %}
+    <li>
+      <a href="{{ path('wishlist_photo', photo_id=photo.id) }}" target="_blank" rel="noopener">
+        <img src="{{ path('wishlist_photo_thumb', photo_id=photo.id) }}" loading="lazy" alt="{{ photo.original_name }}">
+      </a>
+      <form method="post" action="{{ path('wishlist_photo_delete', photo_id=photo.id) }}"
+            onsubmit='return confirm({{ _("Remove this picture for good?") | tojson }})'>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="photo-remove" type="submit" aria-label="{{ _('Remove the picture') }}">×</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted small">{{ _("No picture yet. The seller's photos – the belly, the head, the parents – are worth keeping with the offer.") }}</p>
+  {% endif %}
+  <form class="tap-row" method="post" action="{{ upload_url }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Add pictures (up to 10 at once)") }}</span>
+      <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple required>
+    </label>
+    <button class="button ghost" type="submit">{{ _("Upload") }}</button>
+  </form>
+</section>
+{% endmacro %}

@@ -5,6 +5,7 @@ from __future__ import annotations
 from http import HTTPStatus
 from pathlib import Path
 from typing import Annotated, Any
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
@@ -12,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import diet, feeding, group_feed, placement, places, substrates, upkeep
+from app import diet, feeding, group_feed, place_assign, placement, places, substrates, upkeep
 from app import events as event_log
 from app.db import get_db_session
 from app.digits import is_whole
@@ -179,6 +180,61 @@ async def rack_intended(request: Request, session: SessionDep, rack_id: int) -> 
     return RedirectResponse(f"{target}?changed=1", status_code=HTTPStatus.SEE_OTHER)
 
 
+@router.post("/racks/{rack_id}/assign", name="housing_rack_assign")
+async def rack_assign(request: Request, session: SessionDep, rack_id: int) -> Response:
+    """Put animals into the empty boxes of a rack, one pick per box."""
+    if session.get(Rack, rack_id) is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    result = place_assign.assign_rack(
+        session,
+        rack_id,
+        form,
+        reason=place_assign.reason_of(form.get("reason")),
+        confirmed=form.get("confirm") == "1",
+    )
+    session.commit()
+    query = urlencode(
+        {
+            "placed": str(len(result.placed)),
+            "small": ", ".join(f"{animal.uid} → {box.name}" for animal, box in result.too_small),
+            "blocked": ", ".join(f"{animal.uid} → {box.name}" for animal, box in result.blocked),
+            "twice": ", ".join(animal.uid for animal in result.twice),
+        }
+    )
+    target = request.url_for("housing_rack", rack_id=rack_id).path
+    return RedirectResponse(f"{target}?{query}#assign", status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.post("/enclosures/{enclosure_id}/assign", name="housing_enclosure_assign")
+async def enclosure_assign(request: Request, session: SessionDep, enclosure_id: int) -> Response:
+    """Put an animal into this place, with the size check in front of it."""
+    place = session.get(Enclosure, enclosure_id)
+    if place is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    form = await request.form()
+    raw = form.get("animal_id")
+    animal = session.get(Animal, int(str(raw))) if is_whole(raw) else None
+    target = request.url_for("housing_enclosure", enclosure_id=place.id).path
+    if animal is None or animal.deleted_at is not None or animal.status in place_assign.GONE:
+        return RedirectResponse(f"{target}?assign=gone#assign", status_code=HTTPStatus.SEE_OTHER)
+    reason = place_assign.reason_of(form.get("reason"))
+    note = str(form.get("note") or "").strip()[:200] or None
+    outcome = place_assign.assign(
+        session,
+        animal,
+        place,
+        reason=reason,
+        confirmed=form.get("confirm") == "1",
+        note=note,
+    )
+    session.commit()
+    query = urlencode(
+        {"assign": outcome, "animal_id": str(animal.id), "reason": reason.value, "note": note or ""}
+    )
+    return RedirectResponse(f"{target}?{query}#assign", status_code=HTTPStatus.SEE_OTHER)
+
+
 @router.post("/racks/{rack_id}/feed", name="housing_rack_feed")
 async def feed_rack(request: Request, session: SessionDep, rack_id: int) -> Response:
     """Feed everyone in every box of a rack, one feed each."""
@@ -299,11 +355,56 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
         "circuits": list(session.scalars(select(Circuit).where(Circuit.rack_id == rack.id))),
         **_group_menu(session, group_feed.residents_of_rack(session, rack)),
         **_rack_marks(session, rack.id),
+        **_rack_assign_context(request, session, rack),
         **_group_banner(request),
     }
     return _templates(request).TemplateResponse(
         request=request, name="housing/rack.html", context=context
     )
+
+
+def _assign_context(request: Request, session: Session, place: Enclosure) -> dict[str, Any]:
+    """Return what the form putting an animal into a place needs, and what it last did."""
+    raw = request.query_params.get("animal_id")
+    last = session.get(Animal, int(raw)) if raw and is_whole(raw) else None
+    return {
+        "assign_candidates": place_assign.candidates(session, place),
+        "assign_reasons": list(place_assign.REASONS),
+        "assign_outcome": request.query_params.get("assign"),
+        "assign_animal": last,
+        "assign_reason": request.query_params.get("reason") or "move",
+        "assign_note": request.query_params.get("note") or "",
+        "assign_fit": placement.judge(session, last, place) if last is not None else None,
+    }
+
+
+def _rack_assign_context(request: Request, session: Session, rack: Rack) -> dict[str, Any]:
+    """Return the empty boxes of a rack, the animals to put in them, and what was last done."""
+    boxes = list(
+        session.scalars(
+            select(Enclosure)
+            .where(Enclosure.rack_id == rack.id)
+            .order_by(Enclosure.shelf.desc(), Enclosure.column, Enclosure.name)
+        )
+    )
+    taken = set(
+        session.scalars(
+            select(Animal.enclosure_id).where(
+                Animal.deleted_at.is_(None), Animal.enclosure_id.in_([box.id for box in boxes])
+            )
+        )
+    )
+    empty = [box for box in boxes if box.id not in taken]
+    params = request.query_params
+    return {
+        "empty_boxes": empty,
+        "rack_candidates": place_assign.candidates(session, empty[0]) if empty else [],
+        "assign_reasons": list(place_assign.REASONS),
+        "rack_placed": params.get("placed"),
+        "rack_small": params.get("small"),
+        "rack_blocked": params.get("blocked"),
+        "rack_twice": params.get("twice"),
+    }
 
 
 @router.get("/enclosures/{enclosure_id}", response_class=HTMLResponse, name="housing_enclosure")
@@ -398,6 +499,7 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "clashes": substrates.clashes(session, enclosure.id),
         "maintenance_actions": list(MaintenanceAction),
         "today": local_today(),
+        **_assign_context(request, session, enclosure),
         "history": list(
             session.scalars(
                 select(Placement)

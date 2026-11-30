@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.99\n"
+"Project-Id-Version: HerpKeeper 0.0.100\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 08:34+0100\n"
+"POT-Creation-Date: 2026-11-30 09:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1473,6 +1473,9 @@ msgstr ""
 msgid "The plan needs a species before an animal can be made of it."
 msgstr ""
 
+msgid "The offer is already under a plan."
+msgstr ""
+
 #, python-format
 msgid "Status: %(old)s → %(new)s"
 msgstr ""
@@ -1521,6 +1524,14 @@ msgid "Offer added: %(offer)s"
 msgstr ""
 
 #, python-format
+msgid "Offer tied to the plan: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer taken off the plan: %(offer)s"
+msgstr ""
+
+#, python-format
 msgid "Offer chosen: %(offer)s"
 msgstr ""
 
@@ -1536,6 +1547,9 @@ msgstr ""
 msgid "Offer removed: %(offer)s"
 msgstr ""
 
+msgid "Plan made of an offer"
+msgstr ""
+
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr ""
 
@@ -1545,6 +1559,12 @@ msgstr ""
 msgid ""
 "The certificate cannot be printed: its typeface is missing from the add-"
 "on."
+msgstr ""
+
+msgid "Pick a photo: JPEG, PNG, WebP or HEIC, up to 15 MB."
+msgstr ""
+
+msgid "The media share cannot be written to right now. Try again later."
 msgstr ""
 
 msgid "Plan written"
@@ -4272,6 +4292,50 @@ msgstr ""
 msgid "Every animal you have recorded with its genetics can be paired here."
 msgstr ""
 
+msgid "Without a place"
+msgstr ""
+
+msgid "Of the species this place is for"
+msgstr ""
+
+msgid "Living in another place"
+msgstr ""
+
+msgid "Put an animal here"
+msgstr ""
+
+#, python-format
+msgid "%(animal)s now lives here."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(animal)s cannot go here: the place is smaller than a strict housing "
+"rule allows."
+msgstr ""
+
+#, python-format
+msgid "%(animal)s already lives here."
+msgstr ""
+
+#, python-format
+msgid "This place is smaller than the rule asks for %(animal)s."
+msgstr ""
+
+msgid "Put it here anyway"
+msgstr ""
+
+msgid "Put it here"
+msgstr ""
+
+msgid ""
+"The move is written in the animal's history. A place too small for it is "
+"said first."
+msgstr ""
+
+msgid "There is no animal to put here."
+msgstr ""
+
 #, python-format
 msgid "%(occupied)s of %(places)s"
 msgstr ""
@@ -4685,7 +4749,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-msgid "Nobody. Put an animal here from its own page."
+msgid "Nobody yet."
 msgstr ""
 
 msgid "Readings"
@@ -4878,6 +4942,46 @@ msgid ""
 msgstr ""
 
 msgid "free"
+msgstr ""
+
+msgid "Put animals into the boxes"
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal put into its box."
+msgid_plural "%(count)s animals put into their boxes."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"Smaller than the rule asks for, left out: %(list)s. Put them in from the "
+"box's own page, where you can confirm it."
+msgstr ""
+
+#, python-format
+msgid "A strict housing rule refuses: %(list)s."
+msgstr ""
+
+#, python-format
+msgid "Picked for more than one box, put into the first only: %(list)s."
+msgstr ""
+
+#, python-format
+msgid "%(count)s empty box"
+msgid_plural "%(count)s empty boxes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Put them in"
+msgstr ""
+
+msgid ""
+"Pick an animal for each box you want to fill and leave the rest empty. A "
+"box smaller than its housing rule asks for is left out and named."
+msgstr ""
+
+msgid "Every box is taken."
 msgstr ""
 
 msgid "Every box of this rack is meant for"
@@ -6400,6 +6504,59 @@ msgid ""
 "filter, with how often each wants seeing to."
 msgstr ""
 
+msgid "Offers being weighed"
+msgstr ""
+
+msgid "Chosen for a plan"
+msgstr ""
+
+msgid "Offers turned down"
+msgstr ""
+
+msgid "Search the offers and sellers"
+msgstr ""
+
+msgid "Any verdict"
+msgstr ""
+
+msgid "Not under a plan"
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Written"
+msgstr ""
+
+msgid "No offer here"
+msgstr ""
+
+msgid ""
+"Every animal or thing someone offers you goes here – from a show, a "
+"group, a breeder – with the price, the link and photos. Tie it to a plan "
+"when it answers one, or make a plan of it."
+msgstr ""
+
+msgid "New offer"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Remove this picture for good?"
+msgstr ""
+
+msgid "Remove the picture"
+msgstr ""
+
+msgid ""
+"No picture yet. The seller's photos – the belly, the head, the parents – "
+"are worth keeping with the offer."
+msgstr ""
+
+msgid "Add pictures (up to 10 at once)"
+msgstr ""
+
 msgid "Edit the plan"
 msgstr ""
 
@@ -6501,22 +6658,19 @@ msgstr ""
 msgid "Expense"
 msgstr ""
 
-msgid "Move under the plan it was offered for"
+msgid "Make it an offer"
 msgstr ""
 
 msgid ""
-"An offer passed over belongs under the plan it was offered for. Moved "
-"there, it becomes an offer turned down, with its price, reason and log, "
-"and this entry goes."
+"An offer passed over is an offer, not a plan. It becomes an offer turned "
+"down, with its price, reason and log – among the offers, or under the "
+"plan it was offered for – and this entry goes."
 msgstr ""
 
-msgid "Plan"
+msgid "no plan – keep it among the offers"
 msgstr ""
 
 msgid "Move it"
-msgstr ""
-
-msgid "There is no open plan to buy something yet. Write the plan first."
 msgstr ""
 
 msgid "Budget"
@@ -6558,10 +6712,10 @@ msgstr ""
 msgid "Weigh again"
 msgstr ""
 
-msgid "Forget this offer? It goes from the list; the log keeps a line about it."
+msgid "The offer stays in Offers, only not under this plan."
 msgstr ""
 
-msgid "Forget the offer"
+msgid "Take off the plan"
 msgstr ""
 
 #, python-format
@@ -6575,11 +6729,17 @@ msgid "too small, unproven het, seller does not answer…"
 msgstr ""
 
 msgid ""
-"No offer yet. Keep every animal or thing you are offered here, with the "
-"price and the link, and choose one."
+"No offer under this plan. Tie one from Offers or add a new one, then "
+"choose the one to go with."
 msgstr ""
 
-msgid "Add an offer"
+msgid "Tie an offer from Offers"
+msgstr ""
+
+msgid "Tie"
+msgstr ""
+
+msgid "Add a new offer"
 msgstr ""
 
 msgid "What is offered"
@@ -6709,8 +6869,11 @@ msgstr ""
 
 #, python-format
 msgid ""
-"The plan goes with its log (%(notes)s) and its offers (%(offers)s). This "
-"cannot be undone."
+"The plan goes with its log (%(notes)s) and its pictures (%(photos)s). "
+"This cannot be undone."
+msgstr ""
+
+msgid "Its offers stay in Offers, no longer under a plan."
 msgstr ""
 
 #, python-format
@@ -6754,6 +6917,9 @@ msgstr[1] ""
 
 #, python-format
 msgid "The file was not imported, nothing was added: %(why)s"
+msgstr ""
+
+msgid "The offer is gone, with its pictures."
 msgstr ""
 
 msgid "The plan is gone, with its log and offers."
@@ -6921,4 +7087,78 @@ msgstr ""
 msgid ""
 "Plans are added, never replaced. If one entry cannot be read, nothing is "
 "added and the entry is named."
+msgstr ""
+
+msgid "under a plan"
+msgstr ""
+
+msgid "not under a plan"
+msgstr ""
+
+msgid "Choose for the plan"
+msgstr ""
+
+msgid "Make a plan of it"
+msgstr ""
+
+msgid "Listing"
+msgstr ""
+
+msgid "Why not"
+msgstr ""
+
+msgid "The plan it answers"
+msgstr ""
+
+msgid "The plan goes ahead with this offer: its price is the plan's."
+msgstr ""
+
+msgid "Take it off the plan"
+msgstr ""
+
+msgid "Not under any plan. Tie it to the plan it answers, or make a plan of it."
+msgstr ""
+
+msgid "Move under another plan"
+msgstr ""
+
+msgid "Tie to a plan"
+msgstr ""
+
+msgid "Make a plan of the offer"
+msgstr ""
+
+#, python-format
+msgid "A plan to buy is written: %(title)s, planned for the coming season."
+msgstr ""
+
+msgid "The offer is chosen in it, so its price and sex are the plan's."
+msgstr ""
+
+msgid ""
+"The rest – morphs, genes, requirements, a day to decide by – you fill in "
+"on the plan."
+msgstr ""
+
+msgid "Make the plan"
+msgstr ""
+
+msgid "Remove the offer for good?"
+msgstr ""
+
+#, python-format
+msgid "The offer goes with its pictures (%(count)s). This cannot be undone."
+msgstr ""
+
+msgid "The plan keeps a line about it in its log."
+msgstr ""
+
+msgid "Edit the offer"
+msgstr ""
+
+#, python-format
+msgid "For the plan %(title)s"
+msgstr ""
+
+msgid "Pictures are added on the offer once it is saved."
 msgstr ""
