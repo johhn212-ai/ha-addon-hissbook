@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.107
+
+- Rychlý zápis přestavěn do sekcí: **Krmení**, **Svlek**, **Váha a délka**, **Ostatní**.
+- Krmení: formulář je vždy vidět a předvyplní se podle posledního krmení (potrava, krmivo i zdroj ze zásoby, počet, poprášení). Tlačítka Nakrmeno / Odmítl / Nabídnuto odesílají právě to, co je ve formuláři – záznam tak vždy říká, čím se krmilo. U nadpisu „Minule: …“.
+- Dlaždice „Naposledy krmeno“ ukazuje i čím; hláška po zápisu říká, co se zapsalo.
+- Jedno pole **Kdy** nahoře pro celý rychlý zápis (místo pole u každého řádku).
+- Svlek: jeden formulář – zatržené části = neúplný svlek; tlačítka Svlek / Modré oči.
+
 ## 0.0.106
 
 - Zpětný zápis: v podrobném formuláři krmení (Něco jiného) a u délky pole **Kdy (prázdné = teď)**. Záznam se uloží na zadaný den a čas; krmení ze zásoby se odečte z vrhu podle velikosti v ten den.

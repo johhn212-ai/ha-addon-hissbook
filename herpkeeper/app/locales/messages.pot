@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.105\n"
+"Project-Id-Version: HerpKeeper 0.0.106\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 18:38+0100\n"
+"POT-Creation-Date: 2026-11-30 18:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6321,7 +6321,7 @@ msgstr ""
 msgid "Recorded: %(what)s"
 msgstr ""
 
-msgid "Something else"
+msgid "Last time"
 msgstr ""
 
 #, python-format
@@ -6333,16 +6333,19 @@ msgstr[1] ""
 msgid "Count"
 msgstr ""
 
-msgid "What exactly"
-msgstr ""
-
 msgid "Of those eaten"
 msgstr ""
 
 msgid "all"
 msgstr ""
 
-msgid "Left in, confirm later"
+msgid "What exactly"
+msgstr ""
+
+msgid "Shed stuck on"
+msgstr ""
+
+msgid "Weight and length"
 msgstr ""
 
 msgid "Carapace length in millimetres"
@@ -6354,10 +6357,10 @@ msgstr ""
 msgid "Measured as"
 msgstr ""
 
-msgid "Shed stuck on"
+msgid "Other records"
 msgstr ""
 
-msgid "Record an incomplete shed"
+msgid "A symptom, with what was done about it"
 msgstr ""
 
 msgid "Symptom"

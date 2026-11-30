@@ -3065,3 +3065,36 @@ details.case h3 { margin-block: 0.8rem 0.3rem; }
 td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; min-width: min(22rem, 90vw); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); background: var(--surface); }
 .litter-table { position: relative; }
 .timeline.full li .row-edit { margin-left: auto; }
+
+/* The quick log in sections: feeding, shed, measured, the rest. Each says
+   what it records before the buttons that record it. */
+.ql-section {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.ql-section:first-of-type { border-top: 0; padding-top: 0; }
+.ql-section > h3, .ql-head > h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.ql-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+.ql-last { margin: 0; font-size: 0.85rem; }
+.ql-fields {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+}
+.ql-fields .ql-wide { grid-column: span 2; }
+@media (max-width: 30rem) { .ql-fields .ql-wide { grid-column: 1 / -1; } }
+.ql-fields > label.field > input,
+.ql-fields > label.field > select { max-width: 100%; }
+.ql-feed .tap.fed { min-height: 66px; }
+.ql-top { flex-wrap: wrap; align-items: center; }
+.ql-when { flex: 0 1 17rem; min-width: 0; }
+.ql-when > input { max-width: 100%; }
+.ql-feed .taps { grid-template-columns: repeat(3, minmax(0, 1fr)); }

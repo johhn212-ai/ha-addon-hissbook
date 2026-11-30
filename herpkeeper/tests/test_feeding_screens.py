@@ -249,3 +249,47 @@ def test_a_feed_written_afterwards_lands_on_its_day(build_client: ClientFactory)
     assert moved[0].ts == event.ts
     assert "reason=when" in future.headers["location"]
     assert "cannot be in the future" in refused.text
+
+
+def test_the_feed_form_starts_at_the_last_feed_and_says_what_it_was(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        animal_id = _kept()
+        litter_id = _litter(days_old=20)
+        _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {"type": "feed", "feeder": f"litter:{litter_id}", "count": "2", "accepted": "true"},
+        )
+        page = client.get(f"/animals/{animal_id}").text
+
+    assert f'value="litter:{litter_id}" selected' in page
+    assert 'name="count" inputmode="numeric" min="1"' in page and 'value="2"' in page
+    assert "Last time" in page
+    assert page.count("Natal multimammate mouse") >= 3
+
+
+def test_one_tap_repeats_the_last_feed_from_the_stock(build_client: ClientFactory) -> None:
+    from app import feeding
+    from app.diet import menu_for
+
+    with build_client(env=ENGLISH) as client:
+        animal_id = _kept()
+        litter_id = _litter(days_old=20)
+        _post(
+            client,
+            f"/animals/{animal_id}/events",
+            {"type": "feed", "feeder": f"litter:{litter_id}", "count": "1", "accepted": "true"},
+        )
+        with session_scope() as session:
+            animal = session.get(Animal, animal_id)
+            assert animal is not None
+            species = session.get(Species, animal.species_id)
+            assert species is not None
+            menu = menu_for(session, species)
+            choice = feeding.preset(session, animal_id, menu, feeding.offered(session, menu))
+            assert choice.source == f"litter:{litter_id}"
+            assert choice.count == 1
+            meal = feeding.last_meal(session, animal_id)
+            assert meal is not None

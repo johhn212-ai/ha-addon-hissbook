@@ -373,11 +373,20 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     morph = compose_morph_name(carried, naming)
     sale = sales.sale_of(session, animal)
     seen = glance.of(session, animal, species)
+    choices = feeding.offered(session, menu) if menu is not None else []
+    preset = feeding.preset(session, animal.id, menu, choices) if menu is not None else None
+    meal = feeding.last_meal(session, animal.id)
+    named = [
+        *recent,
+        *(event for event in (meal, logged, preset.last if preset else None) if event),
+    ]
     context = {
         "animal": animal,
         "species": species,
         "menu": menu,
-        "offered": feeding.offered(session, menu) if menu is not None else [],
+        "offered": choices,
+        "preset": preset,
+        "last_meal": meal,
         "plants": (
             plants.for_feeding(session, species, menu.groups)
             if species is not None and menu is not None
@@ -386,7 +395,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "usual": (
             diet.usual_prey_state(session, animal.id) if menu is not None and menu.prey else None
         ),
-        "feeders_named": diet.feeders_named(session, recent),
+        "feeders_named": diet.feeders_named(session, named),
         "returnable": feeding.returnable(session, recent),
         "put_back": feeding.put_back_ids(session, recent),
         "enclosure": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,

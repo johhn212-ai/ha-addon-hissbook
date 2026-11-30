@@ -72,6 +72,7 @@
     {% set since = glance.days_since(glance.last_fed, feed_today) %}
     <dd>{{ format_day(glance.last_fed) }}</dd>
     <dd class="fact-note">{% if since == 0 %}{{ _("today") }}{% else %}{% trans count=since %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}</dd>
+    {% if last_meal %}<dd class="fact-note">{{ log.entry_line(last_meal) }}</dd>{% endif %}
     {% else %}
     <dd class="muted">{{ _("Not recorded") }}</dd>
     {% endif %}
@@ -131,7 +132,7 @@
   </div>
 </dl>
 
-{{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, logged_late=logged_late, check_when=check_when, now_local=now_local, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed) }}
+{{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, logged_late=logged_late, check_when=check_when, now_local=now_local, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed, preset=preset) }}
 
 <div class="columns" id="health">
   {{ health.cases_panel(animal, health_cases, feed_today, health_failure) }}
@@ -285,4 +286,5 @@
   {{ files.gallery(animal, photos, share_ready) }}
   {{ files.papers(animal, papers, share_ready) }}
 </div>
+<script src="{{ static('quicklog.js') }}" defer></script>
 {% endblock %}

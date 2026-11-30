@@ -135,6 +135,97 @@ def offered(session: Session, menu: diet.FeedMenu, today: date | None = None) ->
     return found
 
 
+@dataclass(frozen=True)
+class Preset:
+    """What the feed form starts at: the animal's last feed, where still on offer."""
+
+    food_group: FoodGroup | None
+    source: str
+    count: int | None
+    dusted: list[str]
+    last: Event | None
+
+
+def last_feed(session: Session, animal_id: int) -> Event | None:
+    """Return the animal's newest feed, whatever came of it."""
+    return session.scalar(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == EventType.FEED)
+        .order_by(Event.ts.desc(), Event.id.desc())
+        .limit(1)
+    )
+
+
+def last_meal(session: Session, animal_id: int, looked_at: int = 30) -> Event | None:
+    """Return the newest feed that was eaten: what the last-fed tile names.
+
+    A refusal or a feed still left in the box is not a meal, the same as the
+    tile's date counts it.
+    """
+    for event in session.scalars(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == EventType.FEED)
+        .order_by(Event.ts.desc(), Event.id.desc())
+        .limit(looked_at)
+    ):
+        if event.payload.get("accepted", True) and not event.payload.get("pending"):
+            return event
+    return None
+
+
+def _group_of(raw: object, menu: diet.FeedMenu) -> FoodGroup | None:
+    try:
+        group = FoodGroup(str(raw))
+    except ValueError:
+        return menu.default
+    return group if group in menu.groups else menu.default
+
+
+def _source_like(last: dict[str, object], choices: list[Offered]) -> str:
+    """The option that gives the same size from the same box as last time.
+
+    A litter has grown since, so a rodent is matched by size: the oldest litter
+    that is that size today. A size fed from the stock and no longer held there
+    is not swapped for one from outside, which would take nothing off the
+    stock; the form then starts empty and the keeper chooses.
+    """
+    raw_item = last.get("feeder_item_id")
+    if raw_item in (None, ""):
+        return ""
+    try:
+        item_id = int(str(raw_item))
+    except ValueError:
+        return ""
+    colony = str(last.get("colony_id") or "")
+    matches = [source for block in choices for source in block.stock if source.item.id == item_id]
+    for source in matches:
+        if str(source.colony.id) == colony:
+            return source.value
+    if matches:
+        return matches[0].value
+    if colony:
+        return ""
+    if any(item.id == item_id for block in choices for item in block.items):
+        return f"{ITEM}:{item_id}"
+    return ""
+
+
+def preset(session: Session, animal_id: int, menu: diet.FeedMenu, choices: list[Offered]) -> Preset:
+    """Return the feed form's starting values, so one tap repeats the last feed."""
+    last = last_feed(session, animal_id)
+    if last is None:
+        return Preset(menu.default, "", None, [], None)
+    given = dict(last.payload)
+    count = given.get("count")
+    return Preset(
+        food_group=_group_of(given.get("food_group"), menu),
+        source=_source_like(given, choices),
+        count=int(str(count)) if count not in (None, "") and str(count).isdigit() else None,
+        dusted=[str(kind) for kind in given.get("dusted") or []],
+        last=last,
+    )
+
+
 def _number(raw: str) -> int:
     try:
         return int(raw)

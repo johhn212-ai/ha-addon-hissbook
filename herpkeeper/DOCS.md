@@ -62,17 +62,27 @@ upload is refused with a message instead of an error page.
 
 The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
 
-### Writing something down afterwards
+### The quick log
 
-The longer feed form under **Something else**, and the length beside it, have
-**When, if not now**. Left empty, the record is made now. Filled in, it lands on
-that day and time: the feed of Saturday typed in on Monday counts on Saturday in
-the last-fed tile, the feed plan and the charts, and a feed taken from the
-stock comes off the litter as it stood that day (a litter is offered at its
-size of today, but taken by its size of the day written). A time in the future,
-or more than five years back, is refused. A record written for an earlier day
-is past the undo window at once; the note after it offers to take it back
-anyway, and the timeline can remove it later like any other.
+The quick log is in four parts. **Feeding** shows what is being fed — the food,
+the size and where it comes from (a litter or a bin of your stock, or bought
+in), how many, how it was offered, what it was dusted with — and starts at the
+animal's last feed, which is named beside the heading. **Fed**, **Refused** and
+**Offered** send it, so one tap repeats the usual meal and the record always
+says what it was. A size fed from the stock that is no longer held starts
+empty rather than as bought in, so a tap never takes it off nothing. **Shed**
+records a shed (whole unless a part is ticked) or blue eyes; **Weight and
+length** and **Other records** (note, supplement, stool, a symptom) follow.
+The last-fed tile names the last meal under its date, and the note after a
+record says what was recorded.
+
+**When, if not now**, at the top, applies to whichever part is sent. Left
+empty, the record is made now. Filled in, it lands on that day and time: the
+feed of Saturday typed in on Monday counts on Saturday in the last-fed tile,
+the feed plan and the charts, and a feed taken from the stock comes off the
+litter as it stood that day. A time in the future, or more than five years
+back, is refused. A record written for an earlier day is past the undo window
+at once; the note after it offers to take it back anyway.
 
 ## Feeding a round
 
