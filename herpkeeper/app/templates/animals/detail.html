@@ -49,6 +49,9 @@
       {% set hatch_format = {'day': 'long', 'month': 'LLLL y', 'year': 'y'}[animal.hatch_precision.value] %}
       <span class="muted">· {{ _("Hatched") }} {{ format_date(animal.hatch_date, hatch_format) }}</span>
       {% endif %}
+      {% if animal.acquired_date %}
+      <span class="muted">· {{ _("Came to the collection") }} {{ format_date(animal.acquired_date, 'long') }}</span>
+      {% endif %}
     </p>
     {% endif %}
   </div>
@@ -245,6 +248,9 @@
           {% else %}{{ precision_label(animal.hatch_precision) }}{% endif %}
         </dd>
       </div>
+      {% if animal.acquired_date %}
+      <div><dt>{{ _("Came to the collection") }}</dt><dd>{{ format_date(animal.acquired_date, 'long') }}</dd></div>
+      {% endif %}
       <div><dt>{{ _("Origin") }}</dt><dd>{{ origin_label(animal.origin) }}{% if animal.breeder %} · {{ animal.breeder }}{% endif %}</dd></div>
       {% if animal.purchase_price is not none %}
       <div><dt>{{ _("Purchase price") }}</dt><dd>{{ format_money(animal.purchase_price) }}</dd></div>

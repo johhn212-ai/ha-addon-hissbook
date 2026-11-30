@@ -85,6 +85,12 @@
       </label>
 
       <label class="field-row">
+        <span>{{ _("Came to the collection") }}</span>
+        <input class="field" type="date" name="acquired_date" value="{{ form.acquired_date.isoformat() if form.acquired_date else '' }}">
+        {% if form.errors.get('acquired_date') %}<em class="error">{{ form.errors['acquired_date'] }}</em>{% endif %}
+      </label>
+
+      <label class="field-row">
         <span>{{ _("Origin") }}</span>
         <select class="field" name="origin">
           {% for origin in origins %}

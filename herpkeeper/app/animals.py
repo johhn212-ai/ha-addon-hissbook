@@ -147,6 +147,7 @@ def _apply_form(animal: Animal, form: AnimalForm) -> None:
     animal.sex = form.sex
     animal.hatch_date = form.hatch_date
     animal.hatch_precision = form.hatch_precision
+    animal.acquired_date = form.acquired_date
     animal.origin = form.origin
     animal.breeder = form.breeder
     animal.purchase_price = form.purchase_price

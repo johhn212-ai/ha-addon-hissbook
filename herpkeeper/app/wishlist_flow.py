@@ -421,6 +421,8 @@ def fulfil(
             animal.breeder = animal.breeder or offer.seller[:MAX_SELLER]
         if confirmed.paid_czk is not None and item.kind is WishKind.PURCHASE:
             animal.purchase_price = confirmed.paid_czk
+        if item.kind is WishKind.PURCHASE and animal.acquired_date is None:
+            animal.acquired_date = today
     category = COSTS_MONEY.get(item.kind)
     if category is not None and confirmed.paid_czk is not None and item.expense_id is None:
         expense = Expense(

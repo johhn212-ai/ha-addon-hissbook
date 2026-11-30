@@ -60,6 +60,9 @@ upload is refused with a message instead of an error page.
 
 ## An animal's page
 
+**Came to the collection** on the animal's form is the day it arrived — bought, swapped or taken in — beside the day it hatched; it shows under the name and in the details. It cannot be in the future or before the hatch date. A plan fulfilled as a purchase fills it with the day it was fulfilled.
+
+
 The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
 
 ### The quick log

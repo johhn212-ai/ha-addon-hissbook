@@ -256,6 +256,7 @@ def _form_from_animal(session: Session, animal: Animal) -> AnimalForm:
         sex=animal.sex,
         hatch_date=animal.hatch_date,
         hatch_precision=animal.hatch_precision,
+        acquired_date=animal.acquired_date,
         origin=animal.origin,
         breeder=animal.breeder,
         purchase_price=animal.purchase_price,

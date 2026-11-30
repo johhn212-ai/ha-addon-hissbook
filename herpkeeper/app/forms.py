@@ -26,6 +26,7 @@ ERROR_NEGATIVE: Final[str] = N_("Enter a value of zero or more.")
 ERROR_FUTURE_DATE: Final[str] = N_("The date cannot be in the future.")
 ERROR_UNKNOWN_GENE: Final[str] = N_("This gene does not exist.")
 ERROR_GENE_TWICE: Final[str] = N_("This gene is already listed.")
+ERROR_ARRIVED_BEFORE_HATCH: Final[str] = N_("It cannot have arrived before it hatched.")
 ERROR_RECESSIVE_ONLY: Final[str] = N_("A recessive gene is carried as het, possible het or visual.")
 ERROR_POLYGENIC_VISUAL: Final[str] = N_(
     "A line-bred colour or pattern is either shown or not: choose visual."
@@ -63,6 +64,7 @@ class AnimalForm:
     hatch_date: date | None = None
     hatch_precision: HatchPrecision = HatchPrecision.UNKNOWN
     origin: Origin = Origin.OWN
+    acquired_date: date | None = None
     breeder: str | None = None
     purchase_price: Decimal | None = None
     status: AnimalStatus = AnimalStatus.JUVENILE
@@ -197,6 +199,18 @@ def parse_animal_form(data: FormData, today: date) -> AnimalForm:
         else:
             if form.hatch_date > today:
                 errors["hatch_date"] = gettext(ERROR_FUTURE_DATE)
+
+    raw_acquired = _text(data, "acquired_date")
+    if raw_acquired:
+        try:
+            form.acquired_date = date.fromisoformat(raw_acquired)
+        except ValueError:
+            errors["acquired_date"] = gettext(ERROR_NOT_A_DATE)
+        else:
+            if form.acquired_date > today:
+                errors["acquired_date"] = gettext(ERROR_FUTURE_DATE)
+            elif form.hatch_date is not None and form.acquired_date < form.hatch_date:
+                errors["acquired_date"] = gettext(ERROR_ARRIVED_BEFORE_HATCH)
 
     raw_price = _text(data, "purchase_price")
     if raw_price:

@@ -1205,6 +1205,9 @@ class Animal(SyncIdentity, Base):
         HatchPrecision, nullable=False, default=HatchPrecision.UNKNOWN
     )
     origin: Mapped[Origin] = enum_column(Origin, nullable=False, default=Origin.OWN)
+    # The day the animal came into the collection: bought, swapped, taken in.
+    # One hatched here has none; its hatch date is when it arrived.
+    acquired_date: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
     breeder: Mapped[str | None] = mapped_column(String(128), nullable=True)
     purchase_price: Mapped[Decimal | None] = mapped_column(Money, nullable=True)
     sire_id: Mapped[int | None] = mapped_column(ForeignKey("animal.id"), nullable=True)

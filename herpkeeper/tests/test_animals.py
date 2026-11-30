@@ -258,3 +258,36 @@ def test_the_genes_of_an_animal_are_replaced_on_edit(build_client: ClientFactory
             genes = list(session.scalars(select(AnimalGene)))
             assert len(genes) == 1
             assert genes[0].zygosity is Zygosity.VISUAL
+
+
+def test_the_day_it_arrived_is_kept_beside_the_hatch_date(build_client: ClientFactory) -> None:
+    with build_client(env={"HERPKEEPER_LANGUAGE": "en"}) as client:
+        species_id = _species_id()
+        payload = _basic_payload(
+            species_id,
+            hatch_date="2025-06-01",
+            hatch_precision="day",
+            acquired_date="2025-09-14",
+        )
+        response = _post(client, "/animals", payload)
+        detail = client.get(response.headers["location"])
+        early = _post(
+            client,
+            "/animals",
+            _basic_payload(species_id, hatch_date="2025-06-01", acquired_date="2025-05-01"),
+        )
+        future = _post(client, "/animals", _basic_payload(species_id, acquired_date="2999-01-01"))
+
+    assert response.status_code == HTTPStatus.SEE_OTHER
+    assert "Came to the collection" in detail.text
+    assert "September 14, 2025" in detail.text
+    assert "It cannot have arrived before it hatched." in early.text
+    assert "2999" in future.text and early.status_code != HTTPStatus.SEE_OTHER
+    assert future.status_code != HTTPStatus.SEE_OTHER
+    with session_scope() as session:
+        from app.models import Animal
+
+        kept = session.scalars(select(Animal)).all()
+        assert [animal.acquired_date.isoformat() for animal in kept if animal.acquired_date] == [
+            "2025-09-14"
+        ]

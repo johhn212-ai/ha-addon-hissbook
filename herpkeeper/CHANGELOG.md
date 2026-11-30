@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.109
+
+- Karta zvířete: nové pole **Přivezeno** (datum, kdy zvíře přibylo do chovu) vedle data vylíhnutí; ukazuje se pod jménem a v detailech. Nesmí být v budoucnu ani před vylíhnutím. Splněný plán „nákup“ ho vyplní dnem splnění. Migrace 0032.
+
 ## 0.0.108
 
 - Katalog 3.4.0 – geny agamy vousaté: Hypo, Translucent (Trans), Leatherback, Recessive Leatherback, Dunner, Zero, Witblits, Silverback; páry Silkback (2× Leatherback, s upozorněním) a Wero (Witblits + Zero).

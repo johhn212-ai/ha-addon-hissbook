@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 19:37+0100\n"
+"POT-Creation-Date: 2026-11-30 20:15+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -281,6 +281,9 @@ msgstr "Takový gen neexistuje."
 
 msgid "This gene is already listed."
 msgstr "Tento gen už je v seznamu."
+
+msgid "It cannot have arrived before it hatched."
+msgstr "Nemohlo být přivezeno dřív, než se vylíhlo."
 
 msgid "A recessive gene is carried as het, possible het or visual."
 msgstr "Recesivní gen se zapisuje jako het, možný het nebo vizuál."
@@ -2003,6 +2006,9 @@ msgid_plural "%(count)s open cases"
 msgstr[0] "%(count)s otevřený případ"
 msgstr[1] "%(count)s otevřené případy"
 msgstr[2] "%(count)s otevřených případů"
+
+msgid "Came to the collection"
+msgstr "Přivezeno"
 
 msgid "Edit"
 msgstr "Upravit"
