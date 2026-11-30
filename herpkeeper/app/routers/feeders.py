@@ -26,7 +26,7 @@ from app import feeders as service
 from app import plan
 from app.db import get_db_session
 from app.enums import FeederKind, StockReason
-from app.i18n import get_timezone, gettext, local_text, local_today
+from app.i18n import N_, get_timezone, gettext, local_text, local_today
 from app.models import (
     Colony,
     ColonyBreeders,
@@ -46,6 +46,11 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 # How much of a colony's history is worth having on its card. Enough to see the
 # last few weeks of a working colony without turning the card into a ledger.
 HISTORY: Final[int] = 40
+
+ERROR_SALE_COUNT: Final[str] = N_("Write how many were sold, a whole number from 1.")
+ERROR_SALE_STOCK: Final[str] = N_(
+    "There are only %(count)s of this size here by the records. Correct the count first."
+)
 
 
 def _templates(request: Request) -> Any:  # noqa: ANN401
@@ -318,6 +323,7 @@ async def colony_card(request: Request, session: SessionDep, colony_id: int) -> 
                 "record_removed",
                 "notes",
                 "moved_in",
+                "sold",
             )
             if request.query_params.get(key)
         ),
@@ -593,6 +599,58 @@ async def add_litter(request: Request, session: SessionDep, colony_id: int) -> R
     session.commit()
     _LOGGER.info("Recorded a litter of %s in colony %s", form.count_born, colony.id)
     return _done(request, colony, "litter")
+
+
+@router.post("/{colony_id}/sale", name="feeders_sale")
+async def sell(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Write feeders sold out of the colony, with what they brought in."""
+    colony = _colony_or_404(session, colony_id)
+    data = await request.form()
+    today = local_today()
+    errors: dict[str, str] = {}
+    raw_item = str(data.get("item_id") or "")
+    item = _size_of(session, colony, int(raw_item)) if raw_item.isdigit() else None
+    if item is None:
+        errors["item_id"] = gettext(forms.ERROR_UNKNOWN_SIZE)
+    raw_count = str(data.get("count") or "").strip()
+    count = int(raw_count) if raw_count.isdigit() else 0
+    if not 1 <= count <= forms.MAX_COUNT:
+        errors["count"] = gettext(ERROR_SALE_COUNT)
+    try:
+        day = records.day_of(data.get("day"), today)
+    except records.RecordError as error:
+        errors["day"] = error.message
+        day = today
+    try:
+        price = records.money_of(data.get("price_total"))
+    except records.RecordError as error:
+        errors["price_total"] = error.message
+        price = None
+    if errors or item is None:
+        return _refused(request, session, colony, "sale", errors)
+    try:
+        service.sell(
+            session,
+            colony,
+            item,
+            count,
+            day=day,
+            price_total=price,
+            buyer=str(data.get("buyer") or "").strip()[:128] or None,
+            note=str(data.get("note") or "").strip()[:500] or None,
+            user=_user(request),
+        )
+    except service.SaleError as error:
+        session.rollback()
+        return _refused(
+            request,
+            session,
+            colony,
+            "sale",
+            {"count": gettext(ERROR_SALE_STOCK) % {"count": error.available}},
+        )
+    session.commit()
+    return _done(request, colony, "sold")
 
 
 @router.post("/{colony_id}/harvest", name="feeders_harvest")

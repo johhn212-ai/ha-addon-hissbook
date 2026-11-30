@@ -561,6 +561,8 @@ class StockReason(StrEnum):
     # Live prey offered, refused and taken back out of the box. The column is a
     # plain string with no check, so a new reason needs no migration.
     RETURN = "return"
+    # Sold to another keeper: out of the stock, with what it brought in.
+    SALE = "sale"
 
 
 class ReminderKind(StrEnum):

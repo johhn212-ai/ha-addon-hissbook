@@ -100,6 +100,16 @@ def _money(raw: object) -> Decimal | None:
     return value.quantize(Decimal("0.01"))
 
 
+def day_of(raw: object, today: date) -> date:
+    """Read a day from a form, today when empty; refuse a future or impossible one."""
+    return _day(raw, today)
+
+
+def money_of(raw: object) -> Decimal | None:
+    """Read an amount of money from a form, None when empty."""
+    return _money(raw)
+
+
 def _note(raw: object, limit: int = MAX_NOTE) -> str | None:
     text = str(raw or "").strip()
     return text[:limit] if text else None

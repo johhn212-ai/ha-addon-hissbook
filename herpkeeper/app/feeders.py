@@ -633,6 +633,88 @@ def record(
     return movement
 
 
+class SaleError(ValueError):
+    """A sale the stock cannot cover: fewer of the size than were sold."""
+
+    def __init__(self, available: int) -> None:
+        super().__init__(f"only {available} available")
+        self.available = available
+
+
+def sell(
+    session: Session,
+    colony: Colony,
+    item: FeederItem,
+    count: int,
+    *,
+    day: date,
+    price_total: Decimal | None = None,
+    buyer: str | None = None,
+    note: str | None = None,
+    user: str | None = None,
+) -> list[StockMovement]:
+    """Write a sale of feeders out of one colony, with what it brought in.
+
+    Rodents are counted by their litters, so a sale of hoppers is taken out of
+    the litters that are hoppers today, the oldest first, and split over them
+    when one litter does not hold enough; the price is shared out by the count
+    so that the parts add up to what was paid. Everything else comes out of
+    the size's count in this bin. Nothing is written when the stock cannot
+    cover the sale.
+    """
+    feeder = session.get(FeederSpecies, colony.species_id)
+    moment = at_midday(day)
+    parts: list[tuple[int, Litter | None]] = []
+    if feeder is not None and feeder.kind is FeederKind.RODENT:
+        found = [
+            entry
+            for entry in litters_of(session, colony.id, None, day)
+            if entry.item is not None and entry.item.id == item.id and entry.remaining > 0
+        ]
+        found.sort(key=lambda entry: (entry.litter.born_date, entry.litter.id))
+        available = sum(entry.remaining for entry in found)
+        if available < count:
+            raise SaleError(available)
+        left = count
+        for entry in found:
+            if left == 0:
+                break
+            take = min(left, entry.remaining)
+            parts.append((take, entry.litter))
+            left -= take
+    else:
+        available = colony_quantities(session, colony.id).get(item.id, 0)
+        if available < count:
+            raise SaleError(available)
+        parts.append((count, None))
+    written: list[StockMovement] = []
+    shared = Decimal("0.00")
+    for index, (take, litter) in enumerate(parts):
+        price: Decimal | None = None
+        if price_total is not None:
+            if index == len(parts) - 1:
+                price = price_total - shared
+            else:
+                price = (price_total * take / count).quantize(Decimal("0.01"))
+                shared += price
+        written.append(
+            record(
+                session,
+                colony,
+                item,
+                -take,
+                StockReason.SALE,
+                litter=litter,
+                ts=moment,
+                price_total=price,
+                supplier=buyer,
+                user=user,
+                note=note,
+            )
+        )
+    return written
+
+
 def add_litter(
     session: Session,
     colony: Colony,
@@ -786,6 +868,7 @@ __all__ = [
     "THRESHOLD_HEADROOM",
     "Batch",
     "LitterStock",
+    "SaleError",
     "SizeStock",
     "SpeciesStock",
     "add_litter",
@@ -806,6 +889,7 @@ __all__ = [
     "oldest_live_batch",
     "pieces_for",
     "record",
+    "sell",
     "size_for_age",
     "sort_mix",
     "species",

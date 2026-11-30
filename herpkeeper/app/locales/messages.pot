@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.103\n"
+"Project-Id-Version: HerpKeeper 0.0.104\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 18:10+0100\n"
+"POT-Creation-Date: 2026-11-30 18:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -746,6 +746,9 @@ msgid "moved"
 msgstr ""
 
 msgid "put back"
+msgstr ""
+
+msgid "sold"
 msgstr ""
 
 msgid "Snake"
@@ -1606,6 +1609,15 @@ msgid "Plan made of an offer"
 msgstr ""
 
 msgid "The record cannot be printed: its typeface is missing from the add-on."
+msgstr ""
+
+msgid "Write how many were sold, a whole number from 1."
+msgstr ""
+
+#, python-format
+msgid ""
+"There are only %(count)s of this size here by the records. Correct the "
+"count first."
 msgstr ""
 
 #, python-format
@@ -3888,6 +3900,9 @@ msgstr ""
 msgid "No sale was closed in this season."
 msgstr ""
 
+msgid "Feeders sold"
+msgstr ""
+
 msgid "Expenses"
 msgstr ""
 
@@ -4033,6 +4048,9 @@ msgid "The record is corrected."
 msgstr ""
 
 msgid "The record is gone; the stock is counted without it."
+msgstr ""
+
+msgid "The sale is written down; what it brought in is in Money."
 msgstr ""
 
 msgid "The young are here now, with their day of birth."
@@ -4380,6 +4398,27 @@ msgid "What died and what was put down, kept apart on purpose."
 msgstr ""
 
 msgid "Write the loss down"
+msgstr ""
+
+msgid "Sale"
+msgstr ""
+
+msgid "Sold to another keeper: out of the stock, and the price into Money."
+msgstr ""
+
+msgid "Got in total"
+msgstr ""
+
+msgid "Buyer"
+msgstr ""
+
+msgid "Write the sale down"
+msgstr ""
+
+msgid ""
+"The young are taken from the litters that are this size today, the oldest"
+" first. The number beside each size is what this colony's species holds "
+"in all."
 msgstr ""
 
 msgid "What has been written here"
@@ -6341,16 +6380,10 @@ msgstr ""
 msgid "Day of the sale"
 msgstr ""
 
-msgid "Buyer"
-msgstr ""
-
 msgid "Contact"
 msgstr ""
 
 msgid "Record the sale"
-msgstr ""
-
-msgid "Sale"
 msgstr ""
 
 msgid "Certificate of origin (PDF)"

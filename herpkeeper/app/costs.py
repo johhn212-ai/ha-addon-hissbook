@@ -170,6 +170,15 @@ class FeedPurchase:
 
 
 @dataclass(frozen=True)
+class FeedSale:
+    """Feeders sold out of a colony, as the stock recorded it."""
+
+    moved: StockMovement
+    item: FeederItem | None
+    amount: Decimal
+
+
+@dataclass(frozen=True)
 class SaleLine:
     """One sale closed in the season."""
 
@@ -185,6 +194,7 @@ class Ledger:
     expenses: list[Expense] = field(default_factory=list)
     purchases: list[FeedPurchase] = field(default_factory=list)
     sales: list[SaleLine] = field(default_factory=list)
+    feed_sales: list[FeedSale] = field(default_factory=list)
 
     @property
     def by_category(self) -> dict[ExpenseCategory, Decimal]:
@@ -207,11 +217,17 @@ class Ledger:
 
     @property
     def revenue(self) -> Decimal:
-        """Everything the season's closed sales brought in."""
-        return sum(
+        """Everything the season's closed sales and feeder sales brought in."""
+        animals = sum(
             (line.sale.price for line in self.sales if line.sale.price is not None),
             Decimal("0.00"),
         )
+        return animals + self.feed_sold
+
+    @property
+    def feed_sold(self) -> Decimal:
+        """What the feeders sold in the season brought in."""
+        return sum((line.amount for line in self.feed_sales), Decimal("0.00"))
 
     @property
     def result(self) -> Decimal:
@@ -264,6 +280,25 @@ def ledger(session: Session, season: Season) -> Ledger:
                 cost=cost,
             )
         )
+    for moved in session.scalars(
+        select(StockMovement)
+        .where(
+            StockMovement.reason == StockReason.SALE,
+            StockMovement.price_total.is_not(None),
+            StockMovement.ts >= begin,
+            StockMovement.ts < finish,
+        )
+        .order_by(StockMovement.ts.desc(), StockMovement.id.desc())
+    ):
+        if moved.price_total is None:
+            continue
+        book.feed_sales.append(
+            FeedSale(
+                moved=moved,
+                item=session.get(FeederItem, moved.feeder_item_id),
+                amount=moved.price_total.quantize(Decimal("0.01")),
+            )
+        )
     closed = session.scalars(
         select(Sale)
         .where(Sale.sold_at.is_not(None), Sale.sold_at >= begin, Sale.sold_at < finish)
@@ -296,6 +331,7 @@ __all__ = [
     "REASON_SEASON",
     "CostError",
     "FeedPurchase",
+    "FeedSale",
     "Ledger",
     "SaleLine",
     "Season",

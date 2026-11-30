@@ -495,6 +495,14 @@ with **Add young**: give the day of birth, or pick **the size they are now**
 and the day is worked out from the middle of that size's ages (the note says
 it is an estimate).
 
+**Selling feeders.** **Sale** on a colony's card writes feeders sold to another
+keeper: the size (pinkies and up), how many, what they brought in, the buyer and
+the day. Rodents are taken out of the litters that are that size today, the
+oldest first; the rest out of the size's count in the bin. A sale the records
+cannot cover is refused with what there is. What a sale brought in counts in
+**Money** (*Feeders sold*, part of what came in); a sale is corrected or removed
+in the colony's history like any other record.
+
 **Remove the colony** asks first and names what goes with it: the litters, the
 stock records, the breeding adults. Feeds taken from it stay on the animals'
 cards; only what they took out of the stock goes. To keep the history, close

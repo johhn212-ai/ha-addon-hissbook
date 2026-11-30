@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.105
+
+- Prodej krmiva: na kartě kolonie panel **Prodej** – velikost (od holat výš), počet, utrženo, kupec, den. Hlodavci se odečtou z vrhů dané velikosti od nejstaršího (cena se rozdělí poměrně), ostatní z počtu velikosti. Prodej nad stav se odmítne.
+- Hospodaření: tabulka *Prodané krmivo*, tržba se počítá do příjmů.
+- Prodej jde opravit/smazat v historii kolonie (cena a kupec).
+
 ## 0.0.104
 
 **Česky**

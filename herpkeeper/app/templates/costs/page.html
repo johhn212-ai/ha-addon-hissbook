@@ -109,6 +109,20 @@
     {% else %}
     <p class="muted">{{ _("No sale was closed in this season.") }}</p>
     {% endif %}
+    {% if book.feed_sales %}
+    <h3>{{ _("Feeders sold") }} <span class="muted">· {{ format_money(book.feed_sold) }}</span></h3>
+    <table class="table">
+      <tbody>
+        {% for line in book.feed_sales %}
+        <tr>
+          <td>{{ -line.moved.delta }} × {{ local_text(line.item.name_i18n) if line.item else '—' }}{% if line.moved.supplier %} <span class="muted">{{ line.moved.supplier }}</span>{% endif %}</td>
+          <td class="uid">{{ format_day(line.moved.ts, 'medium') }}</td>
+          <td class="uid num">{{ format_money(line.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
   </section>
 
   <section class="panel">
