@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.110
+
+- **Péče o krmné chovy**: na kartě kolonie panel *Péče o chov* – úkony Krmení, Voda / gel, Čištění, Výměna podestýlky nebo vlastní, každý s intervalem. *Nastavit obvyklé* podle typu kolonie (myši: krmení a voda denně, podestýlka 7 dní, čištění 30 dní; cvrčci: krmení denně, gel 2 dny, čištění 7 dní). *Hotovo* zapíše teď nebo zpětně, s poznámkou (u krmení „Co dostali“ – příště se předvyplní). Historie s možností vrátit.
+- Na stránce Krmivo nahoře *Dnes v krmných chovech* – co je dnes nebo po termínu, jedním ťuknutím. V Připomínkách nová skupina *Krmné chovy*.
+- Migrace 0033 (`colony_chore`, `colony_chore_log`).
+
 ## 0.0.109
 
 - Karta zvířete: nové pole **Přivezeno** (datum, kdy zvíře přibylo do chovu) vedle data vylíhnutí; ukazuje se pod jménem a v detailech. Nesmí být v budoucnu ani před vylíhnutím. Splněný plán „nákup“ ho vyplní dnem splnění. Migrace 0032.

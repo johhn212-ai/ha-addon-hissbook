@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 20:15+0100\n"
+"POT-Creation-Date: 2026-11-30 20:26+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -85,6 +85,15 @@ msgstr "Matka matky"
 
 msgid "Signature of the breeder"
 msgstr "Podpis chovatele"
+
+msgid "Pick what is done from the list."
+msgstr "Vyber ze seznamu, co se dělá."
+
+msgid "Every 1 to 365 days, or leave it empty for no schedule."
+msgstr "Každých 1 až 365 dní, nebo nech prázdné, když to nemá termín."
+
+msgid "Name a chore of your own, up to 64 characters."
+msgstr "Pojmenuj vlastní úkon, nejvýš 64 znaků."
 
 msgid "Choose one of the offered verdicts."
 msgstr "Vyber jedno z nabízených hodnocení."
@@ -771,6 +780,21 @@ msgstr "vráceno do zásoby"
 msgid "sold"
 msgstr "prodáno"
 
+msgid "Feeding the feeders"
+msgstr "Krmení"
+
+msgid "Water or gel"
+msgstr "Voda / gel"
+
+msgid "Cleaning out"
+msgstr "Čištění"
+
+msgid "Fresh bedding"
+msgstr "Výměna podestýlky"
+
+msgid "Something else"
+msgstr "Něco jiného"
+
 msgid "Snake"
 msgstr "Had"
 
@@ -1437,6 +1461,17 @@ msgstr[1] "Nejstarší dávka (%(name)s) je stará %(num)s dny"
 msgstr[2] "Nejstarší dávka (%(name)s) je stará %(num)s dní"
 
 #, python-format
+msgid "%(colony)s: %(what)s, %(num)s day late"
+msgid_plural "%(colony)s: %(what)s, %(num)s days late"
+msgstr[0] "%(colony)s: %(what)s, %(num)s den po termínu"
+msgstr[1] "%(colony)s: %(what)s, %(num)s dny po termínu"
+msgstr[2] "%(colony)s: %(what)s, %(num)s dní po termínu"
+
+#, python-format
+msgid "%(colony)s: %(what)s today"
+msgstr "%(colony)s: %(what)s dnes"
+
+#, python-format
 msgid "…and %(num)s more in the panel"
 msgid_plural "…and %(num)s more in the panel"
 msgstr[0] "…a %(num)s další v panelu"
@@ -1666,6 +1701,11 @@ msgstr "Plán založen z nabídky"
 
 msgid "The record cannot be printed: its typeface is missing from the add-on."
 msgstr "Kartu nejde vytisknout: v doplňku chybí písmo."
+
+msgid ""
+"The time is not right: it cannot be in the future or more than five years"
+" back."
+msgstr "Čas nesedí: nesmí být v budoucnu ani víc než pět let zpátky."
 
 msgid "Write how many were sold, a whole number from 1."
 msgstr "Napiš, kolik se jich prodalo – celé číslo od 1."
@@ -4381,6 +4421,65 @@ msgstr ""
 msgid "Remove for good"
 msgstr "Smazat natrvalo"
 
+msgid "Keeping the colony"
+msgstr "Péče o chov"
+
+msgid "Feeding, water, cleaning: tick it when it is done."
+msgstr "Krmení, voda, čištění – odklikni, když je hotovo."
+
+#, python-format
+msgid "every day"
+msgid_plural "every %(count)s days"
+msgstr[0] "každý den"
+msgstr[1] "každé %(count)s dny"
+msgstr[2] "každých %(count)s dní"
+
+msgid "tomorrow"
+msgstr "zítra"
+
+#, python-format
+msgid "last %(when)s"
+msgstr "naposledy %(when)s"
+
+msgid "not done yet"
+msgstr "ještě nezapsáno"
+
+msgid "What they got"
+msgstr "Co dostali"
+
+msgid "When, if not now"
+msgstr "Kdy (prázdné = teď)"
+
+msgid "Change or remove"
+msgstr "Upravit nebo odebrat"
+
+msgid "Own name"
+msgstr "Vlastní název"
+
+msgid "Every how many days"
+msgstr "Po kolika dnech"
+
+msgid "Remove this chore and its history"
+msgstr "Odebrat úkon i s jeho historií"
+
+msgid "Nothing is set up yet. Start with the usual:"
+msgstr "Zatím nic nastaveného. Začni obvyklým:"
+
+msgid "Set up the usual"
+msgstr "Nastavit obvyklé"
+
+msgid "Add a chore"
+msgstr "Přidat úkon"
+
+msgid "What is done"
+msgstr "Co se dělá"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Done lately"
+msgstr "Naposledy uděláno"
+
 msgid "Counted across every colony of this species."
 msgstr "Sečteno přes všechny kolonie tohoto druhu."
 
@@ -4853,6 +4952,19 @@ msgstr[2] "U %(count)s druhů je málo krmiva"
 msgid "Feed plan for two weeks"
 msgstr "Plán krmiva na dva týdny"
 
+msgid "Written down. Nothing else is due in the feeder room."
+msgstr "Zapsáno. V krmných chovech už nic dalšího nečeká."
+
+msgid "To do in the feeder room"
+msgstr "Dnes v krmných chovech"
+
+#, python-format
+msgid "%(count)s chore is due"
+msgid_plural "%(count)s chores are due"
+msgstr[0] "Čeká %(count)s úkon"
+msgstr[1] "Čekají %(count)s úkony"
+msgstr[2] "Čeká %(count)s úkonů"
+
 msgid "Old batches"
 msgstr "Staré dávky"
 
@@ -5257,9 +5369,6 @@ msgstr "Zatím tu nejsou žádné okruhy."
 
 msgid "Add a circuit"
 msgstr "Přidat okruh"
-
-msgid "Add"
-msgstr "Přidat"
 
 msgid "Kind of part"
 msgstr "Druh dílu"
@@ -6549,13 +6658,6 @@ msgid "Medication"
 msgstr "Léky"
 
 #, python-format
-msgid "every day"
-msgid_plural "every %(count)s days"
-msgstr[0] "každý den"
-msgstr[1] "každé %(count)s dny"
-msgstr[2] "každých %(count)s dní"
-
-#, python-format
 msgid "%(given)s given"
 msgstr "podáno %(given)s"
 
@@ -6581,9 +6683,6 @@ msgstr "Přidat lék"
 
 msgid "Medicine"
 msgstr "Lék"
-
-msgid "Every how many days"
-msgstr "Po kolika dnech"
 
 msgid "First dose"
 msgstr "První dávka"
@@ -6723,11 +6822,6 @@ msgstr ""
 "jednou."
 
 msgid ""
-"The time is not right: it cannot be in the future or more than five years"
-" back."
-msgstr "Čas nesedí: nesmí být v budoucnu ani víc než pět let zpátky."
-
-msgid ""
 "This entry is too old to be taken back. Remove it from the timeline "
 "instead."
 msgstr "Tenhle zápis je na vrácení příliš starý. Smaž ho na časové ose."
@@ -6737,9 +6831,6 @@ msgstr "Zápis není úplný."
 
 msgid "Quick log"
 msgstr "Rychlý zápis"
-
-msgid "When, if not now"
-msgstr "Kdy (prázdné = teď)"
 
 #, python-format
 msgid "%(now)s g is more than three times the last weighing of %(before)s g."
@@ -7062,6 +7153,9 @@ msgstr "Plány k rozhodnutí"
 
 msgid "Old crickets"
 msgstr "Stará dávka cvrčků"
+
+msgid "Feeder colonies"
+msgstr "Krmné chovy"
 
 msgid "To weigh"
 msgstr "Ke zvážení"

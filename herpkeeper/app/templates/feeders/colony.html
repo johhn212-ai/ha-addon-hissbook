@@ -36,6 +36,9 @@
   {%- elif notice == 'record_removed' %}{{ _("The record is gone; the stock is counted without it.") }}
   {%- elif notice == 'notes' %}{{ _("Saved.") }}
   {%- elif notice == 'sold' %}{{ _("The sale is written down; what it brought in is in Money.") }}
+  {%- elif notice == 'chore_done' %}{{ _("Written down.") }}
+  {%- elif notice == 'chore_saved' %}{{ _("Saved.") }}
+  {%- elif notice == 'chore_removed' %}{{ _("Taken back.") }}
   {%- elif notice == 'moved_in' %}{{ _("The young are here now, with their day of birth.") }}{% endif -%}
 </span></div>
 {% endif %}
@@ -68,6 +71,116 @@
   <span>{{ errors.values() | first }}</span>
 </div>
 {% endif %}
+
+{# Keeping the colony: what is done to it again and again, when each was done
+   last and when it is due. One tap writes it down; a note says what was
+   given ("granules, carrot"), and a time in the past writes it afterwards. #}
+<section class="panel" id="care">
+  <div class="panel-head">
+    <h2>{{ _("Keeping the colony") }}</h2>
+    <span class="muted">{{ _("Feeding, water, cleaning: tick it when it is done.") }}</span>
+  </div>
+  {% if chores %}
+  <ul class="chore-list">
+    {% for state in chores %}
+    {% set chore = state.chore %}
+    <li class="chore{% if state.due %} is-due{% endif %}">
+      <div class="chore-head">
+        <span class="chore-name">{{ chore.label or colony_chore_label(chore.kind) }}</span>
+        {% if chore.label %}<span class="muted small">{{ colony_chore_label(chore.kind) }}</span>{% endif %}
+        {% if chore.every_days %}<span class="chip small">{% trans count=chore.every_days %}every day{% pluralize %}every {{ count }} days{% endtrans %}</span>{% endif %}
+        {% if state.due_on is not none %}
+          {% if state.late %}<span class="chip small warn-high">{% trans count=state.late %}{{ count }} day late{% pluralize %}{{ count }} days late{% endtrans %}</span>
+          {% elif state.due %}<span class="chip small warn-low">{{ _("today") }}</span>
+          {% elif state.days_left == 1 %}<span class="chip small">{{ _("tomorrow") }}</span>
+          {% else %}<span class="chip small">{% trans count=state.days_left %}in {{ count }} day{% pluralize %}in {{ count }} days{% endtrans %}</span>{% endif %}
+        {% endif %}
+        <span class="muted small">{% if state.last %}{{ _("last %(when)s", when=format_datetime(state.last.done_at, 'short')) }}{% if state.last.note %} · {{ state.last.note }}{% endif %}{% else %}{{ _("not done yet") }}{% endif %}</span>
+      </div>
+      <form class="tap-row" method="post" action="{{ path('feeders_chore_done', colony_id=colony.id, chore_id=chore.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field">
+          <span>{% if chore.kind.value == 'feed' %}{{ _("What they got") }}{% else %}{{ _("Note") }}{% endif %}</span>
+          <input type="text" name="note" maxlength="500"{% if chore.kind.value == 'feed' and state.last and state.last.note %} value="{{ state.last.note }}"{% endif %}>
+        </label>
+        <label class="field">
+          <span>{{ _("When, if not now") }}</span>
+          <input type="datetime-local" name="when" max="{{ now_local }}">
+        </label>
+        <button class="button" type="submit">{{ _("Done") }}</button>
+      </form>
+      <details class="more">
+        <summary>{{ _("Change or remove") }}</summary>
+        <form class="tap-row" method="post" action="{{ path('feeders_chore_edit', colony_id=colony.id, chore_id=chore.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label class="field">
+            <span>{{ _("Own name") }}</span>
+            <input type="text" name="label" maxlength="64" value="{{ chore.label or '' }}">
+          </label>
+          <label class="field">
+            <span>{{ _("Every how many days") }}</span>
+            <input type="number" name="every_days" min="1" max="365" inputmode="numeric" value="{{ chore.every_days or '' }}">
+          </label>
+          <button class="button ghost" type="submit">{{ _("Save") }}</button>
+        </form>
+        <form method="post" action="{{ path('feeders_chore_delete', colony_id=colony.id, chore_id=chore.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit">{{ _("Remove this chore and its history") }}</button>
+        </form>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+  {% elif usual_chores %}
+  <form method="post" action="{{ path('feeders_chore_usual', colony_id=colony.id) }}" class="tap-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <span class="muted">{{ _("Nothing is set up yet. Start with the usual:") }}
+      {% for kind, every in usual_chores %}{{ colony_chore_label(kind)|lower }} ({% trans count=every %}every day{% pluralize %}every {{ count }} days{% endtrans %}){% if not loop.last %}, {% endif %}{% endfor %}.</span>
+    <button class="button" type="submit">{{ _("Set up the usual") }}</button>
+  </form>
+  {% endif %}
+
+  <details class="more"{% if failed_form == 'chore' %} open{% endif %}>
+    <summary>{{ _("Add a chore") }}</summary>
+    <form class="tap-row" method="post" action="{{ path('feeders_chore_add', colony_id=colony.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field">
+        <span>{{ _("What is done") }}</span>
+        <select name="kind">
+          {% for kind in colony_chore_kinds %}<option value="{{ kind.value }}">{{ colony_chore_label(kind) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ _("Own name") }}</span>
+        <input type="text" name="label" maxlength="64">
+      </label>
+      <label class="field">
+        <span>{{ _("Every how many days") }}</span>
+        <input type="number" name="every_days" min="1" max="365" inputmode="numeric">
+      </label>
+      <button class="button" type="submit">{{ _("Add") }}</button>
+    </form>
+  </details>
+
+  {% if chore_log %}
+  <details class="more">
+    <summary>{{ _("Done lately") }}</summary>
+    <ul class="timeline">
+      {% for line in chore_log %}
+      {% set chore = chore_names.get(line.chore_id) %}
+      <li>
+        <span class="when uid">{{ format_datetime(line.done_at, 'short') }}</span>
+        <span class="what">{{ chore.label or colony_chore_label(chore.kind) }}{% if line.note %} <span class="muted">· {{ line.note }}</span>{% endif %}</span>
+        <form method="post" action="{{ path('feeders_chore_log_delete', colony_id=colony.id, line_id=line.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit" aria-label="{{ _('Take it back') }}">×</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
 
 <section class="panel">
   <div class="panel-head">

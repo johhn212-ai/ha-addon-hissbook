@@ -22,7 +22,7 @@ from typing import Any, Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import feeders
+from app import colony_care, feeders
 from app.digits import is_whole
 from app.enums import StockReason
 from app.i18n import N_, gettext
@@ -540,6 +540,7 @@ def remove_colony(session: Session, colony: Colony) -> Footprint:
         session.execute(delete(StockMovement).where(StockMovement.litter_id.in_(litter_ids)))
     session.execute(delete(ColonyBreeders).where(ColonyBreeders.colony_id == colony.id))
     session.execute(delete(Litter).where(Litter.colony_id == colony.id))
+    colony_care.remove_all(session, colony.id)
     session.delete(colony)
     session.flush()
     return found

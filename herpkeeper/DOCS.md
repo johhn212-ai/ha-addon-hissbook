@@ -522,6 +522,19 @@ with **Add young**: give the day of birth, or pick **the size they are now**
 and the day is worked out from the middle of that size's ages (the note says
 it is an estimate).
 
+**Keeping the colony.** A colony's card opens with **Keeping the colony**: what
+is done to it again and again — feeding the feeders, water or gel, cleaning out,
+fresh bedding, or a chore of your own — each with how often. **Set up the
+usual** gives a new colony the usual round for its kind (mice: food and water
+daily, fresh bedding weekly, a clean-out monthly; crickets: food daily, gel
+every other day, a clean-out weekly), which you change to suit. **Done** writes
+it down now, with a note (for feeding, what they got — the next time starts
+from it) or a time in the past. Each chore says when it was done last and when
+it is due; a chore without an interval is only written down. What is due today
+or late across all colonies is at the top of **Feeders** with one tap each,
+and in **Reminders** under *Feeder colonies*. A colony removed takes its chores
+with it; a closed one is not asked about.
+
 **Selling feeders.** **Sale** on a colony's card writes feeders sold to another
 keeper: the size (pinkies and up), how many, what they brought in, the buyer and
 the day. Rodents are taken out of the litters that are that size today, the

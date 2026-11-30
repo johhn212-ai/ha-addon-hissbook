@@ -32,6 +32,7 @@ from app.enums import (
     Brumation,
     CircuitKind,
     CitesAppendix,
+    ColonyChoreKind,
     ColonyKind,
     CompartmentKind,
     Confidence,
@@ -1792,6 +1793,38 @@ class ColonyBreeders(SyncIdentity, Base):
     # The litter the new adults were kept back from, when they were.
     litter_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class ColonyChore(SyncIdentity, Base):
+    """Something done to a feeder colony again and again: fed, watered, cleaned.
+
+    `every_days` is how often; a chore without one is only written down when
+    it is done, and never falls due.
+    """
+
+    __tablename__ = "colony_chore"
+    __table_args__ = (
+        CheckConstraint(
+            "every_days IS NULL OR (every_days >= 1 AND every_days <= 365)",
+            name="ck_colony_chore_every_days",
+        ),
+    )
+
+    colony_id: Mapped[int] = mapped_column(ForeignKey("colony.id"), nullable=False, index=True)
+    kind: Mapped[ColonyChoreKind] = enum_column(ColonyChoreKind, nullable=False)
+    label: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    every_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class ColonyChoreLog(SyncIdentity, Base):
+    """One time a chore was done, with what the keeper wants to say about it."""
+
+    __tablename__ = "colony_chore_log"
+
+    chore_id: Mapped[int] = mapped_column(ForeignKey("colony_chore.id"), nullable=False, index=True)
+    done_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False, index=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    user: Mapped[str | None] = mapped_column(String(128), nullable=True)
 
 
 class Litter(SyncIdentity, Base):

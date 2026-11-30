@@ -13,6 +13,7 @@ from starlette.routing import NoMatchFound
 from app import __version__, badges, catalogue_source
 from app.enums import (
     PLANT_GROUPS,
+    ColonyChoreKind,
     ColonyKind,
     DocumentKind,
     FoodGroup,
@@ -44,6 +45,7 @@ from app.labels import (
     care_section_label,
     circuit_kind_label,
     cites_label,
+    colony_chore_label,
     colony_kind_label,
     compartment_kind_label,
     diet_role_label,
@@ -197,6 +199,8 @@ def build_templates() -> Jinja2Templates:
         expense_category_label=expense_category_label,
         colony_kind_label=colony_kind_label,
         stock_reason_label=stock_reason_label,
+        colony_chore_label=colony_chore_label,
+        colony_chore_kinds=list(ColonyChoreKind),
         colony_kinds=list(ColonyKind),
         stock_reasons=list(StockReason),
         local_text=local_text,

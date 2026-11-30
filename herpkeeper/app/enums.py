@@ -514,6 +514,16 @@ class ColonyKind(StrEnum):
     CRICKET_STORAGE = "cricket_storage"
 
 
+class ColonyChoreKind(StrEnum):
+    """What is done to keep a feeder colony: the bin itself, and the animals in it."""
+
+    FEED = "feed"
+    WATER = "water"
+    CLEAN = "clean"
+    BEDDING = "bedding"
+    OTHER = "other"
+
+
 class SubstrateRating(StrEnum):
     """What a substrate is to a species it lies under.
 

@@ -20,6 +20,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
+from app import colony_care as care
+from app import events as event_service
 from app import feeder_forms as forms
 from app import feeder_records as records
 from app import feeders as service
@@ -30,6 +32,8 @@ from app.i18n import N_, get_timezone, gettext, local_text, local_today
 from app.models import (
     Colony,
     ColonyBreeders,
+    ColonyChore,
+    ColonyChoreLog,
     Enclosure,
     FeederItem,
     FeederSpecies,
@@ -47,6 +51,9 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 # last few weeks of a working colony without turning the card into a ledger.
 HISTORY: Final[int] = 40
 
+ERROR_CHORE_WHEN: Final[str] = N_(
+    "The time is not right: it cannot be in the future or more than five years back."
+)
 ERROR_SALE_COUNT: Final[str] = N_("Write how many were sold, a whole number from 1.")
 ERROR_SALE_STOCK: Final[str] = N_(
     "There are only %(count)s of this size here by the records. Correct the count first."
@@ -83,6 +90,7 @@ def _stock_context(session: Session, **extra: Any) -> dict[str, Any]:  # noqa: A
     ]
     return {
         "blocks": blocks,
+        "chores_due": care.due(session, today),
         "colonies": service.colonies(session),
         "species_by_id": {block.species.id: block.species for block in blocks},
         "batch_warnings": batch_warnings,
@@ -120,6 +128,11 @@ def _colony_context(session: Session, colony: Colony, **extra: Any) -> dict[str,
         "editable": records.editable,
         "notice": None,
         "move_targets": records.move_targets(session, colony),
+        "chores": care.states(session, colony.id, today),
+        "chore_log": care.log_of(session, colony.id),
+        "chore_names": {chore.id: chore for chore in care.chores_of(session, colony.id)},
+        "usual_chores": care.USUAL.get(colony.kind, ()),
+        "now_local": datetime.now(get_timezone()).strftime("%Y-%m-%dT%H:%M"),
     }
     if feeder.kind is FeederKind.RODENT:
         context["litters"] = service.litters_of(session, colony.id, items, today)
@@ -324,6 +337,9 @@ async def colony_card(request: Request, session: SessionDep, colony_id: int) -> 
                 "notes",
                 "moved_in",
                 "sold",
+                "chore_done",
+                "chore_saved",
+                "chore_removed",
             )
             if request.query_params.get(key)
         ),
@@ -832,3 +848,114 @@ async def count(request: Request, session: SessionDep, colony_id: int) -> Respon
         return _done(request, colony, "agreed")
     _LOGGER.info("A count of colony %s wrote a difference of %s", colony.id, movement.delta)
     return _done(request, colony, "count")
+
+
+# --- Keeping the colony: chores and when they were done -----------------------
+
+
+def _chore_of(session: Session, colony: Colony, chore_id: int) -> ColonyChore:
+    chore = session.get(ColonyChore, chore_id)
+    if chore is None or chore.colony_id != colony.id:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    return chore
+
+
+def _to_care(request: Request, colony: Colony, what: str) -> Response:
+    return _corrected(request, colony, what, "care")
+
+
+def _chore_refused(
+    request: Request, session: Session, colony: Colony, error: care.ChoreError
+) -> Response:
+    session.rollback()
+    return _refused(request, session, colony, "chore", {error.field: error.message})
+
+
+@router.post("/{colony_id}/chores", name="feeders_chore_add")
+async def chore_add(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Give a colony a chore: what is done and how often."""
+    colony = _colony_or_404(session, colony_id)
+    form = await request.form()
+    try:
+        kind = care.kind_of(form.get("kind"))
+        label = care.label_of(form.get("label"), kind)
+        every = care.every_of(form.get("every_days"))
+    except care.ChoreError as error:
+        return _chore_refused(request, session, colony, error)
+    care.add(session, colony, kind, label, every)
+    session.commit()
+    return _to_care(request, colony, "chore_saved")
+
+
+@router.post("/{colony_id}/chores/usual", name="feeders_chore_usual")
+async def chore_usual(request: Request, session: SessionDep, colony_id: int) -> Response:
+    """Give a colony the chores its kind usually has."""
+    colony = _colony_or_404(session, colony_id)
+    care.add_usual(session, colony)
+    session.commit()
+    return _to_care(request, colony, "chore_saved")
+
+
+@router.post("/{colony_id}/chores/{chore_id}/edit", name="feeders_chore_edit")
+async def chore_edit(
+    request: Request, session: SessionDep, colony_id: int, chore_id: int
+) -> Response:
+    """Change a chore's name or how often it is done."""
+    colony = _colony_or_404(session, colony_id)
+    chore = _chore_of(session, colony, chore_id)
+    form = await request.form()
+    try:
+        label = care.label_of(form.get("label"), chore.kind)
+        every = care.every_of(form.get("every_days"))
+    except care.ChoreError as error:
+        return _chore_refused(request, session, colony, error)
+    care.update(chore, label, every)
+    session.commit()
+    return _to_care(request, colony, "chore_saved")
+
+
+@router.post("/{colony_id}/chores/{chore_id}/delete", name="feeders_chore_delete")
+async def chore_delete(
+    request: Request, session: SessionDep, colony_id: int, chore_id: int
+) -> Response:
+    """Take a chore away with its log."""
+    colony = _colony_or_404(session, colony_id)
+    care.remove(session, _chore_of(session, colony, chore_id))
+    session.commit()
+    return _to_care(request, colony, "chore_removed")
+
+
+@router.post("/{colony_id}/chores/{chore_id}/done", name="feeders_chore_done")
+async def chore_done(
+    request: Request, session: SessionDep, colony_id: int, chore_id: int
+) -> Response:
+    """Write down that a chore was done, now or when the form says."""
+    colony = _colony_or_404(session, colony_id)
+    chore = _chore_of(session, colony, chore_id)
+    form = await request.form()
+    try:
+        when = event_service.moment_of(str(form.get("when") or ""))
+    except event_service.EventError:
+        session.rollback()
+        return _refused(request, session, colony, "chore", {"when": gettext(ERROR_CHORE_WHEN)})
+    care.done(session, chore, at=when, note=care.note_of(form.get("note")), user=_user(request))
+    session.commit()
+    if form.get("back") == "stock":
+        target = request.url_for("feeders_stock").path
+        return RedirectResponse(f"{target}?chore_done=1#care", status_code=HTTPStatus.SEE_OTHER)
+    return _to_care(request, colony, "chore_done")
+
+
+@router.post("/{colony_id}/chores/log/{line_id}/delete", name="feeders_chore_log_delete")
+async def chore_log_delete(
+    request: Request, session: SessionDep, colony_id: int, line_id: int
+) -> Response:
+    """Take back one time a chore was written down."""
+    colony = _colony_or_404(session, colony_id)
+    line = session.get(ColonyChoreLog, line_id)
+    if line is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    _chore_of(session, colony, line.chore_id)
+    care.remove_log(session, line)
+    session.commit()
+    return _to_care(request, colony, "chore_removed")

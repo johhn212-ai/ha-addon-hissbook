@@ -3098,3 +3098,10 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
 .ql-when { flex: 0 1 17rem; min-width: 0; }
 .ql-when > input { max-width: 100%; }
 .ql-feed .taps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Keeping a feeder colony: one row per chore, the due ones marked. */
+.chore-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.chore { display: grid; gap: 0.4rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.chore.is-due { border-color: color-mix(in srgb, var(--sand) 60%, var(--line)); }
+.chore-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem; }
+.chore-name { font-weight: 700; }

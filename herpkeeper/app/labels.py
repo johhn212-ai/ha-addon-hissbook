@@ -11,6 +11,7 @@ from app.enums import (
     Brumation,
     CircuitKind,
     CitesAppendix,
+    ColonyChoreKind,
     ColonyKind,
     CompartmentKind,
     DietRole,
@@ -403,6 +404,20 @@ _STOCK_REASON: Final[dict[StockReason, str]] = {
 def colony_kind_label(kind: ColonyKind | str) -> str:
     """Return the translated name of a kind of feeder colony."""
     return _from_value(_COLONY_KIND, ColonyKind, kind)
+
+
+_COLONY_CHORE: Final[dict[ColonyChoreKind, str]] = {
+    ColonyChoreKind.FEED: N_("Feeding the feeders"),
+    ColonyChoreKind.WATER: N_("Water or gel"),
+    ColonyChoreKind.CLEAN: N_("Cleaning out"),
+    ColonyChoreKind.BEDDING: N_("Fresh bedding"),
+    ColonyChoreKind.OTHER: N_("Something else"),
+}
+
+
+def colony_chore_label(kind: ColonyChoreKind | str) -> str:
+    """Return the translated name of what is done to a feeder colony."""
+    return _from_value(_COLONY_CHORE, ColonyChoreKind, kind)
 
 
 def stock_reason_label(reason: StockReason | str) -> str:

@@ -36,7 +36,17 @@ from typing import Final
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import feeders, health, notify, overview, plan, quarantine, upkeep, wishlist_flow
+from app import (
+    colony_care,
+    feeders,
+    health,
+    notify,
+    overview,
+    plan,
+    quarantine,
+    upkeep,
+    wishlist_flow,
+)
 from app.breeding import countdown, incubating
 from app.digits import is_whole
 from app.enums import EventType, FeederKind, ReminderKind
@@ -50,7 +60,7 @@ from app.i18n import (
     local_text,
     ngettext,
 )
-from app.labels import maintenance_kind_label
+from app.labels import colony_chore_label, maintenance_kind_label
 from app.models import Animal, Colony, Event, FeederSpecies, Reminder, SentNotice
 from app.settings import get_settings
 
@@ -87,6 +97,7 @@ class Topic(StrEnum):
     PLAN = "plan"
     WISH = "wish"
     CRICKETS = "crickets"
+    COLONY = "colony"
     CARE = "care"
     OWN = "own"
 
@@ -102,6 +113,7 @@ ORDER: Final[dict[Topic, int]] = {
     Topic.PLAN: 4,
     Topic.WISH: 4,
     Topic.CRICKETS: 5,
+    Topic.COLONY: 5,
     Topic.UPKEEP: 6,
     Topic.WEIGH: 7,
 }
@@ -419,6 +431,32 @@ def _crickets(session: Session, today: date) -> list[Notice]:
     return found
 
 
+def _colonies(session: Session, today: date) -> list[Notice]:
+    """The feeder colonies' chores that fall due today or were due before."""
+    found: list[Notice] = []
+    for colony, state in colony_care.due(session, today):
+        chore = state.chore
+        what = chore.label or colony_chore_label(chore.kind)
+        if state.late:
+            line = ngettext(
+                "%(colony)s: %(what)s, %(num)s day late",
+                "%(colony)s: %(what)s, %(num)s days late",
+                state.late,
+            ) % {"colony": colony.name, "what": what, "num": state.late}
+        else:
+            line = gettext("%(colony)s: %(what)s today") % {"colony": colony.name, "what": what}
+        found.append(
+            Notice(
+                key=f"colony:{chore.id}:{state.due_on.isoformat() if state.due_on else ''}",
+                topic=Topic.COLONY,
+                line=line,
+                route="feeders_colony",
+                params={"colony_id": colony.id},
+            )
+        )
+    return found
+
+
 def _own(session: Session, now: datetime) -> list[Notice]:
     found: list[Notice] = []
     for reminder in session.scalars(
@@ -456,6 +494,7 @@ def gather(session: Session, now: datetime | None = None) -> list[Notice]:
         *_plan(session, today),
         *_wishes(session, today),
         *_crickets(session, today),
+        *_colonies(session, today),
         *_upkeep(session, today),
         *_weighing(session, today),
     ]

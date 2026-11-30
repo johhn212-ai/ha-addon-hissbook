@@ -30,6 +30,40 @@
 </div>
 {% endif %}
 
+{# What the colonies want today, across all of them: one tap each, the same
+   as on a colony's own card. #}
+{% if request.query_params.get('chore_done') %}
+<div class="inline-error ok" role="status"><span>{% if chores_due %}{{ _("Written down.") }}{% else %}{{ _("Written down. Nothing else is due in the feeder room.") }}{% endif %}</span></div>
+{% endif %}
+{% if chores_due %}
+<section class="panel" id="care">
+  <div class="panel-head">
+    <h2>{{ _("To do in the feeder room") }}</h2>
+    <span class="muted">{% trans count=chores_due|length %}{{ count }} chore is due{% pluralize %}{{ count }} chores are due{% endtrans %}</span>
+  </div>
+  <ul class="chore-list">
+    {% for colony, state in chores_due %}
+    {% set chore = state.chore %}
+    <li class="chore is-due">
+      <div class="chore-head">
+        <a class="chore-name" href="{{ path('feeders_colony', colony_id=colony.id) }}#care">{{ colony.name }}</a>
+        <span>{{ chore.label or colony_chore_label(chore.kind) }}</span>
+        {% if state.late %}<span class="chip small warn-high">{% trans count=state.late %}{{ count }} day late{% pluralize %}{{ count }} days late{% endtrans %}</span>
+        {% else %}<span class="chip small warn-low">{{ _("today") }}</span>{% endif %}
+        {% if state.last and state.last.note %}<span class="muted small">{{ _("last %(when)s", when=format_datetime(state.last.done_at, 'short')) }} · {{ state.last.note }}</span>{% endif %}
+      </div>
+      <form class="tap-row" method="post" action="{{ path('feeders_chore_done', colony_id=colony.id, chore_id=chore.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="back" value="stock">
+        {% if chore.kind.value == 'feed' and state.last and state.last.note %}<input type="hidden" name="note" value="{{ state.last.note }}">{% endif %}
+        <button class="button" type="submit">{{ _("Done") }}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if batch_warnings %}
 <section class="panel">
   <h2>{{ _("Old batches") }}</h2>

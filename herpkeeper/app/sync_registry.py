@@ -69,6 +69,8 @@ _SYNCED: Final[tuple[str, ...]] = (
     "clutch",
     "colony",
     "colony_breeders",
+    "colony_chore",
+    "colony_chore_log",
     "compartment",
     "document",
     "egg_removal",
