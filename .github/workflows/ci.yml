@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: herpkeeper
+        working-directory: hissbook
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -28,7 +28,7 @@ jobs:
         with:
           version: "0.12.19"
           enable-cache: true
-          cache-dependency-glob: herpkeeper/uv.lock
+          cache-dependency-glob: hissbook/uv.lock
 
       - name: Install dependencies
         run: uv sync --frozen
@@ -80,10 +80,10 @@ jobs:
       - name: Build the add-on image
         uses: docker/build-push-action@v7
         with:
-          context: ./herpkeeper
+          context: ./hissbook
           load: true
           push: false
-          tags: herpkeeper:ci
+          tags: hissbook:ci
           cache-from: type=gha,scope=amd64
           cache-to: type=gha,mode=max,scope=amd64
 
@@ -93,21 +93,21 @@ jobs:
         # bridge is rightly refused. The image's own HEALTHCHECK does the same.
         run: |
           set -euo pipefail
-          docker run --detach --name herpkeeper-ci herpkeeper:ci
+          docker run --detach --name hissbook-ci hissbook:ci
           for _ in $(seq 1 30); do
-            if docker exec herpkeeper-ci python -c "import urllib.request,sys; sys.exit(0 if b'\"status\":\"ok\"' in urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=4).read() else 1)" 2>/dev/null; then
+            if docker exec hissbook-ci python -c "import urllib.request,sys; sys.exit(0 if b'\"status\":\"ok\"' in urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=4).read() else 1)" 2>/dev/null; then
               echo "health endpoint answered"
               exit 0
             fi
             sleep 2
           done
           echo "health endpoint did not answer in time" >&2
-          docker logs herpkeeper-ci >&2
+          docker logs hissbook-ci >&2
           exit 1
 
       - name: Remove the container
         if: always()
-        run: docker rm --force herpkeeper-ci || true
+        run: docker rm --force hissbook-ci || true
 
   image-aarch64:
     name: Build the aarch64 image
@@ -127,13 +127,13 @@ jobs:
       - name: Build the add-on image for linux/arm64
         uses: docker/build-push-action@v7
         with:
-          context: ./herpkeeper
+          context: ./hissbook
           platforms: linux/arm64
           load: true
           push: false
-          tags: herpkeeper:ci-arm64
+          tags: hissbook:ci-arm64
           cache-from: type=gha,scope=aarch64
           cache-to: type=gha,mode=max,scope=aarch64
 
       - name: Import the app under emulation
-        run: docker run --rm --platform linux/arm64 --entrypoint python herpkeeper:ci-arm64 -c "import app.main; print('ok')"
+        run: docker run --rm --platform linux/arm64 --entrypoint python hissbook:ci-arm64 -c "import app.main; print('ok')"

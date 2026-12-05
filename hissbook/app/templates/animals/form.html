@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% import "partials/gene_row.html" as widgets with context %}
+
+{% block title %}{% if animal %}{{ animal.uid }}{% else %}{{ _("New animal") }}{% endif %} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('animals_list') }}">{{ _("Animals") }}</a></p>
+    <h1>{% if animal %}{{ _("Edit animal") }}{% else %}{{ _("New animal") }}{% endif %}</h1>
+    {% if animal %}<p class="subtitle"><span class="uid">{{ animal.uid }}</span></p>{% endif %}
+  </div>
+</div>
+
+{% if form.errors %}
+<div class="inline-error" role="alert">
+  <span>{{ _("Nothing was saved. Check the fields marked below.") }}</span>
+</div>
+{% endif %}
+
+<form class="form" method="post"
+      action="{% if animal %}{{ path('animals_update', animal_id=animal.id) }}{% else %}{{ path('animals_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if animal %}<input type="hidden" name="version" value="{{ form.version }}">{% endif %}
+
+  <section class="panel">
+    <h2>{{ _("Basics") }}</h2>
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Species") }}</span>
+        {% if animal %}
+        <input type="hidden" name="species_id" value="{{ form.species_id }}">
+        <output class="static">
+          {% for species in species_list %}{% if species.id == form.species_id %}{{ local_text(species.name_i18n) }}{% endif %}{% endfor %}
+        </output>
+        {% else %}
+        <select class="field" name="species_id" data-species-select>
+          {% for species in species_list %}
+          <option value="{{ species.id }}" {% if species.id == form.species_id %}selected{% endif %}>
+            {{ local_text(species.name_i18n) }}
+          </option>
+          {% endfor %}
+        </select>
+        {% endif %}
+        {% if form.errors.get('species_id') %}<em class="error">{{ form.errors['species_id'] }}</em>{% endif %}
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Name") }}</span>
+        <input class="field" type="text" name="name" maxlength="64" value="{{ form.name or '' }}">
+        {% if form.errors.get('name') %}<em class="error">{{ form.errors['name'] }}</em>{% endif %}
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Sex") }}</span>
+        <select class="field" name="sex">
+          {% for sex in sexes %}
+          <option value="{{ sex.value }}" {% if sex == form.sex %}selected{% endif %}>{{ sex_label(sex) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Status") }}</span>
+        <select class="field" name="status">
+          {% for status in statuses %}
+          <option value="{{ status.value }}" {% if status == form.status %}selected{% endif %}>{{ status_label(status) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Hatch date") }}</span>
+        <input class="field" type="date" name="hatch_date" value="{{ form.hatch_date.isoformat() if form.hatch_date else '' }}">
+        {% if form.errors.get('hatch_date') %}<em class="error">{{ form.errors['hatch_date'] }}</em>{% endif %}
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("How exact is that date") }}</span>
+        <select class="field" name="hatch_precision">
+          {% for precision in precisions %}
+          <option value="{{ precision.value }}" {% if precision == form.hatch_precision %}selected{% endif %}>{{ precision_label(precision) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Came to the collection") }}</span>
+        <input class="field" type="date" name="acquired_date" value="{{ form.acquired_date.isoformat() if form.acquired_date else '' }}">
+        {% if form.errors.get('acquired_date') %}<em class="error">{{ form.errors['acquired_date'] }}</em>{% endif %}
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Origin") }}</span>
+        <select class="field" name="origin">
+          {% for origin in origins %}
+          <option value="{{ origin.value }}" {% if origin == form.origin %}selected{% endif %}>{{ origin_label(origin) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Breeder") }}</span>
+        <input class="field" type="text" name="breeder" value="{{ form.breeder or '' }}">
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Purchase price") }}</span>
+        <input class="field" type="text" inputmode="decimal" name="purchase_price"
+               value="{{ form.purchase_price if form.purchase_price is not none else '' }}">
+        {% if form.errors.get('purchase_price') %}<em class="error">{{ form.errors['purchase_price'] }}</em>{% endif %}
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Enclosure") }}</span>
+        <select class="field" name="enclosure_id">
+          <option value="">{{ _("Not assigned") }}</option>
+          {% for enclosure in enclosures %}
+          <option value="{{ enclosure.id }}" {% if enclosure.id == form.enclosure_id %}selected{% endif %}>{{ enclosure.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Sire") }}</span>
+        <select class="field" name="sire_id">
+          <option value="">{{ _("unknown") }}</option>
+          {% for parent in sires %}
+          <option value="{{ parent.id }}" {% if parent.id == form.sire_id %}selected{% endif %}>{{ parent.uid }}{% if parent.name %} · {{ parent.name }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field-row">
+        <span>{{ _("Dam") }}</span>
+        <select class="field" name="dam_id">
+          <option value="">{{ _("unknown") }}</option>
+          {% for parent in dams %}
+          <option value="{{ parent.id }}" {% if parent.id == form.dam_id %}selected{% endif %}>{{ parent.uid }}{% if parent.name %} · {{ parent.name }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <label class="field-row">
+      <span>{{ _("Notes") }}</span>
+      <textarea class="field" name="notes" rows="3">{{ form.notes or '' }}</textarea>
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Genetics") }}</h2>
+    <p class="muted">{{ _("Pick the gene and how the animal carries it. A possible het also needs a percentage.") }}
+      {% if form.species_id %}<a class="link" href="{{ path('catalogue_species_genes', species_id=form.species_id) }}" target="_blank" rel="noopener">{{ _("Every gene of the species") }}</a>{% endif %}</p>
+
+    <div class="gene-rows" data-gene-rows{% if form.species_id %} data-suggest-url="{{ path('catalogue_gene_suggest', species_id=form.species_id) }}"{% endif %}>
+      {% for entry in form.genes %}
+      {{ widgets.gene_row(loop.index0, entry.gene_id, entry.zygosity.value, entry.probability, entry.line_id, entry.line_verified) }}
+      {% endfor %}
+      {{ widgets.gene_row(form.genes|length, none, none, none, none, false) }}
+    </div>
+
+    <button class="button ghost" type="button" data-add-gene>{{ _("Add another gene") }}</button>
+  </section>
+
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+    <a class="button ghost" href="{% if animal %}{{ path('animals_detail', animal_id=animal.id) }}{% else %}{{ path('animals_list') }}{% endif %}">{{ _("Cancel") }}</a>
+  </div>
+</form>
+
+<template data-gene-template>
+  {{ widgets.gene_row('__index__', none, none, none, none, false) }}
+</template>
+
+<script src="{{ static('animals.js') }}" defer></script>
+{% endblock %}

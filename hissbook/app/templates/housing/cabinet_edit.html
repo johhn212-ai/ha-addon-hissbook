@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cabinet.label or cabinet.name }} · {{ _("Change") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a>
+    </p>
+    <h1>{{ _("Change") }}</h1>
+    <p class="subtitle uid">
+      {{ _("inside %(width)s × %(height)s mm", width=millimetres(interior.width_mm), height=millimetres(interior.height_mm)) }}
+    </p>
+  </div>
+</div>
+
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure == 'name' %}{{ _("A cabinet needs a name.") }}
+    {% elif failure == 'taken' %}{{ _("Another cabinet already has that name.") }}
+    {% elif failure == 'size' %}{{ _("A cabinet is between 100 and 10000 mm wide and between 100 and 5000 mm tall.") }}
+    {% elif failure == 'panel' %}{{ _("The panels and the plinth have to leave an inside: at most 100 mm of panel, and less than the cabinet itself.") }}
+    {% elif failure == 'plinth' %}{{ _("A plinth is at most 500 mm.") }}
+    {% elif failure == 'depth' %}{{ _("A depth is between 50 and 2000 mm.") }}
+    {% elif failure == 'outside' %}{{ _("These compartments would end up outside the cabinet: %(names)s. Move or remove them first.", names=names | join(", ")) }}
+    {% elif failure == 'kind' %}{{ _("Pick what the compartment holds.") }}
+    {% elif failure == 'place' %}{{ _("That level and column already hold a compartment.") }}
+    {% elif failure == 'target' %}{{ _("A rack compartment needs a rack that is not already in a cabinet.") }}
+    {% elif failure == 'geometry' %}{{ names | join(" ") }}
+    {% elif failure == 'occupied' %}{{ _("This compartment still holds an animal: %(names)s. Move it first.", names=names | join(", ")) }}
+    {% else %}{{ _("The change could not be saved.") }}{% endif %}
+  </span>
+</div>
+{% endif %}
+
+<form class="panel form" method="post" action="{{ path('cabinet_save', cabinet_id=cabinet.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h2>{{ _("The cabinet itself") }}</h2>
+  <p class="muted">{{ _("These are the figures every elevation is drawn from. They are the ones on the joinery drawing, in whole millimetres.") }}</p>
+  <div class="grid">
+    <label class="field-row">
+      <span>{{ _("Name of the cabinet") }}</span>
+      <input class="field" type="text" name="name" maxlength="32" required value="{{ cabinet.name }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Label") }}</span>
+      <input class="field" type="text" name="label" maxlength="64" value="{{ cabinet.label or '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Outside width in mm") }}</span>
+      <input class="field" type="number" name="width_mm" inputmode="numeric" min="100" max="10000" required value="{{ cabinet.width_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Outside height in mm") }}</span>
+      <input class="field" type="number" name="height_mm" inputmode="numeric" min="100" max="5000" required value="{{ cabinet.height_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Panel in mm") }}</span>
+      <input class="field" type="number" name="panel_mm" inputmode="numeric" min="0" max="100" required value="{{ cabinet.panel_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Plinth in mm") }}</span>
+      <input class="field" type="number" name="plinth_mm" inputmode="numeric" min="0" max="500" required value="{{ cabinet.plinth_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Depth at the front in mm") }}</span>
+      <input class="field" type="number" name="depth_front_mm" inputmode="numeric" min="50" max="2000" value="{{ cabinet.depth_front_mm or '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Depth at the back in mm") }}</span>
+      <input class="field" type="number" name="depth_back_mm" inputmode="numeric" min="50" max="2000" value="{{ cabinet.depth_back_mm or '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Where it stands") }}</span>
+      <input class="field" type="text" name="location" maxlength="128" value="{{ cabinet.location or '' }}">
+    </label>
+  </div>
+  <label class="field-row">
+    <span>{{ _("Notes") }}</span>
+    <textarea class="field" name="notes" rows="3" maxlength="2000">{{ cabinet.notes or '' }}</textarea>
+  </label>
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+    <a class="button ghost" href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ _("Back") }}</a>
+  </div>
+</form>
+
+<section class="panel">
+  <h2>{{ _("Compartments") }}</h2>
+  <p class="muted">{{ _("The origin is the inner bottom left corner and height grows upwards, the way a drawing is read: the floor of a terrarium in the middle sits at 1000 mm.") }}</p>
+  {% if compartments %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Level") }}</th>
+        <th>{{ _("What it holds") }}</th>
+        <th>{{ _("From the corner") }}</th>
+        <th>{{ _("Size") }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in compartments %}
+      <tr>
+        <td class="uid">{{ item.level }}·{{ item.column }}</td>
+        <td>
+          <span class="chip small">{{ compartment_kind_label(item.kind) }}</span>
+          {% if item.label %}{{ item.label }}{% endif %}
+        </td>
+        <td class="uid">{{ millimetres(item.x_mm) }} · {{ millimetres(item.y_mm) }} mm</td>
+        <td class="uid">{{ millimetres(item.width_mm) }} × {{ millimetres(item.height_mm) }} mm</td>
+        <td>
+          <form method="post" action="{{ path('cabinet_compartment_delete', cabinet_id=cabinet.id, compartment_id=item.id) }}"
+                onsubmit='return confirm({{ _("Remove this compartment?") | tojson }})'>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link danger" type="submit">{{ _("Remove") }}</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("Nothing is cut into this cabinet yet.") }}</p>
+  {% endif %}
+
+  <form class="grid" method="post" action="{{ path('cabinet_compartment_add', cabinet_id=cabinet.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row">
+      <span>{{ _("What it holds") }}</span>
+      <select class="field" name="kind">
+        {% for kind in kinds %}
+        <option value="{{ kind.value }}">{{ compartment_kind_label(kind) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Rack, for a rack compartment") }}</span>
+      <select class="field" name="rack_id">
+        <option value="">{{ _("None") }}</option>
+        {% for rack in free_racks %}
+        <option value="{{ rack.id }}">{{ rack.label or rack.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Label") }}</span>
+      <input class="field" type="text" name="label" maxlength="64">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Level") }}</span>
+      <input class="field" type="number" name="level" inputmode="numeric" min="1" max="40" required value="1">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Column") }}</span>
+      <input class="field" type="number" name="column" inputmode="numeric" min="1" max="40" required value="1">
+    </label>
+    <label class="field-row">
+      <span>{{ _("From the left in mm") }}</span>
+      <input class="field" type="number" name="x_mm" inputmode="numeric" min="0" required value="0">
+    </label>
+    <label class="field-row">
+      <span>{{ _("From the floor in mm") }}</span>
+      <input class="field" type="number" name="y_mm" inputmode="numeric" min="0" required value="0">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Width in mm") }}</span>
+      <input class="field" type="number" name="width_mm" inputmode="numeric" min="1" required>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Height in mm") }}</span>
+      <input class="field" type="number" name="height_mm" inputmode="numeric" min="1" required>
+    </label>
+    <button class="button ghost add" type="submit">{{ _("Add compartment") }}</button>
+  </form>
+</section>
+{% endblock %}

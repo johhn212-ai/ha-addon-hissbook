@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}{{ enclosure.name }} · {{ _("Change") }} · HissBook{% endblock %}
+
+{% macro part_fields(part=none) %}
+    <label class="field-row">
+      <span>{{ _("Kind of part") }}</span>
+      <select class="field" name="kind">
+        {% for kind in part_kinds %}
+        <option value="{{ kind.value }}"{% if part and part.kind == kind %} selected{% endif %}>{{ maintenance_kind_label(kind) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Which substrate, for a substrate") }}</span>
+      <select class="field" name="substrate_id">
+        <option value="">—</option>
+        {% for choice in substrate_choices %}
+        <option value="{{ choice.substrate.id }}"{% if part and part.substrate_id == choice.substrate.id %} selected{% endif %}>{{ local_text(choice.substrate.name_i18n) }}{% if choice.worst %} · {{ substrate_rating_label(choice.worst)|lower }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Label") }}</span>
+      <input class="field" type="text" name="label" maxlength="64" value="{{ part.label or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Every so many days") }}</span>
+      <input class="field" type="number" name="interval_days" inputmode="numeric" min="1" max="3650" value="{{ part.interval_days or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Fitted on") }}</span>
+      <input class="field" type="date" name="installed_on" value="{{ part.installed_on.isoformat() if part and part.installed_on else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Brand") }}</span>
+      <input class="field" type="text" name="brand" maxlength="64" value="{{ part.brand or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Model") }}</span>
+      <input class="field" type="text" name="model" maxlength="64" value="{{ part.model or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Power in W") }}</span>
+      <input class="field" type="number" name="power_w" inputmode="numeric" min="1" max="5000" value="{{ part.power_w or '' if part else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Warranty until") }}</span>
+      <input class="field" type="date" name="warranty_until" value="{{ part.warranty_until.isoformat() if part and part.warranty_until else '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Spares on the shelf") }}</span>
+      <input class="field" type="number" name="spare_count" inputmode="numeric" min="0" max="99" value="{{ part.spare_count if part else 0 }}">
+    </label>
+{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('housing_enclosure', enclosure_id=enclosure.id) }}">{{ enclosure.name }}</a>
+    </p>
+    <h1>{{ _("Change") }}</h1>
+    <p class="subtitle">
+      <span class="chip">{{ enclosure_kind_label(enclosure.kind) }}</span>
+      {% if rack %}<span class="muted">{{ rack.label or rack.name }}</span>{% endif %}
+    </p>
+  </div>
+</div>
+
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure == 'name' %}{{ _("A name is needed, without slashes, up to 64 characters.") }}
+    {% elif failure == 'taken' %}{{ _("Another place already has that name.") }}
+    {% elif failure == 'kind' %}{{ _("Pick what kind of place this is.") }}
+    {% elif failure == 'floor' %}{{ _("A floor is both sides in whole millimetres, between 20 and 5000, or neither.") }}
+    {% elif failure == 'floor_from_rack' %}{{ _("A box in a rack takes its floor from the column it sits in. Change the column instead.") }}
+    {% elif failure == 'role' %}{{ _("Pick what the entity measures or controls.") }}
+    {% elif failure == 'season' %}{{ _("Pick which part of the year this applies to.") }}
+    {% elif failure == 'range' %}{{ _("A range needs at least one figure, and figures are degrees or percent with at most one decimal.") }}
+    {% elif failure == 'order' %}{{ _("The lower figure of a range cannot be above the upper one.") }}
+    {% elif failure == 'entity' %}{{ _("An entity identifier looks like sensor.terarium_teplo.") }}
+    {% elif failure == 'interval' %}{{ _("An interval is between 1 and 3650 days.") }}
+    {% elif failure == 'date' %}{{ _("That date cannot be read.") }}
+    {% elif failure == 'power' %}{{ _("Power is between 1 and 5000 W.") }}
+    {% elif failure == 'spares' %}{{ _("Spares are counted from 0 to 99.") }}
+    {% elif failure == 'substrate' %}{{ _("Pick the substrate from the catalogue, or leave it empty.") }}
+    {% else %}{{ _("The change could not be saved.") }}{% endif %}
+  </span>
+</div>
+{% endif %}
+
+<form class="panel form" method="post" action="{{ path('place_save', enclosure_id=enclosure.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h2>{{ _("The place itself") }}</h2>
+  <div class="grid">
+    <label class="field-row">
+      <span>{{ _("Name of the place") }}</span>
+      <input class="field" type="text" name="name" maxlength="64" required value="{{ enclosure.name }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Kind of place") }}</span>
+      <select class="field" name="kind">
+        {% for kind in kinds %}
+        <option value="{{ kind.value }}" {% if kind == enclosure.kind %}selected{% endif %}>{{ enclosure_kind_label(kind) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Meant for") }}</span>
+      <select class="field" name="intended_for">
+        <option value="">{{ _("not said") }}</option>
+        <option value="adult" {% if enclosure.intended_for == 'adult' %}selected{% endif %}>{{ _("adults") }}</option>
+        <option value="young" {% if enclosure.intended_for == 'young' %}selected{% endif %}>{{ _("young animals") }}</option>
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Meant for species") }}</span>
+      <select class="field" name="intended_species_id">
+        <option value="">{{ _("any species") }}</option>
+        {% for species in species_list %}<option value="{{ species.id }}"{% if enclosure.intended_species_id == species.id %} selected{% endif %}>{{ local_text(species.name_i18n) }}</option>{% endfor %}
+      </select>
+    </label>
+    {% if not rack %}
+    <label class="field-row">
+      <span>{{ _("Floor width in mm") }}</span>
+      <input class="field" type="number" name="floor_width_mm" inputmode="numeric" min="20" max="5000"
+             value="{{ enclosure.floor_width_mm or '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Floor depth in mm") }}</span>
+      <input class="field" type="number" name="floor_depth_mm" inputmode="numeric" min="20" max="5000"
+             value="{{ enclosure.floor_depth_mm or '' }}">
+    </label>
+    {% endif %}
+  </div>
+  {% if rack %}
+  <p class="muted">{{ _("The floor of a box in a rack comes from the column it sits in, so it is not typed here.") }}</p>
+  {% endif %}
+  <label class="field-row">
+    <span>{{ _("Notes") }}</span>
+    <textarea class="field" name="notes" rows="3" maxlength="2000">{{ enclosure.notes or '' }}</textarea>
+  </label>
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+    <a class="button ghost" href="{{ path('housing_enclosure', enclosure_id=enclosure.id) }}">{{ _("Back") }}</a>
+  </div>
+</form>
+
+<section class="panel">
+  <h2>{{ _("Target ranges") }}</h2>
+  <p class="muted">{{ _("A range here overrides the one the species carries. Leave a figure empty to say nothing about that end.") }}</p>
+  {% if targets %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Role") }}</th>
+        <th>{{ _("Season") }}</th>
+        <th>{{ _("Day") }}</th>
+        <th>{{ _("Night") }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for target in targets %}
+      <tr>
+        <td>{{ entity_role_label(target.role) }}</td>
+        <td class="muted">{{ season_label(target.season) }}</td>
+        <td class="uid">{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
+        <td class="uid">{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
+        <td>
+          <form method="post" action="{{ path('place_target_delete', target_id=target.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link danger" type="submit">{{ _("Remove") }}</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <form class="grid" method="post" action="{{ path('place_target_save', enclosure_id=enclosure.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row">
+      <span>{{ _("Role") }}</span>
+      <select class="field" name="role">
+        {% for role in roles %}
+        <option value="{{ role.value }}">{{ entity_role_label(role) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Season") }}</span>
+      <select class="field" name="season">
+        {% for season in seasons %}
+        <option value="{{ season.value }}">{{ season_label(season) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Day from") }}</span>
+      <input class="field" type="text" name="day_min" inputmode="decimal" maxlength="6">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Day to") }}</span>
+      <input class="field" type="text" name="day_max" inputmode="decimal" maxlength="6">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Night from") }}</span>
+      <input class="field" type="text" name="night_min" inputmode="decimal" maxlength="6">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Night to") }}</span>
+      <input class="field" type="text" name="night_max" inputmode="decimal" maxlength="6">
+    </label>
+    <button class="button ghost add" type="submit">{{ _("Add range") }}</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>{{ _("Entities") }}</h2>
+  <p class="muted">{{ _("Whether an entity exists is Home Assistant's to say. One that never answers shows a dash and nothing else stops.") }}</p>
+  {% if bindings %}
+  <ul class="files">
+    {% for binding in bindings %}
+    <li>
+      <span class="file-name">
+        <span class="chip small">{{ entity_role_label(binding.role) }}</span>
+        <span class="uid">{{ binding.entity_id }}</span>
+        {% if binding.label %}<span class="muted">{{ binding.label }}</span>{% endif %}
+      </span>
+      <span class="file-side">
+        <form method="post" action="{{ path('place_binding_delete', binding_id=binding.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit">{{ _("Remove") }}</button>
+        </form>
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <form class="grid" method="post" action="{{ path('place_binding_save', enclosure_id=enclosure.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row">
+      <span>{{ _("Role") }}</span>
+      <select class="field" name="role">
+        {% for role in roles %}
+        <option value="{{ role.value }}">{{ entity_role_label(role) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Entity") }}</span>
+      <input class="field" type="text" name="entity_id" maxlength="128" required
+             placeholder="sensor.terarium_teplo">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Label") }}</span>
+      <input class="field" type="text" name="label" maxlength="64">
+    </label>
+    <button class="button ghost add" type="submit">{{ _("Attach") }}</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>{{ _("Parts fitted here") }}</h2>
+  {% if parts %}
+  <ul class="files">
+    {% for part in parts %}
+    <li>
+      <span class="file-name">
+        <span class="chip small">{{ maintenance_kind_label(part.kind) }}</span>
+        {% if part.label %}{{ part.label }}{% endif %}
+        {% set made_of = substrate_by_id.get(part.substrate_id) if part.substrate_id else none %}
+        {% if made_of %}{{ local_text(made_of.name_i18n) }}{% endif %}
+        <span class="muted">
+          {% if part.interval_days %}{{ _("every %(days)s days", days=part.interval_days) }}{% endif %}
+          {% if part.installed_on %} · {{ format_date(part.installed_on, 'medium') }}{% endif %}
+          {% if part.brand or part.model %} · {{ part.brand or '' }} {{ part.model or '' }}{% endif %}
+          {% if part.power_w %} · {{ part.power_w }} W{% endif %}
+        </span>
+        {% for clash in clashes.get(part.id, []) %}
+        <span class="chip small warn-high"{% if clash.note_i18n %} title="{{ local_text(clash.note_i18n) }}"{% endif %}>{{ _("Unsuitable for: %(species)s", species=local_text(clash.species.name_i18n)) }}</span>
+        {% endfor %}
+      </span>
+      <details class="more part-edit">
+        <summary>{{ _("Change") }}</summary>
+        <form class="grid" method="post" action="{{ path('place_part_update', item_id=part.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{{ part_fields(part) }}
+          <button class="button ghost" type="submit">{{ _("Save") }}</button>
+        </form>
+      </details>
+      <span class="file-side">
+        <form method="post" action="{{ path('place_part_delete', item_id=part.id) }}"
+              onsubmit='return confirm({{ _("Remove this part and everything recorded about it?") | tojson }})'>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link danger" type="submit">{{ _("Remove") }}</button>
+        </form>
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <form class="grid" method="post" action="{{ path('place_part_save', enclosure_id=enclosure.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{{ part_fields() }}
+    <button class="button ghost add" type="submit">{{ _("Add part") }}</button>
+  </form>
+</section>
+{% endblock %}

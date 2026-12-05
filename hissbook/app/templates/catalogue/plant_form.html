@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{% if plant %}{{ local_text(plant.name_i18n) }}{% else %}{{ _("Add a plant") }}{% endif %} · HissBook{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_plants') }}">{{ _("Plants") }}</a>
+  <span class="sep">›</span>
+  {% if plant %}<a href="{{ path('catalogue_plant', plant_id=plant.id) }}">{{ local_text(plant.name_i18n) }}</a>{% else %}{{ _("Add a plant") }}{% endif %}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{% if plant %}{{ local_text(plant.name_i18n) }}{% else %}{{ _("Add a plant") }}{% endif %}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("What each species makes of the plant is set on the species' card, not here.") }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post"
+      action="{% if plant %}{{ path('catalogue_plant_save', plant_id=plant.id) }}{% else %}{{ path('catalogue_plant_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Czech name") }}</span>
+        <input class="field grow" type="text" name="name_cs" maxlength="64" value="{{ form.name_cs }}">
+        {% if form.errors.get('name_cs') %}<span class="error">{{ form.errors.get('name_cs') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("English name") }}</span>
+        <input class="field grow" type="text" name="name_en" maxlength="64" value="{{ form.name_en }}">
+      </label>
+      <label class="field-row">
+        <span>{{ _("Latin name") }}</span>
+        <input class="field grow" type="text" name="latin" maxlength="96" value="{{ form.latin }}">
+        {% if form.errors.get('latin') %}<span class="error">{{ form.errors.get('latin') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Code") }}</span>
+        {% if plant and plant.source.value == 'builtin' %}
+        <span class="static uid">{{ plant.code }}</span>
+        <input type="hidden" name="code" value="{{ plant.code }}">
+        {% else %}
+        <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% endif %}
+        {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Food group") }}</span>
+        <select class="field" name="food_group">
+          {% for group in plant_groups %}
+          <option value="{{ group.value }}" {% if form.food_group == group %}selected{% endif %}>{{ food_group_label(group) }}</option>
+          {% endfor %}
+        </select>
+        {% if form.errors.get('food_group') %}<span class="error">{{ form.errors.get('food_group') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Which parts") }}</span>
+        <input class="field grow" type="text" name="parts" maxlength="200" value="{{ form.parts }}">
+      </label>
+      <label class="field-row">
+        <span>{{ _("Note") }}</span>
+        <input class="field grow" type="text" name="note" maxlength="300" value="{{ form.note }}">
+        {% if form.errors.get('note') %}<span class="error">{{ form.errors.get('note') }}</span>{% endif %}
+      </label>
+    </div>
+    <div class="form-actions">
+      <label class="chip toggle{% if form.toxic %} on{% endif %}">
+        <input type="checkbox" name="toxic" value="1" {% if form.toxic %}checked{% endif %}>
+        {{ _("Poisonous to whatever eats it") }}
+      </label>
+    </div>
+    <p class="muted">{{ _("The parts and the note are written in the language the panel is in. The other language is kept as it was.") }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Where this came from") }}</h2>
+      <span class="muted">{{ _("One source per line, written as a title, a vertical bar and a link.") }}</span>
+    </div>
+    <label class="field-row">
+      <span>{{ _("Sources") }}</span>
+      <textarea class="field grow" name="sources_text" rows="5">{{ form.sources_text }}</textarea>
+      {% if form.errors.get('sources_text') %}<span class="error">{{ form.errors.get('sources_text') }}</span>{% endif %}
+    </label>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{% if plant %}{{ path('catalogue_plant', plant_id=plant.id) }}{% else %}{{ path('catalogue_plants') }}{% endif %}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

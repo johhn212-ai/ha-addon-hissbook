@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Re-extract the source strings, merge them into every catalogue and compile them.
 # Run this after adding or changing a translatable string, then fill in the gaps
-# the merge leaves in herpkeeper/app/locales/<language>/LC_MESSAGES/messages.po.
+# the merge leaves in hissbook/app/locales/<language>/LC_MESSAGES/messages.po.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "${repo_root}/herpkeeper"
+cd "${repo_root}/hissbook"
 
 version="$(sed -nE 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' pyproject.toml | head -n1)"
 
@@ -22,9 +22,9 @@ uv run pybabel extract \
     --keywords _ \
     --keywords N_ \
     --no-location \
-    --project HerpKeeper \
+    --project HissBook \
     --version "${version}" \
-    --copyright-holder "HerpKeeper contributors" \
+    --copyright-holder "HissBook contributors" \
     --output-file app/locales/messages.pot \
     .
 

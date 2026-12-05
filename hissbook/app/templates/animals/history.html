@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% import "partials/quick_log.html" as log with context %}
+{% import "partials/weight_chart.html" as figure with context %}
+
+{% block title %}{{ animal.name or animal.uid }} · {{ _("History") }} · HissBook{% endblock %}
+
+{# What a feed is, without how many or how it went: the size of a feeder,
+   the group of food, or what was typed. #}
+{% macro food_name(entry) -%}
+  {%- set fed = entry.payload -%}
+  {%- set named = feeders_named.get(fed.get('feeder_item_id')) -%}
+  {%- if named %}{{ local_text(named.species.name_i18n) }} {{ local_text(named.item.name_i18n) }}
+  {%- elif fed.get('food_group') %}{{ food_group_label(fed.get('food_group')) }}
+  {%- elif fed.get('prey') %}{{ fed.get('prey') }}
+  {%- else %}{{ _("prey") }}{% endif -%}
+{%- endmacro %}
+
+{% macro change(value, unit) -%}
+  {%- if value is none %}<span class="muted">–</span>
+  {%- elif value > 0 %}<span class="change-up">+{{ value }} {{ unit }}</span>
+  {%- elif value < 0 %}<span class="change-down">−{{ -value }} {{ unit }}</span>
+  {%- else %}<span class="muted">0 {{ unit }}</span>{% endif -%}
+{%- endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('animals_list') }}">{{ _("Animals") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.name or animal.uid }}</a>
+    </p>
+    <h1>{{ _("History") }}</h1>
+    <p class="subtitle"><span class="uid">{{ animal.uid }}</span>{% if species %} · {{ local_text(species.name_i18n) }}{% endif %}</p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('events_timeline', animal_id=animal.id) }}">{{ _("Timeline") }}</a>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="{{ _('Parts of the history') }}">
+  <a class="subnav-link" href="?tab=feed&period={{ period }}"{% if history_tab == 'feed' %} aria-current="page"{% endif %}><span>{{ _("Feeding") }}</span><span class="count">{{ totals.feeds }}</span></a>
+  <a class="subnav-link" href="?tab=weight"{% if history_tab == 'weight' %} aria-current="page"{% endif %}><span>{{ _("Weight") }}</span><span class="count">{{ weights|length }}</span></a>
+  <a class="subnav-link" href="?tab=length"{% if history_tab == 'length' %} aria-current="page"{% endif %}><span>{{ _("Length") }}</span><span class="count">{{ length_count }}</span></a>
+  {% if not species or species.sheds %}
+  <a class="subnav-link" href="?tab=shed"{% if history_tab == 'shed' %} aria-current="page"{% endif %}><span>{{ _("Sheds") }}</span><span class="count">{{ sheds|length }}</span></a>
+  {% endif %}
+</nav>
+
+{% if history_tab == 'feed' %}
+<ul class="chips">
+  {% for choice in periods %}
+  <li><a class="chip toggle{% if choice == period %} on{% endif %}" href="?tab=feed&period={{ choice }}"{% if choice == period %} aria-current="true"{% endif %}>{% if choice == 'all' %}{{ _("all of it") }}{% elif choice == '365' %}{{ _("a year") }}{% else %}{{ _("%(days)s days", days=choice) }}{% endif %}</a></li>
+  {% endfor %}
+</ul>
+
+{% if not days %}
+<section class="panel">
+  <div class="empty">
+    <p class="empty-title">{{ _("No feed in this period.") }}</p>
+    <p class="muted">{{ _("Use the quick log on the animal's page.") }}</p>
+  </div>
+</section>
+{% else %}
+<dl class="fact-grid">
+  <div class="fact">
+    <dt>{{ _("Days fed") }}</dt>
+    <dd>{{ totals.days_fed }}</dd>
+    {% if totals.days_several %}<dd class="fact-note">{% trans count=totals.days_several %}{{ count }} of them in several parts{% pluralize %}{{ count }} of them in several parts{% endtrans %}</dd>{% endif %}
+  </div>
+  <div class="fact">
+    <dt>{{ _("Feeds") }}</dt>
+    <dd>{{ totals.feeds }}</dd>
+    {% if totals.refused %}<dd class="fact-note">{% trans count=totals.refused %}{{ count }} refused{% pluralize %}{{ count }} refused{% endtrans %}</dd>{% endif %}
+  </div>
+  {% if totals.taken_share is not none %}
+  <div class="fact">
+    <dt>{{ _("Eaten") }}</dt>
+    <dd>{{ totals.taken_share }} %</dd>
+    <dd class="fact-note">{{ _("of the feeds settled") }}</dd>
+  </div>
+  {% endif %}
+  {% if totals.mean_gap_days is not none %}
+  <div class="fact">
+    <dt>{{ _("Between meals") }}</dt>
+    <dd>{% trans count=totals.mean_gap_days|round(0, 'ceil')|int, gap=format_decimal(totals.mean_gap_days) %}{{ gap }} day{% pluralize %}{{ gap }} days{% endtrans %}</dd>
+    <dd class="fact-note">{{ _("on average") }}</dd>
+  </div>
+  {% endif %}
+</dl>
+
+<section class="panel">
+  <h2>{{ _("What it was given") }}</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">{{ _("Food") }}</th>
+          <th scope="col">{{ _("Feeds") }}</th>
+          <th scope="col">{{ _("Eaten") }}</th>
+          <th scope="col">{{ _("Refused") }}</th>
+          <th scope="col">{{ _("Pieces eaten") }}</th>
+          <th scope="col">{{ _("Last given") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for food in totals.foods %}
+        <tr>
+          <td>{{ food_name(food.sample) }}</td>
+          <td>{{ food.feeds }}</td>
+          <td>{{ food.eaten_feeds }}</td>
+          <td>{% if food.refused %}{{ food.refused }}{% else %}<span class="muted">–</span>{% endif %}</td>
+          <td>{% if food.counted %}{{ food.pieces_eaten }} <span class="muted">/ {{ food.pieces_offered }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+          <td>{{ format_day(food.last) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>{{ _("Day by day") }}</h2>
+  <ul class="feed-days">
+    {% for day in days %}
+    <li class="feed-day{% if not day.eaten %} not-eaten{% endif %}">
+      <span class="feed-day-date">{{ format_date(day.day, 'medium') }}</span>
+      <div class="feed-day-parts">
+        {% for part in day.phases %}
+        <div class="feed-part">
+          <span class="muted">{{ feed_phase_label(part.phase) }}</span>
+          <span class="feed-part-entries">
+            {% for entry in part.entries %}
+            <span class="uid when">{{ format_datetime(entry.ts, 'HH:mm') }}</span> {{ log.entry_line(entry) }}{% if entry.note %} <span class="note">{{ entry.note }}</span>{% endif %}{% if not loop.last %}<br>{% endif %}
+            {% endfor %}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% elif history_tab == 'weight' %}
+<section class="panel">
+  <h2>{{ _("Weight") }}</h2>
+  {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
+</section>
+{% if weights %}
+<section class="panel">
+  <h2>{{ _("Every weighing") }}</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">{{ _("Day") }}</th><th scope="col">{{ _("Weight") }}</th><th scope="col">{{ _("Difference") }}</th><th scope="col">{{ _("Days since the one before") }}</th></tr></thead>
+      <tbody>
+        {% for step in weights %}
+        <tr>
+          <td>{{ format_day(step.at) }}</td>
+          <td class="uid">{{ step.value }} g</td>
+          <td>{{ change(step.change, 'g') }}</td>
+          <td>{% if step.days is not none %}{{ step.days }}{% else %}<span class="muted">–</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% elif history_tab == 'length' %}
+{% if not lengths %}
+<section class="panel">
+  <div class="empty">
+    <p class="empty-title">{{ _("No length measured yet") }}</p>
+    <p class="muted">{{ _("Use the quick log on the animal's page.") }}</p>
+  </div>
+</section>
+{% endif %}
+{% for measure, line, rows in lengths %}
+<section class="panel">
+  <h2>{{ length_measure_label(measure)|capitalize }}</h2>
+  {{ figure.line_chart(line, _("Length of %(name)s over time", name=animal.name or animal.uid), 'mm', _("No length measured yet")) }}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">{{ _("Day") }}</th><th scope="col">{{ _("Length") }}</th><th scope="col">{{ _("Difference") }}</th><th scope="col">{{ _("Days since the one before") }}</th></tr></thead>
+      <tbody>
+        {% for step in rows %}
+        <tr>
+          <td>{{ format_day(step.at) }}</td>
+          <td class="uid">{{ step.value }} mm</td>
+          <td>{{ change(step.change, 'mm') }}</td>
+          <td>{% if step.days is not none %}{{ step.days }}{% else %}<span class="muted">–</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}
+
+{% elif history_tab == 'shed' %}
+<section class="panel">
+  <h2>{{ _("Sheds") }}</h2>
+  {% if sheds %}
+  <ul class="timeline full">
+    {% for entry in sheds %}
+    <li>
+      <span class="when uid">{{ format_day(entry.ts) }}</span>
+      <span class="what">{{ log.entry_line(entry) }}{% if entry.note %} <span class="note">{{ entry.note }}</span>{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("Nothing recorded yet.") }}</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

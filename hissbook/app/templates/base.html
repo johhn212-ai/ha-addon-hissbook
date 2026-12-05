@@ -1,0 +1,122 @@
+{% from "partials/icons.html" import icon %}
+{% from "partials/badge.html" import nav_badge %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="{{ look.theme }}" data-palette="{{ look.palette }}" data-density="{{ look.density }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>{% block title %}HissBook{% endblock %}</title>
+<link rel="stylesheet" href="{{ static('app.css') }}">
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'>
+<a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
+{# The menu in three groups: the daily round, the collection, the records.
+   Named so that no page's own variable can be shadowed by it: a variable set
+   here is seen by every block of every page. #}
+{% set shell_menu = [
+  [
+    ("overview", path('index'), _("Overview"), "home"),
+    ("animals", path('animals_list'), _("Animals"), "animals"),
+    ("feeders", path('feeders_stock'), _("Feeders"), "feeders"),
+    ("shop", path('shop_page'), _("Shop"), "shop"),
+    ("papers", path('papers_page'), _("Papers"), "paper"),
+    ("reminders", path('reminders_list'), _("Reminders"), "reminders"),
+    ("upkeep", path('upkeep_list'), _("Upkeep"), "upkeep"),
+  ],
+  [
+    ("housing", path('housing_list'), _("Housing"), "housing"),
+    ("breeding", path('breeding_season'), _("Breeding season"), "breeding"),
+    ("plans", path('wishlist_list'), _("Plans"), "plan"),
+    ("genetics", path('genetics_calculator'), _("Calculator"), "genetics"),
+  ],
+  [
+    ("catalogue", path('catalogue_list'), _("Catalogue"), "catalogue"),
+    ("money", path('costs_page'), _("Money"), "money"),
+    ("breeder", path('breeder_page'), _("My breeding"), "crown"),
+    ("data", path('data_page'), _("Your data"), "data"),
+    ("look", path('look_page'), _("Look"), "look"),
+  ],
+] %}
+{# How much waits behind Reminders and Upkeep; worked out once per page. #}
+{% set shell_badges = badges() if badges is defined else none %}
+<nav class="sidenav" aria-label="{{ _('Main menu') }}">
+  <a class="brand{% if brand.has_logo %} has-logo{% endif %}" href="{{ path('index') }}">
+    {% if brand.has_logo %}
+    <img class="brand-logo" src="{{ logo_url(320) }}" alt="{{ brand.name or 'HissBook' }}">
+    {% else %}
+    <img class="brand-mark brand-mark-img" src="{{ static('hissbook-mark.png') }}" alt="" width="32" height="32">
+    <span class="brand-name">{{ brand.name or 'HissBook' }}</span>
+    {% endif %}
+  </a>
+  {% for group in shell_menu %}
+  <ul class="sidenav-list">
+    {% for key, href, label, glyph in group %}
+    <li>
+      <a class="sidenav-link" href="{{ href }}" title="{{ label }}"{% if section == key %} aria-current="{{ 'page' if href == here else 'true' }}"{% endif %}>
+        {{ icon(glyph) }}<span class="sidenav-label">{{ label }}</span>
+        {% set shell_waiting = shell_badges.get(key) if shell_badges else 0 %}
+        {% if shell_waiting %}{{ nav_badge(shell_waiting) }}{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  <div class="sidenav-foot">
+    {% if user %}<span class="user" title="{{ _('Signed in as') }}">{{ user }}</span>{% endif %}
+    <span class="version">{{ version }}</span>
+  </div>
+</nav>
+<div class="page">
+  <header class="topbar">
+    {% if home_dashboard %}
+    {# Back to Home Assistant's own dashboard, on every page and on a phone too:
+       the panel is opened from a dashboard tile and has no other way out there. #}
+    <a class="icon-button ha-home" href="{{ home_dashboard }}" target="_top" data-ha-home
+       aria-label="{{ _('Back to the dashboard') }}" title="{{ _('Back to the dashboard') }}">{{ icon("dashboard") }}</a>
+    {% endif %}
+    {# Back where the keeper came from, or up to the page above this one. The
+       script decides which and shows the button; the top pages of the tab bar
+       have nothing above them and go without. #}
+    {% set shell_roots = [path('index'), path('animals_list'), path('feeders_stock'), path('menu'), path('new_entry')] %}
+    {% if here not in shell_roots %}
+    <a class="back-button" href="{{ path('index') }}" data-back hidden
+       aria-label="{{ _('Back') }}" title="{{ _('Back') }}">{{ icon("back") }}<span class="back-label">{{ _("Back") }}</span></a>
+    {% endif %}
+    <a class="brand brand-compact{% if brand.has_logo %} has-logo{% endif %}" href="{{ path('index') }}">
+      {% if brand.has_logo %}
+      <img class="brand-logo" src="{{ logo_url(160) }}" alt="{{ brand.name or 'HissBook' }}">
+      {% else %}
+      <img class="brand-mark brand-mark-img" src="{{ static('hissbook-mark.png') }}" alt="" width="32" height="32">
+      <span class="brand-name">{{ brand.name or 'HissBook' }}</span>
+      {% endif %}
+    </a>
+    <form class="find" method="get" action="{{ path('find') }}" role="search" aria-label="{{ _('Find') }}">
+      <label class="find-box">
+        {{ icon("find", 18) }}
+        <span class="sr-only">{{ _("Find") }}</span>
+        <input type="search" name="q" maxlength="80" autocomplete="off" enterkeyhint="search"
+               placeholder="{{ _('Find an animal or a place, or scan a label') }}">
+      </label>
+    </form>
+    <a class="icon-button find-link" href="{{ path('find') }}" aria-label="{{ _('Find') }}">{{ icon("find") }}</a>
+    <a class="button new-entry" href="{{ path('new_entry') }}"{% if section == "new" %} aria-current="{{ 'page' if path('new_entry') == here else 'true' }}"{% endif %}>{{ icon("new", 18) }}{{ _("New entry") }}</a>
+  </header>
+  <main id="main" class="content" tabindex="-1">
+  {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">{{ version }}</footer>
+</div>
+{# On a phone the side menu is gone and this bar stands in for it: the four
+   places a keeper goes every day, and More for the rest. #}
+<nav class="tabbar" aria-label="{{ _('Quick menu') }}">
+  <a class="tab" href="{{ path('index') }}"{% if tab == "overview" %} aria-current="{{ 'page' if path('index') == here else 'true' }}"{% endif %}>{{ icon("home", 22) }}<span>{{ _("Overview") }}</span></a>
+  <a class="tab" href="{{ path('animals_list') }}"{% if tab == "animals" %} aria-current="{{ 'page' if path('animals_list') == here else 'true' }}"{% endif %}>{{ icon("animals", 22) }}<span>{{ _("Animals") }}</span></a>
+  <a class="tab tab-new" href="{{ path('new_entry') }}"{% if tab == "new" %} aria-current="{{ 'page' if path('new_entry') == here else 'true' }}"{% endif %}><span class="tab-new-mark">{{ icon("new", 24) }}</span><span class="sr-only">{{ _("New entry") }}</span></a>
+  <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="{{ 'page' if path('feeders_stock') == here else 'true' }}"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
+  <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span>{% if shell_badges and shell_badges.total %}{{ nav_badge(shell_badges.total, dot=true) }}{% endif %}</a>
+</nav>
+<script src="{{ static('back.js') }}" defer></script>
+{% if home_dashboard %}<script src="{{ static('shell.js') }}" defer></script>{% endif %}
+</body>
+</html>

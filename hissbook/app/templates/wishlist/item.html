@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% import "wishlist/_photos.html" as gallery with context %}
+
+{% block title %}{{ item.title }} · HissBook{% endblock %}
+
+{% set tab = 'archive' if not is_open or item.kind.value == 'rejected_candidate' else {'purchase': 'animals', 'holdback': 'animals', 'pairing_idea': 'pairs', 'equipment': 'equipment'}.get(item.kind.value, 'animals') %}
+
+{% block content %}
+<div class="page-head plan-head">
+  <div>
+    <p class="crumb"><a href="{{ path('wishlist_list') }}?tab={{ tab }}">{{ _("Plans") }}</a></p>
+    <h1>{{ item.title }}</h1>
+    <p class="plan-chips">
+      <span class="chip">{{ wish_kind_label(item.kind) }}</span>
+      <span class="chip status-wish-{{ item.status.value }}">{{ wish_status_label(item.status) }}</span>
+      {% if is_open %}<span class="chip prio prio-{{ (item.priority.value if item.priority else 'want') }}">{{ wish_priority_label(item.priority) }}</span>{% endif %}
+      {% if item.season_target %}<span class="chip">{{ _("season %(season)s", season=item.season_target) }}</span>{% endif %}
+      {% if item.decide_by and is_open %}<span class="chip{% if due == 'overdue' %} warn-high{% elif due == 'soon' %} warn-low{% endif %}">{{ _("decide by %(day)s", day=format_date(item.decide_by, 'medium')) }}</span>{% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('wishlist_edit', item_id=item.id) }}">{{ _("Edit") }}</a>
+    {% if is_open and item.kind.value != 'rejected_candidate' %}
+      {% if makes_animal or costs_money %}
+      <button class="button" type="button" data-dialog="dialog-fulfil">{{ _("It came true") }}</button>
+      {% endif %}
+      <button class="button ghost" type="button" data-dialog="dialog-postpone">{{ _("Postpone") }}</button>
+      <button class="button ghost" type="button" data-dialog="dialog-close">{{ _("Close") }}</button>
+    {% elif not is_open %}
+      <form method="post" action="{{ path('wishlist_reopen', item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button ghost" type="submit">{{ _("Open again") }}</button>
+      </form>
+    {% endif %}
+    {% if not is_open or item.kind.value == 'rejected_candidate' %}
+      <button class="button ghost danger" type="button" data-dialog="dialog-delete">{{ _("Remove") }}</button>
+    {% endif %}
+  </div>
+</div>
+
+{% if saved %}<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>{% endif %}
+{% if error %}<div class="inline-error" role="alert"><span>{{ error }}</span></div>{% endif %}
+{% if done %}
+<div class="inline-error ok" role="status"><span>
+  {%- if done.startswith('postponed:') %}{{ _("Postponed to %(season)s.", season=done.split(':', 1)[1]) }}
+  {%- elif done == 'closed' %}{{ _("The plan is closed and in the archive.") }}
+  {%- elif done == 'reopened' %}{{ _("The plan is open again.") }}
+  {%- elif done == 'fulfilled' %}{{ _("Done. The plan is in the archive.") }}
+  {%- elif done == 'adopted' %}{{ _("The old entry is now an offer turned down under this plan.") }}{% endif -%}
+</span></div>
+{% endif %}
+
+{% if not is_open %}
+<section class="panel plan-outcome outcome-{{ item.status.value }}">
+  <h2>{{ wish_status_label(item.status) }}{% if item.closed_on %} <span class="muted">· {{ format_date(item.closed_on, 'medium') }}</span>{% endif %}</h2>
+  {% if item.close_reason %}<p>{{ item.close_reason }}</p>{% endif %}
+  <ul class="plain-list">
+    {% if result %}<li>{{ _("Animal") }}: <a href="{{ path('animals_detail', animal_id=result.id) }}">{{ result.uid }}{% if result.name %} {{ result.name }}{% endif %}</a></li>{% endif %}
+    {% if expense %}<li>{{ _("Expense") }}: <a href="{{ path('costs_page') }}">{{ format_decimal(expense.amount) }} {{ home_currency() }} · {{ expense_category_label(expense.category) }} · {{ format_date(expense.date, 'medium') }}</a></li>{% endif %}
+  </ul>
+</section>
+{% endif %}
+
+{% if item.kind.value == 'rejected_candidate' %}
+<section class="panel is-note">
+  <h2>{{ _("Make it an offer") }}</h2>
+  <p class="muted">{{ _("An offer passed over is an offer, not a plan. It becomes an offer turned down, with its price, reason and log – among the offers, or under the plan it was offered for – and this entry goes.") }}</p>
+  <form class="tap-row" method="post" action="{{ path('wishlist_adopt', item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Plan") }}</span>
+      <select name="target_id">
+        <option value="none">{{ _("no plan – keep it among the offers") }}</option>
+        {% for target in targets %}<option value="{{ target.id }}">{{ target.title }}{% if target.season_target %} · {{ target.season_target }}{% endif %}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="button" type="submit">{{ _("Move it") }}</button>
+  </form>
+</section>
+{% endif %}
+
+<div class="plan-layout">
+  <div class="plan-main">
+    <section class="panel" id="about">
+      <h2>{{ _("What it is") }}</h2>
+      <dl class="plan-facts">
+        {% if species %}<div><dt>{{ _("Species") }}</dt><dd>{{ local_text(species.name_i18n) }}</dd></div>{% endif %}
+        {% if item.sex %}<div><dt>{{ _("Sex") }}</dt><dd>{{ sex_label(item.sex) }}</dd></div>{% endif %}
+        <div><dt>{{ _("Season") }}</dt><dd>{{ item.season_target or '—' }}</dd></div>
+        <div><dt>{{ _("Priority") }}</dt><dd>{{ wish_priority_label(item.priority) }}</dd></div>
+        {% if item.decide_by %}<div><dt>{{ _("Decide by") }}</dt><dd>{{ format_date(item.decide_by, 'medium') }}</dd></div>{% endif %}
+        {% if item.budget_czk is not none %}<div><dt>{{ _("Budget") }}</dt><dd>{{ format_decimal(item.budget_czk) }} {{ home_currency() }}</dd></div>{% endif %}
+        {% if item.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(item.price) }} {{ item.currency or home_currency() }}</dd></div>{% endif %}
+        {% if partner %}<div><dt>{{ _("To pair with") }}</dt><dd><a href="{{ path('animals_detail', animal_id=partner.id) }}">{{ partner.uid }}{% if partner.name %} {{ partner.name }}{% endif %}</a></dd></div>{% endif %}
+        {% for pairing in pairings %}
+        <div><dt>{{ _("From the clutch of") }}</dt><dd><a href="{{ path('breeding_pairing', pairing_id=pairing.id) }}">{{ pairing.season }} · {{ pairing_animals[pairing.male_id].uid if pairing.male_id in pairing_animals else '?' }} × {{ pairing_animals[pairing.female_id].uid if pairing.female_id in pairing_animals else '?' }}</a></dd></div>
+        {% endfor %}
+      </dl>
+
+      {% if item.morph_options %}
+      <h3 class="plan-sub">{{ _("Morph options") }}</h3>
+      <p class="plan-morphs">{% for morph in item.morph_options %}<span class="chip{% if loop.first %} preferred{% endif %}">{% if loop.first %}★ {% endif %}{{ morph }}</span>{% endfor %}</p>
+      {% endif %}
+
+      {% if genes %}
+      <h3 class="plan-sub">{{ _("Genes it should carry") }}</h3>
+      <p class="plan-morphs">
+        {% for row in genes %}{% set gene = gene_by_id.get(row.gene_id) %}
+        <span class="chip">{{ zygosity_label(row.zygosity) }} {{ gene.name if gene else '?' }}{% if row.probability %} {{ row.probability }} %{% endif %}</span>
+        {% endfor %}
+      </p>
+      {% endif %}
+
+      {% if item.requirements %}
+      <h3 class="plan-sub">{{ _("Requirements") }}</h3>
+      <ul class="plan-checks">{% for line in item.requirements %}<li>{{ line }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if item.purpose %}<h3 class="plan-sub">{{ _("Purpose") }}</h3><p class="prose">{{ item.purpose }}</p>{% endif %}
+      {% if item.notes %}<h3 class="plan-sub">{{ _("About the plan") }}</h3><p class="prose">{{ item.notes }}</p>{% endif %}
+      {% if item.reason %}<h3 class="plan-sub">{{ _("Reason it was passed over, or a remark") }}</h3><p class="prose">{{ item.reason }}</p>{% endif %}
+    </section>
+
+    {% if partner and genes %}
+    <section class="panel{% if checks %} is-overdue{% endif %}" id="genetics">
+      <h2>{{ _("Genetics check with %(animal)s", animal=partner.name or partner.uid) }}</h2>
+      {% if checks %}
+      <ul class="timeline">
+        {% for share in checks %}
+        <li><span class="what"><span class="chip small warn-high">{{ issue_kind_label(share.issue.kind) }}</span> {{ share.issue.text }} <span class="muted">· {{ '%.0f' % share.percent }} % {{ _("of the clutch") }}</span></span></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">{{ _("Nothing serious is reported for this pairing: no lethal combination, defect or wobble.") }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if item.kind.value not in ('pairing_idea', 'rejected_candidate') %}
+    <section class="panel" id="offers">
+      <div class="panel-head">
+        <h2>{{ _("Offers") }} {% if offers %}<span class="count">{{ offers | length }}</span>{% endif %}</h2>
+      </div>
+      {% if offers %}
+      <ul class="offer-list">
+        {% for offer in offers %}
+        <li class="offer offer-{{ offer.status.value }}">
+          <div class="offer-main">
+            <div class="offer-title">
+              <span class="chip small offer-chip-{{ offer.status.value }}">{{ wish_offer_status_label(offer.status) }}</span>
+              <a href="{{ path('wishlist_offer', offer_id=offer.id) }}"><strong>{{ offer.title }}</strong></a>
+            </div>
+            <p class="muted small">
+              {% if offer.seller %}{{ offer.seller }}{% endif %}{% if offer.sex and offer.sex.value != 'U' %} · {{ sex_label(offer.sex) }}{% endif %}{% if offer.url %} · <a href="{{ offer.url }}" target="_blank" rel="noopener noreferrer">{{ _("the listing") }} ↗</a>{% endif %}
+            </p>
+            {% if offer.notes %}<p class="prose small">{{ offer.notes }}</p>{% endif %}
+            {% if offer.reason %}<p class="small offer-reason">{{ _("Why not:") }} {{ offer.reason }}</p>{% endif %}
+          </div>
+          <div class="offer-side">
+            {% if offer.price is not none %}<p class="offer-price">{{ format_decimal(offer.price) }} <span class="unit">{{ offer.currency or home_currency() }}</span></p>{% endif %}
+            {% if is_open %}
+            <div class="offer-actions">
+              {% if offer.status.value != 'chosen' %}
+              <form method="post" action="{{ path('wishlist_offer_action', offer_id=offer.id, action='choose') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="back" value="plan">
+                <button class="button small" type="submit">{{ _("Choose") }}</button>
+              </form>
+              {% endif %}
+              {% if offer.status.value != 'rejected' %}
+              <button class="button ghost small" type="button" data-dialog="dialog-reject-{{ offer.id }}">{{ _("Turn down") }}</button>
+              {% else %}
+              <form method="post" action="{{ path('wishlist_offer_action', offer_id=offer.id, action='reopen') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="back" value="plan">
+                <button class="button ghost small" type="submit">{{ _("Weigh again") }}</button>
+              </form>
+              {% endif %}
+              <form method="post" action="{{ path('wishlist_offer_action', offer_id=offer.id, action='unlink') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="back_item" value="{{ item.id }}">
+                <button class="button ghost small" type="submit" title="{{ _('The offer stays in Offers, only not under this plan.') }}">{{ _("Take off the plan") }}</button>
+              </form>
+            </div>
+            {% endif %}
+          </div>
+          {% if is_open and offer.status.value != 'rejected' %}
+          <dialog class="plan-dialog" id="dialog-reject-{{ offer.id }}" aria-labelledby="dialog-reject-{{ offer.id }}-title">
+            <form method="post" action="{{ path('wishlist_offer_action', offer_id=offer.id, action='reject') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="back" value="plan">
+              <h2 id="dialog-reject-{{ offer.id }}-title">{{ _("Turn down %(offer)s", offer=offer.title) }}</h2>
+              <label class="field-row"><span>{{ _("Why not, in a sentence") }}</span>
+                <textarea class="field" name="reason" rows="3" maxlength="1000" required placeholder="{{ _('too small, unproven het, seller does not answer…') }}"></textarea></label>
+              <div class="form-actions">
+                <button class="button" type="submit">{{ _("Turn down") }}</button>
+                <button class="button ghost" type="button" data-dialog-close>{{ _("Cancel") }}</button>
+              </div>
+            </form>
+          </dialog>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">{{ _("No offer under this plan. Tie one from Offers or add a new one, then choose the one to go with.") }}</p>
+      {% endif %}
+      {% if is_open and loose_offers %}
+      <form class="tap-row" method="post" action="{{ path('wishlist_offer_link', item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field">
+          <span>{{ _("Tie an offer from Offers") }}</span>
+          <select name="offer_id" required>
+            {% for loose in loose_offers %}<option value="{{ loose.id }}">{{ loose.title }}{% if loose.seller %} · {{ loose.seller }}{% endif %}{% if loose.price is not none %} · {{ format_decimal(loose.price) }} {{ loose.currency or home_currency() }}{% endif %}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="button ghost" type="submit">{{ _("Tie") }}</button>
+      </form>
+      {% endif %}
+      {% if is_open %}
+      <details class="more"{% if not offers and not loose_offers %} open{% endif %}>
+        <summary>{{ _("Add a new offer") }}</summary>
+        <form method="post" action="{{ path('wishlist_offer_add', item_id=item.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="grid">
+            <label class="field-row"><span>{{ _("What is offered") }}</span><input class="field" type="text" name="title" maxlength="200" required placeholder="{{ _('Clown het DG, female 2024, 1200 g') }}"></label>
+            <label class="field-row"><span>{{ _("Seller") }}</span><input class="field" type="text" name="seller" maxlength="120"></label>
+            <label class="field-row"><span>{{ _("Sex") }}</span>
+              <select class="field" name="sex"><option value="">—</option>{% for sex in sexes %}<option value="{{ sex.value }}"{% if item.sex == sex %} selected{% endif %}>{{ sex_label(sex) }}</option>{% endfor %}</select></label>
+            <label class="field-row"><span>{{ _("Price") }}</span><input class="field" type="text" inputmode="decimal" name="price"></label>
+            <label class="field-row"><span>{{ _("Currency") }}</span>
+              <select class="field" name="currency">{% for code in price_currencies() %}<option value="{{ code }}"{% if (item.currency or home_currency()) == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select></label>
+            <label class="field-row"><span>{{ _("Link to the listing") }}</span><input class="field" type="url" name="url" maxlength="500" placeholder="https://"></label>
+          </div>
+          <label class="field-row"><span>{{ _("Notes") }}</span><textarea class="field" name="notes" rows="2"></textarea></label>
+          <div class="form-actions"><button class="button" type="submit">{{ _("Add the offer") }}</button></div>
+        </form>
+      </details>
+      {% endif %}
+    </section>
+    {% endif %}
+    {{ gallery.panel(photos, path('wishlist_photo_add', item_id=item.id)) }}
+  </div>
+
+  <aside class="plan-side">
+    <section class="panel" id="log">
+      <h2>{{ _("Log") }}</h2>
+      <form class="plan-note-form" method="post" action="{{ path('wishlist_note_add', item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="note-kinds" role="radiogroup" aria-label="{{ _('What the line is') }}">
+          {% for kind in note_kinds %}
+          <label class="chip toggle{% if loop.first %} on{% endif %}"><input type="radio" name="kind" value="{{ kind.value }}"{% if loop.first %} checked{% endif %}> {{ wish_note_kind_label(kind) }}</label>
+          {% endfor %}
+        </div>
+        <textarea class="field" name="body" rows="3" maxlength="4000" required placeholder="{{ _('Wrote to the seller, asked for photos of the belly…') }}"></textarea>
+        <button class="button" type="submit">{{ _("Write it down") }}</button>
+      </form>
+      {% if notes %}
+      <ol class="plan-log">
+        {% for note in notes %}
+        <li class="log-{{ note.kind.value }}">
+          <div class="log-head">
+            <time datetime="{{ note.created_at.isoformat() }}">{{ format_datetime(note.created_at, 'short') }}</time>
+            {% if note.kind.value not in ('note', 'status') %}<span class="chip small log-chip-{{ note.kind.value }}">{{ wish_note_kind_label(note.kind) }}</span>{% endif %}
+            {% if note.kind.value != 'status' %}
+            <form class="log-remove" method="post" action="{{ path('wishlist_note_delete', item_id=item.id, note_id=note.id) }}"
+                  onsubmit='return confirm({{ _("Remove this line from the log?") | tojson }})'>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="link-button" type="submit" aria-label="{{ _('Remove the line') }}">×</button>
+            </form>
+            {% endif %}
+          </div>
+          <p class="log-body">{{ note.body }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="muted small">{{ _("Nothing written yet. Contacts, offers you hear of and decisions go here with the day, so the plan keeps its story.") }}</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+
+{# The confirmations. Each says what the step will do before it does it. #}
+{% if is_open and (makes_animal or costs_money) and item.kind.value != 'rejected_candidate' %}
+<dialog class="plan-dialog" id="dialog-fulfil" aria-labelledby="dialog-fulfil-title">
+  <form method="post" action="{{ path('wishlist_fulfil', item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2 id="dialog-fulfil-title">{{ _("The plan came true") }}</h2>
+    <ul class="plan-will">
+      {% if makes_animal %}
+        {% if species %}
+        <li>{{ _("A new animal is written: %(species)s, %(sex)s, %(status)s.", species=local_text(species.name_i18n), sex=sex_label(item.sex or 'U') | lower, status=status_label('holdback' if item.kind.value == 'holdback' else 'breeding') | lower) }}</li>
+        {% set chosen = offers | selectattr('status.value', 'equalto', 'chosen') | first %}
+        {% if chosen %}<li>{{ _("From the offer chosen: %(offer)s", offer=chosen.title) }}{% if chosen.seller and item.kind.value == 'purchase' %} · {{ _("seller %(seller)s as its breeder", seller=chosen.seller) }}{% endif %}</li>{% endif %}
+        {% if genes %}<li>{{ _("It carries the genes of the plan; check them on its form.") }}</li>{% endif %}
+        {% if item.kind.value == 'holdback' and pairings %}<li>{{ _("Its parents are those of the pairing %(season)s.", season=pairings[0].season) }}</li>{% endif %}
+        {% else %}
+        <li class="is-warning">{{ _("The plan needs a species before an animal can be made of it.") }}</li>
+        {% endif %}
+      {% endif %}
+      <li>{{ _("The plan is closed as come true and goes to the archive with its log.") }}</li>
+    </ul>
+    {% if costs_money %}
+    <label class="field-row"><span>{{ _("Paid, in %(currency)s", currency=home_currency()) }}</span>
+      <input class="field" type="text" inputmode="decimal" name="paid_czk" value="{{ default_paid }}" placeholder="{% if item.currency and item.currency != home_currency() and item.price %}{{ format_decimal(item.price) }} {{ item.currency }}{% endif %}"></label>
+    <p class="muted small">{{ _("With an amount, an expense is written in Money (%(category)s) and, for an animal, its purchase price. Empty writes no expense.", category=expense_category_label('animals' if item.kind.value == 'purchase' else 'equipment')) }}{% if item.currency and item.currency != home_currency() %} {{ _("The plan's price is in %(foreign)s: write what it came to in %(currency)s.", foreign=item.currency, currency=home_currency()) }}{% endif %}</p>
+    {% endif %}
+    {% if item.kind.value == 'purchase' %}
+    <label class="chip toggle on plan-quarantine"><input type="checkbox" name="quarantine" value="1" checked data-toggles="quarantine-days"> {{ _("Start its quarantine today") }}</label>
+    <label class="field-row" id="quarantine-days"><span>{{ _("Days of quarantine") }}</span>
+      <input class="field" type="number" name="quarantine_days" min="1" max="365" inputmode="numeric" value="{{ quarantine_days }}"></label>
+    {% endif %}
+    <div class="form-actions">
+      <button class="button" type="submit"{% if makes_animal and not species %} disabled{% endif %}>{% if makes_animal %}{{ _("Write the animal") }}{% else %}{{ _("Close as come true") }}{% endif %}</button>
+      <button class="button ghost" type="button" data-dialog-close>{{ _("Cancel") }}</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+
+{% if is_open and item.kind.value != 'rejected_candidate' %}
+<dialog class="plan-dialog" id="dialog-postpone" aria-labelledby="dialog-postpone-title">
+  <form method="post" action="{{ path('wishlist_postpone', item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2 id="dialog-postpone-title">{{ _("Postpone a season") }}</h2>
+    <p>{{ _("The plan moves from %(old)s to %(new)s and stays open. The log keeps the move.", old=item.season_target or '—', new=next_season) }}</p>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Postpone to %(season)s", season=next_season) }}</button>
+      <button class="button ghost" type="button" data-dialog-close>{{ _("Cancel") }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="plan-dialog" id="dialog-close" aria-labelledby="dialog-close-title">
+  <form method="post" action="{{ path('wishlist_close', item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2 id="dialog-close-title">{{ _("Close the plan") }}</h2>
+    <fieldset class="plan-outcomes">
+      <legend class="muted small">{{ _("How it ended") }}</legend>
+      <label class="outcome-option"><input type="radio" name="outcome" value="dropped" checked> <strong>{{ wish_status_label('dropped') }}</strong> <span class="muted small">{{ _("given up, bought elsewhere, no longer wanted") }}</span></label>
+      {% if not makes_animal %}
+      <label class="outcome-option"><input type="radio" name="outcome" value="done"> <strong>{{ wish_status_label('done') }}</strong> <span class="muted small">{{ _("it happened; nothing to write elsewhere") }}</span></label>
+      {% else %}
+      <p class="muted small">{{ _("An animal that came true is written with “It came true”, so that it has its record.") }}</p>
+      {% endif %}
+    </fieldset>
+    <label class="field-row"><span>{{ _("Why, in a sentence (needed when dropped)") }}</span>
+      <textarea class="field" name="reason" rows="3" maxlength="1000"{% if makes_animal %} required{% endif %}></textarea></label>
+    <p class="muted small">{{ _("A closed plan goes to the archive with its log and offers, and can be opened again.") }}</p>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Close the plan") }}</button>
+      <button class="button ghost" type="button" data-dialog-close>{{ _("Cancel") }}</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+
+{% if not is_open or item.kind.value == 'rejected_candidate' %}
+<dialog class="plan-dialog" id="dialog-delete" aria-labelledby="dialog-delete-title">
+  <form method="post" action="{{ path('wishlist_delete', item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2 id="dialog-delete-title">{{ _("Remove the plan for good?") }}</h2>
+    <p>{% trans notes=notes|length, photos=photos|length %}The plan goes with its log ({{ notes }}) and its pictures ({{ photos }}). This cannot be undone.{% endtrans %}</p>
+    {% if offers %}<p class="muted small">{{ _("Its offers stay in Offers, no longer under a plan.") }}</p>{% endif %}
+    {% if result %}<p class="muted small">{{ _("The animal %(uid)s stays; it only loses the link to this plan.", uid=result.uid) }}</p>{% endif %}
+    <div class="form-actions">
+      <button class="button danger" type="submit">{{ _("Remove for good") }}</button>
+      <button class="button ghost" type="button" data-dialog-close>{{ _("Cancel") }}</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+
+<script src="{{ static('wishlist.js') }}" defer></script>
+{% endblock %}

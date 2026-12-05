@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% import "partials/breeding.html" as breed with context %}
+{% import "partials/line_warnings.html" as lines %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
+
+{% block title %}{{ _("Pairing") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ path('breeding_season') }}">{{ _("Breeding season") }}</a></p>
+    <h1>
+      {{ male.name or male.uid if male else '—' }} × {{ female.name or female.uid if female else '—' }}
+    </h1>
+    <p class="subtitle">
+      <span class="uid">{{ pairing.season }}</span>
+      <span class="chip">{{ pairing_status_label(pairing.status) }}</span>
+    </p>
+    {% if pairing.note %}<p class="muted">{{ pairing.note }}</p>{% endif %}
+  </div>
+  <form method="post" action="{{ path('breeding_status', pairing_id=pairing.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Status") }}</span>
+      <select name="status" onchange="this.form.submit()">
+        {% for one in statuses %}
+        <option value="{{ one.value }}" {% if one == pairing.status %}selected{% endif %}>{{ pairing_status_label(one) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <noscript><button class="button ghost" type="submit">{{ _("Save") }}</button></noscript>
+  </form>
+</div>
+
+{{ breed.failure(failed) }}
+
+{{ issues_macros.parent_issues(parent_notes) }}
+{{ lines.line_warnings(line_notes) }}
+
+<div class="columns">
+  <div class="stack">
+    <section class="panel">
+      <h2>{{ _("What was seen") }}</h2>
+      {% if events %}
+      <ul class="timeline full">
+        {% for event in events %}
+        <li>
+          <span class="when uid">{{ format_date(event.ts, 'short') }}</span>
+          <span class="what">
+            <span class="chip small">{{ pairing_event_label(event.type) }}</span>
+            {% if event.note %}<span class="note">{{ event.note }}</span>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">{{ _("Nothing noted yet. An introduction, a lock, ovulation, a pre-lay shed.") }}</p>
+      {% endif %}
+
+      <form class="tap-row" method="post" action="{{ path('breeding_milestone', pairing_id=pairing.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field">
+          <span>{{ _("What happened") }}</span>
+          <select name="type">
+            {% for kind in kinds %}
+            <option value="{{ kind.value }}">{{ pairing_event_label(kind) }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">
+          <span>{{ _("On") }}</span>
+          <input type="date" name="on" value="{{ today.isoformat() }}">
+        </label>
+        <label class="field grow">
+          <span>{{ _("Note") }}</span>
+          <input type="text" name="note" maxlength="500">
+        </label>
+        <button class="button" type="submit">{{ _("Record") }}</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>{{ _("Clutches") }}</h2>
+      {% if clutches %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ _("Laid") }}</th>
+            <th>{{ _("Eggs") }}</th>
+            <th>{{ _("Hatched") }}</th>
+            <th>{{ _("Hatching") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for clutch in clutches %}
+          <tr>
+            <td><a href="{{ path('breeding_clutch_detail', clutch_id=clutch.id) }}">{{ format_date(clutch.laid_date, 'medium') }}</a></td>
+            <td class="uid">{{ clutch.eggs_fertile }} / {{ clutch.eggs_total }}{% if clutch.eggs_slug %} · {{ clutch.eggs_slug }} {{ _("slugs") }}{% endif %}</td>
+            <td class="uid">{{ clutch.hatched_count }}</td>
+            <td>{{ breed.countdown(countdowns[clutch.id]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">{{ _("No eggs recorded from this pairing.") }}</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>{{ _("Record eggs") }}</h2>
+    <form class="form" method="post" action="{{ path('breeding_clutch', pairing_id=pairing.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field">
+        <span>{{ _("Laid on") }}</span>
+        <input type="date" name="laid_date" value="{{ today.isoformat() }}" required>
+      </label>
+      <div class="grid">
+        <label class="field">
+          <span>{{ _("Eggs laid") }}</span>
+          <input type="number" name="eggs_total" min="0" max="100" inputmode="numeric" required>
+        </label>
+        <label class="field">
+          <span>{{ _("Fertile") }}</span>
+          <input type="number" name="eggs_fertile" min="0" max="100" inputmode="numeric" required>
+        </label>
+        <label class="field">
+          <span>{{ _("Slugs") }}</span>
+          <input type="number" name="eggs_slug" min="0" max="100" inputmode="numeric" value="0">
+        </label>
+      </div>
+      <label class="field">
+        <span>{{ _("Incubator") }}</span>
+        <select name="incubator_id">
+          <option value="">{{ _("Not recorded") }}</option>
+          {% for place in incubators %}
+          <option value="{{ place.id }}">{{ place.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ _("Incubation temperature") }}</span>
+        <input type="text" name="incubation_temp_c" inputmode="decimal" placeholder="31.1">
+      </label>
+      <label class="field">
+        <span>{{ _("Note") }}</span>
+        <input type="text" name="note" maxlength="500">
+      </label>
+      <button class="button" type="submit">{{ _("Record the clutch") }}</button>
+    </form>
+    <p class="muted">{{ _("The hatching window is worked out from the species.") }}</p>
+  </section>
+</div>
+
+<section class="panel" id="holdbacks">
+  <div class="panel-head">
+    <h2>{{ _("Holdbacks planned from this pairing") }}</h2>
+    <a class="link" href="{{ path('wishlist_new') }}?kind=holdback">{{ _("New plan") }}</a>
+  </div>
+  {% if holdbacks %}
+  <ul class="timeline">
+    {% for plan in holdbacks %}
+    <li><span class="what"><a href="{{ path('wishlist_item', item_id=plan.id) }}">{{ plan.title }}</a> <span class="chip small">{{ wish_status_label(plan.status) }}</span>{% if plan.purpose %} <span class="muted">· {{ plan.purpose }}</span>{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("None. A holdback plan names this pairing to show here.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

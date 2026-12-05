@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("On the menu") }} · {{ local_text(species.name_i18n) }} · HissBook{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("On the menu") }}</h1>
+    <p class="subtitle">
+      <span class="latin">{{ species.latin }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post" action="{{ path('catalogue_diet_save', species_id=species.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <p class="muted">{{ _("The feed form offers what has a verdict here and nothing else, except what is marked never. A species with nothing written down is offered everything.") }}</p>
+    {% if species.source.value == 'builtin' %}
+    <p class="muted">{{ _("A line you change becomes yours, and a new edition of the catalogue leaves it alone. A line you take off stays off.") }}</p>
+    {% endif %}
+    <p class="muted">{{ _("A note is written in the language the panel is in. The other language is kept as it was.") }}</p>
+
+    <div class="stack">
+      {% for line in form.lines %}
+      <div>
+        <h3>{{ food_group_label(line.group) }}</h3>
+        <div class="grid">
+          <label class="field-row">
+            <span>{{ _("How often") }}</span>
+            <select class="field" name="role_{{ line.group.value }}">
+              <option value="">{{ _("Not on the menu") }}</option>
+              {% for role in diet_roles %}
+              <option value="{{ role.value }}" {% if line.role == role %}selected{% endif %}>{{ diet_role_label(role) }}</option>
+              {% endfor %}
+            </select>
+            {% if form.errors.get(line.group) %}<span class="error">{{ form.errors.get(line.group) }}</span>{% endif %}
+          </label>
+          <label class="field-row">
+            <span>{{ _("Note") }}</span>
+            <input class="field grow" type="text" name="note_{{ line.group.value }}" maxlength="300" value="{{ line.note }}">
+          </label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{{ path('catalogue_species', species_id=species.id) }}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

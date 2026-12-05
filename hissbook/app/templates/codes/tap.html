@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% import "partials/quick_log.html" as log with context %}
+{% import "partials/upkeep.html" as upkeep with context %}
+
+{% block title %}{{ found.name }} · HissBook{% endblock %}
+
+{% macro feed_taps(animal) %}
+<span class="round-taps">
+  {% for kind, label, extra in [('fed', _("Fed"), {'accepted': 'true'}), ('refused', _("Refused"), {'accepted': 'false'}), ('', _("Offered"), {'pending': 'true'})] %}
+  <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="type" value="feed">
+    {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <button class="tap-small {{ kind }}" type="submit">{{ label }}</button>
+  </form>
+  {% endfor %}
+</span>
+{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">{{ _("Scanned tag") }}</p>
+    <h1>{{ found.name }}</h1>
+    {% if animal %}
+    <p class="subtitle">
+      {% if species %}{{ local_text(species.name_i18n) }}{% endif %}
+      {% if place %} · <a href="{{ path('housing_enclosure', enclosure_id=place.id) }}">{{ place.name }}</a>{% endif %}
+    </p>
+    {% elif place %}
+    <p class="subtitle">{{ enclosure_kind_label(place.kind) }}</p>
+    {% endif %}
+  </div>
+  <div class="actions">
+    {% if animal %}
+    <a class="button" href="{{ path('animals_detail', animal_id=animal.id) }}">{{ _("Open the card") }}</a>
+    {% else %}
+    <a class="button" href="{{ path('housing_enclosure', enclosure_id=place.id) }}">{{ _("Open the card") }}</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if animal %}
+<section class="panel quick">
+  {% if pending %}
+  <div class="pending-feeds">
+    <h3>{{ _("Waiting to be confirmed") }}</h3>
+    {% for entry in pending %}{{ log.confirm_feed(entry, animal) }}{% endfor %}
+  </div>
+  {% endif %}
+  <div class="taps">
+    {% for kind, label, extra in [('fed', _("Fed"), {'type': 'feed', 'accepted': 'true'}), ('refused', _("Refused"), {'type': 'feed', 'accepted': 'false'}), ('', _("Offered"), {'type': 'feed', 'pending': 'true'})] %}
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <button class="tap {{ kind }}" type="submit">{{ label }}</button>
+    </form>
+    {% endfor %}
+    {% if species is none or species.sheds %}
+    {% for label, extra in [(_("Shed"), {}), (_("Blue eyes"), {'stage': 'opaque'})] %}
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="shed">
+      {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <button class="tap" type="submit">{{ label }}</button>
+    </form>
+    {% endfor %}
+    {% endif %}
+    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="type" value="defecation">
+      <button class="tap" type="submit">{{ _("Stool") }}</button>
+    </form>
+  </div>
+  <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="type" value="weight">
+    <label class="field">
+      <span>{{ _("Weight in grams") }}</span>
+      <input type="number" name="grams" inputmode="numeric" min="1" max="20000" required>
+    </label>
+    <button class="button" type="submit">{{ _("Record") }}</button>
+  </form>
+  {% for dose in doses %}
+  <div class="confirm-feed">
+    <span class="what"><strong>{{ dose.course.row.name }}</strong>{% if dose.course.row.dose %} · {{ dose.course.row.dose }}{% endif %} <span class="muted">· {{ dose.case.title }}</span></span>
+    <form method="post" action="{{ path('health_dose_given', animal_id=animal.id, case_id=dose.case.id, medication_id=dose.course.row.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="tap-small fed" type="submit">{{ _("Given") }}</button>
+    </form>
+  </div>
+  {% endfor %}
+</section>
+{% else %}
+<section class="panel">
+  <h2>{{ _("Who lives here") }}</h2>
+  {% if residents %}
+  <ul class="timeline full">
+    {% for resident in residents %}
+    <li>
+      <span class="what">
+        <a href="{{ path('animals_detail', animal_id=resident.id) }}">{{ resident.name or resident.uid }}</a>
+        <span class="muted uid">{{ resident.uid }}</span>
+        {% if pending_by_animal[resident.id] %}<span class="chip small warn-high">{{ _("waiting to be confirmed") }}</span>{% endif %}
+      </span>
+      {{ feed_taps(resident) }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if residents | length > 1 %}
+  <p><a class="link" href="{{ path('housing_enclosure', enclosure_id=place.id) }}#feed-all">{{ _("Feed everyone") }}</a></p>
+  {% endif %}
+  {% else %}
+  <p class="muted">{{ _("Nobody lives here to be fed.") }}</p>
+  {% endif %}
+</section>
+{% if cleaning %}
+<section class="panel">
+  <h2>{{ _("Upkeep") }}</h2>
+  <ul class="upkeep">
+    {% for entry in cleaning %}
+    <li class="{% if entry.overdue %}is-overdue{% elif entry.soon %}is-soon{% endif %}">
+      <div class="upkeep-what"><span class="upkeep-name">{{ entry.item.label or maintenance_kind_label(entry.item.kind) }}</span></div>
+      <div class="upkeep-when">{{ upkeep.due_line(entry) }}</div>
+      {{ upkeep.done_form(entry, maintenance_actions, today, back=place.id) }}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Feeders") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Feeders") }}</h1>
+    <p class="subtitle">
+      {% set low = blocks | selectattr('low') | list %}
+      {% set wrong = blocks | selectattr('negative') | list %}
+      {% if wrong %}
+      <span class="reading high">{{ _("Somewhere the records count to less than nothing. Count the bin and write the difference down.") }}</span>
+      {% elif low %}
+      <span class="reading low">{% trans count=low|length %}{{ count }} species is running low{% pluralize %}{{ count }} species are running low{% endtrans %}</span>
+      {% elif colonies %}
+      <span class="muted">{{ _("Everything is above the threshold set for it.") }}</span>
+      {% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('feeders_plan') }}">{{ _("Feed plan for two weeks") }}</a>
+    <a class="button" href="{{ path('feeders_colony_new') }}">{{ _("Add a colony") }}</a>
+  </div>
+</div>
+
+{% if errors %}
+<div class="inline-error" role="alert">
+  <span>{{ errors.values() | first }}</span>
+</div>
+{% endif %}
+
+{# What the colonies want today, across all of them: one tap each, the same
+   as on a colony's own card. #}
+{% if request.query_params.get('chore_done') %}
+<div class="inline-error ok" role="status"><span>{% if chores_due %}{{ _("Written down.") }}{% else %}{{ _("Written down. Nothing else is due in the feeder room.") }}{% endif %}</span></div>
+{% endif %}
+{% if chores_due %}
+<section class="panel" id="care">
+  <div class="panel-head">
+    <h2>{{ _("To do in the feeder room") }}</h2>
+    <span class="muted">{% trans count=chores_due|length %}{{ count }} chore is due{% pluralize %}{{ count }} chores are due{% endtrans %}</span>
+  </div>
+  <ul class="chore-list">
+    {% for colony, state in chores_due %}
+    {% set chore = state.chore %}
+    <li class="chore is-due">
+      <div class="chore-head">
+        <a class="chore-name" href="{{ path('feeders_colony', colony_id=colony.id) }}#care">{{ colony.name }}</a>
+        <span>{{ chore.label or colony_chore_label(chore.kind) }}</span>
+        {% if state.late %}<span class="chip small warn-high">{% trans count=state.late %}{{ count }} day late{% pluralize %}{{ count }} days late{% endtrans %}</span>
+        {% else %}<span class="chip small warn-low">{{ _("today") }}</span>{% endif %}
+        {% if state.last and state.last.note %}<span class="muted small">{{ _("last %(when)s", when=format_datetime(state.last.done_at, 'short')) }} · {{ state.last.note }}</span>{% endif %}
+      </div>
+      <form class="tap-row" method="post" action="{{ path('feeders_chore_done', colony_id=colony.id, chore_id=chore.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="back" value="stock">
+        {% if chore.kind.value == 'feed' and state.last and state.last.note %}<input type="hidden" name="note" value="{{ state.last.note }}">{% endif %}
+        <button class="button" type="submit">{{ _("Done") }}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if batch_warnings %}
+<section class="panel">
+  <h2>{{ _("Old batches") }}</h2>
+  <ul class="timeline">
+    {% for batch in batch_warnings %}
+    <li>
+      <span class="when">{{ format_date(batch.movement.ts.date(), 'medium') }}</span>
+      <span class="what">
+        <span class="chip small warn-high">{% trans count=batch.age_days %}{{ count }} day old{% pluralize %}{{ count }} days old{% endtrans %}</span>
+        {{ local_text(batch.item.name_i18n) }} · <span class="uid">{{ batch.remaining }}</span>
+        {% if batch.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(batch.litres)) }}</span>{% endif %}
+      </span>
+      <span class="note">{{ _("Feed this batch off before the fresher ones.") }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if not blocks %}
+<p class="lead">{{ _("No colony is kept yet. Add one, and its species shows here with a bar for every size.") }}</p>
+{% endif %}
+<p class="muted">{% trans link=path('catalogue_feeders') %}Only the feeders a colony keeps are shown. All of them, with how they are kept and bred, are in the <a href="{{ link }}">catalogue of feeder animals</a>.{% endtrans %}</p>
+
+{# One card per species: a bar per size on the species' own scale, the mark
+   on each bar where the keeper wants to be warned, and the thresholds
+   themselves folded away until they need changing. #}
+<div class="stock-grid">
+{% for block in blocks %}
+{% set scale = block.scale %}
+<section class="panel stock-card">
+  <div class="panel-head">
+    <h2>{{ local_text(block.species.name_i18n) }}</h2>
+    <span class="muted">{{ _("In stock") }}: <span class="uid">{{ block.total }}</span></span>
+  </div>
+  {% if block.species.latin %}<p class="muted latin stock-latin">{{ block.species.latin }}</p>{% endif %}
+  {% if block.sizes %}
+  <ul class="stock-levels">
+    {% for size in block.sizes %}
+    <li class="stock-level{% if size.negative %} is-negative{% elif size.low %} is-low{% endif %}">
+      <span class="stock-name">
+        {{ local_text(size.item.name_i18n) }}
+        {% if size.item.age_from_days is not none %}
+        <span class="muted">
+          {% if size.item.age_to_days is not none %}
+          {{ _("%(low)s to %(high)s days old", low=size.item.age_from_days, high=size.item.age_to_days) }}
+          {% else %}
+          {{ _("%(low)s days old and older", low=size.item.age_from_days) }}
+          {% endif %}
+        </span>
+        {% endif %}
+      </span>
+      <span class="stock-count">
+        <span class="uid {% if size.negative %}reading high{% elif size.low %}reading low{% endif %}">{{ size.quantity }}</span>
+        {% if size.litres is not none %}<span class="muted">{{ _("≈ %(count)s l", count=format_decimal(size.litres)) }}</span>{% endif %}
+        {% if size.negative %}
+        <span class="chip small warn-high">{{ _("Less than nothing") }}</span>
+        {% elif size.low %}
+        <span class="chip small warn-low">{{ _("Running low") }}</span>
+        {% elif size.covered %}
+        <span class="chip small" title="{{ _('Under the threshold, but the mix holds enough to make it up.') }}">{{ _("Covered by the mix") }}</span>
+        {% endif %}
+      </span>
+      <span class="level" style="--fill: {{ size.share(scale) }}; --mark: {{ size.mark(scale) }}" aria-hidden="true">
+        <span class="level-fill"></span>
+        {% if size.item.min_stock %}<span class="level-mark"></span>{% endif %}
+      </span>
+      {% if size.item.min_stock %}<span class="stock-threshold muted">{{ _("Warn below") }} {{ size.item.min_stock }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <details class="more">
+    <summary>{{ _("Change when to warn") }}</summary>
+    {% for size in block.sizes %}
+    <form class="tap-row" method="post" action="{{ path('feeders_threshold') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="item_id" value="{{ size.item.id }}">
+      <label class="field">
+        <span>{{ local_text(size.item.name_i18n) }} · {{ _("Warn below") }}</span>
+        <input type="number" name="min_stock" min="0" step="1" inputmode="numeric"
+               value="{{ size.item.min_stock }}">
+      </label>
+      <button class="button ghost" type="submit">{{ _("Save") }}</button>
+    </form>
+    {% endfor %}
+  </details>
+  {% if block.species.kind.value != 'rodent' %}
+  <details class="more">
+    <summary>{{ _("Pieces in a litre") }}</summary>
+    <p class="muted">{{ _("Roughly how many of each size fill a litre, so a purchase or a count can be entered in litres. Correct it to your supplier's litre.") }}</p>
+    {% for size in block.sizes %}
+    <form class="tap-row" method="post" action="{{ path('feeders_per_litre') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="item_id" value="{{ size.item.id }}">
+      <label class="field">
+        <span>{{ local_text(size.item.name_i18n) }} · {{ _("pieces in 1 l") }}</span>
+        <input type="number" name="per_litre" min="1" max="100000" step="1" inputmode="numeric"
+               value="{{ size.item.per_litre if size.item.per_litre is not none else '' }}">
+      </label>
+      <button class="button ghost" type="submit">{{ _("Save") }}</button>
+    </form>
+    {% endfor %}
+  </details>
+  {% endif %}
+  {% else %}
+  <p class="muted">{{ _("This species has no sizes yet.") }}</p>
+  {% endif %}
+</section>
+{% endfor %}
+</div>
+
+<section class="panel">
+  <h2>{{ _("Colonies") }}</h2>
+  {% if colonies %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Colony") }}</th>
+        <th scope="col">{{ _("What it is") }}</th>
+        <th scope="col">{{ _("Species") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for colony in colonies %}
+      <tr>
+        <td>
+          <a href="{{ path('feeders_colony', colony_id=colony.id) }}">{{ colony.name }}</a>
+          {% if not colony.active %}<span class="chip small">{{ _("Closed") }}</span>{% endif %}
+        </td>
+        <td>{{ colony_kind_label(colony.kind) }}</td>
+        <td>
+          {% set feeder = species_by_id.get(colony.species_id) %}
+          {% if feeder %}{{ local_text(feeder.name_i18n) }}{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <p class="empty-title">{{ _("No colonies yet") }}</p>
+    <p class="muted">{{ _("A colony is one breeding group, one grow-out box or one bin of bought food. The stock above is counted from what you write down against them.") }}</p>
+    <a class="button" href="{{ path('feeders_colony_new') }}">{{ _("Add a colony") }}</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

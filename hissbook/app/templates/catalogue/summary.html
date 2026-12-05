@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "partials/care_sheet.html" import facts, climate_table, diet_list, floor_block with context %}
+
+{% block title %}{{ _("Summary") }} · {{ local_text(summary.species.name_i18n) }} · HissBook{% endblock %}
+
+{% block content %}
+{% set species = summary.species %}
+<p class="crumb no-print">
+  <a href="{{ path('catalogue_list') }}">{{ _("Kept species") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+</p>
+
+<article class="summary-sheet">
+  <header class="summary-head">
+    {% if species.photo %}<img class="summary-photo" src="{{ catalogue_asset('species/' ~ species.photo.file) }}" alt="">{% endif %}
+    <div>
+      <h1>{{ local_text(species.name_i18n) }}</h1>
+      <p class="subtitle">
+        <span class="latin">{{ species.latin }}</span>
+        <span class="chip small">{{ species_group_label(species.group) }}</span>
+        {% if species.experience %}<span class="chip small">{{ experience_label(species.experience) }}</span>{% endif %}
+        {% if species.cites.value != 'none' %}<span class="chip small warn-low">{{ cites_label(species.cites) }}</span>{% endif %}
+        {% if species.eu_annex.value != 'none' %}<span class="chip small warn-low">{{ eu_annex_label(species.eu_annex) }}</span>{% endif %}
+      </p>
+    </div>
+    <div class="actions no-print">
+      <button class="button ghost" type="button" onclick="window.print()">{{ _("Print") }}</button>
+    </div>
+  </header>
+
+  {{ facts(species) }}
+
+  <div class="summary-grid">
+    {% if summary.climate %}
+    <section class="summary-block">
+      <h2>{{ _("Target warmth and humidity") }}</h2>
+      {{ climate_table(summary.climate) }}
+    </section>
+    {% endif %}
+
+    <section class="summary-block">
+      <h2>{{ _("Feeding") }}</h2>
+      <p class="summary-line">
+        {% trans count=species.feed_interval_juvenile_days %}Young: every {{ count }} day{% pluralize %}Young: every {{ count }} days{% endtrans %}
+        · {% trans count=species.feed_interval_adult_days %}grown: every {{ count }} day{% pluralize %}grown: every {{ count }} days{% endtrans %}
+      </p>
+      {% if summary.diet %}{{ diet_list(summary.diet) }}{% else %}<p class="muted">{{ _("No menu is written down yet.") }}</p>{% endif %}
+    </section>
+
+    <section class="summary-block">
+      <h2>{{ _("Supplements") }}</h2>
+      {% if summary.supplements %}
+      <ul class="summary-doses">
+        {% for line in summary.supplements %}
+        <li>
+          <strong>{{ supplement_topic_label(line.topic) }}</strong>
+          <span class="chip small advice-chip advice-{{ line.advice.value }}">{{ supplement_advice_label(line.advice) }}</span>
+          {% set often = line.adult_i18n or line.young_i18n %}
+          {% if often %}<span class="muted">{{ local_text(often) }}</span>{% endif %}
+          {% set bought = summary.products.get(line.topic, []) %}
+          {% if bought and line.advice.value != 'not_needed' %}<span class="summary-buy">{{ _("What to buy:") }} {% for product in bought %}<a href="{{ path('catalogue_product', product_id=product.id) }}">{{ local_text(product.name_i18n) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">{{ _("Nobody has written down what it is given of calcium and vitamins yet.") }}</p>
+      {% endif %}
+    </section>
+
+    <section class="summary-block">
+      <h2>{{ _("What it can be kept on") }}</h2>
+      {{ floor_block(summary.floor, species.id) }}
+    </section>
+
+    {% if summary.rules %}
+    <section class="summary-block">
+      <h2>{{ _("How much floor it wants") }}</h2>
+      <ul class="summary-doses">
+        {% for rule in summary.rules %}
+        <li>
+          <strong>{{ local_text(rule.name_i18n) }}</strong>
+          {% if rule.min_width_mm and rule.min_depth_mm %}<span class="uid">{{ millimetres(rule.min_width_mm) }} × {{ millimetres(rule.min_depth_mm) }} mm</span>{% else %}<span class="muted">{{ _("not written down") }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if species.legal_i18n %}
+    <section class="summary-block">
+      <h2>{{ _("How it is listed") }}</h2>
+      <p class="notes">{{ local_text(species.legal_i18n) }}</p>
+    </section>
+    {% endif %}
+  </div>
+
+  <footer class="summary-foot">
+    {{ _("From the HissBook catalogue, %(day)s. The card of the species has the care sheet in full and the sources of every figure.", day=format_date(today, 'long')) }}
+  </footer>
+</article>
+{% endblock %}

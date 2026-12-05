@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mix %}{{ local_text(mix.name_i18n) }}{% else %}{{ _("Add a mix") }}{% endif %} · HissBook{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_substrates') }}#mixes">{{ _("Mixes") }}</a>
+  <span class="sep">›</span>
+  {% if mix %}<a href="{{ path('catalogue_mix', mix_id=mix.id) }}">{{ local_text(mix.name_i18n) }}</a>{% else %}{{ _("Add a mix") }}{% endif %}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{% if mix %}{{ local_text(mix.name_i18n) }}{% else %}{{ _("Add a mix") }}{% endif %}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("A recipe for the floor: each component with the lowest and the highest share of the volume, and how deep the layer is.") }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post"
+      action="{% if mix %}{{ path('catalogue_mix_save', mix_id=mix.id) }}{% else %}{{ path('catalogue_mix_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="order" value="{{ form.lines | map(attribute='component.code') | join(',') }}">
+
+  <section class="panel">
+    <h2>{{ _("The mix") }}</h2>
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Czech name") }}</span>
+        <input class="field grow" type="text" name="name_cs" maxlength="64" value="{{ form.name_cs }}">
+        {% if form.errors.get('name_cs') %}<span class="error">{{ form.errors.get('name_cs') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("English name") }}</span>
+        <input class="field grow" type="text" name="name_en" maxlength="64" value="{{ form.name_en }}">
+      </label>
+      <label class="field-row">
+        <span>{{ _("Code") }}</span>
+        {% if mix and mix.source.value == 'builtin' %}
+        <span class="static uid">{{ mix.code }}</span>
+        <input type="hidden" name="code" value="{{ mix.code }}">
+        {% else %}
+        <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% endif %}
+        {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
+      </label>
+      <div class="field-row">
+        <span>{{ _("Layer depth (cm)") }}</span>
+        <span class="range-pair">
+          <input class="field narrow" type="text" inputmode="decimal" name="depth_min" maxlength="6" value="{{ form.depth_min_text }}" aria-label="{{ _('Shallowest layer (cm)') }}">
+          <span aria-hidden="true">–</span>
+          <input class="field narrow" type="text" inputmode="decimal" name="depth_max" maxlength="6" value="{{ form.depth_max_text }}" aria-label="{{ _('Deepest layer (cm)') }}">
+        </span>
+        {% if form.errors.get('depth_min') %}<span class="error">{{ form.errors.get('depth_min') }}</span>{% endif %}
+        {% if form.errors.get('depth_max') %}<span class="error">{{ form.errors.get('depth_max') }}</span>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Components") }}</h2>
+    <p class="muted">{{ _("The share of the volume each component takes, as a range. Leave both fields empty for a component that is not in the mix; for a fixed share write the same number twice. The lowest shares together must stay at or under a hundred and the highest at or above it.") }}</p>
+    {% if form.errors.get('parts') %}<p class="error">{{ form.errors.get('parts') }}</p>{% endif %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Components') }}">
+    <table class="table part-table">
+      <thead>
+        <tr>
+          <th scope="col">{{ _("Component") }}</th>
+          <th scope="col">{{ _("Lowest share (%%)") }}</th>
+          <th scope="col">{{ _("Highest share (%%)") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in form.lines %}
+        {% set code = line.component.code %}
+        <tr>
+          <th scope="row">{{ local_text(line.component.name_i18n) }}</th>
+          <td><input class="field narrow" type="text" inputmode="numeric" name="low_{{ code }}" maxlength="3" value="{{ line.low_text }}"
+                     aria-label="{{ _('Lowest share of %(name)s (%%)', name=local_text(line.component.name_i18n)) }}"></td>
+          <td>
+            <input class="field narrow" type="text" inputmode="numeric" name="high_{{ code }}" maxlength="3" value="{{ line.high_text }}"
+                   aria-label="{{ _('Highest share of %(name)s (%%)', name=local_text(line.component.name_i18n)) }}">
+            {% if line.error %}<span class="error">{{ line.error }}</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("About the mix") }}</h2>
+    <p class="muted">{{ _("The texts are written in the language the panel is in. The other language is kept as it was.") }}</p>
+    <div class="stack">
+      {% for name, label in [
+        ('suits', _("What it suits")),
+        ('prepare', _("How it is made")),
+        ('drainage', _("Drainage")),
+        ('avoid', _("Keep out of it")),
+      ] %}
+      <label class="field-row">
+        <span>{{ label }}</span>
+        <textarea class="field grow" name="{{ name }}" rows="3" maxlength="1000">{{ form.texts.get(name, '') }}</textarea>
+        {% if form.errors.get(name) %}<span class="error">{{ form.errors.get(name) }}</span>{% endif %}
+      </label>
+      {% endfor %}
+      <label class="field-row">
+        <span>{{ _("Sources") }}</span>
+        <textarea class="field grow" name="sources_text" rows="4">{{ form.sources_text }}</textarea>
+        <span class="muted small">{{ _("One per line, as: Title | https://...") }}</span>
+        {% if form.errors.get('sources_text') %}<span class="error">{{ form.errors.get('sources_text') }}</span>{% endif %}
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{% if mix %}{{ path('catalogue_mix', mix_id=mix.id) }}{% else %}{{ path('catalogue_substrates') }}#mixes{% endif %}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}
