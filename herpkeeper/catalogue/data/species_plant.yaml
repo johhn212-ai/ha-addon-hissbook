@@ -44,6 +44,8 @@ testudo_hermanni:
   verdict: moderation
 - plant: brassica_rapa_chinensis
   verdict: moderation
+- plant: brassica_rapa_pekinensis
+  verdict: moderation
 - plant: spinacia_oleracea
   verdict: never
 - plant: brassica_oleracea_capitata
@@ -172,6 +174,8 @@ testudo_graeca:
 - plant: brassica_oleracea_sabellica
   verdict: moderation
 - plant: brassica_rapa_chinensis
+  verdict: moderation
+- plant: brassica_rapa_pekinensis
   verdict: moderation
 - plant: spinacia_oleracea
   verdict: never
@@ -510,6 +514,34 @@ stigmochelys_pardalis:
 - plant: persea_americana
   verdict: never
 pogona_vitticeps:
+- plant: valerianella_locusta
+  verdict: freely
+- plant: plantago_lanceolata
+  verdict: freely
+- plant: plantago_major
+  verdict: freely
+- plant: pisum_sativum_shoots
+  verdict: freely
+- plant: cichorium_intybus_foliosum
+  verdict: moderation
+- plant: brassica_rapa_pekinensis
+  verdict: moderation
+  note:
+    en: Like every cabbage, mixed in with other greens, not every day.
+    cs: Jako každé zelí – vmíchat mezi jinou zeleninu, ne každý den.
+- plant: opuntia_spp
+  verdict: moderation
+  note:
+    en: Pads with every spine and glochid taken off.
+    cs: Články s odstraněnými trny i glochidami.
+- plant: morus_alba
+  verdict: moderation
+- plant: viola_x_wittrockiana
+  verdict: moderation
+- plant: viola_odorata
+  verdict: moderation
+- plant: coriandrum_sativum
+  verdict: sparingly
 - plant: taraxacum_officinale
   verdict: freely
 - plant: trifolium_repens

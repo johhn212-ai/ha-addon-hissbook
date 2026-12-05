@@ -190,3 +190,21 @@ def test_the_history_shows_every_part_and_the_totals(build_client: ClientFactory
     assert wrong.status_code == 200
     assert "Den po dni" in wrong.text
     assert missing.status_code == 404
+
+
+def test_a_bearded_dragon_is_offered_lambs_lettuce_and_napa_cabbage(
+    seeded_session: Session,
+) -> None:
+    from app import diet, plants
+
+    species = _species(seeded_session, "pogona_vitticeps")
+    menu = diet.menu_for(seeded_session, species)
+    offered = {plant.code for plant in plants.for_feeding(seeded_session, species, menu.groups)}
+
+    assert {
+        "valerianella_locusta",
+        "brassica_rapa_pekinensis",
+        "cichorium_intybus_foliosum",
+        "pisum_sativum_shoots",
+        "coriandrum_sativum",
+    } <= offered
