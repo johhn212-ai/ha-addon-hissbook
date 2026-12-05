@@ -4,7 +4,7 @@
 
 Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských projektů a krmných chovů.
 
-> **Stav:** ve vývoji a v každodenním provozu v soukromé instalaci. Pro všechny bude k instalaci po auditu ve fázi zveřejnění (viz [úkoly](docs/TASKS.md), fáze P).
+> **Stav:** první veřejná verze 0.1.0. Od podzimu 2026 v každodenním provozu v autorově chovu; chyby prosím hlas jako issue.
 
 ## Co umí
 
@@ -37,8 +37,10 @@ Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských pr
 
 ## Instalace
 
-Zatím ne pro všechny. Až bude repozitář veřejný: **Nastavení → Doplňky → Obchod s doplňky → ⋮ → Repozitáře** a přidat
-`https://github.com/johhn212-ai/ha-addon-herpkeeper`.
+[![Otevřít Home Assistant a přidat repozitář aplikací](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-herpkeeper)
+
+Nebo ručně: **Nastavení → Aplikace → Obchod s aplikacemi → ⋮ → Repozitáře** a přidat
+`https://github.com/johhn212-ai/ha-addon-herpkeeper`. Pak nainstalovat **HerpKeeper**, spustit a zapnout **Zobrazit v postranním panelu**. Běží na **amd64** i **aarch64** (Raspberry Pi 4/5, Home Assistant Green a Yellow). Podrobnosti v [dokumentaci](herpkeeper/DOCS.md#installation).
 
 ## Bezpečnost
 

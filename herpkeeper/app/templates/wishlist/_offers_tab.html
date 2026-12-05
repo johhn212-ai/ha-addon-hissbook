@@ -49,7 +49,7 @@
           </div>
         </div>
         <dl class="card-facts">
-          {% if offer.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(offer.price) }} {{ offer.currency or 'CZK' }}</dd></div>{% endif %}
+          {% if offer.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(offer.price) }} {{ offer.currency or home_currency() }}</dd></div>{% endif %}
           <div><dt>{{ _("Plan") }}</dt><dd>{{ row.plan.title if row.plan else _("none yet") }}</dd></div>
           <div><dt>{{ _("Written") }}</dt><dd>{{ format_day(offer.created_at, 'short') }}</dd></div>
         </dl>

@@ -40,7 +40,7 @@ def _post(client: httpx2.Client, url: str, payload: Payload) -> httpx2.Response:
 def _basic_payload(species_id: int, **overrides: str) -> Payload:
     values: Payload = {
         "species_id": str(species_id),
-        "name": "Clever",
+        "name": "Pepper",
         "sex": Sex.FEMALE.value,
         "status": AnimalStatus.BREEDING.value,
         "hatch_precision": "unknown",

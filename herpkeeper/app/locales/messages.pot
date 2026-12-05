@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HerpKeeper 0.0.115\n"
+"Project-Id-Version: HerpKeeper 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 21:19+0100\n"
+"POT-Creation-Date: 2026-12-05 21:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1564,7 +1564,7 @@ msgstr ""
 msgid "Write an amount, like 15000 or 650.50."
 msgstr ""
 
-msgid "Pick CZK or EUR."
+msgid "Pick a currency from the list."
 msgstr ""
 
 msgid "Pick an animal from the list."
@@ -1649,7 +1649,7 @@ msgid "animal %(uid)s"
 msgstr ""
 
 #, python-format
-msgid "expense %(amount)s CZK"
+msgid "expense %(amount)s %(currency)s"
 msgstr ""
 
 #, python-format
@@ -7483,7 +7483,8 @@ msgstr ""
 msgid "Money and partners"
 msgstr ""
 
-msgid "Budget in CZK"
+#, python-format
+msgid "Budget in %(currency)s"
 msgstr ""
 
 msgid "Currency"
@@ -7698,7 +7699,8 @@ msgstr ""
 msgid "The plan is closed as come true and goes to the archive with its log."
 msgstr ""
 
-msgid "Paid, in CZK"
+#, python-format
+msgid "Paid, in %(currency)s"
 msgstr ""
 
 #, python-format
@@ -7707,7 +7709,8 @@ msgid ""
 " animal, its purchase price. Empty writes no expense."
 msgstr ""
 
-msgid "The plan's price is in euros: write what it came to in crowns."
+#, python-format
+msgid "The plan's price is in %(foreign)s: write what it came to in %(currency)s."
 msgstr ""
 
 msgid "Start its quarantine today"
@@ -7890,7 +7893,7 @@ msgid "Money for the season"
 msgstr ""
 
 #, python-format
-msgid "left of %(budget)s CZK"
+msgid "left of %(budget)s %(currency)s"
 msgstr ""
 
 msgid "Share of the budget spent or planned"
@@ -7905,7 +7908,9 @@ msgstr ""
 msgid "Without a price"
 msgstr ""
 
-msgid "Euros are not converted: the rate a month from now is not known."
+msgid ""
+"Other currencies are not converted: the rate a month from now is not "
+"known."
 msgstr ""
 
 #, python-format

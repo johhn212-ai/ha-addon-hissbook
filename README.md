@@ -4,7 +4,7 @@
 
 Home Assistant add-on for keeping records of a reptile collection, breeding projects and feeder colonies.
 
-> **Status:** in active development and in daily use in a private installation. It becomes installable for everyone after the audit in the publication phase (see [task list](docs/TASKS.md), phase P).
+> **Status:** first public release, 0.1.0. In daily use in the author's collection since autumn 2026; expect rough edges and report them as issues.
 
 ## What it does
 
@@ -33,12 +33,15 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 ## Documentation
 
 - [Add-on documentation](herpkeeper/DOCS.md)
+- [Changelog](herpkeeper/CHANGELOG.md); the history of the private versions 0.0.x is in [docs/HISTORY.cs.md](docs/HISTORY.cs.md) (Czech)
 - [Specification](docs/SPEC.md) and [task list](docs/TASKS.md) (Czech, English translation planned)
 
 ## Installation
 
-Not open to everyone yet. Once the repository is public: **Settings → Add-ons → Add-on Store → ⋮ → Repositories** and add
-`https://github.com/johhn212-ai/ha-addon-herpkeeper`.
+[![Open your Home Assistant instance and show the add app repository dialog with this repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-herpkeeper)
+
+Or by hand: **Settings → Apps → App store → ⋮ → Repositories** and add
+`https://github.com/johhn212-ai/ha-addon-herpkeeper`. Then install **HerpKeeper**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](herpkeeper/DOCS.md#installation).
 
 ## Safety
 

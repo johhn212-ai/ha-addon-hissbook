@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 21:19+0100\n"
+"POT-Creation-Date: 2026-12-05 21:43+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1616,8 +1616,8 @@ msgstr "Sezóna se píše jako 2027/28."
 msgid "Write an amount, like 15000 or 650.50."
 msgstr "Napiš částku, třeba 15000 nebo 650,50."
 
-msgid "Pick CZK or EUR."
-msgstr "Vyber CZK nebo EUR."
+msgid "Pick a currency from the list."
+msgstr "Vyber měnu ze seznamu."
 
 msgid "Pick an animal from the list."
 msgstr "Vyber zvíře ze seznamu."
@@ -1701,8 +1701,8 @@ msgid "animal %(uid)s"
 msgstr "zvíře %(uid)s"
 
 #, python-format
-msgid "expense %(amount)s CZK"
-msgstr "výdaj %(amount)s Kč"
+msgid "expense %(amount)s %(currency)s"
+msgstr "výdaj %(amount)s %(currency)s"
 
 #, python-format
 msgid "quarantine %(days)s days"
@@ -7967,8 +7967,9 @@ msgstr "aspoň 1500 g, NE Cinnamon"
 msgid "Money and partners"
 msgstr "Peníze a partneři"
 
-msgid "Budget in CZK"
-msgstr "Rozpočet v Kč"
+#, python-format
+msgid "Budget in %(currency)s"
+msgstr "Rozpočet v %(currency)s"
 
 msgid "Currency"
 msgstr "Měna"
@@ -8193,8 +8194,9 @@ msgstr "Rodiče se doplní z páru %(season)s."
 msgid "The plan is closed as come true and goes to the archive with its log."
 msgstr "Plán se uzavře jako splněný a přesune se do archivu i s deníkem."
 
-msgid "Paid, in CZK"
-msgstr "Zaplaceno v Kč"
+#, python-format
+msgid "Paid, in %(currency)s"
+msgstr "Zaplaceno, v %(currency)s"
 
 #, python-format
 msgid ""
@@ -8204,8 +8206,9 @@ msgstr ""
 "S částkou se zapíše výdaj do Hospodaření (%(category)s) a u zvířete i "
 "nákupní cena. Prázdné pole žádný výdaj nezapíše."
 
-msgid "The plan's price is in euros: write what it came to in crowns."
-msgstr "Cena plánu je v eurech: napiš, kolik to dělalo v korunách."
+#, python-format
+msgid "The plan's price is in %(foreign)s: write what it came to in %(currency)s."
+msgstr "Cena plánu je v %(foreign)s: napiš, kolik to vyšlo v %(currency)s."
 
 msgid "Start its quarantine today"
 msgstr "Zahájit dnes karanténu"
@@ -8412,8 +8415,8 @@ msgid "Money for the season"
 msgstr "Peníze na sezónu"
 
 #, python-format
-msgid "left of %(budget)s CZK"
-msgstr "zbývá z %(budget)s Kč"
+msgid "left of %(budget)s %(currency)s"
+msgstr "zbývá z %(budget)s %(currency)s"
 
 msgid "Share of the budget spent or planned"
 msgstr "Podíl rozpočtu utracený nebo naplánovaný"
@@ -8427,8 +8430,10 @@ msgstr "Utraceno za plány"
 msgid "Without a price"
 msgstr "Bez ceny"
 
-msgid "Euros are not converted: the rate a month from now is not known."
-msgstr "Eura se nepřepočítávají: kurz za měsíc nikdo nezná."
+msgid ""
+"Other currencies are not converted: the rate a month from now is not "
+"known."
+msgstr "Jiné měny se nepřepočítávají: kurz za měsíc není známý."
 
 #, python-format
 msgid "Set a budget for %(season)s"

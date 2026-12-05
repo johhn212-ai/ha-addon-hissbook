@@ -7,29 +7,51 @@ on:
 permissions:
   contents: read
 
-env:
-  IMAGE: ghcr.io/johhn212-ai/amd64-addon-herpkeeper
-
 jobs:
-  build:
-    name: Build and publish the amd64 image
+  version:
+    name: Resolve the version from the tag
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
 
-      - name: Resolve the version from the tag
+      - name: Check the tag against the declared versions
         id: version
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
           bash scripts/check-version.sh "${version}"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+  build:
+    name: Build and publish the ${{ matrix.arch }} image
+    needs: version
+    runs-on: ubuntu-latest
+    # One image per architecture, named the way the Supervisor fills in
+    # {arch} in config.yaml: ghcr.io/johhn212-ai/<arch>-addon-herpkeeper.
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+          - arch: aarch64
+            platform: linux/arm64
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/johhn212-ai/${{ matrix.arch }}-addon-herpkeeper
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        if: matrix.arch != 'amd64'
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Buildx
         uses: docker/setup-buildx-action@v4
@@ -45,21 +67,25 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./herpkeeper
-          platforms: linux/amd64
+          platforms: ${{ matrix.platform }}
           push: true
           provenance: false
           sbom: false
+          cache-from: type=gha,scope=${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
           tags: |
-            ${{ env.IMAGE }}:${{ steps.version.outputs.version }}
+            ${{ env.IMAGE }}:${{ env.VERSION }}
             ${{ env.IMAGE }}:latest
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.version=${{ steps.version.outputs.version }}
+            org.opencontainers.image.version=${{ env.VERSION }}
             org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.description=HerpKeeper add-on for Home Assistant (${{ matrix.arch }})
+            org.opencontainers.image.licenses=Apache-2.0
 
   release:
     name: Release with the catalogue bundle
-    needs: build
+    needs: [version, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -67,7 +93,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TAG: ${{ github.ref_name }}
-      VERSION: ${{ needs.build.outputs.version }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7

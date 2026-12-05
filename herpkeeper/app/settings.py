@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     palette: Palette = "terarium"
     density: Density = "comfortable"
     timezone: str = ""
-    currency: str = Field(default="CZK", pattern=r"^[A-Z]{3}$")
+    currency: str = Field(default="EUR", pattern=r"^[A-Z]{3}$")
     # The name printed as the breeder on a certificate of origin. Empty prints
     # none rather than a guess from a Home Assistant user name.
     breeder_name: str = Field(default="", max_length=128)

@@ -97,6 +97,8 @@ from app.navigation import section_for, tab_for
 from app.settings import get_settings
 from app.tags import tag_url
 from app.units import millimetres, plain_span, range_label, tenths
+from app.wishlist import currencies as price_currencies
+from app.wishlist import home_currency
 
 TEMPLATES_DIR: Final[Path] = Path(__file__).parent / "templates"
 STATIC_DIR: Final[Path] = Path(__file__).parent / "static"
@@ -227,6 +229,8 @@ def build_templates() -> Jinja2Templates:
         document_kind_label=document_kind_label,
         length_measures=list(LengthMeasure),
         tag_url=tag_url,
+        home_currency=home_currency,
+        price_currencies=price_currencies,
         food_group_values=frozenset(group.value for group in FoodGroup),
         prey_states=list(PreyState),
         supplement_kinds=list(SupplementKind),

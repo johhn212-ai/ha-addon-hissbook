@@ -47,7 +47,7 @@
     <section class="panel">
       <h2>{{ _("What is offered") }}</h2>
       <dl class="plan-facts">
-        {% if offer.price is not none %}<div><dt>{{ _("Price") }}</dt><dd class="offer-price">{{ format_decimal(offer.price) }} <span class="unit">{{ offer.currency or 'CZK' }}</span></dd></div>{% endif %}
+        {% if offer.price is not none %}<div><dt>{{ _("Price") }}</dt><dd class="offer-price">{{ format_decimal(offer.price) }} <span class="unit">{{ offer.currency or home_currency() }}</span></dd></div>{% endif %}
         {% if offer.seller %}<div><dt>{{ _("Seller") }}</dt><dd>{{ offer.seller }}</dd></div>{% endif %}
         {% if species %}<div><dt>{{ _("Species") }}</dt><dd>{{ local_text(species.name_i18n) }}</dd></div>{% endif %}
         {% if offer.sex %}<div><dt>{{ _("Sex") }}</dt><dd>{{ sex_label(offer.sex) }}</dd></div>{% endif %}

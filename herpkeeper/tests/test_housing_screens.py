@@ -191,14 +191,14 @@ def _occupy_many(place_code: str, names: list[str]) -> int:
 def test_a_terrarium_lists_everyone_who_lives_in_it(build_client: ClientFactory) -> None:
     with build_client(env=ENGLISH) as client:
         _build_housing()
-        terrarium_id = _occupy_many("TA", ["Hvězdička", "Kája"])
+        terrarium_id = _occupy_many("TA", ["Jiskra", "Bára"])
 
         response = client.get(f"/housing/enclosures/{terrarium_id}")
 
     assert response.status_code == HTTPStatus.OK
     assert response.text.count('class="occupant"') == 2
-    assert "Hvězdička" in response.text
-    assert "Kája" in response.text
+    assert "Jiskra" in response.text
+    assert "Bára" in response.text
     assert "PV-9001" in response.text
     assert "PV-9002" in response.text
 
@@ -206,13 +206,13 @@ def test_a_terrarium_lists_everyone_who_lives_in_it(build_client: ClientFactory)
 def test_a_cabinet_names_everyone_in_a_terrarium(build_client: ClientFactory) -> None:
     with build_client(env=ENGLISH) as client:
         _build_housing()
-        _occupy_many("TA", ["Kulík", "Kulička"])
+        _occupy_many("TA", ["Pecka", "Pecička"])
         cabinet_id, _rack_id, _terrarium_id = _ids()
 
         response = client.get(f"/housing/cabinets/{cabinet_id}")
 
     assert response.status_code == HTTPStatus.OK
-    assert "Kulík, Kulička" in response.text
+    assert "Pecka, Pecička" in response.text
 
 
 def test_a_rack_box_names_everyone_in_it(build_client: ClientFactory) -> None:

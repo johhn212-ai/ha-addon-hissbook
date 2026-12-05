@@ -29,7 +29,7 @@
       <label class="field-row"><span>{{ _("Seller") }}</span><input class="field" type="text" name="seller" maxlength="120" value="{{ form.seller or '' }}"></label>
       <label class="field-row"><span>{{ _("Price") }}</span><input class="field" type="text" inputmode="decimal" name="price" value="{{ form.price if form.price is not none else '' }}">{{ error('price') }}</label>
       <label class="field-row"><span>{{ _("Currency") }}</span>
-        <select class="field" name="currency">{% for code in ('CZK', 'EUR') %}<option value="{{ code }}"{% if (form.currency or 'CZK') == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>{{ error('currency') }}</label>
+        <select class="field" name="currency">{% for code in price_currencies() %}<option value="{{ code }}"{% if (form.currency or home_currency()) == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>{{ error('currency') }}</label>
       <label class="field-row"><span>{{ _("Link to the listing") }}</span><input class="field" type="url" name="url" maxlength="500" placeholder="https://" value="{{ form.url or '' }}">{{ error('url') }}</label>
     </div>
     <label class="field-row"><span>{{ _("Notes") }}</span><textarea class="field" name="notes" rows="4">{{ form.notes or '' }}</textarea></label>

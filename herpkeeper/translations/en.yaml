@@ -16,7 +16,7 @@ configuration:
     description: IANA time zone, e.g. Europe/Prague. Leave empty to use the Home Assistant time zone.
   currency:
     name: Currency
-    description: ISO 4217 code used for prices and costs, e.g. CZK, EUR, USD.
+    description: Your own currency as an ISO 4217 code, e.g. EUR, CZK, USD. Costs, sales, budgets and paid prices are in it.
   breeder_name:
     name: Breeder name
     description: Your name or the name of your breeding, printed as the breeder on a certificate of origin. Empty prints none.

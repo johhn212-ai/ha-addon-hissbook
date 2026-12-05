@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2 (no floating major tag)
         with:
           version: "0.12.19"
           enable-cache: true
@@ -84,16 +84,18 @@ jobs:
           load: true
           push: false
           tags: herpkeeper:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=amd64
+          cache-to: type=gha,mode=max,scope=amd64
 
       - name: Probe the health endpoint
+        # From inside the container: the add-on answers only the Supervisor
+        # and the loopback, so a request from the runner over the Docker
+        # bridge is rightly refused. The image's own HEALTHCHECK does the same.
         run: |
           set -euo pipefail
-          docker run --detach --name herpkeeper-ci --publish 8099:8099 herpkeeper:ci
+          docker run --detach --name herpkeeper-ci herpkeeper:ci
           for _ in $(seq 1 30); do
-            if curl --fail --silent --show-error http://127.0.0.1:8099/health \
-                | grep --quiet '"status":"ok"'; then
+            if docker exec herpkeeper-ci python -c "import urllib.request,sys; sys.exit(0 if b'\"status\":\"ok\"' in urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=4).read() else 1)" 2>/dev/null; then
               echo "health endpoint answered"
               exit 0
             fi
@@ -106,3 +108,32 @@ jobs:
       - name: Remove the container
         if: always()
         run: docker rm --force herpkeeper-ci || true
+
+  image-aarch64:
+    name: Build the aarch64 image
+    # Raspberry Pi and Home Assistant Green run aarch64. Built under QEMU,
+    # without a probe: that it builds and imports is what can break here.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the add-on image for linux/arm64
+        uses: docker/build-push-action@v7
+        with:
+          context: ./herpkeeper
+          platforms: linux/arm64
+          load: true
+          push: false
+          tags: herpkeeper:ci-arm64
+          cache-from: type=gha,scope=aarch64
+          cache-to: type=gha,mode=max,scope=aarch64
+
+      - name: Import the app under emulation
+        run: docker run --rm --platform linux/arm64 --entrypoint python herpkeeper:ci-arm64 -c "import app.main; print('ok')"

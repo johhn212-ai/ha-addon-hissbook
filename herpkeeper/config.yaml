@@ -1,10 +1,11 @@
 name: HerpKeeper
-version: "0.0.115"
+version: "0.1.0"
 slug: herpkeeper
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-herpkeeper
 arch:
   - amd64
+  - aarch64
 init: false
 ingress: true
 ingress_port: 8099
@@ -29,7 +30,7 @@ options:
   palette: terarium
   density: comfortable
   timezone: ""
-  currency: CZK
+  currency: EUR
   breeder_name: ""
   media_path: /share/herpkeeper/media
   backup_path: /share/herpkeeper/backup

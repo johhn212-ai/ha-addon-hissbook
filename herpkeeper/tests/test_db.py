@@ -209,7 +209,7 @@ def test_optimistic_locking_detects_a_concurrent_change(seeded_session: Session)
             text("UPDATE animal SET version = version + 1 WHERE id = :id"), {"id": animal_id}
         )
 
-    animal.name = "Clever"
+    animal.name = "Pepper"
 
     with pytest.raises(StaleDataError):
         seeded_session.commit()

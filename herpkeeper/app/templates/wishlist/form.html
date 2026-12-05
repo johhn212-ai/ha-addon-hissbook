@@ -45,10 +45,10 @@
   <section class="panel">
     <h2>{{ _("Money and partners") }}</h2>
     <div class="grid">
-      <label class="field-row"><span>{{ _("Budget in CZK") }}</span><input class="field" type="text" inputmode="decimal" name="budget_czk" value="{{ form.budget_czk if form.budget_czk is not none else '' }}">{{ error('budget_czk') }}</label>
+      <label class="field-row"><span>{{ _("Budget in %(currency)s", currency=home_currency()) }}</span><input class="field" type="text" inputmode="decimal" name="budget_czk" value="{{ form.budget_czk if form.budget_czk is not none else '' }}">{{ error('budget_czk') }}</label>
       <label class="field-row"><span>{{ _("Price") }}</span><input class="field" type="text" inputmode="decimal" name="price" value="{{ form.price if form.price is not none else '' }}">{{ error('price') }}</label>
       <label class="field-row"><span>{{ _("Currency") }}</span>
-        <select class="field" name="currency"><option value="">—</option>{% for code in ('CZK', 'EUR') %}<option value="{{ code }}"{% if form.currency == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>{{ error('currency') }}</label>
+        <select class="field" name="currency"><option value="">—</option>{% for code in price_currencies() %}<option value="{{ code }}"{% if form.currency == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>{{ error('currency') }}</label>
       <label class="field-row"><span>{{ _("To pair with") }}</span>
         <select class="field" name="pair_with_id"><option value="">—</option>{% for animal in animals %}<option value="{{ animal.id }}"{% if form.pair_with_id == animal.id %} selected{% endif %}>{{ animal.uid }}{% if animal.name %} {{ animal.name }}{% endif %} · {{ sex_label(animal.sex) }}</option>{% endfor %}</select>{{ error('pair_with_id') }}</label>
     </div>

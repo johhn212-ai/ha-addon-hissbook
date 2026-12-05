@@ -22,7 +22,7 @@ TODAY = date(2026, 11, 29)
 def _animal(session: Session, uid: str = "PR-0800") -> Animal:
     species = session.scalar(select(Species).where(Species.code == "python_regius"))
     assert species is not None
-    animal = Animal(uid=uid, name="Kulík", species_id=species.id)
+    animal = Animal(uid=uid, name="Pecka", species_id=species.id)
     session.add(animal)
     session.flush()
     return animal
@@ -122,7 +122,7 @@ def test_a_dose_due_is_a_reminder(seeded_session: Session) -> None:
     care = [notice for notice in notices if notice.key.startswith("dose:")]
     assert len(care) == 1
     assert "Baytril 0.1 ml" in care[0].line
-    assert "Kulík" in care[0].line
+    assert "Pecka" in care[0].line
 
 
 def test_the_page_opens_medicates_and_closes_a_case(build_client: ClientFactory) -> None:

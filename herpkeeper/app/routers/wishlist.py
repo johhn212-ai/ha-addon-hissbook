@@ -370,7 +370,7 @@ async def wishlist_offer_new(request: Request, session: SessionDep) -> Response:
     form = flow.OfferForm(
         species_id=item.species_id if item else _species_from(request, session),
         sex=item.sex if item else None,
-        currency=item.currency if item and item.currency else "CZK",
+        currency=item.currency if item and item.currency else service.home_currency(),
     )
     return _templates(request).TemplateResponse(
         request=request,
