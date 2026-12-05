@@ -395,6 +395,14 @@ class PreyState(StrEnum):
     FROZEN_THAWED = "frozen_thawed"
 
 
+class FeedPhase(StrEnum):
+    """The part of the day a feed was given in, worked out from its time."""
+
+    MORNING = "morning"
+    AFTERNOON = "afternoon"
+    EVENING = "evening"
+
+
 class LengthMeasure(StrEnum):
     """Which length was measured."""
 

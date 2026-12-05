@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.115
+
+- **Krmení po částech dne**: ranní zelenina a večerní cvrčci jsou dvě krmení, každé ve svůj čas. Dlaždice *Naposledy krmeno* teď ukazuje celý den po částech – *Ráno:* zelenina, *Večer:* 8× cvrčci (i odmítnutí ze stejného dne). Část dne se bere z času krmení (ráno od 4:00, odpoledne od 12:00, večer od 17:00).
+- Formulář krmení se předvyplní posledním krmením **ze stejné části dne** – ráno zelenina, večer cvrčci.
+- **Historie zvířete** (tlačítko *Historie* na kartě, nebo ťuknutí na dlaždici *Naposledy krmeno*, *Váha*, *Délka*, *Poslední svlek*): záložky **Krmení** (30/90 dní, rok, vše – dnů s krmením, krmení a odmítnutí, podíl snědených, průměrný odstup; tabulka podle krmiva: kolikrát, snědl, odmítl, snědeno kusů z nabídnutých, naposledy; den po dni po částech dne s časy), **Váha** (graf a všechna vážení s rozdílem a dny od předchozího), **Délka** (graf a tabulka zvlášť pro celkovou délku, SVL…), **Svlékání**.
+- Nová dlaždice **Délka** na kartě zvířete (poslední měření).
+- Bez migrace.
+
 ## 0.0.114
 
 - **Doklady** (v menu): všechny doklady všech zvířat na jednom místě – nahrané doklady o původu, faktury a další, s filtrem podle druhu a hledáním podle kódu, jména nebo souboru; nahrání dokladu ke zvolenému zvířeti.

@@ -24,6 +24,7 @@ from app.enums import (
     ExpenseCategory,
     Experience,
     FeederKind,
+    FeedPhase,
     FoodGroup,
     HatchPrecision,
     LengthMeasure,
@@ -269,6 +270,12 @@ _LENGTH_MEASURE: Final[dict[LengthMeasure, str]] = {
     LengthMeasure.OTHER: N_("other length"),
 }
 
+_FEED_PHASE: Final[dict[FeedPhase, str]] = {
+    FeedPhase.MORNING: N_("Morning"),
+    FeedPhase.AFTERNOON: N_("Afternoon"),
+    FeedPhase.EVENING: N_("Evening"),
+}
+
 _SUPPLEMENT_KIND: Final[dict[SupplementKind, str]] = {
     SupplementKind.CALCIUM: N_("calcium"),
     SupplementKind.D3: N_("calcium with D3"),
@@ -299,6 +306,11 @@ def prey_state_label(state: PreyState | str) -> str:
     stands rather than taking the page down.
     """
     return _from_value(_PREY_STATE, PreyState, state)
+
+
+def feed_phase_label(phase: FeedPhase | str) -> str:
+    """Return the translated name of a part of the day."""
+    return _from_value(_FEED_PHASE, FeedPhase, phase)
 
 
 def length_measure_label(measure: LengthMeasure | str) -> str:

@@ -16,6 +16,7 @@ from app import animals as service
 from app import (
     certificate,
     diet,
+    feed_history,
     feeding,
     glance,
     health,
@@ -43,7 +44,7 @@ from app.enums import (
     Sex,
     Zygosity,
 )
-from app.events import can_undo, pending_feeds, timeline, weight_series
+from app.events import can_undo, latest, pending_feeds, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
 from app.i18n import get_timezone, gettext, local_today
@@ -377,9 +378,11 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     choices = feeding.offered(session, menu) if menu is not None else []
     preset = feeding.preset(session, animal.id, menu, choices) if menu is not None else None
     meal = feeding.last_meal(session, animal.id)
+    meal_day = feed_history.last_feed_day(session, animal.id)
     named = [
         *recent,
         *(event for event in (meal, logged, preset.last if preset else None) if event),
+        *(meal_day.entries if meal_day is not None else []),
     ]
     context = {
         "animal": animal,
@@ -388,6 +391,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "offered": choices,
         "preset": preset,
         "last_meal": meal,
+        "meal_day": meal_day,
+        "last_length": latest(session, animal.id, EventType.LENGTH),
         "plants": (
             plants.for_feeding(session, species, menu.groups)
             if species is not None and menu is not None
@@ -451,6 +456,56 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     }
     return _templates(request).TemplateResponse(
         request=request, name="animals/detail.html", context=context
+    )
+
+
+HISTORY_TABS: tuple[str, ...] = ("feed", "weight", "length", "shed")
+
+
+@router.get("/{animal_id}/history", response_class=HTMLResponse, name="animals_history")
+async def animal_history(request: Request, session: SessionDep, animal_id: int) -> Response:
+    """Show what an animal ate day by day, and its weight, length and sheds over time."""
+    animal = service.get_animal(session, animal_id)
+    if animal is None:
+        raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    species = session.get(Species, animal.species_id)
+    tab = request.query_params.get("tab", "feed")
+    if tab not in HISTORY_TABS or (tab == "shed" and species is not None and not species.sheds):
+        tab = "feed"
+    period = request.query_params.get("period", feed_history.DEFAULT_PERIOD)
+    if period not in feed_history.HISTORY_PERIODS:
+        period = feed_history.DEFAULT_PERIOD
+    days = feed_history.feed_days(session, animal.id, feed_history.since_for(period))
+    totals = feed_history.summary(days)
+    weighings = weight_series(session, animal.id)
+    lengths = feed_history.length_series(session, animal.id)
+    every_feed = [entry for day in days for entry in day.entries]
+    context = {
+        "animal": animal,
+        "species": species,
+        "history_tab": tab,
+        "period": period,
+        "periods": feed_history.HISTORY_PERIODS,
+        "days": days,
+        "totals": totals,
+        "feeders_named": diet.feeders_named(session, every_feed),
+        "put_back": feeding.put_back_ids(session, every_feed),
+        "chart": weight_chart(weighings),
+        "weights": feed_history.steps(weighings),
+        "lengths": [
+            (
+                measure,
+                weight_chart(feed_history.as_points(series)),
+                feed_history.steps(feed_history.as_points(series)),
+            )
+            for measure, series in lengths.items()
+        ],
+        "length_count": sum(len(series) for series in lengths.values()),
+        "sheds": feed_history.sheds(session, animal.id) if species is None or species.sheds else [],
+        "feed_today": local_today(),
+    }
+    return _templates(request).TemplateResponse(
+        request=request, name="animals/history.html", context=context
     )
 
 
