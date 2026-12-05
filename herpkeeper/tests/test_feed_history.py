@@ -208,3 +208,22 @@ def test_a_bearded_dragon_is_offered_lambs_lettuce_and_napa_cabbage(
         "pisum_sativum_shoots",
         "coriandrum_sativum",
     } <= offered
+
+
+def test_a_page_below_the_tab_bar_has_a_way_back(build_client: ClientFactory) -> None:
+    with build_client(CZECH) as client:
+        with session_scope() as session:
+            animal_id = _animal(session, "PV-9108").id
+        history = client.get(f"/animals/{animal_id}/history").text
+        card = client.get(f"/animals/{animal_id}").text
+        overview = client.get("/").text
+        script = client.get("/static/back.js")
+
+    for page in (history, card):
+        assert "data-back" in page
+        assert "back.js" in page
+        assert "Zpět" in page
+    # The crumb the script goes up to when there is no page to step back to.
+    assert f'href="/animals/{animal_id}"' in history[history.index('class="crumb"') :]
+    assert "data-back" not in overview
+    assert script.status_code == 200

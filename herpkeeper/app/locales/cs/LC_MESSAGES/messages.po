@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:42+0100\n"
+"POT-Creation-Date: 2026-12-05 21:19+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1827,6 +1827,9 @@ msgstr "Přihlášen jako"
 
 msgid "Back to the dashboard"
 msgstr "Zpět na dashboard"
+
+msgid "Back"
+msgstr "Zpět"
 
 msgid "Find"
 msgstr "Najít"
@@ -5516,9 +5519,6 @@ msgstr "Hloubka vpředu v mm"
 
 msgid "Depth at the back in mm"
 msgstr "Hloubka vzadu v mm"
-
-msgid "Back"
-msgstr "Zpět"
 
 msgid ""
 "The origin is the inner bottom left corner and height grows upwards, the "

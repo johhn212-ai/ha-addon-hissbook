@@ -3161,3 +3161,28 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
   .feed-day { grid-template-columns: 1fr; }
   .feed-part { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Back, at the left of the top bar: an arrow and the word on a wide screen,
+   the arrow alone on a phone. Hidden until the script knows where it leads. */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.7rem 0 0.55rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-button[hidden] { display: none; }
+.back-button:hover { border-color: var(--fg-muted); }
+.back-button:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+@media (max-width: 48rem) {
+  .back-button { justify-content: center; padding: 0; width: 44px; }
+  .back-button .back-label { display: none; }
+}
