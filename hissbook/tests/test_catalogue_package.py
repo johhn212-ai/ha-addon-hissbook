@@ -175,7 +175,7 @@ def test_the_bundle_carries_the_whole_catalogue(tmp_path: Path) -> None:
         for path in manifest.asset_dir(kind).rglob("*"):
             if path.is_file():
                 assert path.relative_to(CATALOGUE_DIR).as_posix() in names
-    assert {"README.md", "CHANGELOG.md"} <= names
+    assert {"README.md", "CHANGELOG.md", "LICENSE"} <= names
     assert document["manifest"]["version"] == manifest.version
     assert document["manifest"]["data"] == [Path(name).stem for name in manifest.data]
     species = yaml.safe_load((DATA_DIR / "species.yaml").read_text(encoding="utf-8"))

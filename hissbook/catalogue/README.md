@@ -101,6 +101,6 @@ A bundle is named by its version, so one name must always mean one file. Every r
 
 ## Licence
 
-The data and the drawings are under the Apache License 2.0, like the rest of the repository. Each photograph keeps its own licence (CC0, CC BY or CC BY-SA), listed with its author in the `ATTRIBUTION.md` of its folder. Use it as that licence asks.
+The data and the drawings are under the Apache License 2.0 ([LICENSE](LICENSE)); the rest of the repository has its own licence. Each photograph keeps its own licence (CC0, CC BY or CC BY-SA), listed with its author in the `ATTRIBUTION.md` of its folder. Use it as that licence asks.
 
 The genes, complexes, named combinations and reported issues are facts gathered from public references - chiefly Morphpedia by MorphMarket and World of Ball Pythons, with the breeders' lists and papers each record names - and every record links the pages it was read in. No text or picture of those pages is copied.

@@ -38,10 +38,10 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 
 ## Installation
 
-[![Open your Home Assistant instance and show the add app repository dialog with this repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-herpkeeper)
+[![Open your Home Assistant instance and show the add app repository dialog with this repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-hissbook)
 
 Or by hand: **Settings → Apps → App store → ⋮ → Repositories** and add
-`https://github.com/johhn212-ai/ha-addon-herpkeeper`. Then install **HissBook**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](hissbook/DOCS.md#installation).
+`https://github.com/johhn212-ai/ha-addon-hissbook`. Then install **HissBook**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](hissbook/DOCS.md#installation).
 
 ## Safety
 
@@ -53,4 +53,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Translations are especially welcome.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+HissBook is source-available under the [Functional Source License 1.1, ALv2 Future License](LICENSE.md) (FSL-1.1-ALv2). You may use, change and share it for anything except offering a competing commercial product or service, e.g. hosting HissBook for others for money. Running it at home, in your own breeding business, for research or teaching is fine. Two years after each version is published, that version also becomes available under the Apache License 2.0.
+
+The species catalogue in [`hissbook/catalogue`](hissbook/catalogue/README.md) stays under the [Apache License 2.0](hissbook/catalogue/LICENSE); its photographs keep their own licences.
+
+The name HissBook and the logo are not covered by either licence. Versions up to 0.2.0 were released under the Apache License 2.0.

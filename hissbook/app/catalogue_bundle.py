@@ -50,7 +50,7 @@ from app.catalogue_source import (
 # A fixed moment for every entry, so the zip depends on the files alone.
 ZIP_MOMENT: Final[tuple[int, int, int, int, int, int]] = (1980, 1, 1, 0, 0, 0)
 JSON_NAME: Final[str] = "catalogue.json"
-EXTRA_FILES: Final[tuple[str, ...]] = ("README.md", "CHANGELOG.md")
+EXTRA_FILES: Final[tuple[str, ...]] = ("README.md", "CHANGELOG.md", "LICENSE")
 # The first format whose records have keys; an older bundle has none to compare.
 FIRST_KEYED_FORMAT: Final[int] = 2
 
