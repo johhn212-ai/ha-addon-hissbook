@@ -3133,3 +3133,56 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
 .pricelist .table td, .pricelist .table th { color: #1b2224; }
 .pricelist-foot { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #ccc; font-size: 3.4mm; }
 @media print { .pricelist { padding: 0; max-width: none; } }
+
+/* A figure at the top of an animal's page opens its history: the whole tile
+   is the link, the heading says so with a chevron. */
+.fact:has(.fact-link) { position: relative; }
+.fact:has(.fact-link):hover { border-color: var(--fg-muted); }
+.fact-link { color: inherit; text-decoration: none; }
+.fact-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fact-link:focus-visible { outline: none; }
+.fact:has(.fact-link:focus-visible) { outline: 2px solid var(--jade); outline-offset: 2px; }
+.fact dt .fact-link::before { content: "›"; content: "›" / ""; float: right; margin-left: 0.3rem; font-size: 0.95rem; line-height: 1; }
+.fact-phase { font-family: inherit; }
+
+/* An animal's history: one day, its parts, what was given in each. */
+.feed-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.feed-day { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: 0.2rem 0.9rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.feed-day:first-child { border-top: 0; }
+.feed-day-date { font-weight: 600; }
+.feed-day-parts { display: grid; gap: 0.25rem; min-width: 0; }
+.feed-part { display: grid; grid-template-columns: minmax(5rem, max-content) 1fr; gap: 0.6rem; align-items: baseline; }
+.feed-part-entries { min-width: 0; overflow-wrap: anywhere; }
+.feed-part-entries .when { font-size: 0.8rem; }
+.feed-day.not-eaten .feed-day-date { color: var(--fg-muted); }
+.change-up { color: var(--jade); }
+.change-down { color: var(--rust); }
+@media (max-width: 30rem) {
+  .feed-day { grid-template-columns: 1fr; }
+  .feed-part { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Back, at the left of the top bar: an arrow and the word on a wide screen,
+   the arrow alone on a phone. Hidden until the script knows where it leads. */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.7rem 0 0.55rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-button[hidden] { display: none; }
+.back-button:hover { border-color: var(--fg-muted); }
+.back-button:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+@media (max-width: 48rem) {
+  .back-button { justify-content: center; padding: 0; width: 44px; }
+  .back-button .back-label { display: none; }
+}

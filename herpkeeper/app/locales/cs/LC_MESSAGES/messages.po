@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 22:01+0100\n"
+"POT-Creation-Date: 2026-12-05 21:19+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -682,6 +682,15 @@ msgstr "délka těla (SVL)"
 
 msgid "other length"
 msgstr "jiná délka"
+
+msgid "Morning"
+msgstr "Ráno"
+
+msgid "Afternoon"
+msgstr "Odpoledne"
+
+msgid "Evening"
+msgstr "Večer"
 
 msgid "calcium"
 msgstr "vápník"
@@ -1819,6 +1828,9 @@ msgstr "Přihlášen jako"
 msgid "Back to the dashboard"
 msgstr "Zpět na dashboard"
 
+msgid "Back"
+msgstr "Zpět"
+
 msgid "Find"
 msgstr "Najít"
 
@@ -2087,6 +2099,9 @@ msgstr "Přivezeno"
 msgid "Edit"
 msgstr "Upravit"
 
+msgid "History"
+msgstr "Historie"
+
 msgid "Record (PDF)"
 msgstr "Karta (PDF)"
 
@@ -2250,6 +2265,101 @@ msgstr "Uložit"
 
 msgid "Cancel"
 msgstr "Zrušit"
+
+msgid "Timeline"
+msgstr "Časová osa"
+
+msgid "Parts of the history"
+msgstr "Části historie"
+
+msgid "all of it"
+msgstr "vše"
+
+msgid "a year"
+msgstr "rok"
+
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s dní"
+
+msgid "No feed in this period."
+msgstr "V tomhle období žádné krmení."
+
+msgid "Use the quick log on the animal's page."
+msgstr "Použij rychlý zápis na kartě zvířete."
+
+msgid "Days fed"
+msgstr "Dnů s krmením"
+
+#, python-format
+msgid "%(count)s of them in several parts"
+msgid_plural "%(count)s of them in several parts"
+msgstr[0] "%(count)s z nich ve více částech"
+msgstr[1] "%(count)s z nich ve více částech"
+msgstr[2] "%(count)s z nich ve více částech"
+
+msgid "Feeds"
+msgstr "Krmení"
+
+#, python-format
+msgid "%(count)s refused"
+msgid_plural "%(count)s refused"
+msgstr[0] "%(count)s odmítnuté"
+msgstr[1] "%(count)s odmítnutá"
+msgstr[2] "%(count)s odmítnutých"
+
+msgid "Eaten"
+msgstr "Snědl"
+
+msgid "of the feeds settled"
+msgstr "z vyhodnocených krmení"
+
+msgid "Between meals"
+msgstr "Mezi krmeními"
+
+#, python-format
+msgid "%(gap)s day"
+msgid_plural "%(gap)s days"
+msgstr[0] "%(gap)s den"
+msgstr[1] "%(gap)s dny"
+msgstr[2] "%(gap)s dne"
+
+msgid "on average"
+msgstr "v průměru"
+
+msgid "What it was given"
+msgstr "Co dostával"
+
+msgid "Food"
+msgstr "Potrava"
+
+msgid "Pieces eaten"
+msgstr "Snědeno kusů"
+
+msgid "Last given"
+msgstr "Naposledy"
+
+msgid "Day by day"
+msgstr "Den po dni"
+
+msgid "Every weighing"
+msgstr "Všechna vážení"
+
+msgid "Day"
+msgstr "Den"
+
+msgid "Difference"
+msgstr "Rozdíl"
+
+msgid "Days since the one before"
+msgstr "Dnů od předchozího"
+
+msgid "No length measured yet"
+msgstr "Délka zatím nezměřena"
+
+#, python-format
+msgid "Length of %(name)s over time"
+msgstr "Délka – %(name)s v čase"
 
 #, python-format
 msgid "%(shown)s of %(total)s"
@@ -4273,9 +4383,6 @@ msgstr ""
 msgid "Write an expense down"
 msgstr "Zapsat výdaj"
 
-msgid "Day"
-msgstr "Den"
-
 msgid "Spent on"
 msgstr "Za co"
 
@@ -4413,9 +4520,6 @@ msgstr "Soubor s exportem"
 msgid "Bring it back"
 msgstr "Vrátit zpět"
 
-msgid "Timeline"
-msgstr "Časová osa"
-
 msgid "All"
 msgstr "Vše"
 
@@ -4431,9 +4535,6 @@ msgstr[2] "Zobrazeno posledních %(count)s záznamů."
 
 msgid "Nothing recorded yet"
 msgstr "Zatím nic zapsaného"
-
-msgid "Use the quick log on the animal's page."
-msgstr "Použij rychlý zápis na kartě zvířete."
 
 #, python-format
 msgid "kept since %(when)s"
@@ -5418,9 +5519,6 @@ msgstr "Hloubka vpředu v mm"
 
 msgid "Depth at the back in mm"
 msgstr "Hloubka vzadu v mm"
-
-msgid "Back"
-msgstr "Zpět"
 
 msgid ""
 "The origin is the inner bottom left corner and height grows upwards, the "
@@ -6765,9 +6863,6 @@ msgstr[0] "Zapíše se krmení pro %(count)s zvíře, které tu bydlí."
 msgstr[1] "Každému z %(count)s zvířat, která tu bydlí, se zapíše vlastní krmení."
 msgstr[2] "Každému z %(count)s zvířat, která tu bydlí, se zapíše vlastní krmení."
 
-msgid "Food"
-msgstr "Potrava"
-
 msgid "Food item"
 msgstr "Krmivo"
 
@@ -7156,9 +7251,6 @@ msgstr "poprášeno:"
 msgid "offered %(when)s"
 msgstr "nabídnuto %(when)s"
 
-msgid "Eaten"
-msgstr "Snědl"
-
 #, python-format
 msgid "Eaten of %(count)s"
 msgstr "Snědl z %(count)s"
@@ -7359,27 +7451,18 @@ msgstr "%(count)s vážení, %(change)s g od prvního."
 msgid "What it was fed"
 msgstr "Čím se krmilo"
 
-msgid "all of it"
-msgstr "vše"
-
-msgid "a year"
-msgstr "rok"
-
-#, python-format
-msgid "%(days)s days"
-msgstr "%(days)s dní"
-
 msgid "offered"
 msgstr "podáno"
 
 msgid "eaten"
 msgstr "snědeno"
 
-msgid "No feed in this period."
-msgstr "V tomhle období žádné krmení."
-
 msgid "Share of each food"
 msgstr "Podíl jednotlivých krmiv"
+
+#, python-format
+msgid "%(change)s %(unit)s since the first."
+msgstr "%(change)s %(unit)s od prvního měření."
 
 msgid "Feeder stock"
 msgstr "Zásoba krmiva"
@@ -8503,4 +8586,3 @@ msgstr "Pro plán %(title)s"
 
 msgid "Pictures are added on the offer once it is saved."
 msgstr "Fotky přidáš na kartě nabídky, až ji uložíš."
-

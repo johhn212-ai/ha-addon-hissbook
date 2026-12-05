@@ -1,5 +1,30 @@
 # Changelog of the catalogue
 
+## 3.5.0
+
+**Česky**
+
+- Nové rostliny: **Pekingské zelí**, **Radicchio**, **Koriandr setý**,
+  **Hrachové výhonky**.
+- Kozlíček polníček přejmenován na *Polníček, polní salát (kozlíček
+  polníček)*, aby se našel pod jménem z obchodu.
+- Agama vousatá dostala hodnocení: polníček, jitrocel kopinatý a větší,
+  hrachové výhonky – volně; radicchio, pekingské zelí, opuncie, morušovník,
+  violka zahradní a vonná – s mírou; koriandr – výjimečně. Každé ze dvou
+  nezávislých zdrojů.
+- Pekingské zelí u želvy zelenavé a žlutohnědé – s mírou (jako pak choi).
+
+**English**
+
+- New plants: **Napa cabbage**, **Radicchio**, **Coriander**, **Pea shoots**.
+- Lamb's lettuce now goes by its shop name in Czech as well.
+- Central bearded dragon verdicts: lamb's lettuce, ribwort and broadleaf
+  plantain, pea shoots - freely; radicchio, napa cabbage, prickly pear,
+  white mulberry, garden pansy and sweet violet - in moderation; coriander -
+  sparingly. Each read in two independent sources.
+- Napa cabbage for Hermann's and spur-thighed tortoises - in moderation, as
+  pak choi.
+
 ## 3.4.0
 
 **Česky**

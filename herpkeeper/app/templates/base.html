@@ -75,6 +75,14 @@
     <a class="icon-button ha-home" href="{{ home_dashboard }}" target="_top" data-ha-home
        aria-label="{{ _('Back to the dashboard') }}" title="{{ _('Back to the dashboard') }}">{{ icon("dashboard") }}</a>
     {% endif %}
+    {# Back where the keeper came from, or up to the page above this one. The
+       script decides which and shows the button; the top pages of the tab bar
+       have nothing above them and go without. #}
+    {% set shell_roots = [path('index'), path('animals_list'), path('feeders_stock'), path('menu'), path('new_entry')] %}
+    {% if here not in shell_roots %}
+    <a class="back-button" href="{{ path('index') }}" data-back hidden
+       aria-label="{{ _('Back') }}" title="{{ _('Back') }}">{{ icon("back") }}<span class="back-label">{{ _("Back") }}</span></a>
+    {% endif %}
     <a class="brand brand-compact{% if brand.has_logo %} has-logo{% endif %}" href="{{ path('index') }}">
       {% if brand.has_logo %}
       <img class="brand-logo" src="{{ logo_url(160) }}" alt="{{ brand.name or 'HerpKeeper' }}">
@@ -108,6 +116,7 @@
   <a class="tab" href="{{ path('feeders_stock') }}"{% if tab == "feeders" %} aria-current="{{ 'page' if path('feeders_stock') == here else 'true' }}"{% endif %}>{{ icon("feeders", 22) }}<span>{{ _("Feeders") }}</span></a>
   <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span>{% if shell_badges and shell_badges.total %}{{ nav_badge(shell_badges.total, dot=true) }}{% endif %}</a>
 </nav>
+<script src="{{ static('back.js') }}" defer></script>
 {% if home_dashboard %}<script src="{{ static('shell.js') }}" defer></script>{% endif %}
 </body>
 </html>

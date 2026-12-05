@@ -71,6 +71,10 @@
     en: Recommended as a basic wild food for Mediterranean and grassland tortoises.
     cs: Doporučuje se jako základní planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
   sources:
+  - title: Repxotics - Bearded Dragon care guide (plantain leaves)
+    url: https://www.repxotics.co.uk/bearded-dragon/
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (wild weeds)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
   - title: The Tortoise Table - Plantain (Ribwort)
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=807&c=6
   - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
@@ -100,6 +104,10 @@
     en: Recommended as a basic wild food for Mediterranean and grassland tortoises.
     cs: Doporučuje se jako základní planá potrava pro středomořské želvy i pro želvy ostruhaté a pardálí.
   sources:
+  - title: Repxotics - Bearded Dragon care guide (plantain leaves)
+    url: https://www.repxotics.co.uk/bearded-dragon/
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (wild weeds)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
   - title: The Tortoise Table - Plantain (Broadleaf)
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=806&c=6
   - title: 'Tortoise Trust - Plants List: Recommended Foods for Herbivorous Tortoises'
@@ -374,15 +382,21 @@
   latin: Valerianella locusta
   name:
     en: Lamb's lettuce (corn salad)
-    cs: Kozlíček polníček
+    cs: Polníček, polní salát (kozlíček polníček)
   group: greens
   parts:
     en: leaves
     cs: listy
   note:
-    en: Both tortoise sources consider it a suitable salad leaf for regular feeding.
-    cs: Zdroje o želvách ho považují za vhodnou listovou zeleninu k pravidelnému krmení.
+    en: Tortoise sources and bearded-dragon sources alike consider it a suitable salad leaf for regular
+      feeding. Its calcium is modest, so it goes with other greens rather than alone.
+    cs: Zdroje o želvách i o agamách ho považují za vhodnou listovou zeleninu k pravidelnému krmení.
+      Vápníku má méně, proto patří do směsi s jinou zeleninou, ne samotný.
   sources:
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (salad leaves)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
+  - title: Repxotics - Bearded Dragon care guide (salad and vegetation)
+    url: https://www.repxotics.co.uk/bearded-dragon/
   - title: The Tortoise Table - Lamb's Lettuce
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=686&c=8
   - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
@@ -404,6 +418,12 @@
     en: The pads are recommended as a regular food for tortoises.
     cs: Stonkové články se doporučují jako pravidelná potrava pro želvy.
   sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (cactus pads)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Arizona Exotic Animal Hospital - Bearded Dragon Nutrition (prickly pear pad, occasional)
+    url: https://azeah.com/node/258
+  - title: Repxotics - Bearded Dragon care guide (Opuntia, prepared safely)
+    url: https://www.repxotics.co.uk/bearded-dragon/
   - title: The Tortoise Table - Opuntia Cactus
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=262&c=3
   - title: Tortoise Trust - Feeding and Nutrition FAQ
@@ -427,6 +447,10 @@
     en: The leaves are listed as a safe regular food for tortoises.
     cs: Listy se uvádějí jako bezpečná pravidelná potrava pro želvy.
   sources:
+  - title: Arizona Exotic Animal Hospital - Bearded Dragon Nutrition (mulberry, occasional)
+    url: https://azeah.com/node/258
+  - title: Bearded Dragons World - Bearded Dragons Food chart (mulberry leaves, mixer)
+    url: https://beardeddragonsworld.com/?p=22933
   - title: The Tortoise Table - Mulberry Tree (Morus spp.)
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=257&c=4
   - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
@@ -466,6 +490,29 @@
     url: https://pladias.cz/taxon/overview/Cichorium%20endivia
   - title: NZIP (MZ ČR) - Štěrbák (endivie) (Czech name)
     url: https://www.nzip.cz/clanek/1056-sterbak-endivie
+- code: cichorium_intybus_foliosum
+  latin: Cichorium intybus var. foliosum
+  name:
+    en: Radicchio
+    cs: Radicchio (čekanka obecná)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: A red-leaved salad chicory. Bearded-dragon sources list it among the salad leaves or as an
+      occasional mixer; dragons often take red leaves first.
+    cs: Červenolistá salátová čekanka. Zdroje o agamách ji uvádějí mezi salátovými listy nebo jako
+      občasnou příměs; agamy červené listy často berou jako první.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (mixer)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (salad leaves)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
+  - title: Lizard Lady - What To Feed Your Bearded Dragon (red leaves)
+    url: https://lizardlady.co.uk/what-to-feed-your-bearded-dragon/
+  - title: Pladias (Czech name) - Cichorium intybus
+    url: https://pladias.cz/taxon/overview/Cichorium%20intybus
 - code: lactuca_sativa_longifolia
   latin: Lactuca sativa var. longifolia
   name:
@@ -596,6 +643,33 @@
     url: https://www.petmd.com/reptile/nutrition/what-do-bearded-dragons-eat
   - title: ReptiFiles - Sulcata Tortoise Care Sheet (diet)
     url: https://reptifiles.com/sulcata-tortoise-care-sheet/
+- code: brassica_rapa_pekinensis
+  latin: Brassica rapa subsp. pekinensis
+  name:
+    en: Napa cabbage (Chinese cabbage)
+    cs: Pekingské zelí (brukev řepák)
+  group: greens
+  parts:
+    en: leaves
+    cs: listy
+  note:
+    en: A brassica with thin, mild leaves. Bearded-dragon sources allow it in moderation, mixed into a
+      salad of other greens; like every cabbage it holds goitrogens, so not every day.
+    cs: Brukvovitá zelenina s tenkými jemnými listy. Zdroje o agamách ji připouštějí s mírou, vmíchanou
+      do salátu z jiné zeleniny; jako každé zelí obsahuje goitrogeny, takže ne každý den.
+  sources:
+  - title: The Tortoise Table - Chinese Cabbage (Brassica rapa; feed in moderation)
+    url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=231&c=8
+  - title: Hepper (vet-reviewed) - Can Bearded Dragons Eat Cabbage? (green, Napa, red, Savoy)
+    url: https://www.hepper.com/can-bearded-dragons-eat-cabbage/
+  - title: Hepper (vet-approved) - What Vegetables Can Bearded Dragons Eat? (green, red and napa cabbage)
+    url: https://www.hepper.com/what-vegetables-can-bearded-dragons-eat/
+  - title: PangoVet - Can Bearded Dragons Eat Cabbage? (napa cabbage, in moderation)
+    url: https://info.pangovet.com/pet-nutrition/bearded-dragons/can-bearded-dragons-eat-cabbage
+  - title: VCA Animal Hospitals (Rich, Hess, Axelson, DVM) - Feeding Bearded Dragons (cabbage and goitrogens)
+    url: https://vcahospitals.com/know-your-pet/bearded-dragons-feeding
+  - title: EPPO Global Database - Brassica rapa subsp. pekinensis (pekingské zelí) (Czech name)
+    url: https://gd.eppo.int/taxon/BRSPK
 - code: spinacia_oleracea
   latin: Spinacia oleracea
   name:
@@ -777,6 +851,29 @@
     url: https://pladias.cz/taxon/overview/Petroselinum%20crispum
   - title: BioLib - Petroselinum crispum (petržel obecná) (Czech name)
     url: https://www.biolib.cz/cz/taxon/id40283/
+- code: coriandrum_sativum
+  latin: Coriandrum sativum
+  name:
+    en: Coriander (cilantro)
+    cs: Koriandr setý
+  group: greens
+  parts:
+    en: leaves
+    cs: listy (nať)
+  note:
+    en: A herb for variety only. One bearded-dragon source lists it as a mixer, another as a rare treat;
+      the stricter is kept.
+    cs: Bylinka jen pro pestrost. Jeden zdroj o agamách ji uvádí jako občasnou příměs, druhý jako
+      vzácnou pochoutku; platí přísnější.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (mixer)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Arizona Exotic Animal Hospital - Bearded Dragon Nutrition (treats)
+    url: https://azeah.com/node/258
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (soft herbs)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
+  - title: Pladias (Czech name) - Coriandrum sativum
+    url: https://pladias.cz/taxon/overview/Coriandrum%20sativum
 - code: beta_vulgaris_cicla
   latin: Beta vulgaris (Cicla Group)
   name:
@@ -804,6 +901,29 @@
     url: https://www.biolib.cz/cz/taxon/id38652/
   - title: Wikipedie - Mangold (Czech name)
     url: https://cs.wikipedia.org/wiki/Mangold
+- code: pisum_sativum_shoots
+  latin: Pisum sativum (shoots)
+  name:
+    en: Pea shoots
+    cs: Hrachové výhonky (hrách setý)
+  group: greens
+  parts:
+    en: young shoots and leaves
+    cs: mladé výhonky a lístky
+  note:
+    en: Listed among the staple greens or everyday salad leaves for bearded dragons. The peas themselves
+      are a different matter - see Pea.
+    cs: Zdroje o agamách je řadí mezi základní listovou zeleninu a běžné salátové listy. Samotný hrášek
+      je jiná věc – viz Hrách setý.
+  sources:
+  - title: ReptiFiles - What Do Bearded Dragons Eat? (staple)
+    url: https://reptifiles.com/bearded-dragon-care/bearded-dragon-food/
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (salad leaves)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
+  - title: Lizard Lady - What To Feed Your Bearded Dragon
+    url: https://lizardlady.co.uk/what-to-feed-your-bearded-dragon/
+  - title: Pladias (Czech name) - Pisum sativum
+    url: https://pladias.cz/taxon/overview/Pisum%20sativum
 - code: brassica_oleracea_italica
   latin: Brassica oleracea var. italica
   name:
@@ -1558,6 +1678,10 @@
     en: The flowers are a suitable food for Mediterranean tortoises.
     cs: Květy jsou vhodnou potravou pro středomořské želvy.
   sources:
+  - title: Arizona Exotic Animal Hospital - Bearded Dragon Nutrition (viola, violet, pansies; occasional)
+    url: https://azeah.com/node/258
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (pansy and viola flowers)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
   - title: The Tortoise Table - Pansy
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=212&c=5
   - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'
@@ -1579,6 +1703,10 @@
     en: The flowers are a suitable food for tortoises.
     cs: Květy jsou vhodnou potravou pro želvy.
   sources:
+  - title: Arizona Exotic Animal Hospital - Bearded Dragon Nutrition (viola, violet, pansies; occasional)
+    url: https://azeah.com/node/258
+  - title: Lizard Lady - Bearded Dragon Diet, Safe Food List (pansy and viola flowers)
+    url: https://lizardlady.co.uk/bearded-dragon-diet-food-list/
   - title: The Tortoise Table - Violet (Viola spp.)
     url: https://www.thetortoisetable.org.uk/plant-database/viewplants/?plant=227&c=6
   - title: 'Tortoise Trust - Winter Feeding: A Practical Guide (revised)'

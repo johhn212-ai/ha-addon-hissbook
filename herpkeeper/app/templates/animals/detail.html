@@ -57,6 +57,7 @@
   </div>
   <div class="actions">
     <a class="button" href="{{ path('animals_edit', animal_id=animal.id) }}">{{ _("Edit") }}</a>
+    <a class="button ghost" href="{{ path('animals_history', animal_id=animal.id) }}">{{ _("History") }}</a>
     {% if certify %}<a class="button ghost" href="{{ path('animals_record_pdf', animal_id=animal.id) }}" target="_blank" rel="noopener">{{ _("Record (PDF)") }}</a>{% endif %}
     <form method="post" action="{{ path('animals_delete', animal_id=animal.id) }}"
           onsubmit='return confirm({{ _("Remove this animal from the list? Its records stay.") | tojson }})'>
@@ -70,12 +71,18 @@
 <dl class="fact-grid glance">
   {% if glance.feeding %}
   <div class="fact">
-    <dt>{{ _("Last fed") }}</dt>
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=feed">{{ _("Last fed") }}</a></dt>
     {% if glance.last_fed %}
     {% set since = glance.days_since(glance.last_fed, feed_today) %}
     <dd>{{ format_day(glance.last_fed) }}</dd>
     <dd class="fact-note">{% if since == 0 %}{{ _("today") }}{% else %}{% trans count=since %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}</dd>
-    {% if last_meal %}<dd class="fact-note">{{ log.entry_line(last_meal) }}</dd>{% endif %}
+    {% if meal_day and meal_day.several %}
+    {% for part in meal_day.phases %}
+    <dd class="fact-note fact-phase"><span class="muted">{{ feed_phase_label(part.phase) }}:</span> {% for entry in part.entries %}{{ log.entry_line(entry) }}{% if not loop.last %}; {% endif %}{% endfor %}</dd>
+    {% endfor %}
+    {% elif meal_day %}
+    {% for entry in meal_day.entries %}<dd class="fact-note">{{ log.entry_line(entry) }}</dd>{% endfor %}
+    {% elif last_meal %}<dd class="fact-note">{{ log.entry_line(last_meal) }}</dd>{% endif %}
     {% else %}
     <dd class="muted">{{ _("Not recorded") }}</dd>
     {% endif %}
@@ -94,7 +101,7 @@
   {% endif %}
   {% endif %}
   <div class="fact">
-    <dt>{{ _("Weight") }}</dt>
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=weight">{{ _("Weight") }}</a></dt>
     {% if glance.weight %}
     <dd>{{ format_decimal(glance.weight.grams) }} g</dd>
     <dd class="fact-note">
@@ -104,9 +111,16 @@
     <dd class="muted">{{ _("Not recorded") }}</dd>
     {% endif %}
   </div>
+  {% if last_length %}
+  <div class="fact">
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=length">{{ _("Length") }}</a></dt>
+    <dd>{{ last_length.payload.get('mm') }} mm</dd>
+    <dd class="fact-note">{{ length_measure_label(last_length.payload.get('measure', 'total')) }} · {{ format_day(last_length.ts) }}</dd>
+  </div>
+  {% endif %}
   {% if species and species.sheds %}
   <div class="fact{% if glance.shed_incomplete %} fact-late{% endif %}">
-    <dt>{{ _("Last shed") }}</dt>
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=shed">{{ _("Last shed") }}</a></dt>
     {% if glance.last_shed %}
     {% set shed_since = glance.days_since(glance.last_shed, feed_today) %}
     <dd>{{ format_day(glance.last_shed) }}</dd>
@@ -166,7 +180,10 @@
   <section class="panel">
     <div class="panel-head">
       <h2>{{ _("Lately") }}</h2>
-      <a class="link" href="{{ path('events_timeline', animal_id=animal.id) }}">{{ _("Everything") }}</a>
+      <span class="panel-links">
+        <a class="link" href="{{ path('animals_history', animal_id=animal.id) }}">{{ _("History") }}</a>
+        <a class="link" href="{{ path('events_timeline', animal_id=animal.id) }}">{{ _("Everything") }}</a>
+      </span>
     </div>
     {% if recent %}
     <ul class="timeline">

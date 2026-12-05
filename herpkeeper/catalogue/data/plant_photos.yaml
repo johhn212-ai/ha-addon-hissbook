@@ -154,6 +154,34 @@ brassica_rapa_chinensis:
   license: CC BY 2.0
   source: https://commons.wikimedia.org/wiki/File:Bok_choy_-1.jpg
   license_url: https://creativecommons.org/licenses/by/2.0
+brassica_rapa_pekinensis:
+  file: brassica_rapa_pekinensis.webp
+  title: "Brassica rapa subsp. pekinensis 'Manoko' kz01.jpg"
+  author: "Krzysztof Ziarnek, Kenraiz"
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Brassica_rapa_subsp._pekinensis_%27Manoko%27_kz01.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+cichorium_intybus_foliosum:
+  file: cichorium_intybus_foliosum.webp
+  title: "Radicchio, halbiert.jpg"
+  author: "Xopolino"
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Radicchio,_halbiert.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+coriandrum_sativum:
+  file: coriandrum_sativum.webp
+  title: "Koriander (Coriandrum sativum) Blätter-- Josef Schlaghecken.jpg"
+  author: "Schlaghecken Josef"
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Koriander_(Coriandrum_sativum)_Bl%C3%A4tter--_Josef_Schlaghecken.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+pisum_sativum_shoots:
+  file: pisum_sativum_shoots.webp
+  title: "Dao miao, snow pea shoots-sprouts.jpg"
+  author: "Susan Slater"
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Dao_miao,_snow_pea_shoots-sprouts.jpg
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
 spinacia_oleracea:
   file: spinacia_oleracea.webp
   title: Spinach leaves.png

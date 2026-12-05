@@ -39,7 +39,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import diet, events, feeders
+from app import diet, events, feed_history, feeders
 from app.diet import INSECTS
 from app.enums import EventType, FeederKind, FoodGroup, PreyState, StockReason
 from app.events import REASON_NOT_BACK, REASON_PAYLOAD, REASON_SOURCE, EventError
@@ -210,9 +210,19 @@ def _source_like(last: dict[str, object], choices: list[Offered]) -> str:
     return ""
 
 
-def preset(session: Session, animal_id: int, menu: diet.FeedMenu, choices: list[Offered]) -> Preset:
-    """Return the feed form's starting values, so one tap repeats the last feed."""
-    last = last_feed(session, animal_id)
+def preset(
+    session: Session,
+    animal_id: int,
+    menu: diet.FeedMenu,
+    choices: list[Offered],
+    now: datetime | None = None,
+) -> Preset:
+    """Return the feed form's starting values, so one tap repeats the last feed.
+
+    The last feed given at the same part of the day: in the morning the
+    greens, in the evening the crickets, for an animal fed twice a day.
+    """
+    last = feed_history.same_phase_feed(session, animal_id, now)
     if last is None:
         return Preset(menu.default, "", None, [], None)
     given = dict(last.payload)

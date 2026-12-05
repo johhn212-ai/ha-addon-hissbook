@@ -63,7 +63,7 @@ upload is refused with a message instead of an error page.
 **Came to the collection** on the animal's form is the day it arrived — bought, swapped or taken in — beside the day it hatched; it shows under the name and in the details. It cannot be in the future or before the hatch date. A plan fulfilled as a purchase fills it with the day it was fulfilled.
 
 
-The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
+The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last length; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
 
 ### The quick log
 
@@ -78,6 +78,31 @@ records a shed (whole unless a part is ticked) or blue eyes; **Weight and
 length** and **Other records** (note, supplement, stool, a symptom) follow.
 The last-fed tile names the last meal under its date, and the note after a
 record says what was recorded.
+
+**Feeding in parts of the day.** A bearded dragon gets its greens in the
+morning and its crickets in the evening: write each as its own feed, when it
+is given. The last-fed tile then lists the whole day by its parts — *Morning:*
+greens, *Evening:* 8 crickets — with a refusal of the same day beside the meal.
+The part of the day comes from the time of the feed (morning from 4:00,
+afternoon from 12:00, evening from 17:00, in the time zone set in the options),
+and the feed form starts at the last feed given at the part of the day it is
+now: the greens in the morning, the crickets in the evening.
+
+### History
+
+**History** at the top of the page, or a tap on the *Last fed*, *Weight*,
+*Length* or *Last shed* tile, opens everything recorded over time, in tabs:
+
+- **Feeding** — for 30 days, 90 days, a year or all of it: days fed (and how
+  many in several parts), feeds and refusals, the share eaten, the average gap
+  between meals; a table of every food with how often it was given, eaten and
+  refused, pieces eaten of pieces offered and when it was last given; and the
+  feeds day by day, by parts of the day, with times.
+- **Weight** — the chart and every weighing with the difference and the days
+  since the one before.
+- **Length** — a chart and a table for each kind of measure (total, SVL…),
+  never mixed on one line.
+- **Sheds** — every shed and blue phase.
 
 **When, if not now**, at the top, applies to whichever part is sent. Left
 empty, the record is made now. Filled in, it lands on that day and time: the
