@@ -108,7 +108,7 @@ ERROR_REASON: Final[str] = N_("Say in a sentence why, up to 1000 characters.")
 ERROR_OFFER_TITLE: Final[str] = N_("Say what is offered, up to 200 characters.")
 ERROR_URL: Final[str] = N_("A link starts with http:// or https://.")
 ERROR_MONEY: Final[str] = N_("Write an amount, like 15000 or 650.50.")
-ERROR_CURRENCY: Final[str] = N_("Pick CZK or EUR.")
+ERROR_CURRENCY: Final[str] = N_("Pick a currency from the list.")
 ERROR_DAYS: Final[str] = N_("Days of quarantine are a whole number from 1 to 365.")
 ERROR_CLOSED: Final[str] = N_("The plan is closed. Open it again first.")
 ERROR_OPEN: Final[str] = N_("Only a closed plan can be removed. Close it first.")
@@ -151,7 +151,7 @@ def _currency(raw: object) -> str | None:
     text = str(raw or "").strip().upper()
     if not text:
         return None
-    if text not in plans.CURRENCIES:
+    if text not in plans.currencies():
         raise FlowError(gettext(ERROR_CURRENCY), "currency")
     return text
 
@@ -262,7 +262,7 @@ def snapshot(item: WishlistItem | None) -> dict[str, Any]:
 def _money_text(amount: Decimal | None, currency: str | None) -> str:
     if amount is None:
         return "—"
-    return f"{format_decimal(amount)} {currency or 'CZK'}"
+    return f"{format_decimal(amount)} {currency or plans.home_currency()}"
 
 
 # Moving a plan
@@ -388,13 +388,13 @@ def parse_fulfilment(data: Any, item: WishlistItem) -> Fulfilment:  # noqa: ANN4
 
 
 def default_paid(session: Session, item: WishlistItem) -> Decimal | None:
-    """Return what to offer as paid: the chosen offer's or the plan's price, in CZK only."""
+    """Return what to offer as paid: the offer's or the plan's price, in the home currency."""
     offer = session.get(WishlistOffer, item.chosen_offer_id) if item.chosen_offer_id else None
     for amount, currency in (
         (offer.price, offer.currency) if offer else (None, None),
         (item.price, item.currency),
     ):
-        if amount is not None and currency in (None, "CZK"):
+        if amount is not None and plans.in_home(currency):
             return amount
     return None
 
@@ -450,7 +450,10 @@ def fulfil(
     if animal is not None:
         parts.append(gettext("animal %(uid)s") % {"uid": animal.uid})
     if item.expense_id is not None and confirmed.paid_czk is not None:
-        parts.append(gettext("expense %(amount)s CZK") % {"amount": _plain(confirmed.paid_czk)})
+        parts.append(
+            gettext("expense %(amount)s %(currency)s")
+            % {"amount": _plain(confirmed.paid_czk), "currency": plans.home_currency()}
+        )
     if confirmed.quarantine_days is not None:
         parts.append(gettext("quarantine %(days)s days") % {"days": confirmed.quarantine_days})
     log(session, item, " · ".join(parts))
@@ -501,7 +504,7 @@ def parse_offer(data: Any) -> OfferForm:  # noqa: ANN401
     except FlowError as error:
         form.errors["currency"] = error.message
     if form.price is not None and form.currency is None:
-        form.currency = "CZK"
+        form.currency = plans.home_currency()
     url = _text(data.get("url"), MAX_URL + 1)
     if url is not None and (len(url) > MAX_URL or not URL.match(url)):
         form.errors["url"] = gettext(ERROR_URL)
@@ -589,7 +592,7 @@ def update_offer(session: Session, offer: WishlistOffer, form: OfferForm) -> Non
     if item is not None and item.chosen_offer_id == offer.id and offer.price is not None:
         before = snapshot(item)
         item.price = offer.price
-        item.currency = offer.currency or "CZK"
+        item.currency = offer.currency or plans.home_currency()
         session.flush()
         log_changes(session, item, before)
     session.flush()
@@ -666,7 +669,7 @@ def choose_offer(session: Session, item: WishlistItem, offer: WishlistOffer) -> 
     item.chosen_offer_id = offer.id
     if offer.price is not None:
         item.price = offer.price
-        item.currency = offer.currency or "CZK"
+        item.currency = offer.currency or plans.home_currency()
     if offer.sex is not None and item.sex in (None, Sex.UNKNOWN):
         item.sex = offer.sex
     before = snapshot(item)
@@ -997,30 +1000,33 @@ class SeasonMoney:
 
     season: str
     budget: Decimal | None
+    # In the home currency (the add-on option); the `_czk` names are kept from
+    # when it could only be crowns, like the columns behind them.
     committed_czk: Decimal
-    committed_eur: Decimal
+    # What open plans priced in other currencies will cost, per currency.
+    committed_foreign: dict[str, Decimal]
     unpriced: int
     spent_czk: Decimal
 
     @property
     def left(self) -> Decimal | None:
-        """What the budget leaves after what is spent and what is planned in CZK."""
+        """What the budget leaves after what is spent and what is planned in the home currency."""
         if self.budget is None:
             return None
         return self.budget - self.spent_czk - self.committed_czk
 
     @property
     def over(self) -> bool:
-        """Whether the plans in CZK alone already go past the budget."""
+        """Whether the plans in the home currency alone already go past the budget."""
         return self.left is not None and self.left < 0
 
 
 def plan_cost(item: WishlistItem) -> tuple[Decimal | None, str | None]:
-    """Return what one plan is expected to cost: its price, else its budget in CZK."""
+    """Return what one plan is expected to cost: its price, else its budget (home currency)."""
     if item.price is not None:
-        return item.price, item.currency or "CZK"
+        return item.price, item.currency or plans.home_currency()
     if item.budget_czk is not None:
-        return item.budget_czk, "CZK"
+        return item.budget_czk, plans.home_currency()
     return None, None
 
 
@@ -1028,12 +1034,13 @@ def season_money(session: Session, season: str) -> SeasonMoney:
     """Return the money of one season's plans.
 
     Open plans that take money - purchases and equipment - count with their
-    price or, before there is one, their budget. Euros are summed apart and not
+    price or, before there is one, their budget. Other currencies are summed apart, not
     converted: a rate typed once is wrong a month later. What the plans of the
     season already came true for counts as spent, from the expenses they wrote.
     """
     row = session.scalar(select(WishlistSeason).where(WishlistSeason.season == season))
-    czk = eur = Decimal(0)
+    czk = Decimal(0)
+    foreign: dict[str, Decimal] = {}
     unpriced = 0
     spent = Decimal(0)
     for item in session.scalars(
@@ -1046,10 +1053,10 @@ def season_money(session: Session, season: str) -> SeasonMoney:
             amount, currency = plan_cost(item)
             if amount is None:
                 unpriced += 1
-            elif currency == "EUR":
-                eur += amount
-            else:
+            elif plans.in_home(currency):
                 czk += amount
+            else:
+                foreign[str(currency)] = foreign.get(str(currency), Decimal(0)) + amount
         elif item.status is WishStatus.DONE and item.expense_id is not None:
             expense = session.get(Expense, item.expense_id)
             if expense is not None:
@@ -1058,7 +1065,7 @@ def season_money(session: Session, season: str) -> SeasonMoney:
         season=season,
         budget=row.budget_czk if row is not None else None,
         committed_czk=czk,
-        committed_eur=eur,
+        committed_foreign=dict(sorted(foreign.items())),
         unpriced=unpriced,
         spent_czk=spent,
     )

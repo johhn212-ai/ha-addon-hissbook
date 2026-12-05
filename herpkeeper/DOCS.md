@@ -2,7 +2,23 @@
 
 Records for a reptile collection, breeding projects and feeder colonies, available as a panel in the Home Assistant sidebar.
 
-> **Status:** early development. The add-on cannot be installed yet.
+## Installation
+
+1. In Home Assistant open **Settings → Apps → App store** (older versions: **Settings → Add-ons → Add-on store**), then **⋮ → Repositories**.
+2. Add `https://github.com/johhn212-ai/ha-addon-herpkeeper` and close the dialog.
+3. Find **HerpKeeper** in the store, **Install**, then **Start**. Turn on **Show in sidebar**.
+4. Before the first start, set **currency** (and **language**, if the browser's should not decide) under **Configuration**.
+
+Runs on amd64 and aarch64 (Raspberry Pi 4/5, Home Assistant Green and Yellow). The database lives in the add-on's own storage and goes into every Home Assistant backup; photos, papers and nightly copies go to `/share/herpkeeper`.
+
+### What the add-on is allowed to do, and why
+
+- **Home Assistant API** – to read the states of the sensors you link to a place, to send reminders through your notify service and to hear NFC/QR tag scans.
+- **Supervisor API** – only to read its own Ingress address (for the links in notifications) and the MQTT broker's details, when you have one.
+- **MQTT (optional)** – to publish HerpKeeper's own entities (animals due to be fed, low stock, …). Without a broker the add-on works the same, just without those entities.
+- **`/share`, read and write** – photos, papers and backups.
+
+Nothing is sent anywhere else: no telemetry, no cloud.
 
 ## How it fits with Home Assistant
 
@@ -406,7 +422,7 @@ the *breeder_name* option.
 | `palette` | `terarium` (warm), `velin` (cooler, darker) or `jarvis` (always dark, cyan, like the Jarvis Home Assistant theme) |
 | `density` | `comfortable` or `compact` |
 | `timezone` | Empty = Home Assistant time zone |
-| `currency` | ISO 4217 code, e.g. `CZK`, `EUR` |
+| `currency` | ISO 4217 code of your own currency, e.g. `EUR`, `CZK`, `USD` (default `EUR`). Costs, sales, budgets and paid prices are in it |
 | `breeder_name` | Printed as the breeder on a certificate of origin; empty prints none |
 | `media_path` | Folder for photos and documents |
 | `backup_path` | Folder for nightly database backups |
@@ -463,8 +479,9 @@ animal yet: an animal **to buy**, a female **to keep back** from a clutch, a
 **pairing idea** and **equipment** to get. A plan has a status (idea,
 planned, came true, dropped), a **priority** (must have, would like, some
 day), a season such as `2027/28`, a day to **decide by**, a species and sex,
-morph options with the preferred one first, requirements, a budget or a price
-in CZK or EUR, the animal it is meant to be paired with, the pairings a
+morph options with the preferred one first, requirements, a budget (in your
+currency) or a price in your currency or another one (EUR, USD, GBP, CZK, PLN;
+never converted, summed apart), the animal it is meant to be paired with, the pairings a
 holdback may come from, and the genes it should carry, written and checked
 exactly as an animal's.
 
@@ -510,7 +527,7 @@ offers, pictures and the **log**:
 - **It came true** (purchase, holdback, equipment): a purchase or holdback
   becomes an animal – species, sex, genes, bought in or bred here, for a
   holdback the parents from its pairing, the chosen offer's sex and seller.
-  With an amount paid in CZK, an expense is written in Money (animals or
+  With the amount paid, in your currency, an expense is written in Money (animals or
   equipment) and the animal gets its purchase price; a purchase can start its
   quarantine today. The plan is closed and goes to the archive.
 - **Postpone** moves the plan to the next season and keeps it open.

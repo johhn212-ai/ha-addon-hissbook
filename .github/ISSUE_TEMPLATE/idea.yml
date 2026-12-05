@@ -1,0 +1,15 @@
+name: An idea
+description: Something HerpKeeper should keep, show or do.
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you keep track of today, and how
+      description: The situation first - the species, the routine, what is awkward now.
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would help

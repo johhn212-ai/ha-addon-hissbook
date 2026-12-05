@@ -1,0 +1,23 @@
+name: Catalogue - a species, plant, gene or a correction
+description: Care sheets, diets, plants, substrates and genes. Every fact needs two independent sources.
+labels: [catalogue]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Species, plant, gene or feeder
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should be added or corrected
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Two independent sources (links)
+      description: Veterinary or university pages, peer-reviewed papers, established care guides. Forums and shops only as a third source.
+    validations:
+      required: true

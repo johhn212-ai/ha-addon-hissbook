@@ -16,7 +16,7 @@ configuration:
     description: Časové pásmo IANA, např. Europe/Prague. Prázdné = časové pásmo Home Assistantu.
   currency:
     name: Měna
-    description: Kód ISO 4217 pro ceny a náklady, např. CZK, EUR, USD.
+    description: Tvoje měna jako kód ISO 4217, např. CZK, EUR, USD. V ní jsou náklady, prodeje, rozpočty a zaplacené ceny.
   breeder_name:
     name: Jméno chovatele
     description: Jméno nebo název chovu, který se tiskne jako chovatel na certifikát původu. Prázdné = bez chovatele.

@@ -54,13 +54,35 @@ from app.models import (
     WishlistPairing,
 )
 from app.morphs import CarriedGene
+from app.settings import get_settings
 from app.species import sorted_by_name
 
 SEASON: Final[re.Pattern[str]] = re.compile(r"^\d{4}/\d{2}$")
 MAX_TITLE: Final[int] = 200
 MAX_LINE: Final[int] = 200
 MAX_LINES: Final[int] = 20
-CURRENCIES: Final[tuple[str, ...]] = ("CZK", "EUR")
+# Prices may be in the keeper's own currency (the add-on option) or in one of
+# these, the ones animals are bought in abroad. Amounts in another currency are
+# shown and summed apart, never converted: a rate typed once is wrong a month later.
+FOREIGN_CURRENCIES: Final[tuple[str, ...]] = ("EUR", "USD", "GBP", "CZK", "PLN")
+
+
+def home_currency() -> str:
+    """The keeper's own currency: what budgets, expenses and paid prices are in."""
+    return get_settings().currency
+
+
+def currencies() -> tuple[str, ...]:
+    """The currencies a price can be written in, the keeper's own first."""
+    home = home_currency()
+    return (home, *(code for code in FOREIGN_CURRENCIES if code != home))
+
+
+def in_home(currency: str | None) -> bool:
+    """Whether an amount is in the keeper's own currency; none written means it is."""
+    return currency in (None, "", home_currency())
+
+
 # Plans that take a place in the season they are planned for.
 TAKES_A_PLACE: Final[frozenset[WishKind]] = frozenset({WishKind.PURCHASE, WishKind.HOLDBACK})
 OPEN: Final[frozenset[WishStatus]] = frozenset({WishStatus.IDEA, WishStatus.PLANNED})
@@ -77,7 +99,7 @@ SERIOUS: Final[frozenset[GenotypeIssue]] = frozenset(
 ERROR_TITLE: Final[str] = N_("Give the plan a title, up to 200 characters.")
 ERROR_SEASON: Final[str] = N_("A season is written like 2027/28.")
 ERROR_MONEY: Final[str] = N_("Write an amount, like 15000 or 650.50.")
-ERROR_CURRENCY: Final[str] = N_("Pick CZK or EUR.")
+ERROR_CURRENCY: Final[str] = N_("Pick a currency from the list.")
 ERROR_ANIMAL: Final[str] = N_("Pick an animal from the list.")
 ERROR_SPECIES: Final[str] = N_("Pick a species for the genes.")
 ERROR_DAY: Final[str] = N_("Pick a day from the calendar.")
@@ -169,7 +191,7 @@ def parse_form(data: FormData) -> WishForm:
     form.budget_czk = _money(data.get("budget_czk"), "budget_czk", errors)
     form.price = _money(data.get("price"), "price", errors)
     currency = _text(data.get("currency"))
-    if currency is not None and currency not in CURRENCIES:
+    if currency is not None and currency not in currencies():
         errors["currency"] = gettext(ERROR_CURRENCY)
     form.currency = currency if form.price is not None else None
     raw_pair = data.get("pair_with_id")
@@ -608,7 +630,7 @@ def fulfil(session: Session, item: WishlistItem) -> Animal:
         species_id=item.species_id,
         sex=item.sex or Sex.UNKNOWN,
         origin=Origin.BOUGHT if item.kind is WishKind.PURCHASE else Origin.OWN,
-        purchase_price=item.price if item.currency in (None, "CZK") else None,
+        purchase_price=item.price if in_home(item.currency) else None,
         status=AnimalStatus.HOLDBACK if item.kind is WishKind.HOLDBACK else AnimalStatus.BREEDING,
         sire_id=sire_id,
         dam_id=dam_id,

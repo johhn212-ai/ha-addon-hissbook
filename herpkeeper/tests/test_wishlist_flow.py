@@ -249,7 +249,7 @@ def test_the_season_money_counts_prices_budgets_euros_and_spending(
     money = flow.season_money(seeded_session, "2027/28")
 
     assert money.committed_czk == Decimal(15000)
-    assert money.committed_eur == Decimal(400)
+    assert money.committed_foreign == {"EUR": Decimal(400)}
     assert money.unpriced == 1
     assert money.spent_czk == Decimal(2000)
     assert money.left == Decimal(3000)
@@ -489,3 +489,31 @@ def test_the_offers_tab_and_an_offer_on_screen(build_client: ClientFactory) -> N
     assert "Make a plan of it" in page
     assert "Lesser female" in tab
     assert refused.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
+
+
+def test_a_keeper_in_euros_plans_in_euros_and_dollars_apart(
+    seeded_session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.settings import get_settings
+
+    monkeypatch.setenv("HERPKEEPER_CURRENCY", "EUR")
+    get_settings.cache_clear()
+
+    assert wishlist.currencies()[0] == "EUR"
+    assert wishlist.currencies().count("EUR") == 1
+    assert "CZK" in wishlist.currencies()
+    priced = flow.parse_offer(FormData({"title": "x", "price": "300"}))
+    assert priced.currency == "EUR"
+
+    _purchase(seeded_session, title="A", price=Decimal(300), currency="EUR")
+    _purchase(seeded_session, title="B", budget_czk=Decimal(200))
+    _purchase(seeded_session, title="C", price=Decimal(450), currency="USD")
+    money = flow.season_money(seeded_session, "2027/28")
+
+    assert money.committed_czk == Decimal(500)
+    assert money.committed_foreign == {"USD": Decimal(450)}
+    plan = _purchase(seeded_session, title="D", price=Decimal(250))
+    assert flow.default_paid(seeded_session, plan) == Decimal(250)
+    dollars = _purchase(seeded_session, title="E", price=Decimal(250), currency="USD")
+    assert flow.default_paid(seeded_session, dollars) is None
+    get_settings.cache_clear()

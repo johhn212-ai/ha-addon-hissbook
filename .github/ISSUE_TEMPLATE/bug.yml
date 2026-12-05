@@ -1,0 +1,44 @@
+name: Something does not work
+description: A bug in the add-on - wrong data, an error page, a screen that misbehaves.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please leave out anything private: names, phone numbers, addresses of buyers or breeders.
+  - type: input
+    id: version
+    attributes:
+      label: HerpKeeper version
+      description: Settings → Apps → HerpKeeper, or the bottom of the panel's menu.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Machine
+      options:
+        - amd64 (PC, NUC, mini PC, virtual machine)
+        - aarch64 (Raspberry Pi, Home Assistant Green / Yellow)
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Which page, what you tapped, what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Add-on log
+      description: Settings → Apps → HerpKeeper → Log. The lines around the error are enough.
+      render: text
+  - type: dropdown
+    id: language
+    attributes:
+      label: Panel language
+      options: [English, Čeština]

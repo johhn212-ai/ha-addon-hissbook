@@ -73,6 +73,20 @@ def _default_language_after_each_test() -> Iterator[None]:
 
 
 @pytest.fixture(autouse=True)
+def _crowns_unless_a_test_says_otherwise(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Keep the tests written against crowns on crowns.
+
+    The add-on's default currency is EUR, but most tests were written when
+    the home currency could only be CZK; they set nothing and expect crowns.
+    A test about another currency sets HERPKEEPER_CURRENCY itself.
+    """
+    monkeypatch.setenv("HERPKEEPER_CURRENCY", "CZK")
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
+@pytest.fixture(autouse=True)
 def _no_supervisor_time_zone(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep the machine's own TZ out of every test.
 

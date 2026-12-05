@@ -660,7 +660,7 @@ def _form(species_id: int, rows: list[tuple[int, str, str, str, str]], **overrid
     """Build an animal form; a row is gene, zygosity, probability, line and verified."""
     payload: Payload = {
         "species_id": str(species_id),
-        "name": "Clever",
+        "name": "Pepper",
         "sex": Sex.FEMALE.value,
         "status": "breeding",
         "hatch_precision": "unknown",

@@ -1455,9 +1455,7 @@ class WishlistItem(SyncIdentity, Base):
 
     __tablename__ = "wishlist_item"
     __table_args__ = (
-        CheckConstraint(
-            "currency IS NULL OR currency IN ('CZK', 'EUR')", name="ck_wishlist_currency"
-        ),
+        CheckConstraint("currency IS NULL OR length(currency) = 3", name="ck_wishlist_currency"),
     )
 
     kind: Mapped[WishKind] = enum_column(WishKind, nullable=False, index=True)
@@ -1507,7 +1505,7 @@ class WishlistOffer(SyncIdentity, Base):
     __tablename__ = "wishlist_offer"
     __table_args__ = (
         CheckConstraint(
-            "currency IS NULL OR currency IN ('CZK', 'EUR')", name="ck_wishlist_offer_currency"
+            "currency IS NULL OR length(currency) = 3", name="ck_wishlist_offer_currency"
         ),
     )
 

@@ -88,8 +88,8 @@
   <article class="summary-tile{% if money.over %} is-short{% endif %}" id="money">
     <h2>{{ _("Money for the season") }}</h2>
     {% if money.budget is not none %}
-    <p class="summary-figure">{{ format_decimal(money.left) }} <span class="unit">CZK</span></p>
-    <p class="muted small">{{ _("left of %(budget)s CZK", budget=format_decimal(money.budget)) }}</p>
+    <p class="summary-figure">{{ format_decimal(money.left) }} <span class="unit">{{ home_currency() }}</span></p>
+    <p class="muted small">{{ _("left of %(budget)s %(currency)s", budget=format_decimal(money.budget), currency=home_currency()) }}</p>
     <div class="meter" role="img" aria-label="{{ _('Share of the budget spent or planned') }}">
       {% set used = (money.spent_czk + money.committed_czk) %}
       {% set share = ((used / money.budget * 100) if money.budget > 0 else 100) | float %}
@@ -98,18 +98,18 @@
     </div>
     {% endif %}
     <dl class="summary-facts">
-      <div><dt>{{ _("Still to pay") }}</dt><dd>{{ format_decimal(money.committed_czk) }} CZK{% if money.committed_eur %} + {{ format_decimal(money.committed_eur) }} EUR{% endif %}</dd></div>
-      <div><dt>{{ _("Spent on plans") }}</dt><dd>{{ format_decimal(money.spent_czk) }} CZK</dd></div>
+      <div><dt>{{ _("Still to pay") }}</dt><dd>{{ format_decimal(money.committed_czk) }} {{ home_currency() }}{% for code, amount in money.committed_foreign.items() %} + {{ format_decimal(amount) }} {{ code }}{% endfor %}</dd></div>
+      <div><dt>{{ _("Spent on plans") }}</dt><dd>{{ format_decimal(money.spent_czk) }} {{ home_currency() }}</dd></div>
       {% if money.unpriced %}<div><dt>{{ _("Without a price") }}</dt><dd>{{ money.unpriced }}</dd></div>{% endif %}
     </dl>
-    {% if money.committed_eur %}<p class="muted small">{{ _("Euros are not converted: the rate a month from now is not known.") }}</p>{% endif %}
+    {% if money.committed_foreign %}<p class="muted small">{{ _("Other currencies are not converted: the rate a month from now is not known.") }}</p>{% endif %}
     <details class="more">
       <summary>{% if money.budget is none %}{{ _("Set a budget for %(season)s", season=season) }}{% else %}{{ _("Change the budget") }}{% endif %}</summary>
       <form class="tap-row" method="post" action="{{ path('wishlist_budget') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="season" value="{{ season }}">
         <label class="field">
-          <span>{{ _("Budget in CZK") }}</span>
+          <span>{{ _("Budget in %(currency)s", currency=home_currency()) }}</span>
           <input type="text" inputmode="decimal" name="budget_czk" value="{{ money.budget if money.budget is not none else '' }}" placeholder="40000">
         </label>
         <button class="button ghost" type="submit">{{ _("Save") }}</button>
@@ -213,8 +213,8 @@
         </p>
         {% endif %}
         <dl class="card-facts">
-          {% if item.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(item.price) }} {{ item.currency or 'CZK' }}</dd></div>
-          {% elif item.budget_czk is not none %}<div><dt>{{ _("Budget") }}</dt><dd>{{ format_decimal(item.budget_czk) }} CZK</dd></div>{% endif %}
+          {% if item.price is not none %}<div><dt>{{ _("Price") }}</dt><dd>{{ format_decimal(item.price) }} {{ item.currency or home_currency() }}</dd></div>
+          {% elif item.budget_czk is not none %}<div><dt>{{ _("Budget") }}</dt><dd>{{ format_decimal(item.budget_czk) }} {{ home_currency() }}</dd></div>{% endif %}
           {% if card.offers_total %}<div><dt>{{ _("Offers") }}</dt><dd>{{ card.offers_open }} / {{ card.offers_total }}</dd></div>{% endif %}
           {% if card.notes %}<div><dt>{{ _("Log") }}</dt><dd>{{ card.notes }} · {{ format_day(card.last_note, 'short') }}</dd></div>{% endif %}
           {% if card.result %}<div><dt>{{ _("Became") }}</dt><dd>{{ card.result.uid }}</dd></div>{% endif %}

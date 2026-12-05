@@ -46,13 +46,13 @@ def test_the_brand_signs_the_documents(seeded_session: Session) -> None:
 
     branding.save_fields(
         seeded_session,
-        {"name": "  J&JK   Royal Python ", "phone": "+420 1", "web": "jjk.cz", "email": ""},
+        {"name": "  Sun & Scale   Pythons ", "phone": "+420 1", "web": "example.org", "email": ""},
     )
     branding.save_logo(seeded_session, _badge(), clear_white=True)
     brand = branding.brand_of(seeded_session)
 
-    assert brand.name == "J&JK Royal Python"
-    assert brand.signature == "J&JK Royal Python · +420 1 · jjk.cz"
+    assert brand.name == "Sun & Scale Pythons"
+    assert brand.signature == "Sun & Scale Pythons · +420 1 · example.org"
     assert brand.has_logo and branding.sized(brand, 160) is not None
     if certificate.fonts_available():
         from sqlalchemy import select
@@ -85,7 +85,7 @@ def test_my_breeding_on_screen(build_client: ClientFactory) -> None:
         page = client.get("/breeder").text
         token = client.cookies[CSRF_COOKIE]
         saved = client.post(
-            "/breeder", data={"csrf_token": token, "name": "J&JK Royal Python", "tagline": "x"}
+            "/breeder", data={"csrf_token": token, "name": "Sun & Scale Pythons", "tagline": "x"}
         )
         uploaded = client.post(
             "/breeder/logo",
@@ -102,7 +102,7 @@ def test_my_breeding_on_screen(build_client: ClientFactory) -> None:
         prices = client.get("/shop/pricelist").text
 
     assert "Name of the breeding" in page
-    assert "J&amp;JK Royal Python" in saved.text
+    assert "Sun &amp; Scale Pythons" in saved.text
     assert "The logo is saved." in uploaded.text
     assert "not a picture this can read" in bad.text
     assert logo.status_code == 200 and logo.headers["content-type"] == "image/png"
