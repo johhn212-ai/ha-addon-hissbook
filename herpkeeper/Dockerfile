@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/astral-sh/uv:0.12.19 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 
 # The base image is pinned here instead of taken from a BUILD_FROM argument.
 # The Supervisor only honours a build.yaml base image from its own registries;
