@@ -2,6 +2,10 @@
 
 Thanks for your interest in HissBook.
 
+## Licence of contributions
+
+HissBook is under the [Functional Source License](LICENSE.md); the species catalogue under the Apache License 2.0. Every pull request must accept the [Contributor Licence Agreement](CLA.md): tick the box in the pull request template. Pull requests without it are not merged.
+
 ## Ground rules
 
 - Open an issue before larger changes so we can agree on the approach.

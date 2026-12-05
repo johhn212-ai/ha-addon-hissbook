@@ -53,4 +53,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Translations are especially welcome.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+HissBook is source-available under the [Functional Source License 1.1, ALv2 Future License](LICENSE.md) (FSL-1.1-ALv2). You may use, change and share it for anything except offering a competing commercial product or service, e.g. hosting HissBook for others for money. Running it at home, in your own breeding business, for research or teaching is fine. Two years after each version is published, that version also becomes available under the Apache License 2.0.
+
+The species catalogue in [`hissbook/catalogue`](hissbook/catalogue/README.md) stays under the [Apache License 2.0](hissbook/catalogue/LICENSE); its photographs keep their own licences.
+
+The name HissBook and the logo are not covered by either licence. Versions up to 0.2.0 were released under the Apache License 2.0.

@@ -81,7 +81,7 @@ jobs:
             org.opencontainers.image.version=${{ env.VERSION }}
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.description=HissBook add-on for Home Assistant (${{ matrix.arch }})
-            org.opencontainers.image.licenses=Apache-2.0
+            org.opencontainers.image.licenses=FSL-1.1-ALv2
 
   release:
     name: Release with the catalogue bundle

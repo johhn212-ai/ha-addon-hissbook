@@ -1,5 +1,18 @@
 # Changelog of the catalogue
 
+## 3.5.1
+
+**Česky**
+
+- Balíček katalogu nese vlastní soubor `LICENSE` (Apache License 2.0).
+  Katalog zůstává pod Apache 2.0, i když zbytek repozitáře má jinou licenci.
+
+**English**
+
+- The catalogue package carries its own `LICENSE` file (Apache License 2.0).
+  The catalogue stays under Apache 2.0 although the rest of the repository has
+  another licence.
+
 ## 3.5.0
 
 **Česky**

@@ -1,7 +1,7 @@
 # HissBook – specifikace (v1)
 
 Evidence chovu plazů (krajty královské, agamy vousaté, želvy) a krmných chovů (mastomys, šváb dubia, sklad cvrčků) jako **Home Assistant add-on**.
-Veřejný open-source projekt (Apache-2.0), repozitář `johhn212-ai/ha-addon-herpkeeper`. UI vícejazyčné (cs, en), identifikátory a zdrojové texty v kódu anglicky.
+Veřejný projekt se zveřejněným zdrojovým kódem (FSL-1.1-ALv2, katalog Apache-2.0), repozitář `johhn212-ai/ha-addon-herpkeeper`. UI vícejazyčné (cs, en), identifikátory a zdrojové texty v kódu anglicky.
 
 ## 1. Rozhodnutí o architektuře
 
@@ -22,7 +22,7 @@ Veřejný open-source projekt (Apache-2.0), repozitář `johhn212-ai/ha-addon-he
 ha-addon-herpkeeper/
 ├── repository.yaml
 ├── README.md / README.cs.md
-├── LICENSE                      # Apache-2.0
+├── LICENSE.md                   # FSL-1.1-ALv2 (katalog: hissbook/catalogue/LICENSE, Apache-2.0)
 ├── CONTRIBUTING.md / SECURITY.md
 ├── docs/                        # SPEC.md, TASKS.md
 ├── hissbook/                  # add-on

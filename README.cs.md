@@ -48,4 +48,8 @@ HissBook je evidence, ne řídicí systém. Topení musí regulovat hardwarový 
 
 ## Licence
 
-[Apache License 2.0](LICENSE)
+HissBook má zveřejněný zdrojový kód pod licencí [Functional Source License 1.1, ALv2 Future License](LICENSE.md) (FSL-1.1-ALv2). Smíte ho používat, upravovat a šířit k čemukoli kromě konkurenčního komerčního produktu nebo služby, třeba placeného provozu HissBooku pro jiné. Doma, ve vlastní chovatelské stanici, ve výzkumu i ve výuce ho používat můžete. Každá verze se dva roky po vydání stává dostupnou i pod licencí Apache 2.0.
+
+Katalog druhů v [`hissbook/catalogue`](hissbook/catalogue/README.md) zůstává pod [Apache License 2.0](hissbook/catalogue/LICENSE); fotografie mají své vlastní licence.
+
+Název HissBook a logo nespadají pod žádnou z licencí. Verze do 0.2.0 vyšly pod Apache License 2.0.
