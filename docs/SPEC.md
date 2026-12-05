@@ -1,7 +1,7 @@
 # HissBook – specifikace (v1)
 
 Evidence chovu plazů (krajty královské, agamy vousaté, želvy) a krmných chovů (mastomys, šváb dubia, sklad cvrčků) jako **Home Assistant add-on**.
-Veřejný projekt se zveřejněným zdrojovým kódem (FSL-1.1-ALv2, katalog Apache-2.0), repozitář `johhn212-ai/ha-addon-herpkeeper`. UI vícejazyčné (cs, en), identifikátory a zdrojové texty v kódu anglicky.
+Veřejný projekt se zveřejněným zdrojovým kódem (FSL-1.1-ALv2, katalog Apache-2.0), repozitář `johhn212-ai/ha-addon-hissbook`. UI vícejazyčné (cs, en), identifikátory a zdrojové texty v kódu anglicky.
 
 ## 1. Rozhodnutí o architektuře
 
@@ -19,7 +19,7 @@ Veřejný projekt se zveřejněným zdrojovým kódem (FSL-1.1-ALv2, katalog Apa
 ## 2. Struktura repozitáře
 
 ```
-ha-addon-herpkeeper/
+ha-addon-hissbook/
 ├── repository.yaml
 ├── README.md / README.cs.md
 ├── LICENSE.md                   # FSL-1.1-ALv2 (katalog: hissbook/catalogue/LICENSE, Apache-2.0)
@@ -316,7 +316,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - Větve: práce přes větve `t01-…` a PR do `main`, commit zprávy anglicky. Ochrana `main` se zapne až po zveřejnění (u soukromého repa na GitHub Free není k dispozici), do té doby platí konvence.
 - Kontrola tajemství: `pre-commit` s hooky `gitleaks`, `ruff` a `ruff-format`; stejné kontroly běží v CI na každém PR.
 - CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný. Až image projde, druhá úloha (`release`, jediná s právem zápisu do obsahu) sestaví balíček katalogu (§5a) a založí release tagu s textem z `hissbook/CHANGELOG.md`; release, který už existuje, jen dostane balíček (`--clobber`).
-- Nasazení v HA po zveřejnění: *Settings → Apps → Install app → ⋮ → Repositories* (česky *Nastavení → Aplikace → Nainstalovat aplikaci → ⋮ → Úložiště*, kde „Úložiště“ je překlad slova Repositories) → `https://github.com/johhn212-ai/ha-addon-herpkeeper` → instalace → volby → start. Během soukromé fáze viz §14.
+- Nasazení v HA po zveřejnění: *Settings → Apps → Install app → ⋮ → Repositories* (česky *Nastavení → Aplikace → Nainstalovat aplikaci → ⋮ → Úložiště*, kde „Úložiště“ je překlad slova Repositories) → `https://github.com/johhn212-ai/ha-addon-hissbook` → instalace → volby → start. Během soukromé fáze viz §14.
 
 ## 12. Příprava na straně NAS a HA (ručně)
 
@@ -345,7 +345,7 @@ Repozitář je během vývoje soukromý. Vše se od začátku dělá tak, jako b
 - Texty issues a PR psát tak, aby mohly být veřejné.
 
 **Instalace do HA během soukromé fáze** (varianta A je výchozí):
-- A) Repozitář v obchodě s aplikacemi (§11) přes URL s tokenem: `https://<login>:<token>@github.com/<login>/ha-addon-herpkeeper`. Token = fine-grained PAT jen pro tento repozitář, oprávnění *Contents: Read-only*, s expirací. Aktualizace add-onu fungují normálně přes zvýšení `version`.
+- A) Repozitář v obchodě s aplikacemi (§11) přes URL s tokenem: `https://<login>:<token>@github.com/<login>/ha-addon-hissbook`. Token = fine-grained PAT jen pro tento repozitář, oprávnění *Contents: Read-only*, s expirací. Aktualizace add-onu fungují normálně přes zvýšení `version`.
 - B) Záloha, pokud A nepůjde: lokální add-on, obsah složky `hissbook/` do `/addons/herpkeeper` přes add-on Samba nebo SSH, aktualizace ručně.
 - `image` v `config.yaml` zůstává vypnutý, HA sestavuje image lokálně. Není tak potřeba přihlášení k soukromému GHCR.
 

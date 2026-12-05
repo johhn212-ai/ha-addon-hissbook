@@ -17,7 +17,7 @@
 
 First public release. HerpKeeper was developed and used daily in a private
 installation through versions 0.0.1–0.0.115; that history is kept, in Czech,
-in [`docs/HISTORY.cs.md`](https://github.com/johhn212-ai/ha-addon-herpkeeper/blob/main/docs/HISTORY.cs.md).
+in [`docs/HISTORY.cs.md`](https://github.com/johhn212-ai/ha-addon-hissbook/blob/main/docs/HISTORY.cs.md).
 
 **What is in it**
 

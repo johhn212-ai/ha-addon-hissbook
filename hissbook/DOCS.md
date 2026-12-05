@@ -5,9 +5,11 @@ Records for a reptile collection, breeding projects and feeder colonies, availab
 ## Installation
 
 1. In Home Assistant open **Settings → Apps → App store** (older versions: **Settings → Add-ons → Add-on store**), then **⋮ → Repositories**.
-2. Add `https://github.com/johhn212-ai/ha-addon-herpkeeper` and close the dialog.
+2. Add `https://github.com/johhn212-ai/ha-addon-hissbook` and close the dialog.
 3. Find **HissBook** in the store, **Install**, then **Start**. Turn on **Show in sidebar**.
 4. Before the first start, set **currency** (and **language**, if the browser's should not decide) under **Configuration**.
+
+The repository used to be called `ha-addon-herpkeeper`. If you added it under that address, keep it: GitHub forwards it to the new one. Home Assistant derives the app's identity from the repository address, so replacing the address would install HissBook again as a new app, without your data.
 
 Runs on amd64 and aarch64 (Raspberry Pi 4/5, Home Assistant Green and Yellow). The database lives in the add-on's own storage and goes into every Home Assistant backup; photos, papers and nightly copies go to `/share/hissbook`.
 

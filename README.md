@@ -38,10 +38,10 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 
 ## Installation
 
-[![Open your Home Assistant instance and show the add app repository dialog with this repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-herpkeeper)
+[![Open your Home Assistant instance and show the add app repository dialog with this repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-hissbook)
 
 Or by hand: **Settings → Apps → App store → ⋮ → Repositories** and add
-`https://github.com/johhn212-ai/ha-addon-herpkeeper`. Then install **HissBook**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](hissbook/DOCS.md#installation).
+`https://github.com/johhn212-ai/ha-addon-hissbook`. Then install **HissBook**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](hissbook/DOCS.md#installation).
 
 ## Safety
 
