@@ -9,10 +9,11 @@ from http import HTTPStatus
 from typing import Annotated, Any, Final
 
 from fastapi import APIRouter, Depends, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
-from app import data_export
+from app import backup, data_export
 from app.db import get_db_session
 
 router = APIRouter(prefix="/data", tags=["data"])
@@ -41,6 +42,9 @@ def _page(
         context={
             "busy": busy,
             "imported": request.query_params.get("imported"),
+            "backed_up": request.query_params.get("backed_up"),
+            "backup_failed": request.query_params.get("backup_failed"),
+            "last_backup": backup.last_run(session),
             "failure": failure,
             "max_megabytes": data_export.MAX_IMPORT_BYTES // (1024 * 1024),
         },
@@ -52,6 +56,18 @@ def _page(
 async def page(request: Request, session: SessionDep) -> Response:
     """Offer the export, and the import while the collection is still empty."""
     return _page(request, session)
+
+
+@router.post("/backup", name="data_backup")
+async def back_up_now(request: Request) -> Response:
+    """Copy the database to the share now, as the nightly backup does."""
+    result = await run_in_threadpool(backup.run_and_record)
+    target = request.url_for("data_page").path
+    if result.ok and result.path is not None:
+        return RedirectResponse(
+            f"{target}?backed_up={result.path.name}", status_code=HTTPStatus.SEE_OTHER
+        )
+    return RedirectResponse(f"{target}?backup_failed=1", status_code=HTTPStatus.SEE_OTHER)
 
 
 @router.get("/export", name="data_export")

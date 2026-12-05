@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- **Back up now** on the *Your data* page: copies the database to the backup folder on the share at once, as the nightly backup does, and shows when the last backup ran.
+- Groundwork for the new name: a fresh install with an empty database takes over the newest sound database from `/share/hissbook/restore` or from the old backup folder `/share/herpkeeper/backup`. An existing database is never replaced, and the source file is only read.
+
 ## 0.1.0
 
 First public release. HerpKeeper was developed and used daily in a private

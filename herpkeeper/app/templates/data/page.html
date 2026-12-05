@@ -12,6 +12,12 @@
   </div>
 </div>
 
+{% if backed_up %}
+<div class="inline-error ok" role="status"><span>{{ _("The database was copied to the share: %(name)s", name=backed_up) }}</span></div>
+{% endif %}
+{% if backup_failed %}
+<div class="inline-error" role="alert"><span>{{ _("The backup did not work. The add-on log says why; the share may be asleep or full.") }}</span></div>
+{% endif %}
 {% if imported %}
 <div class="inline-error ok" role="status"><span>{{ _("The export was brought back: %(count)s records.", count=imported) }}</span></div>
 {% endif %}
@@ -31,6 +37,18 @@
 {% endif %}
 
 <div class="columns">
+  <section class="panel">
+    <h2>{{ _("Backup") }}</h2>
+    <p class="muted">{{ _("A copy of the whole database goes to the backup folder on the share every night. Make one now before a big change.") }}</p>
+    {% if last_backup %}
+    <p class="muted small">{{ _("Last backup: %(when)s", when=format_datetime(last_backup.started_at, 'short')) }}{% if last_backup.error %} · <span class="chip small warn-high">{{ _("failed") }}</span>{% elif last_backup.path %} · <span class="uid">{{ last_backup.path }}</span>{% endif %}</p>
+    {% endif %}
+    <form method="post" action="{{ path('data_backup') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-actions"><button class="button" type="submit">{{ _("Back up now") }}</button></div>
+    </form>
+  </section>
+
   <section class="panel">
     <h2>{{ _("Export") }}</h2>
     <p class="muted">{{ _("A ZIP with every table twice: as CSV for a spreadsheet and as JSON for bringing it back. Times are UTC, amounts have two decimals and choices are their stored values.") }}</p>
