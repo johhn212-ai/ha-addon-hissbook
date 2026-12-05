@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HerpKeeper 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 21:43+0100\n"
+"POT-Creation-Date: 2026-12-05 23:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4173,6 +4173,15 @@ msgid "The catalogue shipped with the add-on is version %(version)s."
 msgstr ""
 
 #, python-format
+msgid "The database was copied to the share: %(name)s"
+msgstr ""
+
+msgid ""
+"The backup did not work. The add-on log says why; the share may be asleep"
+" or full."
+msgstr ""
+
+#, python-format
 msgid "The export was brought back: %(count)s records."
 msgstr ""
 
@@ -4210,6 +4219,21 @@ msgid ""
 msgstr ""
 
 msgid "The export could not be brought back."
+msgstr ""
+
+msgid ""
+"A copy of the whole database goes to the backup folder on the share every"
+" night. Make one now before a big change."
+msgstr ""
+
+#, python-format
+msgid "Last backup: %(when)s"
+msgstr ""
+
+msgid "failed"
+msgstr ""
+
+msgid "Back up now"
 msgstr ""
 
 msgid "Export"
@@ -6306,9 +6330,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "none yet"
-msgstr ""
-
-msgid "failed"
 msgstr ""
 
 msgid "tonight at half past two"

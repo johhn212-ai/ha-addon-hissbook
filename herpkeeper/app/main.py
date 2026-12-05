@@ -12,6 +12,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app import __version__, scheduler
+from app.adopt import adopt_previous
 from app.catalogue_source import ASSETS_DIR
 from app.db import session_scope
 from app.errors import register_error_handlers
@@ -69,6 +70,7 @@ mimetypes.add_type("font/woff2", ".woff2")
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Bring the database up to date, seed it, and start the nightly backup."""
     load_catalogues()
+    adopt_previous(get_settings().database_path)
     upgrade_to_head()
     with session_scope() as session:
         load_seed(session)
