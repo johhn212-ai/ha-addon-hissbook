@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Money") }} · {{ season.label }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Money") }}</h1>
+    <p class="muted">{{ _("A breeding season runs from July to June. Sales count on the day they were closed, feeders bought with a price on the day the batch came in.") }}</p>
+  </div>
+  <form class="actions" method="get" action="{{ path('costs_page') }}">
+    {% if earlier %}<a class="button ghost icon" href="{{ path('costs_page') }}?season={{ earlier.label | urlencode }}" aria-label="{{ _('Season before') }}">‹</a>{% endif %}
+    <label class="sr-only" for="season">{{ _("Season") }}</label>
+    <select class="field" id="season" name="season" onchange="this.form.submit()">
+      {% for item in seasons %}
+      <option value="{{ item.label }}"{% if item.label == season.label %} selected{% endif %}>{{ item.label }}</option>
+      {% endfor %}
+      {% if season.label not in seasons | map(attribute='label') | list %}
+      <option value="{{ season.label }}" selected>{{ season.label }}</option>
+      {% endif %}
+    </select>
+    <noscript><button class="button ghost" type="submit">{{ _("Show") }}</button></noscript>
+    {% if later %}<a class="button ghost icon" href="{{ path('costs_page') }}?season={{ later.label | urlencode }}" aria-label="{{ _('Season after') }}">›</a>{% endif %}
+  </form>
+</div>
+
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure == 'date' %}{{ _("The day of an expense is a real day, not in the future.") }}
+    {% elif failure == 'category' %}{{ _("Pick what the money was spent on.") }}
+    {% elif failure == 'amount' %}{{ _("An amount is a number above zero with at most two decimals, for example 450 or 1 250,50.") }}
+    {% elif failure == 'season' %}{{ _("A season is written like 2026/27. Showing the current one.") }}
+    {% else %}{{ _("The change could not be saved.") }}{% endif %}
+  </span>
+</div>
+{% elif added %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
+
+<ul class="money-cards">
+  <li class="money-card"><span class="money-label">{{ _("Brought in") }}</span><span class="money-figure">{{ format_money(book.revenue) }}</span></li>
+  <li class="money-card"><span class="money-label">{{ _("Spent") }}</span><span class="money-figure">{{ format_money(book.costs) }}</span></li>
+  <li class="money-card {{ 'gain' if book.result >= 0 else 'loss' }}"><span class="money-label">{{ _("Result") }}</span><span class="money-figure">{{ format_money(book.result) }}</span></li>
+</ul>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Spent, by what on") }}</h2>
+    <table class="table">
+      <tbody>
+        {% for category, amount in book.by_category.items() %}
+        <tr><td>{{ expense_category_label(category) }}</td><td class="uid num">{{ format_money(amount) }}</td></tr>
+        {% endfor %}
+        <tr><td>{{ _("Feeders bought in batches") }}</td><td class="uid num">{{ format_money(book.feed_bought) }}</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th>{{ _("Together") }}</th><th class="uid num">{{ format_money(book.costs) }}</th></tr>
+      </tfoot>
+    </table>
+    <p class="muted small">{{ _("Feeders bought with a price on the feeder screen are counted here already. Do not write the same batch down again as food.") }}</p>
+  </section>
+
+  <section class="panel" id="expense">
+    <h2>{{ _("Write an expense down") }}</h2>
+    <form class="grid" method="post" action="{{ path('costs_add') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="season" value="{{ season.label }}">
+      <label class="field-row">
+        <span>{{ _("Day") }}</span>
+        <input class="field" type="date" name="date" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}" required>
+      </label>
+      <label class="field-row">
+        <span>{{ _("Spent on") }}</span>
+        <select class="field" name="category" required>
+          {% for category in categories %}<option value="{{ category.value }}">{{ expense_category_label(category) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field-row">
+        <span>{{ _("Amount") }}</span>
+        <input class="field" type="text" name="amount" inputmode="decimal" autocomplete="off" required>
+      </label>
+      <label class="field-row">
+        <span>{{ _("Note") }}</span>
+        <input class="field" type="text" name="note" maxlength="500">
+      </label>
+      <div class="form-actions"><button class="button" type="submit">{{ _("Write it down") }}</button></div>
+    </form>
+  </section>
+</div>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Sales closed") }}</h2>
+    {% if book.sales %}
+    <table class="table">
+      <tbody>
+        {% for line in book.sales %}
+        <tr>
+          <td>
+            {% if line.animal %}<a href="{{ path('animals_detail', animal_id=line.animal.id) }}">{{ line.animal.uid }}</a>{% if line.animal.name %} <span class="muted">{{ line.animal.name }}</span>{% endif %}{% else %}—{% endif %}
+          </td>
+          <td class="uid">{{ format_day(line.sale.sold_at, 'medium') }}</td>
+          <td class="uid num">{{ format_money(line.sale.price) if line.sale.price is not none else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ _("No sale was closed in this season.") }}</p>
+    {% endif %}
+    {% if book.feed_sales %}
+    <h3>{{ _("Feeders sold") }} <span class="muted">· {{ format_money(book.feed_sold) }}</span></h3>
+    <table class="table">
+      <tbody>
+        {% for line in book.feed_sales %}
+        <tr>
+          <td>{{ -line.moved.delta }} × {{ local_text(line.item.name_i18n) if line.item else '—' }}{% if line.moved.supplier %} <span class="muted">{{ line.moved.supplier }}</span>{% endif %}</td>
+          <td class="uid">{{ format_day(line.moved.ts, 'medium') }}</td>
+          <td class="uid num">{{ format_money(line.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Expenses") }}</h2>
+    {% if book.expenses or book.purchases %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Expenses') }}">
+    <table class="table">
+      <tbody>
+        {% for expense in book.expenses %}
+        <tr>
+          <td class="uid">{{ format_date(expense.date, 'medium') }}</td>
+          <td><span class="chip small">{{ expense_category_label(expense.category) }}</span>{% if expense.note %} {{ expense.note }}{% endif %}</td>
+          <td class="uid num">{{ format_money(expense.amount) }}</td>
+          <td>
+            <form method="post" action="{{ path('costs_delete', expense_id=expense.id) }}"
+                  onsubmit='return confirm({{ _("Take this expense out?") | tojson }})'>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="link danger" type="submit">{{ _("Remove") }}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+        {% for line in book.purchases %}
+        <tr>
+          <td class="uid">{{ format_day(line.moved.ts, 'medium') }}</td>
+          <td><span class="chip small">{{ _("Feeders") }}</span> {{ local_text(line.item.name_i18n) if line.item else '' }} × {{ line.moved.delta | abs }}{% if line.moved.supplier %} <span class="muted">· {{ line.moved.supplier }}</span>{% endif %}</td>
+          <td class="uid num">{{ format_money(line.cost) }}</td>
+          <td></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="muted">{{ _("Nothing was spent in this season yet.") }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

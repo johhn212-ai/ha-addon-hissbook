@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% import "partials/breeding.html" as breed with context %}
+
+{% block title %}{{ _("Clutch") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('breeding_season') }}">{{ _("Breeding season") }}</a>
+      {% if pairing %}<span class="sep">/</span> <a href="{{ path('breeding_pairing', pairing_id=pairing.id) }}">{{ _("Pairing") }}</a>{% endif %}
+    </p>
+    <h1>{{ _("Clutch of %(when)s", when=format_date(clutch.laid_date, 'long')) }}</h1>
+    <p class="subtitle">
+      {% if female %}<a class="chip" href="{{ path('animals_detail', animal_id=female.id) }}">{{ female.name or female.uid }}</a>{% endif %}
+      {% if male %}<span class="muted">×</span> <a class="chip" href="{{ path('animals_detail', animal_id=male.id) }}">{{ male.name or male.uid }}</a>{% endif %}
+    </p>
+  </div>
+</div>
+
+{{ breed.failure(failed) }}
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("The eggs") }}</h2>
+    <dl class="facts">
+      <div><dt>{{ _("Laid") }}</dt><dd class="uid">{{ clutch.eggs_total }}</dd></div>
+      <div><dt>{{ _("Fertile") }}</dt><dd class="uid">{{ clutch.eggs_fertile }}</dd></div>
+      <div><dt>{{ _("Slugs") }}</dt><dd class="uid">{{ clutch.eggs_slug }}</dd></div>
+      <div><dt>{{ _("Hatched") }}</dt><dd class="uid">{{ clutch.hatched_count }}</dd></div>
+      {% if incubator %}<div><dt>{{ _("Incubator") }}</dt><dd>{{ incubator.name }}</dd></div>{% endif %}
+      {% if clutch.incubation_temp_c %}<div><dt>{{ _("Temperature") }}</dt><dd class="uid">{{ clutch.incubation_temp_c }} °C</dd></div>{% endif %}
+      <div><dt>{{ _("Hatching") }}</dt><dd>{{ breed.countdown(countdown) }}</dd></div>
+    </dl>
+    {% if clutch.note %}<p class="notes">{{ clutch.note }}</p>{% endif %}
+
+    <h3>{{ _("Eggs taken out") }}</h3>
+    {% if removals %}
+    <ul class="timeline">
+      {% for removal in removals %}
+      <li>
+        <span class="when uid">{{ format_date(removal.removed_on, 'short') }}</span>
+        <span class="what">{{ removal.count }}× {{ breed.removal_reason(removal.reason) }}{% if removal.note %} <span class="muted">· {{ removal.note }}</span>{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _("None so far.") }}</p>
+    {% endif %}
+    <form class="tap-row" method="post" action="{{ path('breeding_egg_removal', clutch_id=clutch.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field narrow">
+        <span>{{ _("How many") }}</span>
+        <input type="number" name="count" min="1" max="{{ clutch.eggs_total }}" value="1" inputmode="numeric" required>
+      </label>
+      <label class="field">
+        <span>{{ _("Why") }}</span>
+        <select name="reason">
+          {% for reason in removal_reasons %}<option value="{{ reason }}">{{ breed.removal_reason(reason) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ _("When") }}</span>
+        <input type="date" name="removed_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}">
+      </label>
+      <label class="field">
+        <span>{{ _("Note") }}</span>
+        <input type="text" name="note" maxlength="500">
+      </label>
+      <button class="button ghost" type="submit">{{ _("Take out") }}</button>
+    </form>
+  </section>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>{{ _("Hatch") }}</h2>
+      {% if remaining > 0 %}
+      <p class="muted">
+        {% trans count=remaining %}{{ count }} fertile egg is still to hatch.{% pluralize %}{{ count }} fertile eggs are still to hatch.{% endtrans %}
+      </p>
+      <form class="tap-row" method="post" action="{{ path('breeding_hatch', clutch_id=clutch.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field narrow">
+          <span>{{ _("How many") }}</span>
+          <input type="number" name="count" min="1" max="{{ remaining }}" value="{{ remaining }}" inputmode="numeric" required>
+        </label>
+        <label class="field">
+          <span>{{ _("Hatched on") }}</span>
+          <input type="date" name="hatched_on" value="{{ today.isoformat() }}">
+        </label>
+        <button class="button" type="submit">{{ _("Create the hatchlings") }}</button>
+      </form>
+      <p class="muted">{{ _("Each one gets its own identifier, both parents, this clutch, unknown sex and the status juvenile. Their genetics are left empty until somebody looks.") }}</p>
+      {% else %}
+      <p class="muted">{{ _("Every fertile egg of this clutch is accounted for.") }}</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>{{ _("Photos of the clutch") }}</h2>
+      {% if photos %}
+      <ul class="thumbs">
+        {% for shown in photos %}
+        <li>{% if shown.present %}<a href="{{ path('media_file', document_id=shown.document.id) }}" target="_blank" rel="noopener"><img src="{{ path('media_thumb', document_id=shown.document.id) }}" alt="{{ shown.document.original_name }}" loading="lazy"></a>{% else %}<span class="muted">{{ shown.document.original_name }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if share_ready and female %}
+      <form class="tap-row" method="post" action="{{ path('media_upload', animal_id=female.id) }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="clutch_id" value="{{ clutch.id }}">
+        <label class="field">
+          <span>{{ _("Picture of the eggs") }}</span>
+          <input type="file" name="file" accept="image/*" capture="environment" required>
+        </label>
+        <button class="button ghost" type="submit">{{ _("Upload") }}</button>
+      </form>
+      {% elif not share_ready %}
+      <p class="muted">{{ _("The storage share is not reachable, so photos cannot be kept now.") }}</p>
+      {% endif %}
+    </section>
+
+    {% if hatchlings %}
+    <section class="panel">
+      <h2>{% trans count=hatchlings|length %}{{ count }} hatchling{% pluralize %}{{ count }} hatchlings{% endtrans %}</h2>
+      <ul class="chips">
+        {% for baby in hatchlings %}
+        <li><a class="chip" href="{{ path('animals_detail', animal_id=baby.id) }}">{{ baby.uid }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

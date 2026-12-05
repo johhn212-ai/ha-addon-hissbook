@@ -30,7 +30,7 @@ jobs:
     needs: version
     runs-on: ubuntu-latest
     # One image per architecture, named the way the Supervisor fills in
-    # {arch} in config.yaml: ghcr.io/johhn212-ai/<arch>-addon-herpkeeper.
+    # {arch} in config.yaml: ghcr.io/johhn212-ai/<arch>-addon-hissbook.
     strategy:
       fail-fast: true
       matrix:
@@ -43,7 +43,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/johhn212-ai/${{ matrix.arch }}-addon-herpkeeper
+      IMAGE: ghcr.io/johhn212-ai/${{ matrix.arch }}-addon-hissbook
       VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Check out the repository
@@ -66,7 +66,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
-          context: ./herpkeeper
+          context: ./hissbook
           platforms: ${{ matrix.platform }}
           push: true
           provenance: false
@@ -80,7 +80,7 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.version=${{ env.VERSION }}
             org.opencontainers.image.revision=${{ github.sha }}
-            org.opencontainers.image.description=HerpKeeper add-on for Home Assistant (${{ matrix.arch }})
+            org.opencontainers.image.description=HissBook add-on for Home Assistant (${{ matrix.arch }})
             org.opencontainers.image.licenses=Apache-2.0
 
   release:

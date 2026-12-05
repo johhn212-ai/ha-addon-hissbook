@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Papers") }} · HissBook{% endblock %}
+
+{% macro animal_options(selected=none) %}
+{% for animal in animals %}
+<option value="{{ animal.id }}"{% if animal.id == selected %} selected{% endif %}>{{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}{% if animal.status.value in ('sold', 'deceased') %} ({{ status_label(animal.status)|lower }}){% endif %}</option>
+{% endfor %}
+{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Papers") }}</h1>
+    <p class="subtitle muted">{{ _("Every animal's papers in one place: what you uploaded, and the documents issued here from the records.") }}</p>
+  </div>
+  <div class="actions"><a class="button ghost" href="{{ path('breeder_page') }}">{{ _("My breeding") }}</a></div>
+</div>
+
+{% if notice %}
+<div class="inline-error ok" role="status"><span>
+  {%- if notice == 'uploaded' %}{{ _("The paper is kept.") }}
+  {%- elif notice == 'kept' %}{{ _("Issued and kept among the animal's papers.") }}
+  {%- else %}{{ _("The paper is gone.") }}{% endif -%}
+</span></div>
+{% endif %}
+{% if failure %}
+<div class="inline-error" role="alert"><span>
+  {%- if failure == 'share' %}{{ _("The share for files cannot be reached, so nothing could be kept. Check the media folder in the options.") }}
+  {%- elif failure == 'file' %}{{ _("That file cannot be kept: a PDF or a picture up to 15 MB.") }}
+  {%- elif failure == 'fonts' %}{{ _("The document cannot be printed: its typeface is missing from the add-on.") }}
+  {%- else %}{{ _("Pick an animal from the list.") }}{% endif -%}
+</span></div>
+{% endif %}
+
+<div class="columns">
+  <section class="panel" id="issue">
+    <div class="panel-head">
+      <h2>{{ _("Issue a document") }}</h2>
+      <span class="muted">{{ _("Made from the records, with your logo and contacts.") }}</span>
+    </div>
+    {% if not fonts %}<p class="muted">{{ _("The document cannot be printed: its typeface is missing from the add-on.") }}</p>{% endif %}
+    <form class="form grid" method="post" action="{{ path('papers_issue') }}" target="_blank">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field-row"><span>{{ _("Animal") }}</span>
+        <select class="field" name="animal_id" required>{{ animal_options(chosen) }}</select></label>
+      <label class="field-row"><span>{{ _("Document") }}</span>
+        <select class="field" name="what">
+          <option value="certificate">{{ _("Certificate of origin and genetics") }}</option>
+          <option value="record">{{ _("Animal record") }}</option>
+        </select></label>
+      <div class="tap-row">
+        <button class="button" type="submit">{{ _("Show the PDF") }}</button>
+        <button class="button ghost" type="submit" name="keep" value="1" formtarget="_self"{% if not share_ready %} disabled title="{{ _('The share for files cannot be reached.') }}"{% endif %}>{{ _("Issue and keep it") }}</button>
+      </div>
+    </form>
+    <p class="muted small">{{ _("Kept, the document is stored against the animal with today's date and is listed below; a certificate counts as its proof of origin.") }}</p>
+  </section>
+
+  <section class="panel" id="upload">
+    <div class="panel-head">
+      <h2>{{ _("Upload a paper") }}</h2>
+      <span class="muted">{{ _("PDF or a picture, up to 15 MB.") }}</span>
+    </div>
+    {% if not share_ready %}<p class="muted">{{ _("The share for files cannot be reached, so nothing could be kept. Check the media folder in the options.") }}</p>{% endif %}
+    <form class="form grid" method="post" action="{{ path('papers_upload') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field-row"><span>{{ _("Animal") }}</span>
+        <select class="field" name="animal_id" required>{{ animal_options(chosen) }}</select></label>
+      <label class="field-row"><span>{{ _("What it is") }}</span>
+        <select class="field" name="kind">{% for item in kinds %}<option value="{{ item.value }}">{{ document_kind_label(item) }}</option>{% endfor %}</select></label>
+      <label class="field-row"><span>{{ _("File") }}</span>
+        <input class="field" type="file" name="file" accept="application/pdf,image/*" required></label>
+      <button class="button" type="submit"{% if not share_ready %} disabled{% endif %}>{{ _("Upload") }}</button>
+    </form>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ _("All papers") }}</h2>
+    <span class="muted">{% trans count=papers|length %}{{ count }} paper{% pluralize %}{{ count }} papers{% endtrans %}</span>
+  </div>
+  <form class="filters" method="get" action="{{ path('papers_page') }}">
+    <input class="field" type="search" name="q" value="{{ query }}" placeholder="{{ _('Code, name or file') }}" aria-label="{{ _('Code, name or file') }}">
+    <select class="field" name="kind" aria-label="{{ _('What it is') }}">
+      <option value="">{{ _("Every kind") }}</option>
+      {% for item in kinds %}<option value="{{ item.value }}"{% if kind == item %} selected{% endif %}>{{ document_kind_label(item) }}</option>{% endfor %}
+    </select>
+    <button class="button ghost" type="submit">{{ _("Filter") }}</button>
+  </form>
+  {% if papers %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ _("Animal") }}</th>
+        <th scope="col">{{ _("What it is") }}</th>
+        <th scope="col">{{ _("File") }}</th>
+        <th scope="col">{{ _("Kept on") }}</th>
+        <th scope="col"><span class="sr-only">{{ _("Actions") }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for paper in papers %}
+      {% set document = paper.document %}
+      <tr>
+        <td>{% if paper.animal %}<a href="{{ path('animals_detail', animal_id=paper.animal.id) }}">{{ paper.animal.uid }}</a>{% if paper.animal.name %} {{ paper.animal.name }}{% endif %}{% endif %}</td>
+        <td><span class="chip small">{{ document_kind_label(document.kind) }}</span></td>
+        <td>{% if paper.present %}<a href="{{ path('media_file', document_id=document.id) }}" target="_blank" rel="noopener">{{ document.original_name }}</a>{% else %}<span class="muted">{{ document.original_name }}</span> <span class="chip small warn-low">{{ _("not on the share") }}</span>{% endif %}
+          <div class="muted small">{{ format_decimal((document.size / 1024) | round(0), '0') }} kB</div></td>
+        <td>{{ format_datetime(document.created_at, 'short') }}</td>
+        <td>
+          <form method="post" action="{{ path('papers_delete', document_id=document.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link danger" type="submit">{{ _("Remove") }}</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{{ _("No paper yet. Upload one, or issue a certificate and keep it.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in HerpKeeper.
+Thanks for your interest in HissBook.
 
 ## Ground rules
 
@@ -13,7 +13,7 @@ Thanks for your interest in HerpKeeper.
 
 ## Translations
 
-Translation catalogs live in `herpkeeper/app/locales/<language>/LC_MESSAGES/messages.po`. New languages are welcome; open an issue with the language code.
+Translation catalogs live in `hissbook/app/locales/<language>/LC_MESSAGES/messages.po`. New languages are welcome; open an issue with the language code.
 
 ## Development
 

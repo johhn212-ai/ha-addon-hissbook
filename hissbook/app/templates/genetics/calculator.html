@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% import "partials/line_warnings.html" as lines %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
+
+{% block title %}{{ _("Pairing calculator") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Pairing calculator") }}</h1>
+    <p class="muted">{{ _("What a pairing can produce, and how likely each outcome is.") }}</p>
+  </div>
+</div>
+
+<form class="panel filters" method="get" action="{{ path('genetics_calculator') }}">
+  <label class="field">
+    <span>{{ _("Male") }}</span>
+    <select name="sire_id">
+      <option value="">{{ _("Choose") }}</option>
+      {% for animal in sires %}
+      <option value="{{ animal.id }}" {% if sire and sire.id == animal.id %}selected{% endif %}>
+        {{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ _("Female") }}</span>
+    <select name="dam_id">
+      <option value="">{{ _("Choose") }}</option>
+      {% for animal in dams %}
+      <option value="{{ animal.id }}" {% if dam and dam.id == animal.id %}selected{% endif %}>
+        {{ animal.uid }}{% if animal.name %} · {{ animal.name }}{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="button" type="submit">{{ _("Work it out") }}</button>
+</form>
+
+{% if mismatch %}
+<div class="inline-error" role="alert">
+  <span>{{ _("Those two are different species. Pick a pair of the same species.") }}</span>
+</div>
+{% elif too_many %}
+<div class="inline-error" role="alert">
+  <span>{{ _("That pairing has more distinct outcomes than a table can usefully show. Narrow it down by picking parents with fewer genes.") }}</span>
+</div>
+{% elif outcomes %}
+{{ issues_macros.parent_issues(parent_issues) }}
+{{ lines.line_warnings(line_notes) }}
+{% if line_bred %}
+{# Colours and patterns bred up over generations are not crossed: the table
+   is the genes, and this says what the parents bring of the rest. #}
+<div class="inline-error ok" role="note">
+  <span>
+    {{ _("Line-bred colours and patterns are not in the table, because they are not one gene:") }}
+    {% for name, who in line_bred %}<strong>{{ name }}</strong> ({% if who == 'both' %}{{ _("both parents") }}{% elif who == 'dam' %}{{ _("the dam") }}{% else %}{{ _("the sire") }}{% endif %}){% if not loop.last %}, {% endif %}{% endfor %}.
+    {{ _("How strongly the young show it depends on the line, not on a percentage.") }}
+  </span>
+</div>
+{% endif %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>
+      {{ _("From %(dam)s × %(sire)s", dam=dam.name or dam.uid, sire=sire.name or sire.uid) }}
+    </h2>
+    <span class="muted">{% trans count=outcomes|length %}{{ count }} outcome{% pluralize %}{{ count }} outcomes{% endtrans %}</span>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Chance") }}</th>
+        <th>{{ _("What comes out") }}</th>
+        <th>{{ _("Warnings") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for outcome, found in rows %}
+      <tr>
+        <td class="uid chance">{{ "%.2f"|format(outcome.percent) }} %</td>
+        <td>{{ outcome.name }}</td>
+        <td>
+          <span class="outcome-issues">
+          {% for kind, said in found %}
+          <span class="chip small issue-{{ kind.value }}" title="{{ said }}">{{ issue_kind_label(kind) }}</span>
+          {% endfor %}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">{{ _("Percentages are per egg, not per clutch. A quarter does not mean one in four hatchlings will be it.") }}</p>
+</section>
+{{ issues_macros.clutch_issues(shares) }}
+{% elif sire or dam %}
+<div class="empty">
+  <p class="empty-title">{{ _("Pick both parents") }}</p>
+  <p class="muted">{{ _("The calculator needs a male and a female from your records.") }}</p>
+</div>
+{% else %}
+<div class="empty">
+  <p class="empty-title">{{ _("Pick a pair") }}</p>
+  <p class="muted">{{ _("Every animal you have recorded with its genetics can be paired here.") }}</p>
+</div>
+{% endif %}
+{% endblock %}

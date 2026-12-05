@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}{{ rack.label or rack.name }} · {{ _("Change") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      <span class="sep">/</span>
+      <a href="{{ path('housing_rack', rack_id=rack.id) }}">{{ rack.label or rack.name }}</a>
+    </p>
+    <h1>{{ _("Change") }}</h1>
+    <p class="subtitle uid">
+      {{ millimetres(width_mm) }} × {{ millimetres(height_mm) }} mm ·
+      {{ _("box height %(mm)s mm", mm=millimetres(box_height_mm)) }}
+    </p>
+  </div>
+</div>
+
+{% if failure %}
+<div class="inline-error" role="alert">
+  <span>
+    {% if failure == 'name' %}{{ _("A rack needs a name.") }}
+    {% elif failure == 'taken' %}{{ _("That name is already used: %(names)s", names=names | join(", ")) }}
+    {% elif failure == 'shelves' %}{{ _("A rack has between 1 and %(high)s shelves.", high=max_shelves) }}
+    {% elif failure == 'pitch' %}{{ _("A shelf pitch is between 10 and 1000 mm.") }}
+    {% elif failure == 'thickness' %}{{ _("A shelf is thinner than the pitch, and at most 100 mm.") }}
+    {% elif failure == 'divider' %}{{ _("A divider is at most 100 mm.") }}
+    {% elif failure == 'width' %}{{ _("A column is between 20 and 2000 mm wide, and a rack holds at most %(high)s of them.", high=max_columns) }}
+    {% elif failure == 'box' %}{{ _("A tub is either one from the catalogue or all three of its own measurements.") }}
+    {% elif failure == 'template' %}{{ _("A position pattern uses {rack}, {shelf} and {column}, and nothing else.") }}
+    {% elif failure == 'last_column' %}{{ _("A rack keeps at least one column. Remove the whole rack instead.") }}
+    {% elif failure == 'occupied' %}{{ _("These boxes still hold an animal, so they cannot go: %(names)s. Move the animals first.", names=names | join(", ")) }}
+    {% else %}{{ _("The change could not be saved.") }}{% endif %}
+  </span>
+</div>
+{% endif %}
+
+<form class="panel form" method="post" action="{{ path('rack_save', rack_id=rack.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h2>{{ _("The rack itself") }}</h2>
+  <p class="muted">{{ _("Every box is named from the pattern, so renaming the rack renames its boxes. Printed labels stop matching.") }}</p>
+  <div class="grid">
+    <label class="field-row">
+      <span>{{ _("Name of the rack") }}</span>
+      <input class="field" type="text" name="name" maxlength="32" required value="{{ rack.name }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Label") }}</span>
+      <input class="field" type="text" name="label" maxlength="64" value="{{ rack.label or '' }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Shelves") }}</span>
+      <input class="field" type="number" name="shelf_count" inputmode="numeric"
+             min="1" max="{{ max_shelves }}" required value="{{ rack.shelf_count }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Shelf pitch in mm") }}</span>
+      <input class="field" type="number" name="shelf_pitch_mm" inputmode="numeric"
+             min="10" max="1000" required value="{{ rack.shelf_pitch_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Shelf thickness in mm") }}</span>
+      <input class="field" type="number" name="shelf_thickness_mm" inputmode="numeric"
+             min="0" max="100" required value="{{ rack.shelf_thickness_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Divider in mm") }}</span>
+      <input class="field" type="number" name="divider_mm" inputmode="numeric"
+             min="0" max="100" required value="{{ rack.divider_mm }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Position pattern") }}</span>
+      <input class="field" type="text" name="position_template" maxlength="64"
+             value="{{ rack.position_template }}">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Where it stands") }}</span>
+      <input class="field" type="text" name="location" maxlength="128" value="{{ rack.location or '' }}">
+    </label>
+  </div>
+  <label class="field-row">
+    <span>{{ _("Notes") }}</span>
+    <textarea class="field" name="notes" rows="3" maxlength="2000">{{ rack.notes or '' }}</textarea>
+  </label>
+  <div class="form-actions">
+    <button class="button" type="submit">{{ _("Save") }}</button>
+    <a class="button ghost" href="{{ path('housing_rack', rack_id=rack.id) }}">{{ _("Back") }}</a>
+  </div>
+</form>
+
+<section class="panel">
+  <h2>{{ _("Columns") }}</h2>
+  <p class="muted">{{ _("A column is one width of tub. Adding one adds a box on every shelf; removing one takes its boxes with it, unless an animal is in one of them.") }}</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Column") }}</th>
+        <th>{{ _("Width") }}</th>
+        <th>{{ _("Tub") }}</th>
+        <th>{{ _("Occupied") }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for column in columns %}
+      <tr>
+        <td class="uid">{{ column.index }}{% if column.label %} · {{ column.label }}{% endif %}</td>
+        <td class="uid">{{ millimetres(column.width_mm) }} mm</td>
+        <td>
+          {% if column.box_model %}{{ column.box_model }}{% endif %}
+          {% if column.box_width_mm %}
+          <span class="muted uid">{{ millimetres(column.box_width_mm) }} × {{ millimetres(column.box_depth_mm) }} × {{ millimetres(column.box_height_mm) }} mm</span>
+          {% else %}<span class="muted">{{ _("not measured") }}</span>{% endif %}
+        </td>
+        <td class="uid">{{ occupants.get(column.index, 0) }}</td>
+        <td>
+          {% if columns | length > 1 %}
+          <form method="post" action="{{ path('rack_column_delete', rack_id=rack.id, index=column.index) }}"
+                onsubmit='return confirm({{ _("Remove this column and its boxes?") | tojson }})'>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link danger" type="submit">{{ _("Remove") }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if columns | length < max_columns %}
+  <form class="grid" method="post" action="{{ path('rack_column_add', rack_id=rack.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row">
+      <span>{{ _("Width in mm") }}</span>
+      <input class="field" type="number" name="width_mm" inputmode="numeric" min="20" max="2000" required>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Tub from the catalogue") }}</span>
+      <select class="field" name="box_model_id">
+        <option value="">{{ _("Typed in below") }}</option>
+        {% for model in box_models %}
+        <option value="{{ model.id }}">{{ model.code }} · {{ model.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-row">
+      <span>{{ _("Tub width in mm") }}</span>
+      <input class="field" type="number" name="box_width_mm" inputmode="numeric" min="20" max="2000">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Tub depth in mm") }}</span>
+      <input class="field" type="number" name="box_depth_mm" inputmode="numeric" min="20" max="2000">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Tub height in mm") }}</span>
+      <input class="field" type="number" name="box_height_mm" inputmode="numeric" min="20" max="2000">
+    </label>
+    <label class="field-row">
+      <span>{{ _("Column label") }}</span>
+      <input class="field" type="text" name="label" maxlength="32">
+    </label>
+    <button class="button ghost add" type="submit">{{ _("Add column") }}</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}{{ local_text(product.name_i18n) }}{% else %}{{ _("Add a supplement card") }}{% endif %} · HissBook{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_food') }}#products">{{ _("What to buy") }}</a>
+  <span class="sep">›</span>
+  {% if product %}<a href="{{ path('catalogue_product', product_id=product.id) }}">{{ local_text(product.name_i18n) }}</a>{% else %}{{ _("Add a supplement card") }}{% endif %}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{% if product %}{{ local_text(product.name_i18n) }}{% else %}{{ _("Add a supplement card") }}{% endif %}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("A kind of supplement as it is bought: what it is, for whom, how it is given, how it keeps, what to read on the label and what to watch out for.") }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post"
+      action="{% if product %}{{ path('catalogue_product_save', product_id=product.id) }}{% else %}{{ path('catalogue_product_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Czech name") }}</span>
+        <input class="field grow" type="text" name="name_cs" maxlength="64" value="{{ form.name_cs }}">
+        {% if form.errors.get('name_cs') %}<span class="error">{{ form.errors.get('name_cs') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("English name") }}</span>
+        <input class="field grow" type="text" name="name_en" maxlength="64" value="{{ form.name_en }}">
+      </label>
+      <label class="field-row">
+        <span>{{ _("Code") }}</span>
+        {% if product and product.source.value == 'builtin' %}
+        <span class="static uid">{{ product.code }}</span>
+        <input type="hidden" name="code" value="{{ product.code }}">
+        {% else %}
+        <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% endif %}
+        {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Answers") }}</span>
+        <select class="field" name="topic">
+          <option value="">{{ _("No topic of the species' advice") }}</option>
+          {% for topic in topics %}
+          <option value="{{ topic.value }}" {% if form.topic == topic %}selected{% endif %}>{{ supplement_topic_label(topic) }}</option>
+          {% endfor %}
+        </select>
+        {% if form.errors.get('topic') %}<span class="error">{{ form.errors.get('topic') }}</span>{% endif %}
+      </label>
+    </div>
+    <fieldset class="checks">
+      <legend>{{ _("Suggested on the cards of") }}</legend>
+      <div class="choice">
+        {% for group in groups %}
+        <label class="chip toggle"><input type="checkbox" name="groups" value="{{ group.value }}" {% if group.value in form.groups %}checked{% endif %}>{{ species_group_label(group) }}</label>
+        {% endfor %}
+      </div>
+      <p class="muted small">{{ _("A species' card points to the cards of its topic that name its group. Tick none for a card the sources keep off routine use.") }}</p>
+      {% if form.errors.get('groups') %}<span class="error">{{ form.errors.get('groups') }}</span>{% endif %}
+    </fieldset>
+  </section>
+
+  <section class="panel">
+    <p class="muted">{{ _("The texts are written in the language the panel is in. The other language is kept as it was.") }}</p>
+    <div class="stack">
+      {% for name, label, rows in [
+        ('about', _("What it is"), 4),
+        ('for_whom', _("For whom"), 3),
+        ('how', _("How it is given"), 4),
+        ('storage', _("How it keeps"), 2),
+        ('label', _("On the label"), 3),
+      ] %}
+      <label class="field-row">
+        <span>{{ label }}</span>
+        <textarea class="field grow" name="{{ name }}" rows="{{ rows }}" maxlength="1500">{{ form.texts.get(name, '') }}</textarea>
+        {% if form.errors.get(name) %}<span class="error">{{ form.errors.get(name) }}</span>{% endif %}
+      </label>
+      {% endfor %}
+      <label class="field-row">
+        <span>{{ _("Watch out for") }}</span>
+        <textarea class="field grow" name="cautions" rows="4">{{ form.cautions_text }}</textarea>
+        <span class="muted small">{{ _("One warning per line.") }}</span>
+        {% if form.errors.get('cautions') %}<span class="error">{{ form.errors.get('cautions') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Sources") }}</span>
+        <textarea class="field grow" name="sources_text" rows="4">{{ form.sources_text }}</textarea>
+        <span class="muted small">{{ _("One per line, as: Title | https://...") }}</span>
+        {% if form.errors.get('sources_text') %}<span class="error">{{ form.errors.get('sources_text') }}</span>{% endif %}
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{% if product %}{{ path('catalogue_product', product_id=product.id) }}{% else %}{{ path('catalogue_food') }}#products{% endif %}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

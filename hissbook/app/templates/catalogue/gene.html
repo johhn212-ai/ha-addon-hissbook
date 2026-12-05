@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
+{% import "partials/sources.html" as sourced with context %}
+
+{% set gene = card.gene %}
+{% block title %}{{ gene.name }} · HissBook{% endblock %}
+
+{% block content %}
+{{ tabs.catalogue_tabs("genes") }}
+<p class="crumb">
+  <a href="{{ path('catalogue_genes') }}">{{ _("Genes") }}</a>
+  <span class="sep">›</span>
+  <a href="{{ path('catalogue_species_genes', species_id=card.species.id) }}">{{ local_text(card.species.name_i18n) }}</a>
+  <span class="sep">›</span>
+  {{ gene.name }}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ gene.name }}</h1>
+    <p class="subtitle">
+      <span class="chip small">{{ inheritance_label(gene.inheritance) }}</span>
+      {% if card.complex %}<span class="chip small">{{ _("%(complex)s complex", complex=card.complex.name) }}</span>{% endif %}
+      {% if gene.deprecated %}<span class="chip small missing">{{ _("Withdrawn") }}</span>{% endif %}
+      {% if card.dispute %}<span class="chip small warn-high">{{ _("Disputed genetics") }}</span>{% endif %}
+      {% if card.single_source %}<span class="chip small warn-low">{{ _("One source") }}</span>{% endif %}
+      {% if gene.abbrev and gene.abbrev != gene.name %}<span class="uid">{{ gene.abbrev }}</span>{% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    {% if card.morphpedia %}
+    <a class="button ghost" href="{{ card.morphpedia }}" target="_blank" rel="noopener noreferrer">{{ _("Open in Morphpedia") }}</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if gene.deprecated %}
+<div class="inline-error" role="note">
+  <span>{{ _("This gene is withdrawn from the catalogue: it stays for the animals that already carry it, and is not offered for a new one.") }}</span>
+</div>
+{% endif %}
+
+<div class="stack">
+<section class="panel" id="about">
+  <h2 class="sr-only">{{ _("About the gene") }}</h2>
+  <dl class="facts gene-facts">
+    <div><dt>{{ _("Inheritance") }}</dt><dd>{{ inheritance_label(gene.inheritance) }}</dd></div>
+    <div><dt>{{ _("First produced by") }}</dt><dd>{{ gene.produced_by or _("not known") }}</dd></div>
+    <div><dt>{{ _("Year") }}</dt><dd>{{ gene.produced_year or _("not known") }}</dd></div>
+    <div><dt>{{ _("Species") }}</dt><dd><a href="{{ path('catalogue_species', species_id=card.species.id) }}">{{ local_text(card.species.name_i18n) }}</a></dd></div>
+  </dl>
+  {% if card.aliases %}
+  <h3>{{ _("Also sold as") }}</h3>
+  <ul class="alias-list">
+    {% for alias in card.aliases %}
+    <li>
+      <span class="chip">{{ alias.name }}</span>
+      {% if alias.line %}<span class="muted small">{{ _("the %(line)s line", line=alias.line.name) }}</span>{% endif %}
+      {% if alias.sources %}
+      <span class="muted small">({% for title, url in alias.sources %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ title }}</a>{% else %}{{ title }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %})</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+{% if card.dispute %}
+<section class="panel dispute" id="dispute">
+  <div class="panel-head">
+    <h2>{{ _("Disputed genetics") }}</h2>
+    <span class="chip small warn-high">{{ _("Disputed") }}</span>
+  </div>
+  <p class="notes">{{ card.dispute }}</p>
+  {{ sourced.source_list(card.dispute_sources) }}
+</section>
+{% endif %}
+
+{% if card.complex %}
+<section class="panel" id="complex">
+  <div class="panel-head">
+    <h2>{{ _("%(complex)s complex", complex=card.complex.name) }}</h2>
+    {% if card.complex.locus %}<span class="uid">{{ card.complex.locus }}</span>{% endif %}
+  </div>
+  <p class="muted">{{ _("Alleles of one locus: an animal carries at most two of them, and the calculator crosses them as one.") }}</p>
+  {% if card.complex.pair_name %}
+  <p>
+    {% if card.complex.pair_includes_super %}
+    {{ _("Any two of them, two copies of one included, are called %(name)s.", name=card.complex.pair_name) }}
+    {% else %}
+    {{ _("Any two different ones of them are called %(name)s.", name=card.complex.pair_name) }}
+    {% endif %}
+  </p>
+  {% endif %}
+  {% if card.members %}
+  <h3>{{ _("The other alleles") }}</h3>
+  <ul class="chip-list">
+    {% for member in card.members %}
+    <li><a class="chip{% if member.deprecated %} missing{% endif %}" href="{{ path('catalogue_gene', gene_id=member.id) }}">{{ member.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if card.complex.note_i18n %}<p class="notes">{{ local_text(card.complex.note_i18n) }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if card.pairs %}
+<section class="panel" id="pairs">
+  <h2>{{ _("Named pairs") }}</h2>
+  <ul class="timeline full">
+    {% for pair in card.pairs %}
+    <li>
+      <span class="what">
+        <strong>{{ pair.name }}</strong>
+        = {{ gene.name }} + <a href="{{ path('catalogue_gene', gene_id=pair.other.id) }}">{{ pair.other.name }}</a>
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="panel" id="issues">
+  <div class="panel-head">
+    <h2>{{ _("Reported for genotypes with it") }}</h2>
+  </div>
+  {% if card.issues %}
+  <p class="muted">{{ _("What breeders and studies report, with how firmly and where it was read. The calculator marks these and removes nothing.") }}</p>
+  <ul class="issue-list">
+    {% for reported in card.issues %}
+    <li class="issue">
+      <div class="issue-head">
+        {{ issues_macros.kind_chip(reported.issue) }}
+        <strong>{{ reported.genotype }}</strong>
+        {% if reported.issue.sex %}<span class="chip small">{{ issue_sex_label(reported.issue.sex) }}</span>{% endif %}
+        <span class="muted small">{{ issue_confidence_label(reported.issue.confidence) }}</span>
+      </div>
+      <p>{{ reported.issue.text }}</p>
+      {{ issues_macros.sources(reported.issue) }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("Nothing is reported for genotypes with this gene.") }}</p>
+  {% endif %}
+</section>
+
+{% if card.lines %}
+<section class="panel" id="lines">
+  <div class="panel-head">
+    <h2>{{ _("Lines") }}</h2>
+  </div>
+  <p class="muted">{{ _("The gene is sold under one name but came out of several breeding projects. Two lines make a visual together only where they are reported to be the same locus.") }}</p>
+  {% if card.dispute %}<p class="muted">{{ _("A line says where an animal came from, not what it carries: see the disputed genetics above.") }}</p>{% endif %}
+  <ul class="line-entries">
+    {% for entry in card.lines %}
+    <li class="line-entry">
+      <strong>{{ entry.line.name }}</strong>
+      {% if entry.note %}<p class="notes">{{ entry.note }}</p>{% endif %}
+      {% if entry.compatible %}
+      <p class="small">{{ _("Reported compatible with:") }}
+        {% for other in entry.compatible %}{{ other.line.name }} <span class="muted">({{ issue_confidence_label(other.confidence) }})</span>{% if not loop.last %}, {% endif %}{% endfor %}
+      </p>
+      {% else %}
+      <p class="small muted">{{ _("Not known to be compatible with any other line.") }}</p>
+      {% endif %}
+      {% if entry.sources %}
+      <details class="issue-sources">
+        <summary>{% trans count=entry.sources|length %}{{ count }} source{% pluralize %}{{ count }} sources{% endtrans %}</summary>
+        {{ sourced.source_list(entry.sources) }}
+      </details>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if card.siblings %}
+<section class="panel" id="siblings">
+  <h2>{{ _("Sold under the same name") }}</h2>
+  <p class="muted">{{ _("Each of these is a gene of its own: two animals of different ones make normal-looking double hets, not a visual.") }}</p>
+  <ul class="chip-list">
+    {% for sibling in card.siblings %}
+    <li><a class="chip" href="{{ path('catalogue_gene', gene_id=sibling.id) }}">{{ sibling.name }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="panel" id="owned">
+  <div class="panel-head">
+    <h2>{{ _("Your animals with it") }}</h2>
+    <span class="muted">{% trans count=card.owned|length %}{{ count }} animal{% pluralize %}{{ count }} animals{% endtrans %}</span>
+  </div>
+  {% if card.owned %}
+  <ul class="timeline full">
+    {% for entry in card.owned %}
+    <li>
+      <span class="what">
+        <a href="{{ path('animals_detail', animal_id=entry.animal.id) }}"><span class="uid">{{ entry.animal.uid }}</span>{% if entry.animal.name %} · {{ entry.animal.name }}{% endif %}</a>
+        <span class="chip small">{{ zygosity_label(entry.zygosity) }}{% if entry.probability and entry.probability < 100 %} {{ entry.probability }} %{% endif %}</span>
+        {% if entry.line %}<span class="chip small">{{ entry.line.name }}{% if entry.line_verified %} ✓{% endif %}</span>{% endif %}
+        {% if entry.morph %}<span class="muted small">{{ entry.morph }}</span>{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("None of your animals carries it.") }}</p>
+  {% endif %}
+</section>
+
+<section class="panel" id="sources">
+  <div class="panel-head">
+    <h2>{{ _("Where this came from") }}</h2>
+    {% if card.single_source %}<span class="chip small warn-low">{{ _("One source") }}</span>{% endif %}
+  </div>
+  {{ sourced.source_list(card.sources, single_warning=true) }}
+  <p class="muted small">{{ _("Facts only: no text or picture of a source is copied. The source has the photos and the full story.") }}</p>
+</section>
+</div>
+{% endblock %}

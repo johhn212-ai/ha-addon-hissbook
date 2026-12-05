@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% import "partials/quick_log.html" as log with context %}
+{% import "partials/weight_chart.html" as figure with context %}
+{% import "partials/media.html" as files with context %}
+{% import "partials/pedigree.html" as lineage with context %}
+{% import "partials/genotype_issues.html" as issues_macros with context %}
+{% import "partials/sale.html" as selling with context %}
+{% from "partials/icons.html" import icon %}
+{% import "partials/species_photo.html" as photo with context %}
+{% import "partials/animal_care.html" as sheet with context %}
+{% import "partials/health.html" as health with context %}
+
+{% block title %}{{ animal.uid }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="animal-hero">
+  <figure class="animal-portrait">
+    <div class="animal-portrait-frame">
+      {% if cover %}
+      <img src="{{ path('media_thumb', document_id=cover) }}" alt="{{ _('Photo of %(name)s', name=animal.name or animal.uid) }}">
+      {% elif species and species.photo %}
+      <img src="{{ catalogue_asset('species/' ~ species.photo.file) }}" alt="">
+      {% else %}
+      <span class="portrait-empty">{{ icon("animals", 36) }}</span>
+      {% endif %}
+    </div>
+    {% if not cover and species and species.photo %}
+    {# Not this animal: the species' picture, with the credit its licence asks for. #}
+    <figcaption class="portrait-credit">{{ _("Picture of the species.") }} {{ photo.credit(species.photo) }}</figcaption>
+    {% endif %}
+  </figure>
+  <div class="animal-hero-body">
+    <p class="crumb"><a href="{{ path('animals_list') }}">{{ _("Animals") }}</a></p>
+    <h1>{{ animal.name or morph }}</h1>
+    <p class="subtitle">
+      <span class="uid">{{ animal.uid }}</span>
+      <span class="chip status-{{ animal.status.value }}">{{ status_label(animal.status) }}</span>
+      <span class="chip">{{ sex_label(animal.sex) }}</span>
+      {% if quarantine_open %}<a class="chip warn-high" href="#quarantine">{{ _("In quarantine") }}</a>{% endif %}
+      {% set sick = health_cases | selectattr('open') | list %}
+      {% if sick %}<a class="chip warn-high" href="#cases">{% trans count=sick|length %}{{ count }} open case{% pluralize %}{{ count }} open cases{% endtrans %}</a>{% endif %}
+    </p>
+    {% if animal.name %}<p class="animal-morph">{{ morph }}</p>{% endif %}
+    {% if species %}
+    <p class="animal-line">
+      {{ local_text(species.name_i18n) }} <span class="latin muted">{{ species.latin }}</span>
+      {# The date only as far as it is known: a year, a month and year, or the day. #}
+      {% if animal.hatch_date and animal.hatch_precision.value != 'unknown' %}
+      {% set hatch_format = {'day': 'long', 'month': 'LLLL y', 'year': 'y'}[animal.hatch_precision.value] %}
+      <span class="muted">· {{ _("Hatched") }} {{ format_date(animal.hatch_date, hatch_format) }}</span>
+      {% endif %}
+      {% if animal.acquired_date %}
+      <span class="muted">· {{ _("Came to the collection") }} {{ format_date(animal.acquired_date, 'long') }}</span>
+      {% endif %}
+    </p>
+    {% endif %}
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('animals_edit', animal_id=animal.id) }}">{{ _("Edit") }}</a>
+    <a class="button ghost" href="{{ path('animals_history', animal_id=animal.id) }}">{{ _("History") }}</a>
+    {% if certify %}<a class="button ghost" href="{{ path('animals_record_pdf', animal_id=animal.id) }}" target="_blank" rel="noopener">{{ _("Record (PDF)") }}</a>{% endif %}
+    <form method="post" action="{{ path('animals_delete', animal_id=animal.id) }}"
+          onsubmit='return confirm({{ _("Remove this animal from the list? Its records stay.") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Remove") }}</button>
+    </form>
+  </div>
+</div>
+
+{# The figures a keeper opens the page for, before the record of how. #}
+<dl class="fact-grid glance">
+  {% if glance.feeding %}
+  <div class="fact">
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=feed">{{ _("Last fed") }}</a></dt>
+    {% if glance.last_fed %}
+    {% set since = glance.days_since(glance.last_fed, feed_today) %}
+    <dd>{{ format_day(glance.last_fed) }}</dd>
+    <dd class="fact-note">{% if since == 0 %}{{ _("today") }}{% else %}{% trans count=since %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}</dd>
+    {% if meal_day and meal_day.several %}
+    {% for part in meal_day.phases %}
+    <dd class="fact-note fact-phase"><span class="muted">{{ feed_phase_label(part.phase) }}:</span> {% for entry in part.entries %}{{ log.entry_line(entry) }}{% if not loop.last %}; {% endif %}{% endfor %}</dd>
+    {% endfor %}
+    {% elif meal_day %}
+    {% for entry in meal_day.entries %}<dd class="fact-note">{{ log.entry_line(entry) }}</dd>{% endfor %}
+    {% elif last_meal %}<dd class="fact-note">{{ log.entry_line(last_meal) }}</dd>{% endif %}
+    {% else %}
+    <dd class="muted">{{ _("Not recorded") }}</dd>
+    {% endif %}
+  </div>
+  {% set due = glance.due_in(feed_today) %}
+  {% if due is not none %}
+  <div class="fact{% if due < 0 %} fact-late{% endif %}">
+    <dt>{{ _("Next feed") }}</dt>
+    <dd>
+      {% if due < 0 %}{% trans count=-due %}{{ count }} day late{% pluralize %}{{ count }} days late{% endtrans %}
+      {% elif due == 0 %}{{ _("today") }}
+      {% else %}{% trans count=due %}in {{ count }} day{% pluralize %}in {{ count }} days{% endtrans %}{% endif %}
+    </dd>
+    <dd class="fact-note">{% trans count=glance.feeding.interval_days %}every {{ count }} day{% pluralize %}every {{ count }} days{% endtrans %}</dd>
+  </div>
+  {% endif %}
+  {% endif %}
+  <div class="fact">
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=weight">{{ _("Weight") }}</a></dt>
+    {% if glance.weight %}
+    <dd>{{ format_decimal(glance.weight.grams) }} g</dd>
+    <dd class="fact-note">
+      {% if glance.weight_change is not none %}{% if glance.weight_change > 0 %}+{% elif glance.weight_change < 0 %}−{% endif %}{{ format_decimal(glance.weight_change | abs) }} g · {% endif %}{{ format_day(glance.weight.at) }}
+    </dd>
+    {% else %}
+    <dd class="muted">{{ _("Not recorded") }}</dd>
+    {% endif %}
+  </div>
+  {% if last_length %}
+  <div class="fact">
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=length">{{ _("Length") }}</a></dt>
+    <dd>{{ last_length.payload.get('mm') }} mm</dd>
+    <dd class="fact-note">{{ length_measure_label(last_length.payload.get('measure', 'total')) }} · {{ format_day(last_length.ts) }}</dd>
+  </div>
+  {% endif %}
+  {% if species and species.sheds %}
+  <div class="fact{% if glance.shed_incomplete %} fact-late{% endif %}">
+    <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=shed">{{ _("Last shed") }}</a></dt>
+    {% if glance.last_shed %}
+    {% set shed_since = glance.days_since(glance.last_shed, feed_today) %}
+    <dd>{{ format_day(glance.last_shed) }}</dd>
+    <dd class="fact-note">{% if shed_since == 0 %}{{ _("today") }}{% else %}{% trans count=shed_since %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}</dd>
+    {% else %}
+    <dd class="muted">{{ _("Not recorded") }}</dd>
+    {% endif %}
+    {% if glance.opaque_since %}
+    {% set blue = glance.days_since(glance.opaque_since, feed_today) %}
+    <dd class="fact-note"><span class="chip small">{{ _("Blue phase") }}</span> {% if blue == 0 %}{{ _("since today") }}{% else %}{% trans count=blue %}for {{ count }} day{% pluralize %}for {{ count }} days{% endtrans %}{% endif %}</dd>
+    {% endif %}
+    {% if glance.shed_incomplete %}
+    <dd class="fact-note">{{ _("Not in one piece") }}{% if glance.shed_retained %}: {% for part in glance.shed_retained %}{{ shed_part_label(part) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}.
+      {% if shed_humidity and shed_humidity.known %}{{ _("Humidity now %(value)s", value=shed_humidity.shown) }}{% if shed_humidity.verdict == 'low' %} – {{ _("below the target") }}{% endif %}.{% else %}{{ _("Check the humidity.") }}{% endif %}
+    </dd>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="fact">
+    <dt>{{ _("Enclosure") }}</dt>
+    <dd>
+      {% if enclosure %}<a href="{{ path('housing_enclosure', enclosure_id=enclosure.id) }}">{{ enclosure.name }}</a>{% else %}<span class="muted">{{ _("Not assigned") }}</span>{% endif %}
+      {% if fit and fit.too_small %}<span class="chip small warn-high">{{ _("Too small") }}</span>{% endif %}
+    </dd>
+    <dd class="fact-note"><a class="link" href="{{ path('placement_form', animal_id=animal.id) }}">{{ _("Move") }}</a></dd>
+  </div>
+</dl>
+
+{{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, logged_late=logged_late, check_when=check_when, now_local=now_local, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed, preset=preset) }}
+
+<div class="columns" id="health">
+  {{ health.cases_panel(animal, health_cases, feed_today, health_failure) }}
+  {{ health.quarantine_panel(animal, quarantine_open, quarantine_past, feed_today, quarantine_failure) }}
+</div>
+
+{% if care %}
+<section class="panel wide animal-care" id="care">
+  <div class="panel-head">
+    <h2>{{ _("How to look after it") }}</h2>
+    <span class="panel-links">
+      <a class="link" href="{{ path('animals_care', animal_id=animal.id) }}">{{ _("A sheet to print") }}</a>
+      <a class="link" href="{{ path('catalogue_summary', species_id=species.id) }}">{{ _("The species on one sheet") }}</a>
+    </span>
+  </div>
+  {{ sheet.care(care) }}
+</section>
+{% endif %}
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Weight") }}</h2>
+    {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
+  </section>
+
+  {{ figure.feed_mix(animal, mix, mix_period, mix_taken, mix_periods) }}
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Lately") }}</h2>
+      <span class="panel-links">
+        <a class="link" href="{{ path('animals_history', animal_id=animal.id) }}">{{ _("History") }}</a>
+        <a class="link" href="{{ path('events_timeline', animal_id=animal.id) }}">{{ _("Everything") }}</a>
+      </span>
+    </div>
+    {% if recent %}
+    <ul class="timeline">
+      {% for entry in recent %}
+      <li>
+        <span class="when uid">{{ format_datetime(entry.ts, 'short') }}</span>
+        <span class="what">
+          <span class="chip small e-{{ entry.type.value }}">{{ event_type_label(entry.type) }}</span>
+          {{ log.entry_line(entry) }}
+          {% if entry.note %}<span class="note">{{ entry.note }}</span>{% endif %}
+        </span>
+        {% if entry.id in returnable %}
+        <form method="post" action="{{ path('events_put_back', event_id=entry.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link" type="submit">{{ _("Put it back") }}</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _("Nothing recorded yet.") }}</p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ _("Genetics") }}</h2>
+    <p class="morph">{{ morph }}</p>
+    {% if carried %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ _("Gene") }}</th>
+          <th>{{ _("Carried as") }}</th>
+          <th>{{ _("Complex") }}</th>
+          <th>{{ _("Line") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in carried %}
+        <tr>
+          <td><a href="{{ path('catalogue_gene', gene_id=entry.gene.id) }}">{{ entry.gene.name }}</a></td>
+          <td>
+            {% if entry.zygosity.value == 'poss_het' %}
+            {{ entry.probability }}% {{ zygosity_label(entry.zygosity) }}
+            {% else %}
+            {{ zygosity_label(entry.zygosity) }}
+            {% endif %}
+          </td>
+          <td class="muted">{{ complex_names.get(entry.gene.complex_id, '—') }}</td>
+          <td class="muted">
+            {% if entry.line %}{{ entry.line.name }}{% elif entry.gene.line_group %}{{ _("not recorded") }}{% else %}—{% endif %}
+            {% if entry.gene.line_group %}
+            <span class="chip small {{ '' if entry.line_verified else 'warn-low' }}">{% if entry.line_verified %}{{ _("verified") }}{% else %}{{ _("not verified") }}{% endif %}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {{ issues_macros.issue_list(issues) }}
+    {% else %}
+    <p class="muted">{{ _("No gene is recorded for this animal.") }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("Details") }}</h2>
+    <dl class="facts">
+      <div><dt>{{ _("Species") }}</dt><dd>{{ local_text(species.name_i18n) }} <span class="muted latin">{{ species.latin }}</span></dd></div>
+      <div><dt>{{ _("Sex") }}</dt><dd>{{ sex_label(animal.sex) }}</dd></div>
+      <div>
+        <dt>{{ _("Hatched") }}</dt>
+        <dd>
+          {% if animal.hatch_date %}{{ format_date(animal.hatch_date, 'long') }}
+          <span class="muted">({{ precision_label(animal.hatch_precision) }})</span>
+          {% else %}{{ precision_label(animal.hatch_precision) }}{% endif %}
+        </dd>
+      </div>
+      {% if animal.acquired_date %}
+      <div><dt>{{ _("Came to the collection") }}</dt><dd>{{ format_date(animal.acquired_date, 'long') }}</dd></div>
+      {% endif %}
+      <div><dt>{{ _("Origin") }}</dt><dd>{{ origin_label(animal.origin) }}{% if animal.breeder %} · {{ animal.breeder }}{% endif %}</dd></div>
+      {% if animal.purchase_price is not none %}
+      <div><dt>{{ _("Purchase price") }}</dt><dd>{{ format_money(animal.purchase_price) }}</dd></div>
+      {% endif %}
+      <div>
+        <dt>{{ _("Parents") }}</dt>
+        <dd>
+          {% if sire or dam %}
+          {% if sire %}<a href="{{ path('animals_detail', animal_id=sire.id) }}">{{ sire.uid }}</a>{% else %}<span class="muted">{{ _("unknown") }}</span>{% endif %}
+          ×
+          {% if dam %}<a href="{{ path('animals_detail', animal_id=dam.id) }}">{{ dam.uid }}</a>{% else %}<span class="muted">{{ _("unknown") }}</span>{% endif %}
+          {% else %}<span class="muted">{{ _("Not recorded") }}</span>{% endif %}
+        </dd>
+      </div>
+    </dl>
+    {% if animal.notes %}
+    <h3>{{ _("Notes") }}</h3>
+    <p class="notes">{{ animal.notes }}</p>
+    {% endif %}
+    {% if plan_origin or plans_meant %}
+    <h3>{{ _("Plans") }}</h3>
+    <ul class="plain-list animal-plans">
+      {% if plan_origin %}<li>{{ _("Came from the plan") }} <a href="{{ path('wishlist_item', item_id=plan_origin.id) }}">{{ plan_origin.title }}</a>{% if plan_origin.closed_on %} <span class="muted small">· {{ format_date(plan_origin.closed_on, 'medium') }}</span>{% endif %}</li>{% endif %}
+      {% for plan in plans_meant %}
+      <li><span class="chip small">{{ wish_kind_label(plan.kind) }}</span> <a href="{{ path('wishlist_item', item_id=plan.id) }}">{{ plan.title }}</a>{% if plan.season_target %} <span class="muted small">· {{ plan.season_target }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+
+{% if pedigree and pedigree.known %}
+{{ lineage.chart(pedigree) }}
+{% endif %}
+
+{{ selling.panel(animal, sale, advert, channels, today, sale_error, sale_done, certify) }}
+
+<div class="columns">
+  {{ files.gallery(animal, photos, share_ready) }}
+  {{ files.papers(animal, papers, share_ready) }}
+</div>
+<script src="{{ static('quicklog.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ _("Genes") }} · HissBook{% endblock %}
+
+{% block content %}
+{{ tabs.catalogue_tabs("genes") }}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Genes") }}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("The genes the add-on knows, species by species: how each is inherited, its other names, what is reported for it and where that was read.") }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('genetics_calculator') }}">{{ _("Pairing calculator") }}</a>
+  </div>
+</div>
+
+<section class="panel">
+  {% if entries %}
+  <ul class="gene-species">
+    {% for entry in entries %}
+    <li>
+      <a class="gene-species-link" href="{{ path('catalogue_species_genes', species_id=entry.species.id) }}">
+        <strong>{{ local_text(entry.species.name_i18n) }}</strong>
+        <span class="muted latin">{{ entry.species.latin }}</span>
+      </a>
+      <span class="muted">
+        {% trans count=entry.genes %}{{ count }} gene{% pluralize %}{{ count }} genes{% endtrans %}
+        {% if entry.owned %}· {% trans count=entry.owned %}{{ count }} of your animals carries one{% pluralize %}{{ count }} of your animals carry one{% endtrans %}{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">
+    <p class="empty-title">{{ _("No species has genes yet") }}</p>
+    <p class="muted">{{ _("Genes come with the catalogue. A species of your own has none until a catalogue brings them.") }}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

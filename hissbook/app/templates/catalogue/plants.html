@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "partials/species_photo.html" as photo with context %}
+{% import "partials/catalogue_tabs.html" as tabs with context %}
+
+{% block title %}{{ _("Plants") }} · HissBook{% endblock %}
+
+{% block content %}
+{% macro plant_card(entry, warning) %}
+<li class="species-card{% if warning %} poisonous{% endif %}">
+  <a class="species-card-link" href="{{ path('catalogue_plant', plant_id=entry.plant.id) }}">
+    <span class="species-card-photo">
+      {% if entry.plant.photo %}
+      <img src="{{ catalogue_asset('plants/' ~ entry.plant.photo.file) }}" alt="" loading="lazy">
+      {% else %}
+      <span class="species-card-none" aria-hidden="true">{{ local_text(entry.plant.name_i18n)[:1] }}</span>
+      {% endif %}
+      {% if warning %}<span class="species-card-kept danger">{{ warning }}</span>{% endif %}
+    </span>
+    <span class="species-card-body">
+      <strong class="species-card-name">{{ local_text(entry.plant.name_i18n) }}</strong>
+      {% if entry.plant.latin %}<span class="muted latin">{{ entry.plant.latin }}</span>{% endif %}
+      {% if warning and entry.plant.parts_i18n %}<span class="muted small">{{ local_text(entry.plant.parts_i18n) }}</span>{% endif %}
+      {% if not warning and not entry.rated %}<span class="muted small">{{ _("no species has a verdict on it yet") }}</span>{% endif %}
+    </span>
+  </a>
+  {% if entry.plant.photo %}<p class="muted credit">{{ photo.credit(entry.plant.photo) }}</p>{% endif %}
+</li>
+{% endmacro %}
+{{ tabs.catalogue_tabs("plants") }}
+
+<div class="page-head">
+  <div>
+    <h1>{{ _("Plants") }}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("What a plant-eating animal can be fed, and what must not grow where it lives. What each species makes of a plant is on the plant's card and on the species' card.") }}</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ path('catalogue_plant_new') }}">{{ _("Add a plant") }}</a>
+  </div>
+</div>
+
+{% if poisonous %}
+<p class="lead"><a class="link" href="#poisonous">{% trans count=poisonous|length %}{{ count }} poisonous plant to keep out of a pen{% pluralize %}{{ count }} poisonous plants to keep out of a pen{% endtrans %}</a></p>
+{% endif %}
+
+{% for shelf in shelves %}
+<section class="panel" id="plants-{{ shelf.group.value }}">
+  <div class="panel-head">
+    <h2>{{ food_group_label(shelf.group) }}</h2>
+    <span class="muted">{% trans count=shelf.entries|length %}{{ count }} plant{% pluralize %}{{ count }} plants{% endtrans %}</span>
+  </div>
+  <ul class="species-cards compact">
+    {% for entry in shelf.entries %}
+    {{ plant_card(entry, none) }}
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section class="panel" id="poisonous">
+  <div class="panel-head">
+    <h2>{{ _("Poisonous: keep them out of the pen") }}</h2>
+  </div>
+  <p class="muted">{{ _("These harm whatever eats them. An outdoor pen, and anything planted in a terrarium, is checked against this list.") }}</p>
+  {% if poisonous %}
+  <ul class="species-cards compact">
+    {% for entry in poisonous %}
+    {{ plant_card(entry, _("Poisonous")) }}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ _("No plant is marked as poisonous.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,4 +1,4 @@
-# HerpKeeper
+# HissBook
 
 **[Čeština](README.cs.md)**
 
@@ -16,7 +16,7 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 - **Breeding:** pairings, ovulation, pre-lay shed, clutches, eggs taken out with the reason, clutch photos, incubation countdown with warnings a week and two days ahead, hatchlings created with their parents.
 - **Genetics calculator:** expected offspring from your own animals over 217 ball python genes and their allelic complexes, with what breeders and studies report about each genotype (lethal, defects, wobble, fertility) and where it was read. Every gene has a card with its complex, lines, other names and sources, and the animal form finds a gene by any name it is sold under.
 - **Feeder colonies:** multimammate mice by litter age, dubia roaches, stored crickets; feeding takes from the stock; a two-week feed plan with shortfalls.
-- **Catalogue:** 45 species, small caged mammals among them, with care sheets, climate targets and diets, 81 plants rated per species, substrates; every fact checked against two sources, photos with their licences. The catalogue is a versioned package of its own in [`herpkeeper/catalogue`](herpkeeper/catalogue/README.md), so other apps can use it too.
+- **Catalogue:** 45 species, small caged mammals among them, with care sheets, climate targets and diets, 81 plants rated per species, substrates; every fact checked against two sources, photos with their licences. The catalogue is a versioned package of its own in [`hissbook/catalogue`](hissbook/catalogue/README.md), so other apps can use it too.
 - **Upkeep:** parts with brand, model, power, warranty and spares on the shelf; thorough cleaning on an interval.
 - **Reminders:** feeding, weighing, upkeep, hatching, the end of a quarantine, doses due, feeds to confirm, low stock and your own, as Home Assistant notifications.
 - **Sales and money:** offers, reservations with deposits, adverts written from the records, a certificate of origin as PDF, income against costs per breeding season.
@@ -25,15 +25,15 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 
 ## Design principles
 
-- Home Assistant measures, controls and alarms. HerpKeeper keeps the records.
+- Home Assistant measures, controls and alarms. HissBook keeps the records.
 - Runs as an add-on with Ingress: login handled by Home Assistant, no open ports.
 - SQLite database included in Home Assistant backups, plus nightly copies to a NAS.
 - Multilingual from day one: English and Czech, more languages welcome.
 
 ## Documentation
 
-- [Add-on documentation](herpkeeper/DOCS.md)
-- [Changelog](herpkeeper/CHANGELOG.md); the history of the private versions 0.0.x is in [docs/HISTORY.cs.md](docs/HISTORY.cs.md) (Czech)
+- [Add-on documentation](hissbook/DOCS.md)
+- [Changelog](hissbook/CHANGELOG.md); the history of the private versions 0.0.x is in [docs/HISTORY.cs.md](docs/HISTORY.cs.md) (Czech)
 - [Specification](docs/SPEC.md) and [task list](docs/TASKS.md) (Czech, English translation planned)
 
 ## Installation
@@ -41,11 +41,11 @@ Home Assistant add-on for keeping records of a reptile collection, breeding proj
 [![Open your Home Assistant instance and show the add app repository dialog with this repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjohhn212-ai%2Fha-addon-herpkeeper)
 
 Or by hand: **Settings → Apps → App store → ⋮ → Repositories** and add
-`https://github.com/johhn212-ai/ha-addon-herpkeeper`. Then install **HerpKeeper**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](herpkeeper/DOCS.md#installation).
+`https://github.com/johhn212-ai/ha-addon-herpkeeper`. Then install **HissBook**, start it and turn on **Show in sidebar**. Runs on **amd64** and **aarch64** (Raspberry Pi 4/5, Home Assistant Green and Yellow). Details in the [documentation](hissbook/DOCS.md#installation).
 
 ## Safety
 
-HerpKeeper is a record-keeping tool, not a controller. Heating must be regulated by a hardware thermostat with a thermal cut-off, with Home Assistant only supervising. Nothing in this project is veterinary advice.
+HissBook is a record-keeping tool, not a controller. Heating must be regulated by a hardware thermostat with a thermal cut-off, with Home Assistant only supervising. Nothing in this project is veterinary advice.
 
 ## Contributing
 

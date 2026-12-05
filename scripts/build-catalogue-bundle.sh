@@ -2,7 +2,7 @@
 # Build herpkeeper-catalogue-<version>.zip the way CI does, on any machine with Docker.
 #
 # The zip is reproducible only for one Python and one zlib, so it is built in
-# the add-on's own base image, taken from herpkeeper/Dockerfile together with
+# the add-on's own base image, taken from hissbook/Dockerfile together with
 # the uv version pinned there. Nothing is read from the host's Python.
 #
 # Given the bundle of the previous release, the build is refused when this
@@ -27,7 +27,7 @@ if [[ "$#" -eq 2 && -n "$2" ]]; then
 fi
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-dockerfile="${repo_root}/herpkeeper/Dockerfile"
+dockerfile="${repo_root}/hissbook/Dockerfile"
 
 base_image="$(sed -nE 's/^FROM[[:space:]]+(python:[^[:space:]]+)([[:space:]].*)?$/\1/p' \
     "${dockerfile}" | head -n1)"
@@ -35,7 +35,7 @@ uv_version="$(sed -nE 's#^FROM[[:space:]]+ghcr\.io/astral-sh/uv:([^[:space:]]+)[
     "${dockerfile}" | head -n1)"
 for name in base_image uv_version; do
     if [[ -z "${!name}" ]]; then
-        echo "error: could not read ${name} from herpkeeper/Dockerfile" >&2
+        echo "error: could not read ${name} from hissbook/Dockerfile" >&2
         exit 1
     fi
 done
@@ -48,7 +48,7 @@ echo "base image ${base_image}, uv ${uv_version}" >&2
 # The user of the host owns what is written, so the workspace stays removable.
 name="$(docker run --rm \
     --user "$(id -u):$(id -g)" \
-    --volume "${repo_root}/herpkeeper:/src:ro" \
+    --volume "${repo_root}/hissbook:/src:ro" \
     --volume "${repo_root}/scripts:/scripts:ro" \
     --volume "${out}:/out" \
     "${previous[@]}" \

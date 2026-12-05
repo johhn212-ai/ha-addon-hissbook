@@ -1,4 +1,4 @@
-# HerpKeeper – specifikace (v1)
+# HissBook – specifikace (v1)
 
 Evidence chovu plazů (krajty královské, agamy vousaté, želvy) a krmných chovů (mastomys, šváb dubia, sklad cvrčků) jako **Home Assistant add-on**.
 Veřejný open-source projekt (Apache-2.0), repozitář `johhn212-ai/ha-addon-herpkeeper`. UI vícejazyčné (cs, en), identifikátory a zdrojové texty v kódu anglicky.
@@ -9,7 +9,7 @@ Veřejný open-source projekt (Apache-2.0), repozitář `johhn212-ai/ha-addon-he
 |---|---|---|
 | Běh | HA add-on na x86 stroji s Home Assistant OS, `amd64` | Levné NAS (Synology j-řada) nemají výkon na kontejnery; HAOS neumí vlastní Docker mimo add-ony |
 | Úložiště | Fotky, doklady a zálohy na NAS připojeném v HA jako *Network storage* | Data na úložišti, appka mimo NAS |
-| Přístup | Výhradně HA Ingress (panel „HerpKeeper“ v postranním menu, i v HA Companion appce) | Autentizace dělá HA, žádný otevřený port |
+| Přístup | Výhradně HA Ingress (panel „HissBook“ v postranním menu, i v HA Companion appce) | Autentizace dělá HA, žádný otevřený port |
 | Hranice s HA | HA měří, řídí a alarmuje prostředí všech boxů včetně krmných chovů (teplota, vlhkost, světla, UVB, topení, inkubátor). Appka eviduje zvířata a krmivo, entity HA jen čte a zobrazuje, připomínky posílá přes `notify` | Žádná duplicita automatizací |
 | Jedno místo | HA je jediný vstup: panel add-onu + entity `sensor.herpkeeper_*` publikované appkou (zásoby krmiva, krmení dnes, inkubace, záloha) | Vše v jednom UI, data a vývoj appky oddělené od konfigurace HA |
 | Stack | Python 3.12, FastAPI, SQLAlchemy 2, Alembic, SQLite (WAL), Jinja2 + HTMX, Babel, bez frontend buildu | Jeden kontejner, malá paměť, záloha = jeden soubor |
@@ -25,7 +25,7 @@ ha-addon-herpkeeper/
 ├── LICENSE                      # Apache-2.0
 ├── CONTRIBUTING.md / SECURITY.md
 ├── docs/                        # SPEC.md, TASKS.md
-├── herpkeeper/                  # add-on
+├── hissbook/                  # add-on
 │   ├── config.yaml
 │   ├── DOCS.md / CHANGELOG.md
 │   ├── translations/            # en.yaml, cs.yaml (popisky voleb add-onu)
@@ -66,7 +66,7 @@ ha-addon-herpkeeper/
 └── .github/workflows/build.yml  # při tagu v*: image amd64 → GHCR, release s balíčkem katalogu
 ```
 
-## 3. Add-on konfigurace (`herpkeeper/config.yaml`)
+## 3. Add-on konfigurace (`hissbook/config.yaml`)
 
 Platná verze je v repozitáři. Klíčové body:
 - `ingress: true`, `ingress_port: 8099`, `panel_icon: mdi:snake`, `panel_admin: false` (panel vidí všichni uživatelé HA, nejen správci – rodinný chov), `arch: [amd64]`, `init: false`
@@ -152,7 +152,7 @@ Umístění je v celých milimetrech, protože výkres skříně je v milimetrec
 
 Entita se přiřazuje na kterékoli patro: box, polici, sloupec, rack, přihrádku, skříň, okruh nebo místnost. Box čte to, co k němu doteče, od nejkonkrétnějšího: `enclosure → shelf → column → rack → compartment → cabinet → circuit → room`. Jedno čidlo na polici tak obsluhuje všechny boxy na té polici, takže topná zóna nepotřebuje vlastní tabulku.
 
-Celé ustájení lze popsat jedním souborem YAML na sdíleném úložišti (volba `housing_file`, výchozí `/share/herpkeeper/housing.yaml`) a načíst; opakované načtení téhož souboru nezmění nic. Formát je popsaný v `herpkeeper/DOCS.md`.
+Celé ustájení lze popsat jedním souborem YAML na sdíleném úložišti (volba `housing_file`, výchozí `/share/hissbook/housing.yaml`) a načíst; opakované načtení téhož souboru nezmění nic. Formát je popsaný v `hissbook/DOCS.md`.
 
 **Zásoba se počítá dvěma způsoby, protože jsou dva druhy zásoby**, a `feeder_species.kind` říká, který platí. Dřívější formulace („zásoba = součet `delta`“ a zároveň „u hlodavců zbývá = `count_born` + pohyby vrhu“) neplatily obě: pohyb `birth` by každé zvíře započítal dvakrát a bez něj by první věta byla nepravdivá.
 
@@ -193,20 +193,20 @@ Každá tabulka je v `app/sync_registry.py` zařazená do jedné ze tří katego
 | `LOCAL_ONLY` | žádná navíc | `backup_run`, `sent_notice`, `entity_binding` (entity HA platí jen v jedné instalaci) |
 
 - **`sync_id`**: UUID v4 jako text (36 znaků), `NOT NULL`, unikátní index. Výchozí hodnotu dává SQLAlchemy na sloupci, takže funguje pro ORM i Core `insert()`. Surové SQL bez `sync_id` NOT NULL odmítne. Nikdy se nemění, není v URL ani v UI. Záloha (kopie souboru), export i jeho návrat ho zachovají; obnova ani import nevyrábí nové hodnoty.
-- **`catalog_key`**: klíč záznamu v souborech katalogu (pravidla v `herpkeeper/catalogue/README.md`, kód v `app/catalogue_keys.py`). Segment `[a-z0-9]+(_[a-z0-9]+)*` do 48 znaků, složený klíč spojuje segmenty tečkou, celkem do 96 znaků. Zdroj pravdy je YAML; sloupec ho jen zrcadlí. Klíč se po zveřejnění nemění, nepoužije znovu a neruší (stažený záznam dostane `deprecated: true`, případně `replaced_by`). Vlastní řádek chovatele v katalogové tabulce klíč nemá.
+- **`catalog_key`**: klíč záznamu v souborech katalogu (pravidla v `hissbook/catalogue/README.md`, kód v `app/catalogue_keys.py`). Segment `[a-z0-9]+(_[a-z0-9]+)*` do 48 znaků, složený klíč spojuje segmenty tečkou, celkem do 96 znaků. Zdroj pravdy je YAML; sloupec ho jen zrcadlí. Klíč se po zveřejnění nemění, nepoužije znovu a neruší (stažený záznam dostane `deprecated: true`, případně `replaced_by`). Vlastní řádek chovatele v katalogové tabulce klíč nemá.
 - **`sync_id` katalogového řádku** s klíčem je `uuid5(6f1c2a7e-4b8d-5e93-a1f0-3c7d9e2b5a14, "<tabulka>:<klíč>")`, takže je stejné v každé instalaci; vlastní řádek má náhodné.
 - **Pravidlo: nová tabulka = zařadit do registru** ve stejném PR. Test selže, když v modelu přibude tabulka, která v registru chybí, nebo když sloupce neodpovídají kategorii.
 - Mimo rozsah (TASKS, T48–T52): tombstony u všech synchronizovaných tabulek, změnový log a serverový kurzor, hybridní hodiny, zařízení původu, kolize lidských jmen (`animal.uid`, názvy míst), synchronizace souborů dokumentů a fotek.
 
 ## 5a. Katalog
 
-Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky a kresby) je samostatný celek v `herpkeeper/catalogue/` s vlastní verzí, aby ho mohly použít i další aplikace (web, mobil) bez add-onu. Leží uvnitř složky add-onu, protože Home Assistant staví add-on jen z ní.
+Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky a kresby) je samostatný celek v `hissbook/catalogue/` s vlastní verzí, aby ho mohly použít i další aplikace (web, mobil) bez add-onu. Leží uvnitř složky add-onu, protože Home Assistant staví add-on jen z ní.
 
 - **Manifest** `catalogue.yaml`: `name`, `version` (SemVer nezávislý na add-onu: MAJOR = změna formátu, kterou starší čtenář nepřečte; MINOR = nové druhy, karty nebo pole; PATCH = opravy údajů), `format` (rozvržení souborů, teď 3: záznamy mají klíče a odkazují na sebe kódy, gen odkazuje na svůj komplex), `license` (Apache-2.0; fotky mají vlastní licence v `ATTRIBUTION.md`), `languages`, `data` (všechny datové soubory v pořadí, v jakém se čtou), `assets` (složky obrázků podle druhu).
 - **Kontrola:** add-on odmítne neznámý formát, soubor uvedený v manifestu, který chybí, i soubor v `data/`, který v manifestu není (`app/catalogue_source.py`). Před zápisem zkontroluje i klíče: chybějící, neplatný nebo zdvojený klíč, odkaz na neexistující klíč a `replaced_by`, který nikam nevede; chyba jmenuje soubor a záznam. Seed se pak nespustí vůbec.
 - **Klíče a pořadí:** seed páruje řádky podle `catalog_key`; na pořadí souborů ani záznamů nezáleží a přejmenování (např. genu) změní jen jméno řádku.
 - **Obrázky** se servírují přímo ze složky katalogu na `/catalogue-assets/<druh>/<soubor>` (šablony přes `catalogue_asset()`).
-- **Balíček pro jiné aplikace:** `python -m app.catalogue_bundle --out <složka>` vytvoří `herpkeeper-catalogue-<verze>.zip` s `catalogue.json` (manifest a všechna data jako JSON), původními YAML, obrázky, README a CHANGELOG. Zip je reprodukovatelný: stejný katalog dá bajtově stejný soubor. Bajty deflate proudu ale závisí i na zlib, takže to platí pro jedno prostředí: CI i `scripts/build-catalogue-bundle.sh` ho sestavují v základním image z `herpkeeper/Dockerfile` (Python i verze `uv` se berou odtamtud) a sestavení dvakrát musí dát shodné bajty. K releasu tagu `v*` se přikládá jako `herpkeeper-catalogue-<verze katalogu>.zip`, SHA-256 je v textu releasu. Každý záznam v `catalogue.json` nese vypočtený `key`. `--previous <předchozí balíček>` sestavení odmítne, když zmizel klíč, který předchozí vydání zveřejnilo, verze šla dolů, formát se změnil bez nové MAJOR, cokoli v balíčku (data, obrázky, README, CHANGELOG, zápis JSON) se změnilo pod stejnou verzí, nebo verze nemá oddíl v `catalogue/CHANGELOG.md` (`edition_problems`). Úloha `release` v `build.yml` stáhne balíček releasu s nejvyšší verzí pod tagem, který balíček má (`scripts/previous-catalogue-bundle.sh`), a sestavuje s ním; první release nemá s čím srovnávat.
+- **Balíček pro jiné aplikace:** `python -m app.catalogue_bundle --out <složka>` vytvoří `herpkeeper-catalogue-<verze>.zip` s `catalogue.json` (manifest a všechna data jako JSON), původními YAML, obrázky, README a CHANGELOG. Zip je reprodukovatelný: stejný katalog dá bajtově stejný soubor. Bajty deflate proudu ale závisí i na zlib, takže to platí pro jedno prostředí: CI i `scripts/build-catalogue-bundle.sh` ho sestavují v základním image z `hissbook/Dockerfile` (Python i verze `uv` se berou odtamtud) a sestavení dvakrát musí dát shodné bajty. K releasu tagu `v*` se přikládá jako `herpkeeper-catalogue-<verze katalogu>.zip`, SHA-256 je v textu releasu. Každý záznam v `catalogue.json` nese vypočtený `key`. `--previous <předchozí balíček>` sestavení odmítne, když zmizel klíč, který předchozí vydání zveřejnilo, verze šla dolů, formát se změnil bez nové MAJOR, cokoli v balíčku (data, obrázky, README, CHANGELOG, zápis JSON) se změnilo pod stejnou verzí, nebo verze nemá oddíl v `catalogue/CHANGELOG.md` (`edition_problems`). Úloha `release` v `build.yml` stáhne balíček releasu s nejvyšší verzí pod tagem, který balíček má (`scripts/previous-catalogue-bundle.sh`), a sestavuje s ním; první release nemá s čím srovnávat.
 - Verze katalogu je vidět na stránce Katalog a v Tvých datech a zapisuje se do logu seedu.
 
 ## 6. Funkce a obrazovky
@@ -273,7 +273,7 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - Čtení: `GET /states/{entity_id}`. Notifikace: `POST /services/notify/{notify_service}` s `title`, `message` a `data.url` + `data.clickAction` na ingress panel (URL z `GET http://supervisor/addons/self/info`, pole `ingress_url`; když chybí, bez odkazu). Texty notifikací v jazyce add-onu.
 - Časové pásmo při prázdné volbě z `GET http://supervisor/info` (`timezone`).
 - Selhání HA (timeout, 5xx, 401): žádná výjimka do UI, hodnota „–“, další pokus nejdřív za 60 s, zápis do logu.
-- Publikace entit (fáze 2), přednostně MQTT discovery: údaje brokeru z `GET http://supervisor/services/mqtt`. Konfigurace na `homeassistant/<component>/herpkeeper/<object_id>/config` (retain) s `unique_id`, zařízením „HerpKeeper“, `state_topic` `herpkeeper/<object_id>/state`, `availability_topic` `herpkeeper/status` s LWT `offline`. Stav se publikuje při změně a každých 5 min.
+- Publikace entit (fáze 2), přednostně MQTT discovery: údaje brokeru z `GET http://supervisor/services/mqtt`. Konfigurace na `homeassistant/<component>/hissbook/<object_id>/config` (retain) s `unique_id`, zařízením „HissBook“, `state_topic` `hissbook/<object_id>/state`, `availability_topic` `hissbook/status` s LWT `offline`. Stav se publikuje při změně a každých 5 min.
 - Bez MQTT brokeru fallback `POST /api/states/<entity_id>` po startu a každých 5 min (takto zapsané stavy HA po restartu zapomene, proto periodická obnova).
 - Entity: `sensor.herpkeeper_feeding_due_today` (počet zvířat na řadě dnes, včetně po termínu a nikdy nekrmených), `sensor.herpkeeper_reminders_due` (počet připomínek na řadě), `sensor.herpkeeper_stock_<kód krmného druhu>_<kód velikosti>` (ks, jen druhy s kolonií), `sensor.herpkeeper_cricket_batch_age` (dny), `binary_sensor.herpkeeper_low_stock` (s atributem `sizes`), `sensor.herpkeeper_next_hatch` (dny do otevření okna, 0 = otevřené), `sensor.herpkeeper_last_backup` (timestamp). Velikost, která zmizí, se z HA odebere prázdnou retained konfigurací. Implementace `app/ha_export.py` (paho-mqtt 2, QoS 1, retain), zapíná volba `ha_entities`.
 
@@ -315,13 +315,13 @@ Katalog (druhy, krmná zvířata, rostliny, substráty a směsi, doplňky, fotky
 - Testy (`tests/conftest.py`): databáze se migruje a naseeduje jednou za běh (šablona) a každý test dostane kopii; testy migrací a seedu začínají z prázdného souboru, první start appky nad prázdným souborem musí dát totéž co šablona. Celý běh má jeden engine (produkční `create_database_engine`, soubor se volí při připojení podle nastavení testu), protože SQLAlchemy si z každého enginu nechává dialekt na celý proces. Endpointy jsou modulové funkce, ne closures v `create_app`: FastAPI drží každý endpoint v cache celý proces, a s closure i šablony aplikace.
 - Větve: práce přes větve `t01-…` a PR do `main`, commit zprávy anglicky. Ochrana `main` se zapne až po zveřejnění (u soukromého repa na GitHub Free není k dispozici), do té doby platí konvence.
 - Kontrola tajemství: `pre-commit` s hooky `gitleaks`, `ruff` a `ruff-format`; stejné kontroly běží v CI na každém PR.
-- CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný. Až image projde, druhá úloha (`release`, jediná s právem zápisu do obsahu) sestaví balíček katalogu (§5a) a založí release tagu s textem z `herpkeeper/CHANGELOG.md`; release, který už existuje, jen dostane balíček (`--clobber`).
+- CI: GitHub Actions při tagu `v*` ověří shodu s `version` v `config.yaml`, sestaví `amd64` image a nahraje do GHCR (`ghcr.io/johhn212-ai/amd64-addon-herpkeeper`). Balíček v GHCR nastavit jako veřejný. Až image projde, druhá úloha (`release`, jediná s právem zápisu do obsahu) sestaví balíček katalogu (§5a) a založí release tagu s textem z `hissbook/CHANGELOG.md`; release, který už existuje, jen dostane balíček (`--clobber`).
 - Nasazení v HA po zveřejnění: *Settings → Apps → Install app → ⋮ → Repositories* (česky *Nastavení → Aplikace → Nainstalovat aplikaci → ⋮ → Úložiště*, kde „Úložiště“ je překlad slova Repositories) → `https://github.com/johhn212-ai/ha-addon-herpkeeper` → instalace → volby → start. Během soukromé fáze viz §14.
 
 ## 12. Příprava na straně NAS a HA (ručně)
 
 1. NAS: sdílená složka `herpkeeper`, samostatný uživatel s právy jen k ní, SMB3.
-2. HA: *Settings → System → Storage → Add network storage*: SMB share, použití **Share**, název `nas` (→ `/share/nas`); ve volbách add-onu pak `media_path: /share/nas/herpkeeper/media`, `backup_path: /share/nas/herpkeeper/backup`.
+2. HA: *Settings → System → Storage → Add network storage*: SMB share, použití **Share**, název `nas` (→ `/share/nas`); ve volbách add-onu pak `media_path: /share/nas/hissbook/media`, `backup_path: /share/nas/hissbook/backup`.
 3. HA: druhé síťové úložiště s použitím **Backup** a nastavit ho jako cíl automatických záloh HA.
 4. Pro skener QR mimo domácí síť používat HA přes HTTPS (bez něj prohlížeč kameru nepovolí).
 6. Pro publikaci entit (fáze 2) nainstalovat add-on Mosquitto broker, pokud v HA ještě není.
@@ -346,7 +346,7 @@ Repozitář je během vývoje soukromý. Vše se od začátku dělá tak, jako b
 
 **Instalace do HA během soukromé fáze** (varianta A je výchozí):
 - A) Repozitář v obchodě s aplikacemi (§11) přes URL s tokenem: `https://<login>:<token>@github.com/<login>/ha-addon-herpkeeper`. Token = fine-grained PAT jen pro tento repozitář, oprávnění *Contents: Read-only*, s expirací. Aktualizace add-onu fungují normálně přes zvýšení `version`.
-- B) Záloha, pokud A nepůjde: lokální add-on, obsah složky `herpkeeper/` do `/addons/herpkeeper` přes add-on Samba nebo SSH, aktualizace ručně.
+- B) Záloha, pokud A nepůjde: lokální add-on, obsah složky `hissbook/` do `/addons/herpkeeper` přes add-on Samba nebo SSH, aktualizace ručně.
 - `image` v `config.yaml` zůstává vypnutý, HA sestavuje image lokálně. Není tak potřeba přihlášení k soukromému GHCR.
 
 **Checklist zveřejnění:**

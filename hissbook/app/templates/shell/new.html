@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}{{ _("New entry") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("New entry") }}</h1>
+    <p class="muted">{{ _("A feeding, a weight or a shed is written on the animal's page. Find the animal, or scan its label.") }}</p>
+  </div>
+</div>
+
+<form class="panel find-panel" method="get" action="{{ path('find') }}" role="search">
+  <label class="find-box find-box-large">
+    {{ icon("scan", 20) }}
+    <span class="sr-only">{{ _("Find") }}</span>
+    <input type="search" name="q" maxlength="80" autocomplete="off" enterkeyhint="go"
+           placeholder="{{ _('Name, identifier or a scanned code') }}">
+  </label>
+  <button class="button" type="submit">{{ _("Open") }}</button>
+  <a class="button ghost" href="{{ path('index') }}#feed">{{ _("To feed") }}</a>
+</form>
+
+{% set tiles = [
+  (path('animals_new'), "animals", _("New animal")),
+  (path('breeding_season') ~ "#pair", "breeding", _("Put a pair together")),
+  (path('feeders_stock'), "feeders", _("Feeder stock")),
+  (path('feeders_colony_new'), "feeders", _("Add a colony")),
+  (path('costs_page') ~ "#expense", "money", _("Write an expense down")),
+  (path('reminders_list') ~ "#new", "reminders", _("New reminder")),
+  (path('housing_new'), "housing", _("New housing")),
+  (path('catalogue_new'), "catalogue", _("Add a species")),
+] %}
+<nav class="tile-grid tile-grid-compact" aria-label="{{ _('Add something') }}">
+  {% for href, glyph, title in tiles %}
+  <a class="tile" href="{{ href }}">
+    <span class="tile-mark">{{ icon(glyph, 22) }}</span>
+    <span class="tile-text"><span class="tile-title">{{ title }}</span></span>
+  </a>
+  {% endfor %}
+</nav>
+{% endblock %}

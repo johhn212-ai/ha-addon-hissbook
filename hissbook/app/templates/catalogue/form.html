@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% macro number(name, caption, value, errors, step='1') %}
+<label class="field-row">
+  <span>{{ caption }}</span>
+  <input class="field narrow" type="number" name="{{ name }}" step="{{ step }}" inputmode="numeric"
+         value="{{ value if value is not none else '' }}">
+  {% if errors.get(name) %}<span class="error">{{ errors.get(name) }}</span>{% endif %}
+</label>
+{% endmacro %}
+
+{% macro choose(name, caption, options, chosen, label, errors, blank='') %}
+<label class="field-row">
+  <span>{{ caption }}</span>
+  <select class="field" name="{{ name }}">
+    {% if blank %}<option value="">{{ blank }}</option>{% endif %}
+    {% for option in options %}
+    <option value="{{ option.value }}" {% if chosen is not none and option.value == chosen.value %}selected{% endif %}>{{ label(option) }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.get(name) %}<span class="error">{{ errors.get(name) }}</span>{% endif %}
+</label>
+{% endmacro %}
+
+{% block title %}{% if species %}{{ local_text(species.name_i18n) }}{% else %}{{ _("Add a species") }}{% endif %} · HissBook{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ path('catalogue_list') }}">{{ _("Catalogue") }}</a>
+  <span class="sep">›</span>
+  {% if species %}
+  <a href="{{ path('catalogue_species', species_id=species.id) }}">{{ local_text(species.name_i18n) }}</a>
+  <span class="sep">›</span>
+  {{ _("Change this species") }}
+  {% else %}
+  {{ _("Add a species") }}
+  {% endif %}
+</p>
+
+<div class="page-head">
+  <div>
+    <h1>{% if species %}{{ local_text(species.name_i18n) }}{% else %}{{ _("Add a species") }}{% endif %}</h1>
+    <p class="subtitle">
+      <span class="muted">{{ _("Only the name, the latin name, the mark and the two feeding intervals are asked for. Everything else is filled in if you know it and left empty if you do not.") }}</span>
+    </p>
+  </div>
+</div>
+
+<form class="form" method="post"
+      action="{% if species %}{{ path('catalogue_save', species_id=species.id) }}{% else %}{{ path('catalogue_create') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Which species") }}</h2>
+      <span class="muted">{{ _("The mark goes in front of every animal's number, as in PR-0001.") }}</span>
+    </div>
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Czech name") }}</span>
+        <input class="field grow" type="text" name="name_cs" maxlength="64" value="{{ form.name_cs }}">
+        {% if form.errors.get('name_cs') %}<span class="error">{{ form.errors.get('name_cs') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("English name") }}</span>
+        <input class="field grow" type="text" name="name_en" maxlength="64" value="{{ form.name_en }}">
+        {% if form.errors.get('name_en') %}<span class="error">{{ form.errors.get('name_en') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Latin name") }}</span>
+        <input class="field grow" type="text" name="latin" maxlength="128" required value="{{ form.latin }}">
+        {% if form.errors.get('latin') %}<span class="error">{{ form.errors.get('latin') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Code") }}</span>
+        {% if species and species.source.value == 'builtin' %}
+        <span class="static uid">{{ species.code }}</span>
+        <input type="hidden" name="code" value="{{ species.code }}">
+        {% else %}
+        <input class="field" type="text" name="code" maxlength="32" required value="{{ form.code }}">
+        {% endif %}
+        {% if form.errors.get('code') %}<span class="error">{{ form.errors.get('code') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Mark on the animals") }}</span>
+        <input class="field narrow" type="text" name="uid_prefix" maxlength="8" required value="{{ form.uid_prefix }}">
+        {% if form.errors.get('uid_prefix') %}<span class="error">{{ form.errors.get('uid_prefix') }}</span>{% endif %}
+      </label>
+      {{ choose('group', _("What it is"), groups, form.group, species_group_label, form.errors) }}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Defaults for a new animal") }}</h2>
+      <span class="muted">{{ _("These set when the panel asks for the next feed. They are the spacing of a reminder, not a rule about the animal.") }}</span>
+    </div>
+    <div class="grid">
+      {{ number('feed_interval_juvenile_days', _("Feed a youngster every, in days"), form.feed_interval_juvenile_days, form.errors) }}
+      {{ number('feed_interval_adult_days', _("Feed a grown one every, in days"), form.feed_interval_adult_days, form.errors) }}
+      <label class="field-row">
+        <span>{{ _("Incubation warmth in °C") }}</span>
+        <input class="field narrow" type="text" name="incubation_temp_c" inputmode="decimal"
+               value="{{ form.incubation_temp_c if form.incubation_temp_c is not none else '' }}">
+        {% if form.errors.get('incubation_temp_c') %}<span class="error">{{ form.errors.get('incubation_temp_c') }}</span>{% endif %}
+      </label>
+      {{ number('incubation_days_min', _("Hatches after, at the earliest"), form.incubation_days_min, form.errors) }}
+      {{ number('incubation_days_max', _("Hatches after, at the latest"), form.incubation_days_max, form.errors) }}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("The animal") }}</h2>
+      <span class="muted">{{ _("Leave empty whatever you do not know. The card says so rather than guessing.") }}</span>
+    </div>
+    <div class="grid">
+      {{ number('adult_length_mm_min', _("Grown-up length from, in mm"), form.adult_length_mm_min, form.errors) }}
+      {{ number('adult_length_mm_max', _("Grown-up length to, in mm"), form.adult_length_mm_max, form.errors) }}
+      {{ number('adult_weight_g_min', _("Grown-up weight from, in g"), form.adult_weight_g_min, form.errors) }}
+      {{ number('adult_weight_g_max', _("Grown-up weight to, in g"), form.adult_weight_g_max, form.errors) }}
+      {{ number('lifespan_years_typical', _("Lives for, in years"), form.lifespan_years_typical, form.errors) }}
+      {{ number('lifespan_years_max', _("Oldest one recorded, in years"), form.lifespan_years_max, form.errors) }}
+      {{ choose('activity', _("Awake"), activities, form.activity, activity_label, form.errors, _("not written down")) }}
+      {{ choose('uvb', _("Ultraviolet"), uvb_needs, form.uvb, uvb_label, form.errors, _("not written down")) }}
+      <label class="field-row">
+        <span>{{ _("Ultraviolet index from") }}</span>
+        <input class="field narrow" type="text" name="uvi_min" inputmode="decimal" value="{{ form.uvi('min') }}">
+        {% if form.errors.get('uvi_min') %}<span class="error">{{ form.errors.get('uvi_min') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Ultraviolet index to") }}</span>
+        <input class="field narrow" type="text" name="uvi_max" inputmode="decimal" value="{{ form.uvi('max') }}">
+        {% if form.errors.get('uvi_max') %}<span class="error">{{ form.errors.get('uvi_max') }}</span>{% endif %}
+      </label>
+      {{ choose('brumation', _("Over winter"), brumations, form.brumation, brumation_label, form.errors, _("not written down")) }}
+      {{ choose('experience', _("Asks of the keeper"), experiences, form.experience, experience_label, form.errors, _("not written down")) }}
+    </div>
+    <div class="form-actions">
+      <label class="chip toggle{% if form.sheds %} on{% endif %}">
+        <input type="checkbox" name="sheds" value="1" {% if form.sheds %}checked{% endif %}>
+        {{ _("Sheds its skin") }}
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("How it is listed") }}</h2>
+      <span class="muted">{{ _("Recorded as fact. The panel never tells you what a listing obliges you to do.") }}</span>
+    </div>
+    <div class="grid">
+      {{ choose('cites', _("On CITES"), cites_appendices, form.cites, cites_label, form.errors) }}
+      {{ choose('eu_annex', _("In an EU annex"), eu_annexes, form.eu_annex, eu_annex_label, form.errors) }}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("The care sheet") }}</h2>
+      <span class="muted">{{ _("Written in the language the panel is in. The other language is left exactly as it was.") }}</span>
+    </div>
+    <div class="grid">
+      {% for name in sections %}
+      <label class="field-row">
+        <span>{{ care_section_label(name) }}</span>
+        <textarea class="field grow" name="care_{{ name }}" rows="4" maxlength="4000">{{ form.care.get(name, '') }}</textarea>
+        {% if form.errors.get('care_' ~ name) %}<span class="error">{{ form.errors.get('care_' ~ name) }}</span>{% endif %}
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{{ _("Where this came from") }}</h2>
+      <span class="muted">{{ _("One source per line, written as a title, a vertical bar and a link.") }}</span>
+    </div>
+    <div class="grid">
+      <label class="field-row">
+        <span>{{ _("Sources") }}</span>
+        <textarea class="field grow" name="sources_text" rows="5">{{ form.sources_text }}</textarea>
+        {% if form.errors.get('sources_text') %}<span class="error">{{ form.errors.get('sources_text') }}</span>{% endif %}
+      </label>
+      <label class="field-row">
+        <span>{{ _("Your own note") }}</span>
+        <textarea class="field grow" name="notes" rows="3" maxlength="2000">{{ form.notes }}</textarea>
+        {% if form.errors.get('notes') %}<span class="error">{{ form.errors.get('notes') }}</span>{% endif %}
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="button" type="submit">{{ _("Save") }}</button>
+      <a class="button ghost" href="{% if species %}{{ path('catalogue_species', species_id=species.id) }}{% else %}{{ path('catalogue_list') }}{% endif %}">{{ _("Leave it") }}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

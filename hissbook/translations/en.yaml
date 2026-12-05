@@ -1,0 +1,61 @@
+configuration:
+  language:
+    name: Language
+    description: User interface language. "auto" follows the browser language, falling back to English.
+  theme:
+    name: Theme
+    description: Light or dark. "auto" follows the phone or the computer. Each user can choose their own under More → Look.
+  palette:
+    name: Palette
+    description: Terárium is warm with sandy accents, Velín cooler and darker with green accents, Jarvis always dark with cyan accents like the Home Assistant dashboards. Each user can choose their own under More → Look.
+  density:
+    name: Density
+    description: Compact fits more on a screen with a little smaller type. Each user can choose their own under More → Look.
+  timezone:
+    name: Time zone
+    description: IANA time zone, e.g. Europe/Prague. Leave empty to use the Home Assistant time zone.
+  currency:
+    name: Currency
+    description: Your own currency as an ISO 4217 code, e.g. EUR, CZK, USD. Costs, sales, budgets and paid prices are in it.
+  breeder_name:
+    name: Breeder name
+    description: Your name or the name of your breeding, printed as the breeder on a certificate of origin. Empty prints none.
+  media_path:
+    name: Media path
+    description: Folder for photos and documents, e.g. a NAS share mounted in Home Assistant under /share.
+  backup_path:
+    name: Backup path
+    description: Folder for nightly database backups.
+  housing_file:
+    name: Housing file
+    description: Where the description of rooms, cabinets and racks is read from.
+  restore_from:
+    name: Start from an earlier database
+    description: Only for the first start of an empty install - a folder of backups (the newest is taken) or one .db file, e.g. /share/nas/herpkeeper/backup when moving from HerpKeeper. An install that has records is never replaced.
+  backup_keep_days:
+    name: Keep backups (days)
+    description: Backups older than this are deleted automatically.
+  notify_service:
+    name: Notify service
+    description: Name of the notify service for reminders, e.g. mobile_app_my_phone. Leave empty to show reminders only in the app.
+  notify_time:
+    name: Morning notification time
+    description: When the reminders worked out from the records (feeding, weighing, upkeep, hatching, stock) are sent, as HH:MM in the add-on's time zone. Reminders you set yourself go at their own time.
+  weigh_every_days:
+    name: Weigh every (days)
+    description: An animal not weighed for this many days gets a reminder. 0 turns weighing reminders off.
+  cricket_max_age_days:
+    name: Max cricket batch age (days)
+    description: Stored cricket batches older than this are flagged with a warning.
+  prey_percent:
+    name: Prey size (% of the animal's weight)
+    description: The feed plan picks the rodent size whose typical weight is nearest this share of the animal's last weighing. Your rule, not a recommendation.
+  ha_entities:
+    name: Entities in Home Assistant
+    description: Publish what the collection needs (feeding due, feeder stock, low stock, cricket batch age, next hatch, last backup) as entities of a HissBook device. Uses the MQTT broker when there is one, the REST API otherwise.
+  tag_scans:
+    name: Tags through Home Assistant
+    description: Listen for NFC tags and QR codes scanned by the Home Assistant companion app (tag_scanned) and offer quick actions for that animal or place on the phone that scanned.
+  dashboard_path:
+    name: Back to Home Assistant
+    description: Where the way back from the panel leads, a Home Assistant path such as /jarvis-mobil. Empty = the default dashboard of whoever is signed in.

@@ -10,12 +10,12 @@ updates:
         patterns: ["*"]
   # Python dependencies of the add-on (uv.lock).
   - package-ecosystem: uv
-    directory: /herpkeeper
+    directory: /hissbook
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
   # The base images in the Dockerfile.
   - package-ecosystem: docker
-    directory: /herpkeeper
+    directory: /hissbook
     schedule:
       interval: weekly

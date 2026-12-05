@@ -1,0 +1,61 @@
+configuration:
+  language:
+    name: Jazyk
+    description: Jazyk rozhraní. „auto“ se řídí jazykem prohlížeče, jinak angličtina.
+  theme:
+    name: Motiv
+    description: Světlý nebo tmavý. „auto“ se řídí telefonem nebo počítačem. Každý uživatel si může vybrat vlastní v Další → Vzhled.
+  palette:
+    name: Paleta
+    description: Terárium je teplé s pískovými akcenty, Velín chladnější a tmavší se zelenými, Jarvis vždy tmavý s azurovými akcenty jako dashboardy Home Assistantu. Každý uživatel si může vybrat vlastní v Další → Vzhled.
+  density:
+    name: Hustota
+    description: Kompaktní se vejde víc na obrazovku s trochu menším písmem. Každý uživatel si může vybrat vlastní v Další → Vzhled.
+  timezone:
+    name: Časové pásmo
+    description: Časové pásmo IANA, např. Europe/Prague. Prázdné = časové pásmo Home Assistantu.
+  currency:
+    name: Měna
+    description: Tvoje měna jako kód ISO 4217, např. CZK, EUR, USD. V ní jsou náklady, prodeje, rozpočty a zaplacené ceny.
+  breeder_name:
+    name: Jméno chovatele
+    description: Jméno nebo název chovu, který se tiskne jako chovatel na certifikát původu. Prázdné = bez chovatele.
+  media_path:
+    name: Složka médií
+    description: Složka pro fotky a doklady, např. sdílená složka NAS připojená v Home Assistantu pod /share.
+  backup_path:
+    name: Složka záloh
+    description: Složka pro noční zálohy databáze.
+  housing_file:
+    name: Soubor ubikací
+    description: Odkud se čte popis místností, skříní a regálů.
+  restore_from:
+    name: Začít z dřívější databáze
+    description: Jen pro první start prázdné instalace – složka se zálohami (vezme se nejnovější) nebo jeden soubor .db, např. /share/nas/herpkeeper/backup při přechodu z HerpKeeperu. Instalaci se záznamy nikdy nepřepíše.
+  backup_keep_days:
+    name: Uchovávat zálohy (dny)
+    description: Starší zálohy se automaticky smažou.
+  notify_service:
+    name: Notifikační služba
+    description: Název notify služby pro připomínky, např. mobile_app_muj_telefon. Prázdné = připomínky jen v appce.
+  notify_time:
+    name: Čas ranních notifikací
+    description: Kdy se posílají připomínky vyplývající ze záznamů (krmení, vážení, údržba, líhnutí, zásoba) ve tvaru HH:MM v časovém pásmu doplňku. Vlastní připomínky přijdou ve svůj čas.
+  weigh_every_days:
+    name: Vážit po (dnech)
+    description: Zvíře, které tolik dní nikdo nezvážil, dostane připomínku. 0 připomínky vážení vypne.
+  cricket_max_age_days:
+    name: Max. stáří dávky cvrčků (dny)
+    description: Starší skladované dávky cvrčků se označí varováním.
+  prey_percent:
+    name: Velikost kořisti (% váhy zvířete)
+    description: Plán krmiva vybere velikost hlodavce, jejíž typická váha je nejblíž tomuto podílu poslední váhy zvířete. Tvoje pravidlo, ne doporučení.
+  ha_entities:
+    name: Entity v Home Assistantu
+    description: Posílat do Home Assistantu, co sbírka potřebuje (krmení na řadě, zásoba krmiva, nízká zásoba, stáří dávky cvrčků, příští líhnutí, poslední záloha), jako entity zařízení HissBook. S MQTT brokerem přes něj, jinak přes REST API.
+  tag_scans:
+    name: Štítky přes Home Assistant
+    description: Poslouchat naskenované NFC štítky a QR kódy (tag_scanned z aplikace Home Assistant) a na telefonu, který skenoval, nabídnout rychlé akce pro dané zvíře nebo místo.
+  dashboard_path:
+    name: Zpět do Home Assistantu
+    description: Kam vede cesta zpět z panelu, cesta Home Assistantu, např. /jarvis-mobil. Prázdné = výchozí dashboard přihlášeného uživatele.

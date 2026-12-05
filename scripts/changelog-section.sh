@@ -11,7 +11,7 @@ if [[ "$#" -lt 1 || "$#" -gt 2 ]]; then
     exit 2
 fi
 version="$1"
-changelog="${2:-${repo_root}/herpkeeper/CHANGELOG.md}"
+changelog="${2:-${repo_root}/hissbook/CHANGELOG.md}"
 
 if [[ ! -f "${changelog}" ]]; then
     echo "error: no changelog at ${changelog}" >&2

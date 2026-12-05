@@ -1,0 +1,8083 @@
+# Translations template for HissBook.
+# Copyright (C) 2026 HissBook contributors
+# This file is distributed under the same license as the HissBook project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HissBook 0.1.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-05 23:26+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "That file is not a picture this can read. Send a PNG, JPEG, WEBP or HEIC."
+msgstr ""
+
+msgid "That picture is larger than 15 MB."
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+#, python-format
+msgid "Issued on %(day)s by %(breeder)s"
+msgstr ""
+
+#, python-format
+msgid "Issued on %(day)s"
+msgstr ""
+
+msgid "Certificate of origin and genetics"
+msgstr ""
+
+msgid "The animal"
+msgstr ""
+
+msgid "Species"
+msgstr ""
+
+msgid "Morph"
+msgstr ""
+
+msgid "Sex"
+msgstr ""
+
+msgid "Hatched"
+msgstr ""
+
+msgid "Origin"
+msgstr ""
+
+msgid "Breeder"
+msgstr ""
+
+msgid "Genetics"
+msgstr ""
+
+msgid "Genes"
+msgstr ""
+
+msgid "No gene is recorded for this animal."
+msgstr ""
+
+msgid "Parents and grandparents"
+msgstr ""
+
+msgid "Sire"
+msgstr ""
+
+msgid "Dam"
+msgstr ""
+
+msgid "Sire's sire"
+msgstr ""
+
+msgid "Sire's dam"
+msgstr ""
+
+msgid "Dam's sire"
+msgstr ""
+
+msgid "Dam's dam"
+msgstr ""
+
+msgid "Signature of the breeder"
+msgstr ""
+
+msgid "Pick what is done from the list."
+msgstr ""
+
+msgid "Every 1 to 365 days, or leave it empty for no schedule."
+msgstr ""
+
+msgid "Name a chore of your own, up to 64 characters."
+msgstr ""
+
+msgid "Say what was bought, up to 200 characters."
+msgstr ""
+
+msgid "Choose one of the offered verdicts."
+msgstr ""
+
+msgid "A note is at most 300 characters."
+msgstr ""
+
+msgid "A note needs a verdict to belong to. Choose one, or clear the note."
+msgstr ""
+
+msgid "The request could not be processed."
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+msgid "This page does not exist."
+msgstr ""
+
+msgid "Someone else changed this record while you were editing it."
+msgstr ""
+
+msgid "The file is too large."
+msgstr ""
+
+msgid "This file type is not supported."
+msgstr ""
+
+msgid "The storage share is not available right now."
+msgstr ""
+
+msgid "Something went wrong on our side."
+msgstr ""
+
+msgid "This field is required."
+msgstr ""
+
+msgid "Enter a whole number."
+msgstr ""
+
+msgid "Enter a date as YYYY-MM-DD."
+msgstr ""
+
+msgid "Pick one of the offered values."
+msgstr ""
+
+#, python-brace-format
+msgid "Use at most {count} characters."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a count between 1 and {count}."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a count of zero or more, at most {count}."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a volume above zero, at most {count} litres."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a volume of zero or more, at most {count} litres."
+msgstr ""
+
+msgid "Enter a volume in litres, such as 0.5."
+msgstr ""
+
+msgid ""
+"This size has no count per litre yet. Set it on the stock screen, or "
+"enter pieces."
+msgstr ""
+
+msgid "This volume comes to less than one animal of this size."
+msgstr ""
+
+#, python-brace-format
+msgid "This volume comes to more than {count} animals."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a count per litre between 1 and {count}, or leave it empty."
+msgstr ""
+
+msgid "Enter a price of zero or more."
+msgstr ""
+
+msgid "The date cannot be in the future."
+msgstr ""
+
+msgid "The date is too far in the past to be right."
+msgstr ""
+
+msgid "This kind of colony does not keep this species."
+msgstr ""
+
+msgid "A colony of this name already exists."
+msgstr ""
+
+msgid "This size does not belong to the species of this colony."
+msgstr ""
+
+msgid "This litter belongs to another colony."
+msgstr ""
+
+msgid "Pick whether the animals died or were culled."
+msgstr ""
+
+msgid "This species has no box of mixed sizes."
+msgstr ""
+
+msgid "Pick the size the animals were sorted into, not the mix."
+msgstr ""
+
+#, python-brace-format
+msgid "The mix holds only {count} by the records."
+msgstr ""
+
+msgid ""
+"Records are kept against this colony. Confirm the removal in its dialog, "
+"or close the colony instead."
+msgstr ""
+
+msgid "Write a whole number from 0 to 10000."
+msgstr ""
+
+msgid "Write at least one adult, or a note why the group is empty."
+msgstr ""
+
+msgid "Pick a day, not after today."
+msgstr ""
+
+msgid "Write a whole number other than 0."
+msgstr ""
+
+msgid "Write an amount, like 395 or 89.50."
+msgstr ""
+
+msgid "Write how many were born, at least 1."
+msgstr ""
+
+msgid ""
+"The litter does not have that many left. Lower the number or pick no "
+"litter."
+msgstr ""
+
+msgid ""
+"This was written by a feed. Change or remove the feed on the animal's "
+"card."
+msgstr ""
+
+msgid "Pick another colony of the same species."
+msgstr ""
+
+msgid "Write how many to move, from 1 to what is left of the litter."
+msgstr ""
+
+msgid ""
+"Young moved to another cage or kept back for breeding: move them back "
+"instead."
+msgstr ""
+
+msgid ""
+"Animals of this litter were fed. Remove those feeds first, or correct the"
+" litter instead."
+msgstr ""
+
+msgid "Kept back for breeding"
+msgstr ""
+
+#, python-format
+msgid "from %(colony)s"
+msgstr ""
+
+#, python-format
+msgid "to %(colony)s"
+msgstr ""
+
+msgid "Enter a number."
+msgstr ""
+
+msgid "Enter a value of zero or more."
+msgstr ""
+
+msgid "This gene does not exist."
+msgstr ""
+
+msgid "This gene is already listed."
+msgstr ""
+
+msgid "It cannot have arrived before it hatched."
+msgstr ""
+
+msgid "A recessive gene is carried as het, possible het or visual."
+msgstr ""
+
+msgid "A line-bred colour or pattern is either shown or not: choose visual."
+msgstr ""
+
+msgid "A dominant or incomplete dominant gene is carried as single or super."
+msgstr ""
+
+msgid "A possible het needs a probability between 1 and 99."
+msgstr ""
+
+msgid "A probability belongs only to a possible het."
+msgstr ""
+
+msgid "An animal carries at most two genes of one complex."
+msgstr ""
+
+msgid "This gene belongs to another species."
+msgstr ""
+
+msgid "This line does not exist."
+msgstr ""
+
+msgid "This line belongs to another gene."
+msgstr ""
+
+msgid "Pick the line that is verified."
+msgstr ""
+
+msgid "Recessive"
+msgstr ""
+
+msgid "Incomplete dominant"
+msgstr ""
+
+msgid "Dominant"
+msgstr ""
+
+msgid "Line-bred (polygenic)"
+msgstr ""
+
+#, python-format
+msgid "Super %(gene)s"
+msgstr ""
+
+#, python-format
+msgid "%(gene)s (visual)"
+msgstr ""
+
+msgid "Reported lethal"
+msgstr ""
+
+msgid "Defect"
+msgstr ""
+
+msgid "Wobble"
+msgstr ""
+
+msgid "Fertility"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "well backed"
+msgstr ""
+
+msgid "reported by breeders"
+msgstr ""
+
+msgid "a single report"
+msgstr ""
+
+msgid "Females only"
+msgstr ""
+
+msgid "Males only"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The compartment does not fit: it needs {needed} mm of the {available} mm "
+"there are."
+msgstr ""
+
+#, python-brace-format
+msgid "The compartment overlaps {label}."
+msgstr ""
+
+msgid "Only a rack compartment can hold a rack."
+msgstr ""
+
+msgid "Only a terrarium or an incubator compartment can hold an enclosure."
+msgstr ""
+
+msgid "A compartment for animals has to hold something."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The levels need {needed} mm but the inside is {available} mm tall: "
+"{missing} mm short."
+msgstr ""
+
+#, python-brace-format
+msgid "The tub is {tub} mm wide but a column is only {column} mm."
+msgstr ""
+
+#, python-brace-format
+msgid "The tub is {tub} mm tall but a shelf leaves only {clear} mm above it."
+msgstr ""
+
+msgid "Breeding"
+msgstr ""
+
+msgid "Holdback"
+msgstr ""
+
+msgid "Juvenile"
+msgstr ""
+
+msgid "For sale"
+msgstr ""
+
+msgid "Reserved"
+msgstr ""
+
+msgid "Sold"
+msgstr ""
+
+msgid "Deceased"
+msgstr ""
+
+msgid "Male"
+msgstr ""
+
+msgid "Female"
+msgstr ""
+
+msgid "Unsexed"
+msgstr ""
+
+msgid "Bred here"
+msgstr ""
+
+msgid "Bought"
+msgstr ""
+
+msgid "Exact day"
+msgstr ""
+
+msgid "Month only"
+msgstr ""
+
+msgid "Year only"
+msgstr ""
+
+msgid "Not known"
+msgstr ""
+
+msgid "visual"
+msgstr ""
+
+msgid "het"
+msgstr ""
+
+msgid "possible het"
+msgstr ""
+
+msgid "single"
+msgstr ""
+
+msgid "super"
+msgstr ""
+
+msgid "Rack box"
+msgstr ""
+
+msgid "Terrarium"
+msgstr ""
+
+msgid "Incubator"
+msgstr ""
+
+msgid "Quarantine"
+msgstr ""
+
+msgid "Rodent rack"
+msgstr ""
+
+msgid "Roach bin"
+msgstr ""
+
+msgid "Cricket bin"
+msgstr ""
+
+msgid "Rack"
+msgstr ""
+
+msgid "Technical"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Wardrobe"
+msgstr ""
+
+msgid "Drawers"
+msgstr ""
+
+msgid "Appliance"
+msgstr ""
+
+msgid "Empty space"
+msgstr ""
+
+msgid "Warm side"
+msgstr ""
+
+msgid "Cool side"
+msgstr ""
+
+msgid "Ambient temperature"
+msgstr ""
+
+msgid "Humidity"
+msgstr ""
+
+msgid "Thermostat"
+msgstr ""
+
+msgid "Heating"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "UVB"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "this place"
+msgstr ""
+
+msgid "the shelf"
+msgstr ""
+
+msgid "the column"
+msgstr ""
+
+msgid "the rack"
+msgstr ""
+
+msgid "the compartment"
+msgstr ""
+
+msgid "the cabinet"
+msgstr ""
+
+msgid "the circuit"
+msgstr ""
+
+msgid "the room"
+msgstr ""
+
+msgid "Lighting"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "UVB tube"
+msgstr ""
+
+msgid "Heat mat"
+msgstr ""
+
+msgid "Heat cable"
+msgstr ""
+
+msgid "Lamp"
+msgstr ""
+
+msgid "Substrate"
+msgstr ""
+
+msgid "Filter unit"
+msgstr ""
+
+msgid "Thorough cleaning"
+msgstr ""
+
+msgid "Arrived"
+msgstr ""
+
+msgid "Moved"
+msgstr ""
+
+msgid "Pairing"
+msgstr ""
+
+msgid "Grow out"
+msgstr ""
+
+msgid "Died"
+msgstr ""
+
+msgid "All year"
+msgstr ""
+
+msgid "Cooling"
+msgstr ""
+
+msgid "Breeding season"
+msgstr ""
+
+msgid "Incubation"
+msgstr ""
+
+msgid "not set"
+msgstr ""
+
+msgid "Feeding"
+msgstr ""
+
+msgid "Weight"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Shed"
+msgstr ""
+
+msgid "Defecation"
+msgstr ""
+
+msgid "Supplement"
+msgstr ""
+
+msgid "Health"
+msgstr ""
+
+msgid "UVB changed"
+msgstr ""
+
+msgid "live"
+msgstr ""
+
+msgid "prekilled"
+msgstr ""
+
+msgid "frozen and thawed"
+msgstr ""
+
+msgid "total length"
+msgstr ""
+
+msgid "straight carapace length"
+msgstr ""
+
+msgid "snout-vent length"
+msgstr ""
+
+msgid "other length"
+msgstr ""
+
+msgid "Morning"
+msgstr ""
+
+msgid "Afternoon"
+msgstr ""
+
+msgid "Evening"
+msgstr ""
+
+msgid "calcium"
+msgstr ""
+
+msgid "calcium with D3"
+msgstr ""
+
+msgid "multivitamin"
+msgstr ""
+
+msgid "eye caps"
+msgstr ""
+
+msgid "tail tip"
+msgstr ""
+
+msgid "patches on the body"
+msgstr ""
+
+msgid "Planned"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "Did not take"
+msgstr ""
+
+msgid "Introduced"
+msgstr ""
+
+msgid "Locked"
+msgstr ""
+
+msgid "Separated"
+msgstr ""
+
+msgid "Ovulation"
+msgstr ""
+
+msgid "Pre-lay shed"
+msgstr ""
+
+msgid "Photo"
+msgstr ""
+
+msgid "Proof of origin"
+msgstr ""
+
+msgid "Invoice"
+msgstr ""
+
+msgid "Fitted"
+msgstr ""
+
+msgid "Replaced"
+msgstr ""
+
+msgid "Cleaned"
+msgstr ""
+
+msgid "Checked"
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
+msgid "Breeding group"
+msgstr ""
+
+msgid "Grow-out box"
+msgstr ""
+
+msgid "Cricket store"
+msgstr ""
+
+msgid "born"
+msgstr ""
+
+msgid "bought in"
+msgstr ""
+
+msgid "harvested"
+msgstr ""
+
+msgid "fed off"
+msgstr ""
+
+msgid "died"
+msgstr ""
+
+msgid "culled"
+msgstr ""
+
+msgid "counted"
+msgstr ""
+
+msgid "moved"
+msgstr ""
+
+msgid "put back"
+msgstr ""
+
+msgid "sold"
+msgstr ""
+
+msgid "Feeding the feeders"
+msgstr ""
+
+msgid "Water or gel"
+msgstr ""
+
+msgid "Cleaning out"
+msgstr ""
+
+msgid "Fresh bedding"
+msgstr ""
+
+msgid "Something else"
+msgstr ""
+
+msgid "Snake"
+msgstr ""
+
+msgid "Lizard"
+msgstr ""
+
+msgid "Tortoise"
+msgstr ""
+
+msgid "Water turtle"
+msgstr ""
+
+msgid "Amphibian"
+msgstr ""
+
+msgid "Invertebrate"
+msgstr ""
+
+msgid "Small mammal"
+msgstr ""
+
+msgid "Active by day"
+msgstr ""
+
+msgid "Active at dusk"
+msgstr ""
+
+msgid "Active by night"
+msgstr ""
+
+msgid "UV not needed"
+msgstr ""
+
+msgid "UV helps"
+msgstr ""
+
+msgid "UV needed"
+msgstr ""
+
+msgid "Not cooled"
+msgstr ""
+
+msgid "Cooling optional"
+msgstr ""
+
+msgid "Cooling advised"
+msgstr ""
+
+msgid "Beginner"
+msgstr ""
+
+msgid "Some experience"
+msgstr ""
+
+msgid "Experienced keepers"
+msgstr ""
+
+msgid "Not on CITES"
+msgstr ""
+
+msgid "CITES Appendix I"
+msgstr ""
+
+msgid "CITES Appendix II"
+msgstr ""
+
+msgid "CITES Appendix III"
+msgstr ""
+
+msgid "In no annex"
+msgstr ""
+
+msgid "EU Annex A"
+msgstr ""
+
+msgid "EU Annex B"
+msgstr ""
+
+msgid "EU Annex C"
+msgstr ""
+
+msgid "EU Annex D"
+msgstr ""
+
+msgid "Shipped with the add-on"
+msgstr ""
+
+msgid "Written here"
+msgstr ""
+
+msgid "About the species"
+msgstr ""
+
+msgid "What it lives in"
+msgstr ""
+
+msgid "Warmth and humidity"
+msgstr ""
+
+msgid "What it eats"
+msgstr ""
+
+msgid "Ground and bedding"
+msgstr ""
+
+msgid "Handling"
+msgstr ""
+
+msgid "Health and what goes wrong"
+msgstr ""
+
+msgid "Breeding this species"
+msgstr ""
+
+msgid "Bred in litters"
+msgstr ""
+
+msgid "Kept as a colony"
+msgstr ""
+
+msgid "Bought in batches"
+msgstr ""
+
+msgid "About the feeder"
+msgstr ""
+
+msgid "How it is kept"
+msgstr ""
+
+msgid "How it is bred"
+msgstr ""
+
+msgid "Before it is fed"
+msgstr ""
+
+msgid "Who it suits"
+msgstr ""
+
+msgid "Rodents"
+msgstr ""
+
+msgid "Birds"
+msgstr ""
+
+msgid "Larvae and worms"
+msgstr ""
+
+msgid "Crickets, roaches and locusts"
+msgstr ""
+
+msgid "Fish and aquatic prey"
+msgstr ""
+
+msgid "Eggs as food"
+msgstr ""
+
+msgid "Leafy greens and weeds"
+msgstr ""
+
+msgid "Other vegetables"
+msgstr ""
+
+msgid "Fruit"
+msgstr ""
+
+msgid "Flowers"
+msgstr ""
+
+msgid "Hay and dry grass"
+msgstr ""
+
+msgid "Seeds and grain"
+msgstr ""
+
+msgid "Prepared diet"
+msgstr ""
+
+msgid "Staple"
+msgstr ""
+
+msgid "Now and then"
+msgstr ""
+
+msgid "As a treat"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Usable"
+msgstr ""
+
+msgid "Feed freely"
+msgstr ""
+
+msgid "In moderation"
+msgstr ""
+
+msgid "Sparingly"
+msgstr ""
+
+msgid "Calcium"
+msgstr ""
+
+msgid "Vitamin D3"
+msgstr ""
+
+msgid "Multivitamin"
+msgstr ""
+
+msgid "Vitamin B1 (thiamine)"
+msgstr ""
+
+msgid "Gut-loading feeders"
+msgstr ""
+
+msgid "Vitamin C"
+msgstr ""
+
+msgid "Give"
+msgstr ""
+
+msgid "Not needed"
+msgstr ""
+
+msgid "Depends"
+msgstr ""
+
+msgid "Marketplace"
+msgstr ""
+
+msgid "Social network"
+msgstr ""
+
+msgid "Expo"
+msgstr ""
+
+msgid "Directly"
+msgstr ""
+
+msgid "Elsewhere"
+msgstr ""
+
+msgid "Food and feeders"
+msgstr ""
+
+msgid "Energy"
+msgstr ""
+
+msgid "Equipment"
+msgstr ""
+
+msgid "Vet"
+msgstr ""
+
+msgid "Animals bought"
+msgstr ""
+
+msgid "Keeping the feeders"
+msgstr ""
+
+msgid "To buy"
+msgstr ""
+
+msgid "To keep back"
+msgstr ""
+
+msgid "Pairing idea"
+msgstr ""
+
+msgid "Passed over"
+msgstr ""
+
+msgid "Idea"
+msgstr ""
+
+msgid "Came true"
+msgstr ""
+
+msgid "Dropped"
+msgstr ""
+
+msgid "Must have"
+msgstr ""
+
+msgid "Would like"
+msgstr ""
+
+msgid "Some day"
+msgstr ""
+
+msgid "Plain note"
+msgstr ""
+
+msgid "Talked to a seller"
+msgstr ""
+
+msgid "Heard of an offer"
+msgstr ""
+
+msgid "Decided"
+msgstr ""
+
+msgid "Moved by the add-on"
+msgstr ""
+
+msgid "Being weighed"
+msgstr ""
+
+msgid "The one chosen"
+msgstr ""
+
+msgid "Turned down"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The female's {gene} is of the {female_line} line, the male's of the "
+"{male_line} line. Those lines are not known to be one gene, so no visual "
+"{gene} will hatch, only double hets. The calculator counts them as two "
+"genes."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The line of {gene} is not recorded for either parent. Lines of {gene} are"
+" not all one gene: if the two differ, no visual {gene} will hatch, only "
+"double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The line of the female's {gene} is not recorded. Lines of {gene} are not "
+"all one gene: if hers differs from the male's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The line of the male's {gene} is not recorded. Lines of {gene} are not "
+"all one gene: if his differs from the female's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Neither parent's {gene} is verified, by a DNA test or the breeder's "
+"paperwork. If the lines turn out to differ, no visual {gene} will hatch, "
+"only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The female's {gene} is not verified, by a DNA test or the breeder's "
+"paperwork. If her line differs from the male's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The male's {gene} is not verified, by a DNA test or the breeder's "
+"paperwork. If his line differs from the female's, no visual {gene} will "
+"hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The female carries {female_genes}, the male {male_genes}. Those are "
+"different lines sold under one name, each a gene of its own, so no visual"
+" will hatch, only double hets."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Breeders report the {first} and {second} lines of {gene} as compatible, "
+"but no test has proved it."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"One breeder reports the {first} and {second} lines of {gene} as "
+"compatible, and nobody else has confirmed it."
+msgstr ""
+
+msgid "A mix with this code already exists."
+msgstr ""
+
+msgid "Enter a share from 0 to 100."
+msgstr ""
+
+msgid "Give the lowest and the highest share, or leave both empty."
+msgstr ""
+
+msgid "Give at least one component a share."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The shares cannot add up to a hundred: the lowest together make {low} %, "
+"the highest {high} %."
+msgstr ""
+
+msgid "This place has no floor size written down."
+msgstr ""
+
+msgid "Give at least one component a share above zero."
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+#, python-brace-format
+msgid "Super {gene}"
+msgstr ""
+
+#, python-brace-format
+msgid "het {gene}"
+msgstr ""
+
+#, python-brace-format
+msgid "{percent}% poss het {gene}"
+msgstr ""
+
+msgid "A plant with this code already exists."
+msgstr ""
+
+#, python-brace-format
+msgid "A position may only use {rack}, {shelf} and {column}."
+msgstr ""
+
+msgid "The position pattern has an unmatched brace."
+msgstr ""
+
+msgid "The position pattern has to name at least one part."
+msgstr ""
+
+#, python-brace-format
+msgid "Give exactly {count} names, one per position."
+msgstr ""
+
+msgid "A name cannot be empty."
+msgstr ""
+
+msgid "Two positions cannot share a name."
+msgstr ""
+
+#, python-brace-format
+msgid "Enter a number between {low} and {high}."
+msgstr ""
+
+#, python-brace-format
+msgid "The position {position} is already used by another enclosure."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The positions being removed are not empty: {positions}. Move those "
+"animals first."
+msgstr ""
+
+msgid "A rack needs at least one column."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The columns and the dividers add up to {total} mm but the space is "
+"{available} mm."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{count} shelves at a pitch of {pitch} mm need {total} mm but the space is"
+" {available} mm."
+msgstr ""
+
+msgid "prey"
+msgstr ""
+
+msgid "waiting to be confirmed"
+msgstr ""
+
+#, python-format
+msgid "%(eaten)s of them eaten"
+msgstr ""
+
+msgid "refused"
+msgstr ""
+
+msgid "blue eyes"
+msgstr ""
+
+msgid "in one piece"
+msgstr ""
+
+msgid "in pieces"
+msgstr ""
+
+#, python-format
+msgid "Printed on %(day)s from HissBook"
+msgstr ""
+
+msgid "Animal record"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Enclosure"
+msgstr ""
+
+msgid "Not assigned"
+msgstr ""
+
+msgid "Last weighing"
+msgstr ""
+
+msgid "Never weighed."
+msgstr ""
+
+msgid "Sheds"
+msgstr ""
+
+msgid "No shed recorded."
+msgstr ""
+
+msgid "Health cases"
+msgstr ""
+
+msgid "No health problem recorded."
+msgstr ""
+
+msgid "Outcome:"
+msgstr ""
+
+#, python-format
+msgid "every %(days)s d"
+msgstr ""
+
+#, python-format
+msgid "%(given)s of %(planned)s given"
+msgstr ""
+
+msgid "Quarantine periods"
+msgstr ""
+
+msgid "running"
+msgstr ""
+
+msgid "Recent feeds"
+msgstr ""
+
+msgid "No feed recorded."
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Say what the reminder is about, in at most 200 characters."
+msgstr ""
+
+msgid "Pick the day it is due."
+msgstr ""
+
+msgid "A time is written as hours and minutes, like 08:30."
+msgstr ""
+
+msgid "Repeat every 1 to 365 days, or leave it empty."
+msgstr ""
+
+msgid "Pick an animal from the list, or none."
+msgstr ""
+
+msgid "due today"
+msgstr ""
+
+#, python-format
+msgid "overdue since %(day)s"
+msgstr ""
+
+#, python-format
+msgid "Feed %(animal)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "Weigh %(animal)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "See to %(part)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "The clutch of %(female)s may hatch from %(day)s"
+msgstr ""
+
+#, python-format
+msgid "Quarantine of %(animal)s is up (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "Give %(medicine)s to %(animal)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "Confirm the feed of %(animal)s"
+msgstr ""
+
+#, python-format
+msgid "%(size)s counts to %(count)s; count the box"
+msgstr ""
+
+#, python-format
+msgid "%(size)s is running low: %(count)s left, the threshold is %(least)s"
+msgstr ""
+
+#, python-format
+msgid "%(size)s runs out on %(day)s, %(num)s feed short in two weeks"
+msgid_plural "%(size)s runs out on %(day)s, %(num)s feeds short in two weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Decide on %(title)s (%(when)s)"
+msgstr ""
+
+#, python-format
+msgid "The oldest batch of %(name)s is %(num)s day old"
+msgid_plural "The oldest batch of %(name)s is %(num)s days old"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(colony)s: %(what)s, %(num)s day late"
+msgid_plural "%(colony)s: %(what)s, %(num)s days late"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(colony)s: %(what)s today"
+msgstr ""
+
+#, python-format
+msgid "…and %(num)s more in the panel"
+msgid_plural "…and %(num)s more in the panel"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "HissBook reminders"
+msgstr ""
+
+#, python-format
+msgid "hatched %(when)s"
+msgstr ""
+
+#, python-format
+msgid "Weight: %(grams)s g"
+msgstr ""
+
+#, python-format
+msgid "Eats: %(taken)s of the last %(offered)s feed taken"
+msgid_plural "Eats: %(taken)s of the last %(offered)s feeds taken"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "last on %(day)s"
+msgstr ""
+
+#, python-format
+msgid "Parents: %(sire)s × %(dam)s"
+msgstr ""
+
+#, python-format
+msgid "Price: %(price)s"
+msgstr ""
+
+#, python-format
+msgid "Code: %(uid)s"
+msgstr ""
+
+msgid "A price is a number from 0, with up to two decimal places."
+msgstr ""
+
+msgid "Write how many as a whole number from 0."
+msgstr ""
+
+msgid "Write how many of at least one size are sold."
+msgstr ""
+
+#, python-format
+msgid ""
+"There are only %(count)s of %(size)s by the records. Correct the count "
+"first."
+msgstr ""
+
+msgid "Enter a number, a decimal point is allowed."
+msgstr ""
+
+msgid "Use lowercase letters, digits and underscores, starting with a letter."
+msgstr ""
+
+msgid "Use one to eight capital letters or digits."
+msgstr ""
+
+msgid "A species with this code already exists."
+msgstr ""
+
+msgid "Another species already marks its animals with this."
+msgstr ""
+
+msgid "Give the name in at least one language."
+msgstr ""
+
+msgid "The smallest value cannot be above the largest."
+msgstr ""
+
+#, python-brace-format
+msgid "List at most {count} sources."
+msgstr ""
+
+#, python-brace-format
+msgid "Write at most {count} lines."
+msgstr ""
+
+#, python-brace-format
+msgid "Keep each line to at most {count} characters."
+msgstr ""
+
+msgid "Choose one of the offered ratings."
+msgstr ""
+
+msgid "A supplement card with this code already exists."
+msgstr ""
+
+msgid "Choose one of the offered answers."
+msgstr ""
+
+msgid "A text is at most 400 characters."
+msgstr ""
+
+msgid "The texts need an answer to belong to. Choose one, or clear the texts."
+msgstr ""
+
+msgid "Tap for quick actions."
+msgstr ""
+
+#, python-brace-format
+msgid "{low} to {high}"
+msgstr ""
+
+msgid "Give the plan a title, up to 200 characters."
+msgstr ""
+
+msgid "A season is written like 2027/28."
+msgstr ""
+
+msgid "Write an amount, like 15000 or 650.50."
+msgstr ""
+
+msgid "Pick a currency from the list."
+msgstr ""
+
+msgid "Pick an animal from the list."
+msgstr ""
+
+msgid "Pick a species for the genes."
+msgstr ""
+
+msgid "Pick a day from the calendar."
+msgstr ""
+
+#, python-format
+msgid "From the plan: %(title)s"
+msgstr ""
+
+msgid "Write something, up to 4000 characters."
+msgstr ""
+
+msgid "Say in a sentence why, up to 1000 characters."
+msgstr ""
+
+msgid "Say what is offered, up to 200 characters."
+msgstr ""
+
+msgid "A link starts with http:// or https://."
+msgstr ""
+
+msgid "Days of quarantine are a whole number from 1 to 365."
+msgstr ""
+
+msgid "The plan is closed. Open it again first."
+msgstr ""
+
+msgid "Only a closed plan can be removed. Close it first."
+msgstr ""
+
+msgid "Pick how the plan ended."
+msgstr ""
+
+msgid "Pick an open plan the offer belongs to."
+msgstr ""
+
+msgid "The plan needs a species before an animal can be made of it."
+msgstr ""
+
+msgid "The offer is already under a plan."
+msgstr ""
+
+#, python-format
+msgid "Status: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Season: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Price: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Postponed: %(old)s → %(new)s"
+msgstr ""
+
+#, python-format
+msgid "Closed: %(outcome)s"
+msgstr ""
+
+msgid "Opened again"
+msgstr ""
+
+#, python-format
+msgid "Plan: %(title)s"
+msgstr ""
+
+#, python-format
+msgid "New arrival from the plan %(title)s"
+msgstr ""
+
+#, python-format
+msgid "animal %(uid)s"
+msgstr ""
+
+#, python-format
+msgid "expense %(amount)s %(currency)s"
+msgstr ""
+
+#, python-format
+msgid "quarantine %(days)s days"
+msgstr ""
+
+#, python-format
+msgid "Offer added: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer tied to the plan: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer taken off the plan: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer chosen: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer passed over: %(offer)s — %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Offer reconsidered: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "Offer removed: %(offer)s"
+msgstr ""
+
+msgid "Plan made of an offer"
+msgstr ""
+
+msgid "The record cannot be printed: its typeface is missing from the add-on."
+msgstr ""
+
+msgid "Write what it cost, an amount above nought."
+msgstr ""
+
+msgid ""
+"The time is not right: it cannot be in the future or more than five years"
+" back."
+msgstr ""
+
+#, python-format
+msgid "born about %(day)s, by size %(size)s"
+msgstr ""
+
+msgid "A test notification. If you can read this, reminders will reach you."
+msgstr ""
+
+msgid ""
+"The certificate cannot be printed: its typeface is missing from the add-"
+"on."
+msgstr ""
+
+msgid "Pick a photo: JPEG, PNG, WebP or HEIC, up to 15 MB."
+msgstr ""
+
+msgid "The media share cannot be written to right now. Try again later."
+msgstr ""
+
+msgid "Plan written"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Animals"
+msgstr ""
+
+msgid "Feeders"
+msgstr ""
+
+msgid "Shop"
+msgstr ""
+
+msgid "Papers"
+msgstr ""
+
+msgid "Reminders"
+msgstr ""
+
+msgid "Upkeep"
+msgstr ""
+
+msgid "Housing"
+msgstr ""
+
+msgid "Plans"
+msgstr ""
+
+msgid "Calculator"
+msgstr ""
+
+msgid "Catalogue"
+msgstr ""
+
+msgid "Money"
+msgstr ""
+
+msgid "My breeding"
+msgstr ""
+
+msgid "Your data"
+msgstr ""
+
+msgid "Look"
+msgstr ""
+
+msgid "Main menu"
+msgstr ""
+
+msgid "Signed in as"
+msgstr ""
+
+msgid "Back to the dashboard"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Find"
+msgstr ""
+
+msgid "Find an animal or a place, or scan a label"
+msgstr ""
+
+msgid "New entry"
+msgstr ""
+
+msgid "Quick menu"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Back to the overview"
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal"
+msgid_plural "%(count)s animals"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(occupied)s of %(count)s place taken"
+msgid_plural "%(occupied)s of %(count)s places taken"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Just scanned: %(name)s"
+msgstr ""
+
+msgid "Quick actions"
+msgstr ""
+
+msgid "To feed"
+msgstr ""
+
+msgid "All animals"
+msgstr ""
+
+#, python-format
+msgid "Offered: %(animal)s"
+msgstr ""
+
+#, python-format
+msgid "Fed: %(animal)s"
+msgstr ""
+
+#, python-format
+msgid "Refused: %(animal)s"
+msgstr ""
+
+msgid "Take it back"
+msgstr ""
+
+msgid "Taken back."
+msgstr ""
+
+msgid "Feed confirmed."
+msgstr ""
+
+msgid "Waiting to be confirmed"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day late"
+msgid_plural "%(count)s days late"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "today"
+msgstr ""
+
+msgid "Fed"
+msgstr ""
+
+msgid "Refused"
+msgstr ""
+
+msgid "Offered"
+msgstr ""
+
+msgid "Nothing is due today."
+msgstr ""
+
+msgid "Never fed"
+msgstr ""
+
+msgid "A feeding has never been recorded for these, so nothing can be due yet."
+msgstr ""
+
+msgid "Your reminders"
+msgstr ""
+
+msgid "Everything"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Reading wrong now"
+msgstr ""
+
+msgid "too low"
+msgstr ""
+
+msgid "too high"
+msgstr ""
+
+msgid "Due to be seen to"
+msgstr ""
+
+msgid "Outgrown its place"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Less than nothing"
+msgstr ""
+
+msgid "Running low"
+msgstr ""
+
+msgid ""
+"Somewhere the records count to less than nothing. Count the bin and write"
+" the difference down."
+msgstr ""
+
+msgid "Everything is above the threshold set for it."
+msgstr ""
+
+msgid "Cabinets"
+msgstr ""
+
+msgid "Racks"
+msgstr ""
+
+msgid "Free places"
+msgstr ""
+
+msgid "Home Assistant has not answered yet, so no readings are shown."
+msgstr ""
+
+msgid "Everything that is measured is within range."
+msgstr ""
+
+#, python-format
+msgid "Season %(season)s"
+msgstr ""
+
+#, python-format
+msgid "Clutch of %(when)s"
+msgstr ""
+
+msgid "fertile"
+msgstr ""
+
+msgid "past the window"
+msgstr ""
+
+msgid "any day now"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day to go"
+msgid_plural "%(count)s days to go"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s pairing is running."
+msgid_plural "%(count)s pairings are running."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing is paired and nothing is incubating."
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+#, python-format
+msgid "The collection was copied to the share on %(when)s."
+msgstr ""
+
+msgid "It runs every night at half past two."
+msgstr ""
+
+#, python-format
+msgid "%(count)s older copy was cleared out."
+msgid_plural "%(count)s older copies were cleared out."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "The backup on %(when)s did not work."
+msgstr ""
+
+#, python-format
+msgid "The last one that did was on %(when)s."
+msgstr ""
+
+msgid "There has never been one that did."
+msgstr ""
+
+msgid ""
+"Check that the storage share is connected and that backup_path points "
+"into it."
+msgstr ""
+
+msgid ""
+"Nothing has been backed up yet. The first copy is made tonight at half "
+"past two."
+msgstr ""
+
+msgid "Export all data, or bring an export back"
+msgstr ""
+
+msgid "Care"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+#, python-format
+msgid ""
+"From HissBook, %(day)s. The card of the species has the care sheet in "
+"full and the sources of every figure."
+msgstr ""
+
+#, python-format
+msgid "Photo of %(name)s"
+msgstr ""
+
+msgid "Picture of the species."
+msgstr ""
+
+msgid "In quarantine"
+msgstr ""
+
+#, python-format
+msgid "%(count)s open case"
+msgid_plural "%(count)s open cases"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Came to the collection"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "Record (PDF)"
+msgstr ""
+
+msgid "Remove this animal from the list? Its records stay."
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Last fed"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day ago"
+msgid_plural "%(count)s days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Not recorded"
+msgstr ""
+
+msgid "Next feed"
+msgstr ""
+
+#, python-format
+msgid "in %(count)s day"
+msgid_plural "in %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "every %(count)s day"
+msgid_plural "every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Last shed"
+msgstr ""
+
+msgid "Blue phase"
+msgstr ""
+
+msgid "since today"
+msgstr ""
+
+#, python-format
+msgid "for %(count)s day"
+msgid_plural "for %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Not in one piece"
+msgstr ""
+
+#, python-format
+msgid "Humidity now %(value)s"
+msgstr ""
+
+msgid "below the target"
+msgstr ""
+
+msgid "Check the humidity."
+msgstr ""
+
+msgid "Too small"
+msgstr ""
+
+msgid "How to look after it"
+msgstr ""
+
+msgid "A sheet to print"
+msgstr ""
+
+msgid "The species on one sheet"
+msgstr ""
+
+#, python-format
+msgid "Weight of %(name)s over time"
+msgstr ""
+
+msgid "Lately"
+msgstr ""
+
+msgid "Put it back"
+msgstr ""
+
+msgid "Nothing recorded yet."
+msgstr ""
+
+msgid "Gene"
+msgstr ""
+
+msgid "Carried as"
+msgstr ""
+
+msgid "Complex"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "not recorded"
+msgstr ""
+
+msgid "verified"
+msgstr ""
+
+msgid "not verified"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Purchase price"
+msgstr ""
+
+msgid "Parents"
+msgstr ""
+
+msgid "Came from the plan"
+msgstr ""
+
+msgid "New animal"
+msgstr ""
+
+msgid "Edit animal"
+msgstr ""
+
+msgid "Nothing was saved. Check the fields marked below."
+msgstr ""
+
+msgid "Basics"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Hatch date"
+msgstr ""
+
+msgid "How exact is that date"
+msgstr ""
+
+msgid ""
+"Pick the gene and how the animal carries it. A possible het also needs a "
+"percentage."
+msgstr ""
+
+msgid "Every gene of the species"
+msgstr ""
+
+msgid "Add another gene"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Timeline"
+msgstr ""
+
+msgid "Parts of the history"
+msgstr ""
+
+msgid "all of it"
+msgstr ""
+
+msgid "a year"
+msgstr ""
+
+#, python-format
+msgid "%(days)s days"
+msgstr ""
+
+msgid "No feed in this period."
+msgstr ""
+
+msgid "Use the quick log on the animal's page."
+msgstr ""
+
+msgid "Days fed"
+msgstr ""
+
+#, python-format
+msgid "%(count)s of them in several parts"
+msgid_plural "%(count)s of them in several parts"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Feeds"
+msgstr ""
+
+#, python-format
+msgid "%(count)s refused"
+msgid_plural "%(count)s refused"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Eaten"
+msgstr ""
+
+msgid "of the feeds settled"
+msgstr ""
+
+msgid "Between meals"
+msgstr ""
+
+#, python-format
+msgid "%(gap)s day"
+msgid_plural "%(gap)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "on average"
+msgstr ""
+
+msgid "What it was given"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Pieces eaten"
+msgstr ""
+
+msgid "Last given"
+msgstr ""
+
+msgid "Day by day"
+msgstr ""
+
+msgid "Every weighing"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Difference"
+msgstr ""
+
+msgid "Days since the one before"
+msgstr ""
+
+msgid "No length measured yet"
+msgstr ""
+
+#, python-format
+msgid "Length of %(name)s over time"
+msgstr ""
+
+#, python-format
+msgid "%(shown)s of %(total)s"
+msgstr ""
+
+msgid "Labels"
+msgstr ""
+
+msgid "Add animal"
+msgstr ""
+
+msgid "Identifier or name"
+msgstr ""
+
+msgid "All species"
+msgstr ""
+
+msgid "Any status"
+msgstr ""
+
+msgid "Any sex"
+msgstr ""
+
+msgid "Any enclosure"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+#, python-format
+msgid "Picture of the species · %(author)s"
+msgstr ""
+
+msgid "No animal matches"
+msgstr ""
+
+msgid "Try a wider filter, or clear the filters."
+msgstr ""
+
+msgid "Add the first animal and it will show up here."
+msgstr ""
+
+msgid "Floor not measured"
+msgstr ""
+
+#, python-format
+msgid "The rule asks for %(long)s × %(short)s mm"
+msgstr ""
+
+#, python-format
+msgid "The rule asks for %(area)s cm²"
+msgstr ""
+
+#, python-format
+msgid "now in %(place)s"
+msgstr ""
+
+msgid "not in any place"
+msgstr ""
+
+msgid "The animal is already there."
+msgstr ""
+
+msgid ""
+"This place is too small for the animal, and the rule for this species is "
+"one you asked to have enforced."
+msgstr ""
+
+msgid "That place no longer exists."
+msgstr ""
+
+msgid "The move could not be recorded."
+msgstr ""
+
+msgid "This place is smaller than the rule asks for."
+msgstr ""
+
+#, python-format
+msgid "it is %(long)s × %(short)s mm"
+msgstr ""
+
+msgid "Press Move again to record it anyway."
+msgstr ""
+
+msgid "Where to"
+msgstr ""
+
+msgid "Choose a place"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "too small"
+msgstr ""
+
+msgid "Nowhere — take it out of the housing"
+msgstr ""
+
+msgid "Why"
+msgstr ""
+
+msgid "What the rule says"
+msgstr ""
+
+msgid "Rule"
+msgstr ""
+
+msgid "Asks for"
+msgstr ""
+
+msgid "from the last length measured"
+msgstr ""
+
+msgid "This place"
+msgstr ""
+
+msgid "not measured"
+msgstr ""
+
+msgid "Verdict"
+msgstr ""
+
+msgid "Big enough"
+msgstr ""
+
+msgid ""
+"No weight and no length are on record, so no rule can be matched. Record "
+"a weighing and this will answer."
+msgstr ""
+
+msgid "No housing rule is set for this species."
+msgstr ""
+
+msgid "Where it has been"
+msgstr ""
+
+msgid "out of the housing"
+msgstr ""
+
+msgid "No move is on record."
+msgstr ""
+
+msgid ""
+"Your name, contacts and logo. They are printed on the certificate of "
+"origin, the record card, the labels and the price list, and shown in the "
+"menu."
+msgstr ""
+
+msgid "The logo is saved."
+msgstr ""
+
+msgid "The logo is gone."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
+msgid "Logo on white"
+msgstr ""
+
+msgid "Logo on dark"
+msgstr ""
+
+msgid "No logo yet. Without one, the name is printed instead."
+msgstr ""
+
+msgid "Picture (PNG, JPEG, WEBP or HEIC)"
+msgstr ""
+
+msgid "Make the white round it clear"
+msgstr ""
+
+msgid "Upload the logo"
+msgstr ""
+
+msgid ""
+"The best is a PNG with a clear background, or a picture on plain white: "
+"the white touching its edges is made clear, white inside the drawing "
+"stays."
+msgstr ""
+
+msgid "Remove the logo"
+msgstr ""
+
+msgid "Name and contacts"
+msgstr ""
+
+msgid "Name of the breeding"
+msgstr ""
+
+msgid "Line under the name"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "E-mail"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Town"
+msgstr ""
+
+msgid "Printed as:"
+msgstr ""
+
+msgid "Clutch"
+msgstr ""
+
+msgid "The eggs"
+msgstr ""
+
+msgid "Laid"
+msgstr ""
+
+msgid "Fertile"
+msgstr ""
+
+msgid "Slugs"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "Hatching"
+msgstr ""
+
+msgid "Eggs taken out"
+msgstr ""
+
+msgid "None so far."
+msgstr ""
+
+msgid "How many"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Take out"
+msgstr ""
+
+msgid "Hatch"
+msgstr ""
+
+#, python-format
+msgid "%(count)s fertile egg is still to hatch."
+msgid_plural "%(count)s fertile eggs are still to hatch."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Hatched on"
+msgstr ""
+
+msgid "Create the hatchlings"
+msgstr ""
+
+msgid ""
+"Each one gets its own identifier, both parents, this clutch, unknown sex "
+"and the status juvenile. Their genetics are left empty until somebody "
+"looks."
+msgstr ""
+
+msgid "Every fertile egg of this clutch is accounted for."
+msgstr ""
+
+msgid "Photos of the clutch"
+msgstr ""
+
+msgid "Picture of the eggs"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "The storage share is not reachable, so photos cannot be kept now."
+msgstr ""
+
+#, python-format
+msgid "%(count)s hatchling"
+msgid_plural "%(count)s hatchlings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "What was seen"
+msgstr ""
+
+msgid "Nothing noted yet. An introduction, a lock, ovulation, a pre-lay shed."
+msgstr ""
+
+msgid "What happened"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Record"
+msgstr ""
+
+msgid "Clutches"
+msgstr ""
+
+msgid "Eggs"
+msgstr ""
+
+msgid "slugs"
+msgstr ""
+
+msgid "No eggs recorded from this pairing."
+msgstr ""
+
+msgid "Record eggs"
+msgstr ""
+
+msgid "Laid on"
+msgstr ""
+
+msgid "Eggs laid"
+msgstr ""
+
+msgid "Incubation temperature"
+msgstr ""
+
+msgid "Record the clutch"
+msgstr ""
+
+msgid "The hatching window is worked out from the species."
+msgstr ""
+
+msgid "Holdbacks planned from this pairing"
+msgstr ""
+
+msgid "New plan"
+msgstr ""
+
+msgid "None. A holdback plan names this pairing to show here."
+msgstr ""
+
+#, python-format
+msgid "%(count)s pairing"
+msgid_plural "%(count)s pairings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Season"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Incubating"
+msgstr ""
+
+msgid "Pairings"
+msgstr ""
+
+msgid "The lines of this pair are in doubt"
+msgstr ""
+
+msgid "Something is reported about a parent of this pair"
+msgstr ""
+
+msgid "Nothing is paired for this season yet."
+msgstr ""
+
+msgid "Put a pair together"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Pair them"
+msgstr ""
+
+msgid "The layer"
+msgstr ""
+
+msgid "Kept species"
+msgstr ""
+
+msgid ""
+"The floor as a whole: the mix it is kept on, how deep, and a note. Leave "
+"everything empty to take the layer away."
+msgstr ""
+
+msgid ""
+"The texts are written in the language the panel is in. The other language"
+" is kept as it was."
+msgstr ""
+
+msgid "Mix"
+msgstr ""
+
+msgid "No mix"
+msgstr ""
+
+msgid "Layer depth (cm)"
+msgstr ""
+
+msgid "Shallowest layer (cm)"
+msgstr ""
+
+msgid "Deepest layer (cm)"
+msgstr ""
+
+msgid "Leave it"
+msgstr ""
+
+msgid "On the menu"
+msgstr ""
+
+msgid ""
+"The feed form offers what has a verdict here and nothing else, except "
+"what is marked never. A species with nothing written down is offered "
+"everything."
+msgstr ""
+
+msgid ""
+"A line you change becomes yours, and a new edition of the catalogue "
+"leaves it alone. A line you take off stays off."
+msgstr ""
+
+msgid ""
+"A note is written in the language the panel is in. The other language is "
+"kept as it was."
+msgstr ""
+
+msgid "How often"
+msgstr ""
+
+msgid "Not on the menu"
+msgstr ""
+
+msgid "Feeder animals"
+msgstr ""
+
+msgid "Written down."
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Take this feeder species away for good?"
+msgstr ""
+
+msgid "Take this feeder species away"
+msgstr ""
+
+msgid "On this page"
+msgstr ""
+
+msgid "Tips"
+msgstr ""
+
+msgid "Watch out for"
+msgstr ""
+
+msgid "What 100 g holds"
+msgstr ""
+
+msgid "Sizes"
+msgstr ""
+
+msgid "Colonies"
+msgstr ""
+
+msgid "Who eats it"
+msgstr ""
+
+msgid "Where this came from"
+msgstr ""
+
+msgid "Per 100 g of dry matter, without the water."
+msgstr ""
+
+msgid "Per 100 g as it is fed."
+msgstr ""
+
+msgid "Water"
+msgstr ""
+
+msgid "Protein"
+msgstr ""
+
+msgid "Fat"
+msgstr ""
+
+msgid "Calcium (Ca)"
+msgstr ""
+
+msgid "Phosphorus (P)"
+msgstr ""
+
+msgid ""
+"The span between the sources that measured it; a figure only one source "
+"gave is left out."
+msgstr ""
+
+msgid "In stock"
+msgstr ""
+
+msgid "Feeder size"
+msgstr ""
+
+msgid "Age"
+msgstr ""
+
+msgid "Weight of one"
+msgstr ""
+
+msgid "Warn below"
+msgstr ""
+
+#, python-format
+msgid "%(low)s to %(high)s days old"
+msgstr ""
+
+#, python-format
+msgid "%(low)s days old and older"
+msgstr ""
+
+msgid ""
+"The ages decide which size a litter counts as; change them to how fast "
+"your own colony grows."
+msgstr ""
+
+msgid "Open the stock"
+msgstr ""
+
+msgid "No sizes are written down for this species yet."
+msgstr ""
+
+msgid "Add a colony"
+msgstr ""
+
+msgid "Closed"
+msgstr ""
+
+msgid "No colony keeps this species."
+msgstr ""
+
+msgid "What the menus of the kept species say about its food group."
+msgstr ""
+
+msgid "No menu says anything about its food group yet."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species has no menu yet and is offered everything, this too."
+msgid_plural "%(count)s species have no menu yet and are offered everything, this too."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Everything on this card was read in at least two of these."
+msgstr ""
+
+msgid "Add a feeder species"
+msgstr ""
+
+msgid ""
+"A feeder carries no mark, no feeding interval and no incubation window, "
+"which is why it has a table of its own."
+msgstr ""
+
+msgid "Czech name"
+msgstr ""
+
+msgid "English name"
+msgstr ""
+
+msgid "Latin name"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "How its stock is counted"
+msgstr ""
+
+msgid "Eaten as"
+msgstr ""
+
+msgid ""
+"What it is to the animal eating it decides which species it is offered "
+"to. Left empty, it is offered only to a species whose menu nobody has "
+"written down."
+msgstr ""
+
+msgid ""
+"How its stock is counted cannot change once it exists: every movement and"
+" every litter written against it was counted by the rule it had at the "
+"time."
+msgstr ""
+
+msgid "The card"
+msgstr ""
+
+msgid ""
+"Written in the language the panel is in. The other language is left "
+"exactly as it was."
+msgstr ""
+
+msgid "One per line."
+msgstr ""
+
+msgid "One source per line, written as a title, a vertical bar and a link."
+msgstr ""
+
+msgid "Sources"
+msgstr ""
+
+msgid ""
+"The species kept as food: how they are kept and bred, what they hold, "
+"their sizes, what is in stock and which of your animals eat them."
+msgstr ""
+
+msgid "The feeder species was taken away."
+msgstr ""
+
+msgid "Not placed in a food group"
+msgstr ""
+
+#, python-format
+msgid "%(count)s in stock"
+msgid_plural "%(count)s in stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s animal in stock"
+msgid_plural "%(count)s animals in stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s colony"
+msgid_plural "%(count)s colonies"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing is kept as food yet."
+msgstr ""
+
+msgid "Food and supplements"
+msgstr ""
+
+msgid ""
+"What each species is given of calcium and vitamins, then every group of "
+"food a menu is written in, which species eat it and how much of their "
+"food it should be. Both are changed on the species' card."
+msgstr ""
+
+msgid "The supplement card was taken away."
+msgstr ""
+
+msgid "What to buy"
+msgstr ""
+
+msgid "Supplements"
+msgstr ""
+
+msgid "Add a supplement card"
+msgstr ""
+
+msgid ""
+"A card for each kind of supplement as it is bought: what it is, for whom,"
+" how it is given, what to read on the label and what to watch out for."
+msgstr ""
+
+msgid "Other supplements"
+msgstr ""
+
+msgid "No supplement card is written down yet."
+msgstr ""
+
+msgid ""
+"How often an adult gets it, where the sources say so. The species' card "
+"has the young, the breeding females, what to watch out for and the "
+"sources."
+msgstr ""
+
+msgid "Not written down"
+msgstr ""
+
+msgid "Nothing written down for:"
+msgstr ""
+
+msgid ""
+"Nobody has written down what any species is given of calcium and vitamins"
+" yet."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species has no menu yet, so the feed form offers it everything:"
+msgid_plural ""
+"%(count)s species have no menu yet, so the feed form offers them "
+"everything:"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s plant"
+msgid_plural "%(count)s plants"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No menu names this group yet."
+msgstr ""
+
+msgid "Add a species"
+msgstr ""
+
+msgid "Change this species"
+msgstr ""
+
+msgid ""
+"Only the name, the latin name, the mark and the two feeding intervals are"
+" asked for. Everything else is filled in if you know it and left empty if"
+" you do not."
+msgstr ""
+
+msgid "Which species"
+msgstr ""
+
+msgid "The mark goes in front of every animal's number, as in PR-0001."
+msgstr ""
+
+msgid "Mark on the animals"
+msgstr ""
+
+msgid "What it is"
+msgstr ""
+
+msgid "Defaults for a new animal"
+msgstr ""
+
+msgid ""
+"These set when the panel asks for the next feed. They are the spacing of "
+"a reminder, not a rule about the animal."
+msgstr ""
+
+msgid "Feed a youngster every, in days"
+msgstr ""
+
+msgid "Feed a grown one every, in days"
+msgstr ""
+
+msgid "Incubation warmth in °C"
+msgstr ""
+
+msgid "Hatches after, at the earliest"
+msgstr ""
+
+msgid "Hatches after, at the latest"
+msgstr ""
+
+msgid ""
+"Leave empty whatever you do not know. The card says so rather than "
+"guessing."
+msgstr ""
+
+msgid "Grown-up length from, in mm"
+msgstr ""
+
+msgid "Grown-up length to, in mm"
+msgstr ""
+
+msgid "Grown-up weight from, in g"
+msgstr ""
+
+msgid "Grown-up weight to, in g"
+msgstr ""
+
+msgid "Lives for, in years"
+msgstr ""
+
+msgid "Oldest one recorded, in years"
+msgstr ""
+
+msgid "Awake"
+msgstr ""
+
+msgid "not written down"
+msgstr ""
+
+msgid "Ultraviolet"
+msgstr ""
+
+msgid "Ultraviolet index from"
+msgstr ""
+
+msgid "Ultraviolet index to"
+msgstr ""
+
+msgid "Over winter"
+msgstr ""
+
+msgid "Asks of the keeper"
+msgstr ""
+
+msgid "Sheds its skin"
+msgstr ""
+
+msgid "How it is listed"
+msgstr ""
+
+msgid ""
+"Recorded as fact. The panel never tells you what a listing obliges you to"
+" do."
+msgstr ""
+
+msgid "On CITES"
+msgstr ""
+
+msgid "In an EU annex"
+msgstr ""
+
+msgid "The care sheet"
+msgstr ""
+
+msgid "Your own note"
+msgstr ""
+
+#, python-format
+msgid "%(complex)s complex"
+msgstr ""
+
+msgid "Withdrawn"
+msgstr ""
+
+msgid "Disputed genetics"
+msgstr ""
+
+msgid "One source"
+msgstr ""
+
+msgid "Open in Morphpedia"
+msgstr ""
+
+msgid ""
+"This gene is withdrawn from the catalogue: it stays for the animals that "
+"already carry it, and is not offered for a new one."
+msgstr ""
+
+msgid "About the gene"
+msgstr ""
+
+msgid "Inheritance"
+msgstr ""
+
+msgid "First produced by"
+msgstr ""
+
+msgid "not known"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Also sold as"
+msgstr ""
+
+#, python-format
+msgid "the %(line)s line"
+msgstr ""
+
+msgid "Disputed"
+msgstr ""
+
+msgid ""
+"Alleles of one locus: an animal carries at most two of them, and the "
+"calculator crosses them as one."
+msgstr ""
+
+#, python-format
+msgid "Any two of them, two copies of one included, are called %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Any two different ones of them are called %(name)s."
+msgstr ""
+
+msgid "The other alleles"
+msgstr ""
+
+msgid "Named pairs"
+msgstr ""
+
+msgid "Reported for genotypes with it"
+msgstr ""
+
+msgid ""
+"What breeders and studies report, with how firmly and where it was read. "
+"The calculator marks these and removes nothing."
+msgstr ""
+
+msgid "Nothing is reported for genotypes with this gene."
+msgstr ""
+
+msgid "Lines"
+msgstr ""
+
+msgid ""
+"The gene is sold under one name but came out of several breeding "
+"projects. Two lines make a visual together only where they are reported "
+"to be the same locus."
+msgstr ""
+
+msgid ""
+"A line says where an animal came from, not what it carries: see the "
+"disputed genetics above."
+msgstr ""
+
+msgid "Reported compatible with:"
+msgstr ""
+
+msgid "Not known to be compatible with any other line."
+msgstr ""
+
+#, python-format
+msgid "%(count)s source"
+msgid_plural "%(count)s sources"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Sold under the same name"
+msgstr ""
+
+msgid ""
+"Each of these is a gene of its own: two animals of different ones make "
+"normal-looking double hets, not a visual."
+msgstr ""
+
+msgid "Your animals with it"
+msgstr ""
+
+msgid "None of your animals carries it."
+msgstr ""
+
+msgid ""
+"Facts only: no text or picture of a source is copied. The source has the "
+"photos and the full story."
+msgstr ""
+
+msgid ""
+"The genes the add-on knows, species by species: how each is inherited, "
+"its other names, what is reported for it and where that was read."
+msgstr ""
+
+msgid "Pairing calculator"
+msgstr ""
+
+#, python-format
+msgid "%(count)s gene"
+msgid_plural "%(count)s genes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s of your animals carries one"
+msgid_plural "%(count)s of your animals carry one"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No species has genes yet"
+msgstr ""
+
+msgid ""
+"Genes come with the catalogue. A species of your own has none until a "
+"catalogue brings them."
+msgstr ""
+
+msgid ""
+"What the add-on knows about the animals you keep, and about what you feed"
+" them."
+msgstr ""
+
+#, python-format
+msgid "Catalogue %(version)s"
+msgstr ""
+
+msgid "Kept animals"
+msgstr ""
+
+#, python-format
+msgid "%(count)s species in the catalogue"
+msgid_plural "%(count)s species in the catalogue"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Search by name"
+msgstr ""
+
+msgid "Search by name, Latin name or code"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Narrow the catalogue"
+msgstr ""
+
+msgid "All groups"
+msgstr ""
+
+msgid "Only what I keep"
+msgstr ""
+
+#, python-format
+msgid "%(count)s kept"
+msgid_plural "%(count)s kept"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing in the catalogue matches. Try another group or name, or show all."
+msgstr ""
+
+msgid "Show all"
+msgstr ""
+
+msgid "No species yet. Write the first one down and the animals can follow."
+msgstr ""
+
+msgid "Mixes"
+msgstr ""
+
+#, python-format
+msgid "Layer %(depth)s cm"
+msgstr ""
+
+msgid "Take this mix away for good?"
+msgstr ""
+
+msgid "Take this mix away"
+msgstr ""
+
+msgid "Shares of the volume, as the range the sources give."
+msgstr ""
+
+msgid "How it is made"
+msgstr ""
+
+msgid "Keep out of it"
+msgstr ""
+
+msgid "How much to buy"
+msgstr ""
+
+msgid "Who is kept on it"
+msgstr ""
+
+msgid "Drainage"
+msgstr ""
+
+msgid "For"
+msgstr ""
+
+msgid "Take the floor from a place"
+msgstr ""
+
+msgid "Use its floor"
+msgstr ""
+
+msgid "Floor length (cm)"
+msgstr ""
+
+msgid "Floor width (cm)"
+msgstr ""
+
+#, python-format
+msgid "The sources: %(depth)s cm"
+msgstr ""
+
+msgid "Components"
+msgstr ""
+
+msgid "Component"
+msgstr ""
+
+#, python-format
+msgid "Share (%%)"
+msgstr ""
+
+msgid "One pack (litres)"
+msgstr ""
+
+msgid "Litres"
+msgstr ""
+
+msgid "Packs"
+msgstr ""
+
+#, python-format
+msgid "The sources: %(share)s %%"
+msgstr ""
+
+#, python-format
+msgid "Share of %(name)s (%%)"
+msgstr ""
+
+msgid "Outside the sources"
+msgstr ""
+
+#, python-format
+msgid "One pack of %(name)s (litres)"
+msgstr ""
+
+msgid "Work it out"
+msgstr ""
+
+msgid "Start again"
+msgstr ""
+
+#, python-format
+msgid "The layer: %(length)s × %(width)s × %(depth)s cm, that is"
+msgstr ""
+
+#, python-format
+msgid "%(litres)s litres"
+msgstr ""
+
+#, python-format
+msgid "The shares add up to %(total)s %%, so each was scaled to make a hundred."
+msgstr ""
+
+#, python-format
+msgid "The depth is outside what the sources give for this layer (%(depth)s cm)."
+msgstr ""
+
+msgid "Outside the sources' share:"
+msgstr ""
+
+msgid ""
+"The volume of the layer as it lies, with nothing added: how much a "
+"pressed brick of coir swells or damp soil settles differs from one "
+"product to the next."
+msgstr ""
+
+msgid "Work it out for it"
+msgstr ""
+
+msgid "No species' layer names this mix."
+msgstr ""
+
+msgid "Every part of the recipe was read in at least two of these."
+msgstr ""
+
+msgid "Add a mix"
+msgstr ""
+
+msgid ""
+"A recipe for the floor: each component with the lowest and the highest "
+"share of the volume, and how deep the layer is."
+msgstr ""
+
+msgid "The mix"
+msgstr ""
+
+msgid ""
+"The share of the volume each component takes, as a range. Leave both "
+"fields empty for a component that is not in the mix; for a fixed share "
+"write the same number twice. The lowest shares together must stay at or "
+"under a hundred and the highest at or above it."
+msgstr ""
+
+#, python-format
+msgid "Lowest share (%%)"
+msgstr ""
+
+#, python-format
+msgid "Highest share (%%)"
+msgstr ""
+
+#, python-format
+msgid "Lowest share of %(name)s (%%)"
+msgstr ""
+
+#, python-format
+msgid "Highest share of %(name)s (%%)"
+msgstr ""
+
+msgid "About the mix"
+msgstr ""
+
+msgid "What it suits"
+msgstr ""
+
+msgid "One per line, as: Title | https://..."
+msgstr ""
+
+msgid "Plants"
+msgstr ""
+
+msgid "Poisonous"
+msgstr ""
+
+msgid "Take this plant away for good?"
+msgstr ""
+
+msgid "Take this plant away"
+msgstr ""
+
+msgid "The plant"
+msgstr ""
+
+msgid ""
+"It harms whatever eats it. Keep it out of an outdoor pen and out of a "
+"planted terrarium."
+msgstr ""
+
+msgid "What is poisonous"
+msgstr ""
+
+msgid "What is fed"
+msgstr ""
+
+msgid "What each species makes of it"
+msgstr ""
+
+msgid ""
+"No species has a verdict on this plant yet. A species' verdicts are "
+"changed on its card."
+msgstr ""
+
+msgid ""
+"Every verdict above rests on at least two of these. Where they disagree, "
+"the stricter one is kept."
+msgstr ""
+
+msgid "Add a plant"
+msgstr ""
+
+msgid ""
+"What each species makes of the plant is set on the species' card, not "
+"here."
+msgstr ""
+
+msgid "Food group"
+msgstr ""
+
+msgid "Which parts"
+msgstr ""
+
+msgid "Poisonous to whatever eats it"
+msgstr ""
+
+msgid ""
+"The parts and the note are written in the language the panel is in. The "
+"other language is kept as it was."
+msgstr ""
+
+msgid "Which plants it can be fed"
+msgstr ""
+
+msgid ""
+"A verdict left empty means this species has none on the plant, and the "
+"feed form does not suggest it."
+msgstr ""
+
+msgid "No verdict"
+msgstr ""
+
+msgid "no species has a verdict on it yet"
+msgstr ""
+
+msgid ""
+"What a plant-eating animal can be fed, and what must not grow where it "
+"lives. What each species makes of a plant is on the plant's card and on "
+"the species' card."
+msgstr ""
+
+#, python-format
+msgid "%(count)s poisonous plant to keep out of a pen"
+msgid_plural "%(count)s poisonous plants to keep out of a pen"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Poisonous: keep them out of the pen"
+msgstr ""
+
+msgid ""
+"These harm whatever eats them. An outdoor pen, and anything planted in a "
+"terrarium, is checked against this list."
+msgstr ""
+
+msgid "No plant is marked as poisonous."
+msgstr ""
+
+#, python-format
+msgid "Drawing: %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Answers: %(topic)s"
+msgstr ""
+
+msgid "Take this supplement card away for good?"
+msgstr ""
+
+msgid "Take this card away"
+msgstr ""
+
+msgid "For whom"
+msgstr ""
+
+msgid "How it is given"
+msgstr ""
+
+msgid "On the label"
+msgstr ""
+
+msgid "Who is told to have it"
+msgstr ""
+
+msgid "How it keeps"
+msgstr ""
+
+msgid "All species and supplements"
+msgstr ""
+
+msgid "No species' card suggests it: the sources keep it off routine use."
+msgstr ""
+
+#, python-format
+msgid ""
+"The species whose advice on %(topic)s is to give it, or to give it "
+"depending on the conditions. How often is on each species' card."
+msgstr ""
+
+msgid "No species' advice asks for it yet."
+msgstr ""
+
+msgid "Other cards on the same:"
+msgstr ""
+
+msgid ""
+"A kind of supplement as it is bought: what it is, for whom, how it is "
+"given, how it keeps, what to read on the label and what to watch out for."
+msgstr ""
+
+msgid "Answers"
+msgstr ""
+
+msgid "No topic of the species' advice"
+msgstr ""
+
+msgid "Suggested on the cards of"
+msgstr ""
+
+msgid ""
+"A species' card points to the cards of its topic that name its group. "
+"Tick none for a card the sources keep off routine use."
+msgstr ""
+
+msgid "One warning per line."
+msgstr ""
+
+msgid "What it can be kept on"
+msgstr ""
+
+msgid ""
+"A rating left empty means this species has no verdict of its own. Where "
+"the substrate has one for every species, that one holds."
+msgstr ""
+
+msgid "Rating"
+msgstr ""
+
+#, python-format
+msgid "As for every species: %(rating)s"
+msgstr ""
+
+msgid "Not rated"
+msgstr ""
+
+msgid "On one sheet"
+msgstr ""
+
+msgid "Take this species away for good?"
+msgstr ""
+
+msgid "Take this species away"
+msgstr ""
+
+msgid "Records point at it, so it stays."
+msgstr ""
+
+msgid "Anything left empty is something nobody could corroborate."
+msgstr ""
+
+msgid "Target warmth and humidity"
+msgstr ""
+
+msgid "How much floor it wants"
+msgstr ""
+
+msgid ""
+"What a listing means for one animal depends on where you are and on the "
+"papers it came with. Check it with the authority that issues them where "
+"you live."
+msgstr ""
+
+msgid "A box of this species is judged against these unless it carries its own."
+msgstr ""
+
+msgid "The clear inside floor, by how heavy the animal is."
+msgstr ""
+
+msgid "Life stage"
+msgstr ""
+
+msgid "Weighing"
+msgstr ""
+
+msgid "At least"
+msgstr ""
+
+msgid "refused below this"
+msgstr ""
+
+msgid "Feed a youngster every"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Feed a grown one every"
+msgstr ""
+
+msgid "Incubation warmth"
+msgstr ""
+
+msgid "Hatches after"
+msgstr ""
+
+msgid "Change the menu"
+msgstr ""
+
+msgid ""
+"The feed form offers what is listed here and nothing else, except what is"
+" marked never."
+msgstr ""
+
+msgid ""
+"Nobody has written down what it eats yet, so the feed form offers "
+"everything."
+msgstr ""
+
+msgid "Change the supplements"
+msgstr ""
+
+msgid "changed by you"
+msgstr ""
+
+msgid "Young animals"
+msgstr ""
+
+msgid "Adults"
+msgstr ""
+
+msgid "Breeding females"
+msgstr ""
+
+msgid "What to buy:"
+msgstr ""
+
+msgid ""
+"A supplement that is not listed has not been written down for this "
+"species, which is not the same as not needed."
+msgstr ""
+
+msgid "Nobody has written down what it is given of calcium and vitamins yet."
+msgstr ""
+
+msgid "Change the ratings"
+msgstr ""
+
+msgid "Change the layer"
+msgstr ""
+
+msgid "Nothing is written down about the layer as a whole: no mix, no depth."
+msgstr ""
+
+msgid "Single substrates"
+msgstr ""
+
+msgid "for every species"
+msgstr ""
+
+msgid ""
+"A substrate that is not listed has not been rated for this species, which"
+" is not the same as unsuitable."
+msgstr ""
+
+msgid "No substrate has been rated for this species yet."
+msgstr ""
+
+msgid "Change the verdicts"
+msgstr ""
+
+msgid ""
+"A plant that is not listed has no verdict for this species, and the feed "
+"form does not suggest it. Why a plant is where it is, is on its card."
+msgstr ""
+
+msgid ""
+"No plant has a verdict for this species yet, so the feed form suggests "
+"every plant that is not poisonous."
+msgstr ""
+
+msgid "Poisonous plants to keep out of a pen"
+msgstr ""
+
+msgid "Every figure above was read in at least two of these."
+msgstr ""
+
+#, python-format
+msgid "Genes: %(species)s"
+msgstr ""
+
+msgid "Find a gene"
+msgstr ""
+
+msgid "Name, abbreviation, line or another name"
+msgstr ""
+
+#, python-format
+msgid "%(count)s gene found"
+msgid_plural "%(count)s genes found"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show every gene"
+msgstr ""
+
+#, python-format
+msgid "%(count)s of yours"
+msgid_plural "%(count)s of yours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No gene answers to that"
+msgstr ""
+
+msgid "Try part of the name, or the name the seller used."
+msgstr ""
+
+msgid "Substrates"
+msgstr ""
+
+#, python-format
+msgid "For every species: %(rating)s"
+msgstr ""
+
+msgid "Take this substrate away for good?"
+msgstr ""
+
+msgid "Take this substrate away"
+msgstr ""
+
+#, python-format
+msgid "Lies in %(count)s place"
+msgid_plural "Lies in %(count)s places"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "How the species rate it"
+msgstr ""
+
+msgid "No species has rated it yet."
+msgstr ""
+
+msgid "Not rated for:"
+msgstr ""
+
+msgid "Not rated is not the same as unsuitable."
+msgstr ""
+
+msgid "Where it lies"
+msgstr ""
+
+msgid "No place has it as its substrate."
+msgstr ""
+
+msgid "Add a substrate"
+msgstr ""
+
+msgid ""
+"What the floor of a box or terrarium is covered with. Each species rates "
+"it on its own card."
+msgstr ""
+
+msgid "For every species"
+msgstr ""
+
+msgid ""
+"A rating for every species is for the few substrates that are wrong or "
+"right whatever lives on them, like cedar. A species' own rating on its "
+"card overrides it."
+msgstr ""
+
+msgid ""
+"What the floor of a box or terrarium can be covered with, how each "
+"species rates it and where it lies now, and the mixes a floor is made of."
+msgstr ""
+
+msgid "The substrate was taken away."
+msgstr ""
+
+msgid "The mix was taken away."
+msgstr ""
+
+msgid "Not rated for any species yet"
+msgstr ""
+
+msgid "No substrate is written down yet."
+msgstr ""
+
+msgid ""
+"Recipes for the floor: what goes in, in what share, how deep, and a "
+"calculator for how much to buy."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species kept on it"
+msgid_plural "%(count)s species kept on it"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No mix is written down yet."
+msgstr ""
+
+msgid "Summary"
+msgstr ""
+
+#, python-format
+msgid "Young: every %(count)s day"
+msgid_plural "Young: every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "grown: every %(count)s day"
+msgid_plural "grown: every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No menu is written down yet."
+msgstr ""
+
+#, python-format
+msgid ""
+"From the HissBook catalogue, %(day)s. The card of the species has the "
+"care sheet in full and the sources of every figure."
+msgstr ""
+
+msgid ""
+"A topic with no answer is one nobody has written down. Not needed is an "
+"answer of its own."
+msgstr ""
+
+msgid "Answer"
+msgstr ""
+
+msgid "Labels of places"
+msgstr ""
+
+msgid "Copy the tag ID"
+msgstr ""
+
+msgid "Write to an NFC tag"
+msgstr ""
+
+#, python-format
+msgid "%(count)s label"
+msgid_plural "%(count)s labels"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Codes for Home Assistant (NFC, iPhone)"
+msgstr ""
+
+msgid ""
+"Print this page and stick each label on its box or terrarium. The code is"
+" the place's name; the box at the top of every page reads it back and "
+"opens the place's card."
+msgstr ""
+
+msgid "Nothing to print"
+msgstr ""
+
+msgid ""
+"There is no place here yet. Build one with the guide and its labels will "
+"be here."
+msgstr ""
+
+msgid "How the tags work"
+msgstr ""
+
+msgid ""
+"Each QR code now carries the animal's or place's Home Assistant tag. "
+"Point the camera of an iPhone or an Android phone at it and the Home "
+"Assistant app opens and tells this add-on; a notification on that phone "
+"opens the quick actions."
+msgstr ""
+
+msgid ""
+"For an NFC sticker: in the Home Assistant app open Settings → Companion "
+"app → NFC tags (on iPhone: App configuration → NFC tags), choose to write"
+" a tag, paste the tag ID from the label and hold the sticker to the "
+"phone. An iPhone XS or newer reads it without opening anything; an "
+"Android phone reads it whenever the screen is on."
+msgstr ""
+
+msgid ""
+"In Chrome on Android the button Write to an NFC tag writes the sticker "
+"straight from this page."
+msgstr ""
+
+msgid "Include sold and deceased"
+msgstr ""
+
+msgid ""
+"Print this page. Every label carries the animal's code, which the box at "
+"the top of every page reads back."
+msgstr ""
+
+msgid "Add an animal and its label will be here."
+msgstr ""
+
+msgid "Scanned tag"
+msgstr ""
+
+msgid "Open the card"
+msgstr ""
+
+msgid "Blue eyes"
+msgstr ""
+
+msgid "Stool"
+msgstr ""
+
+msgid "Weight in grams"
+msgstr ""
+
+msgid "Given"
+msgstr ""
+
+msgid "Who lives here"
+msgstr ""
+
+msgid "Feed everyone"
+msgstr ""
+
+msgid "Nobody lives here to be fed."
+msgstr ""
+
+msgid "Code not found"
+msgstr ""
+
+#, python-format
+msgid ""
+"%(code)s is a code from this collection, but no animal has that "
+"identifier. It may have been removed."
+msgstr ""
+
+#, python-format
+msgid ""
+"That is not a code from this collection. They look like "
+"%(example)sPR-0001."
+msgstr ""
+
+#, python-format
+msgid ""
+"The label on a box or a terrarium carries the place's name, like "
+"%(example)sT1."
+msgstr ""
+
+msgid ""
+"A breeding season runs from July to June. Sales count on the day they "
+"were closed, feeders bought with a price on the day the batch came in."
+msgstr ""
+
+msgid "Season before"
+msgstr ""
+
+msgid "Season after"
+msgstr ""
+
+msgid "The day of an expense is a real day, not in the future."
+msgstr ""
+
+msgid "Pick what the money was spent on."
+msgstr ""
+
+msgid ""
+"An amount is a number above zero with at most two decimals, for example "
+"450 or 1 250,50."
+msgstr ""
+
+msgid "A season is written like 2026/27. Showing the current one."
+msgstr ""
+
+msgid "The change could not be saved."
+msgstr ""
+
+msgid "Brought in"
+msgstr ""
+
+msgid "Spent"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Spent, by what on"
+msgstr ""
+
+msgid "Feeders bought in batches"
+msgstr ""
+
+msgid "Together"
+msgstr ""
+
+msgid ""
+"Feeders bought with a price on the feeder screen are counted here "
+"already. Do not write the same batch down again as food."
+msgstr ""
+
+msgid "Write an expense down"
+msgstr ""
+
+msgid "Spent on"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Write it down"
+msgstr ""
+
+msgid "Sales closed"
+msgstr ""
+
+msgid "No sale was closed in this season."
+msgstr ""
+
+msgid "Feeders sold"
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "Take this expense out?"
+msgstr ""
+
+msgid "Nothing was spent in this season yet."
+msgstr ""
+
+msgid ""
+"Everything the add-on keeps, in one file you can open in a spreadsheet or"
+" bring back into a new install."
+msgstr ""
+
+#, python-format
+msgid "The catalogue shipped with the add-on is version %(version)s."
+msgstr ""
+
+#, python-format
+msgid "The database was copied to the share: %(name)s"
+msgstr ""
+
+msgid ""
+"The backup did not work. The add-on log says why; the share may be asleep"
+" or full."
+msgstr ""
+
+#, python-format
+msgid "The export was brought back: %(count)s records."
+msgstr ""
+
+msgid "Choose the ZIP file of an export."
+msgstr ""
+
+msgid "This is not an export of HissBook, or it was changed after it was made."
+msgstr ""
+
+#, python-format
+msgid ""
+"This export was made by version %(version)s, whose records are kept "
+"differently. Bring it back into that version, then update."
+msgstr ""
+
+#, python-format
+msgid "A part of the export is missing: %(names)s"
+msgstr ""
+
+msgid ""
+"This install already has records of its own, so nothing was changed. An "
+"export is brought back only into an empty install."
+msgstr ""
+
+#, python-format
+msgid ""
+"The records in the export do not hold together, so nothing was changed: "
+"%(names)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"That file is larger than %(size)s MB, far more than an export of this "
+"add-on."
+msgstr ""
+
+msgid "The export could not be brought back."
+msgstr ""
+
+msgid ""
+"A copy of the whole database goes to the backup folder on the share every"
+" night. Make one now before a big change."
+msgstr ""
+
+#, python-format
+msgid "Last backup: %(when)s"
+msgstr ""
+
+msgid "failed"
+msgstr ""
+
+msgid "Back up now"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid ""
+"A ZIP with every table twice: as CSV for a spreadsheet and as JSON for "
+"bringing it back. Times are UTC, amounts have two decimals and choices "
+"are their stored values."
+msgstr ""
+
+msgid "Download the export"
+msgstr ""
+
+msgid ""
+"The nightly backup copies the database itself; this file is for reading "
+"and for moving to another install."
+msgstr ""
+
+msgid ""
+"Photos and documents are files in the media folder on the share. The "
+"export holds their records, not the files: when moving, copy that folder "
+"along to the same place."
+msgstr ""
+
+msgid "Bring back"
+msgstr ""
+
+#, python-format
+msgid ""
+"An export replaces everything, so it is brought back only into an install"
+" with nothing of its own yet. This one already has records in: %(names)s."
+msgstr ""
+
+msgid ""
+"This install has nothing of its own yet. Bringing an export back replaces"
+" the catalogue as well, with the one in the export."
+msgstr ""
+
+msgid "Export file"
+msgstr ""
+
+msgid "Bring it back"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Remove this entry for good?"
+msgstr ""
+
+#, python-format
+msgid "The most recent entry is shown."
+msgid_plural "The %(count)s most recent entries are shown."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing recorded yet"
+msgstr ""
+
+#, python-format
+msgid "kept since %(when)s"
+msgstr ""
+
+msgid "Change this colony"
+msgstr ""
+
+msgid "Remove the colony"
+msgstr ""
+
+msgid "The breeding group is written down."
+msgstr ""
+
+msgid "The litter is corrected."
+msgstr ""
+
+msgid "The litter is gone."
+msgstr ""
+
+msgid "The record is corrected."
+msgstr ""
+
+msgid "The record is gone; the stock is counted without it."
+msgstr ""
+
+msgid "The sale is written down; what it brought in is in Money."
+msgstr ""
+
+msgid "The young are here now, with their day of birth."
+msgstr ""
+
+#, python-format
+msgid "Remove %(name)s for good?"
+msgstr ""
+
+msgid "Nothing has been written against it yet."
+msgstr ""
+
+#, python-format
+msgid "%(count)s litter goes with it."
+msgid_plural "%(count)s litters go with it."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"%(count)s stock record goes with it, so the stock no longer counts what "
+"it held."
+msgid_plural ""
+"%(count)s stock records go with it, so the stock no longer counts what it"
+" held."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The breeding group and its history go with it."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(count)s feed taken from it stays on the animal's card; only what it "
+"took from the stock goes."
+msgid_plural ""
+"%(count)s feeds taken from it stay on the animals' cards; only what they "
+"took from the stock goes."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"To keep the history, close the colony instead (Change this colony → not "
+"in use)."
+msgstr ""
+
+msgid "Remove for good"
+msgstr ""
+
+msgid "Keeping the colony"
+msgstr ""
+
+msgid "Feeding, water, cleaning: tick it when it is done."
+msgstr ""
+
+#, python-format
+msgid "every day"
+msgid_plural "every %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "tomorrow"
+msgstr ""
+
+#, python-format
+msgid "last %(when)s"
+msgstr ""
+
+msgid "not done yet"
+msgstr ""
+
+msgid "What they got"
+msgstr ""
+
+msgid "When, if not now"
+msgstr ""
+
+msgid "Change or remove"
+msgstr ""
+
+msgid "Own name"
+msgstr ""
+
+msgid "Every how many days"
+msgstr ""
+
+msgid "Remove this chore and its history"
+msgstr ""
+
+msgid "Nothing is set up yet. Start with the usual:"
+msgstr ""
+
+msgid "Set up the usual"
+msgstr ""
+
+msgid "Add a chore"
+msgstr ""
+
+msgid "What is done"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "A tag for the cage (NFC or QR)"
+msgstr ""
+
+msgid ""
+"Stick it on the cage. Scanned with the Home Assistant app, it opens this "
+"card on what is due, with Done beside each chore. Print the QR code, or "
+"write the tag ID to an NFC sticker in the app (Settings → Companion app →"
+" NFC tags)."
+msgstr ""
+
+msgid "Done lately"
+msgstr ""
+
+msgid "Counted across every colony of this species."
+msgstr ""
+
+msgid "Prey size"
+msgstr ""
+
+#, python-format
+msgid "≈ %(count)s l"
+msgstr ""
+
+msgid "Under the threshold, but the mix holds enough to make it up."
+msgstr ""
+
+msgid "Covered by the mix"
+msgstr ""
+
+msgid "Breeding adults"
+msgstr ""
+
+msgid ""
+"The adults that breed here. They are not stock and are never offered as "
+"food."
+msgstr ""
+
+msgid "males"
+msgstr ""
+
+msgid "females"
+msgstr ""
+
+msgid "not sexed"
+msgstr ""
+
+#, python-format
+msgid "since %(day)s"
+msgstr ""
+
+msgid "Litters in a year"
+msgstr ""
+
+msgid "young"
+msgstr ""
+
+msgid "Young per litter"
+msgstr ""
+
+msgid "Last 3 months"
+msgstr ""
+
+msgid "Young per female a month"
+msgstr ""
+
+msgid "Last litter"
+msgstr ""
+
+msgid "Write a change of the group"
+msgstr ""
+
+msgid "Write the breeding group down"
+msgstr ""
+
+msgid "Males"
+msgstr ""
+
+msgid "Females"
+msgstr ""
+
+msgid "Not sexed"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Kept back from a litter"
+msgstr ""
+
+msgid "no – bought or brought in"
+msgstr ""
+
+#, python-format
+msgid "%(left)s left"
+msgstr ""
+
+msgid "male swapped, two females kept back…"
+msgstr ""
+
+msgid "Write the group down"
+msgstr ""
+
+msgid ""
+"Write the whole group as it is from that day. Adults kept back from a "
+"litter are taken out of its stock."
+msgstr ""
+
+#, python-format
+msgid "History of the group (%(count)s)"
+msgid_plural "History of the group (%(count)s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "from a litter"
+msgstr ""
+
+msgid ""
+"Remove this entry of the group? Adults taken out of a litter are not "
+"given back."
+msgstr ""
+
+msgid "Remove the entry"
+msgstr ""
+
+msgid "Change the notes"
+msgstr ""
+
+msgid "Write notes"
+msgstr ""
+
+msgid "bedding, food, how often cleaned, where the breeders came from…"
+msgstr ""
+
+msgid "Young in this cage"
+msgstr ""
+
+msgid ""
+"Groups of young by their day of birth; they move into the next size on "
+"their own."
+msgstr ""
+
+msgid "Litters"
+msgstr ""
+
+msgid "A litter moves into the next size on its own, by its age."
+msgstr ""
+
+msgid "Born"
+msgstr ""
+
+msgid "Size today"
+msgstr ""
+
+msgid "Left of it"
+msgstr ""
+
+msgid "Correct"
+msgstr ""
+
+msgid "no size matches this age"
+msgstr ""
+
+#, python-format
+msgid "of %(born)s"
+msgstr ""
+
+msgid "Correct the litter"
+msgstr ""
+
+msgid "Remove this litter, with the counts and losses written against it?"
+msgstr ""
+
+msgid "Remove the litter"
+msgstr ""
+
+msgid "Nothing has been born here yet, or every litter is used up."
+msgstr ""
+
+#, python-format
+msgid "Used-up litters (%(count)s)"
+msgid_plural "Used-up litters (%(count)s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Move young to another cage"
+msgstr ""
+
+msgid "Which young"
+msgstr ""
+
+msgid "Into"
+msgstr ""
+
+msgid "Move them"
+msgstr ""
+
+msgid ""
+"The young keep their day of birth, so they go on growing through the "
+"sizes in the new cage. Here the litter keeps its history."
+msgstr ""
+
+msgid ""
+"To move weaners into a grow-out cage, add one: New colony → grow-out box "
+"of the same species."
+msgstr ""
+
+msgid "or by the size they are now"
+msgstr ""
+
+msgid "I know the day of birth"
+msgstr ""
+
+#, python-format
+msgid "%(from)s–%(to)s days"
+msgstr ""
+
+msgid "Add young"
+msgstr ""
+
+msgid "Write the litter down"
+msgstr ""
+
+msgid ""
+"Young already in the cage with nothing written – bought, or moved here "
+"before – are added here too: pick the size they are now and the day of "
+"birth is worked out from it."
+msgstr ""
+
+msgid "Batches"
+msgstr ""
+
+msgid ""
+"The oldest are fed off first, so what is left belongs to the newest "
+"purchase."
+msgstr ""
+
+msgid "Bought on"
+msgstr ""
+
+#, python-format
+msgid "of %(volume)s l (≈ %(count)s pcs)"
+msgstr ""
+
+#, python-format
+msgid "%(count)s day old"
+msgid_plural "%(count)s days old"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No batch has anything left in it."
+msgstr ""
+
+msgid "How much"
+msgstr ""
+
+msgid "Paid in total"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Write the purchase down"
+msgstr ""
+
+msgid "Harvest"
+msgstr ""
+
+msgid "What was sieved out of the bin and is ready to feed with."
+msgstr ""
+
+msgid "Write the harvest down"
+msgstr ""
+
+msgid "Sort the mix"
+msgstr ""
+
+msgid "In the mix"
+msgstr ""
+
+msgid ""
+"Sieved part of the mix into one size? Write down what went into it; the "
+"same count leaves the mix."
+msgstr ""
+
+msgid "Sorted into it"
+msgstr ""
+
+msgid "Write the sorting down"
+msgstr ""
+
+msgid "Count what is there"
+msgstr ""
+
+msgid ""
+"The difference between your count and the records is what gets written "
+"down."
+msgstr ""
+
+msgid "Counted"
+msgstr ""
+
+msgid "Write the count down"
+msgstr ""
+
+msgid "Losses"
+msgstr ""
+
+msgid "What died and what was put down, kept apart on purpose."
+msgstr ""
+
+msgid "Write the loss down"
+msgstr ""
+
+msgid "Costs and sales"
+msgstr ""
+
+msgid "spent"
+msgstr ""
+
+msgid "brought in"
+msgstr ""
+
+msgid "balance"
+msgstr ""
+
+#, python-format
+msgid "Feeders bought into the colony: %(amount)s"
+msgstr ""
+
+msgid "What was bought"
+msgstr ""
+
+msgid "granules, gel, bedding"
+msgstr ""
+
+msgid "It cost"
+msgstr ""
+
+msgid "Spent this season"
+msgstr ""
+
+msgid "It counts in Money as keeping the feeders."
+msgstr ""
+
+msgid "Sale"
+msgstr ""
+
+msgid "Sold to another keeper: out of the stock, and the price into Money."
+msgstr ""
+
+msgid ""
+"Feeders are sold in the Shop: every size of every cage in one form, at "
+"your price list."
+msgstr ""
+
+msgid "Go to the shop"
+msgstr ""
+
+msgid "What has been written here"
+msgstr ""
+
+#, python-format
+msgid "%(count)s l"
+msgstr ""
+
+#, python-format
+msgid "%(price)s each"
+msgstr ""
+
+msgid "written by a feed – change it on the animal"
+msgstr ""
+
+msgid "Correct the record"
+msgstr ""
+
+msgid "Difference (+ or −)"
+msgstr ""
+
+msgid "Got in total"
+msgstr ""
+
+msgid "Buyer"
+msgstr ""
+
+msgid "A sorting out of the mix is two records; it can only be removed whole."
+msgstr ""
+
+msgid "Remove this record? The stock is counted without it."
+msgstr ""
+
+msgid "Remove the record"
+msgstr ""
+
+msgid "Nothing has been written against this colony yet."
+msgstr ""
+
+msgid "One breeding group, one grow-out box or one bin of bought food."
+msgstr ""
+
+msgid "Name of the colony"
+msgstr ""
+
+msgid "Where it stands"
+msgstr ""
+
+msgid "nowhere in particular"
+msgstr ""
+
+msgid "Kept since"
+msgstr ""
+
+msgid "Still going"
+msgstr ""
+
+msgid "Feed plan"
+msgstr ""
+
+#, python-format
+msgid "%(count)s size runs out within two weeks"
+msgid_plural "%(count)s sizes run out within two weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The litters cover the next two weeks."
+msgstr ""
+
+msgid "No animal with rodents as its staple has a size worked out yet."
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal has no size worked out and is not counted above."
+msgid_plural "%(count)s animals have no size worked out and are not counted above."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"Rodents only: each animal is fed on its species' interval from its last "
+"feed, one rodent a feed, of the size nearest %(percent)s %% of its last "
+"weighing. Litters are aged day by day; litters not yet born and rodents "
+"bought frozen are not counted."
+msgstr ""
+
+msgid "Next 7 days"
+msgstr ""
+
+msgid "Next 14 days"
+msgstr ""
+
+msgid "In the litters today"
+msgstr ""
+
+msgid "Runs out"
+msgstr ""
+
+#, python-format
+msgid "%(count)s feed short"
+msgid_plural "%(count)s feeds short"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Animal"
+msgstr ""
+
+msgid "Last weight"
+msgstr ""
+
+msgid "Due in the fortnight"
+msgstr ""
+
+msgid "Weigh it to work out a size."
+msgstr ""
+
+msgid "The sizes have no typical weight set."
+msgstr ""
+
+#, python-format
+msgid "%(count)s species is running low"
+msgid_plural "%(count)s species are running low"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Feed plan for two weeks"
+msgstr ""
+
+msgid "Written down. Nothing else is due in the feeder room."
+msgstr ""
+
+msgid "To do in the feeder room"
+msgstr ""
+
+#, python-format
+msgid "%(count)s chore is due"
+msgid_plural "%(count)s chores are due"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Old batches"
+msgstr ""
+
+msgid "Feed this batch off before the fresher ones."
+msgstr ""
+
+msgid ""
+"No colony is kept yet. Add one, and its species shows here with a bar for"
+" every size."
+msgstr ""
+
+#, python-format
+msgid ""
+"Only the feeders a colony keeps are shown. All of them, with how they are"
+" kept and bred, are in the <a href=\"%(link)s\">catalogue of feeder "
+"animals</a>."
+msgstr ""
+
+msgid "Change when to warn"
+msgstr ""
+
+msgid "Pieces in a litre"
+msgstr ""
+
+msgid ""
+"Roughly how many of each size fill a litre, so a purchase or a count can "
+"be entered in litres. Correct it to your supplier's litre."
+msgstr ""
+
+msgid "pieces in 1 l"
+msgstr ""
+
+msgid "This species has no sizes yet."
+msgstr ""
+
+msgid "Colony"
+msgstr ""
+
+msgid "No colonies yet"
+msgstr ""
+
+msgid ""
+"A colony is one breeding group, one grow-out box or one bin of bought "
+"food. The stock above is counted from what you write down against them."
+msgstr ""
+
+msgid "What a pairing can produce, and how likely each outcome is."
+msgstr ""
+
+msgid "Those two are different species. Pick a pair of the same species."
+msgstr ""
+
+msgid ""
+"That pairing has more distinct outcomes than a table can usefully show. "
+"Narrow it down by picking parents with fewer genes."
+msgstr ""
+
+msgid ""
+"Line-bred colours and patterns are not in the table, because they are not"
+" one gene:"
+msgstr ""
+
+msgid "both parents"
+msgstr ""
+
+msgid "the dam"
+msgstr ""
+
+msgid "the sire"
+msgstr ""
+
+msgid "How strongly the young show it depends on the line, not on a percentage."
+msgstr ""
+
+#, python-format
+msgid "From %(dam)s × %(sire)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s outcome"
+msgid_plural "%(count)s outcomes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Chance"
+msgstr ""
+
+msgid "What comes out"
+msgstr ""
+
+msgid "Warnings"
+msgstr ""
+
+msgid ""
+"Percentages are per egg, not per clutch. A quarter does not mean one in "
+"four hatchlings will be it."
+msgstr ""
+
+msgid "Pick both parents"
+msgstr ""
+
+msgid "The calculator needs a male and a female from your records."
+msgstr ""
+
+msgid "Pick a pair"
+msgstr ""
+
+msgid "Every animal you have recorded with its genetics can be paired here."
+msgstr ""
+
+msgid "Without a place"
+msgstr ""
+
+msgid "Of the species this place is for"
+msgstr ""
+
+msgid "Living in another place"
+msgstr ""
+
+msgid "Put an animal here"
+msgstr ""
+
+#, python-format
+msgid "%(animal)s now lives here."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(animal)s cannot go here: the place is smaller than a strict housing "
+"rule allows."
+msgstr ""
+
+#, python-format
+msgid "%(animal)s already lives here."
+msgstr ""
+
+#, python-format
+msgid "This place is smaller than the rule asks for %(animal)s."
+msgstr ""
+
+msgid "Put it here anyway"
+msgstr ""
+
+msgid "Put it here"
+msgstr ""
+
+msgid ""
+"The move is written in the animal's history. A place too small for it is "
+"said first."
+msgstr ""
+
+msgid "There is no animal to put here."
+msgstr ""
+
+#, python-format
+msgid "%(occupied)s of %(places)s"
+msgstr ""
+
+msgid "Elevation"
+msgstr ""
+
+msgid ""
+"Drawn from the figures on record, 1 mm to 1 unit. Click a compartment to "
+"open it."
+msgstr ""
+
+#, python-format
+msgid "Elevation of %(name)s"
+msgstr ""
+
+msgid "Compartments"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "What it holds"
+msgstr ""
+
+msgid "Clear size"
+msgstr ""
+
+msgid "Floor at"
+msgstr ""
+
+#, python-format
+msgid "%(count)s box"
+msgid_plural "%(count)s boxes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(mm)s mm spare"
+msgstr ""
+
+msgid "Circuits"
+msgstr ""
+
+msgid "breaker"
+msgstr ""
+
+msgid "bimetal"
+msgstr ""
+
+#, python-format
+msgid "inside %(width)s × %(height)s mm"
+msgstr ""
+
+msgid "A cabinet needs a name."
+msgstr ""
+
+msgid "Another cabinet already has that name."
+msgstr ""
+
+msgid ""
+"A cabinet is between 100 and 10000 mm wide and between 100 and 5000 mm "
+"tall."
+msgstr ""
+
+msgid ""
+"The panels and the plinth have to leave an inside: at most 100 mm of "
+"panel, and less than the cabinet itself."
+msgstr ""
+
+msgid "A plinth is at most 500 mm."
+msgstr ""
+
+msgid "A depth is between 50 and 2000 mm."
+msgstr ""
+
+#, python-format
+msgid ""
+"These compartments would end up outside the cabinet: %(names)s. Move or "
+"remove them first."
+msgstr ""
+
+msgid "Pick what the compartment holds."
+msgstr ""
+
+msgid "That level and column already hold a compartment."
+msgstr ""
+
+msgid "A rack compartment needs a rack that is not already in a cabinet."
+msgstr ""
+
+#, python-format
+msgid "This compartment still holds an animal: %(names)s. Move it first."
+msgstr ""
+
+msgid "The cabinet itself"
+msgstr ""
+
+msgid ""
+"These are the figures every elevation is drawn from. They are the ones on"
+" the joinery drawing, in whole millimetres."
+msgstr ""
+
+msgid "Name of the cabinet"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Outside width in mm"
+msgstr ""
+
+msgid "Outside height in mm"
+msgstr ""
+
+msgid "Panel in mm"
+msgstr ""
+
+msgid "Plinth in mm"
+msgstr ""
+
+msgid "Depth at the front in mm"
+msgstr ""
+
+msgid "Depth at the back in mm"
+msgstr ""
+
+msgid ""
+"The origin is the inner bottom left corner and height grows upwards, the "
+"way a drawing is read: the floor of a terrarium in the middle sits at "
+"1000 mm."
+msgstr ""
+
+msgid "From the corner"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Remove this compartment?"
+msgstr ""
+
+msgid "Nothing is cut into this cabinet yet."
+msgstr ""
+
+msgid "Rack, for a rack compartment"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Column"
+msgstr ""
+
+msgid "From the left in mm"
+msgstr ""
+
+msgid "From the floor in mm"
+msgstr ""
+
+msgid "Width in mm"
+msgstr ""
+
+msgid "Height in mm"
+msgstr ""
+
+msgid "Add compartment"
+msgstr ""
+
+msgid "What it feeds"
+msgstr ""
+
+msgid "Where"
+msgstr ""
+
+msgid "Rated power in W"
+msgstr ""
+
+msgid "Breaker"
+msgstr ""
+
+msgid "Bimetal in °C"
+msgstr ""
+
+msgid "Thermal fuse in °C"
+msgstr ""
+
+msgid ""
+"What feeds each place and what protects it. Change it here when the "
+"wiring changes; the housing description only ever adds."
+msgstr ""
+
+msgid "A code is needed, up to 32 characters."
+msgstr ""
+
+msgid "Another circuit already has that code."
+msgstr ""
+
+msgid "Pick what the circuit feeds."
+msgstr ""
+
+msgid "Power is whole watts between 1 and 10000, or nothing."
+msgstr ""
+
+msgid "A cut-out temperature is between 20 and 250 °C, or nothing."
+msgstr ""
+
+msgid "Pick a cabinet or a rack, or nothing."
+msgstr ""
+
+msgid "Remove this circuit?"
+msgstr ""
+
+msgid "No circuits on record yet."
+msgstr ""
+
+msgid "Add a circuit"
+msgstr ""
+
+msgid "Kind of part"
+msgstr ""
+
+msgid "Which substrate, for a substrate"
+msgstr ""
+
+msgid "Every so many days"
+msgstr ""
+
+msgid "Fitted on"
+msgstr ""
+
+msgid "Brand"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Power in W"
+msgstr ""
+
+msgid "Warranty until"
+msgstr ""
+
+msgid "Spares on the shelf"
+msgstr ""
+
+msgid "A name is needed, without slashes, up to 64 characters."
+msgstr ""
+
+msgid "Another place already has that name."
+msgstr ""
+
+msgid "Pick what kind of place this is."
+msgstr ""
+
+msgid ""
+"A floor is both sides in whole millimetres, between 20 and 5000, or "
+"neither."
+msgstr ""
+
+msgid ""
+"A box in a rack takes its floor from the column it sits in. Change the "
+"column instead."
+msgstr ""
+
+msgid "Pick what the entity measures or controls."
+msgstr ""
+
+msgid "Pick which part of the year this applies to."
+msgstr ""
+
+msgid ""
+"A range needs at least one figure, and figures are degrees or percent "
+"with at most one decimal."
+msgstr ""
+
+msgid "The lower figure of a range cannot be above the upper one."
+msgstr ""
+
+msgid "An entity identifier looks like sensor.terarium_teplo."
+msgstr ""
+
+msgid "An interval is between 1 and 3650 days."
+msgstr ""
+
+msgid "That date cannot be read."
+msgstr ""
+
+msgid "Power is between 1 and 5000 W."
+msgstr ""
+
+msgid "Spares are counted from 0 to 99."
+msgstr ""
+
+msgid "Pick the substrate from the catalogue, or leave it empty."
+msgstr ""
+
+msgid "The place itself"
+msgstr ""
+
+msgid "Name of the place"
+msgstr ""
+
+msgid "Kind of place"
+msgstr ""
+
+msgid "Meant for"
+msgstr ""
+
+msgid "not said"
+msgstr ""
+
+msgid "adults"
+msgstr ""
+
+msgid "young animals"
+msgstr ""
+
+msgid "Meant for species"
+msgstr ""
+
+msgid "any species"
+msgstr ""
+
+msgid "Floor width in mm"
+msgstr ""
+
+msgid "Floor depth in mm"
+msgstr ""
+
+msgid ""
+"The floor of a box in a rack comes from the column it sits in, so it is "
+"not typed here."
+msgstr ""
+
+msgid "Target ranges"
+msgstr ""
+
+msgid ""
+"A range here overrides the one the species carries. Leave a figure empty "
+"to say nothing about that end."
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "Night"
+msgstr ""
+
+msgid "Day from"
+msgstr ""
+
+msgid "Day to"
+msgstr ""
+
+msgid "Night from"
+msgstr ""
+
+msgid "Night to"
+msgstr ""
+
+msgid "Add range"
+msgstr ""
+
+msgid "Entities"
+msgstr ""
+
+msgid ""
+"Whether an entity exists is Home Assistant's to say. One that never "
+"answers shows a dash and nothing else stops."
+msgstr ""
+
+msgid "Entity"
+msgstr ""
+
+msgid "Attach"
+msgstr ""
+
+msgid "Parts fitted here"
+msgstr ""
+
+#, python-format
+msgid "every %(days)s days"
+msgstr ""
+
+#, python-format
+msgid "Unsuitable for: %(species)s"
+msgstr ""
+
+msgid "Remove this part and everything recorded about it?"
+msgstr ""
+
+msgid "Add part"
+msgstr ""
+
+msgid "for adults"
+msgstr ""
+
+msgid "for young animals"
+msgstr ""
+
+msgid "Occupied"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Nobody yet."
+msgstr ""
+
+msgid "Readings"
+msgstr ""
+
+msgid "The light is on, so the day range applies."
+msgstr ""
+
+msgid "The light is off, so the night range applies."
+msgstr ""
+
+msgid "What"
+msgstr ""
+
+msgid "Reads"
+msgstr ""
+
+msgid "Should read"
+msgstr ""
+
+msgid "Attached to"
+msgstr ""
+
+msgid "inherited"
+msgstr ""
+
+msgid "A dash means Home Assistant had no reading for that entity just now."
+msgstr ""
+
+msgid ""
+"No entity reaches this place yet. Attach one to the box, its shelf, its "
+"rack, the cabinet or the room."
+msgstr ""
+
+msgid "Target range"
+msgstr ""
+
+msgid "By day"
+msgstr ""
+
+msgid "At night"
+msgstr ""
+
+msgid "Where it is"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+#, python-format
+msgid "shelf %(shelf)s, column %(column)s"
+msgstr ""
+
+msgid "Cabinet"
+msgstr ""
+
+msgid "Compartment"
+msgstr ""
+
+msgid "Floor area"
+msgstr ""
+
+msgid "Who was here before"
+msgstr ""
+
+#, python-format
+msgid "%(occupied)s of %(places)s places taken"
+msgstr ""
+
+msgid "New housing"
+msgstr ""
+
+msgid "Choose a description…"
+msgstr ""
+
+msgid "Read it in"
+msgstr ""
+
+msgid "Read it from the share"
+msgstr ""
+
+#, python-format
+msgid "The description was applied: %(count)s records built."
+msgstr ""
+
+#, python-format
+msgid "No description found at %(path)s."
+msgstr ""
+
+#, python-format
+msgid ""
+"What is in %(folder)s: %(files)s. Rename the file, or point the "
+"housing_file option at it."
+msgstr ""
+
+#, python-format
+msgid ""
+"There is nothing in %(folder)s. Only the share is mounted into the add-"
+"on, so the path has to start with /share."
+msgstr ""
+
+msgid "The description could not be read. The log says which figure is wrong."
+msgstr ""
+
+msgid "No file was chosen."
+msgstr ""
+
+msgid "That file is far larger than a housing description. Choose the YAML file."
+msgstr ""
+
+msgid "That file is not text this panel can read. Save it as UTF-8."
+msgstr ""
+
+#, python-format
+msgid "%(count)s compartment"
+msgid_plural "%(count)s compartments"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Racks on their own"
+msgstr ""
+
+#, python-format
+msgid "Grid of %(name)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s shelf"
+msgid_plural "%(count)s shelves"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s column"
+msgid_plural "%(count)s columns"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Outside a cabinet"
+msgstr ""
+
+msgid "Nothing is described yet"
+msgstr ""
+
+#, python-format
+msgid ""
+"Choose the description above and it is read in at once. It can also be "
+"left at %(path)s on the share."
+msgstr ""
+
+msgid "Build it with the guide"
+msgstr ""
+
+msgid ""
+"Pick what you are building. The guide draws it to scale as you type and "
+"creates every compartment and box in one go."
+msgstr ""
+
+msgid "Cabinet with compartments"
+msgstr ""
+
+msgid ""
+"Boards cut into levels one above the other; each level holds a terrarium,"
+" a rack of tubs, an incubator or the technology."
+msgstr ""
+
+msgid "Rack of tubs"
+msgstr ""
+
+msgid ""
+"Shelves times columns of tubs. Every tub gets a code like R2-1A and a "
+"card of its own for sensors and upkeep."
+msgstr ""
+
+msgid "Terrarium on its own"
+msgstr ""
+
+msgid ""
+"One place with a floor of its own: a terrarium on a stand, an incubator "
+"or a quarantine box."
+msgstr ""
+
+msgid "The grid"
+msgstr ""
+
+#, python-format
+msgid ""
+"Bottom shelf last, the way it stands. Pitch %(pitch)s mm, shelf %(shelf)s"
+" mm, so a box is %(box)s mm high."
+msgstr ""
+
+msgid "free"
+msgstr ""
+
+msgid "Put animals into the boxes"
+msgstr ""
+
+#, python-format
+msgid "%(count)s animal put into its box."
+msgid_plural "%(count)s animals put into their boxes."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"Smaller than the rule asks for, left out: %(list)s. Put them in from the "
+"box's own page, where you can confirm it."
+msgstr ""
+
+#, python-format
+msgid "A strict housing rule refuses: %(list)s."
+msgstr ""
+
+#, python-format
+msgid "Picked for more than one box, put into the first only: %(list)s."
+msgstr ""
+
+#, python-format
+msgid "%(count)s empty box"
+msgid_plural "%(count)s empty boxes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Put them in"
+msgstr ""
+
+msgid ""
+"Pick an animal for each box you want to fill and leave the rest empty. A "
+"box smaller than its housing rule asks for is left out and named."
+msgstr ""
+
+msgid "Every box is taken."
+msgstr ""
+
+msgid "Every box of this rack is meant for"
+msgstr ""
+
+msgid "The boxes differ; a single box is changed on its own card."
+msgstr ""
+
+msgid "Only places meant for adults count in the capacity of a season in Plans."
+msgstr ""
+
+msgid "A place with a species counts only for that species."
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Box"
+msgstr ""
+
+#, python-format
+msgid "Dividers %(mm)s mm between the columns."
+msgstr ""
+
+msgid "To scale"
+msgstr ""
+
+#, python-format
+msgid "Grid of %(name)s to scale"
+msgstr ""
+
+#, python-format
+msgid "box height %(mm)s mm"
+msgstr ""
+
+msgid "A rack needs a name."
+msgstr ""
+
+#, python-format
+msgid "That name is already used: %(names)s"
+msgstr ""
+
+#, python-format
+msgid "A rack has between 1 and %(high)s shelves."
+msgstr ""
+
+msgid "A shelf pitch is between 10 and 1000 mm."
+msgstr ""
+
+msgid "A shelf is thinner than the pitch, and at most 100 mm."
+msgstr ""
+
+msgid "A divider is at most 100 mm."
+msgstr ""
+
+#, python-format
+msgid ""
+"A column is between 20 and 2000 mm wide, and a rack holds at most "
+"%(high)s of them."
+msgstr ""
+
+msgid ""
+"A tub is either one from the catalogue or all three of its own "
+"measurements."
+msgstr ""
+
+#, python-brace-format
+msgid "A position pattern uses {rack}, {shelf} and {column}, and nothing else."
+msgstr ""
+
+msgid "A rack keeps at least one column. Remove the whole rack instead."
+msgstr ""
+
+#, python-format
+msgid ""
+"These boxes still hold an animal, so they cannot go: %(names)s. Move the "
+"animals first."
+msgstr ""
+
+msgid "The rack itself"
+msgstr ""
+
+msgid ""
+"Every box is named from the pattern, so renaming the rack renames its "
+"boxes. Printed labels stop matching."
+msgstr ""
+
+msgid "Name of the rack"
+msgstr ""
+
+msgid "Shelves"
+msgstr ""
+
+msgid "Shelf pitch in mm"
+msgstr ""
+
+msgid "Shelf thickness in mm"
+msgstr ""
+
+msgid "Divider in mm"
+msgstr ""
+
+msgid "Position pattern"
+msgstr ""
+
+msgid ""
+"A column is one width of tub. Adding one adds a box on every shelf; "
+"removing one takes its boxes with it, unless an animal is in one of them."
+msgstr ""
+
+msgid "Tub"
+msgstr ""
+
+msgid "Remove this column and its boxes?"
+msgstr ""
+
+msgid "Tub from the catalogue"
+msgstr ""
+
+msgid "Typed in below"
+msgstr ""
+
+msgid "Tub width in mm"
+msgstr ""
+
+msgid "Tub depth in mm"
+msgstr ""
+
+msgid "Tub height in mm"
+msgstr ""
+
+msgid "Column label"
+msgstr ""
+
+msgid "Add column"
+msgstr ""
+
+msgid "New cabinet"
+msgstr ""
+
+msgid "New rack"
+msgstr ""
+
+msgid "New terrarium"
+msgstr ""
+
+msgid "How the boxes are coded"
+msgstr ""
+
+msgid ""
+"Whole millimetres, as on the joinery drawing. The drawing follows every "
+"figure; nothing is saved until you create it."
+msgstr ""
+
+msgid ""
+"The outside of the cabinet. Panels and plinth are taken off to get the "
+"inside."
+msgstr ""
+
+msgid "Inner depth of a terrarium in mm"
+msgstr ""
+
+msgid ""
+"Measured inside, glass to back wall. Given, it becomes the floor of every"
+" terrarium and incubator here."
+msgstr ""
+
+msgid ""
+"A rack is as tall as its shelves and as wide as its columns and the "
+"dividers between them."
+msgstr ""
+
+msgid "Width of a column in mm"
+msgstr ""
+
+msgid "From the top of one shelf to the top of the next."
+msgstr ""
+
+msgid "Shelf in mm"
+msgstr ""
+
+msgid "The floor the animal lives on, measured inside."
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid ""
+"From the bottom up, the way it is built. Each level spans the whole "
+"inside; a board as thick as the panels goes between two levels. A rack "
+"level is filled with a rack of tubs made of the same boards."
+msgstr ""
+
+msgid ""
+"An empty height leaves the row out. A level without a name is named after"
+" the cabinet and its number, like S2-1."
+msgstr ""
+
+msgid "+ Add a level"
+msgstr ""
+
+msgid "Boxes"
+msgstr ""
+
+msgid ""
+"Every position gets a box of its own. Pick the tub from the catalogue, "
+"give its size, or leave it for later."
+msgstr ""
+
+msgid "Name and room"
+msgstr ""
+
+msgid "Short, because the box codes are made from it."
+msgstr ""
+
+msgid "The name on the card and on the label."
+msgstr ""
+
+msgid "Room"
+msgstr ""
+
+msgid "Or a new room"
+msgstr ""
+
+msgid "Redraw"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+#, python-format
+msgid ""
+"A cabinet needs at least one level and at most %(high)s. Give each level "
+"its height."
+msgstr ""
+
+msgid "Every level needs what it holds and a height of at least 50 mm."
+msgstr ""
+
+#, python-format
+msgid ""
+"A rack level has 1 to %(shelves)s shelves and 1 to %(columns)s columns. "
+"Its shelves come out more than a board and at most 1000 mm apart, and "
+"every column at least 20 mm wide."
+msgstr ""
+
+#, python-format
+msgid ""
+"A level name has no slashes; a rack name is at most 32 characters: "
+"%(names)s"
+msgstr ""
+
+#, python-format
+msgid "Two parts of the plan would share a name: %(names)s"
+msgstr ""
+
+#, python-format
+msgid "These names are already used elsewhere in the housing: %(names)s"
+msgstr ""
+
+msgid "Pick a room from the list, or name a new one."
+msgstr ""
+
+msgid "Pick how the boxes are coded."
+msgstr ""
+
+#, python-format
+msgid "A rack has between 1 and %(high)s columns."
+msgstr ""
+
+msgid "Give the floor: both sides in whole millimetres, between 20 and 5000."
+msgstr ""
+
+msgid "The inner depth is between 20 and 5000 mm and no deeper than the cabinet."
+msgstr ""
+
+msgid "mm"
+msgstr ""
+
+msgid "automatic"
+msgstr ""
+
+msgid "shelves"
+msgstr ""
+
+msgid "columns"
+msgstr ""
+
+msgid "Remove this level"
+msgstr ""
+
+msgid "Check and create"
+msgstr ""
+
+#, python-format
+msgid "Preview of %(name)s"
+msgstr ""
+
+msgid "Outside"
+msgstr ""
+
+msgid "Inside"
+msgstr ""
+
+msgid "Places for animals"
+msgstr ""
+
+msgid "Left at the top"
+msgstr ""
+
+msgid "Will be created, top to bottom"
+msgstr ""
+
+#, python-format
+msgid "each %(width)s × %(height)s mm"
+msgstr ""
+
+#, python-format
+msgid "floor %(width)s × %(depth)s mm"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Codes"
+msgstr ""
+
+msgid "Clear height of a box"
+msgstr ""
+
+msgid "Floor"
+msgstr ""
+
+msgid "After creating, its card opens: attach sensors there and print the labels."
+msgstr ""
+
+msgid "Steps of the guide"
+msgstr ""
+
+msgid ""
+"Every animal's papers in one place: what you uploaded, and the documents "
+"issued here from the records."
+msgstr ""
+
+msgid "The paper is kept."
+msgstr ""
+
+msgid "Issued and kept among the animal's papers."
+msgstr ""
+
+msgid "The paper is gone."
+msgstr ""
+
+msgid ""
+"The share for files cannot be reached, so nothing could be kept. Check "
+"the media folder in the options."
+msgstr ""
+
+msgid "That file cannot be kept: a PDF or a picture up to 15 MB."
+msgstr ""
+
+msgid "The document cannot be printed: its typeface is missing from the add-on."
+msgstr ""
+
+msgid "Issue a document"
+msgstr ""
+
+msgid "Made from the records, with your logo and contacts."
+msgstr ""
+
+msgid "Document"
+msgstr ""
+
+msgid "Show the PDF"
+msgstr ""
+
+msgid "The share for files cannot be reached."
+msgstr ""
+
+msgid "Issue and keep it"
+msgstr ""
+
+msgid ""
+"Kept, the document is stored against the animal with today's date and is "
+"listed below; a certificate counts as its proof of origin."
+msgstr ""
+
+msgid "Upload a paper"
+msgstr ""
+
+msgid "PDF or a picture, up to 15 MB."
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "All papers"
+msgstr ""
+
+#, python-format
+msgid "%(count)s paper"
+msgid_plural "%(count)s papers"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Code, name or file"
+msgstr ""
+
+msgid "Every kind"
+msgstr ""
+
+msgid "Kept on"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "not on the share"
+msgstr ""
+
+msgid "No paper yet. Upload one, or issue a certificate and keep it."
+msgstr ""
+
+msgid "Fed as a youngster"
+msgstr ""
+
+msgid "Breeding female"
+msgstr ""
+
+msgid "Fed as a grown one"
+msgstr ""
+
+msgid "Nothing is written down that it should be given on top of its food."
+msgstr ""
+
+msgid "Its place"
+msgstr ""
+
+msgid "not rated for this species"
+msgstr ""
+
+#, python-format
+msgid "%(count)s waiting"
+msgid_plural "%(count)s waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "An animal cannot be paired with itself."
+msgstr ""
+
+msgid "A pairing is one male and one female."
+msgstr ""
+
+msgid "Those two are different species."
+msgstr ""
+
+msgid "That pair is already recorded for this season."
+msgstr ""
+
+msgid ""
+"The eggs do not add up: fertile and slugs together cannot be more than "
+"what was laid."
+msgstr ""
+
+msgid "That is more hatchlings than the clutch has fertile eggs left."
+msgstr ""
+
+msgid "This clutch has no fertile egg left to hatch."
+msgstr ""
+
+msgid "Enter the day the eggs were laid."
+msgstr ""
+
+msgid "Pick both animals."
+msgstr ""
+
+msgid "Say how many eggs were taken out, why, and a day between laying and today."
+msgstr ""
+
+msgid "That could not be recorded."
+msgstr ""
+
+msgid "no window; the species has no incubation on record"
+msgstr ""
+
+msgid "infertile"
+msgstr ""
+
+msgid "slug"
+msgstr ""
+
+msgid "mould"
+msgstr ""
+
+msgid "died in the egg"
+msgstr ""
+
+msgid "other reason"
+msgstr ""
+
+msgid "Grown-up length"
+msgstr ""
+
+msgid "Grown-up weight"
+msgstr ""
+
+#, python-format
+msgid "%(count)s year"
+msgid_plural "%(count)s years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Lives for"
+msgstr ""
+
+msgid "Oldest one recorded"
+msgstr ""
+
+msgid "Ultraviolet index"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "no"
+msgstr ""
+
+msgid "Measured"
+msgstr ""
+
+msgid "Part of the year"
+msgstr ""
+
+msgid "By night"
+msgstr ""
+
+msgid "this place's own"
+msgstr ""
+
+msgid "Parts of the catalogue"
+msgstr ""
+
+msgid "At a glance"
+msgstr ""
+
+msgid "Fed today"
+msgstr ""
+
+msgid "Everyone is fed."
+msgstr ""
+
+#, python-format
+msgid "%(count)s still to feed"
+msgid_plural "%(count)s still to feed"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s late"
+msgid_plural "%(count)s late"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s out of range"
+msgid_plural "%(count)s out of range"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "all within range"
+msgstr ""
+
+msgid "no answer from Home Assistant"
+msgstr ""
+
+#, python-format
+msgid "%(count)s overdue"
+msgid_plural "%(count)s overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "coming up"
+msgstr ""
+
+msgid "nothing due"
+msgstr ""
+
+#, python-format
+msgid "%(count)s size running low"
+msgid_plural "%(count)s sizes running low"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "all above the threshold"
+msgstr ""
+
+#, python-format
+msgid "%(count)s pairing running"
+msgid_plural "%(count)s pairings running"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "nothing incubating"
+msgstr ""
+
+#, python-format
+msgid "first in %(count)s day"
+msgid_plural "first in %(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "none yet"
+msgstr ""
+
+msgid "tonight at half past two"
+msgstr ""
+
+msgid "Occupied box"
+msgstr ""
+
+msgid "Free box"
+msgstr ""
+
+msgid "No animals"
+msgstr ""
+
+msgid "Which litter"
+msgstr ""
+
+msgid "not a particular litter"
+msgstr ""
+
+#, python-format
+msgid "1 l ≈ %(count)s pcs"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "bought by the litre"
+msgstr ""
+
+msgid "litres"
+msgstr ""
+
+msgid "bought by the piece"
+msgstr ""
+
+msgid "pieces"
+msgstr ""
+
+#, python-format
+msgid "≈ %(count)s pcs"
+msgstr ""
+
+msgid "this size has no count per litre"
+msgstr ""
+
+msgid "Find a gene by any of its names"
+msgstr ""
+
+msgid "Find a gene: name, line or the name the seller used"
+msgstr ""
+
+msgid "— pick a gene —"
+msgstr ""
+
+msgid "Probability in percent"
+msgstr ""
+
+msgid "— line unknown —"
+msgstr ""
+
+msgid "Line verified"
+msgstr ""
+
+msgid "Line not verified"
+msgstr ""
+
+msgid "Line verified (test or paperwork)"
+msgstr ""
+
+msgid "Remove this gene"
+msgstr ""
+
+msgid "Matching genes"
+msgstr ""
+
+#, python-format
+msgid "sold as %(alias)s"
+msgstr ""
+
+msgid "Reported for this genotype"
+msgstr ""
+
+msgid "Reported for outcomes of this pairing"
+msgstr ""
+
+msgid ""
+"Nothing is taken out of the table: these are what breeders and studies "
+"report, with how firmly and where it was read."
+msgstr ""
+
+#, python-format
+msgid "%(percent)s %% of the clutch"
+msgstr ""
+
+msgid "The parents"
+msgstr ""
+
+msgid "The female"
+msgstr ""
+
+msgid "The male"
+msgstr ""
+
+#, python-format
+msgid "Fed %(count)s animal."
+msgid_plural "Fed %(count)s animals."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s left out: the species does not eat that."
+msgid_plural "%(count)s left out: their species does not eat that."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "One feed is written for the %(count)s animal living here."
+msgid_plural "One feed each is written for the %(count)s animals living here."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Food item"
+msgstr ""
+
+#, python-format
+msgid "%(name)s from your stock"
+msgstr ""
+
+#, python-format
+msgid "litter of %(when)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s from elsewhere"
+msgstr ""
+
+msgid "Count for each"
+msgstr ""
+
+msgid "Insects dusted with"
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "by everyone"
+msgstr ""
+
+msgid "left in, confirm later"
+msgstr ""
+
+msgid "by nobody"
+msgstr ""
+
+msgid "Record for everyone"
+msgstr ""
+
+msgid "A quarantine is already running."
+msgstr ""
+
+msgid "A quarantine lasts 1 to 365 days, or leave it empty."
+msgstr ""
+
+msgid "It cannot end before it started."
+msgstr ""
+
+msgid "Pick a day that is not in the future."
+msgstr ""
+
+#, python-format
+msgid "%(count)s day past the planned end"
+msgid_plural "%(count)s days past the planned end"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "ends today"
+msgstr ""
+
+#, python-format
+msgid "until %(day)s"
+msgstr ""
+
+msgid "Ended on"
+msgstr ""
+
+msgid "End the quarantine"
+msgstr ""
+
+msgid "For how many days"
+msgstr ""
+
+msgid "new arrival, back from a show, mites…"
+msgstr ""
+
+msgid "Start a quarantine"
+msgstr ""
+
+msgid "Before"
+msgstr ""
+
+msgid "Say in a few words what is wrong."
+msgstr ""
+
+msgid "Write what was seen or done."
+msgstr ""
+
+msgid "Name the medicine."
+msgstr ""
+
+msgid "Every 1 to 60 days."
+msgstr ""
+
+msgid "A course lasts 1 to 365 days, or leave it empty."
+msgstr ""
+
+msgid "That is before the case was opened."
+msgstr ""
+
+msgid "The case is closed."
+msgstr ""
+
+msgid "This course is over."
+msgstr ""
+
+msgid "Seen"
+msgstr ""
+
+msgid "Vet visit"
+msgstr ""
+
+msgid "Treated"
+msgstr ""
+
+msgid "Dose"
+msgstr ""
+
+msgid "Follow-up check"
+msgstr ""
+
+msgid "open"
+msgstr ""
+
+msgid "closed"
+msgstr ""
+
+msgid "Medication"
+msgstr ""
+
+#, python-format
+msgid "%(given)s given"
+msgstr ""
+
+#, python-format
+msgid "due since %(day)s"
+msgstr ""
+
+#, python-format
+msgid "next %(day)s"
+msgstr ""
+
+msgid "course over"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Course of the case"
+msgstr ""
+
+msgid "Add medication"
+msgstr ""
+
+msgid "Medicine"
+msgstr ""
+
+msgid "First dose"
+msgstr ""
+
+msgid "Start the course"
+msgstr ""
+
+msgid "Close the case"
+msgstr ""
+
+msgid "Closed on"
+msgstr ""
+
+msgid "Outcome"
+msgstr ""
+
+msgid "healed, chronic, …"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Open a new case"
+msgstr ""
+
+msgid "What is wrong"
+msgstr ""
+
+msgid "stomatitis, mites, retained shed…"
+msgstr ""
+
+msgid "Since"
+msgstr ""
+
+msgid "Open the case"
+msgstr ""
+
+msgid "Lines of the genes"
+msgstr ""
+
+#, python-format
+msgid ""
+"Photos are converted to WebP, at most %(edge)s px, and their location "
+"data is removed. Up to %(size)s MB."
+msgstr ""
+
+msgid ""
+"The storage share is not available right now, so files cannot be uploaded"
+" or shown. Everything else works."
+msgstr ""
+
+msgid "Remove this file for good?"
+msgstr ""
+
+msgid "Photos"
+msgstr ""
+
+#, python-format
+msgid "%(count)s photo"
+msgid_plural "%(count)s photos"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Not on the share"
+msgstr ""
+
+msgid "No photo yet."
+msgstr ""
+
+msgid "Paperwork"
+msgstr ""
+
+msgid "Nothing filed yet."
+msgstr ""
+
+msgid "Pedigree"
+msgstr ""
+
+msgid "Grandparents"
+msgstr ""
+
+msgid "Great-grandparents"
+msgstr ""
+
+#, python-format
+msgid "%(count)s× in this pedigree"
+msgstr ""
+
+msgid ""
+"An animal in more than one place means line breeding, or a parent "
+"recorded wrongly."
+msgstr ""
+
+msgid "A weight is between 1 and 20000 grams."
+msgstr ""
+
+msgid "A length is between 1 and 10000 millimetres."
+msgstr ""
+
+msgid ""
+"That many cannot be one feeding: up to 20 whole prey, or up to 200 "
+"insects."
+msgstr ""
+
+msgid ""
+"This species does not eat that. If yours does, add it to the species' "
+"menu in the catalogue."
+msgstr ""
+
+msgid "The size chosen is not of the food chosen."
+msgstr ""
+
+msgid ""
+"That cannot be taken from the stock chosen. The litter or bin may have "
+"been closed in the meantime."
+msgstr ""
+
+msgid ""
+"Only live prey that was refused and taken from the stock can be put back,"
+" and only once."
+msgstr ""
+
+msgid ""
+"This entry is too old to be taken back. Remove it from the timeline "
+"instead."
+msgstr ""
+
+msgid "This entry is not complete."
+msgstr ""
+
+msgid "Quick log"
+msgstr ""
+
+#, python-format
+msgid "%(now)s g is more than three times the last weighing of %(before)s g."
+msgstr ""
+
+#, python-format
+msgid "%(now)s g is less than a third of the last weighing of %(before)s g."
+msgstr ""
+
+#, python-format
+msgid "That was yesterday."
+msgid_plural "That was %(count)s days ago."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Check the scale before recording it."
+msgstr ""
+
+msgid "Record it anyway"
+msgstr ""
+
+#, python-format
+msgid "Recorded for %(when)s: %(what)s"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+#, python-format
+msgid "Recorded: %(what)s"
+msgstr ""
+
+msgid "Last time"
+msgstr ""
+
+#, python-format
+msgid "%(count)s left"
+msgid_plural "%(count)s left"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Count"
+msgstr ""
+
+msgid "Of those eaten"
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "What exactly"
+msgstr ""
+
+msgid "Shed stuck on"
+msgstr ""
+
+msgid "Weight and length"
+msgstr ""
+
+msgid "Carapace length in millimetres"
+msgstr ""
+
+msgid "Length in millimetres"
+msgstr ""
+
+msgid "Measured as"
+msgstr ""
+
+msgid "Other records"
+msgstr ""
+
+msgid "A symptom, with what was done about it"
+msgstr ""
+
+msgid "Symptom"
+msgstr ""
+
+msgid "Treatment"
+msgstr ""
+
+msgid "dusted with"
+msgstr ""
+
+#, python-format
+msgid "offered %(when)s"
+msgstr ""
+
+#, python-format
+msgid "Eaten of %(count)s"
+msgstr ""
+
+msgid "The rest back to the stock"
+msgstr ""
+
+msgid "Partly"
+msgstr ""
+
+msgid "Price paid"
+msgstr ""
+
+msgid "Day of the sale"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Record the sale"
+msgstr ""
+
+msgid "Certificate of origin (PDF)"
+msgstr ""
+
+msgid ""
+"That step does not fit where the sale is now. The card shows what can "
+"come next."
+msgstr ""
+
+msgid ""
+"An amount is a number with at most two decimals, for example 2500 or 2 "
+"500,50."
+msgstr ""
+
+msgid "A deposit is an amount, and not more than the price."
+msgstr ""
+
+msgid "Pick where the animal is offered."
+msgstr ""
+
+msgid "A reservation needs the buyer's name."
+msgstr ""
+
+msgid "The day of the sale cannot be in the future."
+msgstr ""
+
+msgid "The day of the sale cannot be before the animal's last move."
+msgstr ""
+
+msgid ""
+"Not offered. Offering sets the status to for sale and writes an advert "
+"from the records."
+msgstr ""
+
+msgid "Asking price"
+msgstr ""
+
+msgid "Where it is offered"
+msgstr ""
+
+msgid "Not said"
+msgstr ""
+
+msgid "Where exactly"
+msgstr ""
+
+msgid "Offer for sale"
+msgstr ""
+
+msgid "Advert"
+msgstr ""
+
+msgid "Change the offer"
+msgstr ""
+
+msgid "Reserve for a buyer"
+msgstr ""
+
+msgid "Deposit"
+msgstr ""
+
+msgid "Reserve"
+msgstr ""
+
+msgid "Sold without a reservation"
+msgstr ""
+
+msgid "Take off sale"
+msgstr ""
+
+msgid "Reserved on"
+msgstr ""
+
+msgid "Close the sale"
+msgstr ""
+
+msgid "Let the reservation go"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Sold on"
+msgstr ""
+
+msgid "Where it was offered"
+msgstr ""
+
+msgid "forgotten"
+msgstr ""
+
+msgid "Forget the buyer's name and contact? This cannot be undone."
+msgstr ""
+
+msgid "Forget the buyer"
+msgstr ""
+
+msgid "Marked as sold without a sale on record."
+msgstr ""
+
+msgid "A deceased animal is not offered."
+msgstr ""
+
+msgid ""
+"Only one source says so. Treat it as one breeder's voice until a second "
+"confirms it."
+msgstr ""
+
+msgid "No source is recorded."
+msgstr ""
+
+msgid "Photo:"
+msgstr ""
+
+msgid "The picture shows the adult."
+msgstr ""
+
+msgid "The picture shows a preserved specimen."
+msgstr ""
+
+msgid "Gone"
+msgstr ""
+
+msgid "No interval is set, so nothing is counted."
+msgstr ""
+
+msgid "Age not known"
+msgstr ""
+
+msgid "Record fitting it and the countdown starts."
+msgstr ""
+
+#, python-format
+msgid "%(count)s day overdue"
+msgid_plural "%(count)s days overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "What was done"
+msgstr ""
+
+#, python-format
+msgid "warranty ran out %(day)s"
+msgstr ""
+
+#, python-format
+msgid "warranty until %(day)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s spare"
+msgid_plural "%(count)s spares"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No spare: order one"
+msgstr ""
+
+msgid "No weighing yet. The first one starts the chart."
+msgstr ""
+
+msgid "One weighing so far."
+msgstr ""
+
+#, python-format
+msgid "%(count)s weighings, %(change)s g since the first."
+msgstr ""
+
+msgid "What it was fed"
+msgstr ""
+
+msgid "offered"
+msgstr ""
+
+msgid "eaten"
+msgstr ""
+
+msgid "Share of each food"
+msgstr ""
+
+#, python-format
+msgid "%(change)s %(unit)s since the first."
+msgstr ""
+
+msgid "Feeder stock"
+msgstr ""
+
+msgid "Plans to decide"
+msgstr ""
+
+msgid "Old crickets"
+msgstr ""
+
+msgid "Feeder colonies"
+msgstr ""
+
+msgid "To weigh"
+msgstr ""
+
+msgid "Done, next turn"
+msgstr ""
+
+msgid "Delete this reminder?"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+#, python-format
+msgid ""
+"Notifications go through notify.%(service)s at the morning time set in "
+"the options; your own reminders at their time."
+msgstr ""
+
+msgid ""
+"No notify service is set in the add-on options, so reminders are shown "
+"only here."
+msgstr ""
+
+msgid "Send a test notification"
+msgstr ""
+
+msgid ""
+"Home Assistant took the test notification. If it does not arrive, check "
+"the notify service in Home Assistant."
+msgstr ""
+
+msgid ""
+"No notify service is set. Put its name, such as mobile_app_your_phone, "
+"into the add-on options."
+msgstr ""
+
+msgid ""
+"The notify service in the options is not a name Home Assistant uses. Copy"
+" it from Developer tools, Actions, notify."
+msgstr ""
+
+msgid "The add-on has no access to Home Assistant, so it cannot send anything."
+msgstr ""
+
+msgid "Home Assistant did not take the notification. The add-on log says why."
+msgstr ""
+
+msgid "Reminder saved."
+msgstr ""
+
+msgid "Due now"
+msgstr ""
+
+msgid "Nothing is due."
+msgstr ""
+
+msgid ""
+"Nothing written down yet. The vet on Thursday, a tube to order: write it "
+"below."
+msgstr ""
+
+msgid "New reminder"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Repeat every (days)"
+msgstr ""
+
+msgid "Without a time it is due at the morning time set in the options."
+msgstr ""
+
+msgid "Save reminder"
+msgstr ""
+
+msgid ""
+"An identifier or a place's name opens it straight away; any other word "
+"searches the animals by identifier and name."
+msgstr ""
+
+msgid "How HissBook looks in this browser. Everyone else keeps their own."
+msgstr ""
+
+msgid "Back to the look set in the add-on's options."
+msgstr ""
+
+msgid "Warm, with sandy accents and Space Grotesk headings"
+msgstr ""
+
+msgid "Cooler and darker, with green accents and Sora headings"
+msgstr ""
+
+msgid "Always dark, with cyan accents, like the Home Assistant dashboards"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Follows the phone or the computer"
+msgstr ""
+
+msgid "Always light"
+msgstr ""
+
+msgid "Even at night"
+msgstr ""
+
+msgid "Always dark"
+msgstr ""
+
+msgid "Even by day"
+msgstr ""
+
+msgid "Comfortable"
+msgstr ""
+
+msgid "Room to tap on a phone"
+msgstr ""
+
+msgid "Compact"
+msgstr ""
+
+msgid "More on a screen, a little smaller type"
+msgstr ""
+
+msgid "Palette"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Density"
+msgstr ""
+
+msgid "This browser keeps its own look."
+msgstr ""
+
+msgid "Use the add-on's options"
+msgstr ""
+
+msgid "This browser follows the look set in the add-on's options."
+msgstr ""
+
+msgid "Every part of HissBook in one place."
+msgstr ""
+
+msgid "What is due today and what is out of range"
+msgstr ""
+
+msgid "Every animal with its records"
+msgstr ""
+
+msgid "Colonies and the stock of food animals"
+msgstr ""
+
+msgid "Two weeks of feedings against the stock"
+msgstr ""
+
+msgid "Sell feeders at your prices, and what was sold"
+msgstr ""
+
+msgid "Every animal's papers, and certificates issued from the records"
+msgstr ""
+
+msgid "Your name, contacts and logo for every document"
+msgstr ""
+
+msgid "What is due and your own reminders"
+msgstr ""
+
+msgid "Parts that wear out: UVB tubes, filters, substrate"
+msgstr ""
+
+msgid "Rooms, cabinets, racks and boxes, drawn to scale"
+msgstr ""
+
+msgid "Pairings, clutches and incubation"
+msgstr ""
+
+msgid "Animals to buy or keep back, pairing ideas, things to get"
+msgstr ""
+
+msgid "The offspring a pairing can be expected to give"
+msgstr ""
+
+msgid "Species with their care sheets and climate"
+msgstr ""
+
+msgid "Plants rated for each species"
+msgstr ""
+
+msgid "Species kept as food, their sizes and who eats them"
+msgstr ""
+
+msgid "What each species can be kept on"
+msgstr ""
+
+msgid "Which species eat which food, and what they get on top"
+msgstr ""
+
+msgid "Income against costs, season by season"
+msgstr ""
+
+msgid "Codes to print for the animals"
+msgstr ""
+
+msgid "Codes to print for the boxes and terrariums"
+msgstr ""
+
+msgid "Every table to download, and back"
+msgstr ""
+
+msgid "Palette, light or dark, and how much fits a screen"
+msgstr ""
+
+msgid "Every part of HissBook"
+msgstr ""
+
+msgid ""
+"A feeding, a weight or a shed is written on the animal's page. Find the "
+"animal, or scan its label."
+msgstr ""
+
+msgid "Name, identifier or a scanned code"
+msgstr ""
+
+msgid "Add something"
+msgstr ""
+
+msgid "Everything you sell in one place: feeders from every colony, and animals."
+msgstr ""
+
+msgid "Put up for sale."
+msgstr ""
+
+msgid "The price list is saved."
+msgstr ""
+
+msgid "The sale is taken back; the animals count as in stock again."
+msgstr ""
+
+msgid "Parts of the shop"
+msgstr ""
+
+msgid "Sell"
+msgstr ""
+
+msgid "Price list"
+msgstr ""
+
+msgid "Sales"
+msgstr ""
+
+msgid ""
+"No colony is kept yet. Add one under Feeders and its sizes are on sale "
+"here."
+msgstr ""
+
+msgid "Price each"
+msgstr ""
+
+msgid "To whom"
+msgstr ""
+
+msgid "Write the sale down"
+msgstr ""
+
+msgid ""
+"Rodents are taken from the litters that are that size today, the oldest "
+"first, whichever cage they are in; other feeders from the bins that hold "
+"them. The price each starts at the price list."
+msgstr ""
+
+msgid "Animals on offer"
+msgstr ""
+
+#, python-format
+msgid "Reserved for %(buyer)s"
+msgstr ""
+
+#, python-format
+msgid "deposit %(amount)s"
+msgstr ""
+
+msgid "Sold for"
+msgstr ""
+
+msgid "Change or let the reservation go"
+msgstr ""
+
+msgid "Reserve, change the price or take it off sale"
+msgstr ""
+
+msgid "Take it off sale"
+msgstr ""
+
+msgid "Advert and certificate on its card"
+msgstr ""
+
+msgid "No animal is on offer yet. Tick some below and put them up for sale."
+msgstr ""
+
+msgid "Put up for sale"
+msgstr ""
+
+msgid "Young first. Tick the ones that go and give each its price."
+msgstr ""
+
+msgid "Pick"
+msgstr ""
+
+msgid "Note on where"
+msgstr ""
+
+msgid "Put the ticked ones up for sale"
+msgstr ""
+
+msgid "No animal can be put up for sale now."
+msgstr ""
+
+msgid ""
+"No colony is kept yet. Add one under Feeders and its sizes can be priced "
+"here."
+msgstr ""
+
+msgid "Save the price list"
+msgstr ""
+
+msgid "Price list to print"
+msgstr ""
+
+msgid "A price a piece. Leave a size empty to have no price for it."
+msgstr ""
+
+msgid "Take back"
+msgstr ""
+
+msgid "Nothing is sold yet."
+msgstr ""
+
+msgid "Animals sold"
+msgstr ""
+
+msgid "Back to the price list"
+msgstr ""
+
+#, python-format
+msgid "Feeders · price list of %(day)s"
+msgstr ""
+
+msgid "No size has a price yet. Set them in the price list first."
+msgstr ""
+
+#, python-format
+msgid "%(count)s part is overdue"
+msgid_plural "%(count)s parts are overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s part falls due within %(days)s days"
+msgid_plural "%(count)s parts fall due within %(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "That date is not one this can be recorded on."
+msgstr ""
+
+msgid "Pick what was done."
+msgstr ""
+
+msgid "Nothing to look after yet"
+msgstr ""
+
+msgid ""
+"Parts come from the housing description: a UVB tube, a thermostat, a "
+"filter, with how often each wants seeing to."
+msgstr ""
+
+msgid "Offers being weighed"
+msgstr ""
+
+msgid "Chosen for a plan"
+msgstr ""
+
+msgid "Offers turned down"
+msgstr ""
+
+msgid "Search the offers and sellers"
+msgstr ""
+
+msgid "Any verdict"
+msgstr ""
+
+msgid "Not under a plan"
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Written"
+msgstr ""
+
+msgid "No offer here"
+msgstr ""
+
+msgid ""
+"Every animal or thing someone offers you goes here – from a show, a "
+"group, a breeder – with the price, the link and photos. Tie it to a plan "
+"when it answers one, or make a plan of it."
+msgstr ""
+
+msgid "New offer"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Remove this picture for good?"
+msgstr ""
+
+msgid "Remove the picture"
+msgstr ""
+
+msgid ""
+"No picture yet. The seller's photos – the belly, the head, the parents – "
+"are worth keeping with the offer."
+msgstr ""
+
+msgid "Add pictures (up to 10 at once)"
+msgstr ""
+
+msgid "Edit the plan"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Kind"
+msgstr ""
+
+msgid "open it again on the plan to change it"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Decide by"
+msgstr ""
+
+msgid "Morph options, the preferred first, one per line"
+msgstr ""
+
+msgid "Requirements, one per line"
+msgstr ""
+
+msgid "at least 1500 g, not Cinnamon"
+msgstr ""
+
+msgid "Money and partners"
+msgstr ""
+
+#, python-format
+msgid "Budget in %(currency)s"
+msgstr ""
+
+msgid "Currency"
+msgstr ""
+
+msgid "To pair with"
+msgstr ""
+
+msgid "From the clutch of (a holdback)"
+msgstr ""
+
+msgid "Purpose"
+msgstr ""
+
+msgid "Reason it was passed over, or a remark"
+msgstr ""
+
+msgid "About the plan"
+msgstr ""
+
+msgid ""
+"What it is for, what to watch out for. Dated notes go into the log on the"
+" plan."
+msgstr ""
+
+msgid "Genes it should carry"
+msgstr ""
+
+msgid "As on an animal: a possible het also needs a percentage."
+msgstr ""
+
+msgid "Pick a species and save to write genes."
+msgstr ""
+
+#, python-format
+msgid "season %(season)s"
+msgstr ""
+
+#, python-format
+msgid "decide by %(day)s"
+msgstr ""
+
+msgid "It came true"
+msgstr ""
+
+msgid "Postpone"
+msgstr ""
+
+msgid "Open again"
+msgstr ""
+
+#, python-format
+msgid "Postponed to %(season)s."
+msgstr ""
+
+msgid "The plan is closed and in the archive."
+msgstr ""
+
+msgid "The plan is open again."
+msgstr ""
+
+msgid "Done. The plan is in the archive."
+msgstr ""
+
+msgid "The old entry is now an offer turned down under this plan."
+msgstr ""
+
+msgid "Expense"
+msgstr ""
+
+msgid "Make it an offer"
+msgstr ""
+
+msgid ""
+"An offer passed over is an offer, not a plan. It becomes an offer turned "
+"down, with its price, reason and log – among the offers, or under the "
+"plan it was offered for – and this entry goes."
+msgstr ""
+
+msgid "no plan – keep it among the offers"
+msgstr ""
+
+msgid "Move it"
+msgstr ""
+
+msgid "Budget"
+msgstr ""
+
+msgid "From the clutch of"
+msgstr ""
+
+msgid "Morph options"
+msgstr ""
+
+msgid "Requirements"
+msgstr ""
+
+#, python-format
+msgid "Genetics check with %(animal)s"
+msgstr ""
+
+msgid "of the clutch"
+msgstr ""
+
+msgid ""
+"Nothing serious is reported for this pairing: no lethal combination, "
+"defect or wobble."
+msgstr ""
+
+msgid "Offers"
+msgstr ""
+
+msgid "the listing"
+msgstr ""
+
+msgid "Why not:"
+msgstr ""
+
+msgid "Turn down"
+msgstr ""
+
+msgid "Weigh again"
+msgstr ""
+
+msgid "The offer stays in Offers, only not under this plan."
+msgstr ""
+
+msgid "Take off the plan"
+msgstr ""
+
+#, python-format
+msgid "Turn down %(offer)s"
+msgstr ""
+
+msgid "Why not, in a sentence"
+msgstr ""
+
+msgid "too small, unproven het, seller does not answer…"
+msgstr ""
+
+msgid ""
+"No offer under this plan. Tie one from Offers or add a new one, then "
+"choose the one to go with."
+msgstr ""
+
+msgid "Tie an offer from Offers"
+msgstr ""
+
+msgid "Tie"
+msgstr ""
+
+msgid "Add a new offer"
+msgstr ""
+
+msgid "What is offered"
+msgstr ""
+
+msgid "Clown het DG, female 2024, 1200 g"
+msgstr ""
+
+msgid "Seller"
+msgstr ""
+
+msgid "Link to the listing"
+msgstr ""
+
+msgid "Add the offer"
+msgstr ""
+
+msgid "Log"
+msgstr ""
+
+msgid "What the line is"
+msgstr ""
+
+msgid "Wrote to the seller, asked for photos of the belly…"
+msgstr ""
+
+msgid "Remove this line from the log?"
+msgstr ""
+
+msgid "Remove the line"
+msgstr ""
+
+msgid ""
+"Nothing written yet. Contacts, offers you hear of and decisions go here "
+"with the day, so the plan keeps its story."
+msgstr ""
+
+msgid "The plan came true"
+msgstr ""
+
+#, python-format
+msgid "A new animal is written: %(species)s, %(sex)s, %(status)s."
+msgstr ""
+
+#, python-format
+msgid "From the offer chosen: %(offer)s"
+msgstr ""
+
+#, python-format
+msgid "seller %(seller)s as its breeder"
+msgstr ""
+
+msgid "It carries the genes of the plan; check them on its form."
+msgstr ""
+
+#, python-format
+msgid "Its parents are those of the pairing %(season)s."
+msgstr ""
+
+msgid "The plan is closed as come true and goes to the archive with its log."
+msgstr ""
+
+#, python-format
+msgid "Paid, in %(currency)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"With an amount, an expense is written in Money (%(category)s) and, for an"
+" animal, its purchase price. Empty writes no expense."
+msgstr ""
+
+#, python-format
+msgid "The plan's price is in %(foreign)s: write what it came to in %(currency)s."
+msgstr ""
+
+msgid "Start its quarantine today"
+msgstr ""
+
+msgid "Days of quarantine"
+msgstr ""
+
+msgid "Write the animal"
+msgstr ""
+
+msgid "Close as come true"
+msgstr ""
+
+msgid "Postpone a season"
+msgstr ""
+
+#, python-format
+msgid ""
+"The plan moves from %(old)s to %(new)s and stays open. The log keeps the "
+"move."
+msgstr ""
+
+#, python-format
+msgid "Postpone to %(season)s"
+msgstr ""
+
+msgid "Close the plan"
+msgstr ""
+
+msgid "How it ended"
+msgstr ""
+
+msgid "given up, bought elsewhere, no longer wanted"
+msgstr ""
+
+msgid "it happened; nothing to write elsewhere"
+msgstr ""
+
+msgid ""
+"An animal that came true is written with “It came true”, so that it has "
+"its record."
+msgstr ""
+
+msgid "Why, in a sentence (needed when dropped)"
+msgstr ""
+
+msgid ""
+"A closed plan goes to the archive with its log and offers, and can be "
+"opened again."
+msgstr ""
+
+msgid "Remove the plan for good?"
+msgstr ""
+
+#, python-format
+msgid ""
+"The plan goes with its log (%(notes)s) and its pictures (%(photos)s). "
+"This cannot be undone."
+msgstr ""
+
+msgid "Its offers stay in Offers, no longer under a plan."
+msgstr ""
+
+#, python-format
+msgid "The animal %(uid)s stays; it only loses the link to this plan."
+msgstr ""
+
+msgid "Animals to get"
+msgstr ""
+
+msgid "Pairing ideas"
+msgstr ""
+
+msgid "Equipment to get"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
+msgid "Going ahead"
+msgstr ""
+
+msgid "Still ideas"
+msgstr ""
+
+msgid "Offers passed over before offers lived under plans"
+msgstr ""
+
+msgid ""
+"Animals to buy or keep back, pairing ideas and things to get. None of it "
+"counts as an animal."
+msgstr ""
+
+#, python-format
+msgid "%(count)s plan added."
+msgid_plural "%(count)s plans added."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "The file was not imported, nothing was added: %(why)s"
+msgstr ""
+
+msgid "The offer is gone, with its pictures."
+msgstr ""
+
+msgid "The plan is gone, with its log and offers."
+msgstr ""
+
+msgid "The season at a glance"
+msgstr ""
+
+msgid "Room for animals"
+msgstr ""
+
+#, python-format
+msgid "%(count)s place short"
+msgid_plural "%(count)s places short"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s free"
+msgid_plural "%(count)s free"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"needed / places for adults: breeders and holdbacks kept, plus purchases "
+"and holdbacks planned"
+msgstr ""
+
+#, python-format
+msgid ""
+"%(count)s place for adults has no species and is not counted. Set the "
+"species on the place or on the rack."
+msgid_plural ""
+"%(count)s places for adults have no species and are not counted. Set the "
+"species on the place or on the rack."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s plan has no species, so it is not counted anywhere."
+msgid_plural "%(count)s plans have no species, so they are not counted anywhere."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s place meant for adults"
+msgid_plural "%(count)s places meant for adults"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s adult place (terrariums and rack boxes)"
+msgid_plural "%(count)s adult places (terrariums and rack boxes)"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s breeder or holdback kept"
+msgid_plural "%(count)s breeders and holdbacks kept"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s purchase or holdback planned"
+msgid_plural "%(count)s purchases and holdbacks planned"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"Set the species a place is meant for and the capacity is counted for each"
+" species apart."
+msgstr ""
+
+msgid "Money for the season"
+msgstr ""
+
+#, python-format
+msgid "left of %(budget)s %(currency)s"
+msgstr ""
+
+msgid "Share of the budget spent or planned"
+msgstr ""
+
+msgid "Still to pay"
+msgstr ""
+
+msgid "Spent on plans"
+msgstr ""
+
+msgid "Without a price"
+msgstr ""
+
+msgid ""
+"Other currencies are not converted: the rate a month from now is not "
+"known."
+msgstr ""
+
+#, python-format
+msgid "Set a budget for %(season)s"
+msgstr ""
+
+msgid "Change the budget"
+msgstr ""
+
+msgid "Empty clears the budget."
+msgstr ""
+
+msgid "Decisions due"
+msgstr ""
+
+msgid ""
+"Nothing to decide in the next three days. A plan with a day to decide by "
+"shows here and in the reminders."
+msgstr ""
+
+msgid "Kinds of plans"
+msgstr ""
+
+msgid "Search the titles"
+msgstr ""
+
+msgid "Any priority"
+msgstr ""
+
+msgid "Any season"
+msgstr ""
+
+msgid "No plan here"
+msgstr ""
+
+msgid "Plans that came true or were dropped end up here, with their log."
+msgstr ""
+
+msgid "Write down what you mean to buy, keep back or try, and it will be here."
+msgstr ""
+
+msgid ""
+"Open each and move it under the plan it was offered for; it becomes an "
+"offer turned down there."
+msgstr ""
+
+#, python-format
+msgid "for %(animal)s"
+msgstr ""
+
+msgid "Became"
+msgstr ""
+
+#, python-format
+msgid "%(count)s genetic warning"
+msgid_plural "%(count)s genetic warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Go ahead with it"
+msgstr ""
+
+msgid "Back to ideas"
+msgstr ""
+
+msgid "Add plans from a file"
+msgstr ""
+
+msgid "Plans file (JSON)"
+msgstr ""
+
+msgid ""
+"Plans are added, never replaced. If one entry cannot be read, nothing is "
+"added and the entry is named."
+msgstr ""
+
+msgid "under a plan"
+msgstr ""
+
+msgid "not under a plan"
+msgstr ""
+
+msgid "Choose for the plan"
+msgstr ""
+
+msgid "Make a plan of it"
+msgstr ""
+
+msgid "Listing"
+msgstr ""
+
+msgid "Why not"
+msgstr ""
+
+msgid "The plan it answers"
+msgstr ""
+
+msgid "The plan goes ahead with this offer: its price is the plan's."
+msgstr ""
+
+msgid "Take it off the plan"
+msgstr ""
+
+msgid "Not under any plan. Tie it to the plan it answers, or make a plan of it."
+msgstr ""
+
+msgid "Move under another plan"
+msgstr ""
+
+msgid "Tie to a plan"
+msgstr ""
+
+msgid "Make a plan of the offer"
+msgstr ""
+
+#, python-format
+msgid "A plan to buy is written: %(title)s, planned for the coming season."
+msgstr ""
+
+msgid "The offer is chosen in it, so its price and sex are the plan's."
+msgstr ""
+
+msgid ""
+"The rest – morphs, genes, requirements, a day to decide by – you fill in "
+"on the plan."
+msgstr ""
+
+msgid "Make the plan"
+msgstr ""
+
+msgid "Remove the offer for good?"
+msgstr ""
+
+#, python-format
+msgid "The offer goes with its pictures (%(count)s). This cannot be undone."
+msgstr ""
+
+msgid "The plan keeps a line about it in its log."
+msgstr ""
+
+msgid "Edit the offer"
+msgstr ""
+
+#, python-format
+msgid "For the plan %(title)s"
+msgstr ""
+
+msgid "Pictures are added on the offer once it is saved."
+msgstr ""

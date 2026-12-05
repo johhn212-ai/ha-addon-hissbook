@@ -9,8 +9,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: HerpKeeper version
-      description: Settings → Apps → HerpKeeper, or the bottom of the panel's menu.
+      label: HissBook version
+      description: Settings → Apps → HissBook, or the bottom of the panel's menu.
       placeholder: 0.1.0
     validations:
       required: true
@@ -35,7 +35,7 @@ body:
     id: log
     attributes:
       label: Add-on log
-      description: Settings → Apps → HerpKeeper → Log. The lines around the error are enough.
+      description: Settings → Apps → HissBook → Log. The lines around the error are enough.
       render: text
   - type: dropdown
     id: language

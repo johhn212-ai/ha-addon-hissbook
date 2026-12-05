@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("My breeding") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("My breeding") }}</h1>
+    <p class="subtitle muted">{{ _("Your name, contacts and logo. They are printed on the certificate of origin, the record card, the labels and the price list, and shown in the menu.") }}</p>
+  </div>
+</div>
+
+{% if notice %}
+<div class="inline-error ok" role="status"><span>
+  {%- if notice == 'logo_saved' %}{{ _("The logo is saved.") }}
+  {%- elif notice == 'logo_removed' %}{{ _("The logo is gone.") }}
+  {%- else %}{{ _("Saved.") }}{% endif -%}
+</span></div>
+{% endif %}
+{% if error %}<div class="inline-error" role="alert"><span>{{ error }}</span></div>{% endif %}
+
+<section class="panel">
+  <h2>{{ _("Logo") }}</h2>
+  {% if brand.has_logo %}
+  <div class="breeder-logo-preview">
+    <figure class="on-light"><img src="{{ logo_url(640) }}" alt="{{ _('Logo on white') }}"></figure>
+    <figure class="on-dark"><img src="{{ logo_url(640) }}" alt="{{ _('Logo on dark') }}"></figure>
+  </div>
+  {% else %}
+  <p class="muted">{{ _("No logo yet. Without one, the name is printed instead.") }}</p>
+  {% endif %}
+  <form class="tap-row" method="post" action="{{ path('breeder_logo') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ _("Picture (PNG, JPEG, WEBP or HEIC)") }}</span>
+      <input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" required>
+    </label>
+    <label class="chip toggle"><input type="checkbox" name="clear_white" value="1"> {{ _("Make the white round it clear") }}</label>
+    <button class="button" type="submit">{{ _("Upload the logo") }}</button>
+  </form>
+  <p class="muted small">{{ _("The best is a PNG with a clear background, or a picture on plain white: the white touching its edges is made clear, white inside the drawing stays.") }}</p>
+  {% if brand.has_logo %}
+  <form method="post" action="{{ path('breeder_logo_delete') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="link danger" type="submit">{{ _("Remove the logo") }}</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>{{ _("Name and contacts") }}</h2>
+  <form class="form grid" method="post" action="{{ path('breeder_save') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field-row"><span>{{ _("Name of the breeding") }}</span><input class="field grow" type="text" name="name" maxlength="128" value="{{ profile.name or '' }}"></label>
+    <label class="field-row"><span>{{ _("Line under the name") }}</span><input class="field grow" type="text" name="tagline" maxlength="128" value="{{ profile.tagline or '' }}"></label>
+    <label class="field-row"><span>{{ _("Phone") }}</span><input class="field" type="tel" name="phone" maxlength="64" value="{{ profile.phone or '' }}"></label>
+    <label class="field-row"><span>{{ _("E-mail") }}</span><input class="field grow" type="email" name="email" maxlength="128" value="{{ profile.email or '' }}"></label>
+    <label class="field-row"><span>{{ _("Website") }}</span><input class="field grow" type="text" name="web" maxlength="256" value="{{ profile.web or '' }}"></label>
+    <label class="field-row"><span>{{ _("Town") }}</span><input class="field" type="text" name="place" maxlength="128" value="{{ profile.place or '' }}"></label>
+    <button class="button" type="submit">{{ _("Save") }}</button>
+  </form>
+  {% if brand.signature %}<p class="muted small">{{ _("Printed as:") }} {{ brand.signature }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% import "partials/group_feed.html" as feed_all with context %}
+{% import "partials/upkeep.html" as upkeep with context %}
+{% import "housing/_assign.html" as assign with context %}
+
+{% block title %}{{ enclosure.name }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="crumb">
+      <a href="{{ path('housing_list') }}">{{ _("Housing") }}</a>
+      {% if cabinet %}<span class="sep">/</span> <a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a>{% endif %}
+      {% if rack %}<span class="sep">/</span> <a href="{{ path('housing_rack', rack_id=rack.id) }}">{{ rack.label or rack.name }}</a>{% endif %}
+    </p>
+    <h1>{{ enclosure.name }}</h1>
+    <p class="subtitle">
+      <span class="chip">{{ enclosure_kind_label(enclosure.kind) }}</span>
+      {% if enclosure.intended_for == 'adult' %}<span class="chip">{{ _("for adults") }}</span>{% elif enclosure.intended_for == 'young' %}<span class="chip">{{ _("for young animals") }}</span>{% endif %}
+      {% if intended_species %}<span class="chip">{{ local_text(intended_species.name_i18n) }}</span>{% endif %}
+      {% if animal %}
+      <span class="chip status-breeding">{{ _("Occupied") }}</span>
+      {% else %}
+      <span class="chip">{{ _("Free") }}</span>
+      {% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="{{ path('place_edit', enclosure_id=enclosure.id) }}">{{ _("Change") }}</a>
+  </div>
+</div>
+
+{% if changed %}
+<div class="inline-error ok" role="status"><span>{{ _("Saved.") }}</span></div>
+{% endif %}
+
+<div class="columns">
+  <div class="stack">
+    {% if residents %}
+    <section class="panel">
+      <h2>{{ _("Who lives here") }}</h2>
+      {% for resident in residents %}
+      {% set animal = resident.animal %}
+      {% set species = resident.species %}
+      {% set fit = resident.fit %}
+      <a class="occupant" href="{{ path('animals_detail', animal_id=animal.id) }}">
+        <span class="occupant-name">{{ animal.name or animal.uid }}</span>
+        <span class="uid">{{ animal.uid }}</span>
+        <span class="muted">{{ sex_label(animal.sex) }} · {{ status_label(animal.status) }}{% if species %} · {{ local_text(species.name_i18n) }}{% endif %}</span>
+      </a>
+      {% if fit and fit.too_small %}
+      <div class="inline-error" role="status">
+        <span>
+          {{ _("This place is smaller than the rule asks for.") }}
+          {% if fit.need.long_mm %}{{ _("The rule asks for %(long)s × %(short)s mm", long=fit.need.long_mm, short=fit.need.short_mm) }}.{% endif %}
+        </span>
+        <a class="button ghost" href="{{ path('placement_form', animal_id=animal.id) }}">{{ _("Move") }}</a>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </section>
+    {% if residents | length > 1 or group_fed is not none %}
+    {{ feed_all.group_feed(path('housing_enclosure_feed', enclosure_id=enclosure.id), group_menu, group_offered, group_count, group_fed, group_skipped) }}
+    {% endif %}
+    {% else %}
+    <section class="panel">
+      <h2>{{ _("Who lives here") }}</h2>
+      <p class="muted">{{ _("Nobody yet.") }}</p>
+    </section>
+    {% endif %}
+    {{ assign.panel(enclosure) }}
+
+    <section class="panel">
+      <h2>{{ _("Readings") }}</h2>
+      {% if readings %}
+      {% set phase = readings[0].phase %}
+      {% if phase == 'day' %}
+      <p class="muted">{{ _("The light is on, so the day range applies.") }}</p>
+      {% elif phase == 'night' %}
+      <p class="muted">{{ _("The light is off, so the night range applies.") }}</p>
+      {% endif %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ _("What") }}</th>
+            <th>{{ _("Reads") }}</th>
+            <th>{{ _("Should read") }}</th>
+            <th>{{ _("Attached to") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for reading in readings %}
+          <tr>
+            <td>{{ entity_role_label(reading.role) }}</td>
+            <td class="uid reading {{ reading.verdict }}">
+              {{ reading.shown }}
+              {% if reading.verdict == 'low' %}<span class="chip small warn-low">{{ _("too low") }}</span>
+              {% elif reading.verdict == 'high' %}<span class="chip small warn-high">{{ _("too high") }}</span>
+              {% endif %}
+            </td>
+            <td class="uid muted">
+              {% if reading.target %}{{ range_label(*reading.bounds) }}{% else %}—{% endif %}
+            </td>
+            <td>
+              <span class="uid">{{ reading.entity.entity_id }}</span>
+              <span class="muted">· {{ entity_scope_label(reading.entity.scope) }}</span>
+              {% if reading.entity.inherited %}<span class="chip small">{{ _("inherited") }}</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if readings | rejectattr('known') | list %}
+      <p class="muted">{{ _("A dash means Home Assistant had no reading for that entity just now.") }}</p>
+      {% endif %}
+      {% else %}
+      <p class="muted">{{ _("No entity reaches this place yet. Attach one to the box, its shelf, its rack, the cabinet or the room.") }}</p>
+      {% endif %}
+    </section>
+
+    {% if targets %}
+    <section class="panel">
+      <h2>{{ _("Target range") }}</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ _("What") }}</th>
+            <th>{{ _("By day") }}</th>
+            <th>{{ _("At night") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for target in targets %}
+          <tr>
+            <td>{{ entity_role_label(target.role) }}</td>
+            <td class="uid">{{ range_label(target.day_min_tenths, target.day_max_tenths) }}</td>
+            <td class="uid">{{ range_label(target.night_min_tenths, target.night_max_tenths) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>{{ _("Where it is") }}</h2>
+      <dl class="facts">
+        {% if rack %}
+        <div><dt>{{ _("Rack") }}</dt><dd><a href="{{ path('housing_rack', rack_id=rack.id) }}">{{ rack.label or rack.name }}</a></dd></div>
+        <div><dt>{{ _("Position") }}</dt><dd class="uid">{{ _("shelf %(shelf)s, column %(column)s", shelf=enclosure.shelf, column=enclosure.column) }}</dd></div>
+        {% endif %}
+        {% if cabinet %}
+        <div><dt>{{ _("Cabinet") }}</dt><dd><a href="{{ path('housing_cabinet', cabinet_id=cabinet.id) }}">{{ cabinet.label or cabinet.name }}</a></dd></div>
+        {% endif %}
+        {% if compartment %}
+        <div><dt>{{ _("Compartment") }}</dt><dd>{{ compartment.label or compartment_kind_label(compartment.kind) }} <span class="muted">· {{ compartment.width_mm }} × {{ compartment.height_mm }} mm</span></dd></div>
+        <div><dt>{{ _("Floor at") }}</dt><dd class="uid">{{ compartment.y_mm }} mm</dd></div>
+        {% endif %}
+        {% if floor_area_cm2 %}
+        <div><dt>{{ _("Floor area") }}</dt><dd class="uid">{{ floor_area_cm2 }} cm²</dd></div>
+        {% endif %}
+      </dl>
+    </section>
+
+    {% if maintenance %}
+    <section class="panel">
+      <div class="panel-head">
+        <h2>{{ _("Upkeep") }}</h2>
+        <a class="link" href="{{ path('upkeep_list') }}">{{ _("Everything") }}</a>
+      </div>
+      <ul class="upkeep">
+        {% for entry in maintenance %}
+        <li class="{% if entry.overdue %}is-overdue{% elif entry.soon %}is-soon{% elif entry.retired %}is-retired{% endif %}">
+          <div class="upkeep-what">
+            {% set made_of = substrate_by_id.get(entry.item.substrate_id) if entry.item.substrate_id else none %}
+            <span class="upkeep-name">{{ entry.item.label or (local_text(made_of.name_i18n) if made_of else maintenance_kind_label(entry.item.kind)) }}</span>
+            <span class="muted">
+              {{ maintenance_kind_label(entry.item.kind) }}
+              {% if made_of and entry.item.label %} · {{ local_text(made_of.name_i18n) }}{% endif %}
+              {% if entry.item.interval_days %} · {{ _("every %(days)s days", days=entry.item.interval_days) }}{% endif %}
+            </span>
+            {{ upkeep.piece(entry, today) }}
+            {% for clash in clashes.get(entry.item.id, []) %}
+            <span class="chip small warn-high">{{ _("Unsuitable for: %(species)s", species=local_text(clash.species.name_i18n)) }}</span>
+            {% if clash.note_i18n %}<span class="muted">{{ local_text(clash.note_i18n) }}</span>{% endif %}
+            {% endfor %}
+          </div>
+          <div class="upkeep-when">{{ upkeep.due_line(entry) }}</div>
+          {% if not entry.retired %}
+          {{ upkeep.done_form(entry, maintenance_actions, today, back=enclosure.id) }}
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if history %}
+    <section class="panel">
+      <h2>{{ _("Who was here before") }}</h2>
+      <ul class="timeline">
+        {% for entry in history %}
+        <li>
+          <span class="uid">{{ format_datetime(entry.moved_at, 'short') }}</span>
+          {{ placement_reason_label(entry.reason) }}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if enclosure.notes %}
+    <section class="panel">
+      <h2>{{ _("Notes") }}</h2>
+      <p class="notes">{{ enclosure.notes }}</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
