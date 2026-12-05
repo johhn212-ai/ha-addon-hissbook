@@ -5,7 +5,7 @@ FROM ghcr.io/astral-sh/uv:0.12.19 AS uv
 # The Supervisor only honours a build.yaml base image from its own registries;
 # for anything else it silently substitutes its Alpine base, which has no
 # apt-get. Pinning here keeps the local, CI and Home Assistant builds identical.
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 COPY --from=uv /uv /bin/uv
 
