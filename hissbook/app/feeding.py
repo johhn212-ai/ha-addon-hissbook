@@ -236,6 +236,38 @@ def preset(
     )
 
 
+@dataclass(frozen=True)
+class SaladPreset:
+    """What the salad form starts at: the bowl last given, plant by plant."""
+
+    plant_ids: list[int]
+    dusted: list[str]
+    last: Event | None
+
+
+def salad_preset(session: Session, animal_id: int, looked_at: int = 60) -> SaladPreset:
+    """Return the plants and supplements of the animal's last salad.
+
+    A keeper mixes the same bowl for days at a time, so the last one is the
+    best start for the next: one tap repeats it, a tick or two changes it.
+    """
+    for event in session.scalars(
+        select(Event)
+        .where(Event.animal_id == animal_id, Event.type == EventType.FEED)
+        .order_by(Event.ts.desc(), Event.id.desc())
+        .limit(looked_at)
+    ):
+        ids = event.payload.get("plant_ids")
+        if not ids:
+            continue
+        return SaladPreset(
+            plant_ids=[int(value) for value in ids if str(value).isdigit()],
+            dusted=[str(kind) for kind in event.payload.get("dusted") or []],
+            last=event,
+        )
+    return SaladPreset(plant_ids=[], dusted=[], last=None)
+
+
 def _number(raw: str) -> int:
     try:
         return int(raw)

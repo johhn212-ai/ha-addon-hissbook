@@ -85,16 +85,17 @@ def test_a_tortoise_card_lists_its_plants_and_a_snake_card_does_not(
     assert "Which plants it can be fed" not in snake.text
 
 
-def test_the_feed_form_suggests_the_plants_the_species_may_have(
+def test_the_salad_form_offers_the_plants_the_species_may_have(
     build_client: ClientFactory,
 ) -> None:
     with build_client(env=ENGLISH) as client:
         animal_id = _animal("testudo_hermanni")
+        dandelion = _id(Plant, "taraxacum_officinale")
+        buttercups = _id(Plant, "ranunculus_spp")
         page = client.get(f"/animals/{animal_id}")
 
-    assert f'list="plants-{animal_id}"' in page.text
-    assert '<option value="Dandelion">' in page.text
-    assert '<option value="Buttercups">' not in page.text
+    assert f'name="plant_ids" value="{dandelion}"' in page.text
+    assert f'name="plant_ids" value="{buttercups}"' not in page.text
 
 
 def test_a_snake_is_suggested_no_plant(build_client: ClientFactory) -> None:

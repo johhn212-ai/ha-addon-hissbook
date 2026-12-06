@@ -234,7 +234,7 @@ def test_a_salad_takes_no_usual_prey_state(seeded_session: Session) -> None:
     assert "prey_state" not in prepared
 
 
-def test_a_salad_carries_no_count_no_prey_state_and_no_dusting(
+def test_a_salad_carries_no_count_and_no_prey_state_but_keeps_its_calcium(
     seeded_session: Session,
 ) -> None:
     payload = _feed(
@@ -246,7 +246,7 @@ def test_a_salad_carries_no_count_no_prey_state_and_no_dusting(
         dusted=["calcium"],
     )
 
-    assert payload == {"accepted": True, "food_group": "greens"}
+    assert payload == {"accepted": True, "food_group": "greens", "dusted": ["calcium"]}
 
 
 def test_insects_are_counted_in_dozens_and_may_be_dusted(seeded_session: Session) -> None:

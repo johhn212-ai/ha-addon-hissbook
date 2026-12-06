@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- **Animals by kind.** The animal list is split into sections – snakes, lizards, tortoises, water turtles and so on – each with its count, and a row of chips at the top shows one kind in a tap. The species filter is grouped the same way.
+- **A salad in one go.** An animal that eats plants gets a salad form of its own: tick every plant that went into the bowl (polníček, Chinese cabbage, …), add anything else in words, tick what it was sprinkled with, and tap *Fed*. It is one feed, written as the food group most of the bowl is in, with every plant named. The form starts at the last bowl.
+- **Calcium on a salad is kept.** A supplement given on plants used to be dropped when the feed was saved; it is now recorded, as it is on insects. A mouse is still never dusted.
+- An animal that eats both – a bearded dragon – has the salad and *Insects and other food* as two separate forms, so the insect form no longer lists the greens and the salad no longer asks for a count.
+
 ## 0.2.0
 
 **HerpKeeper is now HissBook.** The add-on has a new name, slug (`hissbook`) and logo.

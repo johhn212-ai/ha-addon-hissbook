@@ -3190,3 +3190,9 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
 /* The HissBook mark in the menu and the top bar: the picture itself, without
    the coloured tile the glyph sat on. */
 .brand-mark.brand-mark-img { background: none; padding: 0; object-fit: contain; box-shadow: none; }
+
+/* The animal list, one section per kind of animal. */
+.group-chips { margin: 0 0 1rem; }
+.group-chips .chip { text-decoration: none; }
+.animal-group + .animal-group { margin-top: 1.75rem; }
+.group-head { font-size: 1.05rem; margin: 0 0 0.75rem; display: flex; gap: 0.5rem; align-items: baseline; }

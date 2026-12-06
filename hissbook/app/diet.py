@@ -30,6 +30,7 @@ dragon gets fruit this week is the keeper's call, not the panel's.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Final
@@ -37,10 +38,19 @@ from typing import Any, Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.enums import DietRole, EventType, FoodGroup, PreyState, RecordSource
+from app.enums import (
+    PLANT_GROUPS,
+    DietRole,
+    EventType,
+    FoodGroup,
+    PlantVerdict,
+    PreyState,
+    RecordSource,
+)
 from app.events import (
     MAX_INSECT_COUNT,
     MAX_PREY_COUNT,
+    MAX_TEXT,
     REASON_COUNT,
     REASON_DIET,
     REASON_FEEDER,
@@ -52,8 +62,10 @@ from app.models import (
     Event,
     FeederItem,
     FeederSpecies,
+    Plant,
     Species,
     SpeciesDiet,
+    SpeciesPlant,
     StockMovement,
 )
 from app.seeding import dismiss
@@ -119,6 +131,42 @@ class FeedMenu:
     def insects(self) -> bool:
         """Whether a feed may be dusted, which only insects are."""
         return bool(self.groups & INSECTS)
+
+    @property
+    def plant_offers(self) -> list[Offer]:
+        """The groups of a salad: greens, vegetables, fruit, flowers, hay."""
+        return [offer for offer in self.offers if offer.group in PLANT_GROUPS]
+
+    @property
+    def other_offers(self) -> list[Offer]:
+        """Everything that is not a plant: insects, prey, eggs, pellets."""
+        return [offer for offer in self.offers if offer.group not in PLANT_GROUPS]
+
+    @property
+    def eats_plants(self) -> bool:
+        """Whether the feed form has a salad to offer at all."""
+        return bool(self.plant_offers)
+
+    @property
+    def eats_other(self) -> bool:
+        """Whether the feed form has anything but a salad to offer."""
+        return bool(self.other_offers)
+
+    @property
+    def plant_default(self) -> FoodGroup | None:
+        """The group a salad is written as when no plant is ticked."""
+        offers = self.plant_offers
+        if not offers:
+            return None
+        return self.default if self.default in PLANT_GROUPS else offers[0].group
+
+    @property
+    def other_default(self) -> FoodGroup | None:
+        """What the other form starts at: the default, unless that is a plant."""
+        offers = self.other_offers
+        if not offers:
+            return None
+        return self.default if self.default not in PLANT_GROUPS else offers[0].group
 
     @property
     def prey(self) -> bool:
@@ -295,6 +343,71 @@ def usual_prey_state(session: Session, animal_id: int) -> PreyState | None:
         return None
 
 
+# Supplements are dusted onto insects and sprinkled onto a salad; a mouse is
+# not dusted, and a feed of one that says so is stripped of it.
+DUSTABLE: Final[frozenset[FoodGroup]] = INSECTS | frozenset(PLANT_GROUPS)
+
+
+def _plant_ids(raw: object) -> list[int]:
+    values = raw if isinstance(raw, list) else [raw]
+    found: list[int] = []
+    for value in values:
+        try:
+            found.append(int(str(value)))
+        except ValueError as error:
+            raise EventError(REASON_DIET) from error
+    return list(dict.fromkeys(found))
+
+
+def salad(session: Session, species: Species, raw: object) -> tuple[FoodGroup, list[Plant]]:
+    """Return the group a bowl of plants is written as, and the plants, in order.
+
+    Every plant has to be one the species may eat: in a group its menu offers,
+    and not rated "never" for it. A species nobody has rated any plant for is
+    refused only a poisonous one, as the feed form offers it every other. The
+    group is the one most of the bowl is in, the first plant's on a tie, so
+    polníček, Chinese cabbage and a dandelion flower are a feed of greens.
+    """
+    ids = _plant_ids(raw)
+    if not ids:
+        raise EventError(REASON_DIET)
+    by_id = {plant.id: plant for plant in session.scalars(select(Plant).where(Plant.id.in_(ids)))}
+    if len(by_id) != len(ids):
+        raise EventError(REASON_DIET)
+    chosen = [by_id[plant_id] for plant_id in ids]
+    verdicts = _verdicts(session, species)
+    lines = {
+        line.plant_id: line.verdict
+        for line in session.scalars(
+            select(SpeciesPlant).where(SpeciesPlant.species_id == species.id)
+        )
+    }
+    for plant in chosen:
+        if verdicts and verdicts.get(plant.food_group) in (None, DietRole.NEVER):
+            raise EventError(REASON_DIET)
+        if lines:
+            if lines.get(plant.id) in (None, PlantVerdict.NEVER):
+                raise EventError(REASON_DIET)
+        elif plant.toxic:
+            raise EventError(REASON_DIET)
+    tally = Counter(plant.food_group for plant in chosen)
+    most = max(tally.values())
+    group = next(plant.food_group for plant in chosen if tally[plant.food_group] == most)
+    return group, chosen
+
+
+def salad_text(plants: list[Plant], extra: object) -> str:
+    """Return a salad as the feed's text says it: the plants, then anything typed."""
+    parts = [local_text(plant.name_i18n) for plant in plants]
+    typed = str(extra or "").strip()
+    if typed:
+        parts.append(typed)
+    text = ", ".join(parts)
+    if len(text) <= MAX_TEXT:
+        return text
+    return text[: MAX_TEXT - 1].rstrip(", ") + "…"
+
+
 def prepare_feed(
     session: Session,
     species: Species,
@@ -321,6 +434,14 @@ def prepare_feed(
     verdicts = _verdicts(session, species)
 
     group = _group_of(prepared.get("food_group"))
+    if "plant_ids" in prepared:
+        if "feeder_item_id" in prepared:
+            raise EventError(REASON_FEEDER)
+        bowl_group, bowl = salad(session, species, prepared["plant_ids"])
+        if group is None or group in PLANT_GROUPS:
+            group = bowl_group
+        prepared["plant_ids"] = [plant.id for plant in bowl]
+        prepared["prey"] = salad_text(bowl, prepared.get("prey"))
     if "feeder_item_id" in prepared:
         group = _item_group(session, prepared["feeder_item_id"], group, judged=bool(verdicts))
     if group is None and verdicts:
@@ -344,8 +465,10 @@ def prepare_feed(
             prepared["prey_state"] = usual.value
     else:
         prepared.pop("prey_state", None)
-    if group not in INSECTS:
+    if group not in DUSTABLE:
         prepared.pop("dusted", None)
+    if group not in PLANT_GROUPS:
+        prepared.pop("plant_ids", None)
     return prepared
 
 

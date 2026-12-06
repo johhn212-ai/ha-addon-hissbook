@@ -42,6 +42,7 @@ from app.enums import (
     Origin,
     SaleChannel,
     Sex,
+    SpeciesGroup,
     Zygosity,
 )
 from app.events import can_undo, latest, pending_feeds, timeline, weight_series
@@ -157,6 +158,14 @@ def _species_in_order(session: Session) -> list[Species]:
     return sorted_by_name(list(session.scalars(select(Species))))
 
 
+def _species_by_group(session: Session) -> list[tuple[SpeciesGroup, list[Species]]]:
+    """Return the species by kind of animal, in the order the list shows the kinds."""
+    found: dict[SpeciesGroup, list[Species]] = {}
+    for species in _species_in_order(session):
+        found.setdefault(species.group or SpeciesGroup.OTHER, []).append(species)
+    return [(group, found[group]) for group in service.GROUP_ORDER if group in found]
+
+
 def _most_kept(session: Session, species: list[Species]) -> Species:
     """Return the species a new animal most likely is: the one kept most.
 
@@ -246,6 +255,7 @@ def _filters_from(request: Request) -> service.AnimalFilters:
         sex=enum_value("sex", Sex),
         enclosure_id=integer("enclosure_id"),
         search=query.get("search") or None,
+        group=enum_value("group", SpeciesGroup),
     )
 
 
@@ -287,6 +297,9 @@ async def list_animals(request: Request, session: SessionDep) -> Response:
     rows = service.list_animals(session, filters)
     context = {
         "rows": rows,
+        "sections": service.sections(rows),
+        "groups_kept": service.groups_kept(session),
+        "species_by_group": _species_by_group(session),
         "filters": filters,
         "total": service.count_animals(session),
         "covers": media.cover_ids(session, [row.animal.id for row in rows]),
@@ -390,6 +403,11 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "menu": menu,
         "offered": choices,
         "preset": preset,
+        "salad": (
+            feeding.salad_preset(session, animal.id)
+            if menu is not None and menu.eats_plants
+            else None
+        ),
         "last_meal": meal,
         "meal_day": meal_day,
         "last_length": latest(session, animal.id, EventType.LENGTH),

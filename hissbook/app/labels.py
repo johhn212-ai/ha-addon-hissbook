@@ -448,6 +448,18 @@ _SPECIES_GROUP: Final[dict[SpeciesGroup, str]] = {
     SpeciesGroup.OTHER: N_("Other"),
 }
 
+# The same kinds named as a heading over all of them: "Snakes", not "Snake".
+_SPECIES_GROUP_PLURAL: Final[dict[SpeciesGroup, str]] = {
+    SpeciesGroup.SNAKE: N_("Snakes"),
+    SpeciesGroup.LIZARD: N_("Lizards"),
+    SpeciesGroup.TORTOISE: N_("Tortoises"),
+    SpeciesGroup.TURTLE: N_("Water turtles"),
+    SpeciesGroup.AMPHIBIAN: N_("Amphibians"),
+    SpeciesGroup.INVERTEBRATE: N_("Invertebrates"),
+    SpeciesGroup.MAMMAL: N_("Small mammals"),
+    SpeciesGroup.OTHER: N_("Other animals"),
+}
+
 _ACTIVITY: Final[dict[Activity, str]] = {
     Activity.DIURNAL: N_("Active by day"),
     Activity.CREPUSCULAR: N_("Active at dusk"),
@@ -515,6 +527,11 @@ _CARE_SECTION: Final[dict[str, str]] = {
 def species_group_label(group: SpeciesGroup | str) -> str:
     """Return the translated name of a kind of kept animal."""
     return _from_value(_SPECIES_GROUP, SpeciesGroup, group)
+
+
+def species_groups_label(group: SpeciesGroup | str) -> str:
+    """Return the translated heading over all the animals of one kind."""
+    return _from_value(_SPECIES_GROUP_PLURAL, SpeciesGroup, group)
 
 
 def activity_label(activity: Activity | str) -> str:

@@ -14,15 +14,35 @@
   </div>
 </div>
 
+{# One chip per kind of animal kept, so a keeper of snakes and tortoises
+   reaches either in one tap. A kind nobody keeps has no chip. #}
+{% if groups_kept|length > 1 %}
+<nav class="group-chips" aria-label="{{ _('Kind of animal') }}">
+  <ul class="chips">
+    <li><a class="chip toggle{% if filters.group is none %} on{% endif %}" href="{{ path('animals_list') }}"{% if filters.group is none %} aria-current="true"{% endif %}>{{ _("All") }} <span class="muted">{{ total }}</span></a></li>
+    {% for group, count in groups_kept.items() %}
+    <li><a class="chip toggle{% if filters.group == group %} on{% endif %}" href="{{ path('animals_list') }}?group={{ group.value }}"{% if filters.group == group %} aria-current="true"{% endif %}>{{ species_groups_label(group) }} <span class="muted">{{ count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+
 <form class="filters" method="get" action="{{ path('animals_list') }}">
+  {% if filters.group %}<input type="hidden" name="group" value="{{ filters.group.value }}">{% endif %}
   <input class="field grow" type="search" name="search" value="{{ filters.search or '' }}"
          placeholder="{{ _('Identifier or name') }}" aria-label="{{ _('Identifier or name') }}">
   <select class="field" name="species_id" aria-label="{{ _('Species') }}">
     <option value="">{{ _("All species") }}</option>
-    {% for species in species_list %}
-    <option value="{{ species.id }}" {% if filters.species_id == species.id %}selected{% endif %}>
-      {{ local_text(species.name_i18n) }}
-    </option>
+    {% for group, members in species_by_group %}
+    {% if not filters.group or filters.group == group %}
+    <optgroup label="{{ species_groups_label(group) }}">
+      {% for species in members %}
+      <option value="{{ species.id }}" {% if filters.species_id == species.id %}selected{% endif %}>
+        {{ local_text(species.name_i18n) }}
+      </option>
+      {% endfor %}
+    </optgroup>
+    {% endif %}
     {% endfor %}
   </select>
   <select class="field" name="status" aria-label="{{ _('Status') }}">
@@ -54,8 +74,13 @@
 </form>
 
 {% if rows %}
+{% for section in sections %}
+<section class="animal-group" id="group-{{ section.group.value }}">
+  {% if sections|length > 1 or not filters.group %}
+  <h2 class="group-head">{{ species_groups_label(section.group) }} <span class="muted">{{ section.rows|length }}</span></h2>
+  {% endif %}
 <ul class="cards">
-  {% for row in rows %}
+  {% for row in section.rows %}
   <li class="card">
     <a class="card-link" href="{{ path('animals_detail', animal_id=row.animal.id) }}">
       <div class="card-head">
@@ -90,6 +115,8 @@
   </li>
   {% endfor %}
 </ul>
+</section>
+{% endfor %}
 {% else %}
 <div class="empty">
   <p class="empty-title">{{ _("No animal matches") }}</p>

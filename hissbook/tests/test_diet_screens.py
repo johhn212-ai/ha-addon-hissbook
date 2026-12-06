@@ -65,7 +65,9 @@ def test_a_tortoise_is_asked_only_what_a_tortoise_can_answer(
     assert 'value="rodent"' not in page.text
     assert 'name="count"' not in page.text
     assert 'name="prey_state"' not in page.text
-    assert 'name="dusted"' not in page.text
+    # A salad is mixed from several plants and may be sprinkled with calcium.
+    assert 'name="plant_ids"' in page.text
+    assert 'name="dusted"' in page.text
     assert 'value="shed"' not in page.text
     assert "Carapace length in millimetres" in page.text
 
