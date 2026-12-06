@@ -32,7 +32,7 @@ box.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import Any
 
@@ -243,6 +243,8 @@ class SaladPreset:
     plant_ids: list[int]
     dusted: list[str]
     last: Event | None
+    # Every plant of the recent salads, newest first: the order the form lists them in.
+    recent_ids: list[int] = field(default_factory=list)
 
 
 def salad_preset(session: Session, animal_id: int, looked_at: int = 60) -> SaladPreset:
@@ -251,21 +253,27 @@ def salad_preset(session: Session, animal_id: int, looked_at: int = 60) -> Salad
     A keeper mixes the same bowl for days at a time, so the last one is the
     best start for the next: one tap repeats it, a tick or two changes it.
     """
+    found: SaladPreset | None = None
+    recent: list[int] = []
     for event in session.scalars(
         select(Event)
         .where(Event.animal_id == animal_id, Event.type == EventType.FEED)
         .order_by(Event.ts.desc(), Event.id.desc())
         .limit(looked_at)
     ):
-        ids = event.payload.get("plant_ids")
+        ids = [int(value) for value in event.payload.get("plant_ids") or [] if str(value).isdigit()]
         if not ids:
             continue
-        return SaladPreset(
-            plant_ids=[int(value) for value in ids if str(value).isdigit()],
-            dusted=[str(kind) for kind in event.payload.get("dusted") or []],
-            last=event,
-        )
-    return SaladPreset(plant_ids=[], dusted=[], last=None)
+        recent.extend(ids)
+        if found is None:
+            found = SaladPreset(
+                plant_ids=ids,
+                dusted=[str(kind) for kind in event.payload.get("dusted") or []],
+                last=event,
+            )
+    if found is None:
+        return SaladPreset(plant_ids=[], dusted=[], last=None)
+    return SaladPreset(found.plant_ids, found.dusted, found.last, recent)
 
 
 def _number(raw: str) -> int:

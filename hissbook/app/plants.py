@@ -157,6 +157,16 @@ class Rated:
     note_i18n: dict[str, str] | None
 
 
+def recent_first(plants: list[Plant], recent_ids: Iterable[int]) -> list[Plant]:
+    """Put the plants of the last bowls first, in the order they were last given.
+
+    A keeper mixes from the same few plants week after week; forty names in
+    alphabetical order would put polníček at the bottom of the screen every time.
+    """
+    order = {plant_id: rank for rank, plant_id in enumerate(dict.fromkeys(recent_ids))}
+    return sorted(plants, key=lambda plant: (order.get(plant.id, len(order)),))
+
+
 def rated_for(session: Session, plant: Plant) -> list[Rated]:
     """Return every species with a verdict on one plant, by name."""
     rows = session.execute(

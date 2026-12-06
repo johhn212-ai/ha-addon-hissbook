@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
 from app import events as event_log
-from app import group_feed, salad_round
+from app import group_feed, plants, salad_round
 from app.db import get_db_session
 
 router = APIRouter(prefix="/feeding", tags=["feeding"])
@@ -30,11 +30,12 @@ def _templates(request: Request) -> Any:  # noqa: ANN401
 async def salad_page(request: Request, session: SessionDep) -> Response:
     """Show who eats plants, the plants they may have, and the last bowl."""
     groups = salad_round.eaters(session)
+    bowl = salad_round.last_bowl(session, groups)
     query = request.query_params
     context = {
         "groups": groups,
-        "plants": salad_round.plants_for(session, groups),
-        "bowl": salad_round.last_bowl(session, groups),
+        "plants": plants.recent_first(salad_round.plants_for(session, groups), bowl.recent_ids),
+        "bowl": bowl,
         "fed": query.get("fed"),
         "skipped": [name for name in (query.get("skipped") or "").split("|") if name],
         "failure": query.get("reason"),

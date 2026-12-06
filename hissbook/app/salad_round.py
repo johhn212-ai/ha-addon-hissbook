@@ -13,7 +13,7 @@ and the others are still fed.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Final
 
@@ -55,6 +55,7 @@ class Bowl:
     plant_ids: list[int]
     dusted: list[str]
     animal_ids: set[int]
+    recent_ids: list[int] = field(default_factory=list)
 
 
 def eaters(session: Session) -> list[EaterGroup]:
@@ -113,6 +114,7 @@ def last_bowl(session: Session, groups: list[EaterGroup], now: datetime | None =
     since = (now or datetime.now(UTC)) - RECENT
     newest: Event | None = None
     recent: set[int] = set()
+    used: list[int] = []
     for event in session.scalars(
         select(Event)
         .where(Event.animal_id.in_(ids), Event.type == EventType.FEED, Event.ts >= since)
@@ -123,12 +125,14 @@ def last_bowl(session: Session, groups: list[EaterGroup], now: datetime | None =
         if newest is None:
             newest = event
         recent.add(event.animal_id)
+        used.extend(int(value) for value in event.payload["plant_ids"] if str(value).isdigit())
     if newest is None:
         return Bowl([], [], set())
     return Bowl(
         plant_ids=[int(value) for value in newest.payload["plant_ids"] if str(value).isdigit()],
         dusted=[str(kind) for kind in newest.payload.get("dusted") or []],
         animal_ids=recent,
+        recent_ids=used,
     )
 
 

@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import diet, feeding
+from app import plants as plants_module
 from app.db import session_scope
 from app.enums import EventType
 from app.events import EventError, validate_payload
@@ -290,3 +291,16 @@ def test_a_round_without_a_plant_writes_nothing(build_client: ClientFactory) -> 
     assert "nothing=1" in response.headers["location"]
     with session_scope() as session:
         assert session.scalar(select(Event).where(Event.type == EventType.FEED)) is None
+
+
+def test_the_plants_of_the_last_bowls_come_first(seeded_session: Session) -> None:
+    species = _species(seeded_session, "pogona_vitticeps")
+    offered = plants_module.for_feeding(
+        seeded_session, species, diet.menu_for(seeded_session, species).groups
+    )
+    last = offered[-1].id
+
+    ordered = plants_module.recent_first(offered, [last])
+
+    assert ordered[0].id == last
+    assert len(ordered) == len(offered)
