@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- **A tick you can see.** In the salad forms and on *Salad for several animals* every chip – animal, plant, supplement – shows its checkbox: an outlined chip with an empty box is not ticked, a filled chip with a ticked box is. The place under a ticked animal is readable again.
+
 ## 0.4.1
 
 - **Lamb's lettuce for a leopard tortoise.** The salad forms offered a species only the plants the catalogue had rated for it, so a leopard tortoise was never offered lamb's lettuce or Chinese cabbage, and the salad round left it out of a bowl with them. A plant nobody has rated for a species is now offered and accepted unless it is poisonous; a plant rated *never* is still refused.
