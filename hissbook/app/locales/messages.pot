@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HissBook 0.1.1\n"
+"Project-Id-Version: HissBook 0.3.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 23:26+0100\n"
+"POT-Creation-Date: 2026-12-06 12:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -821,6 +821,30 @@ msgid "Invertebrate"
 msgstr ""
 
 msgid "Small mammal"
+msgstr ""
+
+msgid "Snakes"
+msgstr ""
+
+msgid "Lizards"
+msgstr ""
+
+msgid "Tortoises"
+msgstr ""
+
+msgid "Water turtles"
+msgstr ""
+
+msgid "Amphibians"
+msgstr ""
+
+msgid "Invertebrates"
+msgstr ""
+
+msgid "Small mammals"
+msgstr ""
+
+msgid "Other animals"
 msgstr ""
 
 msgid "Active by day"
@@ -2301,6 +2325,12 @@ msgid "Labels"
 msgstr ""
 
 msgid "Add animal"
+msgstr ""
+
+msgid "Kind of animal"
+msgstr ""
+
+msgid "All"
 msgstr ""
 
 msgid "Identifier or name"
@@ -4277,9 +4307,6 @@ msgid "Export file"
 msgstr ""
 
 msgid "Bring it back"
-msgstr ""
-
-msgid "All"
 msgstr ""
 
 msgid "Remove this entry for good?"
@@ -6769,6 +6796,9 @@ msgstr ""
 msgid "Recorded: %(what)s"
 msgstr ""
 
+msgid "Insects and other food"
+msgstr ""
+
 msgid "Last time"
 msgstr ""
 
@@ -6832,6 +6862,21 @@ msgid "The rest back to the stock"
 msgstr ""
 
 msgid "Partly"
+msgstr ""
+
+msgid "Salad"
+msgstr ""
+
+msgid "Last salad"
+msgstr ""
+
+msgid "What went into the bowl"
+msgstr ""
+
+msgid "Anything else"
+msgstr ""
+
+msgid "Sprinkled with"
 msgstr ""
 
 msgid "Price paid"

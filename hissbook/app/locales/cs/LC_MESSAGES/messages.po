@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 23:26+0100\n"
+"POT-Creation-Date: 2026-12-06 12:09+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -835,6 +835,30 @@ msgstr "Bezobratlý"
 
 msgid "Small mammal"
 msgstr "Drobný savec"
+
+msgid "Snakes"
+msgstr "Hadi"
+
+msgid "Lizards"
+msgstr "Ještěři"
+
+msgid "Tortoises"
+msgstr "Suchozemské želvy"
+
+msgid "Water turtles"
+msgstr "Vodní želvy"
+
+msgid "Amphibians"
+msgstr "Obojživelníci"
+
+msgid "Invertebrates"
+msgstr "Bezobratlí"
+
+msgid "Small mammals"
+msgstr "Drobní savci"
+
+msgid "Other animals"
+msgstr "Ostatní zvířata"
 
 msgid "Active by day"
 msgstr "Aktivní ve dne"
@@ -2370,6 +2394,12 @@ msgstr "Štítky"
 
 msgid "Add animal"
 msgstr "Přidat zvíře"
+
+msgid "Kind of animal"
+msgstr "Druh zvířete"
+
+msgid "All"
+msgstr "Vše"
 
 msgid "Identifier or name"
 msgstr "Označení nebo jméno"
@@ -4547,9 +4577,6 @@ msgstr "Soubor s exportem"
 
 msgid "Bring it back"
 msgstr "Vrátit zpět"
-
-msgid "All"
-msgstr "Vše"
 
 msgid "Remove this entry for good?"
 msgstr "Opravdu záznam nadobro smazat?"
@@ -7220,6 +7247,9 @@ msgstr "Vrátit"
 msgid "Recorded: %(what)s"
 msgstr "Zapsáno: %(what)s"
 
+msgid "Insects and other food"
+msgstr "Hmyz a ostatní potrava"
+
 msgid "Last time"
 msgstr "Minule"
 
@@ -7285,6 +7315,21 @@ msgstr "Zbytek zpět do zásoby"
 
 msgid "Partly"
 msgstr "Částečně"
+
+msgid "Salad"
+msgstr "Rostlinná strava"
+
+msgid "Last salad"
+msgstr "Naposledy rostlinná"
+
+msgid "What went into the bowl"
+msgstr "Co bylo v misce"
+
+msgid "Anything else"
+msgstr "Ještě něco dalšího"
+
+msgid "Sprinkled with"
+msgstr "Posypáno"
 
 msgid "Price paid"
 msgstr "Zaplacená cena"

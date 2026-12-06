@@ -10,7 +10,7 @@ from typing import Final
 from sqlalchemy import Select, delete, func, select
 from sqlalchemy.orm import Session
 
-from app.enums import AnimalStatus, Sex
+from app.enums import AnimalStatus, Sex, SpeciesGroup
 from app.forms import AnimalForm
 from app.models import Animal, AnimalGene, Enclosure, Gene, GeneLine, Species
 from app.morphs import CarriedGene, compose_morph_name, load_naming
@@ -28,6 +28,7 @@ class AnimalFilters:
     sex: Sex | None = None
     enclosure_id: int | None = None
     search: str | None = None
+    group: SpeciesGroup | None = None
 
     @property
     def active(self) -> bool:
@@ -40,6 +41,7 @@ class AnimalFilters:
                 self.sex,
                 self.enclosure_id,
                 self.search,
+                self.group,
             )
         )
 
@@ -106,6 +108,10 @@ def list_animals(session: Session, filters: AnimalFilters) -> list[AnimalRow]:
         statement = statement.where(Animal.sex == filters.sex)
     if filters.enclosure_id is not None:
         statement = statement.where(Animal.enclosure_id == filters.enclosure_id)
+    if filters.group is not None:
+        statement = statement.where(
+            Animal.species_id.in_(select(Species.id).where(Species.group == filters.group))
+        )
     animals = list(session.scalars(statement.order_by(Animal.uid)))
     if filters.search and filters.search.strip():
         # Matched here rather than with LIKE: SQLite folds the case of ASCII
@@ -129,6 +135,44 @@ def list_animals(session: Session, filters: AnimalFilters) -> list[AnimalRow]:
         )
         for animal in animals
     ]
+
+
+# The order the list shows its sections in: the animals most keepers keep
+# first, the catch-all last.
+GROUP_ORDER: Final[tuple[SpeciesGroup, ...]] = tuple(SpeciesGroup)
+
+
+@dataclass(frozen=True)
+class GroupSection:
+    """The animals of one kind - snakes, lizards, tortoises - as the list shows them."""
+
+    group: SpeciesGroup
+    rows: list[AnimalRow]
+
+
+def sections(rows: list[AnimalRow]) -> list[GroupSection]:
+    """Split the list into one section per kind of animal, keeping each one's order.
+
+    A kind with no animal in the list has no section: an empty "Amphibians"
+    heading over nothing is noise, not information.
+    """
+    found: dict[SpeciesGroup, list[AnimalRow]] = {}
+    for row in rows:
+        found.setdefault(row.species.group or SpeciesGroup.OTHER, []).append(row)
+    return [GroupSection(group=group, rows=found[group]) for group in GROUP_ORDER if group in found]
+
+
+def groups_kept(session: Session) -> dict[SpeciesGroup, int]:
+    """Return how many animals of each kind there are, in the order of the list."""
+    rows = session.execute(
+        _visible(
+            select(Species.group, func.count(Animal.id))
+            .join(Species, Species.id == Animal.species_id)
+            .group_by(Species.group)
+        )
+    ).all()
+    counts = {SpeciesGroup(group): count for group, count in rows if group is not None}
+    return {group: counts[group] for group in GROUP_ORDER if counts.get(group)}
 
 
 def count_animals(session: Session) -> int:

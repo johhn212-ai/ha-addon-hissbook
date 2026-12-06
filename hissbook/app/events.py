@@ -66,8 +66,12 @@ REASON_SOURCE: Final[str] = "source"
 REASON_NOT_BACK: Final[str] = "not_back"
 REASON_WHEN: Final[str] = "when"
 
+# The most plants one bowl is written with. A salad of thirty things is a
+# typing accident, and the names still have to fit the text of the feed.
+MAX_PLANTS_IN_FEED: Final[int] = 12
+
 # Payload fields a form sends as several values under one name.
-LISTS: Final[frozenset[str]] = frozenset({"dusted", "retained"})
+LISTS: Final[frozenset[str]] = frozenset({"dusted", "retained", "plant_ids"})
 
 # A weighing this far from the last one is a typed digit until the keeper says
 # otherwise. Three times or a third catches the two mistakes a phone keyboard
@@ -100,6 +104,10 @@ class FeedPayload(Payload):
     count: int | None = Field(default=None, ge=1, le=MAX_INSECT_COUNT)
     prey_state: PreyState | None = None
     dusted: list[SupplementKind] | None = Field(default=None, max_length=len(SupplementKind))
+    # The plants of a salad, by their catalogue entry: polníček and Chinese
+    # cabbage in one bowl are one feed, not two. Their names are written into
+    # `prey` as well, so every screen and export that reads a feed reads them.
+    plant_ids: list[int] | None = Field(default=None, max_length=MAX_PLANTS_IN_FEED)
     prey: str | None = Field(default=None, max_length=MAX_TEXT)
     # The size fed, and, once the stock is deducted, where it came from.
     feeder_item_id: int | None = None
@@ -116,6 +124,14 @@ class FeedPayload(Payload):
     @classmethod
     def _each_once(cls, value: list[SupplementKind] | None) -> list[SupplementKind] | None:
         """Keep each supplement once, in the order it was ticked."""
+        if not value:
+            return None
+        return list(dict.fromkeys(value))
+
+    @field_validator("plant_ids")
+    @classmethod
+    def _each_plant_once(cls, value: list[int] | None) -> list[int] | None:
+        """Keep each plant once, in the order it was ticked."""
         if not value:
             return None
         return list(dict.fromkeys(value))
