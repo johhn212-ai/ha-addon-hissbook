@@ -385,10 +385,8 @@ def salad(session: Session, species: Species, raw: object) -> tuple[FoodGroup, l
     for plant in chosen:
         if verdicts and verdicts.get(plant.food_group) in (None, DietRole.NEVER):
             raise EventError(REASON_DIET)
-        if lines:
-            if lines.get(plant.id) in (None, PlantVerdict.NEVER):
-                raise EventError(REASON_DIET)
-        elif plant.toxic:
+        verdict = lines.get(plant.id)
+        if verdict is PlantVerdict.NEVER or (verdict is None and plant.toxic):
             raise EventError(REASON_DIET)
     tally = Counter(plant.food_group for plant in chosen)
     most = max(tally.values())

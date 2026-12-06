@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- **Lamb's lettuce for a leopard tortoise.** The salad forms offered a species only the plants the catalogue had rated for it, so a leopard tortoise was never offered lamb's lettuce or Chinese cabbage, and the salad round left it out of a bowl with them. A plant nobody has rated for a species is now offered and accepted unless it is poisonous; a plant rated *never* is still refused.
+- Catalogue 3.6.0: verdicts on the leaves people buy for the leopard and the sulcata tortoise.
+
 ## 0.4.0
 
 - **Salad for several animals.** A new page (*Overview → To feed → Salad for several*, or *Animals → Salad for several*) feeds one bowl to animals in different places at once – the tortoises in one pen and the bearded dragons in a cabinet. Tick who got it (grouped by kind, with the place of each), tick the plants and what the bowl was sprinkled with, and tap once. Every animal gets a feed of its own, checked against its own species; one that should not eat something in the bowl is left out and named, and the rest are fed. The page starts at the last bowl and with the animals that had a salad in the past week ticked.

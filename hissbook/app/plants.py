@@ -125,9 +125,11 @@ def for_feeding(
 ) -> list[Plant]:
     """Return the plants the feed form suggests for one species, by name.
 
-    Only plants in a group the menu offers are suggested, and of those only the
-    ones the species is rated for, short of never. A species with no verdict on
-    any plant is offered every plant that is not poisonous. `groups` is None
+    Only plants in a group the menu offers are suggested, and of those every
+    one the species is rated for short of never, and every one nobody has rated
+    for it that is not poisonous. A catalogue that has not got round to rating
+    lamb's lettuce for a leopard tortoise must not hide it from the keeper who
+    feeds it every day. `groups` is None
     for a species without a menu, which is offered every group.
     """
     offered = set(PLANT_GROUPS if groups is None else groups) & set(PLANT_GROUPS)
@@ -139,8 +141,8 @@ def for_feeding(
         if plant.food_group not in offered:
             continue
         line = lines.get(plant.id)
-        if lines:
-            if line is None or line.verdict is PlantVerdict.NEVER:
+        if line is not None:
+            if line.verdict is PlantVerdict.NEVER:
                 continue
         elif plant.toxic:
             continue

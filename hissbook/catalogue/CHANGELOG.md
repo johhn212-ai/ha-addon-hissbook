@@ -1,5 +1,21 @@
 # Changelog of the catalogue
 
+## 3.6.0
+
+**Česky**
+
+- Želva pardálí a želva ostruhatá mají hodnocení běžně kupovaných listů:
+  polníček a římský salát s mírou, pekingské zelí, pak choi a kadeřávek
+  jen občas (brukvovité, travní želvy potřebují vlákninu), ledový salát,
+  špenát, hlávkové zelí, brokolice a paprika nikdy.
+
+**English**
+
+- The leopard and the sulcata tortoise have verdicts on the leaves people buy:
+  lamb's lettuce and romaine in moderation, Chinese cabbage, pak choi and kale
+  sparingly (brassicas; grassland tortoises need fibre), iceberg, spinach,
+  cabbage, broccoli and peppers never.
+
 ## 3.5.1
 
 **Česky**

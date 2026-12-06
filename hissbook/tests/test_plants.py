@@ -148,8 +148,22 @@ def test_the_feed_form_suggests_only_what_the_species_may_have(seeded_session: S
     assert "hibiscus_syriacus" in offered
     assert "ranunculus_spp" not in offered
     assert "lactuca_sativa_capitata" not in offered
-    # Rated for the dragon only, so not known for the tortoise.
-    assert "eruca_vesicaria_sativa" not in offered
+    # Rated for the dragon only: not known for the tortoise, and not poisonous,
+    # so it is offered rather than hidden from the keeper.
+    assert "eruca_vesicaria_sativa" in offered
+
+
+def test_a_leopard_tortoise_is_offered_lambs_lettuce_and_chinese_cabbage(
+    seeded_session: Session,
+) -> None:
+    leopard = _species(seeded_session, "stigmochelys_pardalis")
+    menu = diet.menu_for(seeded_session, leopard)
+
+    offered = {plant.code for plant in plants.for_feeding(seeded_session, leopard, menu.groups)}
+
+    assert "valerianella_locusta" in offered
+    assert "brassica_rapa_pekinensis" in offered
+    assert "spinacia_oleracea" not in offered
 
 
 def test_a_species_with_no_verdicts_is_offered_what_is_not_poisonous(
@@ -296,11 +310,13 @@ def test_a_verdict_the_keeper_adds_is_their_own(seeded_session: Session) -> None
     assert line is not None
     assert line.source is RecordSource.OWN
     assert line.note_i18n == {"en": "Invented for a test."}
-    # One verdict is enough to make the list closed: the skink is now offered
-    # only what it is rated for.
+    # One verdict does not close the list: the skink is still offered every
+    # plant that is not poisonous, and never one that is.
     menu = diet.menu_for(seeded_session, skink)
     offered = {plant.code for plant in plants.for_feeding(seeded_session, skink, menu.groups)}
-    assert offered == {"taraxacum_officinale"}
+    assert "taraxacum_officinale" in offered
+    assert "valerianella_locusta" in offered
+    assert "ranunculus_spp" not in offered
 
 
 def test_the_verdicts_form_refuses_what_it_cannot_store(seeded_session: Session) -> None:
