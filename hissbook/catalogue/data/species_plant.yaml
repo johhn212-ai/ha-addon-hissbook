@@ -392,6 +392,26 @@ centrochelys_sulcata:
   verdict: never
 - plant: persea_americana
   verdict: never
+- plant: valerianella_locusta
+  verdict: moderation
+- plant: lactuca_sativa_longifolia
+  verdict: moderation
+- plant: lactuca_sativa_capitata
+  verdict: never
+- plant: brassica_oleracea_sabellica
+  verdict: sparingly
+- plant: brassica_rapa_chinensis
+  verdict: sparingly
+- plant: brassica_rapa_pekinensis
+  verdict: sparingly
+- plant: spinacia_oleracea
+  verdict: never
+- plant: brassica_oleracea_capitata
+  verdict: never
+- plant: brassica_oleracea_italica
+  verdict: never
+- plant: capsicum_annuum
+  verdict: never
 stigmochelys_pardalis:
 - plant: taraxacum_officinale
   verdict: freely
@@ -512,6 +532,26 @@ stigmochelys_pardalis:
 - plant: allium_cepa
   verdict: never
 - plant: persea_americana
+  verdict: never
+- plant: valerianella_locusta
+  verdict: moderation
+- plant: lactuca_sativa_longifolia
+  verdict: moderation
+- plant: lactuca_sativa_capitata
+  verdict: never
+- plant: brassica_oleracea_sabellica
+  verdict: sparingly
+- plant: brassica_rapa_chinensis
+  verdict: sparingly
+- plant: brassica_rapa_pekinensis
+  verdict: sparingly
+- plant: spinacia_oleracea
+  verdict: never
+- plant: brassica_oleracea_capitata
+  verdict: never
+- plant: brassica_oleracea_italica
+  verdict: never
+- plant: capsicum_annuum
   verdict: never
 pogona_vitticeps:
 - plant: valerianella_locusta

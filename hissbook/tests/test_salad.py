@@ -304,3 +304,19 @@ def test_the_plants_of_the_last_bowls_come_first(seeded_session: Session) -> Non
 
     assert ordered[0].id == last
     assert len(ordered) == len(offered)
+
+
+def test_a_leopard_tortoise_takes_a_bowl_of_lambs_lettuce_and_chinese_cabbage(
+    seeded_session: Session,
+) -> None:
+    polnicek = _code_id(seeded_session, Plant, "valerianella_locusta")
+    cabbage = _code_id(seeded_session, Plant, "brassica_rapa_pekinensis")
+
+    prepared = diet.prepare_feed(
+        seeded_session,
+        _species(seeded_session, "stigmochelys_pardalis"),
+        {"plant_ids": [polnicek, cabbage], "dusted": ["calcium"]},
+    )
+
+    assert prepared["plant_ids"] == [polnicek, cabbage]
+    assert prepared["dusted"] == ["calcium"]
