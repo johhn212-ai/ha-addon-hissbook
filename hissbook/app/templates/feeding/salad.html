@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% import "partials/quick_log.html" as log %}
+
+{% block title %}{{ _("Salad for several animals") }} · HissBook{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ _("Salad for several animals") }}</h1>
+    <p class="muted">{{ _("One bowl shared between animals in different places: each gets a feed of its own.") }}</p>
+  </div>
+</div>
+
+{% if fed is not none %}
+<div class="inline-error ok" role="status">
+  <span>
+    {% trans count=fed|int %}Fed {{ count }} animal.{% pluralize %}Fed {{ count }} animals.{% endtrans %}
+    {% if skipped %}{{ _("Left out, the bowl has something their species should not eat: %(names)s", names=skipped|join(", ")) }}{% endif %}
+  </span>
+</div>
+{% elif nothing %}
+<div class="inline-error" role="alert"><span>{{ _("Tick at least one animal and one plant.") }}</span></div>
+{% elif failure %}
+<div class="inline-error" role="alert"><span>{{ log.reason(failure) }}</span></div>
+{% endif %}
+
+{% if groups %}
+<form class="stack salad-round" method="post" action="{{ path('salad_round_feed') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <h2>{{ _("Who got it") }}</h2>
+    {% for group in groups %}
+    <fieldset class="field ql-wide">
+      <legend>{{ species_groups_label(group.group) }}</legend>
+      <ul class="chips">
+        {% for eater in group.eaters %}
+        <li><label class="chip toggle"><input type="checkbox" name="animal_ids" value="{{ eater.animal.id }}"{% if not bowl.animal_ids or eater.animal.id in bowl.animal_ids %} checked{% endif %}> {{ eater.animal.name or eater.animal.uid }}{% if eater.enclosure %} <span class="muted">· {{ eater.enclosure.name }}</span>{% endif %}</label></li>
+        {% endfor %}
+      </ul>
+    </fieldset>
+    {% endfor %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ _("What went into the bowl") }}</h2>
+    {% if plants %}
+    <ul class="chips">
+      {% for plant in plants %}
+      <li><label class="chip toggle"><input type="checkbox" name="plant_ids" value="{{ plant.id }}"{% if plant.id in bowl.plant_ids %} checked{% endif %}> {{ local_text(plant.name_i18n) }}</label></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _("No plant in the catalogue fits these animals yet.") }}</p>
+    {% endif %}
+    <div class="ql-fields">
+      <label class="field">
+        <span>{{ _("Anything else") }}</span>
+        <input type="text" name="prey" maxlength="120">
+      </label>
+      <fieldset class="field ql-wide">
+        <legend>{{ _("Sprinkled with") }}</legend>
+        <ul class="chips">
+          {% for kind in supplement_kinds %}
+          <li><label class="chip toggle"><input type="checkbox" name="dusted" value="{{ kind.value }}"{% if kind.value in bowl.dusted %} checked{% endif %}> {{ supplement_kind_label(kind) }}</label></li>
+          {% endfor %}
+        </ul>
+      </fieldset>
+      <label class="field">
+        <span>{{ _("When, if not now") }}</span>
+        <input type="datetime-local" name="when">
+      </label>
+      <label class="field">
+        <span>{{ _("Taken") }}</span>
+        <select name="outcome">
+          <option value="taken">{{ _("by everyone") }}</option>
+          <option value="refused">{{ _("by nobody") }}</option>
+        </select>
+      </label>
+    </div>
+    <div class="taps">
+      <button class="tap fed" type="submit">{{ _("Record for everyone") }}</button>
+    </div>
+  </section>
+</form>
+{% else %}
+<div class="empty">
+  <p class="empty-title">{{ _("Nobody here eats plants") }}</p>
+  <p class="muted">{{ _("Tortoises, bearded dragons and other plant eaters show up here once they are added.") }}</p>
+</div>
+{% endif %}
+{% endblock %}

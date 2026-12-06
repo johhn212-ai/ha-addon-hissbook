@@ -46,6 +46,7 @@ from app.routers import places as places_router
 from app.routers import plants as plants_router
 from app.routers import rack_edit as rack_edit_router
 from app.routers import reminders as reminders_router
+from app.routers import salad as salad_router
 from app.routers import sales as sales_router
 from app.routers import shell as shell_router
 from app.routers import shop as shop_router
@@ -117,6 +118,7 @@ def create_app() -> FastAPI:
 
     register_error_handlers(application, templates)
     application.include_router(animals_router.router)
+    application.include_router(salad_router.router)
     application.include_router(health_router.router)
     application.include_router(wishlist_router.router)
     application.include_router(housing_wizard_router.router)

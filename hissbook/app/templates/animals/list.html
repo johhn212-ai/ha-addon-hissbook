@@ -9,6 +9,7 @@
     <p class="muted">{{ _("%(shown)s of %(total)s", shown=rows|length, total=total) }}</p>
   </div>
   <div class="actions">
+    <a class="button ghost" href="{{ path('salad_round') }}">{{ _("Salad for several") }}</a>
     <a class="button ghost" href="{{ path('labels_sheet') }}">{{ _("Labels") }}</a>
     <a class="button" href="{{ path('animals_new') }}">{{ _("Add animal") }}</a>
   </div>

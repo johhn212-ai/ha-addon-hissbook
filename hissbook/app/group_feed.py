@@ -15,6 +15,7 @@ a savepoint, so a refused one leaves nothing half-written behind.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import select
@@ -54,6 +55,7 @@ def feed_all(
     source: str | None = None,
     note: str | None = None,
     user: str | None = None,
+    now: datetime | None = None,
 ) -> GroupFeed:
     """Write the same feed for every animal that can take it.
 
@@ -73,7 +75,14 @@ def feed_all(
         nested = session.begin_nested()
         try:
             event = feeding.feed(
-                session, animal, species, dict(payload), source=source, note=note, user=user
+                session,
+                animal,
+                species,
+                dict(payload),
+                source=source,
+                note=note,
+                user=user,
+                now=now,
             )
         except EventError as error:
             nested.rollback()

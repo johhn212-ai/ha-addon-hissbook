@@ -31,7 +31,10 @@
   <section class="panel dash-feed" id="feed">
     <div class="panel-head">
       <h2>{{ _("To feed") }}</h2>
-      <a class="link" href="{{ path('animals_list') }}">{{ _("All animals") }}</a>
+      <span class="actions">
+        <a class="link" href="{{ path('salad_round') }}">{{ _("Salad for several") }}</a>
+        <a class="link" href="{{ path('animals_list') }}">{{ _("All animals") }}</a>
+      </span>
     </div>
     {% if fed %}
     <div class="inline-error ok round" role="status">

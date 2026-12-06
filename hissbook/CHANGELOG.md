@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- **Salad for several animals.** A new page (*Overview → To feed → Salad for several*, or *Animals → Salad for several*) feeds one bowl to animals in different places at once – the tortoises in one pen and the bearded dragons in a cabinet. Tick who got it (grouped by kind, with the place of each), tick the plants and what the bowl was sprinkled with, and tap once. Every animal gets a feed of its own, checked against its own species; one that should not eat something in the bowl is left out and named, and the rest are fed. The page starts at the last bowl and with the animals that had a salad in the past week ticked.
+
 ## 0.3.0
 
 - **Animals by kind.** The animal list is split into sections – snakes, lizards, tortoises, water turtles and so on – each with its count, and a row of chips at the top shows one kind in a tap. The species filter is grouped the same way.
