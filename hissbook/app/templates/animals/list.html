@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
 
 {% block title %}{{ _("Animals") }} · HissBook{% endblock %}
 
@@ -9,7 +10,7 @@
     <p class="muted">{{ _("%(shown)s of %(total)s", shown=rows|length, total=total) }}</p>
   </div>
   <div class="actions">
-    <a class="button ghost" href="{{ path('salad_round') }}">{{ _("Salad for several") }}</a>
+    <a class="button salad-cta" href="{{ path('salad_round') }}">{{ icon("food", 18) }}<span>{{ _("Salad round") }}</span></a>
     <a class="button ghost" href="{{ path('labels_sheet') }}">{{ _("Labels") }}</a>
     <a class="button" href="{{ path('animals_new') }}">{{ _("Add animal") }}</a>
   </div>

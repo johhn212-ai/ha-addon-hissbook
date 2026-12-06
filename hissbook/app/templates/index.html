@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
 {% import "partials/upkeep.html" as upkeep with context %}
 {% import "partials/quick_log.html" as log with context %}
 {% import "partials/dashboard.html" as board with context %}
@@ -32,7 +33,7 @@
     <div class="panel-head">
       <h2>{{ _("To feed") }}</h2>
       <span class="actions">
-        <a class="link" href="{{ path('salad_round') }}">{{ _("Salad for several") }}</a>
+        <a class="button small salad-cta" href="{{ path('salad_round') }}">{{ icon("food", 18) }}<span>{{ _("Salad round") }}</span></a>
         <a class="link" href="{{ path('animals_list') }}">{{ _("All animals") }}</a>
       </span>
     </div>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 12:21+0100\n"
+"POT-Creation-Date: 2026-12-06 14:40+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1804,6 +1804,9 @@ msgstr "Přehled"
 msgid "Animals"
 msgstr "Zvířata"
 
+msgid "Salad round"
+msgstr "Krmení salátem"
+
 msgid "Feeders"
 msgstr "Krmivo"
 
@@ -1896,9 +1899,6 @@ msgstr "Rychlé akce"
 
 msgid "To feed"
 msgstr "Ke krmení"
-
-msgid "Salad for several"
-msgstr "Salát pro víc zvířat"
 
 msgid "All animals"
 msgstr "Všechna zvířata"
@@ -7362,6 +7362,9 @@ msgstr "Částečně"
 msgid "Salad"
 msgstr "Rostlinná strava"
 
+msgid "Same bowl for more animals"
+msgstr "Stejnou misku dalším zvířatům"
+
 msgid "Last salad"
 msgstr "Naposledy rostlinná"
 
@@ -7744,6 +7747,9 @@ msgstr "Co je dnes na řadě a co je mimo rozsah"
 
 msgid "Every animal with its records"
 msgstr "Všechna zvířata s jejich záznamy"
+
+msgid "One bowl for several animals in different places"
+msgstr "Jedna miska pro víc zvířat v různých teráriích"
 
 msgid "Colonies and the stock of food animals"
 msgstr "Chovy a zásoba krmných zvířat"
