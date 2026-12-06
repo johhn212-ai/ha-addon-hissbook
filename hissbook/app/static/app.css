@@ -3196,3 +3196,15 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
 .group-chips .chip { text-decoration: none; }
 .animal-group + .animal-group { margin-top: 1.75rem; }
 .group-head { font-size: 1.05rem; margin: 0 0 0.75rem; display: flex; gap: 0.5rem; align-items: baseline; }
+
+/* The salad: the plants and the supplements take the whole width, and each
+   chip is big enough for a thumb - forty plants in a 0.75rem font are a list
+   nobody hits on the first try. */
+.ql-salad .ql-fields .ql-wide,
+.salad-round .ql-wide { grid-column: 1 / -1; }
+.ql-salad .chip.toggle,
+.salad-round .chip.toggle { font-size: 0.875rem; padding: 0.4rem 0.8rem; }
+.ql-salad .chips,
+.salad-round .chips { gap: 0.4rem; }
+.salad-round .panel + .panel { margin-top: 1rem; }
+.salad-group { margin-top: 0.75rem; }

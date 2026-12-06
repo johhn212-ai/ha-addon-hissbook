@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HissBook 0.3.0\n"
+"Project-Id-Version: HissBook 0.4.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 12:09+0100\n"
+"POT-Creation-Date: 2026-12-06 12:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1841,6 +1841,9 @@ msgid "Quick actions"
 msgstr ""
 
 msgid "To feed"
+msgstr ""
+
+msgid "Salad for several"
 msgstr ""
 
 msgid "All animals"
@@ -4994,6 +4997,62 @@ msgid ""
 "food. The stock above is counted from what you write down against them."
 msgstr ""
 
+msgid "Salad for several animals"
+msgstr ""
+
+msgid ""
+"One bowl shared between animals in different places: each gets a feed of "
+"its own."
+msgstr ""
+
+#, python-format
+msgid "Fed %(count)s animal."
+msgid_plural "Fed %(count)s animals."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Left out, the bowl has something their species should not eat: %(names)s"
+msgstr ""
+
+msgid "Tick at least one animal and one plant."
+msgstr ""
+
+msgid "Who got it"
+msgstr ""
+
+msgid "What went into the bowl"
+msgstr ""
+
+msgid "No plant in the catalogue fits these animals yet."
+msgstr ""
+
+msgid "Anything else"
+msgstr ""
+
+msgid "Sprinkled with"
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "by everyone"
+msgstr ""
+
+msgid "by nobody"
+msgstr ""
+
+msgid "Record for everyone"
+msgstr ""
+
+msgid "Nobody here eats plants"
+msgstr ""
+
+msgid ""
+"Tortoises, bearded dragons and other plant eaters show up here once they "
+"are added."
+msgstr ""
+
 msgid "What a pairing can produce, and how likely each outcome is."
 msgstr ""
 
@@ -6462,12 +6521,6 @@ msgid "The male"
 msgstr ""
 
 #, python-format
-msgid "Fed %(count)s animal."
-msgid_plural "Fed %(count)s animals."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-format
 msgid "%(count)s left out: the species does not eat that."
 msgid_plural "%(count)s left out: their species does not eat that."
 msgstr[0] ""
@@ -6500,19 +6553,7 @@ msgstr ""
 msgid "Insects dusted with"
 msgstr ""
 
-msgid "Taken"
-msgstr ""
-
-msgid "by everyone"
-msgstr ""
-
 msgid "left in, confirm later"
-msgstr ""
-
-msgid "by nobody"
-msgstr ""
-
-msgid "Record for everyone"
 msgstr ""
 
 msgid "A quarantine is already running."
@@ -6868,15 +6909,6 @@ msgid "Salad"
 msgstr ""
 
 msgid "Last salad"
-msgstr ""
-
-msgid "What went into the bowl"
-msgstr ""
-
-msgid "Anything else"
-msgstr ""
-
-msgid "Sprinkled with"
 msgstr ""
 
 msgid "Price paid"

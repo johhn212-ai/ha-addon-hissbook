@@ -391,6 +391,9 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
     choices = feeding.offered(session, menu) if menu is not None else []
     preset = feeding.preset(session, animal.id, menu, choices) if menu is not None else None
     meal = feeding.last_meal(session, animal.id)
+    salad = (
+        feeding.salad_preset(session, animal.id) if menu is not None and menu.eats_plants else None
+    )
     meal_day = feed_history.last_feed_day(session, animal.id)
     named = [
         *recent,
@@ -403,16 +406,15 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "menu": menu,
         "offered": choices,
         "preset": preset,
-        "salad": (
-            feeding.salad_preset(session, animal.id)
-            if menu is not None and menu.eats_plants
-            else None
-        ),
+        "salad": salad,
         "last_meal": meal,
         "meal_day": meal_day,
         "last_length": latest(session, animal.id, EventType.LENGTH),
         "plants": (
-            plants.for_feeding(session, species, menu.groups)
+            plants.recent_first(
+                plants.for_feeding(session, species, menu.groups),
+                salad.recent_ids if salad else [],
+            )
             if species is not None and menu is not None
             else []
         ),

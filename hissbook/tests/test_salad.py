@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import diet, feeding
+from app import plants as plants_module
 from app.db import session_scope
 from app.enums import EventType
 from app.events import EventError, validate_payload
@@ -208,3 +209,98 @@ def test_the_animal_list_is_split_by_kind(build_client: ClientFactory) -> None:
     assert "Suchozemské želvy" in everyone.text
     assert "PV-0001" in lizards.text
     assert "PR-0001" not in lizards.text
+
+
+def _dragon_and_tortoise(session: Session) -> tuple[int, int]:
+    dragon = Animal(uid="PV-0001", species_id=_code_id(session, Species, "pogona_vitticeps"))
+    tortoise = Animal(uid="TH-0001", species_id=_code_id(session, Species, "testudo_hermanni"))
+    snake = Animal(uid="PR-0001", species_id=_code_id(session, Species, "python_regius"))
+    session.add_all([dragon, tortoise, snake])
+    session.flush()
+    return dragon.id, tortoise.id
+
+
+def test_the_salad_round_lists_only_the_plant_eaters(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        with session_scope() as session:
+            _dragon_and_tortoise(session)
+        page = client.get("/feeding/salad")
+
+    assert page.status_code == HTTPStatus.OK
+    assert "PV-0001" in page.text
+    assert "TH-0001" in page.text
+    assert "PR-0001" not in page.text
+    assert "Lamb&#39;s lettuce" in page.text or "Lamb's lettuce" in page.text
+
+
+def test_one_bowl_feeds_a_tortoise_and_a_dragon(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        with session_scope() as session:
+            dragon, tortoise = _dragon_and_tortoise(session)
+            polnicek = _code_id(session, Plant, "valerianella_locusta")
+            dandelion = _code_id(session, Plant, "taraxacum_officinale")
+        response = _post(
+            client,
+            "/feeding/salad",
+            {
+                "animal_ids": [str(dragon), str(tortoise)],
+                "plant_ids": [str(polnicek), str(dandelion)],
+                "dusted": ["calcium"],
+                "outcome": "taken",
+            },
+        )
+        again = client.get("/feeding/salad")
+
+    assert response.status_code == HTTPStatus.SEE_OTHER
+    assert "fed=2" in response.headers["location"]
+    with session_scope() as session:
+        feeds = list(session.scalars(select(Event).where(Event.type == EventType.FEED)))
+        assert {event.animal_id for event in feeds} == {dragon, tortoise}
+        for event in feeds:
+            assert event.payload["plant_ids"] == [polnicek, dandelion]
+            assert event.payload["dusted"] == ["calcium"]
+    assert f'name="plant_ids" value="{polnicek}" checked' in again.text
+
+
+def test_an_animal_that_must_not_eat_the_bowl_is_left_out_and_named(
+    build_client: ClientFactory,
+) -> None:
+    with build_client(env=ENGLISH) as client:
+        with session_scope() as session:
+            _, tortoise = _dragon_and_tortoise(session)
+            snake = session.scalar(select(Animal).where(Animal.uid == "PR-0001"))
+            assert snake is not None
+            snake_id = snake.id
+            polnicek = _code_id(session, Plant, "valerianella_locusta")
+        response = _post(
+            client,
+            "/feeding/salad",
+            {"animal_ids": [str(tortoise), str(snake_id)], "plant_ids": [str(polnicek)]},
+        )
+
+    assert "fed=1" in response.headers["location"]
+    assert "PR-0001" in response.headers["location"]
+
+
+def test_a_round_without_a_plant_writes_nothing(build_client: ClientFactory) -> None:
+    with build_client(env=ENGLISH) as client:
+        with session_scope() as session:
+            dragon, _ = _dragon_and_tortoise(session)
+        response = _post(client, "/feeding/salad", {"animal_ids": [str(dragon)]})
+
+    assert "nothing=1" in response.headers["location"]
+    with session_scope() as session:
+        assert session.scalar(select(Event).where(Event.type == EventType.FEED)) is None
+
+
+def test_the_plants_of_the_last_bowls_come_first(seeded_session: Session) -> None:
+    species = _species(seeded_session, "pogona_vitticeps")
+    offered = plants_module.for_feeding(
+        seeded_session, species, diet.menu_for(seeded_session, species).groups
+    )
+    last = offered[-1].id
+
+    ordered = plants_module.recent_first(offered, [last])
+
+    assert ordered[0].id == last
+    assert len(ordered) == len(offered)

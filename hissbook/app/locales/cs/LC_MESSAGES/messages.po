@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 12:09+0100\n"
+"POT-Creation-Date: 2026-12-06 12:21+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -1896,6 +1896,9 @@ msgstr "Rychlé akce"
 
 msgid "To feed"
 msgstr "Ke krmení"
+
+msgid "Salad for several"
+msgstr "Salát pro víc zvířat"
 
 msgid "All animals"
 msgstr "Všechna zvířata"
@@ -5324,6 +5327,65 @@ msgstr ""
 "Kolonie je jedna chovná skupina, jeden odchovný box nebo jeden box "
 "nakoupeného krmiva. Zásoba nad tím se počítá z toho, co k nim zapíšeš."
 
+msgid "Salad for several animals"
+msgstr "Salát pro víc zvířat najednou"
+
+msgid ""
+"One bowl shared between animals in different places: each gets a feed of "
+"its own."
+msgstr ""
+"Jedna miska pro zvířata v různých teráriích: každé dostane vlastní záznam"
+" krmení."
+
+#, python-format
+msgid "Fed %(count)s animal."
+msgid_plural "Fed %(count)s animals."
+msgstr[0] "Nakrmeno %(count)s zvíře."
+msgstr[1] "Nakrmena %(count)s zvířata."
+msgstr[2] "Nakrmeno %(count)s zvířat."
+
+#, python-format
+msgid "Left out, the bowl has something their species should not eat: %(names)s"
+msgstr "Vynecháno, v misce je něco, co jejich druh jíst nemá: %(names)s"
+
+msgid "Tick at least one animal and one plant."
+msgstr "Zaškrtni aspoň jedno zvíře a jednu rostlinu."
+
+msgid "Who got it"
+msgstr "Kdo dostal"
+
+msgid "What went into the bowl"
+msgstr "Co bylo v misce"
+
+msgid "No plant in the catalogue fits these animals yet."
+msgstr "Pro tato zvířata zatím v katalogu žádná rostlina není."
+
+msgid "Anything else"
+msgstr "Ještě něco dalšího"
+
+msgid "Sprinkled with"
+msgstr "Posypáno"
+
+msgid "Taken"
+msgstr "Sežráno"
+
+msgid "by everyone"
+msgstr "všemi"
+
+msgid "by nobody"
+msgstr "nikým"
+
+msgid "Record for everyone"
+msgstr "Zapsat všem"
+
+msgid "Nobody here eats plants"
+msgstr "Nikdo tu nejí rostlinnou stravu"
+
+msgid ""
+"Tortoises, bearded dragons and other plant eaters show up here once they "
+"are added."
+msgstr "Želvy, agamy a další býložravci se tu objeví, jakmile je přidáš."
+
 msgid "What a pairing can produce, and how likely each outcome is."
 msgstr "Co může z krytí vzejít a s jakou pravděpodobností."
 
@@ -6895,13 +6957,6 @@ msgid "The male"
 msgstr "Samec"
 
 #, python-format
-msgid "Fed %(count)s animal."
-msgid_plural "Fed %(count)s animals."
-msgstr[0] "Nakrmeno %(count)s zvíře."
-msgstr[1] "Nakrmena %(count)s zvířata."
-msgstr[2] "Nakrmeno %(count)s zvířat."
-
-#, python-format
 msgid "%(count)s left out: the species does not eat that."
 msgid_plural "%(count)s left out: their species does not eat that."
 msgstr[0] "%(count)s vynecháno: tenhle druh to nežere."
@@ -6936,20 +6991,8 @@ msgstr "Počet pro každé"
 msgid "Insects dusted with"
 msgstr "Poprášení hmyzu"
 
-msgid "Taken"
-msgstr "Sežráno"
-
-msgid "by everyone"
-msgstr "všemi"
-
 msgid "left in, confirm later"
 msgstr "nechat v boxu, potvrdit později"
-
-msgid "by nobody"
-msgstr "nikým"
-
-msgid "Record for everyone"
-msgstr "Zapsat všem"
 
 msgid "A quarantine is already running."
 msgstr "Karanténa už běží."
@@ -7321,15 +7364,6 @@ msgstr "Rostlinná strava"
 
 msgid "Last salad"
 msgstr "Naposledy rostlinná"
-
-msgid "What went into the bowl"
-msgstr "Co bylo v misce"
-
-msgid "Anything else"
-msgstr "Ještě něco dalšího"
-
-msgid "Sprinkled with"
-msgstr "Posypáno"
 
 msgid "Price paid"
 msgstr "Zaplacená cena"
@@ -8661,3 +8695,4 @@ msgstr "Pro plán %(title)s"
 
 msgid "Pictures are added on the offer once it is saved."
 msgstr "Fotky přidáš na kartě nabídky, až ji uložíš."
+
