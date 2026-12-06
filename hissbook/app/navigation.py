@@ -14,6 +14,7 @@ from typing import Final
 
 OVERVIEW: Final[str] = "overview"
 ANIMALS: Final[str] = "animals"
+SALAD: Final[str] = "salad"
 FEEDERS: Final[str] = "feeders"
 REMINDERS: Final[str] = "reminders"
 UPKEEP: Final[str] = "upkeep"
@@ -36,7 +37,7 @@ _BY_FIRST_PART: Final[dict[str, str]] = {
     "animals": ANIMALS,
     "labels": ANIMALS,
     "scan": ANIMALS,
-    "feeding": ANIMALS,
+    "feeding": SALAD,
     "feeders": FEEDERS,
     "reminders": REMINDERS,
     "upkeep": UPKEEP,

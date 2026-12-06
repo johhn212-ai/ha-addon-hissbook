@@ -3,6 +3,7 @@
 ## 0.4.2
 
 - **A tick you can see.** In the salad forms and on *Salad for several animals* every chip – animal, plant, supplement – shows its checkbox: an outlined chip with an empty box is not ticked, a filled chip with a ticked box is. The place under a ticked animal is readable again.
+- **The salad round is in plain sight**: *Salad round* in the side menu right under *Animals*, in *More* and *New entry* on a phone, as a filled button in *To feed* on the overview and on the animal list, and as *Same bowl for more animals* in an animal's salad form.
 
 ## 0.4.1
 

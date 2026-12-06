@@ -3243,3 +3243,8 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
   opacity: 1;
 }
 .salad-round .chip.toggle:has(input:checked) .muted { color: inherit; opacity: 0.75; }
+
+/* The salad round is a daily job, not a footnote: a filled button with the bowl. */
+.salad-cta { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--jade); color: var(--bg); border-color: var(--jade); font-weight: 700; }
+.salad-cta:hover { filter: brightness(1.08); }
+.dash-feed .panel-head .actions { display: inline-flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }

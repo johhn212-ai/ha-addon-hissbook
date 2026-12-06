@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.4.2\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 14:33+0100\n"
+"POT-Creation-Date: 2026-12-06 14:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1752,6 +1752,9 @@ msgstr ""
 msgid "Animals"
 msgstr ""
 
+msgid "Salad round"
+msgstr ""
+
 msgid "Feeders"
 msgstr ""
 
@@ -1841,9 +1844,6 @@ msgid "Quick actions"
 msgstr ""
 
 msgid "To feed"
-msgstr ""
-
-msgid "Salad for several"
 msgstr ""
 
 msgid "All animals"
@@ -6908,6 +6908,9 @@ msgstr ""
 msgid "Salad"
 msgstr ""
 
+msgid "Same bowl for more animals"
+msgstr ""
+
 msgid "Last salad"
 msgstr ""
 
@@ -7269,6 +7272,9 @@ msgid "What is due today and what is out of range"
 msgstr ""
 
 msgid "Every animal with its records"
+msgstr ""
+
+msgid "One bowl for several animals in different places"
 msgstr ""
 
 msgid "Colonies and the stock of food animals"

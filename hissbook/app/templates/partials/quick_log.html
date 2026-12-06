@@ -397,6 +397,7 @@
   {% if menu.plant_default %}<input type="hidden" name="food_group" value="{{ menu.plant_default.value }}">{% endif %}
   <div class="ql-head">
     <h3>{% if both %}{{ _("Salad") }}{% else %}{{ _("Feeding") }}{% endif %}</h3>
+    <a class="link" href="{{ path('salad_round') }}">{{ _("Same bowl for more animals") }}</a>
     {% if salad and salad.last %}
     <p class="muted ql-last">{{ _("Last salad") }} {{ format_datetime(salad.last.ts, 'short') }}</p>
     {% endif %}

@@ -131,8 +131,18 @@ def test_more_leads_to_every_part_and_each_one_opens(build_client: ClientFactory
         opened = {address: client.get(address).status_code for address in tiles}
 
     assert page.status_code == HTTPStatus.OK
-    assert len(tiles) == 23
-    parts = ("/", "/animals", "/feeders", "/housing", "/catalogue", "/costs", "/data", "/look")
+    assert len(tiles) == 24
+    parts = (
+        "/",
+        "/animals",
+        "/feeding/salad",
+        "/feeders",
+        "/housing",
+        "/catalogue",
+        "/costs",
+        "/data",
+        "/look",
+    )
     for address in parts:
         assert address in tiles
     assert all(status == HTTPStatus.OK for status in opened.values()), opened
@@ -146,7 +156,7 @@ def test_new_entry_leads_to_forms_that_open(build_client: ClientFactory) -> None
 
     assert page.status_code == HTTPStatus.OK
     assert "New animal" in page.text
-    assert len(tiles) == 8
+    assert len(tiles) == 9
     assert all(response.status_code == HTTPStatus.OK for response in opened.values())
     # A link to a form further down a page lands on it.
     for address, response in opened.items():
