@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.4.2\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 14:40+0100\n"
+"POT-Creation-Date: 2026-12-12 13:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6554,6 +6554,156 @@ msgid "Insects dusted with"
 msgstr ""
 
 msgid "left in, confirm later"
+msgstr ""
+
+msgid "Growing well"
+msgstr ""
+
+msgid "Worth a look"
+msgstr ""
+
+msgid "Needs attention"
+msgstr ""
+
+msgid "Not enough to judge"
+msgstr ""
+
+#, python-format
+msgid "%(grams)s g is within the usual %(low)s–%(high)s g for its age."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(grams)s g is under the usual %(low)s–%(high)s g for its age. Watch that"
+" it keeps gaining."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(grams)s g is well under the usual %(low)s–%(high)s g for its age. Check"
+" heat, UVB and how much it eats; if it does not catch up, see a vet."
+msgstr ""
+
+#, python-format
+msgid ""
+"%(grams)s g is over the usual %(low)s–%(high)s g for its age. Fine for a "
+"lively feeder, but watch the fat pads and the share of insects."
+msgstr ""
+
+#, python-format
+msgid ""
+"Gaining %(gain)s g a week lately; the usual at this age is "
+"%(slow)s–%(fast)s g."
+msgstr ""
+
+#, python-format
+msgid "Gaining %(gain)s g a week lately."
+msgstr ""
+
+#, python-format
+msgid ""
+"Gaining only %(gain)s g a week lately; the usual at this age is "
+"%(slow)s–%(fast)s g."
+msgstr ""
+
+#, python-format
+msgid ""
+"Gaining %(gain)s g a week lately, faster than the usual %(slow)s–%(fast)s"
+" g. Not a problem by itself; keep the diet varied."
+msgstr ""
+
+#, python-format
+msgid ""
+"No gain for %(count)s day. A week or two is an ordinary pause, most of "
+"all around a shed; longer, check heat, UVB, appetite and stool."
+msgid_plural ""
+"No gain for %(count)s days. A week or two is an ordinary pause, most of "
+"all around a shed; longer, check heat, UVB, appetite and stool."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"Down %(grams)s g (%(pct)s %%) from its recent weight. Expected during "
+"brumation; outside it, find out why."
+msgstr ""
+
+#, python-format
+msgid ""
+"Down %(grams)s g (%(pct)s %%) from its recent weight. A growing animal "
+"should not lose: check heat, appetite and stool, and see a vet if it goes"
+" on."
+msgstr ""
+
+msgid "Grown; its weight is holding."
+msgstr ""
+
+#, python-format
+msgid ""
+"Total length %(mm)s mm is under the usual %(low)s–%(high)s mm for its age"
+" (a missing tail tip counts too)."
+msgstr ""
+
+#, python-format
+msgid "Total length %(mm)s mm is over the usual %(low)s–%(high)s mm for its age."
+msgstr ""
+
+msgid "No hatch date, so only gain and loss are judged, not the size for its age."
+msgstr ""
+
+msgid ""
+"The hatch date is known only to the year, so the size for its age is not "
+"judged."
+msgstr ""
+
+msgid "Weigh it at least twice, a week or more apart, to see the trend."
+msgstr ""
+
+msgid "Growth"
+msgstr ""
+
+#, python-format
+msgid "%(months)s months"
+msgstr ""
+
+msgid "wk"
+msgstr ""
+
+msgid "Growth against the usual"
+msgstr ""
+
+#, python-format
+msgid "Weight of %(name)s by age against the usual band"
+msgstr ""
+
+msgid "Usual weight for the age"
+msgstr ""
+
+#, python-format
+msgid "week %(week)s"
+msgstr ""
+
+#, python-format
+msgid "wk %(week)s"
+msgstr ""
+
+msgid ""
+"The shaded band is the usual weight by age in weeks; the line is this "
+"animal."
+msgstr ""
+
+msgid ""
+"Weigh on the same day each week, in the morning before the first feed. "
+"Young animals grow in spurts, so one week without gain means nothing; two"
+" to three weeks of no gain or a loss do."
+msgstr ""
+
+msgid "Where the band comes from"
+msgstr ""
+
+msgid ""
+"Keepers' growth tables, not measured percentiles: no published study "
+"gives weekly figures for captive animals. A guide, not a diagnosis."
 msgstr ""
 
 msgid "A quarantine is already running."

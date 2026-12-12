@@ -1,0 +1,63 @@
+# How big a young animal of a species usually is at a given age, so the card
+# can say whether one is growing as it should.
+#
+# One curve per species and measure:
+#   weight        grams
+#   total_length  millimetres, snout to tail tip
+# `points` are [age in weeks, low, high]. Between two points the band is drawn
+# as a straight line, and the slope of each edge is the weekly gain expected at
+# that age, so the band and the expected gain can never disagree. Past the last
+# point the band stays where the last point leaves it.
+# `adult_from_weeks` is the age after which the animal is judged only for
+# losing weight, not for how fast it grows.
+#
+# These are keepers' growth tables, not measured percentiles: no published
+# study gives weekly figures for captive animals. A band holds the spread the
+# tables agree on, widened where they disagree, and every point is read in at
+# least two of the sources listed with the curve. Young animals grow in spurts,
+# most of all around a shed, so a single week tells nothing; the card judges
+# the trend over weeks.
+
+pogona_vitticeps:
+- measure: weight
+  adult_from_weeks: 78
+  points:
+  - [0, 3, 5]
+  - [4, 10, 25]
+  - [8, 25, 55]
+  - [13, 40, 105]
+  - [17, 60, 145]
+  - [26, 150, 280]
+  - [52, 300, 520]
+  - [78, 300, 550]
+  sources:
+  - title: Reptile.guide - How big do bearded dragons get
+    url: https://reptile.guide/how-big-bearded-dragons-get/
+  - title: More Reptiles - How big do bearded dragons get? Size chart by age
+    url: https://www.morereptiles.com/how-big-do-bearded-dragons-get/
+  - title: Hepper - How fast do bearded dragons grow?
+    url: https://www.hepper.com/how-fast-do-bearded-dragons-grow/
+  - title: PangoVet - How fast do bearded dragons grow?
+    url: https://petcorner.pangovet.com/pet-health-wellness/bearded-dragons/how-fast-do-bearded-dragons-grow
+  - title: Everything Reptiles - How big do bearded dragons get
+    url: https://www.everythingreptiles.com/how-big-do-bearded-dragons-get/
+- measure: total_length
+  adult_from_weeks: 78
+  points:
+  - [0, 75, 100]
+  - [4, 110, 160]
+  - [8, 150, 220]
+  - [13, 200, 280]
+  - [17, 230, 310]
+  - [26, 290, 410]
+  - [52, 380, 560]
+  - [78, 400, 600]
+  sources:
+  - title: Animal Diversity Web (University of Michigan) - Pogona
+    url: https://animaldiversity.org/accounts/Pogona/
+  - title: Reptile.guide - How big do bearded dragons get
+    url: https://reptile.guide/how-big-bearded-dragons-get/
+  - title: More Reptiles - How big do bearded dragons get? Size chart by age
+    url: https://www.morereptiles.com/how-big-do-bearded-dragons-get/
+  - title: Hepper - How fast do bearded dragons grow?
+    url: https://www.hepper.com/how-fast-do-bearded-dragons-grow/

@@ -1,5 +1,23 @@
 # Changelog of the catalogue
 
+## 3.7.0
+
+**Česky**
+
+- Nový soubor `growth_references.yaml`: pásmo běžné hmotnosti a celkové délky
+  podle věku v týdnech. Zatím pro agamu vousatou (hmotnost 3–5 g při líhnutí,
+  150–280 g v půl roce, 300–520 g v roce; délka 75–100 mm při líhnutí,
+  380–560 mm v roce). Jde o chovatelské tabulky, ne o změřené percentily;
+  každý bod je ve dvou zdrojích uvedených u křivky.
+
+**English**
+
+- New file `growth_references.yaml`: the usual weight and total length by age
+  in weeks. Bearded dragon first (3-5 g at hatching, 150-280 g at six months,
+  300-520 g at a year; 75-100 mm at hatching, 380-560 mm at a year). These are
+  keepers' growth tables, not measured percentiles; every point is in two of
+  the sources listed with the curve.
+
 ## 3.6.0
 
 **Česky**

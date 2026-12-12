@@ -1,0 +1,95 @@
+{# Whether a young animal grows as its species usually does: a fact on the card
+   and a panel with the band on the weight history. `growth` is an
+   app.growth.Assessment; nothing is drawn without one. #}
+
+{% macro verdict_label(growth) %}
+{%- if growth.verdict.key == 'good' %}{{ _("Growing well") }}
+{%- elif growth.verdict.key == 'watch' %}{{ _("Worth a look") }}
+{%- elif growth.verdict.key == 'concern' %}{{ _("Needs attention") }}
+{%- else %}{{ _("Not enough to judge") }}{% endif -%}
+{% endmacro %}
+
+{% macro finding_text(growth, finding) %}
+{%- if finding == 'in_band' %}{{ _("%(grams)s g is within the usual %(low)s–%(high)s g for its age.", grams=format_decimal(growth.grams), low=format_decimal(growth.band[0]), high=format_decimal(growth.band[1])) }}
+{%- elif finding == 'below_band' %}{{ _("%(grams)s g is under the usual %(low)s–%(high)s g for its age. Watch that it keeps gaining.", grams=format_decimal(growth.grams), low=format_decimal(growth.band[0]), high=format_decimal(growth.band[1])) }}
+{%- elif finding == 'far_below_band' %}{{ _("%(grams)s g is well under the usual %(low)s–%(high)s g for its age. Check heat, UVB and how much it eats; if it does not catch up, see a vet.", grams=format_decimal(growth.grams), low=format_decimal(growth.band[0]), high=format_decimal(growth.band[1])) }}
+{%- elif finding == 'above_band' %}{{ _("%(grams)s g is over the usual %(low)s–%(high)s g for its age. Fine for a lively feeder, but watch the fat pads and the share of insects.", grams=format_decimal(growth.grams), low=format_decimal(growth.band[0]), high=format_decimal(growth.band[1])) }}
+{%- elif finding == 'gaining' %}{% if growth.expected_gain %}{{ _("Gaining %(gain)s g a week lately; the usual at this age is %(slow)s–%(fast)s g.", gain=format_decimal(growth.weekly_gain|round(1)), slow=format_decimal(growth.expected_gain[0]|round(1)), fast=format_decimal(growth.expected_gain[1]|round(1))) }}{% else %}{{ _("Gaining %(gain)s g a week lately.", gain=format_decimal(growth.weekly_gain|round(1))) }}{% endif %}
+{%- elif finding == 'slow' %}{{ _("Gaining only %(gain)s g a week lately; the usual at this age is %(slow)s–%(fast)s g.", gain=format_decimal(growth.weekly_gain|round(1)), slow=format_decimal(growth.expected_gain[0]|round(1)), fast=format_decimal(growth.expected_gain[1]|round(1))) }}
+{%- elif finding == 'fast' %}{{ _("Gaining %(gain)s g a week lately, faster than the usual %(slow)s–%(fast)s g. Not a problem by itself; keep the diet varied.", gain=format_decimal(growth.weekly_gain|round(1)), slow=format_decimal(growth.expected_gain[0]|round(1)), fast=format_decimal(growth.expected_gain[1]|round(1))) }}
+{%- elif finding == 'stalled' %}{% trans count=growth.stalled_days %}No gain for {{ count }} day. A week or two is an ordinary pause, most of all around a shed; longer, check heat, UVB, appetite and stool.{% pluralize %}No gain for {{ count }} days. A week or two is an ordinary pause, most of all around a shed; longer, check heat, UVB, appetite and stool.{% endtrans %}
+{%- elif finding == 'losing' %}{% if growth.adult %}{{ _("Down %(grams)s g (%(pct)s %%) from its recent weight. Expected during brumation; outside it, find out why.", grams=format_decimal(growth.loss_g), pct=format_decimal(growth.loss_pct|round(0)|int)) }}{% else %}{{ _("Down %(grams)s g (%(pct)s %%) from its recent weight. A growing animal should not lose: check heat, appetite and stool, and see a vet if it goes on.", grams=format_decimal(growth.loss_g), pct=format_decimal(growth.loss_pct|round(0)|int)) }}{% endif %}
+{%- elif finding == 'adult_steady' %}{{ _("Grown; its weight is holding.") }}
+{%- elif finding == 'length_below' %}{{ _("Total length %(mm)s mm is under the usual %(low)s–%(high)s mm for its age (a missing tail tip counts too).", mm=format_decimal(growth.length_mm), low=format_decimal(growth.length_band[0]), high=format_decimal(growth.length_band[1])) }}
+{%- elif finding == 'length_above' %}{{ _("Total length %(mm)s mm is over the usual %(low)s–%(high)s mm for its age.", mm=format_decimal(growth.length_mm), low=format_decimal(growth.length_band[0]), high=format_decimal(growth.length_band[1])) }}
+{%- elif finding == 'no_age' %}{{ _("No hatch date, so only gain and loss are judged, not the size for its age.") }}
+{%- elif finding == 'age_imprecise' %}{{ _("The hatch date is known only to the year, so the size for its age is not judged.") }}
+{%- elif finding == 'few_weighings' %}{{ _("Weigh it at least twice, a week or more apart, to see the trend.") }}
+{%- endif -%}
+{% endmacro %}
+
+{# The fact on the animal card, beside the weight. #}
+{% macro fact(growth, animal) %}
+{% if growth %}
+<div class="fact growth-fact growth-{{ growth.verdict.key }}{% if growth.verdict.key == 'concern' %} fact-late{% endif %}">
+  <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=weight#growth">{{ _("Growth") }}</a></dt>
+  <dd>{{ verdict_label(growth) }}</dd>
+  <dd class="fact-note">
+    {%- if growth.age_months is not none %}{{ _("%(months)s months", months=format_decimal(growth.age_months|round(1))) }}{% endif %}
+    {%- if growth.band %} · {{ format_decimal(growth.band[0]) }}–{{ format_decimal(growth.band[1]) }} g{% endif %}
+    {%- if growth.weekly_gain is not none %} · {% if growth.weekly_gain >= 0 %}+{% else %}−{% endif %}{{ format_decimal(growth.weekly_gain|abs|round(1)) }} g/{{ _("wk") }}{% endif -%}
+  </dd>
+</div>
+{% endif %}
+{% endmacro %}
+
+{# The panel on the weight history. #}
+{% macro panel(growth, animal) %}
+{% if growth %}
+<section class="panel" id="growth">
+  <div class="panel-head">
+    <h2>{{ _("Growth against the usual") }}</h2>
+    <span class="growth-badge growth-{{ growth.verdict.key }}">{{ verdict_label(growth) }}</span>
+  </div>
+  <ul class="growth-findings">
+    {% for finding in growth.findings %}
+    <li class="growth-finding finding-{{ finding }}">{{ finding_text(growth, finding) }}</li>
+    {% endfor %}
+  </ul>
+  {% if growth.chart %}
+  {% set chart = growth.chart %}
+  <svg class="chart growth-chart" viewBox="{{ chart.view_box }}" role="img" preserveAspectRatio="none"
+       aria-label="{{ _('Weight of %(name)s by age against the usual band', name=animal.name or animal.uid) }}">
+    {% for tick in chart.y_ticks %}
+    <line class="c-grid" x1="64" y1="{{ tick.position }}" x2="704" y2="{{ tick.position }}"></line>
+    <text class="c-tick" x="56" y="{{ tick.position + 6 }}">{{ tick.value }}</text>
+    {% endfor %}
+    <path class="g-band" d="{{ chart.band }}"><title>{{ _("Usual weight for the age") }}</title></path>
+    <path class="g-median" d="{{ chart.median }}"></path>
+    {% if chart.path %}<path class="c-line" d="{{ chart.path }}"></path>{% endif %}
+    {% for point in chart.points %}
+    <circle class="c-point" cx="{{ point.x }}" cy="{{ point.y }}" r="7">
+      <title>{{ format_date(point.at.date(), 'medium') }} · {{ _("week %(week)s", week=point.weeks|round(0)|int) }} · {{ point.grams }} g</title>
+    </circle>
+    {% endfor %}
+    {% for tick in chart.x_ticks %}
+    <text class="c-date g-week" x="{{ tick.position }}" y="252">{{ _("wk %(week)s", week=tick.value) }}</text>
+    {% endfor %}
+  </svg>
+  <p class="muted">{{ _("The shaded band is the usual weight by age in weeks; the line is this animal.") }}</p>
+  {% endif %}
+  <p class="muted">{{ _("Weigh on the same day each week, in the morning before the first feed. Young animals grow in spurts, so one week without gain means nothing; two to three weeks of no gain or a loss do.") }}</p>
+  {% if growth.sources %}
+  <details class="growth-sources">
+    <summary>{{ _("Where the band comes from") }}</summary>
+    <p class="muted">{{ _("Keepers' growth tables, not measured percentiles: no published study gives weekly figures for captive animals. A guide, not a diagnosis.") }}</p>
+    <ul>
+      {% for source in growth.sources %}
+      <li><a class="link" href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 14:40+0100\n"
+"POT-Creation-Date: 2026-12-12 13:57+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -6993,6 +6993,193 @@ msgstr "Poprášení hmyzu"
 
 msgid "left in, confirm later"
 msgstr "nechat v boxu, potvrdit později"
+
+msgid "Growing well"
+msgstr "Prospívá"
+
+msgid "Worth a look"
+msgstr "Stojí za pohled"
+
+msgid "Needs attention"
+msgstr "Vyžaduje pozornost"
+
+msgid "Not enough to judge"
+msgstr "Zatím nelze posoudit"
+
+#, python-format
+msgid "%(grams)s g is within the usual %(low)s–%(high)s g for its age."
+msgstr "%(grams)s g je v běžném rozmezí %(low)s–%(high)s g pro tento věk."
+
+#, python-format
+msgid ""
+"%(grams)s g is under the usual %(low)s–%(high)s g for its age. Watch that"
+" it keeps gaining."
+msgstr ""
+"%(grams)s g je pod běžným rozmezím %(low)s–%(high)s g pro tento věk. "
+"Hlídej, aby dál přibíral."
+
+#, python-format
+msgid ""
+"%(grams)s g is well under the usual %(low)s–%(high)s g for its age. Check"
+" heat, UVB and how much it eats; if it does not catch up, see a vet."
+msgstr ""
+"%(grams)s g je hluboko pod běžným rozmezím %(low)s–%(high)s g pro tento "
+"věk. Zkontroluj teplotu, UVB a kolik žere; pokud to nedožene, k "
+"veterináři."
+
+#, python-format
+msgid ""
+"%(grams)s g is over the usual %(low)s–%(high)s g for its age. Fine for a "
+"lively feeder, but watch the fat pads and the share of insects."
+msgstr ""
+"%(grams)s g je nad běžným rozmezím %(low)s–%(high)s g pro tento věk. U "
+"dobrého žrouta v pořádku, ale hlídej tukové polštáře a podíl hmyzu."
+
+#, python-format
+msgid ""
+"Gaining %(gain)s g a week lately; the usual at this age is "
+"%(slow)s–%(fast)s g."
+msgstr ""
+"Poslední týdny přibírá %(gain)s g týdně; v tomto věku je běžné "
+"%(slow)s–%(fast)s g."
+
+#, python-format
+msgid "Gaining %(gain)s g a week lately."
+msgstr "Poslední týdny přibírá %(gain)s g týdně."
+
+#, python-format
+msgid ""
+"Gaining only %(gain)s g a week lately; the usual at this age is "
+"%(slow)s–%(fast)s g."
+msgstr ""
+"Poslední týdny přibírá jen %(gain)s g týdně; v tomto věku je běžné "
+"%(slow)s–%(fast)s g."
+
+#, python-format
+msgid ""
+"Gaining %(gain)s g a week lately, faster than the usual %(slow)s–%(fast)s"
+" g. Not a problem by itself; keep the diet varied."
+msgstr ""
+"Poslední týdny přibírá %(gain)s g týdně, rychleji než běžných "
+"%(slow)s–%(fast)s g. Samo o sobě to nevadí; drž pestrou stravu."
+
+#, python-format
+msgid ""
+"No gain for %(count)s day. A week or two is an ordinary pause, most of "
+"all around a shed; longer, check heat, UVB, appetite and stool."
+msgid_plural ""
+"No gain for %(count)s days. A week or two is an ordinary pause, most of "
+"all around a shed; longer, check heat, UVB, appetite and stool."
+msgstr[0] ""
+"Bez přírůstku %(count)s den. Týden či dva je běžná pauza, hlavně kolem "
+"svlékání; déle zkontroluj teplotu, UVB, chuť k jídlu a trus."
+msgstr[1] ""
+"Bez přírůstku %(count)s dny. Týden či dva je běžná pauza, hlavně kolem "
+"svlékání; déle zkontroluj teplotu, UVB, chuť k jídlu a trus."
+msgstr[2] ""
+"Bez přírůstku %(count)s dní. Týden či dva je běžná pauza, hlavně kolem "
+"svlékání; déle zkontroluj teplotu, UVB, chuť k jídlu a trus."
+
+#, python-format
+msgid ""
+"Down %(grams)s g (%(pct)s %%) from its recent weight. Expected during "
+"brumation; outside it, find out why."
+msgstr ""
+"O %(grams)s g (%(pct)s %%) méně než nedávno. Při zimování je to běžné; "
+"mimo něj zjisti proč."
+
+#, python-format
+msgid ""
+"Down %(grams)s g (%(pct)s %%) from its recent weight. A growing animal "
+"should not lose: check heat, appetite and stool, and see a vet if it goes"
+" on."
+msgstr ""
+"O %(grams)s g (%(pct)s %%) méně než nedávno. Rostoucí zvíře hubnout nemá:"
+" zkontroluj teplotu, chuť k jídlu a trus, a když to pokračuje, k "
+"veterináři."
+
+msgid "Grown; its weight is holding."
+msgstr "Dospělé; hmotnost drží."
+
+#, python-format
+msgid ""
+"Total length %(mm)s mm is under the usual %(low)s–%(high)s mm for its age"
+" (a missing tail tip counts too)."
+msgstr ""
+"Celková délka %(mm)s mm je pod běžným rozmezím %(low)s–%(high)s mm pro "
+"tento věk (počítá se i chybějící špička ocasu)."
+
+#, python-format
+msgid "Total length %(mm)s mm is over the usual %(low)s–%(high)s mm for its age."
+msgstr ""
+"Celková délka %(mm)s mm je nad běžným rozmezím %(low)s–%(high)s mm pro "
+"tento věk."
+
+msgid "No hatch date, so only gain and loss are judged, not the size for its age."
+msgstr ""
+"Chybí datum líhnutí, takže se posuzuje jen přírůstek a úbytek, ne "
+"velikost na věk."
+
+msgid ""
+"The hatch date is known only to the year, so the size for its age is not "
+"judged."
+msgstr "Datum líhnutí je známé jen na rok, takže se velikost na věk neposuzuje."
+
+msgid "Weigh it at least twice, a week or more apart, to see the trend."
+msgstr "Pro trend zvaž aspoň dvakrát, s odstupem týdne a víc."
+
+msgid "Growth"
+msgstr "Růst"
+
+#, python-format
+msgid "%(months)s months"
+msgstr "%(months)s měs."
+
+msgid "wk"
+msgstr "týd."
+
+msgid "Growth against the usual"
+msgstr "Růst proti běžnému"
+
+#, python-format
+msgid "Weight of %(name)s by age against the usual band"
+msgstr "Hmotnost %(name)s podle věku proti běžnému rozmezí"
+
+msgid "Usual weight for the age"
+msgstr "Běžná hmotnost pro věk"
+
+#, python-format
+msgid "week %(week)s"
+msgstr "%(week)s. týden"
+
+#, python-format
+msgid "wk %(week)s"
+msgstr "%(week)s. t."
+
+msgid ""
+"The shaded band is the usual weight by age in weeks; the line is this "
+"animal."
+msgstr "Podbarvený pás je běžná hmotnost podle věku v týdnech, čára je toto zvíře."
+
+msgid ""
+"Weigh on the same day each week, in the morning before the first feed. "
+"Young animals grow in spurts, so one week without gain means nothing; two"
+" to three weeks of no gain or a loss do."
+msgstr ""
+"Važ každý týden ve stejný den, ráno před prvním krmením. Mláďata rostou "
+"ve skocích, takže jeden týden bez přírůstku nic neznamená; dva až tři "
+"týdny bez přírůstku nebo úbytek ano."
+
+msgid "Where the band comes from"
+msgstr "Odkud je rozmezí"
+
+msgid ""
+"Keepers' growth tables, not measured percentiles: no published study "
+"gives weekly figures for captive animals. A guide, not a diagnosis."
+msgstr ""
+"Chovatelské růstové tabulky, ne naměřené percentily: žádná publikovaná "
+"studie neuvádí týdenní hodnoty pro zvířata v zajetí. Vodítko, ne "
+"diagnóza."
 
 msgid "A quarantine is already running."
 msgstr "Karanténa už běží."

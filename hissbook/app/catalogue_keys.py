@@ -581,6 +581,8 @@ def _read_file(reader: _Reader, name: str, data: Any) -> None:  # noqa: ANN401
             reader.attributes(name, data, "plant")
         case "feeder_photos.yaml":
             reader.attributes(name, data, "feeder_species")
+        case "growth_references.yaml":
+            reader.per_owner(name, data, "species", "growth_curve", [("measure", "measure")])
         case _:
             reader.problem(name, "file", "is not a file of the catalogue this add-on knows")
 

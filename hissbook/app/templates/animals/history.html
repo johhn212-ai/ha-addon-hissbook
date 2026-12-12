@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/quick_log.html" as log with context %}
 {% import "partials/weight_chart.html" as figure with context %}
+{% import "partials/growth.html" as growing with context %}
 
 {% block title %}{{ animal.name or animal.uid }} · {{ _("History") }} · HissBook{% endblock %}
 
@@ -148,6 +149,7 @@
   <h2>{{ _("Weight") }}</h2>
   {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
 </section>
+{{ growing.panel(growth, animal) }}
 {% if weights %}
 <section class="panel">
   <h2>{{ _("Every weighing") }}</h2>

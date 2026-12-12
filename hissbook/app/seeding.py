@@ -13,6 +13,7 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import growth
 from app.catalogue_keys import (
     DEPRECATED,
     alias_code,
@@ -91,6 +92,9 @@ GENES_FILE: Final[str] = "genes.yaml"
 NAMED_COMBOS_FILE: Final[str] = "named_combos.yaml"
 WARNINGS_FILE: Final[str] = "combo_warnings.yaml"
 GENE_LINES_FILE: Final[str] = "gene_lines.yaml"
+# Not written to the database: the card reads the curves straight from the
+# catalogue. Read here so that a broken file stops the start, not a card.
+GROWTH_FILE: Final[str] = growth.GROWTH_FILE
 HOUSING_RULES_FILE: Final[str] = "housing_rules.yaml"
 FEEDER_SPECIES_FILE: Final[str] = "feeder_species.yaml"
 FEEDER_ITEMS_FILE: Final[str] = "feeder_items.yaml"
@@ -1951,6 +1955,11 @@ def load_seed(session: Session, directory: Path | None = None) -> SeedReport:
     lines_added, lines_updated, pairs_added, pairs_updated = _apply_gene_lines(
         session, shipped, _read(GENE_LINES_FILE, source), gone
     )
+    try:
+        growth.parse(_read(GROWTH_FILE, source))
+    except growth.GrowthDataError as error:
+        message = f"The growth file {GROWTH_FILE} is broken: {error}"
+        raise SeedError(message) from error
     # Last, because an alias may name a line.
     aliases_added, aliases_updated = _apply_gene_aliases(
         session, shipped, _read(GENES_FILE, source), gone
