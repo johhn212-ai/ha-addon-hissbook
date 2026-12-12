@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/quick_log.html" as log with context %}
 {% import "partials/weight_chart.html" as figure with context %}
+{% import "partials/growth.html" as growing with context %}
 {% import "partials/media.html" as files with context %}
 {% import "partials/pedigree.html" as lineage with context %}
 {% import "partials/genotype_issues.html" as issues_macros with context %}
@@ -111,6 +112,7 @@
     <dd class="muted">{{ _("Not recorded") }}</dd>
     {% endif %}
   </div>
+  {{ growing.fact(growth, animal) }}
   {% if last_length %}
   <div class="fact">
     <dt><a class="fact-link" href="{{ path('animals_history', animal_id=animal.id) }}?tab=length">{{ _("Length") }}</a></dt>

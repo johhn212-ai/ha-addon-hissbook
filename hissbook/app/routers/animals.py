@@ -19,6 +19,7 @@ from app import (
     feed_history,
     feeding,
     glance,
+    growth,
     health,
     media,
     pedigree,
@@ -45,7 +46,7 @@ from app.enums import (
     SpeciesGroup,
     Zygosity,
 )
-from app.events import can_undo, latest, pending_feeds, timeline, weight_series
+from app.events import Weighing, can_undo, latest, pending_feeds, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
 from app.i18n import get_timezone, gettext, local_today
@@ -109,6 +110,21 @@ def _mix(session: Session, animal_id: int, request: Request) -> dict[str, Any]:
         "mix_taken": taken_only,
         "mix_periods": MIX_PERIODS,
     }
+
+
+def _growth(
+    session: Session, animal: Animal, species: Species | None, weighings: list[Weighing]
+) -> growth.Assessment | None:
+    """Put the animal's weighings against the usual growth of its species, if one is known."""
+    if species is None:
+        return None
+    return growth.assess(
+        species.code,
+        animal.hatch_date,
+        animal.hatch_precision,
+        weighings,
+        growth.total_lengths(feed_history.length_series(session, animal.id)),
+    )
 
 
 def _shed_humidity(session: Session, where: Enclosure | None) -> Reading | None:
@@ -395,6 +411,7 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         feeding.salad_preset(session, animal.id) if menu is not None and menu.eats_plants else None
     )
     meal_day = feed_history.last_feed_day(session, animal.id)
+    weighings = weight_series(session, animal.id)
     named = [
         *recent,
         *(event for event in (meal, logged, preset.last if preset else None) if event),
@@ -443,7 +460,8 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "sale_error": request.query_params.get("sale_error"),
         "sale_done": request.query_params.get("sale_done"),
         "certify": certificate.fonts_available(),
-        "chart": weight_chart(weight_series(session, animal.id)),
+        "chart": weight_chart(weighings),
+        "growth": _growth(session, animal, species, weighings),
         **_mix(session, animal.id, request),
         "glance": seen,
         "shed_humidity": _shed_humidity(session, where) if seen.shed_incomplete else None,
@@ -511,6 +529,13 @@ async def animal_history(request: Request, session: SessionDep, animal_id: int) 
         "feeders_named": diet.feeders_named(session, every_feed),
         "put_back": feeding.put_back_ids(session, every_feed),
         "chart": weight_chart(weighings),
+        "growth": growth.assess(
+            species.code if species is not None else None,
+            animal.hatch_date,
+            animal.hatch_precision,
+            weighings,
+            growth.total_lengths(lengths),
+        ),
         "weights": feed_history.steps(weighings),
         "lengths": [
             (

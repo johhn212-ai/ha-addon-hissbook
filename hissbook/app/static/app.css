@@ -1578,6 +1578,20 @@ button.link { background: none; border: 0; padding: 0; cursor: pointer; font-fam
 .c-point { fill: var(--surface); stroke: var(--sky); stroke-width: 3; }
 .c-single { fill: var(--fg); font-family: var(--display); font-size: 17px; font-weight: 700; text-anchor: middle; }
 
+/* Growth against the usual: the band is a wash, the animal the usual line on it. */
+.g-band { fill: color-mix(in srgb, var(--jade) 16%, transparent); stroke: color-mix(in srgb, var(--jade) 45%, transparent); stroke-width: 1; }
+.g-median { fill: none; stroke: color-mix(in srgb, var(--jade) 55%, transparent); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.g-week { text-anchor: middle; }
+.growth-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; background: var(--raised); color: var(--fg-muted); }
+.growth-badge.growth-good { background: color-mix(in srgb, var(--jade) 18%, transparent); color: var(--jade); }
+.growth-badge.growth-watch { background: color-mix(in srgb, var(--sand) 22%, transparent); color: var(--sand); }
+.growth-badge.growth-concern { background: color-mix(in srgb, var(--rose) 20%, transparent); color: var(--rose); }
+.growth-fact.growth-good dd:first-of-type { color: var(--jade); }
+.growth-fact.growth-watch dd:first-of-type { color: var(--sand); }
+.growth-findings { margin: 0 0 0.75rem; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.growth-sources summary { cursor: pointer; color: var(--fg-muted); }
+.growth-sources ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
 /* Handing the panel a file: the real input is hidden behind its own label,
    which is the only way to make a file picker look like the buttons beside
    it. It still works without JavaScript, through the button in noscript. */

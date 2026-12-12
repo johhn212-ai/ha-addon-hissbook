@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- **Is it growing as it should?** A young animal's card has a new fact, *Growth*: *Growing well*, *Worth a look* or *Needs attention*, with its age, the usual weight for that age and its gain per week lately. *History → Weight* has a panel that says why in plain sentences and draws the animal's weighings by age over the usual band. It judges the trend, never one week: a juvenile that has not gained for three weeks is worth a look, for five weeks or one that loses needs attention; a grown animal is judged only for losing. Without a hatch date only gain and loss are judged. Bearded dragon first; snakes get the fact once their curves are in the catalogue.
+- Catalogue 3.7.0: the usual weight and total length by age for the bearded dragon (`growth_references.yaml`).
+
 ## 0.4.2
 
 - **A tick you can see.** In the salad forms and on *Salad for several animals* every chip – animal, plant, supplement – shows its checkbox: an outlined chip with an empty box is not ticked, a filled chip with a ticked box is. The place under a ticked animal is readable again.
