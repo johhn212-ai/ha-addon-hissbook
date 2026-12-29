@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import csv
 import io
 import json
@@ -24,11 +25,13 @@ from app.catalogue_source import version as catalogue_version
 from app.db import create_database_engine, session_scope
 from app.enums import EventType, ReminderKind, SaleChannel, Sex
 from app.ingress import CSRF_COOKIE
-from app.models import Animal, Event, Reminder, Sale, Species
+from app.models import Animal, BreederProfile, Event, Reminder, Sale, Species
 from tests.conftest import ClientFactory
 
 ENGLISH = {"HERPKEEPER_LANGUAGE": "en"}
 MOMENT = datetime(2026, 9, 29, 1, 30, tzinfo=UTC)
+# Not valid UTF-8 on purpose: a picture is bytes, not text.
+LOGO = b"\x89PNG\r\n\x1a\n\x00\xff\xfe"
 
 
 def _species_id(session: Session) -> int:
@@ -88,6 +91,7 @@ def _collection(session: Session) -> None:
     session.add(
         Reminder(kind=ReminderKind.CUSTOM, note="Veterinář", due_at=MOMENT + timedelta(days=2))
     )
+    session.add(BreederProfile(name="Chov", logo_png=LOGO))
     session.flush()
 
 
@@ -291,6 +295,41 @@ def test_a_row_with_a_column_the_table_does_not_have_is_refused(
 
     assert raised.value.reason == data_export.REASON_FORMAT
     assert raised.value.names == ["animal"]
+
+
+def test_the_logo_travels_as_base64(seeded_session: Session) -> None:
+    _collection(seeded_session)
+    seeded_session.commit()
+
+    archive = zipfile.ZipFile(io.BytesIO(_export(seeded_session)))
+    written = json.loads(archive.read("json/breeder_profile.json"))[0]["logo_png"]
+    in_csv = csv.DictReader(
+        io.StringIO(archive.read("csv/breeder_profile.csv").decode("utf-8-sig"))
+    )
+
+    assert base64.b64decode(written, validate=True) == LOGO
+    assert next(in_csv)["logo_png"] == written
+
+
+@pytest.mark.parametrize("damaged", ["not base64!", "čeština", 12])
+def test_a_logo_that_is_not_base64_is_refused(
+    seeded_session: Session, empty_install: Engine, damaged: object
+) -> None:
+    _collection(seeded_session)
+    seeded_session.commit()
+    exported = _export(seeded_session)
+    rows = json.loads(zipfile.ZipFile(io.BytesIO(exported)).read("json/breeder_profile.json"))
+    rows[0]["logo_png"] = damaged
+    changed = _without(exported, "", {"json/breeder_profile.json": json.dumps(rows).encode()})
+
+    with (
+        sessionmaker(bind=empty_install)() as session,
+        pytest.raises(data_export.ExportError) as raised,
+    ):
+        data_export.read_export(session, io.BytesIO(changed))
+
+    assert raised.value.reason == data_export.REASON_FORMAT
+    assert raised.value.names == ["breeder_profile"]
 
 
 def test_links_that_do_not_hold_refuse_the_whole_export(
