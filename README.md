@@ -4,7 +4,7 @@
 
 Home Assistant add-on for keeping records of a reptile collection, breeding projects and feeder colonies.
 
-> **Status:** first public release, 0.1.0. In daily use in the author's collection since autumn 2026; expect rough edges and report them as issues.
+> **Status:** public beta. In daily use in the author's collection since autumn 2026; expect rough edges and report them as issues.
 
 ## What it does
 
