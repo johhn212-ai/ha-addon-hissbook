@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- **The export works with a logo.** *Your data → Download export* ended with an error once a breeder's logo was set. The logo is now in the export too and comes back with it.
+
 ## 0.6.0
 
 - **Scan a label from inside HissBook.** A phone or tablet has a scan button in the top bar of every page, and a large one on *Find* and *New entry*. In the Home Assistant app for iPhone and Android it opens the app's own scanner: point it at a label and the quick actions of that animal or place open, without the phone's camera app, a browser or a notification in between. It reads the tag codes and the add-on's own `HK:` codes.

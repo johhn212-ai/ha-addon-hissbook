@@ -7,10 +7,11 @@ says which add-on, which schema and how many rows.
 
 Values are written exactly as the database holds them. An instant is the UTC
 text the database stores, an amount of money is its two-decimal text, a list
-is its JSON text and a choice is the value, not a translated label. Nothing is
-formatted for a reader, so nothing is lost on the way back: importing an
-export gives the same rows, the same identifiers and the same links between
-them.
+is its JSON text and a choice is the value, not a translated label. Only a
+picture kept in the database (the breeder's logo) is spelled out as base64,
+because neither JSON nor CSV can hold bytes. Nothing is formatted for a
+reader, so nothing is lost on the way back: importing an export gives
+the same rows, the same identifiers and the same links between them.
 
 Bringing an export back replaces everything, so it is only accepted into a
 collection that has nothing of the keeper's own in it yet — a new install, or
@@ -21,6 +22,7 @@ question a file can answer.
 
 from __future__ import annotations
 
+import base64
 import csv
 import io
 import json
@@ -29,7 +31,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import IO, Any, Final
 
-from sqlalchemy import Connection, Table, column, func, select, table
+from sqlalchemy import Connection, LargeBinary, Table, column, func, select, table
 from sqlalchemy.orm import Session
 
 from app import __version__
@@ -115,13 +117,23 @@ def _raw(model: Table) -> Any:  # noqa: ANN401
     return table(model.name, *(column(item.name) for item in model.columns))
 
 
+def _binary_columns(model: Table) -> list[str]:
+    """Return the columns that hold bytes, which travel as base64 text."""
+    return [item.name for item in model.columns if isinstance(item.type, LargeBinary)]
+
+
 def _rows(connection: Connection, model: Table) -> list[dict[str, Any]]:
     raw = _raw(model)
     keys = [item.name for item in model.primary_key.columns] or [model.columns[0].name]
     order = [raw.c[name] for name in keys]
     result = connection.execute(select(*raw.c).order_by(*order))
     names = [item.name for item in model.columns]
-    return [dict(zip(names, row, strict=True)) for row in result]
+    rows = [dict(zip(names, row, strict=True)) for row in result]
+    for name in _binary_columns(model):
+        for row in rows:
+            if row[name] is not None:
+                row[name] = base64.b64encode(row[name]).decode("ascii")
+    return rows
 
 
 def _csv(names: list[str], rows: list[dict[str, Any]]) -> bytes:
@@ -216,6 +228,14 @@ def _checked_rows(archive: zipfile.ZipFile, model: Table) -> list[dict[str, Any]
         if any(isinstance(value, dict | list) for value in row.values()):
             # Lists and objects travel as the JSON text the column stores.
             raise ExportError(REASON_FORMAT, [model.name])
+    for name in _binary_columns(model):
+        for row in rows:
+            if row[name] is None:
+                continue
+            try:
+                row[name] = base64.b64decode(row[name], validate=True)
+            except (TypeError, ValueError) as error:
+                raise ExportError(REASON_FORMAT, [model.name]) from error
     return rows
 
 
