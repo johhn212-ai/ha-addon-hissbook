@@ -3273,3 +3273,22 @@ td.row-actions .row-edit[open] { position: absolute; right: 1rem; z-index: 5; mi
 .salad-cta { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--jade); color: var(--bg); border-color: var(--jade); font-weight: 700; }
 .salad-cta:hover { filter: brightness(1.08); }
 .dash-feed .panel-head .actions { display: inline-flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+/* The card of an animal in parts, one at a time. */
+.card-part { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.card-part[hidden] { display: none; }
+.card-part > * { margin-block: 0; }
+.card-tabs { position: relative; }
+.card-manage { justify-content: flex-start; }
+.ql-home .taps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ql-home .tap { padding-inline: 0.4rem; font-size: 0.95rem; }
+.ql-section ~ .ql-section { border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.ql-salad .chips { min-width: 0; }
+.ql-salad .chips > li { max-width: 100%; }
+.ql-salad .chip.toggle { max-width: 100%; white-space: normal; }
+@media (max-width: 30rem) {
+  .ql-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ql-feed > .ql-fields > label.field:first-child { grid-column: 1 / -1; }
+  .ql-feed .taps { gap: 0.4rem; }
+  .ql-feed .tap { padding-inline: 0.3rem; font-size: 0.95rem; }
+}

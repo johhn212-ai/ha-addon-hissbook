@@ -18,9 +18,10 @@ from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
 from starlette.exceptions import HTTPException
 
-from app import diet, feeding
+from app import diet, feeding, home_care, tags
 from app import events as service
 from app.db import get_db_session
+from app.digits import is_whole
 from app.enums import EventType
 from app.models import Animal, Enclosure, Event, Species
 
@@ -55,13 +56,42 @@ def _payload_from(kind: EventType, form: FormData) -> dict[str, Any]:
     return payload
 
 
-def _back_to(request: Request, animal_id: int, **params: str | int) -> RedirectResponse:
-    target = request.url_for("animals_detail", animal_id=animal_id).path
-    query = "&".join(
+def _query(params: dict[str, str | int]) -> str:
+    return "&".join(
         f"{key}={quote(str(value), safe='')}" for key, value in params.items() if value != ""
     )
+
+
+def _back_to(
+    request: Request, form: FormData, animal_id: int, **params: str | int
+) -> RedirectResponse:
+    """Go back to where the tap was made: the page of a scanned label, or the card."""
+    tag_id = tags.parse(str(form.get("tag") or ""))
+    if tag_id is not None:
+        target = request.url_for("tag_actions", tag_id=tag_id).path
+    else:
+        target = request.url_for("animals_detail", animal_id=animal_id).path
+    query = _query(params)
     return RedirectResponse(
         f"{target}?{query}" if query else target, status_code=HTTPStatus.SEE_OTHER
+    )
+
+
+def _back_from_place(
+    request: Request, form: FormData, enclosure_id: int | None, **params: str | int
+) -> RedirectResponse:
+    """Go back from something done to a place: to the label, to the animal, or to the place."""
+    raw = str(form.get("animal") or "")
+    if tags.parse(str(form.get("tag") or "")) is not None or is_whole(raw):
+        return _back_to(request, form, int(raw) if is_whole(raw) else 0, **params)
+    if enclosure_id is None:
+        return RedirectResponse(
+            request.url_for("housing_list").path, status_code=HTTPStatus.SEE_OTHER
+        )
+    target = request.url_for("housing_enclosure", enclosure_id=enclosure_id).path
+    query = _query(params)
+    return RedirectResponse(
+        f"{target}?{query}#home" if query else f"{target}#home", status_code=HTTPStatus.SEE_OTHER
     )
 
 
@@ -105,7 +135,7 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
     try:
         when = service.moment_of(raw_when)
     except service.EventError as error:
-        return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
+        return _back_to(request, form, animal_id, failed=kind.value, reason=error.reason)
     if kind is EventType.WEIGHT and form.get("confirm") != "1":
         # A weight far from the last one is a typed digit until the keeper
         # standing at the scale says otherwise. Asked once, and only once.
@@ -113,6 +143,7 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
         if doubt is not None:
             return _back_to(
                 request,
+                form,
                 animal_id,
                 check=doubt.grams,
                 was=doubt.last_grams,
@@ -146,12 +177,12 @@ async def log_event(request: Request, session: SessionDep, animal_id: int) -> Re
         session.rollback()
         if round_trip:
             return _to_overview(request, failed=animal_id, reason=error.reason)
-        return _back_to(request, animal_id, failed=kind.value, reason=error.reason)
+        return _back_to(request, form, animal_id, failed=kind.value, reason=error.reason)
 
     session.commit()
     if round_trip:
         return _to_overview(request, logged=event.id)
-    return _back_to(request, animal_id, logged=event.id, dated=1 if when is not None else "")
+    return _back_to(request, form, animal_id, logged=event.id, dated=1 if when is not None else "")
 
 
 @router.post("/events/{event_id}/undo", name="events_undo")
@@ -161,6 +192,7 @@ async def undo_event(request: Request, session: SessionDep, event_id: int) -> Re
     if event is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     animal_id = event.animal_id
+    enclosure_id = event.enclosure_id
     form = await request.form()
     round_trip = form.get("back") == BACK_OVERVIEW and animal_id is not None
     try:
@@ -168,18 +200,16 @@ async def undo_event(request: Request, session: SessionDep, event_id: int) -> Re
     except service.EventError as error:
         session.rollback()
         if animal_id is None:
-            raise HTTPException(status_code=HTTPStatus.CONFLICT) from error
+            return _back_from_place(request, form, enclosure_id, reason=error.reason)
         if round_trip:
             return _to_overview(request, failed=animal_id, reason=error.reason)
-        return _back_to(request, animal_id, reason=error.reason)
+        return _back_to(request, form, animal_id, reason=error.reason)
     session.commit()
     if round_trip:
         return _to_overview(request, undone=1)
     if animal_id is None:
-        return RedirectResponse(
-            request.url_for("housing_list").path, status_code=HTTPStatus.SEE_OTHER
-        )
-    return _back_to(request, animal_id, undone=1)
+        return _back_from_place(request, form, enclosure_id, undone=1)
+    return _back_to(request, form, animal_id, undone=1)
 
 
 @router.post("/events/{event_id}/delete", name="events_delete")
@@ -193,12 +223,14 @@ async def delete_event(request: Request, session: SessionDep, event_id: int) -> 
     if event is None:
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     animal_id = event.animal_id
+    enclosure_id = event.enclosure_id
+    form = await request.form()
     service.remove(session, event)
     session.commit()
     if animal_id is None:
-        return RedirectResponse(
-            request.url_for("housing_list").path, status_code=HTTPStatus.SEE_OTHER
-        )
+        return _back_from_place(request, form, enclosure_id, undone=1)
+    if tags.parse(str(form.get("tag") or "")) is not None:
+        return _back_to(request, form, animal_id, undone=1)
     return RedirectResponse(
         request.url_for("events_timeline", animal_id=animal_id).path,
         status_code=HTTPStatus.SEE_OTHER,
@@ -217,14 +249,14 @@ async def put_back(request: Request, session: SessionDep, event_id: int) -> Resp
         feeding.put_back(session, event, user=request.scope.get("state", {}).get("user") or None)
     except service.EventError as error:
         session.rollback()
-        return _back_to(request, animal_id, reason=error.reason)
+        return _back_to(request, form, animal_id, reason=error.reason)
     session.commit()
     if form.get("back") == "timeline":
         return RedirectResponse(
             request.url_for("events_timeline", animal_id=animal_id).path,
             status_code=HTTPStatus.SEE_OTHER,
         )
-    return _back_to(request, animal_id)
+    return _back_to(request, form, animal_id)
 
 
 @router.post("/events/{event_id}/confirm", name="events_confirm")
@@ -249,11 +281,11 @@ async def confirm_feed(request: Request, session: SessionDep, event_id: int) -> 
         session.rollback()
         if round_trip:
             return _to_overview(request, failed=animal_id, reason=error.reason)
-        return _back_to(request, animal_id, failed="feed", reason=error.reason)
+        return _back_to(request, form, animal_id, failed="feed", reason=error.reason)
     session.commit()
     if round_trip:
         return _to_overview(request, confirmed=event.id)
-    return _back_to(request, animal_id, confirmed=event.id)
+    return _back_to(request, form, animal_id, confirmed=event.id)
 
 
 @router.get("/animals/{animal_id}/events", response_class=HTMLResponse, name="events_timeline")
@@ -272,7 +304,10 @@ async def timeline(request: Request, session: SessionDep, animal_id: int) -> Res
     entries = list(session.scalars(service.timeline(animal.id, kinds).limit(TIMELINE_PAGE)))
     # A tortoise is not offered a filter for sheds it cannot have.
     offered = [
-        kind for kind in EventType if kind is not EventType.SHED or species is None or species.sheds
+        kind
+        for kind in EventType
+        if kind not in service.HOME_EVENTS
+        and (kind is not EventType.SHED or species is None or species.sheds)
     ]
     context = {
         "animal": animal,
@@ -305,17 +340,23 @@ async def log_place_event(request: Request, session: SessionDep, enclosure_id: i
     if kind not in service.PLACE_EVENTS:
         raise HTTPException(status_code=HTTPStatus.BAD_REQUEST)
 
-    target = request.url_for("housing_enclosure", enclosure_id=enclosure_id).path
+    user = request.scope.get("state", {}).get("user") or None
+    note = str(form.get("note") or "") or None
+    payload = _payload_from(kind, form)
     try:
-        event = service.record(
-            session,
-            kind,
-            enclosure=enclosure,
-            payload=_payload_from(kind, form),
-            note=str(form.get("note") or "") or None,
-            user=request.scope.get("state", {}).get("user") or None,
-        )
+        when = service.moment_of(str(form.get("when") or ""))
+        if kind in service.HOME_EVENTS:
+            event = home_care.record(
+                session, enclosure, kind, payload, note=note, user=user, ts=when
+            )
+        else:
+            event = service.record(
+                session, kind, enclosure=enclosure, payload=payload, note=note, user=user, ts=when
+            )
     except service.EventError as error:
-        return RedirectResponse(f"{target}?reason={error.reason}", status_code=HTTPStatus.SEE_OTHER)
+        session.rollback()
+        return _back_from_place(request, form, enclosure_id, failed=kind.value, reason=error.reason)
     session.commit()
-    return RedirectResponse(f"{target}?logged={event.id}", status_code=HTTPStatus.SEE_OTHER)
+    return _back_from_place(
+        request, form, enclosure_id, logged=event.id, dated=1 if when is not None else ""
+    )

@@ -38,7 +38,7 @@ def _back(request: Request, animal_id: int, **params: str) -> RedirectResponse:
     target = request.url_for("animals_detail", animal_id=animal_id).path
     query = "&".join(f"{key}={quote(value)}" for key, value in params.items())
     return RedirectResponse(
-        f"{target}?{query}#sale" if query else f"{target}#sale", status_code=HTTPStatus.SEE_OTHER
+        f"{target}?{query or 'tab=sale'}#sale", status_code=HTTPStatus.SEE_OTHER
     )
 
 

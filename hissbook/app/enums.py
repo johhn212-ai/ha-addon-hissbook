@@ -384,6 +384,9 @@ class EventType(StrEnum):
     SUPPLEMENT = "supplement"
     HEALTH = "health"
     UVB_CHANGE = "uvb_change"
+    # Done to a place, not to an animal: whoever lives there shares it.
+    WATER = "water"
+    CLEANING = "cleaning"
     NOTE = "note"
 
 

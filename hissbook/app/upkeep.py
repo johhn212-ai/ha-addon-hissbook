@@ -104,6 +104,9 @@ class Upkeep:
     @property
     def order_now(self) -> bool:
         """Whether it is due soon or overdue and no spare is on the shelf."""
+        # A thorough cleaning is work, not a part: there is nothing to order.
+        if self.item.kind is MaintenanceKind.CLEANING:
+            return False
         return (self.overdue or self.soon) and not self.item.spare_count
 
     @property

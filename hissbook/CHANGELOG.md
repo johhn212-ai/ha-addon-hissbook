@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0
+
+- **A scanned label says what was fed.** The page a label opens has the whole feed form now: the kind of food, the item from your stock, how many and how it was offered, starting at the last feed. For a bearded dragon or a tortoise there is the salad too. Every tap comes back to the same page with *Undo*, so feeding, water and cleaning are three taps in a row.
+- **Water and cleaning.** New one-tap records: *Fresh water*, *Mess picked out* and *Cleaned all through*. They belong to the place, so animals sharing a terrarium share them. They are on the scanned label, on the animal's card and on the place's page, each with when it was last done. *Cleaned all through* also starts the countdown of the place's *Thorough cleaning* upkeep over.
+- **The animal's card in parts.** *Overview*, *New record*, *Health*, *Care*, *Genetics and origin*, *Photos and papers* and *Sale* are tabs instead of one long page. The overview keeps the figures, the latest records and the charts. *Record (PDF)* and *Remove* moved to *Genetics and origin*.
+- Choosing a food item sets the kind of food by itself, so the two can no longer contradict each other.
+- A long menu of plants shows the twelve this animal gets most; the rest is behind *Other plants*.
+- A thorough cleaning that falls due no longer asks you to order a spare part.
+
 ## 0.6.1
 
 - **The export works with a logo.** *Your data → Download export* ended with an error once a breeder's logo was set. The logo is now in the export too and comes back with it.

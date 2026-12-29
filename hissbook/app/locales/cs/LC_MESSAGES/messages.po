@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 20:03+0100\n"
+"POT-Creation-Date: 2026-12-29 21:15+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -661,6 +661,12 @@ msgstr "Zdraví"
 
 msgid "UVB changed"
 msgstr "Výměna UVB"
+
+msgid "Water changed"
+msgstr "Voda vyměněna"
+
+msgid "Cleaning"
+msgstr "Čištění"
 
 msgid "live"
 msgstr "živá"
@@ -2120,6 +2126,9 @@ msgstr[0] "%(count)s otevřený případ"
 msgstr[1] "%(count)s otevřené případy"
 msgstr[2] "%(count)s otevřených případů"
 
+msgid "Feed waiting to be confirmed"
+msgstr "Krmení čeká na potvrzení"
+
 msgid "Came to the collection"
 msgstr "Přivezeno"
 
@@ -2129,14 +2138,20 @@ msgstr "Upravit"
 msgid "History"
 msgstr "Historie"
 
-msgid "Record (PDF)"
-msgstr "Karta (PDF)"
+msgid "Parts of the card"
+msgstr "Části karty"
 
-msgid "Remove this animal from the list? Its records stay."
-msgstr "Odebrat zvíře ze seznamu? Jeho záznamy zůstanou."
+msgid "New record"
+msgstr "Zapsat"
 
-msgid "Remove"
-msgstr "Odebrat"
+msgid "Genetics and origin"
+msgstr "Genetika a původ"
+
+msgid "Photos and papers"
+msgstr "Fotky a doklady"
+
+msgid "Sale"
+msgstr "Prodej"
 
 msgid "Last fed"
 msgstr "Naposledy krmeno"
@@ -2200,19 +2215,6 @@ msgstr "Zkontroluj vlhkost."
 msgid "Too small"
 msgstr "Příliš malé"
 
-msgid "How to look after it"
-msgstr "Jak se o něj starat"
-
-msgid "A sheet to print"
-msgstr "List k tisku"
-
-msgid "The species on one sheet"
-msgstr "Druh na jednom listu"
-
-#, python-format
-msgid "Weight of %(name)s over time"
-msgstr "Vývoj váhy: %(name)s"
-
 msgid "Lately"
 msgstr "Poslední záznamy"
 
@@ -2221,6 +2223,19 @@ msgstr "Vrátit do zásoby"
 
 msgid "Nothing recorded yet."
 msgstr "Zatím nic zapsaného."
+
+#, python-format
+msgid "Weight of %(name)s over time"
+msgstr "Vývoj váhy: %(name)s"
+
+msgid "How to look after it"
+msgstr "Jak se o něj starat"
+
+msgid "A sheet to print"
+msgstr "List k tisku"
+
+msgid "The species on one sheet"
+msgstr "Druh na jednom listu"
 
 msgid "Gene"
 msgstr "Gen"
@@ -2254,6 +2269,15 @@ msgstr "Rodiče"
 
 msgid "Came from the plan"
 msgstr "Vzniklo z plánu"
+
+msgid "Record (PDF)"
+msgstr "Karta (PDF)"
+
+msgid "Remove this animal from the list? Its records stay."
+msgstr "Odebrat zvíře ze seznamu? Jeho záznamy zůstanou."
+
+msgid "Remove"
+msgstr "Odebrat"
 
 msgid "New animal"
 msgstr "Nové zvíře"
@@ -4312,23 +4336,20 @@ msgstr "Naskenovaný štítek"
 msgid "Open the card"
 msgstr "Otevřít kartu"
 
-msgid "Blue eyes"
-msgstr "Modré oči"
+msgid "Given"
+msgstr "Podáno"
 
-msgid "Stool"
-msgstr "Trus"
+msgid "Weight and stool"
+msgstr "Váha a trus"
 
 msgid "Weight in grams"
 msgstr "Váha v gramech"
 
-msgid "Given"
-msgstr "Podáno"
+msgid "Stool"
+msgstr "Trus"
 
 msgid "Who lives here"
 msgstr "Kdo tu bydlí"
-
-msgid "Feed everyone"
-msgstr "Nakrmit všechny"
 
 msgid "Nobody lives here to be fed."
 msgstr "Nikdo tu nebydlí."
@@ -5111,9 +5132,6 @@ msgstr "Utraceno v této sezóně"
 
 msgid "It counts in Money as keeping the feeders."
 msgstr "V Hospodaření se počítá jako krmné chovy."
-
-msgid "Sale"
-msgstr "Prodej"
 
 msgid "Sold to another keeper: out of the stock, and the price into Money."
 msgstr ""
@@ -5943,6 +5961,9 @@ msgstr "Volné"
 
 msgid "Nobody yet."
 msgstr "Zatím nikdo."
+
+msgid "What was done here lately"
+msgstr "Co se tu naposledy dělalo"
 
 msgid "Readings"
 msgstr "Měření"
@@ -6966,6 +6987,9 @@ msgstr "Samice"
 msgid "The male"
 msgstr "Samec"
 
+msgid "Feed everyone"
+msgstr "Nakrmit všechny"
+
 #, python-format
 msgid "%(count)s left out: the species does not eat that."
 msgid_plural "%(count)s left out: their species does not eat that."
@@ -7452,9 +7476,6 @@ msgstr "Tenhle zápis je na vrácení příliš starý. Smaž ho na časové ose
 msgid "This entry is not complete."
 msgstr "Zápis není úplný."
 
-msgid "Quick log"
-msgstr "Rychlý zápis"
-
 #, python-format
 msgid "%(now)s g is more than three times the last weighing of %(before)s g."
 msgstr "%(now)s g je víc než trojnásobek posledního vážení %(before)s g."
@@ -7503,6 +7524,9 @@ msgstr[2] "zbývá %(count)s"
 msgid "Count"
 msgstr "Počet"
 
+msgid "How many were eaten, what exactly"
+msgstr "Kolik snědlo, co přesně"
+
 msgid "Of those eaten"
 msgstr "Z toho snědl"
 
@@ -7514,6 +7538,30 @@ msgstr "Co přesně"
 
 msgid "Shed stuck on"
 msgstr "Svlek zůstal na"
+
+msgid "Blue eyes"
+msgstr "Modré oči"
+
+msgid "Water and cleaning"
+msgstr "Voda a čištění"
+
+msgid "Fresh water"
+msgstr "Voda vyměněna"
+
+msgid "Mess picked out"
+msgstr "Přebráno"
+
+msgid "Cleaned all through"
+msgstr "Celé vyčištěno"
+
+msgid "Water:"
+msgstr "Voda:"
+
+msgid "Cleaned:"
+msgstr "Čištěno:"
+
+msgid "Quick log"
+msgstr "Rychlý zápis"
 
 msgid "Weight and length"
 msgstr "Váha a délka"
@@ -7542,6 +7590,12 @@ msgstr "Léčba"
 msgid "dusted with"
 msgstr "poprášeno:"
 
+msgid "all through"
+msgstr "celé"
+
+msgid "mess picked out"
+msgstr "přebráno"
+
 #, python-format
 msgid "offered %(when)s"
 msgstr "nabídnuto %(when)s"
@@ -7564,6 +7618,10 @@ msgstr "Stejnou misku dalším zvířatům"
 
 msgid "Last salad"
 msgstr "Naposledy rostlinná"
+
+#, python-format
+msgid "Other plants (%(count)s)"
+msgstr "Další rostliny (%(count)s)"
 
 msgid "Price paid"
 msgstr "Zaplacená cena"

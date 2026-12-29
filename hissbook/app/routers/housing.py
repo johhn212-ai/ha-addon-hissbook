@@ -13,7 +13,19 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from app import diet, feeding, group_feed, place_assign, placement, places, substrates, upkeep
+from app import (
+    diet,
+    feeding,
+    group_feed,
+    home_care,
+    place_assign,
+    placement,
+    places,
+    quick,
+    substrates,
+    tags,
+    upkeep,
+)
 from app import events as event_log
 from app.db import get_db_session
 from app.digits import is_whole
@@ -90,7 +102,7 @@ def _nearby_documents(path: Path) -> list[str]:
     return sorted(item.name for item in folder.iterdir() if item.suffix in {".yaml", ".yml"})[:12]
 
 
-def _group_menu(session: Session, animals: list[Animal]) -> dict[str, Any]:
+def group_menu(session: Session, animals: list[Animal]) -> dict[str, Any]:
     """Return what the feed-everyone form offers: the first resident's menu.
 
     A place or a rack is nearly always one species. Where it is not, an animal
@@ -107,7 +119,7 @@ def _group_menu(session: Session, animals: list[Animal]) -> dict[str, Any]:
     }
 
 
-def _group_banner(request: Request) -> dict[str, int | None]:
+def group_banner(request: Request) -> dict[str, int | None]:
     """Return how many a feed-everyone just fed and left out, from the redirect."""
     fed = request.query_params.get("group_fed")
     skipped = request.query_params.get("group_skipped")
@@ -142,6 +154,9 @@ async def _feed_everyone(
         user=request.scope.get("state", {}).get("user") or None,
     )
     session.commit()
+    tag_id = tags.parse(str(form.get("tag") or ""))
+    if tag_id is not None:
+        target = request.url_for("tag_actions", tag_id=tag_id).path
     query = f"group_fed={len(result.fed)}&group_skipped={len(result.skipped)}"
     return RedirectResponse(f"{target}?{query}#feed-all", status_code=HTTPStatus.SEE_OTHER)
 
@@ -353,10 +368,10 @@ async def housing_rack(request: Request, session: SessionDep, rack_id: int) -> R
         "cabinet": cabinet,
         "compartment": compartment,
         "circuits": list(session.scalars(select(Circuit).where(Circuit.rack_id == rack.id))),
-        **_group_menu(session, group_feed.residents_of_rack(session, rack)),
+        **group_menu(session, group_feed.residents_of_rack(session, rack)),
         **_rack_marks(session, rack.id),
         **_rack_assign_context(request, session, rack),
-        **_group_banner(request),
+        **group_banner(request),
     }
     return _templates(request).TemplateResponse(
         request=request, name="housing/rack.html", context=context
@@ -483,8 +498,8 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "floor_area_cm2": area_cm2(floor_width, floor_depth),
         "animal": animal,
         "residents": residents,
-        **_group_menu(session, animals),
-        **_group_banner(request),
+        **group_menu(session, animals),
+        **group_banner(request),
         "fit": residents[0]["fit"] if residents else None,
         "species": species_by_id.get(animal.species_id) if animal is not None else None,
         "rack": rack,
@@ -494,6 +509,8 @@ async def housing_enclosure(request: Request, session: SessionDep, enclosure_id:
         "readings": readings_for(session, enclosure, entities),
         "targets": targets,
         "changed": bool(request.query_params.get("changed")),
+        "home": home_care.of(session, enclosure.id),
+        **quick.outcome(request, session, (), enclosure.id),
         "maintenance": upkeep.for_enclosure(session, enclosure.id),
         "substrate_by_id": substrates.by_id(session),
         "clashes": substrates.clashes(session, enclosure.id),

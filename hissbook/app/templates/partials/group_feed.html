@@ -1,5 +1,5 @@
 {# One feed for everyone in a place or a rack: each animal gets its own. #}
-{% macro group_feed(action, menu, offered, count, fed=none, skipped=0) %}
+{% macro group_feed(action, menu, offered, count, fed=none, skipped=0, tag='') %}
 <section class="panel" id="feed-all">
   <h2>{{ _("Feed everyone") }}</h2>
   {% if fed is not none %}
@@ -14,6 +14,7 @@
   <p class="muted">{% trans count=count %}One feed is written for the {{ count }} animal living here.{% pluralize %}One feed each is written for the {{ count }} animals living here.{% endtrans %}</p>
   <form class="tap-row" method="post" action="{{ action }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}
     {% if menu %}
     <label class="field">
       <span>{{ _("Food") }}</span>

@@ -32,3 +32,32 @@
     });
   });
 })();
+
+// A food item belongs to one kind of food. Picking the item sets the kind, and
+// picking another kind lets go of an item that is not of it, so the two never
+// contradict each other when the form is sent.
+(function () {
+  "use strict";
+
+  document.querySelectorAll("select[data-ql-feeder]").forEach(function (feeder) {
+    const group = feeder.form && feeder.form.querySelector("select[data-ql-group]");
+    if (!group) {
+      return;
+    }
+    function kind() {
+      const picked = feeder.selectedOptions[0];
+      return picked ? picked.getAttribute("data-group") || "" : "";
+    }
+    feeder.addEventListener("change", function () {
+      const wanted = kind();
+      if (wanted && Array.from(group.options).some(function (one) { return one.value === wanted; })) {
+        group.value = wanted;
+      }
+    });
+    group.addEventListener("change", function () {
+      if (kind() && kind() !== group.value) {
+        feeder.value = "";
+      }
+    });
+  });
+})();

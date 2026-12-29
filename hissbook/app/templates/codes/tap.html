@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "partials/quick_log.html" as log with context %}
+{% import "partials/group_feed.html" as feed_all with context %}
 {% import "partials/upkeep.html" as upkeep with context %}
 
 {% block title %}{{ found.name }} · HissBook{% endblock %}
@@ -9,6 +10,7 @@
   {% for kind, label, extra in [('fed', _("Fed"), {'accepted': 'true'}), ('refused', _("Refused"), {'accepted': 'false'}), ('', _("Offered"), {'pending': 'true'})] %}
   <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ log.back_to(tag_id) }}
     <input type="hidden" name="type" value="feed">
     {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
     <button class="tap-small {{ kind }}" type="submit">{{ label }}</button>
@@ -22,17 +24,20 @@
   <div>
     <p class="crumb">{{ _("Scanned tag") }}</p>
     <h1>{{ found.name }}</h1>
-    {% if animal %}
+    {% if found.animal %}
     <p class="subtitle">
       {% if species %}{{ local_text(species.name_i18n) }}{% endif %}
       {% if place %} · <a href="{{ path('housing_enclosure', enclosure_id=place.id) }}">{{ place.name }}</a>{% endif %}
     </p>
-    {% elif place %}
-    <p class="subtitle">{{ enclosure_kind_label(place.kind) }}</p>
+    {% else %}
+    <p class="subtitle">
+      {{ enclosure_kind_label(place.kind) }}
+      {% if animal %} · <a href="{{ path('animals_detail', animal_id=animal.id) }}">{{ animal.name or animal.uid }}</a>{% endif %}
+    </p>
     {% endif %}
   </div>
   <div class="actions">
-    {% if animal %}
+    {% if found.animal %}
     <a class="button" href="{{ path('animals_detail', animal_id=animal.id) }}">{{ _("Open the card") }}</a>
     {% else %}
     <a class="button" href="{{ path('housing_enclosure', enclosure_id=place.id) }}">{{ _("Open the card") }}</a>
@@ -41,46 +46,15 @@
 </div>
 
 {% if animal %}
+{% set both = menu is not none and menu.eats_plants and menu.eats_other %}
 <section class="panel quick">
+  {{ log.status(animal, logged, logged_late, check, was, ago, check_when, failure, undone, confirmed, tag=tag_id) }}
   {% if pending %}
   <div class="pending-feeds">
     <h3>{{ _("Waiting to be confirmed") }}</h3>
-    {% for entry in pending %}{{ log.confirm_feed(entry, animal) }}{% endfor %}
+    {% for entry in pending %}{{ log.confirm_feed(entry, animal, tag=tag_id) }}{% endfor %}
   </div>
   {% endif %}
-  <div class="taps">
-    {% for kind, label, extra in [('fed', _("Fed"), {'type': 'feed', 'accepted': 'true'}), ('refused', _("Refused"), {'type': 'feed', 'accepted': 'false'}), ('', _("Offered"), {'type': 'feed', 'pending': 'true'})] %}
-    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
-      <button class="tap {{ kind }}" type="submit">{{ label }}</button>
-    </form>
-    {% endfor %}
-    {% if species is none or species.sheds %}
-    {% for label, extra in [(_("Shed"), {}), (_("Blue eyes"), {'stage': 'opaque'})] %}
-    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <input type="hidden" name="type" value="shed">
-      {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
-      <button class="tap" type="submit">{{ label }}</button>
-    </form>
-    {% endfor %}
-    {% endif %}
-    <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <input type="hidden" name="type" value="defecation">
-      <button class="tap" type="submit">{{ _("Stool") }}</button>
-    </form>
-  </div>
-  <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <input type="hidden" name="type" value="weight">
-    <label class="field">
-      <span>{{ _("Weight in grams") }}</span>
-      <input type="number" name="grams" inputmode="numeric" min="1" max="20000" required>
-    </label>
-    <button class="button" type="submit">{{ _("Record") }}</button>
-  </form>
   {% for dose in doses %}
   <div class="confirm-feed">
     <span class="what"><strong>{{ dose.course.row.name }}</strong>{% if dose.course.row.dose %} · {{ dose.course.row.dose }}{% endif %} <span class="muted">· {{ dose.case.title }}</span></span>
@@ -90,8 +64,41 @@
     </form>
   </div>
   {% endfor %}
+  {% if menu is none or menu.eats_other %}
+  {{ log.meal_form(animal, menu, offered, plants, usual, preset, both, tag=tag_id) }}
+  {% endif %}
+  {% if place and home %}
+  {{ log.home_form(place, home, today, tag=tag_id) }}
+  {% endif %}
+  {% if menu is not none and menu.eats_plants %}
+  {{ log.salad_form(animal, menu, plants, salad, 'ql-salad-' ~ animal.id, both, tag=tag_id) }}
+  {% endif %}
+  {{ log.shed_form(animal, species, tag=tag_id) }}
+  <div class="ql-section">
+    <h3>{{ _("Weight and stool") }}</h3>
+    <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {{ log.back_to(tag_id) }}
+      <input type="hidden" name="type" value="weight">
+      <label class="field">
+        <span>{{ _("Weight in grams") }}</span>
+        <input type="number" name="grams" inputmode="numeric" min="1" max="20000" required>
+      </label>
+      <button class="button" type="submit">{{ _("Record") }}</button>
+    </form>
+    <form class="taps" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {{ log.back_to(tag_id) }}
+      <input type="hidden" name="type" value="defecation">
+      <button class="tap" type="submit">{{ _("Stool") }}</button>
+    </form>
+  </div>
 </section>
 {% else %}
+<section class="panel quick">
+  {{ log.status(none, logged, logged_late, none, none, none, '', failure, undone, confirmed, tag=tag_id) }}
+  {{ log.home_form(place, home, today, tag=tag_id) }}
+</section>
 <section class="panel">
   <h2>{{ _("Who lives here") }}</h2>
   {% if residents %}
@@ -99,21 +106,22 @@
     {% for resident in residents %}
     <li>
       <span class="what">
-        <a href="{{ path('animals_detail', animal_id=resident.id) }}">{{ resident.name or resident.uid }}</a>
+        <a href="{{ path('tag_actions', tag_id=resident_tags[resident.id]) }}">{{ resident.name or resident.uid }}</a>
         <span class="muted uid">{{ resident.uid }}</span>
-        {% if pending_by_animal[resident.id] %}<span class="chip small warn-high">{{ _("waiting to be confirmed") }}</span>{% endif %}
       </span>
       {{ feed_taps(resident) }}
     </li>
     {% endfor %}
   </ul>
-  {% if residents | length > 1 %}
-  <p><a class="link" href="{{ path('housing_enclosure', enclosure_id=place.id) }}#feed-all">{{ _("Feed everyone") }}</a></p>
-  {% endif %}
   {% else %}
   <p class="muted">{{ _("Nobody lives here to be fed.") }}</p>
   {% endif %}
 </section>
+{% if residents | length > 1 %}
+{{ feed_all.group_feed(path('housing_enclosure_feed', enclosure_id=place.id), group_menu, group_offered, group_count, group_fed, group_skipped, tag=tag_id) }}
+{% endif %}
+{% endif %}
+
 {% if cleaning %}
 <section class="panel">
   <h2>{{ _("Upkeep") }}</h2>
@@ -128,5 +136,5 @@
   </ul>
 </section>
 {% endif %}
-{% endif %}
+<script src="{{ static('quicklog.js') }}" defer></script>
 {% endblock %}

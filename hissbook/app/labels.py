@@ -254,6 +254,8 @@ _EVENT_TYPE: Final[dict[EventType, str]] = {
     EventType.SUPPLEMENT: N_("Supplement"),
     EventType.HEALTH: N_("Health"),
     EventType.UVB_CHANGE: N_("UVB changed"),
+    EventType.WATER: N_("Water changed"),
+    EventType.CLEANING: N_("Cleaning"),
     EventType.NOTE: N_("Note"),
 }
 

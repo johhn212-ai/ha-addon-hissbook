@@ -37,9 +37,10 @@
       <span class="uid">{{ animal.uid }}</span>
       <span class="chip status-{{ animal.status.value }}">{{ status_label(animal.status) }}</span>
       <span class="chip">{{ sex_label(animal.sex) }}</span>
-      {% if quarantine_open %}<a class="chip warn-high" href="#quarantine">{{ _("In quarantine") }}</a>{% endif %}
+      {% if quarantine_open %}<a class="chip warn-high" href="?tab=health#quarantine">{{ _("In quarantine") }}</a>{% endif %}
       {% set sick = health_cases | selectattr('open') | list %}
-      {% if sick %}<a class="chip warn-high" href="#cases">{% trans count=sick|length %}{{ count }} open case{% pluralize %}{{ count }} open cases{% endtrans %}</a>{% endif %}
+      {% if sick %}<a class="chip warn-high" href="?tab=health#cases">{% trans count=sick|length %}{{ count }} open case{% pluralize %}{{ count }} open cases{% endtrans %}</a>{% endif %}
+      {% if pending %}<a class="chip warn-high" href="?tab=log">{{ _("Feed waiting to be confirmed") }}</a>{% endif %}
     </p>
     {% if animal.name %}<p class="animal-morph">{{ morph }}</p>{% endif %}
     {% if species %}
@@ -59,15 +60,27 @@
   <div class="actions">
     <a class="button" href="{{ path('animals_edit', animal_id=animal.id) }}">{{ _("Edit") }}</a>
     <a class="button ghost" href="{{ path('animals_history', animal_id=animal.id) }}">{{ _("History") }}</a>
-    {% if certify %}<a class="button ghost" href="{{ path('animals_record_pdf', animal_id=animal.id) }}" target="_blank" rel="noopener">{{ _("Record (PDF)") }}</a>{% endif %}
-    <form method="post" action="{{ path('animals_delete', animal_id=animal.id) }}"
-          onsubmit='return confirm({{ _("Remove this animal from the list? Its records stay.") | tojson }})'>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <button class="button ghost danger" type="submit">{{ _("Remove") }}</button>
-    </form>
   </div>
 </div>
 
+{# One part of the card at a time. The links work by themselves - the server
+   opens the part they name - and the script only spares the round trip. #}
+{% set open_cases = health_cases | selectattr('open') | list | length %}
+<nav class="subnav card-tabs" aria-label="{{ _('Parts of the card') }}" data-card-tabs>
+  {% for name, label, count in [
+    ('overview', _("Overview"), 0),
+    ('log', _("New record"), pending | length),
+    ('health', _("Health"), open_cases),
+    ('care', _("Care") if care else '', 0),
+    ('about', _("Genetics and origin"), 0),
+    ('photos', _("Photos and papers"), 0),
+    ('sale', _("Sale"), 0),
+  ] if label %}
+  <a class="subnav-link" href="?tab={{ name }}" data-tab="{{ name }}"{% if card_tab == name %} aria-current="page"{% endif %}><span>{{ label }}</span>{% if count %}<span class="count">{{ count }}</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+
+<div class="card-part" id="part-overview" data-part="overview"{% if card_tab != 'overview' %} hidden{% endif %}>
 {# The figures a keeper opens the page for, before the record of how. #}
 <dl class="fact-grid glance">
   {% if glance.feeding %}
@@ -147,38 +160,12 @@
       {% if enclosure %}<a href="{{ path('housing_enclosure', enclosure_id=enclosure.id) }}">{{ enclosure.name }}</a>{% else %}<span class="muted">{{ _("Not assigned") }}</span>{% endif %}
       {% if fit and fit.too_small %}<span class="chip small warn-high">{{ _("Too small") }}</span>{% endif %}
     </dd>
+    {% if home and (home.water or home.cleaned) %}<dd class="fact-note">{{ log.home_line(home, feed_today) }}</dd>{% endif %}
     <dd class="fact-note"><a class="link" href="{{ path('placement_form', animal_id=animal.id) }}">{{ _("Move") }}</a></dd>
   </div>
 </dl>
 
-{{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, logged_late=logged_late, check_when=check_when, now_local=now_local, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed, preset=preset, salad=salad) }}
-
-<div class="columns" id="health">
-  {{ health.cases_panel(animal, health_cases, feed_today, health_failure) }}
-  {{ health.quarantine_panel(animal, quarantine_open, quarantine_past, feed_today, quarantine_failure) }}
-</div>
-
-{% if care %}
-<section class="panel wide animal-care" id="care">
-  <div class="panel-head">
-    <h2>{{ _("How to look after it") }}</h2>
-    <span class="panel-links">
-      <a class="link" href="{{ path('animals_care', animal_id=animal.id) }}">{{ _("A sheet to print") }}</a>
-      <a class="link" href="{{ path('catalogue_summary', species_id=species.id) }}">{{ _("The species on one sheet") }}</a>
-    </span>
-  </div>
-  {{ sheet.care(care) }}
-</section>
-{% endif %}
-
 <div class="columns">
-  <section class="panel">
-    <h2>{{ _("Weight") }}</h2>
-    {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
-  </section>
-
-  {{ figure.feed_mix(animal, mix, mix_period, mix_taken, mix_periods) }}
-
   <section class="panel">
     <div class="panel-head">
       <h2>{{ _("Lately") }}</h2>
@@ -210,8 +197,43 @@
     <p class="muted">{{ _("Nothing recorded yet.") }}</p>
     {% endif %}
   </section>
+
+  <section class="panel">
+    <h2>{{ _("Weight") }}</h2>
+    {{ figure.weight_chart(chart, _("Weight of %(name)s over time", name=animal.name or animal.uid)) }}
+  </section>
+
+  {{ figure.feed_mix(animal, mix, mix_period, mix_taken, mix_periods) }}
+</div>
 </div>
 
+<div class="card-part" id="part-log" data-part="log"{% if card_tab != 'log' %} hidden{% endif %}>
+{{ log.quick_log(animal, species=species, menu=menu, offered=offered, plants=plants, usual=usual, logged=logged, logged_late=logged_late, check_when=check_when, now_local=now_local, failed=failed, failure=failure, undone=undone, check=check, was=was, ago=ago, pending=pending, confirmed=confirmed, preset=preset, salad=salad, place=enclosure, home=home, today=feed_today) }}
+</div>
+
+<div class="card-part" id="part-health" data-part="health"{% if card_tab != 'health' %} hidden{% endif %}>
+<div class="columns" id="health">
+  {{ health.cases_panel(animal, health_cases, feed_today, health_failure) }}
+  {{ health.quarantine_panel(animal, quarantine_open, quarantine_past, feed_today, quarantine_failure) }}
+</div>
+</div>
+
+<div class="card-part" id="part-care" data-part="care"{% if card_tab != 'care' %} hidden{% endif %}>
+{% if care %}
+<section class="panel wide animal-care" id="care">
+  <div class="panel-head">
+    <h2>{{ _("How to look after it") }}</h2>
+    <span class="panel-links">
+      <a class="link" href="{{ path('animals_care', animal_id=animal.id) }}">{{ _("A sheet to print") }}</a>
+      <a class="link" href="{{ path('catalogue_summary', species_id=species.id) }}">{{ _("The species on one sheet") }}</a>
+    </span>
+  </div>
+  {{ sheet.care(care) }}
+</section>
+{% endif %}
+</div>
+
+<div class="card-part" id="part-about" data-part="about"{% if card_tab != 'about' %} hidden{% endif %}>
 <div class="columns">
   <section class="panel">
     <h2>{{ _("Genetics") }}</h2>
@@ -305,11 +327,27 @@
 {{ lineage.chart(pedigree) }}
 {% endif %}
 
-{{ selling.panel(animal, sale, advert, channels, today, sale_error, sale_done, certify) }}
+<div class="actions card-manage">
+    {% if certify %}<a class="button ghost" href="{{ path('animals_record_pdf', animal_id=animal.id) }}" target="_blank" rel="noopener">{{ _("Record (PDF)") }}</a>{% endif %}
+    <form method="post" action="{{ path('animals_delete', animal_id=animal.id) }}"
+          onsubmit='return confirm({{ _("Remove this animal from the list? Its records stay.") | tojson }})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button ghost danger" type="submit">{{ _("Remove") }}</button>
+    </form>
+</div>
+</div>
 
+<div class="card-part" id="part-photos" data-part="photos"{% if card_tab != 'photos' %} hidden{% endif %}>
 <div class="columns">
   {{ files.gallery(animal, photos, share_ready) }}
   {{ files.papers(animal, papers, share_ready) }}
 </div>
+</div>
+
+<div class="card-part" id="part-sale" data-part="sale"{% if card_tab != 'sale' %} hidden{% endif %}>
+{{ selling.panel(animal, sale, advert, channels, today, sale_error, sale_done, certify) }}
+</div>
+
 <script src="{{ static('quicklog.js') }}" defer></script>
+<script src="{{ static('card.js') }}" defer></script>
 {% endblock %}

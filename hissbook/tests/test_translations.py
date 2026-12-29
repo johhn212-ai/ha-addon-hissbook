@@ -125,6 +125,8 @@ def test_a_plural_carries_every_form_the_language_has(language: str) -> None:
 # translated wrongly.
 SAME_MEANING: Final[frozenset[str]] = frozenset(
     {
+        # The tab of the card and the kind of record: both are the animal's health.
+        "Health",
         "Breeding season",
         "Female",
         # A feeding recorded on an animal and the heading of how it is fed.
