@@ -4,7 +4,7 @@
 
 Doplněk (add-on) pro Home Assistant na evidenci chovu plazů, chovatelských projektů a krmných chovů.
 
-> **Stav:** první veřejná verze 0.1.0. Od podzimu 2026 v každodenním provozu v autorově chovu; chyby prosím hlas jako issue.
+> **Stav:** veřejná beta. Od podzimu 2026 v každodenním provozu v autorově chovu; chyby prosím hlas jako issue.
 
 ## Co umí
 
