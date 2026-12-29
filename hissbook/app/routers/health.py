@@ -38,7 +38,7 @@ def _case(session: Session, animal_id: int, case_id: int) -> HealthCase:
 
 def _back(request: Request, animal_id: int, reason: str | None = None) -> Response:
     target = request.url_for("animals_detail", animal_id=animal_id).path
-    query = f"?health={reason}" if reason else ""
+    query = f"?health={reason}" if reason else "?tab=health"
     return RedirectResponse(f"{target}{query}#cases", status_code=HTTPStatus.SEE_OTHER)
 
 

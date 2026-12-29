@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 from http import HTTPStatus
-from typing import Annotated, Any
+from typing import Annotated, Any, Final
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
@@ -24,8 +24,8 @@ from app import (
     media,
     pedigree,
     placement,
-    plants,
     quarantine,
+    quick,
     record_sheet,
     sales,
     summaries,
@@ -46,10 +46,10 @@ from app.enums import (
     SpeciesGroup,
     Zygosity,
 )
-from app.events import Weighing, can_undo, latest, pending_feeds, timeline, weight_series
+from app.events import Weighing, latest, timeline, weight_series
 from app.forms import AnimalForm, GeneEntry, parse_animal_form, validate_genes
 from app.genotype_issues import issues_for, load_issues
-from app.i18n import get_timezone, gettext, local_today
+from app.i18n import gettext, local_today
 from app.models import Animal, Enclosure, Event, Gene, GeneLine, Quarantine, Species
 from app.morphs import complex_names, compose_morph_name, load_naming
 from app.readings import Reading, readings_for
@@ -145,28 +145,39 @@ def _shed_humidity(session: Session, where: Enclosure | None) -> Reading | None:
     return None
 
 
-def _just_logged(request: Request, session: Session, animal_id: int) -> Event | None:
-    """Return the record the quick log has just made, if it can still be undone."""
-    raw = request.query_params.get("logged")
-    if not raw or not is_whole(raw):
-        return None
-    event = session.get(Event, int(raw))
-    if event is None or event.animal_id != animal_id:
-        return None
-    # A record written for an earlier day is past the undo window the moment
-    # it is made; it is still confirmed, and offered for removal instead.
-    if not can_undo(event) and request.query_params.get("dated") != "1":
-        return None
-    return event
+# The parts of the card, in the order of its tabs.
+CARD_TABS: Final[tuple[str, ...]] = (
+    "overview",
+    "log",
+    "health",
+    "care",
+    "about",
+    "photos",
+    "sale",
+)
+# What the redirect after a form carries, and the part that form is in. The
+# part is opened by the server, so the answer is seen without any script.
+ANSWERED_IN: Final[tuple[tuple[str, frozenset[str]], ...]] = (
+    (
+        "log",
+        frozenset({"logged", "failed", "reason", "check", "undone", "confirmed"}),
+    ),
+    ("health", frozenset({"health", "quarantine"})),
+    ("sale", frozenset({"sale_error", "sale_done"})),
+    ("photos", frozenset({"uploaded", "removed"})),
+)
 
 
-def _questioned(request: Request) -> dict[str, int | None]:
-    """Return the weighing the quick log is asking about, if it is asking."""
-    numbers: dict[str, int | None] = {}
-    for name in ("check", "was", "ago"):
-        raw = request.query_params.get(name)
-        numbers[name] = int(raw) if raw and is_whole(raw) else None
-    return numbers
+def _card_tab(request: Request) -> str:
+    """Return which part of the card to open."""
+    asked = request.query_params.get("tab")
+    if asked in CARD_TABS:
+        return asked
+    given = set(request.query_params)
+    for name, params in ANSWERED_IN:
+        if given & params:
+            return name
+    return CARD_TABS[0]
 
 
 def _species_in_order(session: Session) -> list[Species]:
@@ -393,51 +404,35 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
     carried = service.carried_genes(session, [animal.id])[animal.id]
     naming = load_naming(session)
-    logged = _just_logged(request, session, animal.id)
     # Asked once per screen. Reading the gallery without it would stat every
     # file against a share that may be asleep.
     share = media.share_ready()
     where = session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None
     species = session.get(Species, animal.species_id)
     recent = list(session.scalars(timeline(animal.id).limit(RECENT_EVENTS)))
-    menu = diet.menu_for(session, species) if species is not None else None
+    log = quick.context(session, animal, species, where)
+    answer = quick.outcome(request, session, {animal.id}, animal.enclosure_id)
     morph = compose_morph_name(carried, naming)
     sale = sales.sale_of(session, animal)
     seen = glance.of(session, animal, species)
-    choices = feeding.offered(session, menu) if menu is not None else []
-    preset = feeding.preset(session, animal.id, menu, choices) if menu is not None else None
     meal = feeding.last_meal(session, animal.id)
-    salad = (
-        feeding.salad_preset(session, animal.id) if menu is not None and menu.eats_plants else None
-    )
     meal_day = feed_history.last_feed_day(session, animal.id)
     weighings = weight_series(session, animal.id)
     named = [
         *recent,
-        *(event for event in (meal, logged, preset.last if preset else None) if event),
+        *([meal] if meal is not None else []),
+        *quick.named_feeds(session, log, answer["logged"]),
         *(meal_day.entries if meal_day is not None else []),
     ]
     context = {
         "animal": animal,
         "species": species,
-        "menu": menu,
-        "offered": choices,
-        "preset": preset,
-        "salad": salad,
+        "card_tab": _card_tab(request),
+        **log,
+        **answer,
         "last_meal": meal,
         "meal_day": meal_day,
         "last_length": latest(session, animal.id, EventType.LENGTH),
-        "plants": (
-            plants.recent_first(
-                plants.for_feeding(session, species, menu.groups),
-                salad.recent_ids if salad else [],
-            )
-            if species is not None and menu is not None
-            else []
-        ),
-        "usual": (
-            diet.usual_prey_state(session, animal.id) if menu is not None and menu.prey else None
-        ),
         "feeders_named": diet.feeders_named(session, named),
         "returnable": feeding.returnable(session, recent),
         "put_back": feeding.put_back_ids(session, recent),
@@ -465,8 +460,6 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         **_mix(session, animal.id, request),
         "glance": seen,
         "shed_humidity": _shed_humidity(session, where) if seen.shed_incomplete else None,
-        # Days are counted in the configured time zone, as the overview counts them.
-        "feed_today": local_today(),
         "cover": media.cover_ids(session, [animal.id]).get(animal.id) if share else None,
         "recent": recent,
         "fit": placement.judge(session, animal, where) if where is not None else None,
@@ -476,20 +469,10 @@ async def animal_detail(request: Request, session: SessionDep, animal_id: int) -
         "share_ready": share,
         "photos": media.photos_for(session, animal.id) if share else [],
         "papers": media.papers_for(session, animal.id) if share else [],
-        "logged": logged,
-        "logged_late": logged is not None and not can_undo(logged),
-        "check_when": request.query_params.get("when") or "",
-        "now_local": datetime.now(get_timezone()).strftime("%Y-%m-%dT%H:%M"),
-        "failed": request.query_params.get("failed"),
-        "failure": request.query_params.get("reason"),
-        "undone": bool(request.query_params.get("undone")),
-        "pending": pending_feeds(session, animal.id),
         **_quarantines(session, animal.id, request),
         "health_cases": health.cases_for(session, animal.id),
         "health_failure": request.query_params.get("health"),
         "health_kinds": health.WRITTEN_KINDS,
-        "confirmed": bool(request.query_params.get("confirmed")),
-        **_questioned(request),
         **_plans(session, animal.id),
     }
     return _templates(request).TemplateResponse(
@@ -627,7 +610,7 @@ async def delete_animal(request: Request, session: SessionDep, animal_id: int) -
 
 def _to_quarantine(request: Request, animal_id: int, reason: str | None = None) -> Response:
     target = request.url_for("animals_detail", animal_id=animal_id).path
-    query = f"?quarantine={reason}" if reason else ""
+    query = f"?quarantine={reason}" if reason else "?tab=health"
     return RedirectResponse(f"{target}{query}#quarantine", status_code=HTTPStatus.SEE_OTHER)
 
 

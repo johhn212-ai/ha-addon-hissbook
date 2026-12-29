@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HissBook 0.6.0\n"
+"Project-Id-Version: HissBook 0.7.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 20:03+0100\n"
+"POT-Creation-Date: 2026-12-29 21:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -647,6 +647,12 @@ msgid "Health"
 msgstr ""
 
 msgid "UVB changed"
+msgstr ""
+
+msgid "Water changed"
+msgstr ""
+
+msgid "Cleaning"
 msgstr ""
 
 msgid "live"
@@ -2059,6 +2065,9 @@ msgid_plural "%(count)s open cases"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Feed waiting to be confirmed"
+msgstr ""
+
 msgid "Came to the collection"
 msgstr ""
 
@@ -2068,13 +2077,19 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-msgid "Record (PDF)"
+msgid "Parts of the card"
 msgstr ""
 
-msgid "Remove this animal from the list? Its records stay."
+msgid "New record"
 msgstr ""
 
-msgid "Remove"
+msgid "Genetics and origin"
+msgstr ""
+
+msgid "Photos and papers"
+msgstr ""
+
+msgid "Sale"
 msgstr ""
 
 msgid "Last fed"
@@ -2135,19 +2150,6 @@ msgstr ""
 msgid "Too small"
 msgstr ""
 
-msgid "How to look after it"
-msgstr ""
-
-msgid "A sheet to print"
-msgstr ""
-
-msgid "The species on one sheet"
-msgstr ""
-
-#, python-format
-msgid "Weight of %(name)s over time"
-msgstr ""
-
 msgid "Lately"
 msgstr ""
 
@@ -2155,6 +2157,19 @@ msgid "Put it back"
 msgstr ""
 
 msgid "Nothing recorded yet."
+msgstr ""
+
+#, python-format
+msgid "Weight of %(name)s over time"
+msgstr ""
+
+msgid "How to look after it"
+msgstr ""
+
+msgid "A sheet to print"
+msgstr ""
+
+msgid "The species on one sheet"
 msgstr ""
 
 msgid "Gene"
@@ -2188,6 +2203,15 @@ msgid "Parents"
 msgstr ""
 
 msgid "Came from the plan"
+msgstr ""
+
+msgid "Record (PDF)"
+msgstr ""
+
+msgid "Remove this animal from the list? Its records stay."
+msgstr ""
+
+msgid "Remove"
 msgstr ""
 
 msgid "New animal"
@@ -4073,22 +4097,19 @@ msgstr ""
 msgid "Open the card"
 msgstr ""
 
-msgid "Blue eyes"
+msgid "Given"
 msgstr ""
 
-msgid "Stool"
+msgid "Weight and stool"
 msgstr ""
 
 msgid "Weight in grams"
 msgstr ""
 
-msgid "Given"
+msgid "Stool"
 msgstr ""
 
 msgid "Who lives here"
-msgstr ""
-
-msgid "Feed everyone"
 msgstr ""
 
 msgid "Nobody lives here to be fed."
@@ -4804,9 +4825,6 @@ msgid "Spent this season"
 msgstr ""
 
 msgid "It counts in Money as keeping the feeders."
-msgstr ""
-
-msgid "Sale"
 msgstr ""
 
 msgid "Sold to another keeper: out of the stock, and the price into Money."
@@ -5577,6 +5595,9 @@ msgid "Free"
 msgstr ""
 
 msgid "Nobody yet."
+msgstr ""
+
+msgid "What was done here lately"
 msgstr ""
 
 msgid "Readings"
@@ -6528,6 +6549,9 @@ msgstr ""
 msgid "The male"
 msgstr ""
 
+msgid "Feed everyone"
+msgstr ""
+
 #, python-format
 msgid "%(count)s left out: the species does not eat that."
 msgid_plural "%(count)s left out: their species does not eat that."
@@ -6961,9 +6985,6 @@ msgstr ""
 msgid "This entry is not complete."
 msgstr ""
 
-msgid "Quick log"
-msgstr ""
-
 #, python-format
 msgid "%(now)s g is more than three times the last weighing of %(before)s g."
 msgstr ""
@@ -7010,6 +7031,9 @@ msgstr[1] ""
 msgid "Count"
 msgstr ""
 
+msgid "How many were eaten, what exactly"
+msgstr ""
+
 msgid "Of those eaten"
 msgstr ""
 
@@ -7020,6 +7044,30 @@ msgid "What exactly"
 msgstr ""
 
 msgid "Shed stuck on"
+msgstr ""
+
+msgid "Blue eyes"
+msgstr ""
+
+msgid "Water and cleaning"
+msgstr ""
+
+msgid "Fresh water"
+msgstr ""
+
+msgid "Mess picked out"
+msgstr ""
+
+msgid "Cleaned all through"
+msgstr ""
+
+msgid "Water:"
+msgstr ""
+
+msgid "Cleaned:"
+msgstr ""
+
+msgid "Quick log"
 msgstr ""
 
 msgid "Weight and length"
@@ -7049,6 +7097,12 @@ msgstr ""
 msgid "dusted with"
 msgstr ""
 
+msgid "all through"
+msgstr ""
+
+msgid "mess picked out"
+msgstr ""
+
 #, python-format
 msgid "offered %(when)s"
 msgstr ""
@@ -7070,6 +7124,10 @@ msgid "Same bowl for more animals"
 msgstr ""
 
 msgid "Last salad"
+msgstr ""
+
+#, python-format
+msgid "Other plants (%(count)s)"
 msgstr ""
 
 msgid "Price paid"

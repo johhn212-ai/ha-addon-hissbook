@@ -178,7 +178,7 @@
           <button class="link danger" type="submit">{{ _("Let the reservation go") }}</button>
         </form>
         {% endif %}
-        <a class="link" href="{{ path('animals_detail', animal_id=animal.id) }}#sale">{{ _("Advert and certificate on its card") }}</a>
+        <a class="link" href="{{ path('animals_detail', animal_id=animal.id) }}?tab=sale#sale">{{ _("Advert and certificate on its card") }}</a>
       </details>
     </li>
     {% endfor %}

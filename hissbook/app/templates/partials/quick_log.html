@@ -13,24 +13,12 @@
 {% endif %}
 {% endmacro %}
 
-{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, logged_late=false, check_when='', now_local='', failed=none, failure=none, undone=false, check=none, was=none, ago=none, pending=none, confirmed=false, preset=none, salad=none) %}
-{% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
-{# A species that eats both - a bearded dragon, a box turtle - gets two forms:
-   the salad, mixed from several plants in one go, and everything else. #}
-{% set both = menu is not none and menu.eats_plants and menu.eats_other %}
-{% set feed_form = 'ql-feed-' ~ animal.id if (menu is none or menu.eats_other) else 'ql-salad-' ~ animal.id %}
-<section class="panel quick">
-  <div class="panel-head ql-top">
-    <h2>{{ _("Quick log") }}</h2>
-    {# One "when" for the whole log. It belongs to the feed form by the form
-       attribute, so a back-dated feed works without the script; the script
-       carries it into every other form here on submit. #}
-    <label class="field ql-when">
-      <span>{{ _("When, if not now") }}</span>
-      <input type="datetime-local" name="when" form="{{ feed_form }}" data-ql-when{% if now_local %} max="{{ now_local }}"{% endif %}>
-    </label>
-  </div>
+{# Where the answer lands: the page of the scanned label, when that is where
+   the tap was made. Nothing on the animal's own card. #}
+{% macro back_to(tag) %}{% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}{% endmacro %}
 
+{# What the last tap came to, with the way to take it back. #}
+{% macro status(animal=none, logged=none, logged_late=false, check=none, was=none, ago=none, check_when='', failure=none, undone=false, confirmed=false, tag='') %}
   {% if check %}
   <div class="inline-error" role="alert">
     <span>
@@ -45,7 +33,7 @@
       {{ _("Check the scale before recording it.") }}
     </span>
     <form method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="type" value="weight">
       <input type="hidden" name="grams" value="{{ check }}">
       <input type="hidden" name="confirm" value="1">
@@ -59,7 +47,8 @@
   <div class="inline-error ok" role="status">
     <span>{{ _("Recorded for %(when)s: %(what)s", when=format_datetime(logged.ts, 'short'), what=event_type_label(logged.type)) }} {{ entry_line(logged) }}</span>
     <form method="post" action="{{ path('events_delete', event_id=logged.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if animal %}<input type="hidden" name="animal" value="{{ animal.id }}">{% endif %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <button class="button ghost" type="submit">{{ _("Undo") }}</button>
     </form>
   </div>
@@ -67,7 +56,8 @@
   <div class="inline-error ok" role="status">
     <span>{{ _("Recorded: %(what)s", what=event_type_label(logged.type)) }} {{ entry_line(logged) }}</span>
     <form method="post" action="{{ path('events_undo', event_id=logged.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if animal %}<input type="hidden" name="animal" value="{{ animal.id }}">{% endif %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <button class="button ghost" type="submit">{{ _("Undo") }}</button>
     </form>
   </div>
@@ -78,21 +68,15 @@
   {% elif failure %}
   <div class="inline-error" role="alert"><span>{{ reason(failure) }}</span></div>
   {% endif %}
-
-  {% if pending %}
-  <div class="pending-feeds">
-    <h3>{{ _("Waiting to be confirmed") }}</h3>
-    {% for entry in pending %}{{ confirm_feed(entry, animal) }}{% endfor %}
-  </div>
-  {% endif %}
+{% endmacro %}
 
   {# Feeding first: what is offered is in plain sight, starting at the last
      feed, and the three outcomes are the buttons that send it. One tap still
      repeats the usual meal; anything different is changed above the buttons
      first, so the record always says what was fed. #}
-  {% if menu is none or menu.eats_other %}
+{% macro meal_form(animal, menu=none, offered=none, plants=none, usual=none, preset=none, both=false, tag='') %}
   <form id="ql-feed-{{ animal.id }}" class="ql-section ql-feed" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
     <input type="hidden" name="type" value="feed">
     <div class="ql-head">
       <h3>{% if both %}{{ _("Insects and other food") }}{% else %}{{ _("Feeding") }}{% endif %}</h3>
@@ -104,7 +88,7 @@
     <div class="ql-fields">
       <label class="field">
         <span>{{ _("Food") }}</span>
-        <select name="food_group">
+        <select name="food_group" data-ql-group>
           {% if not menu.known %}<option value="">—</option>{% endif %}
           {% set chosen = preset.food_group if preset and preset.food_group in menu.other_offers|map(attribute='group')|list else menu.other_default %}
           {% for offer in menu.other_offers %}
@@ -121,14 +105,14 @@
       {% set picked = preset.source if preset else '' %}
       <label class="field ql-wide">
         <span>{{ _("Food item") }}</span>
-        <select name="feeder">
+        <select name="feeder" data-ql-feeder>
           <option value="">—</option>
           {% for block in offered %}
           {% set name = local_text(block.species.name_i18n) %}
           {% if block.stock %}
           <optgroup label="{{ _('%(name)s from your stock', name=name) }}">
             {% for source in block.stock %}
-            <option value="{{ source.value }}"{% if source.value == picked %} selected{% endif %}>
+            <option data-group="{{ block.species.food_group.value if block.species.food_group else '' }}" value="{{ source.value }}"{% if source.value == picked %} selected{% endif %}>
               {{ local_text(source.item.name_i18n) }} · {{ source.colony.name }}{% if source.litter %} · {{ _("litter of %(when)s", when=format_date(source.litter.born_date, 'short')) }}{% endif %} · {% trans count=source.remaining %}{{ count }} left{% pluralize %}{{ count }} left{% endtrans %}
             </option>
             {% endfor %}
@@ -137,7 +121,7 @@
           <optgroup label="{{ _('%(name)s from elsewhere', name=name) }}">
             {% for item in block.items %}
             {% set value = 'item:' ~ item.id %}
-            <option value="{{ value }}"{% if value == picked %} selected{% endif %}>{{ local_text(item.name_i18n) }}</option>
+            <option data-group="{{ block.species.food_group.value if block.species.food_group else '' }}" value="{{ value }}"{% if value == picked %} selected{% endif %}>{{ local_text(item.name_i18n) }}</option>
             {% endfor %}
           </optgroup>
           {% endfor %}
@@ -174,6 +158,10 @@
         </select>
       </label>
       {% endif %}
+    </div>
+    <details class="more">
+      <summary>{{ _("How many were eaten, what exactly") }}</summary>
+      <div class="ql-fields">
       {% if menu.counted %}
       <label class="field">
         <span>{{ _("Of those eaten") }}</span>
@@ -193,7 +181,8 @@
         {% endfor %}
       </datalist>
       {% endif %}
-    </div>
+      </div>
+    </details>
     {% endif %}
     <div class="taps">
       <button class="tap fed" type="submit" name="accepted" value="true">{{ _("Fed") }}</button>
@@ -202,16 +191,13 @@
       <button class="tap" type="submit" name="pending" value="true">{{ _("Offered") }}</button>
     </div>
   </form>
-  {% endif %}
+{% endmacro %}
 
-  {% if menu is not none and menu.eats_plants %}
-  {{ salad_form(animal, menu, plants, salad, feed_form if not menu.eats_other else 'ql-salad-' ~ animal.id, both) }}
-  {% endif %}
-
+{% macro shed_form(animal, species=none, tag='') %}
   {% if species is none or species.sheds %}
   {# A shed is whole unless a part is ticked; blue eyes come a week before. #}
   <form class="ql-section" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
     <input type="hidden" name="type" value="shed">
     <h3>{{ _("Shed") }}</h3>
     <div class="ql-fields">
@@ -230,11 +216,82 @@
     </div>
   </form>
   {% endif %}
+{% endmacro %}
+
+{# Water and cleaning: done to the place, so whoever lives there shares it. #}
+{% macro home_form(place, home, today, animal=none, tag='') %}
+<div class="ql-section ql-home">
+  <div class="ql-head">
+    <h3>{{ _("Water and cleaning") }}</h3>
+    <p class="muted ql-last">{{ home_line(home, today) }}</p>
+  </div>
+  <div class="taps">
+    {% for label, extra in [(_("Fresh water"), {'type': 'water'}), (_("Mess picked out"), {'type': 'cleaning', 'scope': 'spot'}), (_("Cleaned all through"), {'type': 'cleaning', 'scope': 'full'})] %}
+    <form method="post" action="{{ path('events_log_place', enclosure_id=place.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
+      {% if animal %}<input type="hidden" name="animal" value="{{ animal.id }}">{% endif %}
+      {% for key, value in extra.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <button class="tap" type="submit">{{ label }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro ago_line(days) -%}
+{% if days == 0 %}{{ _("today") }}{% else %}{% trans count=days %}{{ count }} day ago{% pluralize %}{{ count }} days ago{% endtrans %}{% endif %}
+{%- endmacro %}
+
+{% macro home_line(home, today) -%}
+{{ _("Water:") }} {% if home.water %}{{ ago_line(home.days_since(home.water, today)) }}{% else %}{{ _("not recorded") }}{% endif %} · {{ _("Cleaned:") }} {% if home.cleaned %}{{ ago_line(home.days_since(home.cleaned, today)) }}{% else %}{{ _("not recorded") }}{% endif %}
+{%- endmacro %}
+
+{% macro quick_log(animal, species=none, menu=none, offered=none, plants=none, usual=none, logged=none, logged_late=false, check_when='', now_local='', failed=none, failure=none, undone=false, check=none, was=none, ago=none, pending=none, confirmed=false, preset=none, salad=none, place=none, home=none, today=none) %}
+{% set tag = '' %}
+{% set chelonian = species is not none and species.group.value in ('tortoise', 'turtle') %}
+{# A species that eats both - a bearded dragon, a box turtle - gets two forms:
+   the salad, mixed from several plants in one go, and everything else. #}
+{% set both = menu is not none and menu.eats_plants and menu.eats_other %}
+{% set feed_form = 'ql-feed-' ~ animal.id if (menu is none or menu.eats_other) else 'ql-salad-' ~ animal.id %}
+<section class="panel quick">
+  <div class="panel-head ql-top">
+    <h2>{{ _("Quick log") }}</h2>
+    {# One "when" for the whole log. It belongs to the feed form by the form
+       attribute, so a back-dated feed works without the script; the script
+       carries it into every other form here on submit. #}
+    <label class="field ql-when">
+      <span>{{ _("When, if not now") }}</span>
+      <input type="datetime-local" name="when" form="{{ feed_form }}" data-ql-when{% if now_local %} max="{{ now_local }}"{% endif %}>
+    </label>
+  </div>
+
+  {{ status(animal, logged, logged_late, check, was, ago, check_when, failure, undone, confirmed) }}
+
+  {% if pending %}
+  <div class="pending-feeds">
+    <h3>{{ _("Waiting to be confirmed") }}</h3>
+    {% for entry in pending %}{{ confirm_feed(entry, animal) }}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if menu is none or menu.eats_other %}
+  {{ meal_form(animal, menu, offered, plants, usual, preset, both) }}
+  {% endif %}
+
+  {% if menu is not none and menu.eats_plants %}
+  {{ salad_form(animal, menu, plants, salad, feed_form if not menu.eats_other else 'ql-salad-' ~ animal.id, both) }}
+  {% endif %}
+
+  {% if place and home %}
+  {{ home_form(place, home, today, animal=animal) }}
+  {% endif %}
+
+  {{ shed_form(animal, species) }}
 
   <div class="ql-section">
     <h3>{{ _("Weight and length") }}</h3>
     <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="type" value="weight">
       <label class="field">
         <span>{{ _("Weight in grams") }}</span>
@@ -244,7 +301,7 @@
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
     <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="type" value="length">
       <label class="field">
         <span>{% if chelonian %}{{ _("Carapace length in millimetres") }}{% else %}{{ _("Length in millimetres") }}{% endif %}</span>
@@ -270,7 +327,7 @@
   <div class="ql-section">
     <h3>{{ _("Other records") }}</h3>
     <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="type" value="note">
       <label class="field">
         <span>{{ _("Note") }}</span>
@@ -280,7 +337,7 @@
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
     <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="type" value="supplement">
       <label class="field">
         <span>{{ _("Supplement") }}</span>
@@ -293,14 +350,14 @@
       <button class="button" type="submit">{{ _("Record") }}</button>
     </form>
     <form class="taps" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="type" value="defecation">
       <button class="tap" type="submit">{{ _("Stool") }}</button>
     </form>
     <details class="more"{% if failed == 'health' %} open{% endif %}>
       <summary>{{ _("A symptom, with what was done about it") }}</summary>
       <form class="tap-row" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
         <input type="hidden" name="type" value="health">
         <label class="field">
           <span>{{ _("Symptom") }}</span>
@@ -343,6 +400,8 @@
   {% if entry.payload.get('stage') == 'opaque' %}{{ _("blue eyes") }}
   {%- elif entry.payload.get('complete', true) %}{{ _("in one piece") }}
   {%- else %}{{ _("in pieces") }}{% if entry.payload.get('retained') %} <span class="muted">· {% for part in entry.payload.get('retained') %}{{ shed_part_label(part) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}{% endif %}
+{%- elif entry.type.value == 'cleaning' -%}
+  {% if entry.payload.get('scope') == 'full' %}{{ _("all through") }}{% else %}{{ _("mess picked out") }}{% endif %}
 {%- elif entry.type.value == 'supplement' -%}
   {{ supplement_kind_label(entry.payload.get('kind', 'calcium')) }}
 {%- elif entry.type.value == 'health' -%}
@@ -352,7 +411,7 @@
 
 {# A feed offered and waiting for the morning: taken, refused, or how many
    of a counted feed were eaten. `back` is where the answer lands. #}
-{% macro confirm_feed(entry, animal, back='') %}
+{% macro confirm_feed(entry, animal, back='', tag='') %}
 {% set fed = entry.payload %}
 <div class="confirm-feed">
   <span class="what">
@@ -363,7 +422,7 @@
   <span class="round-taps">
     {% for outcome, label, style in [('taken', _("Eaten"), 'fed'), ('refused', _("Refused"), 'refused')] %}
     <form method="post" action="{{ path('events_confirm', event_id=entry.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
       <input type="hidden" name="outcome" value="{{ outcome }}">
       {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
       <button class="tap-small {{ style }}" type="submit">{{ label }}</button>
@@ -372,7 +431,7 @@
   </span>
   {% if fed.get('count') and fed.get('count') > 1 %}
   <form class="tap-row" method="post" action="{{ path('events_confirm', event_id=entry.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
     <input type="hidden" name="outcome" value="partly">
     {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
     <label class="field">
@@ -388,11 +447,20 @@
 </div>
 {% endmacro %}
 
+{% macro plant_chips(plants, salad) %}
+<ul class="chips">
+  {% for plant in plants %}
+  <li><label class="chip toggle"><input type="checkbox" name="plant_ids" value="{{ plant.id }}"{% if salad and plant.id in salad.plant_ids %} checked{% endif %}> {{ local_text(plant.name_i18n) }}</label></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% set PLANTS_SHOWN = 12 %}
 {# A salad mixed from several plants in one go, sprinkled with whatever went
    on it. Starts at the last bowl, so one tap repeats it. #}
-{% macro salad_form(animal, menu, plants, salad, form_id, both) %}
+{% macro salad_form(animal, menu, plants, salad, form_id, both, tag='') %}
 <form id="{{ form_id }}" class="ql-section ql-feed ql-salad" method="post" action="{{ path('events_log', animal_id=animal.id) }}">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ back_to(tag) }}
   <input type="hidden" name="type" value="feed">
   {% if menu.plant_default %}<input type="hidden" name="food_group" value="{{ menu.plant_default.value }}">{% endif %}
   <div class="ql-head">
@@ -406,11 +474,15 @@
     {% if plants %}
     <fieldset class="field ql-wide">
       <legend>{{ _("What went into the bowl") }}</legend>
-      <ul class="chips">
-        {% for plant in plants %}
-        <li><label class="chip toggle"><input type="checkbox" name="plant_ids" value="{{ plant.id }}"{% if salad and plant.id in salad.plant_ids %} checked{% endif %}> {{ local_text(plant.name_i18n) }}</label></li>
-        {% endfor %}
-      </ul>
+      {# What this animal gets most is first; the rest of a long menu waits
+         behind one tap, so the buttons below stay within reach. #}
+      {{ plant_chips(plants[:PLANTS_SHOWN], salad) }}
+      {% if plants | length > PLANTS_SHOWN %}
+      <details class="more">
+        <summary>{{ _("Other plants (%(count)s)", count=plants | length - PLANTS_SHOWN) }}</summary>
+        {{ plant_chips(plants[PLANTS_SHOWN:], salad) }}
+      </details>
+      {% endif %}
     </fieldset>
     {% endif %}
     <label class="field">

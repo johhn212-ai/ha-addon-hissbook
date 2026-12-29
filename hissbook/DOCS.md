@@ -81,17 +81,24 @@ upload is refused with a message instead of an error page.
 **Came to the collection** on the animal's form is the day it arrived — bought, swapped or taken in — beside the day it hatched; it shows under the name and in the details. It cannot be in the future or before the hatch date. A plan fulfilled as a purchase fills it with the day it was fulfilled.
 
 
-The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last length; its last shed, for a species that sheds; and where it lives, with **Move**. The quick log follows straight away. Genetics, details, the pedigree, the sale, photos and papers are further down.
+The page opens on the animal: its newest photograph (or the species' picture, marked as such and credited as its licence asks), its name, morph, species and status. Under that, a row of tiles says what a keeper opens the page for — when it last ate and when the next feed is due, counted the way the overview counts it (a refusal does not count as a meal, days are counted in the time zone set in the options, and a late feed is marked); its last weight with the change since the weighing before; its last length; its last shed, for a species that sheds; and where it lives, with **Move** and when its water was last changed and the place last cleaned.
+
+The card is in parts, one tab each: **Overview** (the tiles, the latest records, the weight chart and what it was fed), **New record** (the quick log), **Health** (cases and quarantine), **Care**, **Genetics and origin** (with the details, the pedigree, **Record (PDF)** and **Remove**), **Photos and papers** and **Sale**. A number beside a tab is what waits there: feeds to confirm, open health cases.
 
 ### The quick log
 
-The quick log is in four parts. **Feeding** shows what is being fed — the food,
+The quick log is in parts. **Feeding** shows what is being fed — the food,
 the size and where it comes from (a litter or a bin of your stock, or bought
 in), how many, how it was offered, what it was dusted with — and starts at the
 animal's last feed, which is named beside the heading. **Fed**, **Refused** and
 **Offered** send it, so one tap repeats the usual meal and the record always
 says what it was. A size fed from the stock that is no longer held starts
-empty rather than as bought in, so a tap never takes it off nothing. **Shed**
+empty rather than as bought in, so a tap never takes it off nothing. **Water
+and cleaning** is one tap each: *Fresh water*, *Mess picked out*, *Cleaned all
+through*. They are written about the place, so animals living together share
+them, and the place's own page lists the latest. *Cleaned all through* also
+starts the place's *Thorough cleaning* upkeep over, if it has one; taking the
+record back puts that countdown back. **Shed**
 records a shed (whole unless a part is ticked) or blue eyes; **Weight and
 length** and **Other records** (note, supplement, stool, a symptom) follow.
 The last-fed tile names the last meal under its date, and the note after a
@@ -208,9 +215,12 @@ Home Assistant then fires `tag_scanned`. With the option `tag_scans` on (the
 default) the add-on listens for it, and for a tag of the collection sends a
 notification **to the phone that scanned** (its `mobile_app_…` service, or
 `notify_service` when that is not found). Tapping it opens the **quick
-actions**: fed, refused, offered, shed, blue eyes, stool, a weight, the
-doses due; for a place, everyone living there with fed / refused / offered
-and its upkeep. The overview also offers the latest scan at the top for five
+actions**: the feed form with the food, the count and how it was offered, a
+salad for an animal that eats plants, water and cleaning, shed, blue eyes,
+stool, a weight, the doses due; for a place, its water and cleaning, everyone
+living there with fed / refused / offered, one feed for all of them, and its
+upkeep. Every tap comes back to the same page with **Undo**, so several
+things are done in a row. The overview also offers the latest scan at the top for five
 minutes, so nothing is lost when a notification does not arrive. The same
 event can drive your own automations.
 

@@ -77,8 +77,10 @@ def test_the_quick_actions_open_for_an_animal_and_a_place(build_client: ClientFa
     assert ">Offered</button>" in on_animal.text
     assert "Blue eyes" in on_animal.text
     assert on_place.status_code == HTTPStatus.OK
-    assert "Who lives here" in on_place.text
-    assert "PR-0500" in on_place.text
+    # Somebody living alone is fed from the label on the box.
+    assert ">Bubu</a>" in on_place.text
+    assert 'name="feeder"' in on_place.text
+    assert "Fresh water" in on_place.text
     assert scanned.status_code == HTTPStatus.SEE_OTHER
     assert scanned.headers["location"].endswith(f"/tag/{animal_tag}")
     assert unknown.status_code == HTTPStatus.NOT_FOUND

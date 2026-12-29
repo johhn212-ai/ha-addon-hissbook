@@ -30,7 +30,14 @@ from sqlalchemy.orm import Session
 
 from app.enums import EventType, FoodGroup, LengthMeasure, PreyState, SupplementKind
 from app.i18n import get_timezone
-from app.models import Animal, Enclosure, Event, StockMovement
+from app.models import (
+    Animal,
+    Enclosure,
+    Event,
+    MaintenanceItem,
+    MaintenanceLog,
+    StockMovement,
+)
 
 # A hatchling ball python weighs about 60 g and the heaviest reticulated
 # python on record is well under 200 kg, but a keeper's scale reads grams and
@@ -232,6 +239,16 @@ class UvbChangePayload(Payload):
     """A UVB tube replaced. Belongs to a place rather than an animal."""
 
 
+class WaterPayload(Payload):
+    """Fresh water in the bowl. Belongs to a place rather than an animal."""
+
+
+class CleaningPayload(Payload):
+    """A place cleaned: the mess picked out, or everything taken apart."""
+
+    scope: Literal["spot", "full"] = "spot"
+
+
 class NotePayload(Payload):
     """A note. The note itself is a column of the event."""
 
@@ -245,13 +262,20 @@ PAYLOADS: Final[dict[EventType, type[Payload]]] = {
     EventType.SUPPLEMENT: SupplementPayload,
     EventType.HEALTH: HealthPayload,
     EventType.UVB_CHANGE: UvbChangePayload,
+    EventType.WATER: WaterPayload,
+    EventType.CLEANING: CleaningPayload,
     EventType.NOTE: NotePayload,
 }
 
+# Two dragons share one bowl, so its water is written once, about the place.
+HOME_EVENTS: Final[frozenset[EventType]] = frozenset({EventType.WATER, EventType.CLEANING})
 # What a place can have recorded about it. An enclosure does not shed.
-PLACE_EVENTS: Final[frozenset[EventType]] = frozenset(
-    {EventType.UVB_CHANGE, EventType.HEALTH, EventType.NOTE}
+PLACE_EVENTS: Final[frozenset[EventType]] = (
+    frozenset({EventType.UVB_CHANGE, EventType.HEALTH, EventType.NOTE}) | HOME_EVENTS
 )
+# What a thorough cleaning wrote into the upkeep, kept in its payload by
+# `app.home_care` and never taken from a form.
+UPKEEP_LOGS: Final[str] = "upkeep_logs"
 
 
 class EventError(Exception):
@@ -353,6 +377,8 @@ def record(
     """Write one event, with its payload checked first."""
     if (animal is None) == (enclosure is None):
         raise EventError(REASON_SUBJECT)
+    if animal is not None and kind in HOME_EVENTS:
+        raise EventError(REASON_SUBJECT)
     event = Event(
         animal_id=animal.id if animal is not None else None,
         enclosure_id=enclosure.id if enclosure is not None else None,
@@ -414,6 +440,30 @@ def undo(session: Session, event: Event, now: datetime | None = None) -> None:
     remove(session, event)
 
 
+def _take_back_upkeep(session: Session, event: Event) -> None:
+    """Forget what a thorough cleaning wrote into the upkeep of its place."""
+    written = event.payload.get(UPKEEP_LOGS)
+    if event.type is not EventType.CLEANING or not isinstance(written, list):
+        return
+    for log_id in written:
+        entry = session.get(MaintenanceLog, log_id)
+        if entry is None:
+            continue
+        item = session.get(MaintenanceItem, entry.item_id)
+        session.delete(entry)
+        session.flush()
+        # The first cleaning ever also started the item's clock.
+        if (
+            item is not None
+            and item.installed_on == entry.done_on
+            and session.scalar(
+                select(MaintenanceLog.id).where(MaintenanceLog.item_id == item.id).limit(1)
+            )
+            is None
+        ):
+            item.installed_on = None
+
+
 def remove(session: Session, event: Event) -> None:
     """Take a record out of the timeline, and what it did to the feeder stock.
 
@@ -426,6 +476,7 @@ def remove(session: Session, event: Event) -> None:
         select(StockMovement).where(StockMovement.event_id == event.id)
     ):
         session.delete(movement)
+    _take_back_upkeep(session, event)
     session.flush()
     session.delete(event)
     session.flush()

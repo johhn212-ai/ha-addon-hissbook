@@ -15,13 +15,13 @@ from sqlalchemy.orm import Session
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException
 
-from app import codes, health, media, placement, scanning, tags, upkeep
+from app import codes, diet, health, home_care, media, placement, quick, scanning, tags, upkeep
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import AnimalStatus, MaintenanceAction
-from app.events import pending_feeds
 from app.i18n import local_today
 from app.models import Animal, Cabinet, Enclosure, Rack, Species
+from app.routers.housing import group_banner, group_menu
 from app.routers.media import read_capped
 from app.species import sorted_by_name
 
@@ -184,37 +184,59 @@ async def tag_actions(request: Request, session: SessionDep, tag_id: str) -> Res
         # A cage of feeders: its card opens on what is due, with Done beside each.
         target = request.url_for("feeders_colony", colony_id=found.colony.id).path
         return RedirectResponse(f"{target}?tag=1#care", status_code=HTTPStatus.SEE_OTHER)
-    context: dict[str, Any] = {"found": found, "tag_id": tags.parse(tag_id), "today": local_today()}
-    if found.animal is not None:
-        animal = found.animal
-        species = session.get(Species, animal.species_id)
-        context |= {
-            "animal": animal,
-            "species": species,
-            "place": session.get(Enclosure, animal.enclosure_id) if animal.enclosure_id else None,
-            "pending": pending_feeds(session, animal.id),
-            "doses": [
-                dose
-                for dose in health.doses_due(session, local_today())
-                if dose.animal.id == animal.id
-            ],
-        }
-    else:
-        place = found.place
-        if place is None:
-            raise HTTPException(status_code=HTTPStatus.NOT_FOUND)
+    place = found.place
+    resident = found.animal
+    residents: list[Animal] = []
+    if resident is not None:
+        if resident.enclosure_id:
+            place = session.get(Enclosure, resident.enclosure_id)
+    elif place is not None:
         residents = placement.occupants(session, place.id)
+        # Somebody living alone is who the food on this label is for.
+        if len(residents) == 1:
+            resident = residents[0]
+    today = local_today()
+    answer = quick.outcome(
+        request,
+        session,
+        {resident.id} if resident is not None else {one.id for one in residents},
+        place.id if place is not None else None,
+    )
+    context: dict[str, Any] = {
+        "found": found,
+        "tag_id": tags.parse(tag_id),
+        "today": today,
+        "feed_today": today,
+        "animal": resident,
+        "species": None,
+        "place": place,
+        "home": home_care.of(session, place.id) if place is not None else None,
+        "residents": residents,
+        "doses": [],
+        "cleaning": [],
+        "maintenance_actions": list(MaintenanceAction),
+        **answer,
+    }
+    named = [event for event in (answer["logged"],) if event is not None]
+    if resident is not None:
+        species = session.get(Species, resident.species_id)
+        log = quick.context(session, resident, species, place)
+        named = quick.named_feeds(session, log, answer["logged"])
         context |= {
-            "place": place,
-            "residents": residents,
-            "cleaning": [
-                entry for entry in upkeep.for_enclosure(session, place.id) if not entry.retired
+            **log,
+            "species": species,
+            "doses": [
+                dose for dose in health.doses_due(session, today) if dose.animal.id == resident.id
             ],
-            "maintenance_actions": list(MaintenanceAction),
-            "pending_by_animal": {
-                resident.id: pending_feeds(session, resident.id) for resident in residents
-            },
         }
+    if found.place is not None:
+        context["cleaning"] = [
+            entry for entry in upkeep.for_enclosure(session, found.place.id) if not entry.retired
+        ]
+        context["resident_tags"] = {one.id: tags.tag_id_for(one) for one in residents}
+        if len(residents) > 1:
+            context |= group_menu(session, residents) | group_banner(request)
+    context["feeders_named"] = diet.feeders_named(session, named)
     return _templates(request).TemplateResponse(
         request=request, name="codes/tap.html", context=context
     )

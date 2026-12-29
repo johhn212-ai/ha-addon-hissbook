@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/group_feed.html" as feed_all with context %}
 {% import "partials/upkeep.html" as upkeep with context %}
+{% import "partials/quick_log.html" as log with context %}
 {% import "housing/_assign.html" as assign with context %}
 
 {% block title %}{{ enclosure.name }} · HissBook{% endblock %}
@@ -68,6 +69,27 @@
       <p class="muted">{{ _("Nobody yet.") }}</p>
     </section>
     {% endif %}
+    <section class="panel quick" id="home">
+      {{ log.status(none, logged, logged_late, none, none, none, '', failure, undone) }}
+      {{ log.home_form(enclosure, home, today) }}
+      {% if home.recent %}
+      <details class="more">
+        <summary>{{ _("What was done here lately") }}</summary>
+        <ul class="timeline">
+          {% for entry in home.recent %}
+          <li>
+            <span class="when uid">{{ format_datetime(entry.ts, 'short') }}</span>
+            <span class="what"><span class="chip small e-{{ entry.type.value }}">{{ event_type_label(entry.type) }}</span> {{ log.entry_line(entry) }}</span>
+            <form method="post" action="{{ path('events_delete', event_id=entry.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="link" type="submit">{{ _("Remove") }}</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    </section>
     {{ assign.panel(enclosure) }}
 
     <section class="panel">
