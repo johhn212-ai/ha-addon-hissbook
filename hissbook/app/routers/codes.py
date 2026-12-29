@@ -2,23 +2,27 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from http import HTTPStatus
 from typing import Annotated, Any, Final
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException
 
-from app import codes, health, placement, tags, upkeep
+from app import codes, health, media, placement, scanning, tags, upkeep
 from app.db import get_db_session
 from app.digits import is_whole
 from app.enums import AnimalStatus, MaintenanceAction
 from app.events import pending_feeds
 from app.i18n import local_today
 from app.models import Animal, Cabinet, Enclosure, Rack, Species
+from app.routers.media import read_capped
 from app.species import sorted_by_name
 
 router = APIRouter(tags=["codes"])
@@ -134,6 +138,34 @@ async def scan(request: Request, session: SessionDep) -> Response:
         name="codes/unknown.html",
         context=context,
         status_code=HTTPStatus.NOT_FOUND,
+    )
+
+
+@router.post("/scan/photo", name="scan_photo")
+async def scan_photo(request: Request) -> Response:
+    """Read the code in a photograph of a label and open what it names.
+
+    For a phone without the Home Assistant app's scanner. The photograph is
+    read and forgotten; what it said goes the same way as a scanned code.
+    """
+    form = await request.form()
+    field = form.get("photo")
+    raw = await read_capped(field, media.MAX_BYTES) if isinstance(field, UploadFile) else b""
+    try:
+        text = await asyncio.to_thread(scanning.read_code, raw)
+    except media.MediaError as error:
+        _LOGGER.info("A photograph of a label could not be read: %s", error)
+        text = None
+    if text is None:
+        return _templates(request).TemplateResponse(
+            request=request,
+            name="codes/unknown.html",
+            context={"no_code": True, "typed": "", "known_shape": False, "prefix": codes.PREFIX},
+            status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
+        )
+    target = request.url_for("scan_code").path
+    return RedirectResponse(
+        f"{target}?{urlencode({'code': text})}", status_code=HTTPStatus.SEE_OTHER
     )
 
 

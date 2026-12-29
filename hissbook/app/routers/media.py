@@ -53,7 +53,7 @@ def _document(session: Session, document_id: int) -> Document:
     return document
 
 
-async def _read_capped(upload: UploadFile, limit: int) -> bytes:
+async def read_capped(upload: UploadFile, limit: int) -> bytes:
     """Read the upload, stopping one byte past what is allowed.
 
     Reading it whole and measuring afterwards would mean holding a file this
@@ -102,7 +102,7 @@ async def upload(request: Request, session: SessionDep, animal_id: int) -> Respo
         clutch_id = clutch.id
         target = request.url_for("breeding_clutch_detail", clutch_id=clutch.id).path
 
-    raw = await _read_capped(field, media.MAX_BYTES)
+    raw = await read_capped(field, media.MAX_BYTES)
     try:
         document = media.store(
             session,

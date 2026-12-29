@@ -223,6 +223,21 @@ def _decode(raw: bytes) -> Image.Image:
     return upright.convert("RGBA" if wants_alpha else "RGB")
 
 
+def decode_picture(raw: bytes) -> Image.Image:
+    """Open an uploaded photograph that is only looked at, under the same limits.
+
+    The checks are those of :func:`store`: how many bytes, what they really
+    are, and how many pixels they unfold into.
+    """
+    if len(raw) > MAX_BYTES:
+        message = f"the file is {len(raw)} bytes, beyond {MAX_BYTES}"
+        raise TooLargeError(message)
+    if sniff(raw) in {None, PDF_MIME}:
+        message = "the bytes are not a picture"
+        raise UnsupportedTypeError(message)
+    return _decode(raw)
+
+
 def _write_webp(image: Image.Image, edge: int, target: Path) -> int:
     """Write the picture, shrunk to fit the edge, with nothing else in the file."""
     copy = image.copy()
@@ -518,6 +533,7 @@ __all__ = [
     "UnsupportedTypeError",
     "cover",
     "cover_ids",
+    "decode_picture",
     "file_for",
     "folder",
     "papers_for",

@@ -175,6 +175,18 @@ address is the Supervisor's ingress path, which differs on every installation
 and changes when the add-on is reinstalled, so a sheet printed today would be a
 sheet of dead links next year.
 
+### Scanning with a phone
+
+On a phone or a tablet every page has a scan button in the top bar, and *Find*
+and *New entry* have a large one. It reads both kinds of label: the add-on's own
+code opens the animal or the place, a tag for Home Assistant its quick actions.
+
+- **In the Home Assistant app** (iPhone and Android) it opens the app's own
+  scanner. Nothing leaves the panel: no camera app, no browser, no notification.
+- **In a browser** it takes one photograph and the add-on reads the code in it.
+  The photograph is not kept. A browser gives a web page the live camera only
+  over https, so this is what works everywhere.
+
 ### Tags for Home Assistant: NFC and the phone camera
 
 Tick **Codes for Home Assistant (NFC, iPhone)** on either sheet and every QR

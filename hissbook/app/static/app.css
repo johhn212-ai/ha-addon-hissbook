@@ -694,6 +694,17 @@ body {
   color: var(--fg);
 }
 
+/* Scanning a label is for what is held in a hand: a phone or a tablet. A desk
+   has a scanner that types, and the box beside it takes that. */
+.scan-tap { display: none; position: relative; }
+.scan-tap label { position: relative; cursor: pointer; }
+.scan-tap.is-wide label { min-height: 52px; gap: 0.6rem; width: 100%; justify-content: center; }
+.scan-tap label:focus-within { outline: 2px solid var(--jade); outline-offset: 2px; }
+.scan-tap.is-reading { opacity: 0.55; pointer-events: none; }
+@media (max-width: 48rem), (pointer: coarse) {
+  .scan-tap { display: block; flex-shrink: 0; }
+}
+
 .new-entry { gap: 0.45rem; margin-left: auto; white-space: nowrap; }
 .new-entry[aria-current] { color: var(--sand-ink); }
 

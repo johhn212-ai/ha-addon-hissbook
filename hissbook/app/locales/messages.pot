@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: HissBook 0.4.2\n"
+"Project-Id-Version: HissBook 0.6.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 13:57+0100\n"
+"POT-Creation-Date: 2026-12-29 20:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4094,7 +4094,15 @@ msgstr ""
 msgid "Nobody lives here to be fed."
 msgstr ""
 
+msgid "No code in the photo"
+msgstr ""
+
 msgid "Code not found"
+msgstr ""
+
+msgid ""
+"Hold the phone closer, so that the code fills most of the picture, and "
+"keep the light from shining off the label."
 msgstr ""
 
 #, python-format
@@ -7176,6 +7184,12 @@ msgid "Marked as sold without a sale on record."
 msgstr ""
 
 msgid "A deceased animal is not offered."
+msgstr ""
+
+msgid "Scan a label"
+msgstr ""
+
+msgid "Point the camera at the code on the box."
 msgstr ""
 
 msgid ""

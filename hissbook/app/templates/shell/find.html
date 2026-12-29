@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
+{% from "partials/scan.html" import scan_button with context %}
 
 {% block title %}{{ _("Find") }} · HissBook{% endblock %}
 
@@ -20,4 +21,5 @@
   </label>
   <button class="button" type="submit">{{ _("Find") }}</button>
 </form>
+{{ scan_button(wide=true) }}
 {% endblock %}
