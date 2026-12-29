@@ -12,9 +12,9 @@ ingress path, which is different on every installation and changes when the
 add-on is reinstalled, so a sheet of labels printed today would be a sheet of
 dead links next year.
 
-What reads them is therefore a box to type or scan into rather than a camera:
-every hardware scanner types, and a phone camera reads the code out for the
-keeper to type. Nothing here needs a camera permission or a line of JavaScript.
+What reads them is a box to type or scan into, since every hardware scanner
+types, and on a phone the scan button: the Home Assistant app's own scanner
+(``static/scan.js``), or a photograph the server reads (``app.scanning``).
 """
 
 from __future__ import annotations

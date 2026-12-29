@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- **Scan a label from inside HissBook.** A phone or tablet has a scan button in the top bar of every page, and a large one on *Find* and *New entry*. In the Home Assistant app for iPhone and Android it opens the app's own scanner: point it at a label and the quick actions of that animal or place open, without the phone's camera app, a browser or a notification in between. It reads the tag codes and the add-on's own `HK:` codes.
+- Without the app – in Safari or Chrome – the same button takes one photograph and HissBook reads the code in it. The photograph is not kept. It works over plain http, where a browser gives a web page no live camera.
+
 ## 0.5.0
 
 - **Is it growing as it should?** A young animal's card has a new fact, *Growth*: *Growing well*, *Worth a look* or *Needs attention*, with its age, the usual weight for that age and its gain per week lately. *History → Weight* has a panel that says why in plain sentences and draws the animal's weighings by age over the usual band. It judges the trend, never one week: a juvenile that has not gained for three weeks is worth a look, for five weeks or one that loses needs attention; a grown animal is judged only for losing. Without a hatch date only gain and loss are judged. Bearded dragon first; snakes get the fact once their curves are in the catalogue.

@@ -1,5 +1,6 @@
 {% from "partials/icons.html" import icon %}
 {% from "partials/badge.html" import nav_badge %}
+{% from "partials/scan.html" import scan_button with context %}
 <!DOCTYPE html>
 <html lang="{{ lang }}" data-theme="{{ look.theme }}" data-palette="{{ look.palette }}" data-density="{{ look.density }}">
 <head>
@@ -100,6 +101,7 @@
                placeholder="{{ _('Find an animal or a place, or scan a label') }}">
       </label>
     </form>
+    {{ scan_button() }}
     <a class="icon-button find-link" href="{{ path('find') }}" aria-label="{{ _('Find') }}">{{ icon("find") }}</a>
     <a class="button new-entry" href="{{ path('new_entry') }}"{% if section == "new" %} aria-current="{{ 'page' if path('new_entry') == here else 'true' }}"{% endif %}>{{ icon("new", 18) }}{{ _("New entry") }}</a>
   </header>
@@ -118,6 +120,7 @@
   <a class="tab" href="{{ path('menu') }}"{% if tab == "more" %} aria-current="{{ 'page' if path('menu') == here else 'true' }}"{% endif %}>{{ icon("more", 22) }}<span>{{ _("More") }}</span>{% if shell_badges and shell_badges.total %}{{ nav_badge(shell_badges.total, dot=true) }}{% endif %}</a>
 </nav>
 <script src="{{ static('back.js') }}" defer></script>
+<script src="{{ static('scan.js') }}" defer></script>
 {% if home_dashboard %}<script src="{{ static('shell.js') }}" defer></script>{% endif %}
 </body>
 </html>

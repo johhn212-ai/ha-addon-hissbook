@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
+{% from "partials/scan.html" import scan_button with context %}
 
 {% block title %}{{ _("New entry") }} · HissBook{% endblock %}
 
@@ -21,6 +22,7 @@
   <button class="button" type="submit">{{ _("Open") }}</button>
   <a class="button ghost" href="{{ path('index') }}#feed">{{ _("To feed") }}</a>
 </form>
+{{ scan_button(wide=true) }}
 
 {% set tiles = [
   (path('salad_round'), "food", _("Salad round")),

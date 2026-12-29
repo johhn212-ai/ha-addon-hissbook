@@ -1,0 +1,16 @@
+{% from "partials/icons.html" import icon %}
+{# The button that scans a label. In the Home Assistant app it opens the app's
+   own scanner (scan.js); anywhere else the input inside it opens the camera for
+   one photograph, which the server reads. Import it with context: it needs the
+   token and the path of this request. #}
+{% macro scan_button(wide=false) %}
+<form class="scan-tap{% if wide %} is-wide{% endif %}" method="post" action="{{ path('scan_photo') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label class="{{ 'button' if wide else 'icon-button' }}" title="{{ _('Scan a label') }}">
+    {{ icon("scan", 20 if wide else 22) }}<span{% if not wide %} class="sr-only"{% endif %}>{{ _("Scan a label") }}</span>
+    <input class="sr-only" type="file" name="photo" accept="image/*" capture="environment"
+           data-scan="{{ path('scan_code') }}" data-title="{{ _('Scan a label') }}"
+           data-hint="{{ _('Point the camera at the code on the box.') }}">
+  </label>
+</form>
+{% endmacro %}

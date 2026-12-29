@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HissBook 0.0.6\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 13:57+0100\n"
+"POT-Creation-Date: 2026-12-29 20:03+0100\n"
 "PO-Revision-Date: 2026-09-27 18:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -4333,8 +4333,18 @@ msgstr "Nakrmit všechny"
 msgid "Nobody lives here to be fed."
 msgstr "Nikdo tu nebydlí."
 
+msgid "No code in the photo"
+msgstr "Na fotce není kód"
+
 msgid "Code not found"
 msgstr "Kód nenalezen"
+
+msgid ""
+"Hold the phone closer, so that the code fills most of the picture, and "
+"keep the light from shining off the label."
+msgstr ""
+"Přibliž telefon tak, aby kód zabíral většinu snímku, a dej pozor, ať se "
+"na štítku neodráží světlo."
 
 #, python-format
 msgid ""
@@ -7673,6 +7683,12 @@ msgstr "Označeno jako prodané bez záznamu o prodeji."
 msgid "A deceased animal is not offered."
 msgstr "Uhynulé zvíře se nenabízí."
 
+msgid "Scan a label"
+msgstr "Naskenovat štítek"
+
+msgid "Point the camera at the code on the box."
+msgstr "Namiř fotoaparát na kód na boxu."
+
 msgid ""
 "Only one source says so. Treat it as one breeder's voice until a second "
 "confirms it."
@@ -8888,4 +8904,3 @@ msgstr "Pro plán %(title)s"
 
 msgid "Pictures are added on the offer once it is saved."
 msgstr "Fotky přidáš na kartě nabídky, až ji uložíš."
-
