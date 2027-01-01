@@ -1,5 +1,5 @@
 name: HissBook
-version: "0.7.0"
+version: "0.8.0"
 slug: hissbook
 description: Reptile collection, breeding and feeder colony records
 url: https://github.com/johhn212-ai/ha-addon-hissbook
@@ -44,6 +44,7 @@ options:
   prey_percent: 10
   ha_entities: true
   tag_scans: true
+  ha_requests: true
   dashboard_path: ""
 schema:
   language: list(auto|cs|en)
@@ -65,4 +66,5 @@ schema:
   prey_percent: int(1,50)
   ha_entities: bool
   tag_scans: bool?
+  ha_requests: bool
   dashboard_path: match(^(/([A-Za-z0-9_-][A-Za-z0-9_./-]*)?)?$)?

@@ -56,6 +56,9 @@ configuration:
   tag_scans:
     name: Tags through Home Assistant
     description: Listen for NFC tags and QR codes scanned by the Home Assistant companion app (tag_scanned) and offer quick actions for that animal or place on the phone that scanned.
+  ha_requests:
+    name: Records and questions from Home Assistant
+    description: Take records (feeding, weight, length, shed, water, cleaning) and questions from Home Assistant scripts, such as a voice assistant's. Nothing is written until it is confirmed. See Voice and scripts in the documentation.
   dashboard_path:
     name: Back to Home Assistant
     description: Where the way back from the panel leads, a Home Assistant path such as /jarvis-mobil. Empty = the default dashboard of whoever is signed in.

@@ -21,7 +21,7 @@ from datetime import UTC, datetime, time, timedelta
 from typing import Final
 from zoneinfo import ZoneInfo
 
-from app import ha_export, notify, reminders, tag_listener
+from app import assist_listener, ha_export, notify, reminders, tag_listener
 from app.backup import run_and_record
 from app.db import session_scope
 from app.ha_client import CACHE_FOR, get_client
@@ -140,6 +140,11 @@ def start_all() -> list[asyncio.Task[None]]:
         *(
             [asyncio.create_task(tag_listener.run(), name="herpkeeper-tags")]
             if get_settings().tag_scans
+            else []
+        ),
+        *(
+            [asyncio.create_task(assist_listener.run(), name="hissbook-requests")]
+            if get_settings().ha_requests
             else []
         ),
         *(

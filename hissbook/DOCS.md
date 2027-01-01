@@ -224,6 +224,67 @@ things are done in a row. The overview also offers the latest scan at the top fo
 minutes, so nothing is lost when a notification does not arrive. The same
 event can drive your own automations.
 
+## Voice and scripts
+
+A Home Assistant script, an automation or a voice assistant can write records
+into HissBook and ask it questions. It fires the event `hissbook_request` and
+HissBook answers with `hissbook_response` that carries the same `request_id`.
+Firing events needs an administrator, so only what you set up in Home Assistant
+can do it. The option `ha_requests` (on by default) turns it off.
+
+**Writing takes two steps.** `log` checks the record and returns it as a draft:
+what would be written, for whom, and a four-digit `draft` code. Read it back to
+whoever said it, and after a yes send `confirm` with the code. A draft waits
+three minutes, and a `confirm` within two seconds is refused, because nobody
+can have answered yet.
+
+| `action` | Sends | Answers |
+|---|---|---|
+| `log` | `kind`, `animals` and the fields below | `draft`, `entries` |
+| `confirm` | `draft` | `written`, `entries` |
+| `cancel` | `draft` | `cancelled` |
+| `undo` | – | takes back the records last confirmed, within ten minutes |
+| `status` | `animals` | last meal, weight, length, shed, water, days to the next feed |
+| `due` | – | who is to be fed today, who waits for a feed to be confirmed |
+| `animals` | – | everyone kept |
+
+| `kind` | Fields |
+|---|---|
+| `feed` | `food` (empty = the usual one), `count`, `outcome` (`taken`, `refused`, `partly` with `eaten`, `offered`), `dusted` (`calcium`, `d3`, `multivit`) |
+| `weight` | `grams` |
+| `length` | `mm`, optionally `measure` (`total`, `svl`, `scl`, `other`) |
+| `shed` | `stage: opaque` for blue eyes, `complete: false` for an incomplete one |
+| `cleaning` | `scope: full` for a thorough one |
+| `water`, `defecation` | nothing more |
+| `note` | `note` |
+
+Every record also takes `when` (local time, `2026-11-28T19:30`), `user` and
+`note`. `animals` is one name or several with commas; a kind in the plural
+means all of them. Every answer has `ok`; when it is `false`, `error` says why
+and `options` lists what there is to choose from.
+
+```yaml
+script:
+  weigh_king:
+    sequence:
+      - variables:
+          request_id: "{{ now().timestamp() }}"
+      - event: hissbook_request
+        event_data:
+          request_id: "{{ request_id }}"
+          action: log
+          kind: weight
+          animals: King
+          grams: 912
+      - wait_for_trigger:
+          - trigger: event
+            event_type: hissbook_response
+            event_data:
+              request_id: "{{ request_id }}"
+        timeout: 10
+      # wait.trigger.event.data.draft is the code to confirm with
+```
+
 ## Weighings
 
 A weighing more than three times, or less than a third of, the one before it is
@@ -460,6 +521,7 @@ the *breeder_name* option.
 | `prey_percent` | Your rule for prey size: a rodent weighing this share of the animal's last weighing, default `10` |
 | `ha_entities` | Publish the collection's needs as entities in Home Assistant, default on |
 | `tag_scans` | Hear NFC tags and QR codes scanned by the companion app and answer with quick actions, default on |
+| `ha_requests` | Take records and questions from Home Assistant scripts and voice assistants, default on |
 | `dashboard_path` | Where **Back to the dashboard** leads, a Home Assistant path such as `/jarvis-mobil`; empty = the default dashboard of whoever is signed in |
 
 ## Look
