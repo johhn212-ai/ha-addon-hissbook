@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+- **Say it instead of typing it.** HissBook takes records and questions from Home Assistant, so a voice assistant can write a feeding, a weight, a length, a shed, a stool, fresh water, a cleaning or a note, and say when somebody last ate, what it weighs and who is due today. Names are understood the way they are spoken, with Czech endings and without accents; "the dragons" means all of them.
+- **Nothing heard is written straight away.** A record is checked and read back first - the animal, the food, the figure, the last weighing beside the new one - and written only after a yes. A weight far from the last one is flagged. The last record can be taken back for ten minutes.
+- A feed without a named food is the animal's usual one at this part of the day, and it comes off the stock as from the form. A feed left in the box overnight is settled by saying how it turned out.
+- It works through two events, `hissbook_request` and `hissbook_response`, which any script or automation can use; the documentation (*Voice and scripts*) has them with an example. The option `ha_requests` turns it off.
+
 ## 0.7.0
 
 - **A scanned label says what was fed.** The page a label opens has the whole feed form now: the kind of food, the item from your stock, how many and how it was offered, starting at the last feed. For a bearded dragon or a tortoise there is the salad too. Every tap comes back to the same page with *Undo*, so feeding, water and cleaning are three taps in a row.

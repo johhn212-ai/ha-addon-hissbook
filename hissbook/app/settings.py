@@ -80,6 +80,8 @@ class Settings(BaseSettings):
     # against a Home Assistant somewhere else.
     # Hear tags scanned by the companion app and answer on the phone.
     tag_scans: bool = True
+    # Take records and questions from Home Assistant's scripts (`app.assist`).
+    ha_requests: bool = True
     ha_url: str = ""
     ha_token: str = ""
     cricket_max_age_days: int = Field(default=14, ge=1, le=90)

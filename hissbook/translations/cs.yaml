@@ -56,6 +56,9 @@ configuration:
   tag_scans:
     name: Štítky přes Home Assistant
     description: Poslouchat naskenované NFC štítky a QR kódy (tag_scanned z aplikace Home Assistant) a na telefonu, který skenoval, nabídnout rychlé akce pro dané zvíře nebo místo.
+  ha_requests:
+    name: Zápisy a dotazy z Home Assistantu
+    description: Přijímat zápisy (krmení, váha, délka, svlek, voda, čištění) a dotazy ze skriptů Home Assistantu, třeba od hlasového asistenta. Zápis se provede až po potvrzení. Popis je v dokumentaci, Hlas a skripty.
   dashboard_path:
     name: Zpět do Home Assistantu
     description: Kam vede cesta zpět z panelu, cesta Home Assistantu, např. /jarvis-mobil. Prázdné = výchozí dashboard přihlášeného uživatele.
